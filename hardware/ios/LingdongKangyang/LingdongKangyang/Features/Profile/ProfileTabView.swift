@@ -126,7 +126,7 @@ struct ProfileTabView: View {
                     rowContent("长辈模式", "textformat.size.larger", elderMode ? "已开启" : "关闭")
                 }
                 Divider().background(Tokens.border)
-                menuRow("关于", "info.circle", "版本 1.0.0（iOS）")
+                navRow("关于", "info.circle", "版本与政策", AboutView())
             }
         }
     }

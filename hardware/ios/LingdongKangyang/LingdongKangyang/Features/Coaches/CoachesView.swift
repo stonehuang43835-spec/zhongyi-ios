@@ -18,7 +18,12 @@ struct CoachesView: View {
                         HeroCard { EmptyState(icon: "stethoscope", title: "暂无可用教练") }
                     } else {
                         ForEach(Array(coaches.enumerated()), id: \.offset) { _, coach in
-                            coachCard(coach)
+                            NavigationLink {
+                                CoachDetailView(coach: coach)
+                            } label: {
+                                coachCard(coach)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                     if let errorText { Banner(text: errorText) }
