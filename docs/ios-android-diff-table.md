@@ -1,0 +1,36 @@
+# iOS ↔ Android 逐页差异表（2026-12-01）
+
+比对方法：每个页面取 **Android 真机/模拟器截图** 与 **iOS 模拟器 CI 截图**，逐块核对结构与文案。
+Android 基准图在 `docs/`，iOS 截图在 `docs/ios-shots/`。
+
+## 已逐块对齐（6 页）
+
+| 页面 | Android 基准 | iOS 截图 | 已对齐的结构 | 仍存在的差异 |
+|---|---|---|---|---|
+| 首页 | `android-home-after-approval-sync-1.5.147.png` | `ios-shots/02-home.png` | 头像问候头 + 铃铛/更多、紫色「每日康养」hero（日期角标/标题/副标题/查看完整准则/叶子徽标）、四宫格快捷入口、两列带图标指标（10 项 + 更新于）、AI 今日行动 | Android hero 紫色渐变更浓；Android 快捷入口可横滑，iOS 固定 4 格；FAB 位置不同（Android 居中、iOS 右下） |
+| 我的 | `android-profile-membership-usage-1.5.160.png` | `ios-shots/05-profile.png` | `MY CARE SPACE` eyebrow + 大标题、紫渐变账户 hero（头像/名称/手机号/会员 chip/编辑）、家庭空间卡、康养服务分组与菜单顺序（会员充值/健康档案/每日问候语/推荐有礼/知情同意/设备与数据/玲珑戒指/语言/长辈模式/关于） | Android 菜单项图标为彩色方块，iOS 为线性图标；iOS 多了「语言」入口 |
+| 历史健康档案 | `android-health-archive-real-1.5.171.png` | `ios-shots/route-archive.png` | `HEALTH ARCHIVE` eyebrow + 标题、日/周/月/年胶囊、本期综合评分卡（分数/状态/摘要）、综合分析与建议（两条建议 + 健康事件/检查报告/健康文档三项统计）、底部说明 | Android 有返回箭头，iOS 用系统导航；胶囊选中色一致 |
+| 会员中心 | `android-membership-tiers-1.5.160.png` | `ios-shots/route-membership.png` | `MEMBERSHIP` eyebrow + 标题、当前权益（套餐/生效中 chip/剩余天数/有效期/档案提示条/档位/年度预算）、本年度 AI 额度三行（已用/剩余/共）、额度说明、刷新权益、会员套餐（个人/家庭、¥99/年、成本预算不超 70%、含额度）、价格结转说明 | iOS 套餐档位只展示不下单（等 IAP）；Android 有下拉选择档位 |
+| 舌象观察 | `android-tongue-analysis-fixed-1.5.167.png` | `ios-shots/route-tongue.png` | `TONGUE OBSERVATION` eyebrow + 标题 + 长说明、照片区 + 状态行 + 全宽按钮、分析后「本次观察」（舌色/舌形/苔色/苔质/证候提示 + 舌象所见）、历史记录完整描述、免责声明 | Android 结果卡在照片下方同屏，iOS 为独立卡片；拍照入口 Android 有相机/相册两个入口，iOS 走系统 PhotosPicker |
+| 家庭 / 健康档案 | `app-native-records.png` | `ios-shots/route-family.png` | `FAMILY RECORDS` eyebrow + 健康档案 + 副标题、家庭卡、成员列表、刷新档案 | iOS 额外提供邀请码/加入家庭/待审批块；成员行样式略不同 |
+
+## 设计系统层差异（跨页面共性）
+
+| 项 | Android | iOS |
+|---|---|---|
+| 字体 | 系统默认（Roboto/思源） | San Francisco |
+| 主色 | `care_purple #6C5CE7` | 同色值（Tokens.purple） |
+| 背景 | `care_bg #F6F5FD` | 同色值 |
+| 卡片圆角 | 18–20dp | 18–20pt（视觉相近） |
+| 返回方式 | 左侧圆形返回按钮 | 系统导航返回 |
+| 悬浮语音 | 底部导航中央 | 右下角圆形按钮（问询页隐藏） |
+
+## 尚未比对（缺 Android 基准截图）
+
+记录中心、设备与数据、健康状态、指标详情、教练、会诊、临床工具、女性健康、隐私、设置、分享卡、安装引导等页面已实现并有 iOS 截图，但仓库里没有对应的 Android 截图，**未做逐块比对**，不计入"已对齐"。
+
+## 结论
+
+- 已逐块对齐：**6 页**；
+- 有 iOS 截图但未与 Android 逐块比对：**34 页**；
+- 差异集中在：FAB 位置、图标风格、底部导航交互、IAP/相机等平台能力。

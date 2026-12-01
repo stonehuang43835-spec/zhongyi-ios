@@ -327,6 +327,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 截图复核 | ✅ [route-membership](ios-shots/route-membership.png) 结构与数值与 Android 一致 |
 | 编译 | `BUILD SUCCEEDED`（公开仓第 6 次构建，5 绿 1 红已修） |
 
+## 第 33 轮
+
+| 模块 | 说明 |
+|---|---|
+| 家庭/健康档案页 | ✅ 对齐 Android `FAMILY RECORDS`：eyebrow + 健康档案标题 + 副标题「家庭、成员与体检文件都集中在这里」+ 底部「刷新档案」按钮；保留邀请码/待审批等 iOS 原有能力 |
+| 逐页差异表 | ✅ 新增 [ios-android-diff-table.md](ios-android-diff-table.md)：6 个页面逐块列出已对齐结构与仍存差异（含字体/FAB/图标等设计系统差异），并明确 34 页只做到"有截图、未比对" |
+| 编译 | `BUILD SUCCEEDED`（公开仓第 7 次构建） |
+| 遗留 | 演示数据里家庭成员列表为空（截图显示"暂无成员"），需补 demo 成员数据后复核 |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
