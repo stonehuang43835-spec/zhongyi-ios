@@ -62,6 +62,18 @@ final class SessionStore: ObservableObject {
         defaults.set(code, forKey: Keys.language)
     }
 
+    /// 建档/换机后刷新成员信息。
+    func refreshMember() async {
+        guard let token, !token.isEmpty else { return }
+        guard let payload = try? await APIClient.payload(
+            "/api/v1/onboarding/status", token: token, language: language) else { return }
+        let data = APIClient.dict(payload)
+        memberId = data.str("member_id") ?? memberId
+        familyId = data.str("family_id") ?? familyId
+        defaults.set(memberId, forKey: Keys.memberId)
+        defaults.set(familyId, forKey: Keys.familyId)
+    }
+
     func logout() {
         token = nil
         memberId = nil

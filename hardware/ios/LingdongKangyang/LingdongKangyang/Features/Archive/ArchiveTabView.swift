@@ -9,6 +9,7 @@ struct ArchiveTabView: View {
     @State private var errorText: String?
 
     private let sections: [(String, String, String)] = [
+        ("完整档案", "archivebox", "日/周/月/年归档"),
         ("基本信息", "person.text.rectangle", "年龄/性别/身高体重/紧急联系人"),
         ("今日上报", "square.and.pencil", "三餐、症状、用药、活动"),
         ("人物画像", "wand.and.stars", "AI 画像与偏好"),
@@ -144,6 +145,10 @@ struct ArchiveTabView: View {
     @ViewBuilder
     private func destination(for title: String, subtitle: String) -> some View {
         switch title {
+        case "完整档案":
+            HealthArchiveView()
+        case "基本信息":
+            OnboardingView()
         case "目标任务":
             GoalsTasksView()
         case "设备与数据":
