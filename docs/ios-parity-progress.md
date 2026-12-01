@@ -66,6 +66,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 我的页 | ✅ 新增 语音记录 / 家庭 / 预警 入口 |
 | 编译 | `BUILD SUCCEEDED`（累计第 8 次绿） |
 
+## 第 7 轮
+
+| 模块 | 说明 |
+|---|---|
+| 分享成果卡 | ✅ `ImageRenderer` 合成 1080×（360@3x）健康卡，`ShareLink` 系统分享；只含评分与公开指标 |
+| 记录中心 | ✅ 体检 / 健康文档 / 时间线三栏（`checkups`、`documents`、`timeline`），类型与风险标签 |
+| 档案分栏 | ✅ 体检记录 / 健康文档 / 时间线已接真页面 |
+| 我的页 | ✅ 新增 分享成果卡 入口 |
+| 编译 | `BUILD SUCCEEDED`（累计第 9 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
@@ -78,7 +88,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | HealthStatusActivity | ✅ |
 | MetricDetailActivity（10 指标） | ✅ |
 | ExtraMetricDetailActivity | ⛔ |
-| RecordsCenterActivity | ⛔ |
+| RecordsCenterActivity | ✅ |
 | HealthArchiveActivity | ⛔ |
 | DailyGuidanceActivity | ✅ |
 | DailyReportActivity | ✅ |
@@ -87,7 +97,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | DevicesActivity / DeviceCapabilitiesActivity | 🟡（列表+同步；能力矩阵未做） |
 | YuchengRingActivity（穿戴 BLE） | ⛔ |
 | Membership / TokenCenter | 🟡（状态展示；购买未做） |
-| 分享卡 | ⛔ |
+| 分享卡 | ✅ |
 | VoiceActivity | 🟡（实时语音 + 指令上报已通；兜底话术/离线播报未接） |
 | Login / Register / Onboarding | 🟡（仅登录） |
 | 家庭邀请 / 加入 / 审批 | 🟡（创建邀请/成员/审批已做；加入方兑换未做） |
