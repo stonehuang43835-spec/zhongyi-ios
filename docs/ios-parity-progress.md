@@ -115,6 +115,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 
 > 本地化诚实口径：当前只覆盖 12 个字符串；其余页面文案仍是中文，全量抽取属于后续专项。
 
+## 第 12 轮
+
+| 模块 | 说明 |
+|---|---|
+| 女性健康页 | ✅ 按年龄取 `/clinical/preventive/recommendations?sex=female`，筛查建议列表 + 边界说明 |
+| 心电页 | ✅ 页面明确“需穿戴 SDK，当前不可测量”，列出接入后的能力，不伪造测量 |
+| 隐私与数据页 | ✅ 导出（`/clinical/privacy/export`）与删除（`/clinical/privacy/delete`，二次确认） |
+| 编译 | `BUILD SUCCEEDED`（累计第 14 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
