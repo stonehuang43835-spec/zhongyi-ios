@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MembershipText {
     static func status(_ raw: String) -> String {
@@ -44,7 +44,7 @@ struct MembershipView: View {
             }
             .refreshable { await load() }
         }
-        .navigationTitle("会员中心")
+        .navigationTitle(L10n.t("membership.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
     }
@@ -55,7 +55,7 @@ struct MembershipView: View {
                 .font(.system(size: 11, weight: .bold))
                 .tracking(1.2)
                 .foregroundStyle(Tokens.purple)
-            Text("会员中心")
+            Text(L10n.t("membership.title", session.language))
                 .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(Tokens.ink)
         }

@@ -141,6 +141,46 @@ enum L10n {
             "zh-CN": "待接入", "en": "Pending", "th": "รอเชื่อมต่อ", "vi": "Chờ kết nối", "id": "Menyusul",
             "ms": "Belum", "fil": "Susunod", "km": "រង់ចាំ", "lo": "ລໍຖ້າ", "my": "စောင့်ဆိုင်း"
         ],
+        "membership.title": [
+            "zh-CN": "会员中心", "en": "Membership", "th": "ศูนย์สมาชิก", "vi": "Trung tâm hội viên",
+            "id": "Pusat keanggotaan", "ms": "Pusat keahlian", "fil": "Sentro ng miyembro",
+            "km": "មជ្ឈមណ្ឌលសមាជិក", "lo": "ສູນສະມາຊິກ", "my": "အဖွဲ့ဝင်စင်တာ"
+        ],
+        "family.title": [
+            "zh-CN": "我的家庭", "en": "My household", "th": "ครัวเรือนของฉัน", "vi": "Hộ gia đình của tôi",
+            "id": "Rumah tangga saya", "ms": "Isi rumah saya", "fil": "Sambahayan ko",
+            "km": "គ្រួសាររបស់ខ្ញុំ", "lo": "ຄອບຄົວຂອງຂ້ອຍ", "my": "ကျွန်ုပ်၏အိမ်ထောင်စု"
+        ],
+        "records.title": [
+            "zh-CN": "记录中心", "en": "Records", "th": "ศูนย์บันทึก", "vi": "Trung tâm hồ sơ",
+            "id": "Pusat catatan", "ms": "Pusat rekod", "fil": "Sentro ng rekord",
+            "km": "មជ្ឈមណ្ឌលកំណត់ត្រា", "lo": "ສູນບັນທຶກ", "my": "မှတ်တမ်းစင်တာ"
+        ],
+        "guidance.title": [
+            "zh-CN": "今日康养准则", "en": "Today's care guide", "th": "แนวทางดูแลวันนี้",
+            "vi": "Hướng dẫn chăm sóc hôm nay", "id": "Panduan perawatan hari ini",
+            "ms": "Panduan penjagaan hari ini", "fil": "Gabay sa pangangalaga ngayon",
+            "km": "ការណែនាំថែទាំថ្ងៃនេះ", "lo": "ຄຳແນະນຳດູແລມື້ນີ້", "my": "ယနေ့စောင့်ရှောက်ရေးလမ်းညွှန်"
+        ],
+        "health.title": [
+            "zh-CN": "健康状态", "en": "Health status", "th": "สถานะสุขภาพ", "vi": "Trạng thái sức khỏe",
+            "id": "Status kesehatan", "ms": "Status kesihatan", "fil": "Kalagayan ng kalusugan",
+            "km": "ស្ថានភាពសុខភាព", "lo": "ສະຖານະສຸຂະພາບ", "my": "ကျန်းမာရေးအခြေအနေ"
+        ],
+        "tongue.title": [
+            "zh-CN": "舌象观察", "en": "Tongue observation", "th": "การสังเกตลิ้น", "vi": "Quan sát lưỡi",
+            "id": "Pengamatan lidah", "ms": "Pemerhatian lidah", "fil": "Pagmamasid ng dila",
+            "km": "ការសង្កេតអណ្តាត", "lo": "ການສັງເກດລີ້ນ", "my": "လျှာစောင့်ကြည့်ခြင်း"
+        ],
+        "common.refresh": [
+            "zh-CN": "刷新", "en": "Refresh", "th": "รีเฟรช", "vi": "Làm mới", "id": "Segarkan",
+            "ms": "Muat semula", "fil": "I-refresh", "km": "ធ្វើឱ្យស្រស់", "lo": "ໂຫຼດຄືນ", "my": "ပြန်လည်စတင်"
+        ],
+        "section.services": [
+            "zh-CN": "康养服务", "en": "Care services", "th": "บริการดูแล", "vi": "Dịch vụ chăm sóc",
+            "id": "Layanan perawatan", "ms": "Perkhidmatan penjagaan", "fil": "Serbisyo sa pangangalaga",
+            "km": "សេវាថែទាំ", "lo": "ບໍລິການດູແລ", "my": "စောင့်ရှောက်ရေးဝန်ဆောင်မှု"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",

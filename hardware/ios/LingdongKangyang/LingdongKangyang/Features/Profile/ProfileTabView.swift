@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct ProfileTabView: View {
     @EnvironmentObject private var session: SessionStore
@@ -25,7 +25,7 @@ struct ProfileTabView: View {
                         header
                         accountHero
                         householdCard
-                        sectionLabel("康养服务")
+                        sectionLabel(L10n.t("section.services", session.language))
                         menuCard
                         Button("退出登录") { session.logout() }
                             .font(.system(size: 15))

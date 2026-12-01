@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 从入口直接打开时先拉概览，再交给 `HealthStatusView` 渲染。
 struct HealthStatusLoaderView: View {
@@ -62,7 +62,7 @@ struct HealthStatusView: View {
                 .padding(16)
             }
         }
-        .navigationTitle("健康状态")
+        .navigationTitle(L10n.t("health.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
     }
 
