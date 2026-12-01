@@ -1,6 +1,4 @@
-# 最小探针：判断是“账号/Actions 不可用”还是“macOS runner 不可用”。
-# 成功时会在 ci-probe / ci-probe-macos 分支留下文件，可本地 `git fetch github ci-probe` 查看。
-
+﻿# 鏈€灏忔帰閽堬細鍒ゆ柇鏄€滆处鍙?Actions 涓嶅彲鐢ㄢ€濊繕鏄€渕acOS runner 涓嶅彲鐢ㄢ€濄€?# 鎴愬姛鏃朵細鍦?ci-probe / ci-probe-latest 鍒嗘敮鐣欎笅鏂囦欢锛屽彲鏈湴 `git fetch github ci-probe` 鏌ョ湅銆?
 name: probe
 
 on:
@@ -36,7 +34,7 @@ jobs:
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-probe
 
   probe-macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 10
     steps:
       - name: Echo environment
@@ -52,7 +50,7 @@ jobs:
         run: |
           git init -q probe-macos-repo
           cd probe-macos-repo
-          git checkout -q -b ci-probe-macos
+          git checkout -q -b ci-probe-latest
           {
             echo "macos probe at $(date -u +%FT%TZ)"
             echo "status=${{ job.status }}"
@@ -61,4 +59,5 @@ jobs:
           } > probe.txt
           git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com add probe.txt
           git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -q -m "probe macos"
-          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-probe-macos
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-probe-latest
+
