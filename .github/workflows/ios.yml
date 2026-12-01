@@ -1,10 +1,8 @@
 # iOS 编译验收（macOS runner）
 #
-# 当前只做“能编译”：不签名、不打包、不上传，不需要 Apple 开发者账号。
-# Apple 账号 + App Store Connect API Key 到位后，再解锁 .github/workflows/ios-release.yml 的归档/TestFlight 步骤。
-#
-# 注意：仓库根目录历史上的 .github/workflows/ci.yml 是后端流水线（要求仓库根有 backend/），
-# 与本工作区目录结构不符，不要一起启用。
+# 只做“能编译”：不签名、不打包、不上传，不需要 Apple 开发者账号。
+# 编译日志会推回仓库的 ci-logs 分支，便于在无法打开 Actions 页面时本地读取：
+#   git fetch github ci-logs:ci-logs && git show ci-logs:ci-logs/last-build.log
 
 name: ios
 
@@ -16,13 +14,13 @@ on:
       - ".github/workflows/ios.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   compile:
     name: 编译 iOS 模拟器包（无签名）
     runs-on: macos-14
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,11 +30,13 @@ jobs:
 
       - name: Generate Xcode project
         working-directory: hardware/ios/LingdongKangyang
-        run: xcodegen generate
+        run: xcodegen generate 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Build (simulator, no code signing)
+        id: build
         working-directory: hardware/ios/LingdongKangyang
         run: |
+          set -o pipefail
           xcodebuild \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
@@ -44,4 +44,26 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            build
+            build 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+
+      - name: Publish build log to ci-logs branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git checkout --orphan ci-logs-tmp
+          git rm -rfq . || true
+          mkdir -p ci-logs
+          {
+            echo "# iOS CI log"
+            echo "commit: ${{ github.sha }}"
+            echo "run: ${{ github.run_id }}"
+            echo "result: ${{ job.status }}"
+            echo ""
+            cat "$RUNNER_TEMP/build.log" 2>/dev/null || echo "(no build log captured)"
+          } > ci-logs/last-build.log
+          git add -f ci-logs/last-build.log
+          git commit -m "ci log ${{ github.run_id }}" || echo "nothing to commit"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-logs
