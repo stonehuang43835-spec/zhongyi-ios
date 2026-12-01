@@ -83,7 +83,7 @@ jobs:
             sleep 5
             xcrun simctl io "$DEVICE" screenshot "shots/tab-$TAB.png" 2>&1 | tail -1
           done
-          for ROUTE in metric health guide tongue membership family device records coach; do
+          for ROUTE in metric health guide tongue membership family device records coach register onboarding report goals join referral share history clinical women alerts privacy monitor voicecommand escalations about hub avatar install; do
             xcrun simctl terminate "$DEVICE" com.lingdong.kangyang.voice.ios 2>/dev/null
             xcrun simctl launch "$DEVICE" com.lingdong.kangyang.voice.ios -demoSession -demoRoute "$ROUTE" 2>&1 | tail -1
             sleep 5
