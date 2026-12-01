@@ -94,6 +94,8 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow("预警", "bell", "风险与提醒", AlertsView())
                 Divider().background(Tokens.border)
+                navRow("分享成果卡", "square.and.arrow.up", "生成健康卡", ShareCardView())
+                Divider().background(Tokens.border)
                 navRow("智能穿戴", "applewatch", "连接戒指/手环后自动同步", DevicesView())
                 Divider().background(Tokens.border)
                 navRow("设备与数据", "externaldrive", "绑定、同步、能力矩阵", DevicesView())

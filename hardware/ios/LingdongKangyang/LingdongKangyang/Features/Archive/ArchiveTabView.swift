@@ -150,6 +150,12 @@ struct ArchiveTabView: View {
             DevicesView()
         case "舌象记录":
             TongueView()
+        case "体检记录":
+            RecordsCenterView(initialTab: .checkups)
+        case "健康文档":
+            RecordsCenterView(initialTab: .documents)
+        case "时间线":
+            RecordsCenterView(initialTab: .timeline)
         default:
             ArchiveSectionView(title: title, subtitle: subtitle)
         }
