@@ -106,6 +106,8 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow("隐私与数据", "lock.shield", "导出 / 删除", PrivacyView())
                 Divider().background(Tokens.border)
+                navRow("后台监测", "bell.badge", "久坐 / 预警 / 问候", MonitorSettingsView())
+                Divider().background(Tokens.border)
                 navRow("历史问询", "clock.arrow.circlepath", "过往对话", ConversationHistoryView())
                 Divider().background(Tokens.border)
                 navRow("智能穿戴", "applewatch", "连接戒指/手环后自动同步", DevicesView())

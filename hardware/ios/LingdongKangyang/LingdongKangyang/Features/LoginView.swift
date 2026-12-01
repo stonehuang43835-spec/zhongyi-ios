@@ -19,7 +19,7 @@ struct LoginView: View {
                     Text("灵动康养云")
                         .font(.system(size: 28, weight: .bold))
                         .foregroundStyle(Tokens.ink)
-                    Text("AI 康养师 · 语音陪伴与健康档案")
+                    Text(L10n.t("login.subtitle", session.language))
                         .font(.system(size: 14))
                         .foregroundStyle(Tokens.sub)
 
@@ -41,7 +41,7 @@ struct LoginView: View {
                                     .font(.system(size: 13))
                                     .foregroundStyle(Tokens.hermes)
                             }
-                            PrimaryButton(title: loading ? "登录中…" : "登录", enabled: canSubmit) {
+                            PrimaryButton(title: loading ? "登录中…" : L10n.t("login.submit", session.language), enabled: canSubmit) {
                                 submit()
                             }
                         }
@@ -50,7 +50,7 @@ struct LoginView: View {
                     NavigationLink {
                         RegisterView()
                     } label: {
-                        Text("还没有账号？去注册")
+                        Text(L10n.t("login.register", session.language))
                             .font(.system(size: 14, weight: .medium))
                             .foregroundStyle(Tokens.purple)
                     }

@@ -69,6 +69,18 @@ enum L10n {
             "zh-CN": "登录", "en": "Sign in", "th": "เข้าสู่ระบบ", "vi": "Đăng nhập", "id": "Masuk",
             "ms": "Masuk", "fil": "Mag-sign in", "km": "ចូល", "lo": "ເຂົ້າສູ່ລະບົບ", "my": "ဝင်ရောက်"
         ],
+        "login.subtitle": [
+            "zh-CN": "AI 康养师 · 语音陪伴与健康档案",
+            "en": "AI wellness coach · voice companion & health records",
+            "th": "ผู้ดูแลสุขภาพ AI · เพื่อนเสียงและบันทึกสุขภาพ",
+            "vi": "HLV AI · đồng hành giọng nói và hồ sơ sức khỏe",
+            "id": "Pelatih AI · pendamping suara & catatan kesehatan",
+            "ms": "Jurulatih AI · pendamping suara & rekod kesihatan",
+            "fil": "AI coach · voice companion at health records",
+            "km": "អ្នកណែនាំ AI · ដៃគូសំឡេង និងកំណត់ត្រាសុខភាព",
+            "lo": "ຄູຝຶກ AI · ເພື່ອນສຽງ ແລະ ບັນທຶກສຸຂະພາບ",
+            "my": "AI ကျန်းမာရေးလမ်းညွှန် · အသံဖော်နှင့် ကျန်းမာရေးမှတ်တမ်း"
+        ],
         "login.register": [
             "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
