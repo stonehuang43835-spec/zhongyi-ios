@@ -366,6 +366,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 本地化 | ✅ 40 → **47 key × 10 语言**：问询默认四问 + 首页三枚快捷胶囊（今日日报/目标与任务/设备） |
 | 编译失败与修复 | ⚠️ 默认四问原是 `let defaults = [...]` 存储属性，初始化器里引用 `session` → `BUILD FAILED`；改为 `private var defaults: [String] { ... }` 计算属性后 `BUILD SUCCEEDED` |
 | 统计 | 公开仓 12 次构建：10 绿、2 红（均已修） |
+## 第 39 轮（全量截图回归未完成）
+
+| 事项 | 结果 |
+|---|---|
+| 全量回归尝试 | ⚠️ 把 30 个路由临时设为核心路由并推送 `[shots]`；**编译通过**（`BUILD SUCCEEDED`），但截图任务在 20 分钟内没有产出新的 `ci-shots`（历史仍停在上一次 15 张） |
+| 处置 | 恢复为 10 个核心路由，避免每次提交都排长队；全量截图改走手动 dispatch |
+| 已确认 | 代码本身编译无误（公开仓 13 次构建：11 绿、2 红已修）；只有"30 页一次性截图"这一步未跑通 |
+| 未验证 | 30 页全量截图回归仍属未完成，不得写成已回归 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
