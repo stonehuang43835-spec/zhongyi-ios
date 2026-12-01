@@ -35,7 +35,12 @@ open LingdongKangyang.xcodeproj
 3. 签名用 **App Store Connect API Key**（Issuer ID + Key ID + `.p8`）放进仓库 Secrets；
 4. 产物上传 TestFlight，在 iPhone 上装 TestFlight 验收。
 
-> 当前 `D:\DSH\zhongyi` **不是 git 仓库**，CI 方案需要你先建远程仓库。
+> 本地仓库已初始化，`origin` 为 Gitee 私有仓库 `git@gitee.com:dgstonehuang/zhongyi.git`；GitHub 作为镜像仓库用于跑 macOS CI。
+
+### 3.1 已经配好的「只编译」流水线
+
+`.github/workflows/ios.yml`：`xcodegen` 生成工程 → `xcodebuild` 编模拟器包（`CODE_SIGNING_ALLOWED=NO`）。
+**不需要 Apple 开发者账号**，目的就是把当前未编译的 Swift 代码编过、暴露报错。签名/TestFlight 的步骤留到账号到位后再加。
 
 ## 4. 已知未做（按优先级）
 
