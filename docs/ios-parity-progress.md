@@ -124,6 +124,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 隐私与数据页 | ✅ 导出（`/clinical/privacy/export`）与删除（`/clinical/privacy/delete`，二次确认） |
 | 编译 | `BUILD SUCCEEDED`（累计第 14 次绿） |
 
+## 第 13 轮
+
+| 模块 | 说明 |
+|---|---|
+| 后台监测设置页 | 🟡 久坐/语音播报/每日问候/预警四个开关，存本机 `@AppStorage`；页内注明“尚未与服务端同步” |
+| 本地化 | 🟡 新增 `login.subtitle/login.submit/login.register`，登录页三处已接入（累计 15 个 key） |
+| 编译 | `BUILD SUCCEEDED`（累计第 15 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
