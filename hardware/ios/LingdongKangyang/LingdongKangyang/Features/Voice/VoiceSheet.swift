@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct VoiceSheet: View {
     @EnvironmentObject private var session: SessionStore
@@ -73,7 +73,7 @@ struct VoiceSheet: View {
         }
         .background(Tokens.background.ignoresSafeArea())
         .task {
-            guard voice.state == .idle else { return }
+            guard voice.state == .idle, !DemoMode.isEnabled else { return }
             voice.start(token: session.token ?? "", memberId: session.memberId ?? "", language: session.language)
         }
         .onDisappear { voice.stop() }

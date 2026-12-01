@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -132,6 +132,9 @@ struct MainTabView: View {
         case "avatar": AvatarView()
         case "legal": LegalView(document: LegalLibrary.privacy)
         case "install": InstallGuideView()
+        case "archive": HealthArchiveView()
+        case "voice": VoiceSheet()
+        case "consent": ConsentView()
         default: EmptyState(icon: "questionmark.circle", title: "未知演示页面")
         }
     }
