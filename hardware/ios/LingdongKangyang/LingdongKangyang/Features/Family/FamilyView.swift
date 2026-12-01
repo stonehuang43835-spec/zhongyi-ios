@@ -44,6 +44,11 @@ struct FamilyView: View {
                     .foregroundStyle(Tokens.sub)
                     .fixedSize(horizontal: false, vertical: true)
                 if loading && family.isEmpty { LoadingBar() }
+                NavigationLink { JoinFamilyView() } label: {
+                    Text("有邀请码？加入家庭")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(Tokens.purple)
+                }
             }
         }
     }
