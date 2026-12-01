@@ -104,8 +104,8 @@ struct TongueView: View {
                 if let hints = result.str("syndrome_hints"), !hints.isEmpty {
                     row("证候提示", hints)
                 }
-                if let detail = observationText {
-                    Text("舌象所见：\(detail)")
+                if !observationText.isEmpty {
+                    Text("舌象所见：\(observationText)")
                         .font(.system(size: 14))
                         .foregroundStyle(Tokens.ink)
                         .fixedSize(horizontal: false, vertical: true)

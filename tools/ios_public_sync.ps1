@@ -1,27 +1,27 @@
-# 把主仓的 iOS 源码同步到公开 CI 仓库（zhongyi-ios）。
+# Sync iOS sources from the private main repo to the public CI repo (zhongyi-ios).
 #
-# 用法（在 D:\DSH\zhongyi 下）：
-#   powershell -File tools\ios_public_sync.ps1                  # 只同步+编译
-#   powershell -File tools\ios_public_sync.ps1 -Shots           # 同步+编译+截图
-#   powershell -File tools\ios_public_sync.ps1 -Shots -Message "自定义提交信息"
+# Usage (run from D:\DSH\zhongyi):
+#   powershell -File tools\ios_public_sync.ps1                 # sync + build only
+#   powershell -File tools\ios_public_sync.ps1 -Shots          # sync + build + screenshots
+#   powershell -File tools\ios_public_sync.ps1 -Shots -Message "custom message"
 #
-# 说明：公开仓库只放 hardware/ios 与 .github/workflows/ios.yml；
-#       本脚本用 worktree 操作，不会碰到主工作区（主仓根目录有 8GB 未跟踪文件，
-#       绝不能在根目录跑 git add -A）。
+# The public repo only carries hardware/ios and .github/workflows/ios.yml.
+# This script uses a throwaway worktree, so it never touches the main working tree
+# (the repo root holds ~8 GB of untracked files; never run `git add -A` there).
 
 param(
     [switch]$Shots,
     [string]$Message = ""
 )
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 $repo = Split-Path -Parent $PSScriptRoot
 $worktree = Join-Path (Split-Path -Parent $repo) '_ios_pub'
 $branch = 'public-ios'
 $remote = 'ios-public'
 
 if (-not $Message) {
-    $Message = if ($Shots) { 'ci: 同步 iOS 源码并截图 [shots]' } else { 'ci: 同步 iOS 源码' }
+    $Message = if ($Shots) { 'ci: sync iOS sources and capture screenshots [shots]' } else { 'ci: sync iOS sources' }
 } elseif ($Shots -and $Message -notmatch '\[shots\]') {
     $Message = "$Message [shots]"
 }
@@ -31,22 +31,29 @@ try {
     git worktree remove --force $worktree 2>$null | Out-Null
     if (Test-Path $worktree) { Remove-Item $worktree -Recurse -Force }
 
-    git worktree add $worktree $branch | Out-Null
+    git worktree add $worktree $branch 2>$null | Out-Null
     Push-Location $worktree
     try {
-        git checkout master -- hardware/ios .github/workflows/ios.yml
+        git checkout master -- hardware/ios .github/workflows/ios.yml 2>$null
         git add hardware/ios .github/workflows/ios.yml
         $diff = git status --porcelain
+        if (-not $diff -and $Shots) {
+            # A commit that touches no path is filtered out by the workflow path filter,
+            # so for a screenshot-only run we touch a marker in the iOS README.
+            Add-Content -Path 'hardware/ios/LingdongKangyang/README.md' -Value "<!-- shots $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') -->"
+            git add hardware/ios/LingdongKangyang/README.md
+            $diff = git status --porcelain
+        }
         if (-not $diff) {
-            Write-Host '没有变化，跳过推送。'
+            Write-Host 'No changes; nothing to push.'
         } else {
-            git -c user.name='ci-bot' -c user.email='ci-bot@users.noreply.github.com' commit -q -m $Message
-            git push $remote HEAD:main
-            Write-Host "已推送：$Message"
+            git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -q -m $Message
+            git push $remote HEAD:main 2>&1 | Select-Object -Last 1
+            Write-Host "Pushed: $Message"
         }
     } finally {
         Pop-Location
-        git worktree remove --force $worktree | Out-Null
+        git worktree remove --force $worktree 2>$null | Out-Null
     }
 } finally {
     Pop-Location
