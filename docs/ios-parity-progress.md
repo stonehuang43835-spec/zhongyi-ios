@@ -151,6 +151,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 我的页 | ✅ 我的咨询 / 全部服务 |
 | 编译 | `BUILD SUCCEEDED`（累计第 17 次绿） |
 
+## 第 16 轮
+
+| 模块 | 说明 |
+|---|---|
+| 加入家庭页 | ✅ `/invites/validate` + `/invites/{code}/redeem`，成功后刷新成员 |
+| 邀请有礼页 | ✅ `/referral/summary` + `/referral/invitees`，邀请码复制与战绩 |
+| 头像页 | ✅ PhotosPicker → multipart 上传 `/records/members/{id}/avatar`（字段名 file，与 Harmony 一致） |
+| 编译 | `BUILD SUCCEEDED`（累计第 18 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
