@@ -1,7 +1,5 @@
-# iOS 编译验收（macOS runner）
-#
-# 只做“能编译”：不签名、不打包、不上传，不需要 Apple 开发者账号。
-# 编译日志会推回仓库的 ci-logs 分支，便于在无法打开 Actions 页面时本地读取：
+﻿# iOS 缂栬瘧楠屾敹锛坢acOS runner锛?#
+# 鍙仛鈥滆兘缂栬瘧鈥濓細涓嶇鍚嶃€佷笉鎵撳寘銆佷笉涓婁紶锛屼笉闇€瑕?Apple 寮€鍙戣€呰处鍙枫€?# 缂栬瘧鏃ュ織浼氭帹鍥炰粨搴撶殑 ci-logs 鍒嗘敮锛屼究浜庡湪鏃犳硶鎵撳紑 Actions 椤甸潰鏃舵湰鍦拌鍙栵細
 #   git fetch github ci-logs:ci-logs && git show ci-logs:ci-logs/last-build.log
 
 name: ios
@@ -18,8 +16,7 @@ permissions:
 
 jobs:
   compile:
-    name: 编译 iOS 模拟器包（无签名）
-    runs-on: macos-14
+    name: 缂栬瘧 iOS 妯℃嫙鍣ㄥ寘锛堟棤绛惧悕锛?    runs-on: macos-latest
     timeout-minutes: 25
     steps:
       - name: Checkout
@@ -67,3 +64,4 @@ jobs:
           git add -f ci-logs/last-build.log
           git commit -m "ci log ${{ github.run_id }}" || echo "nothing to commit"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-logs
+
