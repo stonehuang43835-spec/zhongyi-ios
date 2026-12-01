@@ -309,6 +309,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 - iOS CI 仓：GitHub `zhongyi-ios`（公开，远端 `ios-public`），同步方式 = worktree 里 `git checkout master -- hardware/ios .github/workflows/ios.yml` 后提交推送；
 - 触发规则：push 只编译；提交信息含 `[shots]` 或手动 dispatch 才截图。
 
+## 第 31 轮
+
+| 模块 | 说明 |
+|---|---|
+| 舌象页 | ✅ 对照 Android 1.5.167 重构：`TONGUE OBSERVATION` eyebrow + 标题 + 长说明、照片区 + 状态行 + 大按钮、分析后新增「本次观察」（舌色/舌形/苔色/苔质/证候提示 + 舌象所见）、历史记录展示完整描述 |
+| 同步脚本 | ✅ 新增 `tools/ios_public_sync.ps1`：worktree 同步 iOS 源码到公开仓，`-Shots` 自动加 `[shots]`；无变更时会在 iOS README 打标记强制触发（空提交会被 path filter 滤掉） |
+| 编译失败与修复 | ⚠️ `observationText` 是非可选 `String`，却写成 `if let` → `BUILD FAILED`；改为 `if !isEmpty` 后 `BUILD SUCCEEDED` |
+| CI | 公开仓累计 5 次构建（4 绿 1 红已修），截图 13 张 |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
