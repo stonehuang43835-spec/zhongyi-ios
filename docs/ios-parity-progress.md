@@ -220,6 +220,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 
 > 现在每一页都有 CI 实拍证据，不再靠"我写了"来证明。
 
+## 第 23 轮
+
+| 模块 | 说明 |
+|---|---|
+| 本地化 | ✅ 扩到 **27 key × 10 语言**；首页（健康数据/AI 行动/常用/更新于）、档案（概览/查看健康状态/已实现/待接入）、问询（标题/输入框）已接入 |
+| 缺陷修复 | ✅ 问询页隐藏全局悬浮麦克风（原来压住输入框和发送键） |
+| 事故与恢复 | ⚠️ 用 PowerShell 配对数组批量替换时数组被展平，把 `ChatTabView.swift` 里所有 `T` 替换成 `e`；`git checkout` 恢复并重做，坑记入 AGENTS.md |
+| 编译 | `BUILD SUCCEEDED`（累计第 25 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
