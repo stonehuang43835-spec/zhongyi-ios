@@ -291,6 +291,24 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 验证口径 | 我的页重构与演示数据字段**未经编译验证**，不得写成已验证 |
 | 待用户决策 | 公开仓库 / 绑定付款方式 / 暂停验证（第 28 轮已提出，未回复） |
 
+## 第 30 轮（CI 迁移到公开仓库，恢复验证）
+
+| 事项 | 结果 |
+|---|---|
+| CI 恢复 | ✅ 新建公开仓库 `zhongyi-ios`（远端 `ios-public`），只含 `hardware/ios` + `ios.yml`，**不含** AGENTS.md/鸿蒙代码/内部运维信息 |
+| 首次构建 | ✅ `BUILD SUCCEEDED`（公开仓库 run 46604836300） |
+| 截图流水线 | ✅ 14 张（12 核心路由 + 2 Tab）；`[shots]` 提交触发，空提交不触发（path filter） |
+| 我的页 | ✅ 截图复核：`MY CARE SPACE`、账户 hero（王阿姨/手机号打码/会员 chip/编辑）、家庭卡、康养服务菜单与 Android 1.5.160 对齐 |
+| 历史档案页 | ✅ 截图复核：100 分、状态良好、摘要、两条建议、健康事件 18 条/检查报告 0 份/健康文档 0 份，与 Android 1.5.171 一致 |
+| 事故与恢复 | ⚠️ 中途 `git checkout --orphan` + `git rm -rf .` 删掉工作区跟踪文件、`git add -A` 卷入 8GB 未跟踪文件；已 `git checkout -f master` 恢复并核对关键文件，教训写入 AGENTS.md（坑 3） |
+| 编译 | 公开仓库连续 2 次绿 |
+
+### 当前 CI 拓扑
+
+- 源码主仓：GitHub `zhongyi`（私有）+ Gitee `origin`；
+- iOS CI 仓：GitHub `zhongyi-ios`（公开，远端 `ios-public`），同步方式 = worktree 里 `git checkout master -- hardware/ios .github/workflows/ios.yml` 后提交推送；
+- 触发规则：push 只编译；提交信息含 `[shots]` 或手动 dispatch 才截图。
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |

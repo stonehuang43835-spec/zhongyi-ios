@@ -12,7 +12,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（SwiftUI + XcodeGen）。
 | HomeFragment（今日） | `HomeTabView`（按 Android 1.5.147 重构） | ✅ | [02-home](ios-shots/02-home.png) |
 | ChatFragment（问询） | `ChatTabView` | ✅ | [tab-1](ios-shots/tab-1.png) |
 | CareFragment（档案） | `ArchiveTabView` | ✅ | [tab-2](ios-shots/tab-2.png) |
-| ProfileFragment（我的） | `ProfileTabView` | ✅ | [tab-3](ios-shots/tab-3.png) |
+| ProfileFragment（我的） | `ProfileTabView`（按 Android 1.5.160 重构） | ✅ | [05-profile](ios-shots/05-profile.png) |
 | LoginActivity | `LoginView` | ✅ | [00-login](ios-shots/01-login.png) |
 | RegisterActivity | `RegisterView` | ✅ | [route-register](ios-shots/route-register.png) |
 | OnboardingActivity | `OnboardingView` | ✅ | [route-onboarding](ios-shots/route-onboarding.png) |
@@ -21,7 +21,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（SwiftUI + XcodeGen）。
 | DailyGuidanceActivity | `DailyGuidanceView` | ✅ | [route-guide](ios-shots/route-guide.png) |
 | DailyReportActivity | `DailyReportView` | ✅ | [route-report](ios-shots/route-report.png) |
 | RecordsCenterActivity | `RecordsCenterView` | ✅ | [route-records](ios-shots/route-records.png) |
-| HealthArchiveActivity | `HealthArchiveView` | ✅ | [route-archive](ios-shots/route-archive.png) |
+| HealthArchiveActivity | `HealthArchiveView`（按 Android 1.5.171 重构） | ✅ | [route-archive](ios-shots/route-archive.png) |
 | TongueActivity | `TongueView` | ✅ | [route-tongue](ios-shots/route-tongue.png) |
 | GoalsTasksActivity | `GoalsTasksView` | ✅ | [route-goals](ios-shots/route-goals.png) |
 | DevicesActivity | `DevicesView` | ✅ | [route-device](ios-shots/route-device.png) |
