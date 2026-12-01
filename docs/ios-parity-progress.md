@@ -160,6 +160,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 头像页 | ✅ PhotosPicker → multipart 上传 `/records/members/{id}/avatar`（字段名 file，与 Harmony 一致） |
 | 编译 | `BUILD SUCCEEDED`（累计第 18 次绿） |
 
+## 第 17 轮
+
+| 模块 | 说明 |
+|---|---|
+| 专业会诊页 | ✅ `/clinical/escalations?limit=20` 列表 + 详情字段查看（新建会诊单未做，页面不提供假入口） |
+| 隐私政策 / 用户协议 | ✅ `LegalView` 摘要页（分节），页脚注明“正式文本以官网为准” |
+| 关于页 | ✅ 新增协议与「隐私与数据」入口 |
+| 编译 | `BUILD SUCCEEDED`（累计第 19 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
