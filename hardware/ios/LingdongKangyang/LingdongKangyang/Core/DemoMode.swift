@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// 演示模式：仅用于 CI 截图与本地预览（启动参数 `-demoSession`）。
 /// 只拦截接口返回，不改业务逻辑；正式包不传参数就不会进入。
@@ -186,6 +186,19 @@ enum DemoMode {
         }
         if path.contains("/invites/requests") {
             return ["items": [["id": "r1", "name": "张叔叔", "created_at": "2026-11-30T12:00:00Z"]]]
+        }
+        if path.contains("/records/families/demo-family") {
+            return [
+                "name": "我的家庭",
+                "members": [
+                    ["id": "demo-member", "name": "王阿姨", "role_label": "创建者", "is_creator": true, "relation": "本人", "gender": "女", "age": 68]
+                ],
+                "member_count": 1,
+                "member_limit": 20
+            ]
+        }
+        if path.contains("/records/families") {
+            return [["id": "demo-family", "name": "我的家庭"]]
         }
         if path.contains("/archive") {
             return [
