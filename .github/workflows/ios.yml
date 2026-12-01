@@ -72,10 +72,17 @@ jobs:
           APP="hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app"
           ls -d "$APP" || true
           xcrun simctl install "$DEVICE" "$APP" 2>&1 | tail -3
-          xcrun simctl launch "$DEVICE" com.lingdong.kangyang.voice.ios 2>&1 | tail -3
-          sleep 5
+          sleep 2
           mkdir -p shots
-          xcrun simctl io "$DEVICE" screenshot shots/01-launch.png 2>&1 | tail -2
+          xcrun simctl launch "$DEVICE" com.lingdong.kangyang.voice.ios 2>&1 | tail -2
+          sleep 4
+          xcrun simctl io "$DEVICE" screenshot shots/00-login.png 2>&1 | tail -2
+          for TAB in 0 1 2 3; do
+            xcrun simctl terminate "$DEVICE" com.lingdong.kangyang.voice.ios 2>/dev/null
+            xcrun simctl launch "$DEVICE" com.lingdong.kangyang.voice.ios -demoSession -demoTab "$TAB" 2>&1 | tail -1
+            sleep 5
+            xcrun simctl io "$DEVICE" screenshot "shots/tab-$TAB.png" 2>&1 | tail -1
+          done
           ls -la shots
 
       - name: Publish build log

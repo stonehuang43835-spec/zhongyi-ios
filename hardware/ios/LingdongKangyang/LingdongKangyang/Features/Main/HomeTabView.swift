@@ -49,7 +49,7 @@ struct MetricValue {
 
 struct MainTabView: View {
     @EnvironmentObject private var session: SessionStore
-    @State private var tab: Int = 0
+    @State private var tab: Int = DemoMode.initialTab
     @State private var showVoice = false
 
     var body: some View {

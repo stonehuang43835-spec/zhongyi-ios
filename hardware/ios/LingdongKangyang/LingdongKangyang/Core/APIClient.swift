@@ -27,6 +27,7 @@ struct APIClient {
         token: String? = nil,
         language: String = "zh-CN"
     ) async throws -> Any {
+        if let demo = DemoMode.payload(for: path) { return demo }
         let data = try await raw(path, method: method, body: body, token: token, language: language)
         guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw Failure.payload("响应不是 JSON 对象")

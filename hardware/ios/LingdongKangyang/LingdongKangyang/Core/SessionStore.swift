@@ -29,6 +29,11 @@ final class SessionStore: ObservableObject {
         memberId = defaults.string(forKey: Keys.memberId)
         familyId = defaults.string(forKey: Keys.familyId)
         language = defaults.string(forKey: Keys.language) ?? "zh-CN"
+        if DemoMode.isEnabled {
+            token = "demo"
+            memberId = DemoMode.memberId
+            familyId = DemoMode.familyId
+        }
     }
 
     func login(phone: String, password: String) async throws {
