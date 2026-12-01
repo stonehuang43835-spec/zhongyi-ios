@@ -88,6 +88,12 @@ struct ProfileTabView: View {
             VStack(spacing: 0) {
                 navRow("会员与额度", "crown", "套餐 / 次数", MembershipView())
                 Divider().background(Tokens.border)
+                navRow("语音记录", "waveform", "一句话上报", VoiceCommandView())
+                Divider().background(Tokens.border)
+                navRow("家庭", "person.2", "邀请 / 成员 / 审批", FamilyView())
+                Divider().background(Tokens.border)
+                navRow("预警", "bell", "风险与提醒", AlertsView())
+                Divider().background(Tokens.border)
                 navRow("智能穿戴", "applewatch", "连接戒指/手环后自动同步", DevicesView())
                 Divider().background(Tokens.border)
                 navRow("设备与数据", "externaldrive", "绑定、同步、能力矩阵", DevicesView())
