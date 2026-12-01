@@ -1,48 +1,44 @@
 import Foundation
 
-/// 后端统一响应信封：`Code/Message/Data`（兼容小写），见 docs/voice-realtime-protocol.md。
-struct APIEnvelope<T: Decodable>: Decodable {
-    let code: Int?
-    let message: String?
-    let data: T?
-
-    private enum CodingKeys: String, CodingKey {
-        case upperCode = "Code", upperMessage = "Message", upperData = "Data"
-        case lowerCode = "code", lowerMessage = "message", lowerData = "data"
-    }
-
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        code = try container.decodeIfPresent(Int.self, forKey: .upperCode)
-            ?? container.decodeIfPresent(Int.self, forKey: .lowerCode)
-        message = try container.decodeIfPresent(String.self, forKey: .upperMessage)
-            ?? container.decodeIfPresent(String.self, forKey: .lowerMessage)
-        data = try container.decodeIfPresent(T.self, forKey: .upperData)
-            ?? container.decodeIfPresent(T.self, forKey: .lowerData)
-    }
-}
-
-enum APIError: LocalizedError {
-    case transport(String)
-    case http(Int, String)
-    case envelope(String)
-    case decoding(String)
-
-    var errorDescription: String? {
-        switch self {
-        case .transport(let text): return "网络不可用：\(text)"
-        case .http(let code, let text): return "服务返回 \(code)：\(text.prefix(120))"
-        case .envelope(let text): return text
-        case .decoding(let text): return "数据格式异常：\(text.prefix(80))"
-        }
-    }
-}
-
-/// 与 Android/Harmony/Web 共用的后端入口，不新增 iOS 专属接口。
+/// 后端统一信封 `Code/Message/Data`（兼容小写）。
+/// 复杂页面按 Android 的口径处理：取 payload 后按字段取值，避免为 102 个接口写死 102 套 Codable。
 struct APIClient {
     static let baseURL = URL(string: "https://tend.ldityun.com")!
 
-    static func request(
+    enum Failure: LocalizedError {
+        case transport(String)
+        case http(Int, String)
+        case payload(String)
+
+        var errorDescription: String? {
+            switch self {
+            case .transport(let text): return "网络不可用：\(text)"
+            case .http(let code, let text): return "服务返回 \(code)：\(text.prefix(120))"
+            case .payload(let text): return text
+            }
+        }
+    }
+
+    /// 原始请求，返回信封里的 payload（Data/data）。
+    static func payload(
+        _ path: String,
+        method: String = "GET",
+        body: [String: Any]? = nil,
+        token: String? = nil,
+        language: String = "zh-CN"
+    ) async throws -> Any {
+        let data = try await raw(path, method: method, body: body, token: token, language: language)
+        guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw Failure.payload("响应不是 JSON 对象")
+        }
+        let message = (object["Message"] ?? object["message"]) as? String
+        if let payload = object["Data"] ?? object["data"], !(payload is NSNull) {
+            return payload
+        }
+        throw Failure.payload(message?.isEmpty == false ? message! : "服务未返回数据")
+    }
+
+    static func raw(
         _ path: String,
         method: String = "GET",
         body: [String: Any]? = nil,
@@ -50,7 +46,7 @@ struct APIClient {
         language: String = "zh-CN"
     ) async throws -> Data {
         guard let url = URL(string: path, relativeTo: baseURL)?.absoluteURL else {
-            throw APIError.transport("非法路径 \(path)")
+            throw Failure.transport("非法路径 \(path)")
         }
         var request = URLRequest(url: url)
         request.httpMethod = method
@@ -61,42 +57,50 @@ struct APIClient {
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }
         if let body {
-            request.httpBody = try JSONSerialization.data(withJSONObject: body)
+            request.httpBody = try? JSONSerialization.data(withJSONObject: body)
         }
         let (data, response) = try await URLSession.shared.data(for: request)
-        guard let http = response as? HTTPURLResponse else { throw APIError.transport("无响应") }
+        guard let http = response as? HTTPURLResponse else { throw Failure.transport("无响应") }
         guard (200..<300).contains(http.statusCode) else {
-            throw APIError.http(http.statusCode, String(data: data, encoding: .utf8) ?? "")
+            throw Failure.http(http.statusCode, String(data: data, encoding: .utf8) ?? "")
         }
         return data
     }
 
-    static func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
-        do {
-            let envelope = try JSONDecoder().decode(APIEnvelope<T>.self, from: data)
-            guard let value = envelope.data else {
-                throw APIError.envelope(envelope.message ?? "服务未返回数据")
-            }
-            return value
-        } catch let error as APIError {
-            throw error
-        } catch {
-            throw APIError.decoding(error.localizedDescription)
-        }
+    // MARK: - 快捷取值（与 Android JSONObject 用法一致）
+
+    static func dict(_ value: Any?) -> [String: Any] { value as? [String: Any] ?? [:] }
+    static func array(_ value: Any?) -> [Any] { value as? [Any] ?? [] }
+    static func string(_ value: Any?) -> String? {
+        if let text = value as? String, !text.isEmpty { return text }
+        if let number = value as? NSNumber { return number.stringValue }
+        return nil
+    }
+    static func double(_ value: Any?) -> Double? {
+        if let number = value as? NSNumber { return number.doubleValue }
+        if let text = value as? String { return Double(text) }
+        return nil
+    }
+    static func int(_ value: Any?) -> Int? {
+        if let number = value as? NSNumber { return number.intValue }
+        if let text = value as? String { return Int(text) }
+        return nil
+    }
+    static func bool(_ value: Any?) -> Bool? {
+        if let value = value as? Bool { return value }
+        if let number = value as? NSNumber { return number.boolValue }
+        return nil
     }
 }
 
-// MARK: - 本骨架用到的契约（字段与 Harmony Api.ets 一致）
-
-struct LoginResponse: Decodable {
-    let access_token: String
-    let refresh_token: String?
-    let user_id: String?
-}
-
-struct OnboardingStatus: Decodable {
-    let member_id: String?
-    let family_id: String?
-    let family_name: String?
-    let completed: Bool?
+extension [String: Any] {
+    func str(_ key: String) -> String? { APIClient.string(self[key]) }
+    func num(_ key: String) -> Double? { APIClient.double(self[key]) }
+    func integer(_ key: String) -> Int? { APIClient.int(self[key]) }
+    func flag(_ key: String) -> Bool { APIClient.bool(self[key]) ?? false }
+    func obj(_ key: String) -> [String: Any] { APIClient.dict(self[key]) }
+    func list(_ key: String) -> [Any] { APIClient.array(self[key]) }
+    func listOfDicts(_ key: String) -> [[String: Any]] {
+        APIClient.array(self[key]).compactMap { $0 as? [String: Any] }
+    }
 }

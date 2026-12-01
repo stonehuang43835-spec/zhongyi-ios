@@ -17,8 +17,8 @@ struct RootView: View {
     @EnvironmentObject private var session: SessionStore
 
     var body: some View {
-        if session.token?.isEmpty == false {
-            HomeView()
+        if session.isLoggedIn {
+            MainTabView()
         } else {
             LoginView()
         }

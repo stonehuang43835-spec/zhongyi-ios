@@ -1,84 +1,25 @@
 import SwiftUI
 
-struct HomeView: View {
+struct VoiceSheet: View {
     @EnvironmentObject private var session: SessionStore
     @StateObject private var voice = RealtimeVoiceClient()
-    @State private var showVoice = false
-
-    var body: some View {
-        NavigationStack {
-            ZStack {
-                Tokens.background.ignoresSafeArea()
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        HeroCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text("你好")
-                                    .font(.system(size: 13))
-                                    .foregroundStyle(Tokens.sub)
-                                Text("AI 康养师")
-                                    .font(.system(size: 26, weight: .bold))
-                                    .foregroundStyle(Tokens.ink)
-                                Text("问我今天怎么吃、怎么动、身体有没有要注意的。")
-                                    .font(.system(size: 14))
-                                    .foregroundStyle(Tokens.sub)
-                            }
-                        }
-
-                        PrimaryButton(title: "开始语音对话") {
-                            showVoice = true
-                        }
-
-                        HeroCard {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("健康数据")
-                                    .font(.system(size: 16, weight: .semibold))
-                                    .foregroundStyle(Tokens.ink)
-                                Text("本骨架仅接入登录与实时语音；指标卡、档案、设备同步按 docs/android-full-page-inventory.md 逐页补齐。")
-                                    .font(.system(size: 13))
-                                    .foregroundStyle(Tokens.sub)
-                            }
-                        }
-
-                        Button("退出登录") { session.logout() }
-                            .font(.system(size: 14))
-                            .foregroundStyle(Tokens.sub)
-                    }
-                    .padding(20)
-                }
-            }
-            .navigationTitle("今日")
-            .navigationBarTitleDisplayMode(.inline)
-        }
-        .sheet(isPresented: $showVoice) {
-            VoiceSheet(voice: voice,
-                       token: session.token ?? "",
-                       memberId: session.memberId ?? "")
-        }
-    }
-}
-
-struct VoiceSheet: View {
-    @ObservedObject var voice: RealtimeVoiceClient
-    let token: String
-    let memberId: String
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 18) {
             Text("语音对话")
                 .font(.system(size: 20, weight: .semibold))
                 .foregroundStyle(Tokens.ink)
-                .padding(.top, 24)
+                .padding(.top, 22)
 
             Spacer(minLength: 0)
 
             Circle()
                 .fill(stateColor.opacity(0.16))
-                .frame(width: 132, height: 132)
+                .frame(width: 128, height: 128)
                 .overlay(
                     Image(systemName: stateIcon)
-                        .font(.system(size: 46))
+                        .font(.system(size: 44))
                         .foregroundStyle(stateColor)
                 )
 
@@ -128,13 +69,12 @@ struct VoiceSheet: View {
             }
             .font(.system(size: 16, weight: .medium))
             .padding(.horizontal, 20)
-            .padding(.bottom, 28)
+            .padding(.bottom, 26)
         }
         .background(Tokens.background.ignoresSafeArea())
         .task {
-            if voice.state == .idle {
-                voice.start(token: token, memberId: memberId)
-            }
+            guard voice.state == .idle else { return }
+            voice.start(token: session.token ?? "", memberId: session.memberId ?? "", language: session.language)
         }
         .onDisappear { voice.stop() }
     }
