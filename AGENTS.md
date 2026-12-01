@@ -640,4 +640,10 @@ Set-Location hardware\harmonyos\LingdongKangyang
   ```
 - 坑：**不要用 PowerShell `Get-Content -Raw` + `Set-Content -Encoding UTF8` 改含中文的 workflow**（PS5.1 按 ANSI 读会把中文写坏、吞换行，YAML 失效导致 job 根本不启动）。改 YAML/Swift/ArkTS 一律用文件编辑工具。
 - 坑 2：**不要用 PowerShell 的 `@( @('a','b') )` 配对数组做批量替换**——单元素数组会被展平成字符串，循环里 `$p[0]` 只拿到首字符，实际把文件里所有 `T` 替换成 `e`（ChatTabView 被整篇写坏一次，只能 `git checkout` 恢复）。批改用编辑工具，或至少传 2 个以上的配对。
+- 坑 3：**不要在仓库根目录跑 `git add -A` / `git rm -rf .` 或 `git checkout --orphan`**——根目录有 8GB 未跟踪文件（`.toolchain`、`_scratch`），一次 `add -A` 会把它们卷进索引并卡死；`rm -rf .` 会删掉工作区里已跟踪的文件。需要"干净分支"时用 `git worktree` + 只 checkout 指定路径。
+- 2026-12-01：私有仓库 macOS 配额耗尽（约 30 次构建），GitHub 不再启动 job。改为**独立公开仓库**跑 iOS CI：
+  - 公开仓库：`git@github-ios:stonehuang43835-spec/zhongyi-ios.git`（远端名 `ios-public`），只含 `hardware/ios` + `.github/workflows/ios.yml`；
+  - 专用密钥：`~/.ssh/id_ed25519_ios`，`~/.ssh/config` 里 `Host github-ios`；
+  - CI 分支：`main`（源码）、`ci-logs`（日志）、`ci-start`（启动标记）、`ci-shots`（截图）；
+  - 同步方式：把 `hardware/ios` 变更从 `master` 提交到 `public-ios` 分支后用 worktree 推 `ios-public`；**主私有仓库不再跑 iOS Actions**。
 - 现状：iOS 骨架（登录/首页占位/实时语音 Sheet）编译通过；全页面 parity 尚未开始。
