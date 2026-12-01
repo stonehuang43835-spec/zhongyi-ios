@@ -70,6 +70,7 @@ struct MainTabView: View {
                 if prompt != nil { tab = 1 }
             }
 
+            if tab != 1 {
             Button {
                 showVoice = true
             } label: {
@@ -84,6 +85,7 @@ struct MainTabView: View {
             .frame(maxWidth: .infinity, alignment: .trailing)
             .padding(.trailing, 20)
             .padding(.bottom, 78)
+            }
         }
         .sheet(isPresented: $showVoice) { VoiceSheet() }
         .fullScreenCover(item: $demoRoute) { route in

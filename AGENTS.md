@@ -557,7 +557,7 @@ D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
 
 ## 语音代码更新与 C16 测试账号（2026-11-30 17:50，必读）
 
-- 最新 Android 1.5.319/353 仅 adb 安装（华为 CET-AL00），未发布；1.5.319 修复 YC（玉成）界面已连接仍显示未连接：主动查询 `YCBTClient.connectState()`、连接后取消自动扫描、后台 RingAutoSync 失败不再误断 YC、扫描只展示内置 SDK 识别设备；真机页面显示“已连接：YC121 71F2（玉成 SDK）”。新设备历史读取返回 code=-4，提示“暂无历史数据，请佩戴并记录后再读”。发布门禁 GATE PASS、lint 通过，本地清单 1.5.319/353（APK SHA256 `FF63E155…E30EC1`）待 DEPLOY_PASS 上传。
+- 最新 Android 1.5.338/372 仅 adb 安装（华为 CET-AL00），未发布；YC 全指标核查详见 `docs/yc-metric-audit-2026-12-01.md`：SDK AAR SHA256 `34FE7E09…1C2D`（4.0.5）、设备 YC121 71F2、原始 type 1284 睡眠 null / 1286 心率 62 / 1288 血压 96/67 / 1289 SpO2 97/体温36.4/step86 / 1331压力 -4；换设备已清旧 C16 口径，`RingSyncManager` 拒绝设备 MAC 不一致上报，YC 扫描不再误走 Veepoo，自动弹框仅在无真实绑定设备时触发，解析用 sportEndTime/sleep endTime，调试 probe 关闭。后端 active-device 汇总过滤已改未部署；睡眠/HRV/压力当前无有效数据，不得声称已验证。
 - 1.5.311/345 的语音唤醒后台对话/AEC/503 容错 + 数据时段预取/同步强制刷新；1.5.305/339 的 WebRTC/barge-in/partial ASR 保留。
 - 后端 `/voice/realtime` 有 `answer_task` 取消与 partial ASR（每 1.5s、最多 2 次/句）；LiveKit Agent 收到 barge_in 丢弃旧 TTS 并转发 interrupt；**均未部署**，生产旧链路不生效。
 - 真实 token 级 ASR/TTS 未完成：腾讯 `SentenceRecognition`/TTS 是整句/文件 API；只能做 partial + 按句 TTS，不得写成 token 级流式。代码另有可选分句级 TTS 分块 `VOICE_TTS_CHUNK_MODE=clause`（默认 sentence，未部署）。SFT/DPO/124 真实生成评测仍阻塞。
@@ -639,4 +639,5 @@ Set-Location hardware\harmonyos\LingdongKangyang
   git show FETCH_HEAD:ci-logs/last-build.log | Select-String 'error:|BUILD SUCCEEDED|BUILD FAILED'
   ```
 - 坑：**不要用 PowerShell `Get-Content -Raw` + `Set-Content -Encoding UTF8` 改含中文的 workflow**（PS5.1 按 ANSI 读会把中文写坏、吞换行，YAML 失效导致 job 根本不启动）。改 YAML/Swift/ArkTS 一律用文件编辑工具。
+- 坑 2：**不要用 PowerShell 的 `@( @('a','b') )` 配对数组做批量替换**——单元素数组会被展平成字符串，循环里 `$p[0]` 只拿到首字符，实际把文件里所有 `T` 替换成 `e`（ChatTabView 被整篇写坏一次，只能 `git checkout` 恢复）。批改用编辑工具，或至少传 2 个以上的配对。
 - 现状：iOS 骨架（登录/首页占位/实时语音 Sheet）编译通过；全页面 parity 尚未开始。
