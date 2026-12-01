@@ -67,7 +67,7 @@ jobs:
             build 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
       - name: Boot simulator and capture screenshots
-        if: always()
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
         run: |
           set +e
           DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
