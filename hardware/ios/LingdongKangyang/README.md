@@ -6,11 +6,25 @@
 
 | 模块 | 内容 |
 |---|---|
-| `Core/APIClient.swift` | 统一信封 `Code/Message/Data` 解析、Bearer、`Accept-Language` |
-| `Core/SessionStore.swift` | 登录 `/api/v1/users/login`、取建档状态 `/api/v1/onboarding/status`（拿 `member_id`） |
-| `Core/RealtimeVoiceClient.swift` | `/api/v1/voice/realtime`：16k PCM 上行、事件解析、mp3 播放队列、本地 RMS 打断、`interrupt` |
-| `DesignSystem/Tokens.swift` | `care_*` 色板 + HeroCard/PrimaryButton |
-| `Features/LoginView.swift` / `Features/HomeView.swift` | 登录、首页入口、语音对话 Sheet |
+| `Core/APIClient.swift` | 统一信封 `Code/Message/Data`、字段取值助手（`str/num/int/obj/list`）、Bearer、`Accept-Language` |
+| `Core/HealthAPI.swift` | P0 端点：建档状态、问候、档案、概览、AI 概览、档案归档、趋势、画像、今日准则、今日提醒、日报、体检、文档、时间线、舌象历史、穿戴 summary/metrics/daily、目标、任务、设备、会员 |
+| `Core/SessionStore.swift` | 登录 `/api/v1/users/login`、建档状态取 `member_id`、账号语言 |
+| `Core/RealtimeVoiceClient.swift` | `/api/v1/voice/realtime`：16k PCM 上行、事件解析、mp3 播放队列、本地 RMS 打断 |
+| `DesignSystem/` | `care_*` tokens + HeroCard/PrimaryButton/SectionTitle/Chip/MetricTile/GhostButton/InputField/LoadingBar/EmptyState/Banner/IconCircle |
+| `Features/Main/` | 四 Tab 外壳（今日/问询/档案/我的）+ 中央语音按钮；今日页接 morning/daily-guidance/wearable summary |
+| `Features/Voice/` | 语音对话 Sheet |
+| `Features/LoginView.swift` | 登录页 |
+
+### 覆盖进度
+
+| 优先级 | 页面数 | 已实现 |
+|---|---|---|
+| P0 | 12 | 登录、今日（部分） |
+| P1 | 18 | 0 |
+| P2 | 6 | 0 |
+| 其他（询价/档案/我的/设备/会员…） | 约 14 | 0（占位页） |
+
+编译状态：`BUILD SUCCEEDED`（GitHub Actions，macOS 26.7 / Xcode 26.6，免签名模拟器构建）。运行时未验证（无模拟器/真机）。
 
 协议契约见 [docs/voice-realtime-protocol.md](../../docs/voice-realtime-protocol.md)；页面与功能范围见 [docs/ios-full-page-spec.md](../../docs/ios-full-page-spec.md)。
 
