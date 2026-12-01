@@ -239,6 +239,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 修复 | ✅ 语音页「说完了」按钮文字颜色（默认蓝 → care_ink） |
 | 编译 | `BUILD SUCCEEDED`（累计第 26 次绿） |
 
+## 第 25 轮
+
+| 模块 | 说明 |
+|---|---|
+| 视觉巡检 | ✅ 抽查注册、会员、语音页截图，发现并修复英文状态字段直接回显（`active`/`open`） |
+| 状态本地化 | ✅ `MembershipText.status`（生效中/已过期/待生效/已取消）、会诊 `待处理/处理中/已结束` |
+| 按钮配色 | ✅ 语音页「说完了」默认蓝 → care_ink |
+| 编译 | `BUILD SUCCEEDED`（累计第 27 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
