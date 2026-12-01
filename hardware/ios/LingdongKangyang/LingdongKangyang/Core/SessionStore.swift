@@ -17,7 +17,7 @@ final class SessionStore: ObservableObject {
         static let familyId = "session.family_id"
     }
 
-    private nonisolated init() {
+    private init() {
         token = defaults.string(forKey: Keys.token)
         memberId = defaults.string(forKey: Keys.memberId)
         familyId = defaults.string(forKey: Keys.familyId)
