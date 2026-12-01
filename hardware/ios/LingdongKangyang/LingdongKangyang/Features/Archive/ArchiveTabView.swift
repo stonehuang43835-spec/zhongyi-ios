@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct ArchiveTabView: View {
     @EnvironmentObject private var session: SessionStore
@@ -8,19 +8,19 @@ struct ArchiveTabView: View {
     @State private var loading = false
     @State private var errorText: String?
 
-    private let sections: [(String, String, String)] = [
-        ("完整档案", "archivebox", "日/周/月/年归档"),
-        ("基本信息", "person.text.rectangle", "年龄/性别/身高体重/紧急联系人"),
-        ("今日上报", "square.and.pencil", "三餐、症状、用药、活动"),
-        ("人物画像", "wand.and.stars", "AI 画像与偏好"),
-        ("目标任务", "target", "健康目标与随访任务"),
-        ("检验趋势", "chart.xyaxis.line", "历次指标对比与复查计划"),
-        ("设备与数据", "externaldrive", "穿戴设备、同步与能力"),
-        ("舌象记录", "camera.macro", "舌象拍摄与历史"),
-        ("体检记录", "list.bullet.rectangle", "体检与检查报告"),
-        ("健康文档", "folder", "处方、病历、疫苗等"),
-        ("时间线", "clock.arrow.circlepath", "档案变更与就诊事件"),
-        ("待确认", "checkmark.seal", "AI 从对话中提取的档案更新")
+    private let sections: [(title: String, icon: String, subtitle: String, done: Bool)] = [
+        ("完整档案", "archivebox", "日/周/月/年归档", true),
+        ("基本信息", "person.text.rectangle", "年龄/性别/身高体重/紧急联系人", true),
+        ("今日上报", "square.and.pencil", "三餐、症状、用药、活动", false),
+        ("人物画像", "wand.and.stars", "AI 画像与偏好", false),
+        ("目标任务", "target", "健康目标与随访任务", true),
+        ("检验趋势", "chart.xyaxis.line", "历次指标对比与复查计划", false),
+        ("设备与数据", "externaldrive", "穿戴设备、同步与能力", true),
+        ("舌象记录", "camera.macro", "舌象拍摄与历史", true),
+        ("体检记录", "list.bullet.rectangle", "体检与检查报告", true),
+        ("健康文档", "folder", "处方、病历、疫苗等", true),
+        ("时间线", "clock.arrow.circlepath", "档案变更与就诊事件", true),
+        ("待确认", "checkmark.seal", "AI 从对话中提取的档案更新", false)
     ]
 
     var body: some View {
@@ -38,6 +38,7 @@ struct ArchiveTabView: View {
                             .foregroundStyle(Tokens.sub)
                     }
                     .padding(16)
+                    .padding(.bottom, 96)
                 }
                 .refreshable { await reload(force: true) }
             }
@@ -125,9 +126,9 @@ struct ArchiveTabView: View {
                                 .font(.system(size: 15))
                                 .foregroundStyle(Tokens.ink)
                             Spacer()
-                            Text("待接入")
+                            Text(item.3 ? "已实现" : "待接入")
                                 .font(.system(size: 11))
-                                .foregroundStyle(Tokens.sub)
+                                .foregroundStyle(item.3 ? Tokens.green : Tokens.sub)
                             Image(systemName: "chevron.right")
                                 .font(.system(size: 11))
                                 .foregroundStyle(Tokens.sub.opacity(0.6))
@@ -218,3 +219,4 @@ struct ArchiveSectionView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
+

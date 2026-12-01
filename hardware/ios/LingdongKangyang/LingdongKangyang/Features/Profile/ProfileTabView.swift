@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct ProfileTabView: View {
     @EnvironmentObject private var session: SessionStore
@@ -32,6 +32,7 @@ struct ProfileTabView: View {
                             .padding(.vertical, 12)
                     }
                     .padding(16)
+                    .padding(.bottom, 96)
                 }
             }
             .navigationTitle("我的")
@@ -217,3 +218,4 @@ struct ProfileTabView: View {
         }
     }
 }
+
