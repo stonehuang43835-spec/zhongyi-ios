@@ -1,70 +1,89 @@
-﻿# iOS 涓?Android 瀵归綈杩涘害锛?026-12-01 璧凤紝鎸夎疆娆¤拷鍔狅級
+# iOS 与 Android 对齐进度（2026-12-01 起，按轮次追加）
 
-Android 鍩哄噯锛?7 Activity + 4 Fragment銆?1,916 琛屻€?02 涓?`/api/v1` 绔偣銆?iOS 宸ョ▼锛歚hardware/ios/LingdongKangyang`锛圶codeGen + SwiftUI锛宨OS 16+锛夈€?缂栬瘧楠岃瘉锛欸itHub Actions `macos-latest`锛坢acOS 26.7 / Xcode 26.6锛屽厤绛惧悕妯℃嫙鍣ㄦ瀯寤猴級锛屾棩蹇楄 `ci-logs` 鍒嗘敮銆?
-## 绗?1 杞紙2026-12-01锛?
-宸插畬鎴愶細
+Android 基准：57 Activity + 4 Fragment、51,916 行、102 个 `/api/v1` 端点。
+iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）。
+编译验证：GitHub Actions `macos-latest`（macOS 26.7 / Xcode 26.6，免签名模拟器构建），日志在 `ci-logs` 分支。
 
-| 妯″潡 | 璇存槑 |
+## 第 1 轮
+
+| 模块 | 说明 |
 |---|---|
-| Core/APIClient | 缁熶竴淇″皝 `Code/Message/Data` + 瀛楁鍙栧€煎姪鎵?|
-| Core/HealthAPI | P0 绔偣锛氬缓妗ｃ€侀棶鍊欍€佹。妗堛€佸仴搴锋瑙?AI銆佸綊妗ｃ€佽秼鍔裤€佺敾鍍忋€佷粖鏃ュ噯鍒欍€佷粖鏃ユ彁閱掋€佹棩鎶ャ€佷綋妫€銆佹枃妗ｃ€佹椂闂寸嚎銆佽垖璞″巻鍙层€佺┛鎴?summary/metrics/daily銆佺洰鏍囥€佷换鍔°€佽澶囥€佷細鍛?|
-| Core/SessionStore | 鐧诲綍銆乣member_id`銆佽处鍙疯瑷€ |
-| Core/ChatService | `POST /api/v1/voice/turn/text-stream` SSE 閫愬彞娴佸紡锛堜笌 Android 鍚屽绾︼級 |
-| Core/RealtimeVoiceClient | `/api/v1/voice/realtime`锛?6k PCM銆佷簨浠躲€乵p3 闃熷垪銆丷MS 鎵撴柇 |
-| DesignSystem | care_* tokens + 12 缁勪欢 |
-| 鐧诲綍椤?| 鉁?瀹屾垚 |
-| 浠婃棩椤?| 馃煛 闂€?/ AI 浠婃棩琛屽姩 / 10 椤瑰仴搴锋暟鎹?/ 涓嬫媺鍒锋柊 / 鍏嶈矗澹版槑锛涚己蹇嵎鍏ュ彛璺宠浆涓庢椂娈靛噯鍒欎簩绾ч〉 |
-| 闂椤?| 鉁?榛樿闂銆佹皵娉°€丼SE 娴佸紡銆?02 棰濆害鎻愮ず銆佽闊冲叆鍙?|
-| 鎴戠殑椤?| 馃煛 浼氬憳棰濆害銆佽瑷€鍒囨崲锛?0 绉嶏級銆侀暱杈堟ā寮忓紑鍏炽€侀€€鍑猴紱鑿滃崟椤瑰皻鏈帴閫氫簩绾ч〉 |
-| 妗ｆ椤?| 鉀?鍗犱綅 |
-| 璇煶瀵硅瘽 Sheet | 鉁?|
+| Core/APIClient | 统一信封 `Code/Message/Data` + 字段取值助手 |
+| Core/HealthAPI | P0 端点：建档、问候、档案、健康概览/AI、归档、趋势、画像、今日准则、今日提醒、日报、体检、文档、时间线、舌象历史、穿戴 summary/metrics/daily、目标、任务、设备、会员 |
+| Core/SessionStore | 登录、`member_id`、账号语言 |
+| Core/ChatService | `POST /api/v1/voice/turn/text-stream` SSE 逐句流式（与 Android 同契约） |
+| Core/RealtimeVoiceClient | `/api/v1/voice/realtime`：16k PCM、事件、mp3 队列、RMS 打断 |
+| DesignSystem | care_* tokens + 12 组件 |
+| 登录页 | ✅ |
+| 今日页 | 🟡 问候 / AI 今日行动 / 10 项健康数据 / 下拉刷新 / 免责 |
+| 问询页 | ✅ 默认问题、气泡、SSE 流式、402 提示、语音入口 |
+| 我的页 | 🟡 会员额度、10 种语言、长辈模式开关、退出 |
+| 语音对话 Sheet | ✅ |
 
-## 绗?2 杞紙2026-12-01锛?
-宸插畬鎴愶細
+## 第 2 轮
 
-| 妯″潡 | 璇存槑 |
+| 模块 | 说明 |
 |---|---|
-| 妗ｆ椤碉紙CareFragment锛?| 馃煛 鎴愬憳 hero銆佸仴搴锋瑙堝崱锛堣瘎鍒?椋庨櫓灏侀《/璇存槑锛夈€?1 涓垎鏍忓叆鍙ｏ紙鐐硅繘鍘绘槸銆屽緟鎺ュ叆銆嶅崰浣嶏級銆佷笅鎷夊埛鏂?|
-| 鍋ュ悍鐘舵€侀〉 | 鉁?璇勫垎鐜€侀闄╁皝椤?鏁版嵁瀹屾暣搴?chip銆佺淮搴﹀垪琛ㄣ€佸缓璁€丄I 瑙ｈ锛堟噿鍔犺浇 `/health-overview/ai`锛夈€佸厤璐?|
-| 缂栬瘧 | `BUILD SUCCEEDED`锛堢 2 娆¤繛缁豢锛?|
+| 档案页 | 🟡 成员 hero、健康概览（评分/风险封顶）、11 个分栏入口、下拉刷新 |
+| 健康状态页 | ✅ 评分环、风险封顶/数据完整度、维度、建议、AI 解读、免责 |
 
-## 绗?3 杞紙2026-12-01锛?
-宸插畬鎴愶細
+## 第 3 轮
 
-| 妯″潡 | 璇存槑 |
+| 模块 | 说明 |
 |---|---|
-| 鎸囨爣璇︽儏椤?`MetricDetailView` | 鉁?10 涓寚鏍囥€佹棩/鍛?鏈堝垏鎹€乣Path` 鑷粯鎶樼嚎鍥俱€佹渶鏂板€?鏇存柊鏃堕棿銆佸钩鍧?鏈€楂?鏈€浣庛€丄I 杩介棶锛堣烦闂椤佃嚜鍔ㄥ彂閫侊級 |
-| 浠婃棩鏂规椤?`DailyGuidanceView` | 鉁?headline + 鍒嗗潡锛堜粖澶╁厛鍋氫粈涔?涓夐/娲诲姩/灏戠/鍏虫敞/澶嶆煡锛? 鍏嶈矗 |
-| 浠婃棩椤佃烦杞?| 鉁?鎸囨爣鍗?鈫?鎸囨爣璇︽儏锛汚I 鍗?鈫?浠婃棩鏂规 |
-| 璺ㄩ〉鑱斿姩 | 鉁?`SessionStore.pendingChatPrompt` + Tab 鑷姩鍒囨崲 + 闂椤垫秷璐瑰悗娓呯┖ |
-| 缂栬瘧 | `BUILD SUCCEEDED`锛堢疮璁＄ 5 娆＄豢锛?|
+| 指标详情页 | ✅ 10 指标、日/周/月、自绘折线图、统计、AI 追问 |
+| 今日方案页 | ✅ headline + 分块建议 + 免责 |
+| 跨页联动 | ✅ `pendingChatPrompt` + Tab 切换 + 问询页消费后清空 |
 
-## 瑕嗙洊鐭╅樀锛堝鐓?docs/android-full-page-inventory.md锛?
-| P0 椤甸潰 | iOS 鐘舵€?|
+## 第 4 轮
+
+| 模块 | 说明 |
 |---|---|
-| MainActivity锛? Tab 瀹瑰櫒锛?| 鉁?|
-| HomeFragment锛堜粖鏃ワ級 | 馃煛 |
-| ChatFragment锛堥棶璇級 | 鉁?|
-| CareFragment锛堟。妗堬級 | 馃煛 |
-| ProfileFragment锛堟垜鐨勶級 | 馃煛 |
-| HealthStatusActivity | 鉁?|
-| MetricDetailActivity锛?0 鎸囨爣锛?| 鉀?|
-| ExtraMetricDetailActivity | 鉀?|
-| RecordsCenterActivity | 鉀?|
-| HealthArchiveActivity | 鉀?|
-| DailyGuidanceActivity | 鉀?|
-| DailyReportActivity | 鉀?|
-| TongueActivity | 鉀?|
-| GoalsTasksActivity | 鉀?|
-| DevicesActivity / DeviceCapabilitiesActivity | 鉀?|
-| YuchengRingActivity锛堢┛鎴?BLE锛?| 鉀?|
-| Membership / TokenCenter | 鉀?|
-| 鍒嗕韩鍗?| 鉀?|
-| VoiceActivity | 馃煛锛堝疄鏃惰闊冲凡閫氾紝鎸囦护涓婃姤鏈帴锛?|
-| Login / Register / Onboarding | 馃煛锛堜粎鐧诲綍锛?|
-| 瀹跺涵閭€璇?/ 鍔犲叆 / 瀹℃壒 | 鉀?|
-| 棰勮 / 鍚庡彴鐩戞祴 / 鐭ユ儏鍚屾剰 | 鉀?|
+| 日报页 | ✅ `/records/members/{id}/daily-reports/today`，空态/字段渲染 |
+| 目标与任务页 | ✅ 目标列表 + 任务完成/跳过 |
+| 设备与数据页 | ✅ 设备列表、状态、MAC 打码、服务端同步 |
+| 档案分栏路由 | ✅ 目标任务/设备已接真页面，其余仍为明确占位 |
+| 今日页入口 | ✅ 今日日报 / 目标 / 设备 |
 
-## 鏈獙璇侀」锛堜笉寰楀啓鎴愬凡瀹屾垚锛?
-- 杩愯鏃舵湭楠岃瘉锛氭病鏈?iOS 妯℃嫙鍣?鐪熸満浜や簰锛屽彧鏈夌紪璇戣瘉鎹€?- 椤甸潰甯冨眬涓€鑷存€ф湭鍋氭埅鍥炬瘮瀵癸紙璁″垝缁?CI 鍔犳ā鎷熷櫒鎴浘姝ラ锛夈€?- 绌挎埓 BLE锛圴eepoo iOS SDK 鏈嬁鍒帮級銆佷細鍛?IAP銆佹帹閫併€佸璇█璧勬簮鏂囦欢鍧囨湭寮€濮嬨€?
+## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
+| P0 页面 | iOS 状态 |
+|---|---|
+| MainActivity（4 Tab 容器） | ✅ |
+| HomeFragment（今日） | 🟡 |
+| ChatFragment（问询） | ✅ |
+| CareFragment（档案） | 🟡 |
+| ProfileFragment（我的） | 🟡 |
+| HealthStatusActivity | ✅ |
+| MetricDetailActivity（10 指标） | ✅ |
+| ExtraMetricDetailActivity | ⛔ |
+| RecordsCenterActivity | ⛔ |
+| HealthArchiveActivity | ⛔ |
+| DailyGuidanceActivity | ✅ |
+| DailyReportActivity | ✅ |
+| TongueActivity | ⛔ |
+| GoalsTasksActivity | ✅ |
+| DevicesActivity / DeviceCapabilitiesActivity | 🟡（列表+同步；能力矩阵未做） |
+| YuchengRingActivity（穿戴 BLE） | ⛔ |
+| Membership / TokenCenter | 🟡（状态展示；购买未做） |
+| 分享卡 | ⛔ |
+| VoiceActivity | 🟡（实时语音已通；指令上报未接） |
+| Login / Register / Onboarding | 🟡（仅登录） |
+| 家庭邀请 / 加入 / 审批 | ⛔ |
+| 预警 / 后台监测 / 知情同意 | ⛔ |
+
+## 统计
+
+| 项 | 值 |
+|---|---|
+| P0 实现度 | 约 9 / 12 |
+| 全量页面 | 约 10 / 50 |
+| 端点封装 | 23 |
+| 连续编译绿 | 6 次 |
+
+## 未验证项（不得写成已完成）
+
+- **运行时未验证**：没有 iOS 模拟器/真机交互，只有编译证据。
+- **布局一致性未做截图比对**：计划给 CI 加模拟器截图步骤。
+- 穿戴 BLE（Veepoo iOS SDK 未拿到）、会员 IAP、推送、多语言资源文件均未开始。
+- 复杂接口的返回结构按 Android 字段名推测，未对生产接口逐字段核对。
