@@ -1,4 +1,4 @@
-import PhotosUI
+﻿import PhotosUI
 import SwiftUI
 
 /// 对照 Android `android-tongue-analysis-fixed-1.5.167.png`：
@@ -33,7 +33,7 @@ struct TongueView: View {
             }
             .refreshable { await loadHistory() }
         }
-        .navigationTitle("舌象观察")
+        .navigationTitle(L10n.t("tongue.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await loadHistory() }
         .onChange(of: pickerItem) { item in

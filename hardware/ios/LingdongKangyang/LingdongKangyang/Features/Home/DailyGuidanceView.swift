@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct DailyGuidanceView: View {
     @EnvironmentObject private var session: SessionStore
@@ -46,7 +46,7 @@ struct DailyGuidanceView: View {
                 .padding(16)
             }
         }
-        .navigationTitle("今日方案")
+        .navigationTitle(L10n.t("guidance.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
     }

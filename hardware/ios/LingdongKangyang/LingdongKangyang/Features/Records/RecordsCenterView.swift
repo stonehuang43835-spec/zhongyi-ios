@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct RecordsCenterView: View {
     @EnvironmentObject private var session: SessionStore
@@ -47,7 +47,7 @@ struct RecordsCenterView: View {
                 .refreshable { await load() }
             }
         }
-        .navigationTitle("记录中心")
+        .navigationTitle(L10n.t("records.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
     }
