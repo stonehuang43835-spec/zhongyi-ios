@@ -98,6 +98,8 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow("康养教练", "stethoscope", "在线指导", CoachesView())
                 Divider().background(Tokens.border)
+                navRow("临床工具", "cross.case", "分诊 / 用药 / 量表", ClinicalToolsView())
+                Divider().background(Tokens.border)
                 navRow("历史问询", "clock.arrow.circlepath", "过往对话", ConversationHistoryView())
                 Divider().background(Tokens.border)
                 navRow("智能穿戴", "applewatch", "连接戒指/手环后自动同步", DevicesView())
