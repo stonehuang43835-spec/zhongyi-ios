@@ -169,7 +169,18 @@ enum DemoMode {
             return ["items": [["id": "r1", "name": "张叔叔", "created_at": "2026-11-30T12:00:00Z"]]]
         }
         if path.contains("/archive") {
-            return ["score": 78, "score_label": "良好", "summary": "本周睡眠略短，活动量达标。", "advice": "保持作息，按计划复查。"]
+            return [
+                "score": 100,
+                "score_label": "状态良好",
+                "summary": "平均睡眠约 5.5 小时；步数 89 步；心率 59 bpm；健康事件 18 条。",
+                "suggestions": [
+                    "睡眠不足：今晚优先补足 7 小时，睡前减少屏幕和咖啡因",
+                    "活动量偏少：每天增加 20–30 分钟快走或八段锦"
+                ],
+                "health_events": 18,
+                "checkup_count": 0,
+                "document_count": 0
+            ]
         }
         return [:]
     }

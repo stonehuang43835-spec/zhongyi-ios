@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -202,7 +202,7 @@ struct HomeTabView: View {
                             .foregroundStyle(Tokens.sub)
                     }
                     .padding(16)
-                    .padding(.bottom, 96)
+                    .padding(.bottom, 120)
                 }
                 .refreshable { await reload(force: true) }
             }
