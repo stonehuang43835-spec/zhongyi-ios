@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// 演示模式：仅用于 CI 截图与本地预览（启动参数 `-demoSession`）。
 /// 只拦截接口返回，不改业务逻辑；正式包不传参数就不会进入。
@@ -162,7 +162,7 @@ enum DemoMode {
         if path.contains("/clinical/escalations") {
             return ["items": [["id": "e1", "title": "血压持续偏高", "status": "open", "created_at": "2026-11-29T09:00:00Z"]]]
         }
-        if path.contains("/records/members/") {
+        if path.contains("/records/members/") && !path.contains("/archive") {
             return ["name": "王阿姨", "role_label": "创建者", "member": ["name": "王阿姨", "age": 68]]
         }
         if path.contains("/invites/requests") {
