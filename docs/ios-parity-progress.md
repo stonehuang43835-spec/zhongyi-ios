@@ -1,4 +1,4 @@
-# iOS 与 Android 对齐进度（2026-12-01 起，按轮次追加）
+﻿# iOS 与 Android 对齐进度（2026-12-01 起，按轮次追加）
 
 Android 基准：57 Activity + 4 Fragment、51,916 行、102 个 `/api/v1` 端点。
 iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）。
@@ -336,6 +336,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 编译 | `BUILD SUCCEEDED`（公开仓第 7 次构建） |
 | 遗留 | 演示数据里家庭成员列表为空（截图显示"暂无成员"），需补 demo 成员数据后复核 |
 
+## 第 34 轮
+
+| 模块 | 说明 |
+|---|---|
+| 家庭页成员行 | ✅ 对齐 Android：首字头像、姓名 + 「默认」紫色 chip、副标题「本人 · 68 岁」、右侧箭头、标题右侧「成员 1 / 20」 |
+| 演示数据 | ✅ 补 `/records/families`（列表）与 `/records/families/demo-family`（含成员）分支，截图不再显示「暂无成员」 |
+| 编译 | `BUILD SUCCEEDED`（公开仓第 8 次构建，7 绿 1 红已修） |
+| 截图复核 | ✅ [route-family](ios-shots/route-family.png) 与 Android `app-native-records.png` 逐块对应 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
