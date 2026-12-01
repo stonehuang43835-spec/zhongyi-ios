@@ -141,6 +141,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 我的页 | ✅ 「关于」改为真页面 |
 | 编译 | `BUILD SUCCEEDED`（累计第 16 次绿） |
 
+## 第 15 轮
+
+| 模块 | 说明 |
+|---|---|
+| 咨询会话页 | ✅ `/coach-consultations` 列表 + 详情消息 + 继续追问 `/{id}/messages` |
+| 全部服务页 | ✅ 健康/服务/设置三组 19 个入口，全部导航到已实现页面 |
+| 健康状态壳 | ✅ `HealthStatusLoaderView`：从入口进入先拉概览再渲染 |
+| 我的页 | ✅ 我的咨询 / 全部服务 |
+| 编译 | `BUILD SUCCEEDED`（累计第 17 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
