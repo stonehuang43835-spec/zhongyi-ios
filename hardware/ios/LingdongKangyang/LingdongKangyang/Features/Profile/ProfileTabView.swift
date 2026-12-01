@@ -1,0 +1,173 @@
+import SwiftUI
+
+struct ProfileTabView: View {
+    @EnvironmentObject private var session: SessionStore
+
+    @State private var membership: [String: Any] = [:]
+    @State private var loading = false
+    @State private var errorText: String?
+    @State private var showLanguage = false
+    @State private var elderMode = false
+
+    private let languages: [(String, String)] = [
+        ("zh-CN", "简体中文"), ("en", "English"), ("th", "ไทย"), ("vi", "Tiếng Việt"),
+        ("id", "Bahasa Indonesia"), ("ms", "Bahasa Melayu"), ("fil", "Filipino"),
+        ("km", "ខ្មែរ"), ("lo", "ລາວ"), ("my", "မြန်မာ")
+    ]
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                Tokens.background.ignoresSafeArea()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        accountCard
+                        membershipCard
+                        menuCard
+                        if let errorText { Banner(text: errorText) }
+                        Button("退出登录") { session.logout() }
+                            .font(.system(size: 15))
+                            .foregroundStyle(Tokens.hermes)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                    }
+                    .padding(16)
+                }
+            }
+            .navigationTitle("我的")
+            .navigationBarTitleDisplayMode(.inline)
+            .task { await loadMembership() }
+            .sheet(isPresented: $showLanguage) {
+                languageSheet
+            }
+        }
+    }
+
+    private var accountCard: some View {
+        HeroCard {
+            HStack(spacing: 12) {
+                IconCircle(systemName: "person.fill", tint: Tokens.purple, size: 52)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(session.memberId ?? "未登录")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Text("与安卓、鸿蒙共用同一账号与档案")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                }
+                Spacer()
+            }
+        }
+    }
+
+    private var membershipCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "会员与额度", action: "查看") {}
+                if loading && membership.isEmpty {
+                    LoadingBar()
+                } else if membership.isEmpty {
+                    Text("暂未获取到会员信息")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Tokens.sub)
+                } else {
+                    ForEach(membershipRows, id: \.0) { row in
+                        HStack {
+                            Text(row.0).font(.system(size: 13)).foregroundStyle(Tokens.sub)
+                            Spacer()
+                            Text(row.1).font(.system(size: 14, weight: .medium)).foregroundStyle(Tokens.ink)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private var menuCard: some View {
+        HeroCard {
+            VStack(spacing: 0) {
+                menuRow("智能穿戴", "applewatch", "连接戒指/手环后自动同步")
+                Divider().background(Tokens.border)
+                menuRow("设备与数据", "externaldrive", "绑定、同步、能力矩阵")
+                Divider().background(Tokens.border)
+                menuRow("健康档案", "doc.text", "与安卓同一份数据")
+                Divider().background(Tokens.border)
+                Button { showLanguage = true } label: {
+                    rowContent("语言", "globe", currentLanguageName)
+                }
+                Divider().background(Tokens.border)
+                Button { elderMode.toggle() } label: {
+                    rowContent("长辈模式", "textformat.size.larger", elderMode ? "已开启" : "关闭")
+                }
+                Divider().background(Tokens.border)
+                menuRow("关于", "info.circle", "版本 1.0.0（iOS）")
+            }
+        }
+    }
+
+    private func menuRow(_ title: String, _ icon: String, _ trailing: String) -> some View {
+        rowContent(title, icon, trailing)
+    }
+
+    private func rowContent(_ title: String, _ icon: String, _ trailing: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: icon)
+                .font(.system(size: 15))
+                .foregroundStyle(Tokens.purple)
+                .frame(width: 24)
+            Text(title).font(.system(size: 15)).foregroundStyle(Tokens.ink)
+            Spacer()
+            Text(trailing).font(.system(size: 12)).foregroundStyle(Tokens.sub)
+            Image(systemName: "chevron.right").font(.system(size: 11)).foregroundStyle(Tokens.sub.opacity(0.6))
+        }
+        .padding(.vertical, 12)
+    }
+
+    private var languageSheet: some View {
+        NavigationStack {
+            List(languages, id: \.0) { item in
+                Button {
+                    session.setLanguage(item.0)
+                    showLanguage = false
+                } label: {
+                    HStack {
+                        Text(item.1).foregroundStyle(Tokens.ink)
+                        Spacer()
+                        if session.language == item.0 {
+                            Image(systemName: "checkmark").foregroundStyle(Tokens.purple)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("语言")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    private var currentLanguageName: String {
+        languages.first(where: { $0.0 == session.language })?.1 ?? "简体中文"
+    }
+
+    private var membershipRows: [(String, String)] {
+        var rows: [(String, String)] = []
+        if let plan = membership.str("plan_name") ?? membership.str("plan") { rows.append(("套餐", plan)) }
+        if let status = membership.str("status") { rows.append(("状态", status)) }
+        if let expire = membership.str("expires_at") { rows.append(("到期", String(expire.prefix(10)))) }
+        if let balance = membership.integer("token_balance") ?? membership.integer("remaining_tokens") {
+            rows.append(("剩余次数", "\(balance)"))
+        }
+        return rows
+    }
+
+    @MainActor
+    private func loadMembership() async {
+        guard session.isLoggedIn else { return }
+        loading = true
+        defer { loading = false }
+        do {
+            membership = try await session.api.membershipStatus()
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+}
