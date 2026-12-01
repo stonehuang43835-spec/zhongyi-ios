@@ -169,6 +169,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 关于页 | ✅ 新增协议与「隐私与数据」入口 |
 | 编译 | `BUILD SUCCEEDED`（累计第 19 次绿） |
 
+## 第 18 轮
+
+| 模块 | 说明 |
+|---|---|
+| CI 截图 | ✅ 流水线启动 iPhone 模拟器 → 安装 → 启动 App → `simctl screenshot` → 推到 `ci-shots` 分支 |
+| 运行证据 | ✅ 首张真实截图：[01-login.png](ios-shots/01-login.png)（登录页布局/配色/禁用态正常） |
+| 编译 | `BUILD SUCCEEDED`（累计第 20 次绿） |
+
+> 这意味着从本轮起，**每个提交都会自动产出运行截图**，"布局是否正常"第一次有了可核对的证据。
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
