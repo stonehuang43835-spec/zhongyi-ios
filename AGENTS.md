@@ -627,3 +627,16 @@ Set-Location hardware\harmonyos\LingdongKangyang
 - **未被任何页面 import 的 `.ets` 不会被编译**：新文件必须先接入调用点，构建通过才代表类型检查通过（已用故意报错验证过）。
 - ArkUI 里 `build()` 调用的视图方法必须带 `@Builder`；改文件时别把上一行的 `@Builder` 挤给新插入的方法（踩过一次）。
 - 本机只验证“编译通过”，没有鸿蒙真机/镜像 → 运行时仍属未验证，不得写成已验收。
+
+## iOS 云编译闭环（2026-12-01 打通，必读）
+
+- 仓库：GitHub `git@github.com:stonehuang43835-spec/zhongyi.git`（remote 名 `github`），Gitee 为 `origin`（国内网络恢复后再推）。
+- 流水线：`.github/workflows/ios.yml`，`runs-on: macos-latest`。
+- **`macos-14` 已于 2026-11-02 退役**，用它会 2 秒内被取消（“configuration not supported”），必须用 `macos-latest`（实测 macOS 26.7 / Xcode 26.6）。
+- **看不到 Actions 页面时如何拿结果**：流水线把日志回推到 `ci-logs` 分支、启动标记推 `ci-start` 分支，本地直接读：
+  ```powershell
+  git fetch github ci-logs
+  git show FETCH_HEAD:ci-logs/last-build.log | Select-String 'error:|BUILD SUCCEEDED|BUILD FAILED'
+  ```
+- 坑：**不要用 PowerShell `Get-Content -Raw` + `Set-Content -Encoding UTF8` 改含中文的 workflow**（PS5.1 按 ANSI 读会把中文写坏、吞换行，YAML 失效导致 job 根本不启动）。改 YAML/Swift/ArkTS 一律用文件编辑工具。
+- 现状：iOS 骨架（登录/首页占位/实时语音 Sheet）编译通过；全页面 parity 尚未开始。
