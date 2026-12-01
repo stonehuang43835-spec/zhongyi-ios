@@ -76,6 +76,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 我的页 | ✅ 新增 分享成果卡 入口 |
 | 编译 | `BUILD SUCCEEDED`（累计第 9 次绿） |
 
+## 第 8 轮
+
+| 模块 | 说明 |
+|---|---|
+| 注册页 | ✅ `/users/register`（昵称/手机号/密码/角色 patient）→ 注册成功自动登录 |
+| 康养教练页 | ✅ `/coaches` 列表（姓名/职称/专长） |
+| 历史问询页 | ✅ `/conversations/me` 列表 + `/conversations/messages` 消息气泡 |
+| 入口 | ✅ 登录页「去注册」；我的页「康养教练」「历史问询」 |
+| 编译 | `BUILD SUCCEEDED`（累计第 10 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
