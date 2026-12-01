@@ -1,5 +1,5 @@
 # 最小探针：判断是“账号/Actions 不可用”还是“macOS runner 不可用”。
-# 成功时会在 ci-probe 分支留下 probe.txt，可本地 `git fetch github ci-probe` 查看。
+# 成功时会在 ci-probe / ci-probe-macos 分支留下文件，可本地 `git fetch github ci-probe` 查看。
 
 name: probe
 
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 jobs:
-  probe:
+  probe-linux:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -34,3 +34,31 @@ jobs:
           git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com add probe.txt
           git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -q -m "probe"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-probe
+
+  probe-macos:
+    runs-on: macos-14
+    timeout-minutes: 10
+    steps:
+      - name: Echo environment
+        run: |
+          echo "runner=$RUNNER_OS/$RUNNER_ARCH"
+          sw_vers
+          xcodebuild -version
+
+      - name: Publish probe result
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q probe-macos-repo
+          cd probe-macos-repo
+          git checkout -q -b ci-probe-macos
+          {
+            echo "macos probe at $(date -u +%FT%TZ)"
+            echo "status=${{ job.status }}"
+            sw_vers 2>&1 || true
+            xcodebuild -version 2>&1 || true
+          } > probe.txt
+          git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com add probe.txt
+          git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -q -m "probe macos"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-probe-macos
