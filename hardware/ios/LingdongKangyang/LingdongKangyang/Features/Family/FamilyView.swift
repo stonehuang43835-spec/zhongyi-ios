@@ -105,7 +105,13 @@ struct FamilyView: View {
     private var membersCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "家庭成员")
+                HStack {
+                    SectionTitle(title: "家庭成员")
+                    Spacer()
+                    Text("成员 \(members.count) / 20")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                }
                 if members.isEmpty {
                     Text(loading ? "加载中…" : "暂无成员")
                         .font(.system(size: 13))
@@ -113,22 +119,52 @@ struct FamilyView: View {
                 } else {
                     ForEach(Array(members.enumerated()), id: \.offset) { _, member in
                         HStack(spacing: 10) {
-                            IconCircle(systemName: "person.fill", tint: Tokens.purple, size: 36)
+                            Text(String((member.str("name") ?? "家").prefix(1)))
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(Tokens.purple)
+                                .frame(width: 36, height: 36)
+                                .background(Tokens.purpleSoft.opacity(0.6))
+                                .clipShape(Circle())
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(member.str("name") ?? "家庭成员")
-                                    .font(.system(size: 15, weight: .medium))
-                                    .foregroundStyle(Tokens.ink)
-                                Text(member.str("role_label") ?? (member.flag("is_creator") ? "创建者" : "家庭成员"))
+                                HStack(spacing: 6) {
+                                    Text(member.str("name") ?? "家庭成员")
+                                        .font(.system(size: 15, weight: .medium))
+                                        .foregroundStyle(Tokens.ink)
+                                    if member.flag("is_creator") {
+                                        Text("默认")
+                                            .font(.system(size: 10, weight: .medium))
+                                            .foregroundStyle(.white)
+                                            .padding(.horizontal, 6)
+                                            .padding(.vertical, 2)
+                                            .background(Tokens.purple)
+                                            .clipShape(Capsule())
+                                    }
+                                }
+                                Text(memberDetail(member))
                                     .font(.system(size: 12))
                                     .foregroundStyle(Tokens.sub)
                             }
                             Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.sub.opacity(0.6))
                         }
                         .padding(.vertical, 3)
                     }
                 }
             }
         }
+    }
+
+    private func memberDetail(_ member: [String: Any]) -> String {
+        let relation = member.str("relation") ?? member.str("role_label") ?? "家庭成员"
+        if let age = member.integer("age") {
+            return "\(relation) · \(age) 岁"
+        }
+        if let gender = member.str("gender") {
+            return "\(relation) · \(gender)"
+        }
+        return relation
     }
 
     private var pendingCard: some View {
