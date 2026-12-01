@@ -40,6 +40,31 @@ enum MetricKey: String, CaseIterable {
         default: return ""
         }
     }
+
+    var icon: String {
+        switch self {
+        case .heartRate: return "heart.fill"
+        case .bloodPressure: return "heart.text.square.fill"
+        case .spo2: return "drop.fill"
+        case .hrv: return "waveform.path.ecg"
+        case .temperature: return "thermometer"
+        case .stress: return "bolt.fill"
+        case .sleep: return "moon.zzz.fill"
+        case .steps: return "figure.walk"
+        case .activeEnergy: return "flame.fill"
+        case .distance: return "location.fill"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .heartRate, .bloodPressure: return Tokens.hermes
+        case .spo2: return Tokens.purple
+        case .hrv, .sleep: return Tokens.purple
+        case .temperature, .stress: return Tokens.hermes
+        default: return Tokens.green
+        }
+    }
 }
 
 struct MetricValue {
@@ -60,10 +85,14 @@ struct MainTabView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             TabView(selection: $tab) {
-                HomeTabView().tabItem { Label(L10n.t("tab.today", session.language), systemImage: "house.fill") }.tag(0)
-                ChatTabView().tabItem { Label(L10n.t("tab.chat", session.language), systemImage: "bubble.left.fill") }.tag(1)
-                ArchiveTabView().tabItem { Label(L10n.t("tab.archive", session.language), systemImage: "doc.text.fill") }.tag(2)
-                ProfileTabView().tabItem { Label(L10n.t("tab.profile", session.language), systemImage: "person.fill") }.tag(3)
+                HomeTabView(tab: $tab) { showVoice = true }
+                    .tabItem { Label(L10n.t("tab.today", session.language), systemImage: "house.fill") }.tag(0)
+                ChatTabView()
+                    .tabItem { Label(L10n.t("tab.chat", session.language), systemImage: "bubble.left.fill") }.tag(1)
+                ArchiveTabView()
+                    .tabItem { Label(L10n.t("tab.archive", session.language), systemImage: "doc.text.fill") }.tag(2)
+                ProfileTabView()
+                    .tabItem { Label(L10n.t("tab.profile", session.language), systemImage: "person.fill") }.tag(3)
             }
             .tint(Tokens.purple)
             .onChange(of: session.pendingChatPrompt) { prompt in
@@ -71,20 +100,20 @@ struct MainTabView: View {
             }
 
             if tab != 1 {
-            Button {
-                showVoice = true
-            } label: {
-                Image(systemName: "mic.fill")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 52, height: 52)
-                    .background(Tokens.purple)
-                    .clipShape(Circle())
-                    .shadow(color: Tokens.purple.opacity(0.35), radius: 10, y: 5)
-            }
-            .frame(maxWidth: .infinity, alignment: .trailing)
-            .padding(.trailing, 20)
-            .padding(.bottom, 78)
+                Button {
+                    showVoice = true
+                } label: {
+                    Image(systemName: "mic.fill")
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 52, height: 52)
+                        .background(Tokens.purple)
+                        .clipShape(Circle())
+                        .shadow(color: Tokens.purple.opacity(0.35), radius: 10, y: 5)
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .padding(.trailing, 20)
+                .padding(.bottom, 78)
             }
         }
         .sheet(isPresented: $showVoice) { VoiceSheet() }
@@ -140,32 +169,35 @@ struct MainTabView: View {
     }
 }
 
+/// 首页结构对齐 Android 1.5.147：顶部问候 → 今日康养准则 hero → 四宫格快捷入口 → 健康数据（两列带图标）→ AI 今日行动。
 struct HomeTabView: View {
+    @Binding var tab: Int
+    var onVoice: () -> Void
     @EnvironmentObject private var session: SessionStore
 
     @State private var morning: [String: Any] = [:]
     @State private var guidance: [String: Any] = [:]
     @State private var metrics: [MetricKey: MetricValue] = [:]
+    @State private var memberName = ""
     @State private var loading = false
     @State private var failure: String?
     @State private var updatedAt = ""
 
-    private let columns = [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())]
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Tokens.background.ignoresSafeArea()
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        greetingCard
+                    VStack(alignment: .leading, spacing: 14) {
+                        header
+                        guidanceHero
+                        quickEntries
                         metricsCard
                         aiCard
-                        quickActions
-                        if let failure {
-                            Banner(text: failure, tone: Tokens.hermes)
-                        }
-                        Text("健康数据来自可穿戴设备与上传记录，血压/血氧/HRV 为光电估算，仅作趋势参考，临床测量优先。")
+                        if let failure { Banner(text: failure) }
+                        Text("健康数据来自可穿戴设备与上传记录；血压/血氧/HRV 为光电估算，仅作趋势参考，临床测量优先。")
                             .font(.system(size: 11))
                             .foregroundStyle(Tokens.sub)
                     }
@@ -174,44 +206,168 @@ struct HomeTabView: View {
                 }
                 .refreshable { await reload(force: true) }
             }
-            .navigationTitle("今日")
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             .task { await reload(force: false) }
         }
     }
 
-    private var greetingCard: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: 8) {
+    // MARK: - 顶部问候
+
+    private var header: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Text(String(memberName.prefix(1)).isEmpty ? "我" : String(memberName.prefix(1)))
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(Tokens.purple)
+                .frame(width: 46, height: 46)
+                .background(Tokens.purpleSoft.opacity(0.6))
+                .clipShape(Circle())
+
+            VStack(alignment: .leading, spacing: 3) {
                 Text(greeting)
-                    .font(.system(size: 24, weight: .bold))
+                    .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(Tokens.ink)
+                    .lineLimit(1)
                 Text(subtitle)
-                    .font(.system(size: 14))
+                    .font(.system(size: 12))
                     .foregroundStyle(Tokens.sub)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(2)
+            }
+            Spacer()
+            NavigationLink { AlertsView() } label: {
+                Image(systemName: "bell")
+                    .font(.system(size: 16))
+                    .foregroundStyle(Tokens.ink)
+                    .frame(width: 40, height: 40)
+                    .background(Tokens.card)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Tokens.border, lineWidth: 1))
+            }
+            NavigationLink { ServiceHubView() } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 16))
+                    .foregroundStyle(Tokens.ink)
+                    .frame(width: 40, height: 40)
+                    .background(Tokens.card)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Tokens.border, lineWidth: 1))
             }
         }
     }
 
+    // MARK: - 今日康养准则
+
+    private var guidanceHero: some View {
+        NavigationLink { DailyGuidanceView() } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Text("\(Self.todayLabel()) · 每日康养")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.purple)
+                    Spacer()
+                    Image(systemName: "leaf.fill")
+                        .font(.system(size: 18))
+                        .foregroundStyle(.white.opacity(0.9))
+                        .frame(width: 34, height: 34)
+                        .background(Tokens.purple)
+                        .clipShape(Circle())
+                }
+                Text(guidance.str("headline") ?? "今日康养准则")
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(Tokens.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(heroSubtitle)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Tokens.sub)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("查看完整准则")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .background(Tokens.purple)
+                    .clipShape(Capsule())
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                LinearGradient(colors: [Tokens.purpleSoft.opacity(0.55), Color.white],
+                               startPoint: .topLeading, endPoint: .bottomTrailing)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - 快捷入口
+
+    private var quickEntries: some View {
+        HStack(spacing: 10) {
+            Button(action: onVoice) {
+                quickCard("语音问询", "mic.fill", Tokens.purple)
+            }
+            .buttonStyle(.plain)
+            Button { tab = 2 } label: {
+                quickCard("健康档案", "doc.text.fill", Tokens.green)
+            }
+            .buttonStyle(.plain)
+            NavigationLink { AlertsView() } label: {
+                quickCard("今日提醒", "bell.fill", Tokens.hermes)
+            }
+            .buttonStyle(.plain)
+            NavigationLink { FamilyView() } label: {
+                quickCard("家庭", "person.2.fill", Tokens.purple)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func quickCard(_ title: String, _ icon: String, _ tint: Color) -> some View {
+        VStack(spacing: 8) {
+            Image(systemName: icon)
+                .font(.system(size: 17))
+                .foregroundStyle(tint)
+                .frame(width: 40, height: 40)
+                .background(tint.opacity(0.12))
+                .clipShape(Circle())
+            Text(title)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(Tokens.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .background(Tokens.card)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+    }
+
+    // MARK: - 健康数据
+
     private var metricsCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: L10n.t("home.metrics", session.language), action: updatedAt.isEmpty ? nil : updatedAt)
+                HStack {
+                    Text(L10n.t("home.metrics", session.language))
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Spacer()
+                    Text(updatedAt.isEmpty ? "等待同步" : updatedAt)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                }
                 if loading && metrics.isEmpty {
                     LoadingBar()
                 } else {
-                    LazyVGrid(columns: columns, spacing: 16) {
+                    LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(MetricKey.allCases, id: \.self) { key in
                             NavigationLink {
                                 MetricDetailView(metric: key)
                             } label: {
-                                MetricTile(
-                                    label: key.title,
-                                    value: metrics[key]?.text ?? "--",
-                                    unit: metrics[key]?.text == "--" ? "" : key.unit,
-                                    tone: key == .bloodPressure ? Tokens.ink : Tokens.ink
-                                )
+                                metricTile(key)
                             }
                             .buttonStyle(.plain)
                         }
@@ -221,11 +377,41 @@ struct HomeTabView: View {
         }
     }
 
+    private func metricTile(_ key: MetricKey) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: key.icon)
+                .font(.system(size: 15))
+                .foregroundStyle(key.tint)
+                .frame(width: 34, height: 34)
+                .background(key.tint.opacity(0.12))
+                .clipShape(Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                Text(key.title)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                HStack(alignment: .firstTextBaseline, spacing: 2) {
+                    Text(metrics[key]?.text ?? "--")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Text(key.unit)
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.sub)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(10)
+        .background(Tokens.background)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    // MARK: - AI 今日行动
+
     private var aiCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: L10n.t("home.actions", session.language))
-                Text(guidance.str("headline") ?? "结合昨夜数据与今日安排，正在生成……")
+                Text(adviceHeadline)
                     .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(Tokens.ink)
                     .fixedSize(horizontal: false, vertical: true)
@@ -238,53 +424,45 @@ struct HomeTabView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                NavigationLink {
-                    DailyGuidanceView()
-                } label: {
-                    HStack {
-                        Text("查看今日方案")
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundStyle(Tokens.purple)
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Tokens.purple.opacity(0.7))
-                    }
-                }
-            }
-        }
-    }
-
-    private var quickActions: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: L10n.t("home.quick", session.language))
                 HStack(spacing: 10) {
-                    NavigationLink { DailyReportView() } label: { quickItem("今日日报", "doc.plaintext") }.buttonStyle(.plain)
-                    NavigationLink { GoalsTasksView() } label: { quickItem("目标", "target") }.buttonStyle(.plain)
-                    NavigationLink { DevicesView() } label: { quickItem("设备", "externaldrive") }.buttonStyle(.plain)
+                    NavigationLink { DailyReportView() } label: { pill("今日日报") }.buttonStyle(.plain)
+                    NavigationLink { GoalsTasksView() } label: { pill("目标与任务") }.buttonStyle(.plain)
+                    NavigationLink { DevicesView() } label: { pill("设备") }.buttonStyle(.plain)
                 }
             }
         }
     }
 
-    private func quickItem(_ title: String, _ icon: String) -> some View {
-        VStack(spacing: 6) {
-            IconCircle(systemName: icon)
-            Text(title).font(.system(size: 12)).foregroundStyle(Tokens.ink)
-        }
-        .frame(maxWidth: .infinity)
+    private func pill(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(Tokens.purple)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 7)
+            .background(Tokens.purpleSoft.opacity(0.5))
+            .clipShape(Capsule())
     }
+
+    // MARK: - 文案
 
     private var greeting: String {
-        if let text = morning.str("greeting"), !text.isEmpty { return text }
-        return "你好"
+        let base = morning.str("greeting") ?? "你好"
+        let name = memberName.isEmpty ? "" : "，\(memberName)"
+        return name.isEmpty || base.contains(memberName) ? base : base + name
     }
 
     private var subtitle: String {
         let parts = [morning.str("sleep_label"), morning.str("advice")].compactMap { $0 }.filter { !$0.isEmpty }
         if parts.isEmpty { return "AI 康养师 · 结合昨夜数据安排今天" }
         return parts.joined(separator: " · ")
+    }
+
+    private var heroSubtitle: String {
+        guidance.str("advice") ?? "结合档案、近 3 日记录与昨夜睡眠生成"
+    }
+
+    private var adviceHeadline: String {
+        guidance.str("headline") ?? "结合昨夜数据与今日安排，正在生成……"
     }
 
     private var adviceLines: [String] {
@@ -294,11 +472,19 @@ struct HomeTabView: View {
                 lines.append(contentsOf: list.compactMap { APIClient.string($0) })
             }
         }
-        if lines.isEmpty, let text = guidance.str("advice") {
-            lines = text.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
+        if lines.isEmpty, let text = guidance.str("meals") {
+            lines.append(text)
         }
-        return Array(lines.prefix(3))
+        return Array(lines.prefix(2))
     }
+
+    private static func todayLabel() -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "M/d/yy"
+        return formatter.string(from: Date())
+    }
+
+    // MARK: - 数据
 
     @MainActor
     private func reload(force: Bool) async {
@@ -311,9 +497,12 @@ struct HomeTabView: View {
             async let morningData = api.morning()
             async let guidanceData = api.dailyGuidance(memberId: memberId, refresh: force)
             async let summaryData = api.wearableSummary(memberId: memberId, days: 1)
+            async let dossierData = api.dossier(memberId: memberId)
             morning = try await morningData
             guidance = try await guidanceData
             metrics = Self.parseMetrics(try await summaryData)
+            let dossier = try await dossierData
+            memberName = dossier.str("name") ?? dossier.obj("member").str("name") ?? ""
             updatedAt = Self.timestamp(session.language)
         } catch {
             failure = error.localizedDescription
@@ -347,4 +536,3 @@ struct HomeTabView: View {
         return "\(L10n.t("home.updated", language)) \(formatter.string(from: Date()))"
     }
 }
-
