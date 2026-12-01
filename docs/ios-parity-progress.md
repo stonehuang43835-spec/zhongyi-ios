@@ -209,6 +209,17 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 对齐矩阵 | ✅ 新增 [ios-parity-matrix.md](ios-parity-matrix.md)：40 行逐页对照 Android，含状态与截图链接 |
 | 编译 | `BUILD SUCCEEDED`（累计第 23 次绿） |
 
+## 第 22 轮
+
+| 模块 | 说明 |
+|---|---|
+| 截图覆盖 | ✅ 演示路由扩到 27 个页面，CI 一次产出 **33 张截图**（4 Tab + 登录 + 28 二级页），全部归档到 [docs/ios-shots](ios-shots/) |
+| 对齐矩阵 | ✅ 更新为 38 个 ✅ 页面（含截图链接），5 个 🟡、4 个外部依赖 ⛔、2 个 ➖ |
+| 本地化 | ✅ 扩到 19 条 × 10 语言，档案/我的/问询标题已接入 |
+| 编译 | `BUILD SUCCEEDED`（累计第 24 次绿） |
+
+> 现在每一页都有 CI 实拍证据，不再靠"我写了"来证明。
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
