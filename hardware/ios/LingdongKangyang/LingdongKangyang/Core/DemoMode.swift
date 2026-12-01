@@ -127,14 +127,25 @@ enum DemoMode {
         if path == "/api/v1/devices" || path.contains("/devices?") {
             return ["items": [["id": "demo-device", "display_name": "IZ18 智能戒指", "profile_id": "veepoo_iz18", "status": "active", "external_id": "EA:53:FE:52:50:28"]]]
         }
-        if path.contains("/membership/status") {
-            return ["plan_name": "个人会员", "status": "active", "expires_at": "2027-11-30", "token_balance": 280, "member_name": "王阿姨", "phone": "13800001234"]
-        }
         if path.contains("/membership/plans") {
-            return ["plans": [
-                ["name": "体验包", "price": 10, "points": 20],
-                ["name": "标准包", "price": 50, "points": 130]
-            ]]
+            return [
+                "items": [
+                    ["name": "个人会员 · 99 元/年", "audience": "personal", "price": 99, "period": "year", "tokens": 148, "ai_cost_budget": 69.3],
+                    ["name": "家庭会员 · 199 元/年", "audience": "family", "price": 199, "period": "year", "tokens": 398, "ai_cost_budget": 139.3]
+                ]
+            ]
+        }
+        if path.contains("/membership/status") {
+            return [
+                "plan_name": "个人会员", "status": "active", "expires_at": "2027-11-30",
+                "days_left": 365, "plan_price": 99, "ai_cost_budget": 69.3,
+                "token_balance": 280, "member_name": "王阿姨", "phone": "13800001234",
+                "quotas": [
+                    "ai_chat": ["used": 0, "remaining": 148, "total": 148],
+                    "ai_report": ["used": 0, "remaining": 39, "total": 39],
+                    "ai_analysis": ["used": 1, "remaining": 49, "total": 50]
+                ]
+            ]
         }
         if path.contains("/tongue/history") {
             return ["items": [

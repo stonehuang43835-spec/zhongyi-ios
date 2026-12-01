@@ -108,4 +108,8 @@ struct HealthAPI {
     func membershipStatus() async throws -> [String: Any] {
         APIClient.dict(try await get("/api/v1/membership/status"))
     }
+
+    func membershipPlans() async throws -> [String: Any] {
+        APIClient.dict(try await get("/api/v1/membership/plans"))
+    }
 }
