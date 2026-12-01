@@ -190,7 +190,10 @@ struct MetricDetailView: View {
         return filtered.compactMap { item in
             guard let value = item.num("value") ?? item.num("value_num") else { return nil }
             let raw = item.str("measured_at") ?? item.str("at") ?? item.str("recorded_at") ?? ""
-            let label = raw.count >= 16 ? String(raw[raw.index(raw.startIndex, offsetBy: 5)..<raw.index(raw.startIndex, offsetBy: 16)]) : raw
+            let sliced = raw.count >= 16
+                ? String(raw[raw.index(raw.startIndex, offsetBy: 5)..<raw.index(raw.startIndex, offsetBy: 16)])
+                : raw
+            let label = sliced.replacingOccurrences(of: "T", with: " ")
             return MetricPoint(value: value, label: label)
         }
     }

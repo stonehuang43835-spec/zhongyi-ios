@@ -191,6 +191,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 
 > 这一轮的价值不在代码量，而在**截图第一次发现并修掉了真实的 UI 缺陷**——纯编译永远发现不了。
 
+## 第 20 轮
+
+| 模块 | 说明 |
+|---|---|
+| 二级页截图 | ✅ `-demoRoute` 直达 9 个页面：指标详情/健康状态/今日方案/舌象/会员/家庭/设备/记录中心/教练 |
+| 证据归档 | ✅ [06-metric](ios-shots/06-metric.png)、[07-health-status](ios-shots/07-health-status.png)、[08-tongue](ios-shots/08-tongue.png)、[09-membership](ios-shots/09-membership.png)、[10-family](ios-shots/10-family.png)、[11-devices](ios-shots/11-devices.png)、[12-records](ios-shots/12-records.png)、[13-guidance](ios-shots/13-guidance.png)、[14-coaches](ios-shots/14-coaches.png) |
+| 截图发现的问题 | ✅ 指标详情时间显示成 `12-01T09:00`（原始 ISO 段）→ 改为 `12-01 09:00` |
+| 编译 | `BUILD SUCCEEDED`（累计第 22 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
