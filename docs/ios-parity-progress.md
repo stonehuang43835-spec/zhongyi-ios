@@ -132,6 +132,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 本地化 | 🟡 新增 `login.subtitle/login.submit/login.register`，登录页三处已接入（累计 15 个 key） |
 | 编译 | `BUILD SUCCEEDED`（累计第 15 次绿） |
 
+## 第 14 轮
+
+| 模块 | 说明 |
+|---|---|
+| 教练详情页 | ✅ `/coaches/{id}` 详情 + 发起咨询 `/coach-consultations`（返回编号提示） |
+| 关于页 | ✅ 版本号（读 Bundle）、隐私/知情同意/后台监测入口、升级说明 |
+| 我的页 | ✅ 「关于」改为真页面 |
+| 编译 | `BUILD SUCCEEDED`（累计第 16 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
