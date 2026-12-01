@@ -18,6 +18,7 @@ struct ServiceHubView: View {
                 ("康养教练", "stethoscope", AnyView(CoachesView())),
                 ("我的咨询", "bubble.left.and.bubble.right", AnyView(CoachConsultationsView())),
                 ("临床工具", "cross.case", AnyView(ClinicalToolsView())),
+                ("专业会诊", "person.2.badge.gearshape", AnyView(EscalationsView())),
                 ("女性健康", "heart.text.square", AnyView(WomenHealthView())),
                 ("家庭", "person.2", AnyView(FamilyView())),
                 ("预警", "bell", AnyView(AlertsView()))

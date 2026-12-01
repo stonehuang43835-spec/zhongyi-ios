@@ -35,7 +35,11 @@ struct AboutView: View {
 
                     HeroCard {
                         VStack(spacing: 0) {
-                            row("隐私政策", "在设置页查看完整隐私与数据说明", destination: AnyView(PrivacyView()))
+                            row("隐私政策", "数据收集与使用", destination: AnyView(LegalView(document: LegalLibrary.privacy)))
+                            Divider().background(Tokens.border)
+                            row("用户协议", "服务定位与边界", destination: AnyView(LegalView(document: LegalLibrary.terms)))
+                            Divider().background(Tokens.border)
+                            row("隐私与数据", "导出 / 删除", destination: AnyView(PrivacyView()))
                             Divider().background(Tokens.border)
                             row("知情同意", "健康咨询授权", destination: AnyView(ConsentView()))
                             Divider().background(Tokens.border)
