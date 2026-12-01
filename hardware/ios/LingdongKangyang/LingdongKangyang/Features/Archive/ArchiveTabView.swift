@@ -113,7 +113,7 @@ struct ArchiveTabView: View {
             VStack(spacing: 0) {
                 ForEach(Array(sections.enumerated()), id: \.offset) { index, item in
                     NavigationLink {
-                        ArchiveSectionView(title: item.0, subtitle: item.2)
+                        destination(for: item.0, subtitle: item.2)
                     } label: {
                         HStack(spacing: 10) {
                             Image(systemName: item.1)
@@ -138,6 +138,18 @@ struct ArchiveTabView: View {
                     }
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func destination(for title: String, subtitle: String) -> some View {
+        switch title {
+        case "目标任务":
+            GoalsTasksView()
+        case "设备与数据":
+            DevicesView()
+        default:
+            ArchiveSectionView(title: title, subtitle: subtitle)
         }
     }
 

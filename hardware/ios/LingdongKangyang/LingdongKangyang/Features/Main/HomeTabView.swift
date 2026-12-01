@@ -201,9 +201,9 @@ struct HomeTabView: View {
             VStack(alignment: .leading, spacing: 12) {
                 SectionTitle(title: "常用")
                 HStack(spacing: 10) {
-                    quickItem("问询", "bubble.left.and.bubble.right")
-                    quickItem("档案", "doc.text")
-                    quickItem("指标", "chart.line.uptrend.xyaxis")
+                    NavigationLink { DailyReportView() } label: { quickItem("今日日报", "doc.plaintext") }.buttonStyle(.plain)
+                    NavigationLink { GoalsTasksView() } label: { quickItem("目标", "target") }.buttonStyle(.plain)
+                    NavigationLink { DevicesView() } label: { quickItem("设备", "externaldrive") }.buttonStyle(.plain)
                 }
             }
         }
