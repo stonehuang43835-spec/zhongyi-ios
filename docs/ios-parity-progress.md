@@ -86,6 +86,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 入口 | ✅ 登录页「去注册」；我的页「康养教练」「历史问询」 |
 | 编译 | `BUILD SUCCEEDED`（累计第 10 次绿） |
 
+## 第 9 轮
+
+| 模块 | 说明 |
+|---|---|
+| 完整档案页 | ✅ `/records/members/{id}/archive?period=`，日/周/月/年切换，概览与分块 |
+| 建档页 | ✅ `/onboarding/complete`（称呼/性别/出生日期/身高/体重/城市）→ 保存后刷新成员 |
+| SessionStore | ✅ 新增 `refreshMember()`（建档/换机后刷新 member_id） |
+| 档案分栏 | ✅ 新增「完整档案」；「基本信息」接建档页 |
+| 编译 | `BUILD SUCCEEDED`（累计第 11 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
