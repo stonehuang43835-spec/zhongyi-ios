@@ -179,6 +179,18 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 
 > 这意味着从本轮起，**每个提交都会自动产出运行截图**，"布局是否正常"第一次有了可核对的证据。
 
+## 第 19 轮
+
+| 模块 | 说明 |
+|---|---|
+| 演示会话 | ✅ `-demoSession` 启动参数：接口层返回演示数据，CI 可截到首页/问询/档案/我的 |
+| 多 Tab 截图 | ✅ CI 依次启动 4 次（`-demoTab 0..3`）并截图，全部归档到 [docs/ios-shots](ios-shots/) |
+| 截图发现的真实缺陷 | ✅ 档案页所有分栏都写死「待接入」（实际已完成 8 个）→ 改为按实现状态显示「已实现/待接入」；Tab 内容底部被遮挡 → 加 96pt 留白；悬浮麦克风遮挡列表 → 移到右下角 |
+| 运行证据 | [02-home.png](ios-shots/02-home.png)、[03-chat.png](ios-shots/03-chat.png)、[04-archive.png](ios-shots/04-archive.png)、[05-profile.png](ios-shots/05-profile.png) |
+| 编译 | `BUILD SUCCEEDED`（累计第 21 次绿） |
+
+> 这一轮的价值不在代码量，而在**截图第一次发现并修掉了真实的 UI 缺陷**——纯编译永远发现不了。
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
