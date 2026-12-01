@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -69,14 +69,16 @@ struct MainTabView: View {
                 showVoice = true
             } label: {
                 Image(systemName: "mic.fill")
-                    .font(.system(size: 22, weight: .semibold))
+                    .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(.white)
-                    .frame(width: 58, height: 58)
+                    .frame(width: 52, height: 52)
                     .background(Tokens.purple)
                     .clipShape(Circle())
-                    .shadow(color: Tokens.purple.opacity(0.35), radius: 12, y: 6)
+                    .shadow(color: Tokens.purple.opacity(0.35), radius: 10, y: 5)
             }
-            .padding(.bottom, 62)
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .padding(.trailing, 20)
+            .padding(.bottom, 78)
         }
         .sheet(isPresented: $showVoice) { VoiceSheet() }
     }
