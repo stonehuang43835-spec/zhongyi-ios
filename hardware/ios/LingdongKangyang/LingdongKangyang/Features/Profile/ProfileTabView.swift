@@ -35,7 +35,7 @@ struct ProfileTabView: View {
                     .padding(.bottom, 96)
                 }
             }
-            .navigationTitle("我的")
+            .navigationTitle(L10n.t("profile.title", session.language))
             .navigationBarTitleDisplayMode(.inline)
             .task { await loadMembership() }
             .sheet(isPresented: $showLanguage) {
@@ -218,4 +218,5 @@ struct ProfileTabView: View {
         }
     }
 }
+
 

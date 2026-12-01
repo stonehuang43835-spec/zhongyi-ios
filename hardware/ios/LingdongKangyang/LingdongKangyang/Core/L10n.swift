@@ -69,6 +69,23 @@ enum L10n {
             "zh-CN": "登录", "en": "Sign in", "th": "เข้าสู่ระบบ", "vi": "Đăng nhập", "id": "Masuk",
             "ms": "Masuk", "fil": "Mag-sign in", "km": "ចូល", "lo": "ເຂົ້າສູ່ລະບົບ", "my": "ဝင်ရောက်"
         ],
+        "common.retry": [
+            "zh-CN": "重试", "en": "Retry", "th": "ลองใหม่", "vi": "Thử lại", "id": "Coba lagi",
+            "ms": "Cuba lagi", "fil": "Subukan muli", "km": "ព្យាយាមម្តងទៀត", "lo": "ລອງໃໝ່", "my": "ထပ်စမ်းပါ"
+        ],
+        "chat.intro.title": [
+            "zh-CN": "AI 康养师", "en": "AI wellness coach", "th": "ผู้ดูแลสุขภาพ AI",
+            "vi": "HLV AI", "id": "Pelatih AI", "ms": "Jurulatih AI", "fil": "AI coach",
+            "km": "អ្នកណែនាំ AI", "lo": "ຄູຝຶກ AI", "my": "AI ကျန်းမာရေးလမ်းညွှန်"
+        ],
+        "archive.title": [
+            "zh-CN": "档案", "en": "Records", "th": "บันทึก", "vi": "Hồ sơ", "id": "Catatan",
+            "ms": "Rekod", "fil": "Rekord", "km": "កំណត់ត្រា", "lo": "ບັນທຶກ", "my": "မှတ်တမ်း"
+        ],
+        "profile.title": [
+            "zh-CN": "我的", "en": "Me", "th": "ของฉัน", "vi": "Của tôi", "id": "Saya",
+            "ms": "Saya", "fil": "Ako", "km": "ខ្ញុំ", "lo": "ຂອງຂ້ອຍ", "my": "ကျွန်ုပ်"
+        ],
         "login.subtitle": [
             "zh-CN": "AI 康养师 · 语音陪伴与健康档案",
             "en": "AI wellness coach · voice companion & health records",

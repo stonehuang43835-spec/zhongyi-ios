@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct ChatBubble: Identifiable {
     enum Role { case user, assistant }
@@ -66,7 +66,7 @@ struct ChatTabView: View {
 
     private var intro: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("AI 康养师")
+            Text(L10n.t("chat.intro.title", session.language))
                 .font(.system(size: 22, weight: .bold))
                 .foregroundStyle(Tokens.ink)
             Text("不诊断、不开方、不替代医生；可以问我今天怎么吃、怎么动、身体有没有要注意的。")
@@ -191,3 +191,4 @@ struct ChatTabView: View {
         }
     }
 }
+

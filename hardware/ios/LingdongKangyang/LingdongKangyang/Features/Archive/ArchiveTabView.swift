@@ -42,7 +42,7 @@ struct ArchiveTabView: View {
                 }
                 .refreshable { await reload(force: true) }
             }
-            .navigationTitle("档案")
+            .navigationTitle(L10n.t("archive.title", session.language))
             .navigationBarTitleDisplayMode(.inline)
             .task { await reload(force: false) }
         }
@@ -219,4 +219,5 @@ struct ArchiveSectionView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
+
 
