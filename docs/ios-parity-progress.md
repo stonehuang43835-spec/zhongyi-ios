@@ -1,0 +1,57 @@
+# iOS 与 Android 对齐进度（2026-12-01 起，按轮次追加）
+
+Android 基准：57 Activity + 4 Fragment、51,916 行、102 个 `/api/v1` 端点。
+iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）。
+编译验证：GitHub Actions `macos-latest`（macOS 26.7 / Xcode 26.6，免签名模拟器构建），日志见 `ci-logs` 分支。
+
+## 第 1 轮（2026-12-01）
+
+已完成：
+
+| 模块 | 说明 |
+|---|---|
+| Core/APIClient | 统一信封 `Code/Message/Data` + 字段取值助手 |
+| Core/HealthAPI | P0 端点：建档、问候、档案、健康概览/AI、归档、趋势、画像、今日准则、今日提醒、日报、体检、文档、时间线、舌象历史、穿戴 summary/metrics/daily、目标、任务、设备、会员 |
+| Core/SessionStore | 登录、`member_id`、账号语言 |
+| Core/ChatService | `POST /api/v1/voice/turn/text-stream` SSE 逐句流式（与 Android 同契约） |
+| Core/RealtimeVoiceClient | `/api/v1/voice/realtime`：16k PCM、事件、mp3 队列、RMS 打断 |
+| DesignSystem | care_* tokens + 12 组件 |
+| 登录页 | ✅ 完成 |
+| 今日页 | 🟡 问候 / AI 今日行动 / 10 项健康数据 / 下拉刷新 / 免责声明；缺快捷入口跳转与时段准则二级页 |
+| 问询页 | ✅ 默认问题、气泡、SSE 流式、402 额度提示、语音入口 |
+| 我的页 | 🟡 会员额度、语言切换（10 种）、长辈模式开关、退出；菜单项尚未接通二级页 |
+| 档案页 | ⛔ 占位 |
+| 语音对话 Sheet | ✅ |
+
+## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
+
+| P0 页面 | iOS 状态 |
+|---|---|
+| MainActivity（4 Tab 容器） | ✅ |
+| HomeFragment（今日） | 🟡 |
+| ChatFragment（问询） | ✅ |
+| CareFragment（档案） | ⛔ |
+| ProfileFragment（我的） | 🟡 |
+| HealthStatusActivity | ⛔ |
+| MetricDetailActivity（10 指标） | ⛔ |
+| ExtraMetricDetailActivity | ⛔ |
+| RecordsCenterActivity | ⛔ |
+| HealthArchiveActivity | ⛔ |
+| DailyGuidanceActivity | ⛔ |
+| DailyReportActivity | ⛔ |
+| TongueActivity | ⛔ |
+| GoalsTasksActivity | ⛔ |
+| DevicesActivity / DeviceCapabilitiesActivity | ⛔ |
+| YuchengRingActivity（穿戴 BLE） | ⛔ |
+| Membership / TokenCenter | ⛔ |
+| 分享卡 | ⛔ |
+| VoiceActivity | 🟡（实时语音已通，指令上报未接） |
+| Login / Register / Onboarding | 🟡（仅登录） |
+| 家庭邀请 / 加入 / 审批 | ⛔ |
+| 预警 / 后台监测 / 知情同意 | ⛔ |
+
+## 未验证项（不得写成已完成）
+
+- 运行时未验证：没有 iOS 模拟器/真机交互，只有编译证据。
+- 页面布局一致性未做截图比对（计划给 CI 加模拟器截图步骤）。
+- 穿戴 BLE（Veepoo iOS SDK 未拿到）、会员 IAP、推送、多语言资源文件均未开始。
