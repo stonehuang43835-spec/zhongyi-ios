@@ -210,6 +210,51 @@ enum L10n {
             "zh-CN": "关于", "en": "About", "th": "เกี่ยวกับ", "vi": "Giới thiệu", "id": "Tentang",
             "ms": "Perihal", "fil": "Tungkol", "km": "អំពី", "lo": "ກ່ຽວກັບ", "my": "အကြောင်း"
         ],
+        "chat.q1": [
+            "zh-CN": "今日我身体状态如何？", "en": "How is my body today?", "th": "วันนี้ร่างกายฉันเป็นอย่างไร?",
+            "vi": "Hôm nay cơ thể tôi thế nào?", "id": "Bagaimana kondisi tubuh saya hari ini?",
+            "ms": "Bagaimana keadaan badan saya hari ini?", "fil": "Kumusta ang katawan ko ngayon?",
+            "km": "ថ្ងៃនេះរាងកាយខ្ញុំយ៉ាងណា?", "lo": "ມື້ນີ້ຮ່າງກາຍຂ້ອຍເປັນແນວໃດ?", "my": "ယနေ့ ကျွန်ုပ်ခန္ဓာကိုယ် ဘယ်လိုနေလဲ?"
+        ],
+        "chat.q2": [
+            "zh-CN": "最近睡眠不好怎么办？", "en": "What can I do about poor sleep lately?",
+            "th": "ช่วงนี้นอนไม่ดีควรทำอย่างไร?", "vi": "Dạo này ngủ kém thì làm sao?",
+            "id": "Akhir-akhir ini susah tidur, apa yang harus saya lakukan?",
+            "ms": "Kebelakangan ini sukar tidur, apa patut saya buat?",
+            "fil": "Ano ang gagawin ko sa hindi magandang tulog?",
+            "km": "ពេលថ្មីៗនេះគេងមិនលក់ ត្រូវធ្វើដូចម្តេច?",
+            "lo": "ຜູ້ດຽວນີ້ນອນບໍ່ຫຼັບ ຄວນເຮັດແນວໃດ?",
+            "my": "ဒီရက်ပိုင်း အိပ်မပျော်ရင် ဘယ်လိုလုပ်ရမလဲ?"
+        ],
+        "chat.q3": [
+            "zh-CN": "我今天该怎么吃？", "en": "What should I eat today?",
+            "th": "วันนี้ฉันควรกินอะไร?", "vi": "Hôm nay tôi nên ăn gì?",
+            "id": "Hari ini saya sebaiknya makan apa?", "ms": "Hari ini saya patut makan apa?",
+            "fil": "Ano ang dapat kong kainin ngayon?", "km": "ថ្ងៃនេះខ្ញុំគួរញ៉ាំអ្វី?",
+            "lo": "ມື້ນີ້ຂ້ອຍຄວນກິນຫຍັງ?", "my": "ယနေ့ ဘာစားသင့်လဲ?"
+        ],
+        "chat.q4": [
+            "zh-CN": "帮我看看复查安排", "en": "Help me check my follow-up plan",
+            "th": "ช่วยดูตารางนัดตรวจของฉัน", "vi": "Giúp tôi xem lịch tái khám",
+            "id": "Bantu lihat jadwal kontrol saya", "ms": "Bantu saya lihat jadual susulan",
+            "fil": "Tulungan akong tingnan ang follow-up schedule ko",
+            "km": "ជួយខ្ញុំមើលកាលវិភាគពិនិត្យឡើងវិញ", "lo": "ຊ່ວຍເບິ່ງຕາຕະລາງກວດຄືນ",
+            "my": "ပြန်စစ်ဆေးရေးအစီအစဉ် ကြည့်ပေးပါ"
+        ],
+        "home.pill.report": [
+            "zh-CN": "今日日报", "en": "Today's report", "th": "รายงานวันนี้", "vi": "Báo cáo hôm nay",
+            "id": "Laporan hari ini", "ms": "Laporan hari ini", "fil": "Ulat ngayon",
+            "km": "របាយការណ៍ថ្ងៃនេះ", "lo": "ລາຍງານມື້ນີ້", "my": "ယနေ့အစီရင်ခံစာ"
+        ],
+        "home.pill.goals": [
+            "zh-CN": "目标与任务", "en": "Goals and tasks", "th": "เป้าหมายและงาน", "vi": "Mục tiêu và nhiệm vụ",
+            "id": "Tujuan dan tugas", "ms": "Sasaran dan tugas", "fil": "Layunin at gawain",
+            "km": "គោលដៅ និងភារកិច្ច", "lo": "ເປົ້າໝາຍ ແລະ ໜ້າວຽກ", "my": "ပန်းတိုင်နှင့် တာဝန်များ"
+        ],
+        "home.pill.devices": [
+            "zh-CN": "设备", "en": "Devices", "th": "อุปกรณ์", "vi": "Thiết bị", "id": "Perangkat",
+            "ms": "Peranti", "fil": "Mga device", "km": "ឧបករណ៍", "lo": "ອຸປະກອນ", "my": "စက်ပစ္စည်း"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",

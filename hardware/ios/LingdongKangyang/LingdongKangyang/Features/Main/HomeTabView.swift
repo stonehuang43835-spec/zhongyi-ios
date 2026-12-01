@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -425,9 +425,9 @@ struct HomeTabView: View {
                     }
                 }
                 HStack(spacing: 10) {
-                    NavigationLink { DailyReportView() } label: { pill("今日日报") }.buttonStyle(.plain)
-                    NavigationLink { GoalsTasksView() } label: { pill("目标与任务") }.buttonStyle(.plain)
-                    NavigationLink { DevicesView() } label: { pill("设备") }.buttonStyle(.plain)
+                    NavigationLink { DailyReportView() } label: { pill(L10n.t("home.pill.report", session.language)) }.buttonStyle(.plain)
+                    NavigationLink { GoalsTasksView() } label: { pill(L10n.t("home.pill.goals", session.language)) }.buttonStyle(.plain)
+                    NavigationLink { DevicesView() } label: { pill(L10n.t("home.pill.devices", session.language)) }.buttonStyle(.plain)
                 }
             }
         }

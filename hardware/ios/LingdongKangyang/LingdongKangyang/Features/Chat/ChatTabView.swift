@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct ChatBubble: Identifiable {
     enum Role { case user, assistant }
@@ -20,10 +20,10 @@ struct ChatTabView: View {
     @State private var showVoice = false
 
     private let defaults = [
-        "今日我身体状态如何？",
-        "最近睡眠不好怎么办？",
-        "我今天该怎么吃？",
-        "帮我看看复查安排"
+        L10n.t("chat.q1", session.language),
+        L10n.t("chat.q2", session.language),
+        L10n.t("chat.q3", session.language),
+        L10n.t("chat.q4", session.language)
     ]
 
     var body: some View {
