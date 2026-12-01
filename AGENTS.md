@@ -1,0 +1,629 @@
+# 灵动康养云 · 工作区约定（D:\DSH\zhongyi）
+
+## 项目结构
+
+- `hardware/android/`：原生 Android App（`com.lingdong.kangyang.voice`，Java + 少量 Kotlin，Gradle 工程）。
+- `hardware/harmonyos/LingdongKangyang/`：HarmonyOS Next App（ArkTS，DevEco 构建）。
+- `zhongyi-agentic/`：后端/Agent 服务（PC 端 `_browser_test` 等验证脚本在根目录）。
+- `docs/`：全部功能/联调/验收文档与截图；`docs/i18n-progress.md` 是按 Round 追加的变更日志。
+- 根目录 `_scratch/`：临时脚本、真机截图、logcat、分析产物（可随时丢弃）。
+- 根目录 `_build*.log`、`_release*.log`：历史构建日志。
+
+## Android 构建/装真机（每次发版照做）
+
+```powershell
+$env:JAVA_HOME='D:\tools\jdk17'; $env:ANDROID_HOME='D:\tools\android-sdk'; $env:ANDROID_SDK_ROOT='D:\tools\android-sdk'
+Set-Location hardware\android
+D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
+# 输出：hardware\android\app\build\outputs\apk\debug\app-debug.apk
+```
+
+- JDK17 在 `D:\tools\jdk17`，Android SDK 34 在 `D:\tools\android-sdk`（平台 android-34、build-tools 34.0.0），Gradle 8.2.1 在 `D:\tools\gradle-8.2.1`；PATH 里默认没有。
+- 冷构建约 2 分钟，增量 5–10 秒。
+- ADB：`D:\tools\android-sdk\platform-tools\adb.exe`；真机 serial `R5CY92FPJMR`（Samsung SM-S9280 / S24 Ultra / Android 16）；另有 `emulator-5554` 模拟器，不要测串。
+- 每次发版必须 bump `hardware/android/app/build.gradle` 的 `versionCode`/`versionName`，并在 `docs/i18n-progress.md` 追加 `## Round N：…` 记录改了什么 + 版本号 + 截图路径。
+
+## 戒指（IZ18）联调约定
+
+- 设备：Veepoo/HBandSDK 方案，广播名 `IZ18 · Veepoo`，真实地址 `EA:53:FE:52:50:28`；不要走系统蓝牙配对，直接 SDK 扫描/连接。
+- 页面入口：「我的 → 玉成戒指」，或启动后弹框「连接康养戒指 → 搜索并连接」（`auto_scan`）。
+- 日志 tag：`YuchengRing`（我们的连接/密码流程）、`vepo-bluetooth`（Veepoo 底层）、崩溃看 `adb logcat -b crash`。
+- 密码默认 `0000`；成功标志 = `onPwdDataChange` 里 `PwdData.mStatus=CHECK_AND_TIME_SUCCESS`，UI 变「玉成戒指已连接（Veepoo）」。
+- 连接成功/密码校验成功后**不要并发发指令**，厂商要求等初始化完成再读数据。
+- mcumgr 兼容桩在 `hardware/android/app/src/main/java/io/runtime/mcumgr/`（vpprotocol AAR 会 `implements` 这些类型，种类/签名必须与字节码一致）；升级 `app/libs/vpbluetooth*`/`vpprotocol*` 后必须重跑
+  `python _scratch\sdk_analysis\verify_stub_apk.py <app-debug.apk>`（PASS 才算通过）。
+- 真机证据与复现命令见 `docs/android-iz18-real-device-verify.md`；参数/映射见 `docs/ring-iz18-integration.md`。
+
+## 其他已踩过的坑
+
+- Veepoo AAR 的 `com.veepoo.protocol.nordic.McuMgrOtaManager.init` 在**每次 BLE 连接回调**里都会执行，即使不升级固件，所以 mcumgr 桩必须常驻可用。
+- `packagingOptions.jniLibs.useLegacyPackaging true` 必须保留，否则 Android 16 的 16KB 对齐警告会弹出（曾被用户当成闪退）。
+- 标准 BLE 扫描结果列表不要在扫描期间重排序（会引起点击错行），扫描停止后一次性置顶 IZ18。
+
+## IZ18 读数与后端上报（1.5.46 起）
+
+- 读数走官方 v2 Demo 的 `readOriginDataSingleDay(writeResp, IOriginData3Listener, 0, 1, 3)`（今天，204 个 5 分钟包约 10s），
+  串行顺序：readBattery → readSportStep → readSleepData(0) → readOriginDataSingleDay；密码校验完成后才发。
+- 后端：生产 `https://tend.ldityun.com`；绑定=登录态 POST /api/v1/devices 拿 pairing_code → 免登录 POST /devices/pair 换
+  ingest_token（只存本地 ring_device 预取）→ X-Device-Token 调 /devices/ingest；兜底 POST /devices/{id}/sync（Bearer）。
+- metric_type 白名单 24 类；电量不在其中（本地展示）；睡眠单位 h；steps/active_energy/distance 后端按 sum，
+  只能上报**当日增量**（本地记已上传基线），否则 summary 翻倍。
+- 联调契约与实测：`_scratch/backend_devices_api.md`、`docs/android-iz18-real-device-verify.md` §7。
+
+## 移动端 UI 约定（1.5.51 起）
+
+- 所有原生页面用 `NativeUi` 组件（eyebrow/title/card/primaryButton/ghostButton/input/iconCircle/sectionTitle），
+  不要再用裸 Button/EditText；页面背景 care_bg、卡片 bg_card、主色 care_purple。
+- 首页信息架构：招呼 + 康养问询 hero + 快捷入口 + 「健康数据」卡（10 项常规指标，唯一展示位）+ 免责声明。
+  健康分/AI 解读在独立「健康状态」页（HealthStatusActivity），首页不再重复；戒指入口统一在「我的 → 玉成戒指」。
+- 玉成戒指页：底部 Sheet 式卡片（状态/连接/健康数据/附近设备），设备卡用 contentDescription 判定 IZ18 置顶。
+
+## 移动端数据展示规范（1.5.52 起）
+
+- 后端对象字段（如 `blood_pressure_latest`、`types`、`wearable`）**不能**直接 `JSONObject.optString()`，
+  否则 UI 会显示整段 JSON；必须 `optJSONObject(...)` 后取 `value_text`/`value`。
+- 血压展示统一：优先 `value_text`（如 `116/84`），缺失回退 systolic `value` + 单位。
+- 改完数据展示后真机回归路径：首页健康数据卡 → 档案页指标卡（血压/睡眠/步数）→ 设备与数据页「最新血压」。
+
+## 可穿戴数据同步与更新时间（1.5.53 起）
+
+- 当前不是实时同步：只在「玉成戒指」页连接+密码校验后串行批量读数并上报；其余页面进入时拉取
+  `/members/{id}/wearables/summary`（1.5.53 起 onResume 自动刷新）。
+- 所有展示位必须带更新时间：`WearableFreshness.updatedLabel(...)`（解析后端 UTC 的
+  `types[*].latest_at`/`blood_pressure_latest.at`，本地时区显示今天 HH:mm / 昨天 HH:mm / MM-dd HH:mm）。
+- 数据口径：心率/血压/血氧/HRV 是最近一个 5 分钟记录点，不是"此刻实时值"；如需接近实时，用前台 30–60s
+  轮询，真正秒级实时只在"测量/运动"页面保持 BLE 通知流。设计说明见 `docs/wearable-sync-model.md`。
+
+## 指环数据准确性（1.5.54 起）
+
+- 睡眠：`readSleepData` 第 3 参是 watchDataDay 不是 day；用 `readSleepDataSingleDay(write, listener, day, watchDataDay)`
+  按 day=1(昨夜)→0→2 回退，`allSleepTime<=0` 视为无数据。
+- 体温：origin 包 `getTemperature()` 在 IZ18 恒 0，必须回退 `readTemptureDataBySetting(..., new ReadOriginSetting(0,1,true,3))`。
+- 压力/MET：`OriginData3.getPressure()` / `getMet()`，后端白名单支持 stress/met（0–100 / 0–25）。
+- 有效值过滤：心率 30–210、血压 60–260/30–160 且高>低、血氧 1–100、体温 30–45、HRV 1–300、压力>0<=100、MET<=25；**IZ18 的 `getWear()` 恒为 0，不能作为过滤条件**（1.5.57 起已移除）。
+- measured_at：设备时间与手机差 >2 天或 <2020 时用读取时刻，防时区/未校时导致时间错乱。
+- 文案口径：戒指数据为光电估算，血压/血氧/HRV 仅作趋势参考，临床测量优先（首页网格下方 + 健康状态页均有提示）。
+
+## 指环自动同步与一致性（1.5.55/1.5.56）
+
+- 自动同步：`RingAutoSync.maybeSync()` 由 MainActivity.onResume 触发（2s 延迟），已配对且数据>10min 才连；
+  戒指页 onResume 设 `setRingPageVisible(true)` 让路；成功后广播 `ACTION_RING_SYNCED`，首页/档案页刷新。
+- 一致性：戒指页同步后用后端 `/wearables/summary` 展示"档案最新"；首页累计指标（steps/kcal/distance）用
+  `/wearables/metrics?days=1` 明细按**本地日期**重算（后端 summary 是 UTC 天，跨零点会混入昨晚步数）。
+- 睡眠：读取 deep/light/wake/quality；同日期 ±15min 内不重复上报；结构存 RingDeviceStore 供戒指页展示。
+- 血压：origin BP 全天几乎不变（实测 116-117/84）= 设备周期估算；需要真实值用戒指页「静息测一次血压」
+  （startDetectBP DETECT_MODEL_PUBLIC）；体温同理用「测一次体温」（startDetectTempture）。
+- 真机验证：App 启动自动同步已实测入库；1.5.56 需真机重连后装包复测手动测量与体温。
+
+## 指环真机实测结论（1.5.57 起）
+
+- `OriginData3.getWear()` 在 IZ18 恒为 0（即使佩戴），不能作为过滤条件；只按数值范围过滤。
+- origin 5 分钟包有压力(getPressure 6–20)与 MET(getMet 0.9–6.6)；已在读数中上报 stress/met。
+- 体温：IZ18 能力 `getTemperatureFunction()=UNSUPPORT`，无体温数据是硬件限制；按钮提示不支持（不要假装有值）。
+- 血压：origin 血压全天几乎不变（116–117/84）是设备周期估算；「静息测一次血压」用 startDetectBP 实测可出值并入库。
+- 步数跨天：新的一天首次同步必须把基线归零、当日累计当增量上报；否则会丢 0 点到首次同步之间的步数。
+- 自动同步：MainActivity.onResume → RingAutoSync.maybeSync（2s 延迟）；数据 5 分钟内新鲜跳过、5 分钟最小间隔、
+  戒指页可见时让路；成功后广播 ACTION_RING_SYNCED 刷新首页/档案页。
+- 在线更新发布：本机用 paramiko 脚本 `_scratch/deploy_updates.py`（SSH 用户 ubuntu，密码运行时从环境变量传，不落盘）
+  上传 `zhongyi-agentic/updates/` 到服务器 `/opt/zhongyi-agentic/updates/`；nginx 只读挂载 `/downloads/`，替换文件即生效。
+
+## 指标详情页（1.5.58 起）
+
+- 首页 10 个指标卡各自可点：`MetricDetailActivity` + `EXTRA_METRIC`（heart_rate/blood_pressure/spo2/hrv/temperature/stress/sleep/steps/active_energy/distance）。
+- 统一结构：大数值+更新时间+分级 → 日/周/月（days=1/7/30）→ `MetricChartView` → 统计 → 解读与建议 → 光电口径提示。
+- 累计指标（steps/energy/distance）按本地日期聚合；血压分级用中国高血压指南诊室标准；睡眠结构取 RingDeviceStore。
+- 新增页面必须按 NativeUi 风格实现并在 AndroidManifest 注册 exported=false。
+
+## 指标详情页周/月总结（1.5.59 起）
+
+- 详情页日/周/月切换后，周/月视图增加「本周总结/本月总结」卡与「天级对比」横向滑动列表。
+- 汇总：平均、最高（日期）、最低（日期）、数据天数、较上一日；血压按日均 收缩/舒张，累计指标按本地日期聚合（缺日补 0）。
+- 在线更新发布方法：`_scratch/deploy_updates.py`（SSH 用户 ubuntu，密码走 DEPLOY_PASS 环境变量）上传到服务器
+  `/opt/zhongyi-agentic/updates/`；清单 versionCode 必须大于安装包。
+
+## 指标详情页深度分析（1.5.60 起）
+
+- `MetricAnalysis`：多维分析（数值+状态+参考范围）、个人 30 天基线/百分位、关键发现/改善建议/数据说明；参考来源写在页面底部。
+- `HealthContext`：从 members/{id} 的 member（年龄/性别）+ profile（basic_info/past_history/medications/lifestyle/constitution）
+  构建档案标签与个性化建议；MetricAnalysis.personalize() 按指标追加慢病/用药/BMI/体质相关提示。
+- 睡眠结构补充入睡/醒来时间（SleepData.getSleepDown/getSleepUp → RingDeviceStore.sleepStructure.down/up）。
+- 详情页新增「结合你的健康档案」卡（标签 chips + 个性化建议），档案加载完成后自动重渲染分析区。
+- 在线更新发布：仍用 _scratch/deploy_updates.py（DEPLOY_PASS 环境变量），清单 versionCode 94。
+
+## 指标详情页 AI 追问（1.5.61 起）
+
+- 详情页「AI 深度解读这个指标」→ `MetricDetailActivity.openAiChat()` 组装 prompt（指标最新值/多维分析要点/关键发现/
+  档案标签）→ `ChatFragment.setPendingPrompt()` → 跳 MainActivity tab=1 → ChatFragment.onResume 自动 sendQuick。
+- 修改入口时注意：ChatFragment 每次切换 tab 会重建 View，pendingPrompt 用静态字段并在消费后清空，避免重复发送。
+
+## 在线更新发布顺序（1.5.62 起）
+
+- 发布必须"先上传 APK，最后更新 app-version.json"（_scratch/deploy_updates.py 已按此顺序），否则出现"新清单+旧 APK"导致客户端 SHA256 校验失败。
+- UpdateManager 下载已加 Content-Length 校验 + 失败自动重试一次；错误提示含期望/实际哈希前缀。
+
+## 血压个人校准（1.5.63 起）
+
+- `BpCalibrationStore`（prefs `bp_calibration`）：存 sys/dia 偏移、参考值、戒指值、samples、at；
+  confidenceLabel：未校准=低；1–2 次=中；≥3 次且 30 天内=较高；超 30 天=中。
+- 校准只影响 App 展示/趋势/AI prompt，不改写后端原始 metric；「校准后估算」= 原始 + 偏移，并 clamp 到合理范围。
+- 详情页「血压个人校准」卡：校准/重新校准/清除；校准信息进入 MetricAnalysis dims/findings 与 openAiChat prompt。
+- 未实现的设备端私有模型写入（settingDetectBP/BPPMSetting）：需真机能力验证，勿在未验证情况下写设备。
+
+## 血压校准全面应用（1.5.64 起）
+
+- 应用位置：HomeFragment 血压卡、CareFragment 血压卡、MetricDetailActivity 主值/分级/趋势/统计、AI prompt；统一用 BpCalibrationStore.applyToText/calibratedSys/calibratedDia。
+- 详情页保留原始戒指值（lastBpSys/lastBpDia）用于校准卡核对；校准卡展示最近对照与平均偏差。
+- 校准只影响展示与解读，不改写后端 metric 与设备算法；设备端私有模型写入仍未启用。
+
+## 在线更新加固（1.5.65 起）
+
+- APK 使用版本化文件名（如 lingdong-kangyang-1.5.65.apk），清单 url 指向版本化文件；native 别名仅兼容旧清单。
+- UpdateManager：下载 URL 带时间戳缓存绕过 + no-cache；最多重试 3 次；失败弹窗可「用浏览器下载」；日志 tag `AppUpdate`。
+- 发布脚本 `_scratch/deploy2.py`：按 app-version.json 的 url 上传版本化 APK，再上传 native 别名，最后上传清单。
+
+## 在线更新清单 URL 规范（1.5.66 起）
+
+- `app-version.json` 的 `url` 必须写绝对路径 `/downloads/<文件>.apk`（或完整 http(s) URL）；**禁止裸文件名**，
+  否则旧 resolveUrl 会拼到站点根路径、被 nginx 回落到 index.html（200 HTML）+ SHA 校验失败。
+- `UpdateManager.resolveUrl` 现已对裸文件名自动补 `/downloads/`；下载后校验 PK 文件头与最小体积。
+- 发布时用 `_scratch/deploy2.py`（按清单 url 上传版本化 APK → native 别名 → 清单）。
+
+## 厂商 SDK Toast 规避（1.5.67 起）
+
+- Veepoo SDK 在调用设备不支持的功能时会自己 Toast 英文 "This feature is not supported"（FunctionCheckUtil/VPOperateManager），
+  App 无法拦截；必须在调用前用 RingCapabilities 能力位判断，不支持就不调用（如 IZ18 体温）。
+- 已知不支持能力：IZ18 体温（getTemperatureFunction=UNSUPPORT）→ 禁止调用 readTemptureDataBySetting/startDetectTempture。
+
+## 多语言同步规则（1.5.72 起，强制）
+
+- 任何 UI 文案（中文）修改，必须同步更新全部 `res/values-*` 语言目录（values、values-en、fil、id、in、km、lo、ms、my、th、vi）
+  的同一 string 资源；新增文案用 `app/src/main/res/values/ui_strings.xml` + 各语言同名资源。
+- Java 里新增用户可见文案必须走 `getString(R.string.xxx)` 或 `UiTranslator.tr(...)`，禁止在代码里写死中文后再忘记翻译。
+- 已知硬编码例外：部分早期页面仍有中文 setText（如 BP 校准卡、戒指页同步状态），后续改动时一并资源化。
+
+## 健康评分口径（2026-11-28 起，后端 `service/score_guard.py`）
+
+- 评分"风险优先、数据不足不虚高"：近 730 天有 high 风险检查报告/事件 → 封顶 **59**、标签「高风险优先处理」；
+  中风险按份扣分（每份 -4，最多 -12）且封顶 79；无关键数据（报告/睡眠/活动/心率均无）→ ≤55「数据不足，待完善」；
+  当日 <12:00 且无报告 → ≤79 且不得优秀/良好。
+- `health-overview` 与 `archive` 共用同一规则；响应新增 `risk_cap/risk_evidence/score_insufficient/data_adequacy/tone`，
+  旧字段 `score/score_label/score_delta_note` 保留；新增字段只增不删。
+- 不要再用"记录条数/活跃度"加成抬分。
+
+## 检查报告与医学解读口径（2026-11-28 起）
+
+- 去重：`service/checkup_dedupe.py` 纯读层合并（不删 DB）；键=日期+归一机构+归一文本指纹；同日期同机构做相似度聚类，
+  兼容完整版/截断版/OCR 差异；`is_ui_artifact` 隐藏或并入 App 界面截图派生伪记录（FAMILY RECORDS/返回家庭列表等标记）。
+  合并组取最高风险 `analysis`，`item_analyses/risk_detail_items` union（同名保留高 risk/带 evidence）。创建路径做幂等复用。
+- 解读"宁缺毋滥"：每个结构化项必须带 `evidence`（报告原文行/字段）且指标名与数值同源（禁止跨行/跨字段/表头串值）；
+  科学计数法整体识别（`<3.00E+01` 不能解析成「血红蛋白 3 E」）；ASCII 别名整词边界（"HB" 不得命中 HBV-DNA）；
+  元数据（时间/日期/编号/科室/年龄…）不得当指标；单位/生理范围不合理（如血钙 40 mmol/L）→ 降级「待核对」，不给医学含义/风险。
+- 无法可靠解读时只展示原文 + "携带报告就医/复查"安全提示，不编造因果/诊断。
+
+## 舌象历史（1.5.174 起）
+
+- `/api/v1/tongue/analyze` 返回真实 `saved/record_id/save_error`（持久化失败不得谎称已保存）。
+- `/api/v1/tongue/history` 返回真实 `total`+分页+可选 `member_id`；item 字段：`tongue_color/coating_color/syndrome_hints/analysis_summary/
+  tongue_shape/coating_texture/analysis(完整)/suggestions/model_summary/member_id/analyzed_at/created_at`。
+- `created_at` 为 **UTC naive** ISO；Android 端按 UTC→本地时区显示（否则"今早记录"会显示成昨天）。
+- 历史条目不保存图片（`image_url=null`），详情用文字字段。
+
+## 家庭角色（1.5.174 起）
+
+- 家庭/成员接口补 `role: creator|member`、`is_creator`、`role_label`；前端显示「创建者/家庭成员」，不再用"默认成员"。
+- 判定：`family.owner_account_id == member.account_id`（回退 relation=self 的唯一账号成员）。
+
+## 戒指自动同步/自动血压（1.5.172 起，必读）
+
+- `RingReader`：关键指令 write 失败立即 abort（不再空等 150s）；单步看门狗 battery/sport 15s、sleep 单日 20s、origin 停滞 30s、
+  整会话 120s；abort 强制 onError，不上报半截指标；单会话守卫防并发。
+- `RingAutoSync`：失败主动 `disconnectWatch`+`disconnectBle`+置未连接，下一轮重新连接；连续失败退避 2min/5min，成功清零；
+  已连接时也应用 FRESH_MS（约 3 分钟一次），force 手动同步不受门控。
+- `HealthMonitorService.tick` 顺序：`RingBpMonitor.measureIfDue()` 先于 `RingAutoSync.maybeSync()`（否则自动血压被饿死）；
+  `RingBpMonitor` 每个 early-return 都有 skip 原因日志；10 分钟周期、90s 超时。
+- 睡眠读取：`SLEEP_DAYS {0,1,2}` 全读，`pickSleep()` 按醒来时间最新选段（同天多段不再被午睡覆盖）；
+  `start_at`=睡眠日期+醒来时间（36h 内可信），避免落在 summary 24h 窗口外。
+
+## 发布与部署工具（1.5.174 起）
+
+- Android/Harmony 在线发布：`_scratch/publish_next.py`（自动读 build.gradle 版本；复制 APK/HAP；更新 `zhongyi-agentic/updates/app-version.json`；
+  changelog 读 `_scratch/changelog_current.txt`；`--execute` 上传，顺序 APK→native 别名→HAP→清单最后，远端 sha256 核对）。
+- 后端修复部署：`_scratch/deploy_backend_fix.py --files <相对 backend/app/src 路径…>`（自动备份到 `/opt/zhongyi-agentic/backend/_backup_*`、
+  sftp 上传、`docker compose -f docker-compose.full.yml -f docker-compose.prod.yml up -d --build backend`、健康/plans 冒烟）。
+  注意后端代码是 build 进镜像的，改 .py 必须 **重建**，restart 不生效。
+- 生产只读冒烟 `_scratch/backend_fix/prod_smoke.py`；只读 SQL `_scratch/backend_fix/run_sql_readonly.py`（仅 SELECT/WITH）。
+- 部署密码只用 `DEPLOY_PASS` 环境变量，不落盘、不写文档。
+
+## 全客户端/全语言/全语音同步（2026-11-28 起，强制）
+
+- 任何用户可见改动（文案/展示字段/交互）必须**同一轮**同步全部客户端：Android（11 个 values 目录）、HarmonyOS（base+9 语言 string.json）、PC/Web（src/i18n/index.ts 10 语言），后端语音/播报文案（service/voice_i18n.py 10 语言）。
+- 发版前必须**真实运行测试**并留证：Android（emulator/真机截图+断言）、Web（Playwright 生产）、后端（生产 API/容器内 service 层只读）、语音（10 语言 daily-brief/offline-pack/text-stream + TTS）；鸿蒙无设备/镜像不可下载时，必须写“运行时未验证”+阻塞证据+复测命令，禁止写已验证。
+- 部署脚本：后端 _scratch/deploy_backend_fix.py；前端 _scratch/deploy_frontend.py（上传 frontend 源码→docker build frontend→up -d --force-recreate→健康检查）；发布 _scratch/publish_next.py --harmony-version … --harmony-code … --execute（清单最后上传）。
+
+## 检查值同类案例对比（2026-11-28 用户强制需求）
+
+- 后端 service/cohort_advice.py（新）：对每个 high/medium 异常项生成 population_comparison（同类人群/病例水平，循证克制、禁止编造百分比/统计）、trend_outlook（同类情况发展趋势）、control_guidance（如何控制/复查）、cohort_disclaimer（统一参考声明）、cohort_evidence（指南名，不伪造编号）；analysis 顶层 cohort_summary + cohort_disclaimer；正常 low 项不生成 summary。
+- 客户端展示：Android RecordsCenterActivity.addCohortFields（11 语言标签 cohort_strings.xml）；Harmony riskDetailCard（10 语言 key c_cohort_*）；Web CheckupsPanel（10 语言 chk.cohort*）。字段缺失整段隐藏（向后兼容）。
+- 文案边界：只做趋势科普与控制建议，不做诊断/用药指令；文本不得出现未定义具体百分比（回归断言覆盖）。
+- 回归：_scratch/backend_fix/test_backend_fixes.py 67/67（时间相关用例已冻结时钟）；_scratch/cohort/report.md 18/18；三端 UI 由 cross-tester 真测。
+
+## 发布强制门禁（2026-11-28 起，严禁绕过）
+
+- Android 每次发布前必须运行 _scratch/release_gate_update_prompt.py 并看到 **GATE PASS**（场景：已安装新版本但残留旧更新提示→不得再弹；目标版本更高→提示只出现一次、返回/稍后必可关闭、关闭后不得重复弹）。
+- 同时执行：版本号单调递增、assembleDebug lintDebug 通过、crash buffer 为空、首页/问询/档案/我的可正常进入（不能停在 InstallPromptActivity/其它不可关闭弹窗）。
+- 任何“安装后仍卡在更新包下载完成/无法关闭/反复弹出”的问题视为 P0 阻断发布，必须修复并重跑门禁；禁止直接覆盖发布。
+- 新增或修改任何弹窗/Activity 的关闭路径时，必须验证返回键、外部点击（如适用）、按钮三条路径都能结束页面，且不会在回前台时自动重开。
+- 发布脚本/人工发布必须记录门禁结果；未通过不得更新线上 app-version.json。
+
+## USB 真机调试发布强制规则（2026-11-30 用户指定）
+- USB 真机调试期间，新版本**只允许 adb install -r 到手机**，**禁止**运行 `_scratch/publish_next.py`、禁止上传 APK/HAP、禁止修改线上 `app-version.json`。
+- 等用户明确确认“这个版本没问题/可以发布”后，才一次性发布最新版到云服务器。
+- 每次构建后记录“仅本地安装，未发布”；不得为了省时间提前发版。
+
+## 本地验证环境：模拟器联网（2026-11-30 起）
+
+- `emulator-5554` 的 `net.dns1=8.8.8.8` 在本机网络不可达（域名 unknown host，裸 IP 可通），App 只能显示 SQLite 缓存/空态。
+- 联网方法：宿主跑 `_scratch/emu_net/proxy_connect.py`（本地 CONNECT 代理，127.0.0.1:8899），模拟器
+  `adb shell settings put global http_proxy 10.0.2.2:8899`，再 force-stop/start App；验证代理日志出现
+  `CONNECT tend.ldityun.com:443`。测试完 `settings put global http_proxy :0` + `settings delete global http_proxy` 恢复。
+  完整命令与边界见 `_scratch/emu_net/README.md`。
+- 同一台模拟器**同一时间只允许一个 agent 做页面遍历/uiautomator dump**，多个 agent 抢 adb 会导致 dump 失败/页面错乱。
+
+## App 语言一致性（2026-11-30 起，P0）
+
+- 账号语言存在 `SessionStore.language()`（10 语言）；Android 资源语言必须与之同步，否则同屏中英混排。
+- 统一入口 `AppLanguage.apply(context, code)`：API 33+ 直接写框架 `LocaleManager`（**不要**在 `Application.onCreate`
+  直接调 `AppCompatDelegate.setApplicationLocales`，实测 API34 上会静默失败，框架 locale 停留在旧值）；
+  低版本走 AppCompat。切语言（登录页/我的/账号偏好同步）都走这个入口。
+- 复现/验收：`adb shell cmd locale set-app-locales com.lingdong.kangyang.voice --locales en` 后冷启动，
+  期望自动变回账号语言；再用 `cmd locale get-app-locales` 与界面字号文案核对。
+
+## 用户可见中文 i18n 门禁（2026-11-30 起）
+
+- `NativeUi.text/title/body/eyebrow/primaryButton/ghostButton/softButton/sectionTitle/toast` 已自动走
+  `UiTranslator.tr`；运行时字典是 `hardware/android/app/src/main/assets/ui_consent_i18n.json`
+  （9 门外语：en/th/vi/id/ms/fil/km/lo/my，键=中文原文）。
+- 新增/修改任何 Java/Kotlin 用户可见中文：必须同时给上述 9 语言补词条（或改走 strings.xml 的 11 个 values 目录）。
+- 扫描工具：`python scripts/i18n_coverage.py` → 输出 `_scratch/text_audit/i18n/coverage.md`（用户可见中文去重数、
+  已覆盖数、缺词条清单、布局 XML 硬编码）。2026-11-30 基线：1007 条去重、74 条全语言覆盖。
+- Debug 包运行时缺口：任意页面触发后 `adb logcat -d | findstr I18nMissing`（tag `I18nMissing`，只记含中文的缺失词条）。
+- 外语验收方式：切到 English（或 `cmd locale set-app-locales ... --locales en`）逐页 uiautomator dump，
+  正则 `text="[^"]*[\u4e00-\u9fff][^"]*"` 统计 CJK 节点，P0 页面应为 0。
+
+## 穿戴设备账号级绑定与换新机恢复（2026-11-30 起）
+
+- 服务端绑定以 MAC（`member_devices.external_id`）↔ 成员 ↔ 家庭 owner account；登录态
+  `GET /api/v1/devices?status=active&lang=` 可列出账号可见穿戴设备（后端早已具备，无需新接口）。
+- 本地 `RingDeviceStore` 只是缓存：换新手机/重装/登出后清空。`RingDeviceRestore` 在登录成功
+  （`LoginActivity.startMain`）与 `MainActivity.onResume` 自动恢复：本地无 device_id → 拉云端设备 →
+  恢复 device_id/mac/member_id/display_name/profile_id，并用 `RingConnectionState.setRemembered` 记住 MAC 供静默重连。
+- `RingDeviceStore.isBound()` 只以 `device_id` 判定；`ingest_token` 只在配对时明文返回一次，换机为空属正常。
+  `RingSyncManager` 有 device_id 无 token 时直接走登录态 `/devices/{id}/sync` 兜底，**不要**再 POST /devices 建重复设备。
+- 只恢复**当前登录成员**名下设备（跨成员不恢复，否则会被 RingSessionGuard 清绑定）；恢复后仍会
+  binding-status 复核归属（bound_to_other 则清绑定并断开）。
+- 复测：清空 `ring_device.xml`/`ring_connection.xml` 模拟换机 → 重启 → `adb logcat | findstr RingRestore`，
+  期望 `restored device_id=… mac=…`；详见 `docs/wearable-cloud-restore-2026-11-30.md` §6。
+- 测试设备只在测试账号创建、验证后 `DELETE /api/v1/devices/{id}`；禁止给真实账号造绑定数据。
+
+## 华为真机 ADB 连接（2026-11-30 实测）
+
+- 华为 CET-AL00（WWY0222A10002808，HarmonyOS 4/Android 12）在本机 Windows 上，普通 adb backend **看不到**（USB 枚举为
+  HDB Interface / WinUSB 接口，`adb devices` 为空、`hdc` 也 [Empty]）。
+- 解决方法：设置环境变量 **`$env:ADB_LIBUSB='1'`** 后重启 adb server（`adb kill-server; adb start-server`），即可识别：
+  `WWY0222A10002808 device product:CET-AL00 model:CET_AL00 device:HWCET`（所有 adb 命令都要在该进程中带此环境变量）。
+- 手机端仍需开启「USB 调试」（开发者选项）、USB 连接方式选「传输文件」；连上后首次需在手机允许 USB 调试。
+- 实测记录：真机换机恢复/解绑/重绑全流程 `_scratch/real_device/evidence_20261130_0941/`。
+
+## 穿戴设备多型号（IZ18 / C16）与账号绑定（2026-11-30 真机更新）
+
+- C16 = Veepoo 同协议手环，扫描广播名 **「Smart band · Veepoo」**，真实 MAC `41:42:1D:C0:9C:BA`；IZ18 = 「IZ18 · Veepoo」`EA:53:FE:52:50:28`。
+- 多型号共用连接流程（密码默认 0000）：绑定/上报时型号不能写死；`RingSyncManager.bind` 已按实连设备推断 model（C16/IZ18）
+  并保存后端返回的 `display_name/profile_id`；`RingDeviceStore.profile_id` 决定能力矩阵（veepoo_c16 / veepoo_iz18）。
+- **能力位优先**：`WearableProfiles.supports` 在连接后以设备真实能力位为准（bp/temp/hrv/stress/met）。实测该 C16 固件
+  bp/HRV/stress 支持、体温不支持（与旧 device_profiles 的 C16 静态登记相反）；静态 profile 只作展示/兜底。
+- 名称保护：`WearableProfiles.applyAuthoritative` 先按设备名/MAC 匹配型号，已有后端显示名（C16 智能手环/IZ18 智能戒指）
+  不被短标签覆盖；`YuchengRingActivity` 连接名不再写死 IZ18，页面文案用通用「SMART WEARABLE/输入设备 MAC」。
+- 换号/换机：C16 同样走「登录/回前台 → GET /api/v1/devices → RingDeviceRestore」恢复；无 ingest_token 时走登录态兜底上报。
+- 测试账号「誉倩」的 Harmony 会话备份在 `_scratch/harmony_session.pref`（含 token，可能过期）；解绑 C16 时用其登录后
+  调 `POST /devices/unbind-external`（不要写入真实用户数据/不要把密码写进文档）。
+- 验证记录：`_scratch/real_device/evidence_20261130_0957_c16_connect/`（IZ18 解绑、誉倩后台清理、C16 连接/上报、C16 换机恢复）。
+
+## C16/手环数据准确性（2026-11-30 起，必读）
+
+- 判断设备类型用 `WearableProfiles.isBandDevice(context)`（profile type=band / id 含 c16 / 名称含 C16/Smart band）。
+- 手环不走 IZ18 的 origin 估算链路：`RingReader.bandMode` 顺序=电量 → `readSportStep` → `readSleepDataSingleDay`
+  → origin（**只累加 stepValue/calValue/disValue**，忽略其血压/HRV/压力/体温）→ 实时点测。
+- 实时点测：`startDetectHeart`（心率）、`startDetectSPO2H`（血氧）、`startDetectTempture`（体温，能力位不支持直接跳过，
+  防厂商英文 Toast）；每项 18s 超时、失败跳过不 abort；点测失败用 ≤15min 的 `ring_device.last_read` 快照兜底。
+- C16 不上报血压/HRV/压力/MET（产品能力不含）；metric `source=c16`。首页/戒指页对 C16 隐藏这些指标与空体温卡；
+  首页步数/卡路里/距离用 `last_read` 设备当日累计（不要用后端日 sum，跨设备会相加）。
+- 步数基线：`RingDeviceStore.counter_mac` + `counter_date`；换设备重置基线并上报新设备当前累计；同设备计数回落重设基线；
+  跨天首报当日累计。**改读取链路后必须真机看 `steps delta`/`band use origin cumulative` 日志核对**。
+- 快照 `last_read` 的 `at` 是 ISO 字符串、`atMs` 是毫秒；解析时间要用 `atMs` 或 `OffsetDateTime.parse(at)`，不要 optLong("at")。
+- 实测该 C16 固件：`getTemperatureFunction=UNSUPPORT`（无体温）、origin 心率槽多为 0、`readSportStep`=origin 步数累加。
+
+## C16 绑定日/历史污染口径（2026-11-30 10:45 追加，必读）
+
+- 设备可能带着**绑定前历史**（二手/测试/搬运）：绑定时刻设备已有步数、前夜睡眠等，不能算当前用户数据。
+- `RingDeviceStore.bound_at` = 开始拥有设备的时刻（本机 bind 成功写入；恢复/旧缓存由 RingDeviceRestore 从
+  服务端 `created_at` 补）。绑定当天：手环当日累计只累加 origin 中 `slot >= bound_at` 的 step/cal/dis；
+  绑定前睡眠（sleepDate < 绑定日）跳过上报与展示（首页/戒指页均按 latest_at 过滤）。
+- 后端累计校准：`RingSyncManager.reconcileDayTotals` 每次同步拉后端当日 steps/active_energy/distance sum，
+  用「设备当日累计 - 后端当日 sum」生成修正指标（可为负）上报；保证任何页面当日合计=设备口径。
+  注意后端明细会留下负数修正条目（合计正确），不要再用 `summary.latest` 当累计值。
+- 首页/戒指页 C16 展示：用设备当日累计（day_steps_total/day_kcal_total/day_distance_total），
+  不要用后端日 sum；隐藏血压/HRV/压力/空体温。
+- 诊断：`band day totals bindToday=... afterBound=... -> display=...`、`reconcile desired=... backendSum=...`。
+
+## C16 全指标口径审计（2026-11-30 11:12，必读）
+
+- 每个指标的可信来源：步数/卡路里/距离=origin 绑定后增量（后端按设备当日累计校准）；心率=startDetectHeart 点测；
+  血氧=startDetectSPO2H 点测（C16 约 50s 出值：40s 超时+手动重试 20s）；睡眠=设备睡眠段且 sleepDate>=绑定日；
+  体温=固件能力支持才点测；电量=readBattery；**血压/HRV/压力/MET 对 C16 一律不读不报不展示**。
+- C16 能力位是"反向噪音"：getBp/getHrvFunction/getSpo2H 可能报 SUPPORT，但产品能力没有；`WearableProfiles.supports`
+  已改手环=profile 优先（不要退回能力位优先）。
+- 已修的隐藏泄漏：RingBpMonitor 会在 C16 上 startDetectBP 写假血压（70/40、99/68）→ 已加手环拦截；戒指页手动血压/体温/ECG
+  按钮、首页"更多"MET/ECG 均按能力隐藏；档案页/健康状态页/设备与数据页按 C16 口径显示（BP --/--、睡眠绑定前隐藏、
+  累计指标用设备当日累计）。
+- 后端历史脏数据仍在（假血压 70/40、99/68、117/84，HRV/压力/MET 旧值，绑定前睡眠，旧 IZ18 步数）；客户端已隐藏隔离，
+  但服务端 AI 综合解读仍可能引用 → 彻底修复需后端过滤/清理（需 DEPLOY_PASS/DB 权限）。
+- 诊断：`band day totals`/`reconcile`/`measureSpo2 done`/`RingBpMonitor: skip: band`；核对后端今日 sum 用
+  `/members/{id}/wearables/metrics?from=本地0点&to=now`（不是 summary.latest/total）。
+
+## 规范 V2.0 体验基线（2026-11-30 起，改动前必读）
+
+- 依据 `语音训练/资深AI康养师APP_用户需求分析与体验设计规范_V2.0 (1).docx`：首屏三段（身份/能力/边界）、零打字单入口、
+  可随时打断、不处方/不终诊/不制造依赖、最小健康档案、隐私默认关闭可撤回、方案卡六段、随访复评、来源可溯。
+- 首页 AI 卡与问询页文案已按此落地；新增页面/文案先对照 `docs/spec-v2-app-optimization-2026-11-30.md` 的映射表。
+- `ChatAdapter.sanitizeForDisplay` 必须继续拦截内部提示标记（【日期锚点】【长期陪伴记忆】【语音畅聊模式】等），命中整条隐藏。
+- 场景快捷入口走 `ChatFragment.startNewConversationWith(...)`（开新对话 + 立即发送），普通追问才用 `setPendingPrompt`。
+- 方案卡固定六段：评估/目标/日常/禁忌/监测/复评与边界；任何"解读/方案"必须在结尾带复核/就医边界。
+- 手环（C16）展示口径沿用 `docs/c16-data-accuracy-2026-11-30.md`：不展示无硬件指标/绑定前睡眠，累计指标用设备当日累计。
+
+## 用户可见文本质量门禁（2026-11-30 起，强制）
+
+- 任何页面（Android/Web/Harmony）不得展示 `null/None/undefined/NaN/[object Object]`、原始 JSON、内部提示词、评分扣分公式、Markdown 标记。
+- Android 统一兜底：`DisplayText.clean` 已接入 `NativeUi.text/title/body/buttons/input`、`NativePersonalData.clean`、`ChatAdapter`；
+  新增动态文本入口必须走这些入口，或显式调用 `DisplayText.clean/report/brief/guidance`。
+- 报告/画像/方案优先用 `DisplayText.friendlyHealthSummary` 或平实短句（状态→原因→今天先做什么），不直接贴后端 `summary`。
+- 历史脏血压值（70/40 等）不得出现在叙述文本；方案/首页指南里的具体血压读数改「血压读数」，只保留设备卡片/血压详情页的校准后数值。
+- 后端 `daily_report_service._display_text` 已把 `"null"` 字符串视为空；改后端后需 rebuild+deploy 才对 Web/Harmony/语音生效。
+- 巡检：真机逐页 uiautomator dump 用 `_scratch/real_device/audit_text_quality.ps1` 扫描；发布前必须 0 开发串。
+
+## 上传类型归档与待解读（2026-11-30 起，必读）
+
+- 用户选择的 doc_type 决定栏目：exam→体检记录，report→检查报告，record/prescription/medication/discharge/vaccine/other→健康文档；
+  后端 **不得** 再用"正文里有指标/项目/结果"自动把非报告类型建成 checkup（`is_checkup_document = doc_type in {exam, report}`）。
+- 客户端 RecordsCenter 按 `checkup.doc_type` 分栏；旧接口无 doc_type 时用 `documents.doc_type` 按 document_id 关联，再按
+  checkup_type/标题正文兜底；不要把所有 checkup 塞进「体检记录」卡。
+- 0 数值指标的报告：显示「未识别指标」+「重新解析这份报告」（POST `/records/documents/{id}/parse`）+「查看完整报告原文」，
+  **不要**默认显示「待解读」或长期占位。
+- 去重分组必须带类型（exam/report），同日期同机构的不同类型报告不能互相合并；否则用户类型会被吞。
+- 后端 `DOC_TYPES` 必须包含 `medication`；上传弹窗与 docTypeLabel 同步支持用药记录。
+- 本轮后端修复尚未部署：服务端旧逻辑仍可能创建隐藏 checkup/旧去重；客户端显示已按类型修正，部署后从源头修复并恢复历史体检报告。
+
+## 检验趋势与复查计划（2026-11-30 起，必读）
+
+- 档案页趋势卡 `CareTrendPlanner`：必须拉 `/records/members/{id}/checkups?limit=50`（默认 20 条会截掉历史报告）；
+  同一指标按日期排序取最近两次，结构化 item 与 `raw.report_text` 正则双通道；展示"上次→本次、是否控制、下次复查"。
+- 乙肝病毒DNA：结果 `<3.00E+01` 视为低于检测下限；连续由高转阴/低于检测线时文案必须给"已控制、不用过度担心、继续按医嘱、不要自行停药"；
+  下次复查默认最近日期+6 个月，已控制但逾期则两周内尽快。
+- 其他指标：ANA/RF/ESR 3 个月（风湿免疫）；血脂/肿瘤标志物 6 个月；肝肾功能/血糖 3 个月；逾期改"两周内尽快"。
+- `FollowUpReminder` 自动创建 task：due=计划日前一天 10:00，source=followup，source_id 幂等 + 本地 prefs 防重复；卡片显示计划日期与创建结果。
+- checkups 解析后端修复：科学计数法参考区间（`<3.00E+01`）与 `<` 结果状态不得判成偏低异常；体检元数据（采样/接收/报告/终审时间）不得生成复查任务。
+- 趋势卡与任务均只作康养复查安排参考，具体复查时间/用药以医生意见为准；不展示手环不支持的指标（C16 不展示 BP）。
+
+## 久坐监测与语音提醒（2026-11-30 起，必读）
+
+- 阈值：08:00–21:30，连续无活动 **≥60 分钟**提醒（用户明确要求超过1小时）；提醒后60min内不重复，稍后30min。
+- 活动来源：手环当日步数增量（`RingDeviceStore.saveDayTotals` → `SedentaryReminder.onWearableDaySteps`）为主；
+  手机 TYPE_STEP_COUNTER 为兜底（Android 10+ 必须请求 ACTIVITY_RECOGNITION，BaseActivity 已加）；
+  打开 App 不算活动（绑定手环时），否则用户坐着手机会永远不提醒。
+- 提醒必须同时有高优先级通知 + 本地 TTS 语音；通知动作：已起身/去上报/稍后30分钟；已起身和稍后要停止语音。
+- 后端 `sedentary_reminder.INACTIVE_THRESHOLD_MIN` 已改 60（未部署）；旧服务端返回 should_remind=false 时客户端仍按本地60min提醒。
+- 手环未佩戴/未同步时步数不增量，可能漏判；久坐"无步数"不区分站着/坐着，但都适合起身活动。
+- 测试：debug-only intent extra `debug_sedentary_minutes=70` 可模拟；验收看通知 id 7201 与 TTS 引擎连接日志。
+
+## 首页问候与「今日陪伴」（2026-11-30 起）
+
+- 首页不再放「今日陪伴」打卡卡；问候状态/语音开关/预览统一在「我的 → 每日问候语」。
+- 首页问候副标题必须数据驱动、专业：`/api/v1/daily-care/morning` 的昨夜睡眠/状态 + 一个关键动作
+  （如「昨夜睡眠 6.8 小时 · 晨起测血压、按医嘱服药」）；禁止再用“慢慢来/先照顾好自己”这类空泛口号。
+- 问候语不是寒暄：弹窗说明会结合昨夜睡眠、心率/血氧、近期复查安排；预览/语音播报保留。
+- 离线/无数据时用「AI 康养师 · 结合昨夜数据安排今天」兜底（已 9 语言），不编造具体指标。
+- 午睡/晚餐/睡眠打卡从首页移除；如需打卡并入「今日情况上报」，不要重新塞回首页。
+
+## 未完成事项收口（2026-11-30 起）
+
+- 趋势复查任务生成前必须用 `alert_service.is_valid_trend_indicator_name` 过滤体检元数据（时间/日期/编号/科室/标本/报告单），否则会生成“复查采样时间”等垃圾任务。
+- 旧 rule 复查任务已一次性清理（黄磊 pending 20→8）；不要重新导入旧 rule alert。新任务只允许 source=followup/ai_intervention/voice_reminder 等有效来源。
+- 久坐开关在「我的 → 关于 → 后台监测设置」：久坐监测提醒、久坐语音播报；关闭要立即取消通知/停止语音。
+- 后端待部署 7 文件：alert_service/metric_extraction/checkup_analysis_service/daily_report_service/records_service/checkup_dedupe/sedentary_reminder；部署必须 DEPLOY_PASS，不能静默发。
+- App 发布仍等用户明确“可以发布”；USB 调试期间只 adb install。
+
+## 主动康养与饮食监控（2026-11-30 起，必读）
+
+- 首页「适合你的活动与三餐」必须由档案生成：PersonalCarePlan 按高血压/高血脂/肝脏/痛风/肾病/胃肠/糖尿病/睡眠/脾虚湿困/年龄/BMI 给活动、三餐具体食材、少碰清单与依据；不是固定模板。
+- 饮食上报必须实时监控：MealGuard 对照档案识别高盐/高脂/高糖/酒精/高嘌呤/辛辣/生冷/咖啡因，并关联腹胀/心慌/睡眠差；保存达到预警级要弹窗；首页显示今日饮食摘要。
+- 档案接口 403/离线时用最近今日方案缓存恢复关键标签（HealthContext.applyGuidanceFallback），不能显示“档案不完整”就退回通用模板。
+- 食物预警只作日常康养提醒，不做诊断/营养处方；过敏原/药物-食物相互作用需等档案结构化后再接；Web/Harmony 暂无该卡。
+- 新增中文静态标签要补 9 语言词典；本轮动态模板较多，i18n 仍是待办，不要声称已全量翻译。
+- 版本仍 1.5.278/312 debug，仅 adb 安装；发布需用户明确确认。
+
+## 慢病策略矩阵内置（2026-11-30 起）
+
+- 源文件：`语音训练/资深AI康养师APP_慢病与大病全域康养策略矩阵_V1.0 (1).docx`；运行时数据：`hardware/android/app/src/main/assets/strategy_matrix_v1.json`；摘要：`docs/strategy-matrix-v1.md`。
+- 入口：「我的 → 我的慢病策略」（HealthContext 匹配疾病卡）；展示关键指标、复查/自测频率、恶化信号、共情禁区、通用红旗与就医时间窗、多病共存排序、安全底线。
+- 新增疾病卡/规则以 docx 表格为准，不要凭记忆编造；原型/轨迹/红旗/安全底线必须保留原意（可控不可根治、进展性不可逆、肿瘤不承诺痊愈、免疫不劝停药等）。
+- 档案接口 403/离线时用今日方案缓存恢复疾病标签；匹配不到就显示“未匹配”，仍展示通用红旗。
+- 页面 AI 按钮会把当前疾病卡上下文注入对话；后端默认 system prompt 全量接入需部署（未部署）。
+- 版本仍 1.5.278/312 debug，仅 adb 安装；发布需用户明确确认。
+
+## 会员权益与赠送（2026-11-30 起）
+
+- 黄磊账号（7d6a50f8-a153-4f2d-b812-eff5aaac9656）已于 2026-11-30 赠送个人会员 1 年，到期 2027-11-30，计划 personal/199档，订单 MO2026113005301693832009。
+- 当前生产无管理员赠送接口；本次经 mock 支付通道发放，payment_method=mock、无真实扣款。不要把它当正式财务赠送；如需纯赠送，应新增 /api/v1/admin/membership/gift（管理员鉴权+审计）并清理/标注该订单。
+- 会员状态/额度以 `/api/v1/membership/status` 为准；到期前应提醒续费；家庭其他成员不被个人会员覆盖。
+- 不要记录用户 token/手机号/邮箱到文档；订单与到期信息可留内部证据。
+
+## 检验趋势与今日方案口径统一（2026-11-30 复盘后必读）
+
+- 任何页面展示"异常/复查"结论前，必须使用同一份趋势事实；趋势卡说控制住，今日方案的大标题就不能再写"某某异常 30.0、复查"。
+- HealthNarrativeCorrector 负责回写：daily-guidance/首页准则的 headline、abnormal_alerts、缓存文本；乙肝已控制时大标题改为简短复查安排，趋势说明降为绿色小字；不得把趋势说明重新塞回最大标题。
+- 6月报告 analysis 本身是低风险（DNA处于检测下限）；旧的 service 聚合/旧 parser item (30.0/ref3/abnormal) 是矛盾来源，后端部署后仍需重新解析。
+- 审计结论：/daily-guidance 有旧异常（客户端已纠正）；/reminders/today、/health-overview、/daily-care/morning 无；AI/Web/Harmony 未统一，需后端部署。
+- 不要删除疾病策略页里的"慢性乙肝"疾病本身；只纠正"异常/高风险"叙事。
+
+## 复查紧迫色与首页待办（2026-11-30 起）
+
+- PlanUrgency：>7天紫；计划日前7天~当天、超期1-7天爱马仕橙；超期>7天红色（care_sos）。档案趋势卡日期行与首页待办必须同规则。
+- 首页待办：计划复查日前一天12:00起显示（如12/30计划→12/29下午）；已办/忽略按 sourceId+nextDate 本地持久化；尽量同步服务端 tasks complete/cancel，失败也要本地隐藏并提示。
+- 无临近计划时显示空态“暂无临近复查待办”；不要隐藏整个入口。
+- 待办只根据 CareTrendPlanner 计划；不要用后端旧 task due 充当计划日期。
+- 版本仍1.5.278/312 debug，仅 adb；发布需用户确认。
+
+## 今日方案乙肝提示节奏（2026-11-30 起）
+
+- 今日康养方案**不能每天出现乙肝**；大标题永远不放乙肝异常。
+- 乙肝趋势小字只在两种情况出现：计划复查日**前一天 12:00 起**（如 12/29 计划→12/28），以及**每个自然月第一次打开今日方案**时一次；其余时间从数据/缓存中移除 `_trend_notice`。
+- 月度提示状态按成员持久化，避免同一月反复提示；月度提示文案为“本月检验趋势小结”，计划前一天文案为“明天计划复查”。
+- 首页待办仍按计划日前一天 12:00 出现；趋势卡（档案页）可继续每天展示计划日期与颜色，用户明确区分“今日方案提示”与“档案趋势”。
+
+## 全局检验提示节奏（2026-11-30 起，必读）
+
+- 乙肝只是样本，所有 CareTrendPlanner 计划（ANCA/RF/ESR/LDL/尿酸等）同一规则：
+  - 今日康养方案的大标题/abnormal_alerts/字段**不得每天出现具体检验指标的异常/复查**；
+  - 只在**任一计划复查日前一天 12:00 起**出现“明天计划复查”；
+  - 日常只在**每个自然月第一次打开今日方案**时出现一次“本月检验趋势小结”；
+  - 其余时间移除 `_trend_notice`，其他健康提醒（血压/用药/活动）保留。
+- HealthNarrativeCorrector 保存全部计划；CareTrendPlanner 的所有计划都要有 trendText；不要只处理 hbv-dna。
+- 档案页趋势卡仍每天展示事实与颜色；首页待办按计划前一天出现；不要混用“今日方案提示”和“档案事实”。
+- 版本仍1.5.278/312 debug，仅 adb；发布需用户确认。
+
+## 玉成 YC SDK（2026-11-30 起，必读）
+
+- SDK 来源 D:\DSH\zhongyi\玉成SDK；libs 内 ycbtsdk-release.aar 已是 4.0.5；jl_bt_ota 10932；rtk-core/dfu/bbpro jars；jniLibs 有 libEcgAnaly/libRtkAesJni。
+- 新 API：YCBTClient.connectBle(String) 已移除，必须用 connectBleDevice(BluetoothDevice, BleConnectResponse)；扫描必须保留 ScanDeviceBean.device。
+- YC 设备路径：YuchengRingActivity 连接成功 → profileId=yucheng_ring → YuchengRingReader 读 history → RingSyncManager（platform=yucheng/data_type=yucheng）；Veepoo IZ18/C16 路径保持不变。
+- 硬件未到，YC 字段单位/历史数据/实时点测/自动同步均未真机验证；不要声称已支持，按 docs/yucheng-sdk-integration-2026-11-30.md 的测试步骤做。
+- 版本 1.5.279/313 debug，仅 adb；发布需用户确认。
+
+## 首页 AI 今日行动稳定性（2026-11-30 起，必读）
+
+- 首页动态卡片（AI 今日行动、今日上报、待办、个人方案）不能只靠字段判断是否已插入；Fragment View 重建后字段可能指向旧 View。
+- 必须：onDestroyView 清空 dailyReportCard/interventionCard/interventionBody；插入前按 tag 清当前 root 旧卡；不拿旧卡片当锚点；固定 AI 卡在场景快捷入口之后、健康数据之前；onResume 保证存在。
+- AI 今日行动是用户口中的“AI爆款”主栏目，任何改造不得让它消失/重复；回归方法：冷启动、切 2–3 轮 Tab、返回首页，uiautomator 中“AI 今日行动”数量必须为 1。
+
+## 长辈模式（2026-11-30 起）
+
+- 切换：我的 → 长辈模式（分享健康成果卡下方），整行点击开/关。
+- 自动推荐：年龄≥50、未开启、未点“暂不”时，首页显示推荐卡；点开启立即生效，点暂不后不再推荐。
+- ElderMode 全局字号 1.2；底部导航不放大；健康数据/今日上报/AI 今日行动/语音/档案/提醒/家庭/全部服务/待办/三餐/健康分入口全部保留，只调整顺序和字号，不 GONE。
+- 不要再用 1.4 字号（会撑爆底部导航/固定高度区域）；新增页面在长辈模式下需检查裁切。
+
+## 睡眠语义（2026-11-30 起，必读）
+
+- 穿戴 sleep 的 `latest_at` 是**醒来时间（UTC 裸时间）**，不能直接当“昨夜”；必须换算本地时区后分类：
+  11:00–17:59 → 今日/昨日午睡；18:00 后 → 今日小睡；05:00–10:59 → 昨夜/昨日夜间；其他 → 最近睡眠。
+- 首页问候/健康数据睡眠卡必须使用 `SleepInsight`；后端 morning 返回 `sleep_kind/sleep_label/sleep_at`。
+- 午睡不能套用“昨夜睡眠不足/偏少/补恢复”逻辑；只有 kind=night 且 <6h 才进入夜间不足建议。
+- 数据库记录不改；显示按时间戳解释。后端修复未部署前 Android 客户端兜底；Web/Harmony/语音需部署后一致。
+
+## 长辈模式重排（2026-11-30 更新，必读）
+
+- 长辈模式**不能隐藏功能**：健康数据（cardHomeMetrics）、今日上报、待办、AI 今日行动、语音/档案/提醒/家庭/全部服务、活动三餐、健康分入口都必须保留。
+- 首页顺序：问候头 → 健康数据（第一屏）→ AI 介绍/快捷入口 → AI 今日行动 → 其他卡片；健康数据标题行在长辈字号下竖排，避免被电量/更新时间挤没。
+- 快捷入口在长辈模式下放大到约132×126dp并允许两行；底部导航不随全局字号放大；AI 介绍区缩小。
+- 真机回归：长辈模式下第一屏必须看到心率/血氧/睡眠/步数；睡眠标签按 SleepInsight（今日午睡/昨夜睡眠）。
+- 版本 1.5.282/316 debug；发布需用户确认。
+
+## 长辈模式实测重做（2026-11-30 15:00 更新，必读）
+
+- 长辈首页第一屏必须是健康数据（心率/血氧/睡眠/步数），不能隐藏 cardHomeMetrics；标题竖排大字。
+- 文字用老人能直接懂的话：AI 康养师 / 今天要做的事 / 记录今天的情况 / 要办的事 / 今天怎么吃、怎么动；问候短句。
+- 快捷入口竖排大按钮五个（语音问询、健康档案、今日提醒、家庭、全部服务），不要横向滑动裁切。
+- AI 长建议卡在长辈首页收起，完整内容从“今日方案”进入；这不等于删功能。
+- 动态卡片晚加载要周期性重新套长辈字号（HomeFragment elderTuneTask），否则小字漏放大。
+- 正常模式回归必须做：不能出现 getString(0) 崩溃；elderText 的 normal 参数不能传 0。
+- 版本 1.5.287/321 debug；发布需用户确认。
+
+## 长辈模式最终口径（2026-11-30 15:05，必读）
+
+- 长辈首页第一屏：问候短句 → 健康数据（心率/血氧/睡眠/步数/卡路里/距离）→ AI 卡（短句）→ 竖排五个功能入口 → AI 今日行动 → 其他卡片。
+- 文字必须老人能懂：AI 康养师 / 今天要做的事 / 记录今天的情况 / 要办的事 / 今天怎么吃、怎么动 / 看健康评分和建议 / 今日方案 / 记录三餐 / 紧急拨120。
+- 功能不丢：健康数据、健康分、今日上报、待办、AI 今日行动、语音问询、健康档案、今日提醒、家庭、全部服务、活动三餐都保留；长 AI 时段建议在长辈首页收起，完整内容从“今日方案”进入。
+- 快捷入口必须竖排全宽，不能横向滑动裁切；动态卡片必须周期性重新套长辈字号。
+- 已实测：正常模式/长辈模式均无 getString(0) 崩溃；版本 1.5.288/322 debug。
+
+## 语音代码更新与 C16 测试账号（2026-11-30 17:50，必读）
+
+- 最新 Android 1.5.319/353 仅 adb 安装（华为 CET-AL00），未发布；1.5.319 修复 YC（玉成）界面已连接仍显示未连接：主动查询 `YCBTClient.connectState()`、连接后取消自动扫描、后台 RingAutoSync 失败不再误断 YC、扫描只展示内置 SDK 识别设备；真机页面显示“已连接：YC121 71F2（玉成 SDK）”。新设备历史读取返回 code=-4，提示“暂无历史数据，请佩戴并记录后再读”。发布门禁 GATE PASS、lint 通过，本地清单 1.5.319/353（APK SHA256 `FF63E155…E30EC1`）待 DEPLOY_PASS 上传。
+- 1.5.311/345 的语音唤醒后台对话/AEC/503 容错 + 数据时段预取/同步强制刷新；1.5.305/339 的 WebRTC/barge-in/partial ASR 保留。
+- 后端 `/voice/realtime` 有 `answer_task` 取消与 partial ASR（每 1.5s、最多 2 次/句）；LiveKit Agent 收到 barge_in 丢弃旧 TTS 并转发 interrupt；**均未部署**，生产旧链路不生效。
+- 真实 token 级 ASR/TTS 未完成：腾讯 `SentenceRecognition`/TTS 是整句/文件 API；只能做 partial + 按句 TTS，不得写成 token 级流式。代码另有可选分句级 TTS 分块 `VOICE_TTS_CHUNK_MODE=clause`（默认 sentence，未部署）。SFT/DPO/124 真实生成评测仍阻塞。
+- 10 语言 daily-brief 生产只读冒烟 10/10 通过（安全证据 `docs/voice-10lang-smoke-2026-11-30.md`）；非中文里的中文是用户数据，不是 UI 回退；未做 10 语言 TTS/真人语音。
+- V3.0 提示词已接 companion + `/voice/turn*`（`ChatRequest.voice_system_prompt`，不拼 query；`VOICE_USE_PROMPT_V3=0` 回退），静态评测 A 104/104、B 131/131、C 121/124；**未部署、未 SSE 冒烟**，部署须带 `voice_prompt_v3.py` + `service/assets/system_prompt_v3.0.md`。
+- 测试用测试账号「语音测试」（手机号 19900007777，密码不落文档）；C16 MAC `41:42:1D:C0:9C:BA` 已绑定到测试成员 `cee9614d-1a48-4a7f-a40b-d4aa58dea717`，服务端 devices active=1（profile_id=veepoo_c16）；页面已连接，电量/心率/血氧实测；测试账号无完整档案，通用三餐提示属预期。
+- 离线语音包：真机实际下载 113MB/约118M 解压完成、本地 VITS 试听生成并 AudioTrack 播放；URL/7 文件/SHA256 均核对；语音机器人菜单保留。**飞行模式断网实测通过**（`airplane_mode_on=1` 下生成 84276 samples/5.27s 并播放，测后已恢复网络）。
+- 真机取证：`_scratch/real_device/evidence_20261130_voice_c16/`；说明 `docs/voice-code-update-2026-11-30.md`。USB 调试期仍只 adb install，禁止发布。
+- 真人验收入口：`docs/voice-real-device-acceptance-2026-11-30.md`（10 次话术 + 50 次标准），采集脚本 `_scratch/voice_acceptance/collect.py`；当前只做工具自检，真人未测，不得把 PCM 注入/主机合成语音算作真人通过。
+
+## 长辈模式去密度（2026-11-30 15:12，必读）
+
+- 长辈模式不是把所有内容缩小，而是**只留最重要信息，详细内容进二级页**。
+- 首页只保留：短问候、健康数据、AI 一句话、竖排五个功能、今日行动（只留动作）、待办空态一行、三餐一行+按钮、上报标题+按钮。
+- 不显示：完成率、行为依据、异常分级、数据信任说明、长免责声明、三餐详细长段（改从“今日方案”进）。
+- 任何“收起”必须保留明确入口，不能真删功能。
+- 版本 1.5.290/324 debug；发布需用户确认。
+
+## 长辈模式对标与后续（2026-11-30 15:20，必读）
+
+- 本轮已把快捷入口做成 2×3 大宫格，并加“求助”大按钮（拨打120/取消，不自动拨号）。
+- 对标结论：支付宝长辈模式首页只留4个核心入口+常用服务；微信适老化规范要求主要文字≥18pt、对比度4.5:1、主要点击区≥60×60pt、主要操作首屏可见。
+- 当前差距：首页仍比支付宝长；常用入口不能自定义；灰色说明文字未逐项测对比度；字号1.2未到1.4。
+- 下一步优先级：自定义4个常用入口 → 首屏只留4主入口 → 对比度审计 → 1.3-1.4倍字号重排 → 真实老人可用性测试。
+- 详细对标 docs/elder-ui-benchmark-2026-11-30.md。
+
+## AI 生成内容落库与 10 分钟刷新（2026-11-30 强制，必须遵守）
+
+- 所有 AI 生成内容（三餐活动、AI 今日行动、今日方案等）成功生成后必须写数据库表：端侧 `LocalDataDb.ai_data`，kind 稳定；禁止只存内存/只存 SharedPreferences。
+- 页面/登录首帧先读 `AiSnapshotStore.load` 立即渲染；10 分钟内 `isFresh=true` 不发网络请求。
+- 超过 10 分钟：先保持旧内容可见，再后台刷新；成功后覆盖快照，失败保留旧值。
+- 有旧快照时禁止先 `removeAllViews()` 清成白板/加载页；加载态只允许在完全没有快照时出现。
+- 新增 AI 卡片必须按 docs/ai-generated-data-persistence-2026-11-30.md 接入；代码审查检查登录/冷启动/断网三场景。
+- 目前是端侧 SQLite 表；跨设备需要服务端 ai_snapshots 表与接口，未部署前不得声称跨设备同步。
+
+## 首页康养准则时段化（2026-11-30 起，必读）
+
+- 首页“AI时段康养建议”不能所有时段都用“今天不用急/先做一件小事/复查的事我陪你”通用句。
+- Android `HomeGuidancePersonalizer` 按 12 个2小时时段给不同动作；按今日午睡/昨夜睡眠/高血压/用药/今日不适/血压/步数/三餐改写标题和最多2条建议。
+- 10分钟快照门禁保留，但检测到 slot 变化时必须允许立即刷新；首页15秒检查一次，跨2小时边界换内容。
+- 刷新期间保留旧内容，禁止清空白板；今日方案详情页同样处理。
+- 后端 `build_home_guidance` 已改，但未部署；Android 本地兜底当前生效，Web/Harmony 部署后才一致。
+- 禁止再用“慢慢来/不用急/照顾好自己”作为所有时段的通用标题。
+
+## 首页康养准则专业化（2026-11-30 收口，必读）
+
+- 12 个2小时时段各有不同动作；禁止所有时段共用“慢慢来/不用急/先做一件小事”。
+- 身体状态绑定：午睡、夜间睡眠不足、高血压、用药、今日不适、三餐；数据不准确/过期时宁可不写，不能编造。
+- 同一数据不要在标题和两条建议里重复；血压具体值不进叙述文本，用“按医嘱测血压”。
+- 首页15秒检查 slot，跨2小时边界立即刷新；slot 变化可绕过10分钟快照门禁，但刷新期间保留旧内容。
+- Android 已有 HomeGuidancePersonalizer 本地兜底；后端 build_home_guidance 已改但未部署，Web/Harmony 需部署后一致。
+
+## 鸿蒙命令行构建（2026-12-01 实测可用）
+
+- DevEco Studio 装在 `C:\Program Files\Huawei\DevEco Studio`（自带 hvigor/ohpm/node/jbr/sdk，SDK 6.1.1 / API 24）。
+- 构建命令（缺 java 会报 `spawn java ENOENT`，必须把 `jbr\bin` 加进 PATH）：
+
+```powershell
+$env:DEVECO_SDK_HOME='C:\Program Files\Huawei\DevEco Studio\sdk'
+$env:JAVA_HOME='C:\Program Files\Huawei\DevEco Studio\jbr'
+$env:PATH='C:\Program Files\Huawei\DevEco Studio\tools\node;C:\Program Files\Huawei\DevEco Studio\jbr\bin;' + $env:PATH
+Set-Location hardware\harmonyos\LingdongKangyang
+& 'C:\Program Files\Huawei\DevEco Studio\tools\hvigor\bin\hvigorw.bat' --mode module -p product=default -p buildMode=debug assembleHap --no-daemon
+```
+
+- 产物：`entry\build\default\outputs\default\entry-default-signed.hap`；冷构建约 30s，增量 7–20s。
+- **未被任何页面 import 的 `.ets` 不会被编译**：新文件必须先接入调用点，构建通过才代表类型检查通过（已用故意报错验证过）。
+- ArkUI 里 `build()` 调用的视图方法必须带 `@Builder`；改文件时别把上一行的 `@Builder` 挤给新插入的方法（踩过一次）。
+- 本机只验证“编译通过”，没有鸿蒙真机/镜像 → 运行时仍属未验证，不得写成已验收。

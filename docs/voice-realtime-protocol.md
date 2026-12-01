@@ -64,7 +64,7 @@ wss://<host>/api/v1/voice/realtime?token=<access_token>&member_id=<member_id>&la
 | 端 | 采集 | 播放 | WS | 现状 | 待做 |
 |---|---|---|---|---|---|
 | Android | `AudioRecord` 16k mono（`VOICE_COMMUNICATION`←→`MIC` 回退） | `MediaPlayer` 队列 + `AudioTrack`（离线 VITS） | `OkHttp`/原生 WS | **已实现** `RealtimeVoiceActivity` | kiosk 化、本地 KWS、设备 token |
-| HarmonyOS | `AudioCapturer` 16k/16bit/mono | `AVPlayer`（mp3 临时文件）或 `AudioRenderer` | `@ohos.net.webSocket` | **未实现**：只有 `Speech.ets`（系统 ASR）+ `/voice/turn`、`/voice/turn/text-stream` | 新增实时页：WS + 采集 + 播放队列 + RMS 打断 |
+| HarmonyOS | `AudioCapturer` 16k/16bit/mono | `AVPlayer` 播临时 mp3 | `@ohos.net.webSocket` | **已实现**（`services/RealtimeVoice.ets` + 「语音」页「实时对话」入口）；**HAP 编译通过，未真机验证** | 真机验收：5 轮对话、插话、断网、返回键 |
 | iOS | `AVAudioEngine` 采集 16k PCM（`installTap` 重采样） | `AVAudioPlayer`/`AVAudioEngine` 播 mp3 | `URLSessionWebSocketTask` | **无工程** | 新建 SwiftUI 工程（按 `docs/ios-full-page-spec.md`） |
 | 机器人设备 | 4 麦阵列 AEC 输出 16k PCM | 喇叭 3W+ | 同一 WS | 视主板方案 | 协议同 §2–§4，无需额外后端 |
 
