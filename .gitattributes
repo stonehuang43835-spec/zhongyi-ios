@@ -1,0 +1,14 @@
+* text=auto
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.zip binary
+*.jar binary
+*.aar binary
+*.apk binary
+*.hap binary
+*.p12 binary
+*.p8 binary

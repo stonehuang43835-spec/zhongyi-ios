@@ -1,0 +1,59 @@
+# ===== 大体积产物 / 数据（Gitee 社区版：单仓库 500MB、单文件 50MB，禁止入库）=====
+.toolchain/
+_scratch/
+玉成SDK/
+zhongyi-agentic/updates/
+zhongyi-agentic/backend/uploads/
+zhongyi-agentic/backend/graphrag/
+hardware/android/offline-tts-pack/
+hardware/harmonyos/_verify/
+hardware/harmonyos/_scratch/
+_browser_test/
+_tonguebench.zip.parts
+_hcaar/
+_hc_aar/
+_layout_backup_i18n/
+_office_samples/
+
+# ===== 依赖 =====
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ===== 构建产物 =====
+build/
+.gradle/
+.cxx/
+.hvigor/
+oh_modules/
+*.apk
+*.aab
+*.hap
+*.app
+*.ipa
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+*.log
+_build*.log
+_release*.log
+
+# ===== 签名 / 证书：绝不入库 =====
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+release-keys/
+
+# ===== 敏感会话 / 凭据 =====
+*.pref
+*.token
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
