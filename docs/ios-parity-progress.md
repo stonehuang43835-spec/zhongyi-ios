@@ -96,6 +96,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 档案分栏 | ✅ 新增「完整档案」；「基本信息」接建档页 |
 | 编译 | `BUILD SUCCEEDED`（累计第 11 次绿） |
 
+## 第 10 轮
+
+| 模块 | 说明 |
+|---|---|
+| 临床工具页 | ✅ 三 Tab：症状分诊 `/clinical/triage`、用药安全 `/clinical/medication/check`、GAD-7 `/clinical/mental/gad7`（7 题 0–3 分） |
+| 安全边界 | ✅ 页脚固定提示：仅参考分流，胸痛/呼吸困难/意识不清立即 120 |
+| 我的页 | ✅ 新增「临床工具」入口 |
+| 编译 | `BUILD SUCCEEDED`（累计第 12 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
