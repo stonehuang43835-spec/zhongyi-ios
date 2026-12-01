@@ -16,6 +16,14 @@ enum DemoMode {
         return 0
     }
 
+    /// 二级页面直达（仅演示/截图用）：metric/health/tongue/membership/family/device/records/coach
+    static var route: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let index = args.firstIndex(of: "-demoRoute"), index + 1 < args.count else { return nil }
+        let value = args[index + 1]
+        return value.isEmpty ? nil : value
+    }
+
     static let memberId = "demo-member"
     static let familyId = "demo-family"
 

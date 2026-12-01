@@ -47,10 +47,15 @@ struct MetricValue {
     let latestAt: String?
 }
 
+struct DemoRoute: Identifiable {
+    let id: String
+}
+
 struct MainTabView: View {
     @EnvironmentObject private var session: SessionStore
     @State private var tab: Int = DemoMode.initialTab
     @State private var showVoice = false
+    @State private var demoRoute: DemoRoute?
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -81,6 +86,32 @@ struct MainTabView: View {
             .padding(.bottom, 78)
         }
         .sheet(isPresented: $showVoice) { VoiceSheet() }
+        .fullScreenCover(item: $demoRoute) { route in
+            NavigationStack {
+                demoDestination(route.id)
+            }
+        }
+        .task {
+            if let value = DemoMode.route, demoRoute == nil {
+                demoRoute = DemoRoute(id: value)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func demoDestination(_ route: String) -> some View {
+        switch route {
+        case "metric": MetricDetailView(metric: .heartRate)
+        case "health": HealthStatusLoaderView()
+        case "tongue": TongueView()
+        case "membership": MembershipView()
+        case "family": FamilyView()
+        case "device": DevicesView()
+        case "records": RecordsCenterView()
+        case "coach": CoachesView()
+        case "guide": DailyGuidanceView()
+        default: EmptyState(icon: "questionmark.circle", title: "未知演示页面")
+        }
     }
 }
 
