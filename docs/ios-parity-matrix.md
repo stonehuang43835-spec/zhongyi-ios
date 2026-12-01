@@ -9,7 +9,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（SwiftUI + XcodeGen）。
 | Android 页面 / 功能 | iOS 对应 | 状态 | 证据 |
 |---|---|---|---|
 | MainActivity（4 Tab + 语音） | `MainTabView` | ✅ | [tab-0](ios-shots/tab-0.png) |
-| HomeFragment（今日） | `HomeTabView` | ✅ | [tab-0](ios-shots/tab-0.png) |
+| HomeFragment（今日） | `HomeTabView`（按 Android 1.5.147 重构） | ✅ | [02-home](ios-shots/02-home.png) |
 | ChatFragment（问询） | `ChatTabView` | ✅ | [tab-1](ios-shots/tab-1.png) |
 | CareFragment（档案） | `ArchiveTabView` | ✅ | [tab-2](ios-shots/tab-2.png) |
 | ProfileFragment（我的） | `ProfileTabView` | ✅ | [tab-3](ios-shots/tab-3.png) |

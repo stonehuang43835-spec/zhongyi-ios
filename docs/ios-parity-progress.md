@@ -1,4 +1,4 @@
-# iOS 与 Android 对齐进度（2026-12-01 起，按轮次追加）
+﻿# iOS 与 Android 对齐进度（2026-12-01 起，按轮次追加）
 
 Android 基准：57 Activity + 4 Fragment、51,916 行、102 个 `/api/v1` 端点。
 iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）。
@@ -248,6 +248,13 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 按钮配色 | ✅ 语音页「说完了」默认蓝 → care_ink |
 | 编译 | `BUILD SUCCEEDED`（累计第 27 次绿） |
 
+## 第 26 轮
+
+| 模块 | 说明 |
+|---|---|
+| 首页重构 | ✅ 对照 Android 1.5.147 截图重做：头像问候头 + 铃铛/更多、紫色「每日康养」hero（headline+副标题+查看完整准则）、四宫格快捷入口（语音问询/健康档案/今日提醒/家庭）、两列带图标指标（10 项 + 更新于）、AI 今日行动 + 三枚快捷胶囊 |
+| 对照依据 | Android [android-home-after-approval-sync-1.5.147.png](android-home-after-approval-sync-1.5.147.png) vs iOS [02-home](ios-shots/02-home.png) |
+| 编译 | `BUILD SUCCEEDED`（累计第 28 次绿） |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
