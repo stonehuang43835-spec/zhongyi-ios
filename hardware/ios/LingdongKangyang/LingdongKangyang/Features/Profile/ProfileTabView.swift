@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 struct ProfileTabView: View {
     @EnvironmentObject private var session: SessionStore
@@ -8,6 +8,7 @@ struct ProfileTabView: View {
     @State private var errorText: String?
     @State private var showLanguage = false
     @State private var elderMode = false
+    @AppStorage("greeting_voice_enabled") private var greetingVoice = true
 
     private let languages: [(String, String)] = [
         ("zh-CN", "简体中文"), ("en", "English"), ("th", "ไทย"), ("vi", "Tiếng Việt"),
@@ -20,112 +21,137 @@ struct ProfileTabView: View {
             ZStack {
                 Tokens.background.ignoresSafeArea()
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        accountCard
-                        membershipCard
+                    VStack(alignment: .leading, spacing: 14) {
+                        header
+                        accountHero
+                        householdCard
+                        sectionLabel("康养服务")
                         menuCard
-                        if let errorText { Banner(text: errorText) }
                         Button("退出登录") { session.logout() }
                             .font(.system(size: 15))
                             .foregroundStyle(Tokens.hermes)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
+                        if let errorText { Banner(text: errorText) }
                     }
                     .padding(16)
-                    .padding(.bottom, 96)
+                    .padding(.bottom, 110)
                 }
+                .refreshable { await loadMembership() }
             }
-            .navigationTitle(L10n.t("profile.title", session.language))
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             .task { await loadMembership() }
-            .sheet(isPresented: $showLanguage) {
-                languageSheet
-            }
+            .sheet(isPresented: $showLanguage) { languageSheet }
         }
     }
 
-    private var accountCard: some View {
-        HeroCard {
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("MY CARE SPACE")
+                .font(.system(size: 11, weight: .bold))
+                .tracking(1.2)
+                .foregroundStyle(Tokens.purple)
+            Text("我的")
+                .font(.system(size: 26, weight: .bold))
+                .foregroundStyle(Tokens.ink)
+        }
+    }
+
+    private var accountHero: some View {
+        HStack(alignment: .center, spacing: 14) {
+            Text(initial)
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(Tokens.purple)
+                .frame(width: 66, height: 66)
+                .background(Tokens.purpleSoft.opacity(0.7))
+                .clipShape(Circle())
+
+            VStack(alignment: .leading, spacing: 5) {
+                Text(displayName)
+                    .font(.system(size: 19, weight: .semibold))
+                    .foregroundStyle(Tokens.ink)
+                Text(phoneHint)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                if let chip = membershipChip {
+                    Text(chip)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Tokens.purple)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Tokens.purpleSoft.opacity(0.6))
+                        .clipShape(Capsule())
+                }
+            }
+            Spacer()
+            NavigationLink { AvatarView() } label: {
+                Image(systemName: "pencil")
+                    .font(.system(size: 15))
+                    .foregroundStyle(Tokens.ink)
+                    .frame(width: 38, height: 38)
+                    .background(Tokens.card)
+                    .clipShape(Circle())
+                    .shadow(color: .black.opacity(0.06), radius: 6, y: 2)
+            }
+        }
+        .padding(16)
+        .background(
+            LinearGradient(colors: [Tokens.purpleSoft.opacity(0.55), Color.white],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var householdCard: some View {
+        NavigationLink { FamilyView() } label: {
             HStack(spacing: 12) {
-                IconCircle(systemName: "person.fill", tint: Tokens.purple, size: 52)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(session.memberId ?? "未登录")
-                        .font(.system(size: 16, weight: .semibold))
+                IconCircle(systemName: "person.2.fill", tint: Tokens.purple, size: 42)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("我的家庭")
+                        .font(.system(size: 16, weight: .medium))
                         .foregroundStyle(Tokens.ink)
-                    Text("与安卓、鸿蒙共用同一账号与档案")
+                    Text("家庭空间 · 成员与邀请")
                         .font(.system(size: 12))
                         .foregroundStyle(Tokens.sub)
                 }
                 Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub.opacity(0.6))
             }
+            .padding(14)
+            .background(Tokens.card)
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Tokens.border, lineWidth: 1))
         }
+        .buttonStyle(.plain)
     }
 
-    private var membershipCard: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(title: "会员与额度", action: "查看") {}
-                if loading && membership.isEmpty {
-                    LoadingBar()
-                } else if membership.isEmpty {
-                    Text("暂未获取到会员信息")
-                        .font(.system(size: 13))
-                        .foregroundStyle(Tokens.sub)
-                } else {
-                    ForEach(membershipRows, id: \.0) { row in
-                        HStack {
-                            Text(row.0).font(.system(size: 13)).foregroundStyle(Tokens.sub)
-                            Spacer()
-                            Text(row.1).font(.system(size: 14, weight: .medium)).foregroundStyle(Tokens.ink)
-                        }
-                    }
-                }
-            }
-        }
+    private func sectionLabel(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(Tokens.sub)
+            .padding(.top, 2)
     }
 
     private var menuCard: some View {
         HeroCard {
             VStack(spacing: 0) {
-                navRow("会员与额度", "crown", "套餐 / 次数", MembershipView())
+                navRow("会员充值", "crown", membershipSubtitle, MembershipView())
                 Divider().background(Tokens.border)
-                navRow("语音记录", "waveform", "一句话上报", VoiceCommandView())
+                navRow("健康档案", "doc.text.fill", "概览 / 趋势 / 记录", HealthArchiveView())
                 Divider().background(Tokens.border)
-                navRow("家庭", "person.2", "邀请 / 成员 / 审批", FamilyView())
+                Button { greetingVoice.toggle() } label: {
+                    rowContent("每日问候语", "sparkles", greetingVoice ? "语音开" : "语音关", tint: Tokens.sub)
+                }
                 Divider().background(Tokens.border)
-                navRow("预警", "bell", "风险与提醒", AlertsView())
+                navRow("推荐有礼", "gift.fill", "分享得积分", ReferralView(), trailingTint: Tokens.hermes)
                 Divider().background(Tokens.border)
-                navRow("分享成果卡", "square.and.arrow.up", "生成健康卡", ShareCardView())
+                navRow("知情同意与安全", "checkmark.shield.fill", "健康咨询授权", ConsentView())
                 Divider().background(Tokens.border)
-                navRow("康养教练", "stethoscope", "在线指导", CoachesView())
+                navRow("设备与数据同步", "externaldrive.fill", "绑定 / 同步 / 能力", DevicesView())
                 Divider().background(Tokens.border)
-                navRow("我的咨询", "bubble.left.and.bubble.right", "问答记录", CoachConsultationsView())
-                Divider().background(Tokens.border)
-                navRow("全部服务", "square.grid.2x2", "功能总入口", ServiceHubView())
-                Divider().background(Tokens.border)
-                navRow("邀请有礼", "gift", "邀请码与奖励", ReferralView())
-                Divider().background(Tokens.border)
-                navRow("更换头像", "person.crop.circle", "同步到家庭视图", AvatarView())
-                Divider().background(Tokens.border)
-                navRow("临床工具", "cross.case", "分诊 / 用药 / 量表", ClinicalToolsView())
-                Divider().background(Tokens.border)
-                navRow("女性健康", "heart.text.square", "筛查建议", WomenHealthView())
-                Divider().background(Tokens.border)
-                navRow("心电测量", "waveform.path.ecg", "需穿戴 SDK", ECGView())
-                Divider().background(Tokens.border)
-                navRow("隐私与数据", "lock.shield", "导出 / 删除", PrivacyView())
-                Divider().background(Tokens.border)
-                navRow("后台监测", "bell.badge", "久坐 / 预警 / 问候", MonitorSettingsView())
-                Divider().background(Tokens.border)
-                navRow("历史问询", "clock.arrow.circlepath", "过往对话", ConversationHistoryView())
-                Divider().background(Tokens.border)
-                navRow("智能穿戴", "applewatch", "连接戒指/手环后自动同步", DevicesView())
-                Divider().background(Tokens.border)
-                navRow("设备与数据", "externaldrive", "绑定、同步、能力矩阵", DevicesView())
-                Divider().background(Tokens.border)
-                navRow("舌象记录", "camera.macro", "拍摄与历史", TongueView())
-                Divider().background(Tokens.border)
-                navRow("知情同意", "checkmark.shield", "健康咨询授权", ConsentView())
+                navRow("玲珑戒指", "circle.hexagongrid.fill", "未连接", DevicesView())
                 Divider().background(Tokens.border)
                 Button { showLanguage = true } label: {
                     rowContent("语言", "globe", currentLanguageName)
@@ -135,7 +161,7 @@ struct ProfileTabView: View {
                     rowContent("长辈模式", "textformat.size.larger", elderMode ? "已开启" : "关闭")
                 }
                 Divider().background(Tokens.border)
-                navRow("关于", "info.circle", "版本与政策", AboutView())
+                navRow("关于", "info.circle.fill", "版本与政策", AboutView())
             }
         }
     }
@@ -144,30 +170,34 @@ struct ProfileTabView: View {
         _ title: String,
         _ icon: String,
         _ trailing: String,
-        _ destination: Destination
+        _ destination: Destination,
+        trailingTint: Color = Tokens.sub
     ) -> some View {
         NavigationLink { destination } label: {
-            rowContent(title, icon, trailing)
+            rowContent(title, icon, trailing, tint: trailingTint)
         }
         .buttonStyle(.plain)
     }
 
-    private func menuRow(_ title: String, _ icon: String, _ trailing: String) -> some View {
-        rowContent(title, icon, trailing)
-    }
-
-    private func rowContent(_ title: String, _ icon: String, _ trailing: String) -> some View {
-        HStack(spacing: 10) {
+    private func rowContent(_ title: String, _ icon: String, _ trailing: String, tint: Color = Tokens.sub) -> some View {
+        HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 15))
                 .foregroundStyle(Tokens.purple)
-                .frame(width: 24)
-            Text(title).font(.system(size: 15)).foregroundStyle(Tokens.ink)
+                .frame(width: 22)
+            Text(title)
+                .font(.system(size: 15))
+                .foregroundStyle(Tokens.ink)
             Spacer()
-            Text(trailing).font(.system(size: 12)).foregroundStyle(Tokens.sub)
-            Image(systemName: "chevron.right").font(.system(size: 11)).foregroundStyle(Tokens.sub.opacity(0.6))
+            Text(trailing)
+                .font(.system(size: 12))
+                .foregroundStyle(tint)
+                .lineLimit(1)
+            Image(systemName: "chevron.right")
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub.opacity(0.6))
         }
-        .padding(.vertical, 12)
+        .padding(.vertical, 13)
     }
 
     private var languageSheet: some View {
@@ -191,19 +221,41 @@ struct ProfileTabView: View {
         }
     }
 
-    private var currentLanguageName: String {
-        languages.first(where: { $0.0 == session.language })?.1 ?? "简体中文"
+    // MARK: - 数据
+
+    private var initial: String {
+        let name = displayName
+        return String(name.prefix(1))
     }
 
-    private var membershipRows: [(String, String)] {
-        var rows: [(String, String)] = []
-        if let plan = membership.str("plan_name") ?? membership.str("plan") { rows.append(("套餐", plan)) }
-        if let status = membership.str("status") { rows.append(("状态", MembershipText.status(status))) }
-        if let expire = membership.str("expires_at") { rows.append(("到期", String(expire.prefix(10)))) }
-        if let balance = membership.integer("token_balance") ?? membership.integer("remaining_tokens") {
-            rows.append(("剩余次数", "\(balance)"))
+    private var displayName: String {
+        membership.str("member_name") ?? session.memberId ?? "家庭成员"
+    }
+
+    private var phoneHint: String {
+        if let phone = membership.str("phone"), phone.count >= 4 {
+            return "手机号 ····\(phone.suffix(4))"
         }
-        return rows
+        return "已登录 · 与安卓、鸿蒙同一账号"
+    }
+
+    private var membershipChip: String? {
+        guard let plan = membership.str("plan_name") ?? membership.str("plan") else { return nil }
+        if let expire = membership.str("expires_at") {
+            return "\(plan) · 有效期至 \(String(expire.prefix(10)))"
+        }
+        return plan
+    }
+
+    private var membershipSubtitle: String {
+        if let balance = membership.integer("token_balance") ?? membership.integer("remaining_tokens") {
+            return "剩余 \(balance) 次"
+        }
+        return "套餐 / 额度"
+    }
+
+    private var currentLanguageName: String {
+        languages.first(where: { $0.0 == session.language })?.1 ?? "简体中文"
     }
 
     @MainActor
@@ -213,10 +265,9 @@ struct ProfileTabView: View {
         defer { loading = false }
         do {
             membership = try await session.api.membershipStatus()
+            errorText = nil
         } catch {
             errorText = error.localizedDescription
         }
     }
 }
-
-

@@ -128,7 +128,7 @@ enum DemoMode {
             return ["items": [["id": "demo-device", "display_name": "IZ18 智能戒指", "profile_id": "veepoo_iz18", "status": "active", "external_id": "EA:53:FE:52:50:28"]]]
         }
         if path.contains("/membership/status") {
-            return ["plan_name": "个人会员", "status": "active", "expires_at": "2027-11-30", "token_balance": 280]
+            return ["plan_name": "个人会员", "status": "active", "expires_at": "2027-11-30", "token_balance": 280, "member_name": "王阿姨", "phone": "13800001234"]
         }
         if path.contains("/membership/plans") {
             return ["plans": [
