@@ -23,6 +23,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 档案页 | ⛔ 占位 |
 | 语音对话 Sheet | ✅ |
 
+## 第 2 轮（2026-12-01）
+
+已完成：
+
+| 模块 | 说明 |
+|---|---|
+| 档案页（CareFragment） | 🟡 成员 hero、健康概览卡（评分/风险封顶/说明）、11 个分栏入口（点进去是「待接入」占位）、下拉刷新 |
+| 健康状态页 | ✅ 评分环、风险封顶/数据完整度 chip、维度列表、建议、AI 解读（懒加载 `/health-overview/ai`）、免责 |
+| 编译 | `BUILD SUCCEEDED`（第 2 次连续绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
@@ -30,9 +40,9 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | MainActivity（4 Tab 容器） | ✅ |
 | HomeFragment（今日） | 🟡 |
 | ChatFragment（问询） | ✅ |
-| CareFragment（档案） | ⛔ |
+| CareFragment（档案） | 🟡 |
 | ProfileFragment（我的） | 🟡 |
-| HealthStatusActivity | ⛔ |
+| HealthStatusActivity | ✅ |
 | MetricDetailActivity（10 指标） | ⛔ |
 | ExtraMetricDetailActivity | ⛔ |
 | RecordsCenterActivity | ⛔ |
