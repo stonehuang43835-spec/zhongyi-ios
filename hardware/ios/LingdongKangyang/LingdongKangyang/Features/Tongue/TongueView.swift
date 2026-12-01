@@ -1,6 +1,8 @@
 import PhotosUI
 import SwiftUI
 
+/// 对照 Android `android-tongue-analysis-fixed-1.5.167.png`：
+/// 顶部 eyebrow + 标题 + 说明 → 照片区 + 状态 + 拍照按钮 →「本次观察」四项属性 + 舌象所见 → 历史记录。
 struct TongueView: View {
     @EnvironmentObject private var session: SessionStore
 
@@ -16,9 +18,10 @@ struct TongueView: View {
         ZStack {
             Tokens.background.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
+                    header
                     captureCard
-                    if !result.isEmpty { resultCard }
+                    if !result.isEmpty { observationCard }
                     historyCard
                     if let errorText { Banner(text: errorText) }
                     Text("舌象分析仅作中医康养参考，不构成诊断；拍摄时用自然光、伸出舌头平放、避免刚进食染色食物。")
@@ -26,10 +29,11 @@ struct TongueView: View {
                         .foregroundStyle(Tokens.sub)
                 }
                 .padding(16)
+                .padding(.bottom, 40)
             }
             .refreshable { await loadHistory() }
         }
-        .navigationTitle("舌象记录")
+        .navigationTitle("舌象观察")
         .navigationBarTitleDisplayMode(.inline)
         .task { await loadHistory() }
         .onChange(of: pickerItem) { item in
@@ -38,61 +42,74 @@ struct TongueView: View {
         }
     }
 
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("TONGUE OBSERVATION")
+                .font(.system(size: 11, weight: .bold))
+                .tracking(1.2)
+                .foregroundStyle(Tokens.purple)
+            Text("舌象观察")
+                .font(.system(size: 26, weight: .bold))
+                .foregroundStyle(Tokens.ink)
+            Text("在自然光下拍一张正面舌面照片。结果只用于日常康养参考，不替代专业判断；每次记录会按日期保存并写入健康档案。")
+                .font(.system(size: 13))
+                .foregroundStyle(Tokens.sub)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     private var captureCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("拍一张舌象")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(Tokens.ink)
-                Text("选一张自然光下的舌头照片，AI 会给出舌色、苔色与调理方向。")
-                    .font(.system(size: 13))
-                    .foregroundStyle(Tokens.sub)
                 if let preview {
                     Image(uiImage: preview)
                         .resizable()
                         .scaledToFill()
-                        .frame(height: 180)
+                        .frame(height: 200)
                         .frame(maxWidth: .infinity)
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                if let status = analyzeStatus {
+                    Text(status)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(result.flag("saved") ? Tokens.green : Tokens.hermes)
                 }
                 PhotosPicker(selection: $pickerItem, matching: .images, photoLibrary: .shared()) {
                     HStack {
                         Image(systemName: "camera.fill")
-                        Text(analyzing ? "分析中…" : "选择照片并分析")
+                        Text(analyzing ? "分析中…" : "拍照 / 选择舌象照片")
                     }
-                    .font(.system(size: 15, weight: .medium))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 46)
+                    .frame(height: 48)
                     .background(analyzing ? Tokens.sub : Tokens.purple)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
                 .disabled(analyzing)
             }
         }
     }
 
-    private var resultCard: some View {
+    private var observationCard: some View {
         HeroCard {
-            VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(title: "分析结果")
-                if let color = result.str("tongue_color"), !color.isEmpty {
-                    row("舌色", color)
-                }
-                if let coating = result.str("coating_color"), !coating.isEmpty {
-                    row("苔色", coating)
-                }
-                if let shape = result.str("tongue_shape"), !shape.isEmpty {
-                    row("舌形", shape)
-                }
+            VStack(alignment: .leading, spacing: 10) {
+                Text("本次观察")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(Tokens.ink)
+                row("舌色", result.str("tongue_color"))
+                row("舌形", result.str("tongue_shape"))
+                row("苔色", result.str("coating_color"))
+                row("苔质", result.str("coating_texture"))
                 if let hints = result.str("syndrome_hints"), !hints.isEmpty {
                     row("证候提示", hints)
                 }
-                if let summary = result.str("analysis_summary"), !summary.isEmpty {
-                    Text(summary)
+                if let detail = observationText {
+                    Text("舌象所见：\(detail)")
                         .font(.system(size: 14))
                         .foregroundStyle(Tokens.ink)
                         .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 2)
                 }
                 if let suggestions = result.str("suggestions"), !suggestions.isEmpty {
                     Text(suggestions)
@@ -101,7 +118,7 @@ struct TongueView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if result.flag("saved") {
-                    Chip(text: "已保存到档案", tint: Tokens.green)
+                    Chip(text: "已保存到舌象记录与健康档案", tint: Tokens.green)
                 }
             }
         }
@@ -118,13 +135,14 @@ struct TongueView: View {
                 } else {
                     ForEach(Array(history.prefix(10).enumerated()), id: \.offset) { _, item in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(item.str("analyzed_at")?.prefix(10).description ?? "记录")
+                            Text(Self.dateLabel(item.str("analyzed_at") ?? item.str("created_at")))
                                 .font(.system(size: 12))
                                 .foregroundStyle(Tokens.sub)
                             Text(item.str("analysis_summary") ?? item.str("syndrome_hints") ?? "舌象记录")
                                 .font(.system(size: 14))
                                 .foregroundStyle(Tokens.ink)
                                 .lineLimit(3)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 4)
@@ -134,12 +152,40 @@ struct TongueView: View {
         }
     }
 
-    private func row(_ title: String, _ value: String) -> some View {
+    private func row(_ title: String, _ value: String?) -> some View {
         HStack(alignment: .top, spacing: 10) {
-            Text(title).font(.system(size: 13)).foregroundStyle(Tokens.sub).frame(width: 62, alignment: .leading)
-            Text(value).font(.system(size: 14)).foregroundStyle(Tokens.ink)
-            Spacer()
+            Text(title)
+                .font(.system(size: 13))
+                .foregroundStyle(Tokens.sub)
+                .frame(width: 62, alignment: .leading)
+            Text(value?.isEmpty == false ? value! : "--")
+                .font(.system(size: 14))
+                .foregroundStyle(Tokens.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
         }
+    }
+
+    private var analyzeStatus: String? {
+        if analyzing { return "正在识别舌色、苔色与纹理，请稍候…" }
+        if result.isEmpty { return nil }
+        if result.str("save_error") != nil { return "分析完成，但保存到档案失败" }
+        return result.flag("saved") ? "分析完成，已保存到舌象记录和健康档案" : "分析完成，未保存（可重试）"
+    }
+
+    private var observationText: String {
+        if let text = result.str("analysis"), !text.isEmpty { return text }
+        if let dict = result["analysis"] as? [String: Any] {
+            if let text = APIClient.string(dict["summary"]) ?? APIClient.string(dict["analysis"]), !text.isEmpty {
+                return text
+            }
+        }
+        return result.str("analysis_summary") ?? ""
+    }
+
+    private static func dateLabel(_ raw: String?) -> String {
+        guard let raw, raw.count >= 10 else { return "记录" }
+        return String(raw.prefix(10))
     }
 
     @MainActor

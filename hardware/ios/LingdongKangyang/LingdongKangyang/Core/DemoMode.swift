@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// 演示模式：仅用于 CI 截图与本地预览（启动参数 `-demoSession`）。
 /// 只拦截接口返回，不改业务逻辑；正式包不传参数就不会进入。
@@ -138,7 +138,15 @@ enum DemoMode {
         }
         if path.contains("/tongue/history") {
             return ["items": [
-                ["analyzed_at": "2026-11-30T08:12:00Z", "analysis_summary": "舌淡红、苔薄白，偏气虚", "syndrome_hints": "气虚"]
+                [
+                    "analyzed_at": "2026-11-30T08:12:00Z",
+                    "tongue_color": "淡红",
+                    "tongue_shape": "齿痕、裂纹",
+                    "coating_color": "白",
+                    "coating_texture": "腻",
+                    "syndrome_hints": "气虚、脾虚湿困",
+                    "analysis_summary": "舌体淡红，整体润泽，舌面可见明显纵向裂纹，舌边有清晰齿痕；苔色以白为主、苔质偏腻，无明显黄染或剥脱。"
+                ]
             ]]
         }
         if path.contains("/conversations/me") {
