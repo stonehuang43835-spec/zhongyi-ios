@@ -1,4 +1,17 @@
-import SwiftUI
+﻿import SwiftUI
+
+enum MembershipText {
+    static func status(_ raw: String) -> String {
+        switch raw.lowercased() {
+        case "active": return "生效中"
+        case "expired": return "已过期"
+        case "pending": return "待生效"
+        case "cancelled", "canceled": return "已取消"
+        case "": return "未开通"
+        default: return raw
+        }
+    }
+}
 
 struct MembershipView: View {
     @EnvironmentObject private var session: SessionStore
@@ -99,7 +112,7 @@ struct MembershipView: View {
     private var rows: [(String, String)] {
         var result: [(String, String)] = []
         if let plan = status.str("plan_name") ?? status.str("plan") { result.append(("套餐", plan)) }
-        if let state = status.str("status") { result.append(("状态", state)) }
+        if let state = status.str("status") { result.append(("状态", MembershipText.status(state))) }
         if let expire = status.str("expires_at") { result.append(("到期", String(expire.prefix(10)))) }
         let balance = status.integer("token_balance") ?? status.integer("remaining_tokens")
         if let balance { result.append(("剩余次数", "\(balance)")) }

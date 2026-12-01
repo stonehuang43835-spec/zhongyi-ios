@@ -198,7 +198,7 @@ struct ProfileTabView: View {
     private var membershipRows: [(String, String)] {
         var rows: [(String, String)] = []
         if let plan = membership.str("plan_name") ?? membership.str("plan") { rows.append(("套餐", plan)) }
-        if let status = membership.str("status") { rows.append(("状态", status)) }
+        if let status = membership.str("status") { rows.append(("状态", MembershipText.status(status))) }
         if let expire = membership.str("expires_at") { rows.append(("到期", String(expire.prefix(10)))) }
         if let balance = membership.integer("token_balance") ?? membership.integer("remaining_tokens") {
             rows.append(("剩余次数", "\(balance)"))

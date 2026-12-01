@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct EscalationsView: View {
     @EnvironmentObject private var session: SessionStore
@@ -58,7 +58,7 @@ struct EscalationsView: View {
                         .lineLimit(2)
                     Spacer()
                     if let status = item.str("status") {
-                        Chip(text: status, tint: status.contains("closed") || status.contains("done") ? Tokens.green : Tokens.purple)
+                        Chip(text: Self.statusLabel(status), tint: status.contains("closed") || status.contains("done") ? Tokens.green : Tokens.purple)
                     }
                 }
                 if let at = item.str("created_at") {
@@ -97,6 +97,15 @@ struct EscalationsView: View {
         }
     }
 
+    private static func statusLabel(_ raw: String) -> String {
+        switch raw.lowercased() {
+        case "open": return "待处理"
+        case "in_progress", "processing": return "处理中"
+        case "closed", "done", "resolved": return "已结束"
+        case "": return "会诊单"
+        default: return raw
+        }
+    }
     @MainActor
     private func load() async {
         loading = true
