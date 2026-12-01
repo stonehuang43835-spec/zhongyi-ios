@@ -300,7 +300,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 截图流水线 | ✅ 14 张（12 核心路由 + 2 Tab）；`[shots]` 提交触发，空提交不触发（path filter） |
 | 我的页 | ✅ 截图复核：`MY CARE SPACE`、账户 hero（王阿姨/手机号打码/会员 chip/编辑）、家庭卡、康养服务菜单与 Android 1.5.160 对齐 |
 | 历史档案页 | ✅ 截图复核：100 分、状态良好、摘要、两条建议、健康事件 18 条/检查报告 0 份/健康文档 0 份，与 Android 1.5.171 一致 |
-| 事故与恢复 | ⚠️ 中途 `git checkout --orphan` + `git rm -rf .` 删掉工作区跟踪文件、`git add -A` 卷入 8GB 未跟踪文件；已 `git checkout -f master` 恢复并核对关键文件，教训写入 AGENTS.md（坑 3） |
+| 事故与恢复 | ⚠️ ① 中途 `git checkout --orphan` + `git rm -rf .` 删掉工作区跟踪文件、`git add -A` 卷入 8GB 未跟踪文件；已 `git checkout -f master` 恢复并核对关键文件，教训写入 AGENTS.md（坑 3）。② `git add docs` 误把 872 个未跟踪文档（约 163MB）提交；已 `reset --soft` 撤回，只重提 5 个文件并 force-push 两个远端 |
 | 编译 | 公开仓库连续 2 次绿 |
 
 ### 当前 CI 拓扑
