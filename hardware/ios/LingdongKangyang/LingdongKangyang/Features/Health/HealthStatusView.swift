@@ -1,5 +1,43 @@
 import SwiftUI
 
+/// 从入口直接打开时先拉概览，再交给 `HealthStatusView` 渲染。
+struct HealthStatusLoaderView: View {
+    @EnvironmentObject private var session: SessionStore
+    @State private var overview: [String: Any] = [:]
+    @State private var loading = false
+    @State private var errorText: String?
+
+    var body: some View {
+        Group {
+            if overview.isEmpty && loading {
+                LoadingBar()
+            } else if overview.isEmpty, let errorText {
+                VStack(spacing: 12) {
+                    Banner(text: errorText)
+                    GhostButton(title: "重试", icon: "arrow.clockwise") { Task { await load() } }
+                }
+                .padding(16)
+            } else {
+                HealthStatusView(overview: overview)
+            }
+        }
+        .task { if overview.isEmpty { await load() } }
+    }
+
+    @MainActor
+    private func load() async {
+        guard let memberId = session.memberId, !memberId.isEmpty else { return }
+        loading = true
+        defer { loading = false }
+        do {
+            overview = try await session.api.healthOverview(memberId: memberId)
+            errorText = nil
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+}
+
 struct HealthStatusView: View {
     @EnvironmentObject private var session: SessionStore
     let overview: [String: Any]
