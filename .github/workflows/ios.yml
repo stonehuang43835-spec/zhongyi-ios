@@ -11,6 +11,11 @@ name: ios
 
 on:
   workflow_dispatch:
+    inputs:
+      full_screenshots:
+        description: "截图全部页面（默认只截 12 个关键页）"
+        type: boolean
+        default: false
   push:
     paths:
       - "hardware/ios/**"
@@ -83,10 +88,17 @@ jobs:
             sleep 5
             xcrun simctl io "$DEVICE" screenshot "shots/tab-$TAB.png" 2>&1 | tail -1
           done
-          for ROUTE in metric health guide tongue membership family device records coach register onboarding report goals join referral share history clinical women alerts privacy monitor voicecommand escalations about hub avatar install archive voice consent; do
+          CORE_ROUTES="metric health tongue membership family device records share guide"
+          FULL_ROUTES="$CORE_ROUTES register onboarding report goals join referral history clinical women alerts privacy monitor voicecommand escalations about hub avatar install archive voice consent"
+          if [ "${{ inputs.full_screenshots }}" = "true" ]; then
+            ROUTES="$FULL_ROUTES"
+          else
+            ROUTES="$CORE_ROUTES"
+          fi
+          for ROUTE in $ROUTES; do
             xcrun simctl terminate "$DEVICE" com.lingdong.kangyang.voice.ios 2>/dev/null
             xcrun simctl launch "$DEVICE" com.lingdong.kangyang.voice.ios -demoSession -demoRoute "$ROUTE" 2>&1 | tail -1
-            sleep 5
+            sleep 4
             xcrun simctl io "$DEVICE" screenshot "shots/route-$ROUTE.png" 2>&1 | tail -1
           done
           ls -la shots
