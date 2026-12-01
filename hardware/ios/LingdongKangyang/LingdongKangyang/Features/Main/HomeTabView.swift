@@ -55,10 +55,10 @@ struct MainTabView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             TabView(selection: $tab) {
-                HomeTabView().tabItem { Label("今日", systemImage: "house.fill") }.tag(0)
-                ChatTabView().tabItem { Label("问询", systemImage: "bubble.left.fill") }.tag(1)
-                ArchiveTabView().tabItem { Label("档案", systemImage: "doc.text.fill") }.tag(2)
-                ProfileTabView().tabItem { Label("我的", systemImage: "person.fill") }.tag(3)
+                HomeTabView().tabItem { Label(L10n.t("tab.today", session.language), systemImage: "house.fill") }.tag(0)
+                ChatTabView().tabItem { Label(L10n.t("tab.chat", session.language), systemImage: "bubble.left.fill") }.tag(1)
+                ArchiveTabView().tabItem { Label(L10n.t("tab.archive", session.language), systemImage: "doc.text.fill") }.tag(2)
+                ProfileTabView().tabItem { Label(L10n.t("tab.profile", session.language), systemImage: "person.fill") }.tag(3)
             }
             .tint(Tokens.purple)
             .onChange(of: session.pendingChatPrompt) { prompt in
