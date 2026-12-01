@@ -105,6 +105,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 我的页 | ✅ 新增「临床工具」入口 |
 | 编译 | `BUILD SUCCEEDED`（累计第 12 次绿） |
 
+## 第 11 轮
+
+| 模块 | 说明 |
+|---|---|
+| 本地化 | ✅ `Core/L10n.swift`：10 语言字典，已接入四 Tab 名称（12 个 key） |
+| 穿戴抽象层 | ✅ `Core/WearableService.swift`：协议 + `WearableFactory`；SDK 未接入时显式抛错，不伪造数据 |
+| 编译 | `BUILD SUCCEEDED`（累计第 13 次绿） |
+
+> 本地化诚实口径：当前只覆盖 12 个字符串；其余页面文案仍是中文，全量抽取属于后续专项。
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
