@@ -56,6 +56,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 档案分栏 | ✅ 舌象记录已接真页面 |
 | 编译 | `BUILD SUCCEEDED`（累计第 7 次绿） |
 
+## 第 6 轮
+
+| 模块 | 说明 |
+|---|---|
+| 家庭页 | ✅ 家庭信息、成员列表（角色）、生成邀请码（复制）、待审批申请通过/拒绝 |
+| 预警页 | ✅ `/notifications/family-alerts?limit=30`，按风险级别着色 |
+| 语音指令上报页 | ✅ `/voice/command` 文本 → 时间/餐次/内容/症状解析卡 → 已存档标记 → `/voice/utterances/{id}/undo` 撤销 |
+| 我的页 | ✅ 新增 语音记录 / 家庭 / 预警 入口 |
+| 编译 | `BUILD SUCCEEDED`（累计第 8 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
@@ -78,9 +88,9 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | YuchengRingActivity（穿戴 BLE） | ⛔ |
 | Membership / TokenCenter | 🟡（状态展示；购买未做） |
 | 分享卡 | ⛔ |
-| VoiceActivity | 🟡（实时语音已通；指令上报未接） |
+| VoiceActivity | 🟡（实时语音 + 指令上报已通；兜底话术/离线播报未接） |
 | Login / Register / Onboarding | 🟡（仅登录） |
-| 家庭邀请 / 加入 / 审批 | ⛔ |
+| 家庭邀请 / 加入 / 审批 | 🟡（创建邀请/成员/审批已做；加入方兑换未做） |
 | 预警 / 后台监测 / 知情同意 | 🟡（知情同意已做；预警与后台监测未做） |
 
 ## 统计
