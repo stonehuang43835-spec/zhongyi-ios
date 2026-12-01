@@ -200,6 +200,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 截图发现的问题 | ✅ 指标详情时间显示成 `12-01T09:00`（原始 ISO 段）→ 改为 `12-01 09:00` |
 | 编译 | `BUILD SUCCEEDED`（累计第 22 次绿） |
 
+## 第 21 轮
+
+| 模块 | 说明 |
+|---|---|
+| 安装与更新页 | ✅ 说明 iOS 走 App Store、不提供 APK/HAP；当前版本号读 Bundle |
+| 专业端说明页 | ✅ 明确「模型配置/知识采集/专业员登录」属运营端，不在老人 iOS App 内 |
+| 对齐矩阵 | ✅ 新增 [ios-parity-matrix.md](ios-parity-matrix.md)：40 行逐页对照 Android，含状态与截图链接 |
+| 编译 | `BUILD SUCCEEDED`（累计第 23 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
