@@ -1,0 +1,36 @@
+# 最小探针：判断是“账号/Actions 不可用”还是“macOS runner 不可用”。
+# 成功时会在 ci-probe 分支留下 probe.txt，可本地 `git fetch github ci-probe` 查看。
+
+name: probe
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/probe.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Echo environment
+        run: |
+          echo "runner=$RUNNER_OS/$RUNNER_ARCH"
+          uname -a
+
+      - name: Publish probe result
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q probe-repo
+          cd probe-repo
+          git checkout -q -b ci-probe
+          echo "probe ok at $(date -u +%FT%TZ) on $RUNNER_OS" > probe.txt
+          git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com add probe.txt
+          git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -q -m "probe"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-probe
