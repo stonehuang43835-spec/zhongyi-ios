@@ -318,6 +318,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 编译失败与修复 | ⚠️ `observationText` 是非可选 `String`，却写成 `if let` → `BUILD FAILED`；改为 `if !isEmpty` 后 `BUILD SUCCEEDED` |
 | CI | 公开仓累计 5 次构建（4 绿 1 红已修），截图 13 张 |
 
+## 第 32 轮
+
+| 模块 | 说明 |
+|---|---|
+| 会员中心 | ✅ 对照 Android 1.5.160 重构：eyebrow + 标题、当前权益（个人会员/生效中 chip/剩余天数/有效期/档案提示条/套餐档位/年度 AI 成本预算）、本年度 AI 额度三行（已用/剩余/共）、额度说明、刷新权益、会员套餐（个人/家庭切换、¥99/年、成本预算不超过售价 70%、含 148 次额度） |
+| 接口 | ✅ 新增 `membershipPlans()`（`/api/v1/membership/plans`） |
+| 截图复核 | ✅ [route-membership](ios-shots/route-membership.png) 结构与数值与 Android 一致 |
+| 编译 | `BUILD SUCCEEDED`（公开仓第 6 次构建，5 绿 1 红已修） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
