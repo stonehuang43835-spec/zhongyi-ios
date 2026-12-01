@@ -229,6 +229,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 事故与恢复 | ⚠️ 用 PowerShell 配对数组批量替换时数组被展平，把 `ChatTabView.swift` 里所有 `T` 替换成 `e`；`git checkout` 恢复并重做，坑记入 AGENTS.md |
 | 编译 | `BUILD SUCCEEDED`（累计第 25 次绿） |
 
+## 第 24 轮
+
+| 模块 | 说明 |
+|---|---|
+| 截图覆盖 | ✅ 路由扩到 30 个，CI 产出 **36 张截图**（新增完整档案、语音对话、知情同意） |
+| 矩阵 | ✅ 更新为 **40 个 ✅**、3 个 🟡、4 个外部依赖 ⛔、2 个 ➖ |
+| 联调清单 | ✅ 新增 [ios-backend-integration-checklist.md](ios-backend-integration-checklist.md)：凭据要求、演示/真实切换方式、13 个页面的三项判定 |
+| 修复 | ✅ 语音页「说完了」按钮文字颜色（默认蓝 → care_ink） |
+| 编译 | `BUILD SUCCEEDED`（累计第 26 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |

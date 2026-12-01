@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 struct VoiceSheet: View {
     @EnvironmentObject private var session: SessionStore
@@ -55,6 +55,7 @@ struct VoiceSheet: View {
                 Button("说完了") { voice.interrupt() }
                     .frame(maxWidth: .infinity)
                     .frame(height: 48)
+                    .foregroundStyle(Tokens.ink)
                     .background(Tokens.background)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 Button("结束") {

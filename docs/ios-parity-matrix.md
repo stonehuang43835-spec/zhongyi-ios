@@ -1,4 +1,4 @@
-# iOS ↔ Android 页面对齐矩阵（2026-12-01）
+﻿# iOS ↔ Android 页面对齐矩阵（2026-12-01）
 
 对照基准：`docs/android-full-page-inventory.md`（Android 57 Activity + 4 Fragment）。
 iOS 工程：`hardware/ios/LingdongKangyang`（SwiftUI + XcodeGen）。
@@ -21,21 +21,21 @@ iOS 工程：`hardware/ios/LingdongKangyang`（SwiftUI + XcodeGen）。
 | DailyGuidanceActivity | `DailyGuidanceView` | ✅ | [route-guide](ios-shots/route-guide.png) |
 | DailyReportActivity | `DailyReportView` | ✅ | [route-report](ios-shots/route-report.png) |
 | RecordsCenterActivity | `RecordsCenterView` | ✅ | [route-records](ios-shots/route-records.png) |
-| HealthArchiveActivity | `HealthArchiveView` | 🟡 | 已实现，未加截图路由 |
+| HealthArchiveActivity | `HealthArchiveView` | ✅ | [route-archive](ios-shots/route-archive.png) |
 | TongueActivity | `TongueView` | ✅ | [route-tongue](ios-shots/route-tongue.png) |
 | GoalsTasksActivity | `GoalsTasksView` | ✅ | [route-goals](ios-shots/route-goals.png) |
 | DevicesActivity | `DevicesView` | ✅ | [route-device](ios-shots/route-device.png) |
 | YuchengRingActivity（穿戴连接） | `WearableService`（协议 + 显式不可用） | ⛔ | 等厂商 iOS SDK |
 | MembershipActivity | `MembershipView` | ✅ | [route-membership](ios-shots/route-membership.png) |
 | TokenCenterActivity（购买） | 仅展示 | ⛔ | 等 Apple IAP 商品与验签 |
-| VoiceActivity | `VoiceSheet` + `RealtimeVoiceClient` | 🟡 | 无截图（麦克风权限弹窗干扰自动化） |
+| VoiceActivity | `VoiceSheet` + `RealtimeVoiceClient` | ✅ | [route-voice](ios-shots/route-voice.png) |
 | 语音指令上报 | `VoiceCommandView` | ✅ | [route-voicecommand](ios-shots/route-voicecommand.png) |
 | FamilyActivity / 邀请 / 审批 | `FamilyView` | ✅ | [route-family](ios-shots/route-family.png) |
 | 加入家庭 | `JoinFamilyView` | ✅ | [route-join](ios-shots/route-join.png) |
 | 邀请有礼 | `ReferralView` | ✅ | [route-referral](ios-shots/route-referral.png) |
 | AnomalyAlertActivity | `AlertsView` | ✅ | [route-alerts](ios-shots/route-alerts.png) |
 | BackgroundSettingsActivity | `MonitorSettingsView` | 🟡 | 仅本机开关，未同步服务端 |
-| ConsentPrivacyActivity | `ConsentView` / `PrivacyView` / `LegalView` | ✅ | [route-privacy](ios-shots/route-privacy.png) |
+| ConsentPrivacyActivity | `ConsentView` / `PrivacyView` / `LegalView` | ✅ | [route-privacy](ios-shots/route-privacy.png)、[route-consent](ios-shots/route-consent.png) |
 | 分享卡 | `ShareCardView` | ✅ | [route-share](ios-shots/route-share.png) |
 | 个人头像 | `AvatarView` | ✅ | [route-avatar](ios-shots/route-avatar.png) |
 | 教练列表 / 详情 / 咨询 | `CoachesView` / `CoachDetailView` / `CoachConsultationsView` | ✅ | [route-coach](ios-shots/route-coach.png) |
@@ -54,8 +54,8 @@ iOS 工程：`hardware/ios/LingdongKangyang`（SwiftUI + XcodeGen）。
 
 | 状态 | 数量 |
 |---|---|
-| ✅ 已实现且有运行截图 | **38** |
-| 🟡 已实现待补 | 5（完整档案截图、语音页、后台监测同步、专业会诊写入、会员购买） |
+| ✅ 已实现且有运行截图 | **40** |
+| 🟡 已实现待补 | 3（后台监测服务端同步、专业会诊写入、会员购买） |
 | ⛔ 外部依赖 | 4（BLE 连接、ECG、IAP、应用内更新） |
 | ➖ 不适用 | 2 |
 
