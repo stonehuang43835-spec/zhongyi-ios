@@ -148,6 +148,8 @@ struct ArchiveTabView: View {
             GoalsTasksView()
         case "设备与数据":
             DevicesView()
+        case "舌象记录":
+            TongueView()
         default:
             ArchiveSectionView(title: title, subtitle: subtitle)
         }

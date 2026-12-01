@@ -86,11 +86,15 @@ struct ProfileTabView: View {
     private var menuCard: some View {
         HeroCard {
             VStack(spacing: 0) {
-                menuRow("智能穿戴", "applewatch", "连接戒指/手环后自动同步")
+                navRow("会员与额度", "crown", "套餐 / 次数", MembershipView())
                 Divider().background(Tokens.border)
-                menuRow("设备与数据", "externaldrive", "绑定、同步、能力矩阵")
+                navRow("智能穿戴", "applewatch", "连接戒指/手环后自动同步", DevicesView())
                 Divider().background(Tokens.border)
-                menuRow("健康档案", "doc.text", "与安卓同一份数据")
+                navRow("设备与数据", "externaldrive", "绑定、同步、能力矩阵", DevicesView())
+                Divider().background(Tokens.border)
+                navRow("舌象记录", "camera.macro", "拍摄与历史", TongueView())
+                Divider().background(Tokens.border)
+                navRow("知情同意", "checkmark.shield", "健康咨询授权", ConsentView())
                 Divider().background(Tokens.border)
                 Button { showLanguage = true } label: {
                     rowContent("语言", "globe", currentLanguageName)
@@ -103,6 +107,18 @@ struct ProfileTabView: View {
                 menuRow("关于", "info.circle", "版本 1.0.0（iOS）")
             }
         }
+    }
+
+    private func navRow<Destination: View>(
+        _ title: String,
+        _ icon: String,
+        _ trailing: String,
+        _ destination: Destination
+    ) -> some View {
+        NavigationLink { destination } label: {
+            rowContent(title, icon, trailing)
+        }
+        .buttonStyle(.plain)
     }
 
     private func menuRow(_ title: String, _ icon: String, _ trailing: String) -> some View {
