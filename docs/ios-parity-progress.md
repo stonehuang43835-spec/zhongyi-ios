@@ -1,4 +1,4 @@
-﻿# iOS 与 Android 对齐进度（2026-12-01 起，按轮次追加）
+# iOS 与 Android 对齐进度（2026-12-01 起，按轮次追加）
 
 Android 基准：57 Activity + 4 Fragment、51,916 行、102 个 `/api/v1` 端点。
 iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）。
@@ -255,6 +255,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 首页重构 | ✅ 对照 Android 1.5.147 截图重做：头像问候头 + 铃铛/更多、紫色「每日康养」hero（headline+副标题+查看完整准则）、四宫格快捷入口（语音问询/健康档案/今日提醒/家庭）、两列带图标指标（10 项 + 更新于）、AI 今日行动 + 三枚快捷胶囊 |
 | 对照依据 | Android [android-home-after-approval-sync-1.5.147.png](android-home-after-approval-sync-1.5.147.png) vs iOS [02-home](ios-shots/02-home.png) |
 | 编译 | `BUILD SUCCEEDED`（累计第 28 次绿） |
+## 第 27 轮
+
+| 模块 | 说明 |
+|---|---|
+| 历史健康档案页 | ✅ 对照 Android 1.5.171 重构：`HEALTH ARCHIVE` eyebrow + 标题 + 日/周/月/年胶囊 + 本期综合评分卡 + 综合分析与建议（含健康事件/检查报告/健康文档三项统计）+ 底部说明 |
+| 缺陷修复 | ✅ 演示数据里「成员详情」分支先于「档案」命中，导致档案页显示 `--`；改为排除 `/archive` |
+| 首页 | ✅ 底部留白 96→120，FAB 不再压住最后一行指标 |
+| 编译 | `BUILD SUCCEEDED`（累计第 30 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
