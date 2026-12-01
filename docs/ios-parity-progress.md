@@ -344,6 +344,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 演示数据 | ✅ 补 `/records/families`（列表）与 `/records/families/demo-family`（含成员）分支，截图不再显示「暂无成员」 |
 | 编译 | `BUILD SUCCEEDED`（公开仓第 8 次构建，7 绿 1 红已修） |
 | 截图复核 | ✅ [route-family](ios-shots/route-family.png) 与 Android `app-native-records.png` 逐块对应 |
+## 第 35 轮
+
+| 模块 | 说明 |
+|---|---|
+| 本地化 | ✅ 26 → **34 key × 10 语言**：新增 会员中心/我的家庭/记录中心/今日康养准则/健康状态/舌象观察/刷新/康养服务 |
+| 接入点 | ✅ 会员中心标题、记录中心、今日方案、健康状态、舌象观察、我的页「康养服务」分组 |
+| 校验 | ✅ 代码里引用的 key 与字典完全对齐（无缺失 key） |
+| 编译 | `BUILD SUCCEEDED`（公开仓第 9 次构建，8 绿 1 红已修） |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
