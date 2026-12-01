@@ -35,6 +35,10 @@ struct AboutView: View {
 
                     HeroCard {
                         VStack(spacing: 0) {
+                            row("安装与更新", "iOS 通过 App Store", destination: AnyView(InstallGuideView()))
+                            Divider().background(Tokens.border)
+                            row("专业端说明", "运营功能不在本 App", destination: AnyView(ProfessionalNoticeView()))
+                            Divider().background(Tokens.border)
                             row("隐私政策", "数据收集与使用", destination: AnyView(LegalView(document: LegalLibrary.privacy)))
                             Divider().background(Tokens.border)
                             row("用户协议", "服务定位与边界", destination: AnyView(LegalView(document: LegalLibrary.terms)))
