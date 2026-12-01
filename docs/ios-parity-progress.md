@@ -359,6 +359,13 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 本地化 | ✅ 34 → **40 key × 10 语言**：新增 每日问候语/推荐有礼/知情同意与安全/语言/长辈模式/关于 |
 | 接入点 | ✅ 我的页六行菜单（问候语、推荐、知情同意、语言、长辈模式、关于） |
 | 编译 | `BUILD SUCCEEDED`（公开仓第 10 次构建，9 绿 1 红已修） |
+## 第 37 轮
+
+| 模块 | 说明 |
+|---|---|
+| 本地化 | ✅ 40 → **47 key × 10 语言**：问询默认四问 + 首页三枚快捷胶囊（今日日报/目标与任务/设备） |
+| 编译失败与修复 | ⚠️ 默认四问原是 `let defaults = [...]` 存储属性，初始化器里引用 `session` → `BUILD FAILED`；改为 `private var defaults: [String] { ... }` 计算属性后 `BUILD SUCCEEDED` |
+| 统计 | 公开仓 12 次构建：10 绿、2 红（均已修） |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
