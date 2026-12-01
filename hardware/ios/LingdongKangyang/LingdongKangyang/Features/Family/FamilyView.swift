@@ -17,10 +17,14 @@ struct FamilyView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    header
                     familyCard
                     inviteCard
                     membersCard
                     pendingCard
+                    GhostButton(title: "刷新档案", icon: "arrow.clockwise") {
+                        Task { await load() }
+                    }
                     if let message { Banner(text: message, tone: Tokens.green) }
                     if let errorText { Banner(text: errorText) }
                 }
@@ -28,9 +32,24 @@ struct FamilyView: View {
             }
             .refreshable { await load() }
         }
-        .navigationTitle("家庭")
+        .navigationTitle("健康档案")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("FAMILY RECORDS")
+                .font(.system(size: 11, weight: .bold))
+                .tracking(1.2)
+                .foregroundStyle(Tokens.purple)
+            Text("健康档案")
+                .font(.system(size: 26, weight: .bold))
+                .foregroundStyle(Tokens.ink)
+            Text("家庭、成员与体检文件都集中在这里。")
+                .font(.system(size: 13))
+                .foregroundStyle(Tokens.sub)
+        }
     }
 
     private var familyCard: some View {
