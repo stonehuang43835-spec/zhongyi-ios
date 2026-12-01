@@ -56,6 +56,11 @@ struct ChatTabView: View {
             .navigationTitle("问询")
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showVoice) { VoiceSheet() }
+            .onChange(of: session.pendingChatPrompt) { prompt in
+                guard let prompt, !prompt.isEmpty else { return }
+                session.pendingChatPrompt = nil
+                send(prompt)
+            }
         }
     }
 

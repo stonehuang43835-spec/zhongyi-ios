@@ -10,6 +10,8 @@ final class SessionStore: ObservableObject {
     @Published var familyId: String?
     @Published var displayName: String = ""
     @Published var language: String = "zh-CN"
+    /// 跨页跳转：指标详情等页面把问题交给问询页。
+    @Published var pendingChatPrompt: String?
 
     var isLoggedIn: Bool { token?.isEmpty == false }
     var api: HealthAPI { HealthAPI(token: token ?? "", language: language) }

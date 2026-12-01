@@ -48,6 +48,7 @@ struct MetricValue {
 }
 
 struct MainTabView: View {
+    @EnvironmentObject private var session: SessionStore
     @State private var tab: Int = 0
     @State private var showVoice = false
 
@@ -60,6 +61,9 @@ struct MainTabView: View {
                 ProfileTabView().tabItem { Label("我的", systemImage: "person.fill") }.tag(3)
             }
             .tint(Tokens.purple)
+            .onChange(of: session.pendingChatPrompt) { prompt in
+                if prompt != nil { tab = 1 }
+            }
 
             Button {
                 showVoice = true
@@ -140,12 +144,17 @@ struct HomeTabView: View {
                 } else {
                     LazyVGrid(columns: columns, spacing: 16) {
                         ForEach(MetricKey.allCases, id: \.self) { key in
-                            MetricTile(
-                                label: key.title,
-                                value: metrics[key]?.text ?? "--",
-                                unit: metrics[key]?.text == "--" ? "" : key.unit,
-                                tone: key == .bloodPressure ? Tokens.ink : Tokens.ink
-                            )
+                            NavigationLink {
+                                MetricDetailView(metric: key)
+                            } label: {
+                                MetricTile(
+                                    label: key.title,
+                                    value: metrics[key]?.text ?? "--",
+                                    unit: metrics[key]?.text == "--" ? "" : key.unit,
+                                    tone: key == .bloodPressure ? Tokens.ink : Tokens.ink
+                                )
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -168,6 +177,19 @@ struct HomeTabView: View {
                             .font(.system(size: 14))
                             .foregroundStyle(Tokens.sub)
                             .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                NavigationLink {
+                    DailyGuidanceView()
+                } label: {
+                    HStack {
+                        Text("查看今日方案")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundStyle(Tokens.purple)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.purple.opacity(0.7))
                     }
                 }
             }
