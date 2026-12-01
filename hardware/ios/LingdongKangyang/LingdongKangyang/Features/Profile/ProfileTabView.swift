@@ -142,26 +142,26 @@ struct ProfileTabView: View {
                 navRow("健康档案", "doc.text.fill", "概览 / 趋势 / 记录", HealthArchiveView())
                 Divider().background(Tokens.border)
                 Button { greetingVoice.toggle() } label: {
-                    rowContent("每日问候语", "sparkles", greetingVoice ? "语音开" : "语音关", tint: Tokens.sub)
+                    rowContent(L10n.t("profile.greeting", session.language), "sparkles", greetingVoice ? "语音开" : "语音关", tint: Tokens.sub)
                 }
                 Divider().background(Tokens.border)
-                navRow("推荐有礼", "gift.fill", "分享得积分", ReferralView(), trailingTint: Tokens.hermes)
+                navRow(L10n.t("profile.referral", session.language), "gift.fill", "分享得积分", ReferralView(), trailingTint: Tokens.hermes)
                 Divider().background(Tokens.border)
-                navRow("知情同意与安全", "checkmark.shield.fill", "健康咨询授权", ConsentView())
+                navRow(L10n.t("profile.consent", session.language), "checkmark.shield.fill", "健康咨询授权", ConsentView())
                 Divider().background(Tokens.border)
                 navRow("设备与数据同步", "externaldrive.fill", "绑定 / 同步 / 能力", DevicesView())
                 Divider().background(Tokens.border)
                 navRow("玲珑戒指", "circle.hexagongrid.fill", "未连接", DevicesView())
                 Divider().background(Tokens.border)
                 Button { showLanguage = true } label: {
-                    rowContent("语言", "globe", currentLanguageName)
+                    rowContent(L10n.t("profile.language", session.language), "globe", currentLanguageName)
                 }
                 Divider().background(Tokens.border)
                 Button { elderMode.toggle() } label: {
-                    rowContent("长辈模式", "textformat.size.larger", elderMode ? "已开启" : "关闭")
+                    rowContent(L10n.t("profile.elder", session.language), "textformat.size.larger", elderMode ? "已开启" : "关闭")
                 }
                 Divider().background(Tokens.border)
-                navRow("关于", "info.circle.fill", "版本与政策", AboutView())
+                navRow(L10n.t("profile.about", session.language), "info.circle.fill", "版本与政策", AboutView())
             }
         }
     }
