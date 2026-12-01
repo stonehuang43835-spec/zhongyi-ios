@@ -47,6 +47,14 @@ struct LoginView: View {
                         }
                     }
 
+                    NavigationLink {
+                        RegisterView()
+                    } label: {
+                        Text("还没有账号？去注册")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundStyle(Tokens.purple)
+                    }
+
                     Text("与安卓、鸿蒙端使用同一账号与同一份健康档案。")
                         .font(.system(size: 12))
                         .foregroundStyle(Tokens.sub)

@@ -20,7 +20,7 @@ struct RootView: View {
         if session.isLoggedIn {
             MainTabView()
         } else {
-            LoginView()
+            NavigationStack { LoginView() }
         }
     }
 }
