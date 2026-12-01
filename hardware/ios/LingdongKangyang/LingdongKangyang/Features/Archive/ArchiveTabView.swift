@@ -68,7 +68,7 @@ struct ArchiveTabView: View {
     private var overviewCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: "健康概览")
+                SectionTitle(title: L10n.t("archive.overview", session.language))
                 if loading && overview.isEmpty {
                     LoadingBar()
                 } else {
@@ -96,7 +96,7 @@ struct ArchiveTabView: View {
                         HealthStatusView(overview: overview)
                     } label: {
                         HStack {
-                            Text("查看健康状态与 AI 解读")
+                            Text(L10n.t("archive.viewHealth", session.language))
                                 .font(.system(size: 14, weight: .medium))
                                 .foregroundStyle(Tokens.purple)
                             Spacer()
@@ -126,7 +126,7 @@ struct ArchiveTabView: View {
                                 .font(.system(size: 15))
                                 .foregroundStyle(Tokens.ink)
                             Spacer()
-                            Text(item.3 ? "已实现" : "待接入")
+                            Text(item.3 ? L10n.t("status.done", session.language) : L10n.t("status.pending", session.language))
                                 .font(.system(size: 11))
                                 .foregroundStyle(item.3 ? Tokens.green : Tokens.sub)
                             Image(systemName: "chevron.right")

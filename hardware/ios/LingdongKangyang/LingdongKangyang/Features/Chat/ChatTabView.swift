@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 struct ChatBubble: Identifiable {
     enum Role { case user, assistant }
@@ -124,7 +124,7 @@ struct ChatTabView: View {
                     .background(Tokens.purpleSoft.opacity(0.45))
                     .clipShape(Circle())
             }
-            TextField("说说你哪里不舒服，或想问什么…", text: $input, axis: .vertical)
+            TextField(L10n.t("chat.placeholder", session.language), text: $input, axis: .vertical)
                 .lineLimit(1...4)
                 .font(.system(size: 15))
                 .padding(.horizontal, 12)

@@ -98,8 +98,50 @@ enum L10n {
             "lo": "ຄູຝຶກ AI · ເພື່ອນສຽງ ແລະ ບັນທຶກສຸຂະພາບ",
             "my": "AI ကျန်းမာရေးလမ်းညွှန် · အသံဖော်နှင့် ကျန်းမာရေးမှတ်တမ်း"
         ],
-        "login.register": [
-            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
+        "common.send": [
+            "zh-CN": "发送", "en": "Send", "th": "ส่ง", "vi": "Gửi", "id": "Kirim",
+            "ms": "Hantar", "fil": "Ipadala", "km": "ផ្ញើ", "lo": "ສົ່ງ", "my": "ပို့"
+        ],
+        "chat.placeholder": [
+            "zh-CN": "说说你哪里不舒服，或想问什么…",
+            "en": "Tell me what bothers you, or ask anything…",
+            "th": "บอกอาการหรือถามได้เลย…",
+            "vi": "Hãy nói bạn thấy khó chịu ở đâu…",
+            "id": "Ceritakan keluhanmu…",
+            "ms": "Ceritakan masalah anda…",
+            "fil": "Sabihin ang nararamdaman mo…",
+            "km": "ប្រាប់ខ្ញុំពីអាការៈរបស់អ្នក…",
+            "lo": "ບອກອາການຂອງທ່ານ…",
+            "my": "သင့်ခံစားချက်ကို ပြောပါ…"
+        ],
+        "home.quick": [
+            "zh-CN": "常用", "en": "Shortcuts", "th": "ทางลัด", "vi": "Lối tắt", "id": "Pintasan",
+            "ms": "Pintasan", "fil": "Shortcut", "km": "ផ្លូវកាត់", "lo": "ທາງລັດ", "my": "အတိုချုံး"
+        ],
+        "home.updated": [
+            "zh-CN": "更新于", "en": "Updated", "th": "อัปเดต", "vi": "Cập nhật", "id": "Diperbarui",
+            "ms": "Dikemas kini", "fil": "Na-update", "km": "បានធ្វើបច្ចុប្បន្នភាព", "lo": "ອັບເດດ", "my": "မွမ်းမံ"
+        ],
+        "archive.overview": [
+            "zh-CN": "健康概览", "en": "Health overview", "th": "ภาพรวมสุขภาพ", "vi": "Tổng quan sức khỏe",
+            "id": "Ringkasan kesehatan", "ms": "Gambaran kesihatan", "fil": "Pangkalahatang kalusugan",
+            "km": "ទិដ្ឋភាពសុខភាព", "lo": "ພາບລວມສຸຂະພາບ", "my": "ကျန်းမာရေး ခြုံငုံ"
+        ],
+        "archive.viewHealth": [
+            "zh-CN": "查看健康状态与 AI 解读", "en": "View status and AI notes",
+            "th": "ดูสถานะและคำอธิบาย AI", "vi": "Xem trạng thái và AI",
+            "id": "Lihat status & AI", "ms": "Lihat status & AI", "fil": "Tingnan ang status at AI",
+            "km": "មើលស្ថានភាព និង AI", "lo": "ເບິ່ງສະຖານະ ແລະ AI", "my": "အခြေအနေနှင့် AI ကြည့်ရန်"
+        ],
+        "status.done": [
+            "zh-CN": "已实现", "en": "Done", "th": "เสร็จแล้ว", "vi": "Đã có", "id": "Sudah ada",
+            "ms": "Sudah ada", "fil": "Tapos na", "km": "រួចរាល់", "lo": "ສຳເລັດ", "my": "ပြီးစီး"
+        ],
+        "status.pending": [
+            "zh-CN": "待接入", "en": "Pending", "th": "รอเชื่อมต่อ", "vi": "Chờ kết nối", "id": "Menyusul",
+            "ms": "Belum", "fil": "Susunod", "km": "រង់ចាំ", "lo": "ລໍຖ້າ", "my": "စောင့်ဆိုင်း"
+        ],
+        "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",
             "km": "មិនមានគណនី? ចុះឈ្មោះ", "lo": "ບໍ່ມີບັນຊີ? ລົງທະບຽນ", "my": "အကောင့်မရှိဘူးလား? စာရင်းသွင်း"

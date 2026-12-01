@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -192,7 +192,7 @@ struct HomeTabView: View {
     private var metricsCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: "健康数据", action: updatedAt.isEmpty ? nil : updatedAt)
+                SectionTitle(title: L10n.t("home.metrics", session.language), action: updatedAt.isEmpty ? nil : updatedAt)
                 if loading && metrics.isEmpty {
                     LoadingBar()
                 } else {
@@ -219,7 +219,7 @@ struct HomeTabView: View {
     private var aiCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "AI 今日行动")
+                SectionTitle(title: L10n.t("home.actions", session.language))
                 Text(guidance.str("headline") ?? "结合昨夜数据与今日安排，正在生成……")
                     .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(Tokens.ink)
@@ -253,7 +253,7 @@ struct HomeTabView: View {
     private var quickActions: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: "常用")
+                SectionTitle(title: L10n.t("home.quick", session.language))
                 HStack(spacing: 10) {
                     NavigationLink { DailyReportView() } label: { quickItem("今日日报", "doc.plaintext") }.buttonStyle(.plain)
                     NavigationLink { GoalsTasksView() } label: { quickItem("目标", "target") }.buttonStyle(.plain)
@@ -309,7 +309,7 @@ struct HomeTabView: View {
             morning = try await morningData
             guidance = try await guidanceData
             metrics = Self.parseMetrics(try await summaryData)
-            updatedAt = Self.timestamp()
+            updatedAt = Self.timestamp(session.language)
         } catch {
             failure = error.localizedDescription
         }
@@ -336,10 +336,10 @@ struct HomeTabView: View {
         return String(format: "%.1f", value)
     }
 
-    private static func timestamp() -> String {
+    private static func timestamp(_ language: String) -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
-        return "更新于 \(formatter.string(from: Date()))"
+        return "\(L10n.t("home.updated", language)) \(formatter.string(from: Date()))"
     }
 }
 
