@@ -181,6 +181,35 @@ enum L10n {
             "id": "Layanan perawatan", "ms": "Perkhidmatan penjagaan", "fil": "Serbisyo sa pangangalaga",
             "km": "សេវាថែទាំ", "lo": "ບໍລິການດູແລ", "my": "စောင့်ရှောက်ရေးဝန်ဆောင်မှု"
         ],
+        "profile.greeting": [
+            "zh-CN": "每日问候语", "en": "Daily greeting", "th": "คำทักทายประจำวัน", "vi": "Lời chào hằng ngày",
+            "id": "Sapaan harian", "ms": "Salam harian", "fil": "Pang-araw-araw na pagbati",
+            "km": "ការស្វាគមន៍ប្រចាំថ្ងៃ", "lo": "ຄຳທັກທາຍປະຈຳວັນ", "my": "နေ့စဉ်နှုတ်ဆက်စကား"
+        ],
+        "profile.referral": [
+            "zh-CN": "推荐有礼", "en": "Refer a friend", "th": "แนะนำเพื่อน", "vi": "Giới thiệu bạn bè",
+            "id": "Ajak teman", "ms": "Jemput rakan", "fil": "Mag-refer ng kaibigan",
+            "km": "ណែនាំមិត្តភក្តិ", "lo": "ແນະນຳໝູ່ເພື່ອນ", "my": "မိတ်ဆွေမိတ်ဆက်"
+        ],
+        "profile.consent": [
+            "zh-CN": "知情同意与安全", "en": "Consent and safety", "th": "ความยินยอมและความปลอดภัย",
+            "vi": "Đồng thuận và an toàn", "id": "Persetujuan dan keamanan",
+            "ms": "Persetujuan dan keselamatan", "fil": "Pahintulot at kaligtasan",
+            "km": "ការយល់ព្រម និងសុវត្ថិភាព", "lo": "ການຍິນຍອມ ແລະ ຄວາມປອດໄພ", "my": "သဘောတူညီမှုနှင့် လုံခြုံရေး"
+        ],
+        "profile.language": [
+            "zh-CN": "语言", "en": "Language", "th": "ภาษา", "vi": "Ngôn ngữ", "id": "Bahasa",
+            "ms": "Bahasa", "fil": "Wika", "km": "ភាសា", "lo": "ພາສາ", "my": "ဘာသာစကား"
+        ],
+        "profile.elder": [
+            "zh-CN": "长辈模式", "en": "Elder mode", "th": "โหมดผู้สูงอายุ", "vi": "Chế độ người lớn tuổi",
+            "id": "Mode lansia", "ms": "Mod warga emas", "fil": "Elder mode",
+            "km": "របៀបមនុស្សចាស់", "lo": "ໂໝດຜູ້ສູງອາຍຸ", "my": "သက်ကြီးမုဒ်"
+        ],
+        "profile.about": [
+            "zh-CN": "关于", "en": "About", "th": "เกี่ยวกับ", "vi": "Giới thiệu", "id": "Tentang",
+            "ms": "Perihal", "fil": "Tungkol", "km": "អំពី", "lo": "ກ່ຽວກັບ", "my": "အကြောင်း"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",
