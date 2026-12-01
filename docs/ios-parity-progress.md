@@ -45,6 +45,17 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 档案分栏路由 | ✅ 目标任务/设备已接真页面，其余仍为明确占位 |
 | 今日页入口 | ✅ 今日日报 / 目标 / 设备 |
 
+## 第 5 轮
+
+| 模块 | 说明 |
+|---|---|
+| 舌象页 | ✅ PhotosPicker 选图 → base64 → `/tongue/analyze`；舌色/苔色/舌形/证候/建议/已保存标记；历史列表 |
+| 会员与额度页 | ✅ `/membership/status` + `/membership/plans`；显式标注 iOS 必须走 IAP |
+| 知情同意页 | ✅ `/clinical/consent/status` + 同意/撤回（`health_consultation`，版本 2026-11-v1） |
+| 我的页路由 | ✅ 会员/穿戴/设备/舌象/知情同意/语言/长辈模式 |
+| 档案分栏 | ✅ 舌象记录已接真页面 |
+| 编译 | `BUILD SUCCEEDED`（累计第 7 次绿） |
+
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
@@ -61,7 +72,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | HealthArchiveActivity | ⛔ |
 | DailyGuidanceActivity | ✅ |
 | DailyReportActivity | ✅ |
-| TongueActivity | ⛔ |
+| TongueActivity | ✅ |
 | GoalsTasksActivity | ✅ |
 | DevicesActivity / DeviceCapabilitiesActivity | 🟡（列表+同步；能力矩阵未做） |
 | YuchengRingActivity（穿戴 BLE） | ⛔ |
@@ -70,7 +81,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | VoiceActivity | 🟡（实时语音已通；指令上报未接） |
 | Login / Register / Onboarding | 🟡（仅登录） |
 | 家庭邀请 / 加入 / 审批 | ⛔ |
-| 预警 / 后台监测 / 知情同意 | ⛔ |
+| 预警 / 后台监测 / 知情同意 | 🟡（知情同意已做；预警与后台监测未做） |
 
 ## 统计
 
