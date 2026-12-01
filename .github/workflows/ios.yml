@@ -88,7 +88,7 @@ jobs:
             sleep 5
             xcrun simctl io "$DEVICE" screenshot "shots/tab-$TAB.png" 2>&1 | tail -1
           done
-          CORE_ROUTES="metric health tongue membership family device records share guide"
+          CORE_ROUTES="archive metric health tongue membership family device records share guide"
           FULL_ROUTES="$CORE_ROUTES register onboarding report goals join referral history clinical women alerts privacy monitor voicecommand escalations about hub avatar install archive voice consent"
           if [ "${{ inputs.full_screenshots }}" = "true" ]; then
             ROUTES="$FULL_ROUTES"
