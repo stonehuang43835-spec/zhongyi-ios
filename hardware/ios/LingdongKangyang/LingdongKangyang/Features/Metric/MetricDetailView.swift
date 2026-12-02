@@ -148,9 +148,9 @@ struct MetricDetailView: View {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: "统计")
                 HStack(spacing: 12) {
-                    stat("平均", averageText)
-                    stat("最高", maxText)
-                    stat("最低", minText)
+                    stat(L10n.t("metric.average", session.language), averageText)
+                    stat(L10n.t("metric.max", session.language), maxText)
+                    stat(L10n.t("metric.min", session.language), minText)
                 }
             }
         }
