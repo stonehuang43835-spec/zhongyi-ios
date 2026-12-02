@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 从入口直接打开时先拉概览，再交给 `HealthStatusView` 渲染。
 struct HealthStatusLoaderView: View {
@@ -54,6 +54,8 @@ struct HealthStatusView: View {
                     scoreCard
                     if !dimensions.isEmpty { dimensionCard }
                     if !advice.isEmpty { adviceCard }
+                    if !metricsQuickView.isEmpty { metricsCard }
+                    weaknessCard
                     aiCard
                     Text("评分按“风险优先、数据不足不虚高”口径计算；本页只做康养参考，不构成诊断或治疗建议。")
                         .font(.system(size: 11))
@@ -155,8 +157,114 @@ struct HealthStatusView: View {
         }
     }
 
-    private var aiCard: some View {
+    private var metricsCard: some View {
         HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "指标速览")
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ForEach(metricsQuickView, id: \.title) { item in
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(item.title)
+                                .font(.system(size: 12))
+                                .foregroundStyle(Tokens.sub)
+                            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                                Text(item.value)
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundStyle(Tokens.ink)
+                                if !item.unit.isEmpty {
+                                    Text(item.unit)
+                                        .font(.system(size: 10))
+                                        .foregroundStyle(Tokens.sub)
+                                }
+                            }
+                            if !item.at.isEmpty {
+                                Text(item.at)
+                                    .font(.system(size: 9))
+                                    .foregroundStyle(Tokens.sub)
+                                    .lineLimit(1)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(10)
+                        .background(Tokens.background)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                }
+            }
+        }
+    }
+
+    private var weaknessCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "档案短板与补全")
+                if weaknesses.isEmpty {
+                    Text("档案较完整，暂无短板提示。")
+                        .font(.system(size: 13))
+                        .foregroundStyle(Tokens.sub)
+                } else {
+                    ForEach(Array(weaknesses.enumerated()), id: \.offset) { _, line in
+                        HStack(alignment: .top, spacing: 8) {
+                            Circle().fill(Tokens.hermes).frame(width: 6, height: 6).padding(.top, 6)
+                            Text(line)
+                                .font(.system(size: 14))
+                                .foregroundStyle(Tokens.sub)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private struct QuickMetric { let title: String; let value: String; let unit: String; let at: String }
+
+    private var metricsQuickView: [QuickMetric] {
+        let meta: [String: (String, String)] = [
+            "heart_rate": ("心率", "bpm"), "blood_pressure": ("血压", "mmHg"), "spo2": ("血氧", "%"),
+            "hrv": ("HRV", "ms"), "temperature": ("体温", "℃"), "stress": ("压力", ""),
+            "sleep": ("睡眠", "h"), "steps": ("步数", "步"), "active_energy": ("卡路里", "kcal"),
+            "distance": ("距离", "km")
+        ]
+        let types = overview.obj("types")
+        var list: [QuickMetric] = []
+        for (key, title) in meta {
+            guard let node = types[key] as? [String: Any] else { continue }
+            var value = node.str("value_text") ?? ""
+            if value.isEmpty, let number = node.num("value") {
+                value = number == number.rounded() ? String(Int(number)) : String(format: "%.1f", number)
+            }
+            guard !value.isEmpty else { continue }
+            list.append(QuickMetric(title: title.0, value: value, unit: title.1, at: shortTime(node.str("latest_at"))))
+        }
+        return list
+    }
+
+    private func shortTime(_ raw: String?) -> String {
+        guard let raw, raw.count >= 16 else { return "" }
+        let sliced = String(raw[raw.index(raw.startIndex, offsetBy: 5)..<raw.index(raw.startIndex, offsetBy: 16)])
+        return sliced.replacingOccurrences(of: "T", with: " ")
+    }
+
+    private var weaknesses: [String] {
+        var lines: [String] = []
+        if let list = overview["weaknesses"] as? [Any] {
+            for item in list {
+                if let text = APIClient.string(item), !text.isEmpty {
+                    lines.append(text)
+                } else if let dict = item as? [String: Any],
+                          let text = dict.str("text") ?? dict.str("title") ?? dict.str("message") {
+                    lines.append(text)
+                }
+            }
+        }
+        if lines.isEmpty, let text = overview.str("weakness_text"), !text.isEmpty {
+            lines = [text]
+        }
+        return Array(lines.prefix(6))
+    }
+
+    private var aiCard: some View {        HeroCard {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: "AI 解读")
                 if aiLoading {

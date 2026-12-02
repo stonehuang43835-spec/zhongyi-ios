@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// 演示模式：仅用于 CI 截图与本地预览（启动参数 `-demoSession`）。
 /// 只拦截接口返回，不改业务逻辑；正式包不传参数就不会进入。
@@ -78,6 +78,21 @@ enum DemoMode {
                     ["name": "睡眠", "value": "6.8h", "comment": "略短，建议 7 小时以上"],
                     ["name": "活动", "value": "3820 步", "comment": "接近目标"],
                     ["name": "血压", "value": "128/82", "comment": "正常高值，继续监测"]
+                ],
+                "weaknesses": [
+                    "缺少过敏史：补充后可避免用药与饮食建议偏差",
+                    "缺少用药清单：影响药物-食物相互作用提示",
+                    "近期体检报告不足 2 份：趋势判断置信度偏低"
+                ],
+                "types": [
+                    "heart_rate": ["value": 72, "latest_at": "2026-12-01T09:00:00Z"],
+                    "blood_pressure": ["value_text": "128/82", "latest_at": "2026-12-01T08:40:00Z"],
+                    "spo2": ["value": 97, "latest_at": "2026-12-01T09:00:00Z"],
+                    "hrv": ["value": 42, "latest_at": "2026-12-01T09:00:00Z"],
+                    "temperature": ["value": 36.5, "latest_at": "2026-12-01T07:20:00Z"],
+                    "stress": ["value": 32, "latest_at": "2026-12-01T09:00:00Z"],
+                    "sleep": ["value": 6.8, "latest_at": "2026-12-01T06:30:00Z"],
+                    "steps": ["value": 3820, "latest_at": "2026-12-01T09:00:00Z"]
                 ],
                 "advice": "固定作息；每天固定时间测血压；按计划复查。"
             ]
