@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 对照 Android `CoachListActivity`：康养师咨询列表
 /// 每张卡展示 名称/职称、擅长、简介、已完成咨询次数，并提供「发起咨询」入口。
@@ -99,7 +99,7 @@ struct CoachesView: View {
                 }
                 HStack {
                     Spacer()
-                    Text("发起咨询")
+                    Text(L10n.t("coach.consult", session.language))
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(Tokens.purple)
                         .padding(.horizontal, 14)
