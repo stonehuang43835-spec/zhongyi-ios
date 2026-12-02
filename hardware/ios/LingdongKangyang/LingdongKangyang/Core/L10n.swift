@@ -452,6 +452,36 @@ enum L10n {
             "km": "ចូលកាន់កន្លែងថែទាំរបស់ខ្ញុំ", "lo": "ເຂົ້າຫ້ອງດູແລຂອງຂ້ອຍ",
             "my": "ကျွန်ုပ်၏စောင့်ရှောက်ရေးနေရာသို့ ဝင်ရန်"
         ],
+        "profile.membership": [
+            "zh-CN": "会员中心", "en": "Membership", "th": "ศูนย์สมาชิก", "vi": "Trung tâm hội viên",
+            "id": "Pusat keanggotaan", "ms": "Pusat keahlian", "fil": "Sentro ng miyembro",
+            "km": "មជ្ឈមណ្ឌលសមាជិក", "lo": "ສູນສະມາຊິກ", "my": "အဖွဲ့ဝင်စင်တာ"
+        ],
+        "profile.family": [
+            "zh-CN": "家庭", "en": "Family", "th": "ครอบครัว", "vi": "Gia đình", "id": "Keluarga",
+            "ms": "Keluarga", "fil": "Pamilya", "km": "គ្រួសារ", "lo": "ຄອບຄົວ", "my": "မိသားစု"
+        ],
+        "profile.devices": [
+            "zh-CN": "设备与数据", "en": "Devices & data", "th": "อุปกรณ์และข้อมูล", "vi": "Thiết bị & dữ liệu",
+            "id": "Perangkat & data", "ms": "Peranti & data", "fil": "Device at data",
+            "km": "ឧបករណ៍ និងទិន្នន័យ", "lo": "ອຸປະກອນ ແລະ ຂໍ້ມູນ", "my": "စက်ပစ္စည်းနှင့်ဒေတာ"
+        ],
+        "profile.privacy": [
+            "zh-CN": "隐私与数据", "en": "Privacy & data", "th": "ความเป็นส่วนตัวและข้อมูล", "vi": "Quyền riêng tư & dữ liệu",
+            "id": "Privasi & data", "ms": "Privasi & data", "fil": "Privacy at data",
+            "km": "ភាពឯកជន និងទិន្នន័យ", "lo": "ຄວາມເປັນສ່ວນຕົວ ແລະ ຂໍ້ມູນ", "my": "ကိုယ်ရေးလုံခြုံမှုနှင့်ဒေတာ"
+        ],
+        "profile.monitor": [
+            "zh-CN": "后台监测", "en": "Background monitoring", "th": "การตรวจสอบเบื้องหลัง",
+            "vi": "Giám sát nền", "id": "Pemantauan latar", "ms": "Pemantauan latar",
+            "fil": "Pagsubaybay sa background", "km": "ការត្រួតពិនិត្យផ្ទៃខាងក្រោយ",
+            "lo": "ການຕິດຕາມພື້ນຫຼັງ", "my": "နောက်ခံစောင့်ကြည့်မှု"
+        ],
+        "profile.install": [
+            "zh-CN": "安装与更新", "en": "Install & update", "th": "ติดตั้งและอัปเดต", "vi": "Cài đặt & cập nhật",
+            "id": "Pasang & perbarui", "ms": "Pasang & kemas kini", "fil": "I-install at i-update",
+            "km": "ដំឡើង និងធ្វើបច្ចុប្បន្នភាព", "lo": "ຕິດຕັ້ງ ແລະ ອັບເດດ", "my": "တပ်ဆင်ခြင်းနှင့် အပ်ဒိတ်"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",

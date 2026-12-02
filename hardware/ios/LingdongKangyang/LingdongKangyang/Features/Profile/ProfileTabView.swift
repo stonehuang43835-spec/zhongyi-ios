@@ -149,7 +149,7 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow(L10n.t("profile.consent", session.language), "checkmark.shield.fill", "健康咨询授权", ConsentView())
                 Divider().background(Tokens.border)
-                navRow("设备与数据同步", "externaldrive.fill", "绑定 / 同步 / 能力", DevicesView())
+                navRow(L10n.t("profile.devices", session.language), "externaldrive.fill", "绑定 / 同步 / 能力", DevicesView())
                 Divider().background(Tokens.border)
                 navRow("玲珑戒指", "circle.hexagongrid.fill", "未连接", DevicesView())
                 Divider().background(Tokens.border)
