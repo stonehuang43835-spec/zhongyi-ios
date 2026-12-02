@@ -11,7 +11,7 @@
 |---|---|---|---|---|---|---|
 | 1 | 登录 | `LoginView.swift` | 根视图 | `01-login.png` | `app-native-login.png` | **已比对** |
 | 2 | 注册 | `RegisterView.swift` | route `register` | `route-register.png` | `app-native-register.png` | **已比对** |
-| 3 | 建档引导 | `OnboardingView.swift` | route `onboarding` | `route-onboarding.png` | `android-register-home-1.5.140.png` | 有基准·未比对 |
+| 3 | 建档引导 | `OnboardingView.swift` | route `onboarding` | `route-onboarding.png` | 无（该基线图实为「注册后首页」，非建档页） | 无基准 |
 | 4 | 今日（Tab0） | `HomeTabView.swift` | 启动 | `02-home.png` | `android-home-after-approval-sync-1.5.147.png` | **已比对** |
 | 5 | 问询（Tab1） | `ChatTabView.swift` | 启动 | `03-chat.png` | `app-native-chat.png` | **已比对** |
 | 6 | 档案（Tab2） | `ArchiveTabView.swift` | 启动 | `04-archive.png` | `app-native-care.png` + CareFragment 源码 | **已比对** |
@@ -79,13 +79,13 @@
 | 状态 | 数量 | 含义 |
 |---|---|---|
 | **已逐块比对 Android** | **22 页** | 有 Android 截图或源码，逐区块核对过结构与字段 |
-| 有基准·未比对 | 1 页 | 登录 / 注册 / 建档引导：有 Android 截图，本会话未逐块比对 |
-| 无基准 | 16 页 | 无对应 Android 截图，只按设计系统与信息架构一致性验收 |
+| 有基准·未比对 | 0 页 | 全部有基准的页面已完成比对 |
+| 无基准 | 17 页 | 无对应 Android 截图，只按设计系统与信息架构一致性验收 |
 | 合计 | **39 页** | |
 
 > 边界说明：无基准的 16 页（日报、分享卡、预警、教练详情/咨询、会诊、临床工具、女性健康、历史问询、语音指令、隐私、知情同意、协议、后台监测、关于、服务台）**不是"跳过"，而是 Android 仓库没有对应截图**。它们已经"能开、结构统一、文案完整、走同一套 Tokens/组件"，但**不能声称与 Android 一致**——需要 Android 端补齐基准截图后才能逐块比对。
 >
-> 登录 / 注册 / 建档引导 3 页同理：基准图在仓库里，但尚未逐块核对，保持"未比对"状态更诚实。
+> 建档引导（`OnboardingView`）原先登记的基准图 `android-register-home-1.5.140.png` 实际是「注册后的首页」，不是建档页——已改判为无基准；登录、注册已在本轮补齐比对。
 
 ## 未验证项（与页面无关或跨页面）
 
