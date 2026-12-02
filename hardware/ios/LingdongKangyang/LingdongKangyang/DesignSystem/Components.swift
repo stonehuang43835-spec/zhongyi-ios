@@ -162,3 +162,57 @@ struct IconCircle: View {
             .clipShape(Circle())
     }
 }
+
+/// 统一的页面头：eyebrow + 大标题 + 可选副标题（Android 各页顶部的 `MY CARE ARCHIVE` 风格）。
+struct PageHeader: View {
+    let eyebrow: String
+    let title: String
+    var subtitle: String = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(eyebrow)
+                .font(.system(size: 11, weight: .bold))
+                .tracking(1.2)
+                .foregroundStyle(Tokens.purple)
+            Text(title)
+                .font(.system(size: 26, weight: .bold))
+                .foregroundStyle(Tokens.ink)
+            if !subtitle.isEmpty {
+                Text(subtitle)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
+/// 统一的分段胶囊（档案/会员/体检周期等页面的横向切换）。
+struct SegmentPills<Item: Hashable>: View {
+    let items: [(Item, String)]
+    @Binding var selection: Item
+    var tint: Color = Tokens.purple
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                    Button {
+                        selection = item.0
+                    } label: {
+                        Text(item.1)
+                            .font(.system(size: 13, weight: selection == item.0 ? .semibold : .regular))
+                            .foregroundStyle(selection == item.0 ? .white : Tokens.ink)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .background(selection == item.0 ? tint : Tokens.card)
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(selection == item.0 ? Color.clear : Tokens.border, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+}
