@@ -9,6 +9,7 @@ struct ChatBubble: Identifiable {
     var streaming: Bool = false
 }
 
+/// 对照 Android `ChatFragment`：顶部「康养陪伴」身份头 → 开场白 → 场景快捷 chips → 输入栏（附件/语音/发送）。
 struct ChatTabView: View {
     @EnvironmentObject private var session: SessionStore
 
@@ -18,27 +19,20 @@ struct ChatTabView: View {
     @State private var errorText: String?
     @State private var conversationId: String?
     @State private var showVoice = false
+    @State private var memberName = ""
 
-    private var defaults: [String] {
-        [
-            L10n.t("chat.q1", session.language),
-            L10n.t("chat.q2", session.language),
-            L10n.t("chat.q3", session.language),
-            L10n.t("chat.q4", session.language)
-        ]
-    }
+    private static let starters = ["最近睡不踏实", "喉咙有点不舒服", "今天适合做什么"]
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Tokens.background.ignoresSafeArea()
                 VStack(spacing: 0) {
+                    header
                     ScrollViewReader { proxy in
                         ScrollView {
                             LazyVStack(alignment: .leading, spacing: 12) {
-                                if messages.isEmpty {
-                                    intro
-                                }
+                                greetingBubble
                                 ForEach(messages) { bubble in
                                     bubbleView(bubble).id(bubble.id)
                                 }
@@ -52,6 +46,7 @@ struct ChatTabView: View {
                             if let last = messages.last { withAnimation { proxy.scrollTo(last.id, anchor: .bottom) } }
                         }
                     }
+                    starterChips
                     inputBar
                 }
             }
@@ -63,42 +58,93 @@ struct ChatTabView: View {
                 session.pendingChatPrompt = nil
                 send(prompt)
             }
+            .task { await loadName() }
         }
     }
 
-    private var intro: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(L10n.t("chat.intro.title", session.language))
-                .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(Tokens.ink)
-            Text("不诊断、不开方、不替代医生；可以问我今天怎么吃、怎么动、身体有没有要注意的。")
-                .font(.system(size: 14))
-                .foregroundStyle(Tokens.sub)
-                .fixedSize(horizontal: false, vertical: true)
-            VStack(spacing: 8) {
-                ForEach(defaults, id: \.self) { question in
-                    Button {
-                        send(question)
-                    } label: {
-                        HStack {
-                            Text(question)
-                                .font(.system(size: 15))
-                                .foregroundStyle(Tokens.ink)
-                            Spacer()
-                            Image(systemName: "arrow.up.right")
-                                .font(.system(size: 12))
-                                .foregroundStyle(Tokens.purple)
-                        }
-                        .padding(12)
-                        .background(Tokens.card)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .stroke(Tokens.border, lineWidth: 1)
-                        )
+    private var header: some View {
+        HStack(spacing: 10) {
+            Text("康")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(Tokens.purple)
+                .frame(width: 44, height: 44)
+                .background(Tokens.purpleSoft.opacity(0.6))
+                .clipShape(Circle())
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text("康养陪伴")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Circle().fill(Tokens.green).frame(width: 7, height: 7)
+                }
+                Text("带着你的档案，慢慢聊")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+            }
+            Spacer()
+            NavigationLink { ConversationHistoryView() } label: {
+                Image(systemName: "clock.arrow.circlepath")
+                    .font(.system(size: 15))
+                    .foregroundStyle(Tokens.ink)
+                    .frame(width: 38, height: 38)
+                    .background(Tokens.card)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Tokens.border, lineWidth: 1))
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .padding(.bottom, 4)
+    }
+
+    private var greetingBubble: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text("康")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(Tokens.purple)
+                .frame(width: 30, height: 30)
+                .background(Tokens.purpleSoft.opacity(0.6))
+                .clipShape(Circle())
+            VStack(alignment: .leading, spacing: 6) {
+                Text("康养陪伴")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.purple)
+                Text(greeting)
+                    .font(.system(size: 15))
+                    .foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(12)
+            .background(Tokens.card)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            Spacer(minLength: 30)
+        }
+    }
+
+    private var greeting: String {
+        let who = memberName.isEmpty ? "你好。" : "你好，\(memberName)。"
+        return who + "今天身体和心情怎么样？不用想好怎么说，想到什么就告诉我。"
+    }
+
+    private var starterChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(Self.starters, id: \.self) { text in
+                    Button { send(text) } label: {
+                        Text(text)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Tokens.ink)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(Tokens.card)
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(Tokens.border, lineWidth: 1))
                     }
+                    .buttonStyle(.plain)
                 }
             }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 8)
         }
     }
 
@@ -118,15 +164,21 @@ struct ChatTabView: View {
 
     private var inputBar: some View {
         HStack(spacing: 10) {
+            NavigationLink { RecordsCenterView() } label: {
+                Image(systemName: "paperclip")
+                    .font(.system(size: 16))
+                    .foregroundStyle(Tokens.sub)
+                    .frame(width: 38, height: 38)
+            }
             Button { showVoice = true } label: {
                 Image(systemName: "mic.fill")
-                    .font(.system(size: 16))
+                    .font(.system(size: 15))
                     .foregroundStyle(Tokens.purple)
-                    .frame(width: 40, height: 40)
+                    .frame(width: 34, height: 34)
                     .background(Tokens.purpleSoft.opacity(0.45))
                     .clipShape(Circle())
             }
-            TextField(L10n.t("chat.placeholder", session.language), text: $input, axis: .vertical)
+            TextField("说说此刻的感受，或想问的一件事…", text: $input, axis: .vertical)
                 .lineLimit(1...4)
                 .font(.system(size: 15))
                 .padding(.horizontal, 12)
@@ -136,8 +188,8 @@ struct ChatTabView: View {
             Button {
                 send(input)
             } label: {
-                Image(systemName: streaming ? "hourglass" : "arrow.up")
-                    .font(.system(size: 16, weight: .semibold))
+                Image(systemName: streaming ? "hourglass" : "paperplane.fill")
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 40, height: 40)
                     .background(streaming || input.trimmingCharacters(in: .whitespaces).isEmpty ? Tokens.sub : Tokens.purple)
@@ -148,6 +200,14 @@ struct ChatTabView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .background(Tokens.background)
+    }
+
+    @MainActor
+    private func loadName() async {
+        guard memberName.isEmpty, let memberId = session.memberId, !memberId.isEmpty else { return }
+        if let dossier = try? await session.api.dossier(memberId: memberId) {
+            memberName = dossier.str("name") ?? dossier.obj("member").str("name") ?? ""
+        }
     }
 
     @MainActor
@@ -193,4 +253,3 @@ struct ChatTabView: View {
         }
     }
 }
-
