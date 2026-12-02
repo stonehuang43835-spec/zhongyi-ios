@@ -445,6 +445,13 @@ enum L10n {
             "id": "Ringkasan hari ini", "ms": "Ringkasan hari ini", "fil": "Buod ngayon",
             "km": "សេចក្តីសង្ខេបថ្ងៃនេះ", "lo": "ສະຫຼຸບມື້ນີ້", "my": "ယနေ့အနှစ်ချုပ်"
         ],
+        "login.enter": [
+            "zh-CN": "进入我的康养空间", "en": "Enter my care space", "th": "เข้าสู่พื้นที่ดูแลของฉัน",
+            "vi": "Vào không gian chăm sóc của tôi", "id": "Masuk ruang perawatan saya",
+            "ms": "Masuk ruang penjagaan saya", "fil": "Pumasok sa care space ko",
+            "km": "ចូលកាន់កន្លែងថែទាំរបស់ខ្ញុំ", "lo": "ເຂົ້າຫ້ອງດູແລຂອງຂ້ອຍ",
+            "my": "ကျွန်ုပ်၏စောင့်ရှောက်ရေးနေရာသို့ ဝင်ရန်"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",
