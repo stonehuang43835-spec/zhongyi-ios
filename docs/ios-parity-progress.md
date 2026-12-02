@@ -412,6 +412,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 链接 | ✅ 真机架构 `BUILD SUCCEEDED`，CI 真机步骤改为**硬门禁**（不再 continue-on-error） |
 | 步数 | ✅ `VPDataBaseOperation` 取当天 `Step`，6 秒超时 |
 | 仍未验证 | ⛔ 真机实测（扫描/连接/密码/读数），需要真机 + 已付费签名 |
+## 程序级对齐 · 第 4 批（今日方案）
+
+| 项 | 内容 |
+|---|---|
+| 六段式 | ✅ 评估 / 目标 / 日常 / 禁忌 / 监测 / 复评与边界，编号卡 + 配色区分（禁忌与监测橙、复评绿） |
+| 内容来源 | ✅ 评估取 summary/headline/advice，日常由 meals/activity/sleep/nap 组合，禁忌支持 avoid 或 taboos 数组，复评带固定就医边界句 |
+| 入口 | ✅ 末尾「问问今天的方案」注入对话 prompt |
+| 编译与截图 | ✅ `BUILD SUCCEEDED`（模拟器 + 真机两段）；[13-guidance](ios-shots/13-guidance.png) 六段完整渲染 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
