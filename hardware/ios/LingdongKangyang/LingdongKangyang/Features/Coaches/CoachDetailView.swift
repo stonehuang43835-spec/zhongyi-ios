@@ -9,6 +9,9 @@ struct CoachDetailView: View {
     @State private var loading = false
     @State private var errorText: String?
     @State private var message: String?
+    @State private var direction = "体质调理"
+
+    private static let types = ["体质调理", "睡眠改善", "饮食营养", "情志调节"]
 
     private var coachId: String {
         detail.str("id") ?? detail.str("account_id") ?? coach.str("id") ?? coach.str("account_id") ?? ""
@@ -59,6 +62,24 @@ struct CoachDetailView: View {
                     HeroCard {
                         VStack(alignment: .leading, spacing: 10) {
                             SectionTitle(title: "发起咨询")
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    ForEach(Self.types, id: \.self) { type in
+                                        Button {
+                                            direction = type
+                                        } label: {
+                                            Text(type)
+                                                .font(.system(size: 12, weight: direction == type ? .semibold : .regular))
+                                                .foregroundStyle(direction == type ? .white : Tokens.purple)
+                                                .padding(.horizontal, 12)
+                                                .padding(.vertical, 7)
+                                                .background(direction == type ? Tokens.purple : Tokens.purpleSoft.opacity(0.45))
+                                                .clipShape(Capsule())
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                            }
                             TextEditor(text: $question)
                                 .frame(height: 96)
                                 .padding(8)
@@ -106,6 +127,7 @@ struct CoachDetailView: View {
                 body: [
                     "coach_account_id": coachId,
                     "member_id": session.memberId ?? "",
+                    "title": direction,
                     "question": question.trimmingCharacters(in: .whitespacesAndNewlines)
                 ],
                 token: session.token,
