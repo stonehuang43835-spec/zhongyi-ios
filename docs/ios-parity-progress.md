@@ -395,6 +395,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 天级对比 | ✅ 按天聚合的横向滚动卡（日期/均值/次数） |
 | 演示口径 | ⚠️ 演示数据仍是单日 10 点，截图里"数据天数 1 天"；多日演示数据下轮补 |
 | 编译与截图 | ✅ `BUILD SUCCEEDED`；[06-metric](ios-shots/06-metric.png) 显示周视图 + 本周总结 |
+## BLE 接入（2026-12-02）
+
+| 项 | 结果 |
+|---|---|
+| SDK | ✅ Veepoo/HBand 官方 `VeepooBleSDK.framework` 2.2.X 入库（device-only arm64） |
+| 代码 | ✅ `VeepooWearableService`：扫描 / 连接 / 密码自动校验 / 电量 / 心率，读不到返回 nil |
+| 工程配置 | ✅ 按 SDK 条件链接；Info.plist 蓝牙权限；`WearableFactory` 自动切换真机/模拟器实现 |
+| CI | ✅ 模拟器构建绿；真机架构**编译绿、链接红**（缺 FMDB/JL_BLEKit 等厂商依赖），步骤设 `continue-on-error` |
+| 详情 | [ios-ble-integration.md](ios-ble-integration.md) |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
