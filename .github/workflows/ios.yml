@@ -1,4 +1,4 @@
-# iOS 编译 + 模拟器截图（macOS runner）
+﻿# iOS 编译 + 模拟器截图（macOS runner）
 #
 # 只做“能编译 + 能启动”：不签名、不打包、不上传商店，不需要 Apple 开发者账号。
 # 产物：
@@ -70,7 +70,7 @@ jobs:
         working-directory: hardware/ios/LingdongKangyang
         run: |
           set -o pipefail
-          # VeepooBleSDK 只有真机切片：这一步专门编译 BLE 实现，验证 Swift 与 SDK 的桥接正确。
+          # Device-arch build compiles the BLE implementation; vendor third-party deps are still missing, so a link failure is non-blocking.
           xcodebuild \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
