@@ -31,10 +31,6 @@ targets:
         NSBluetoothPeripheralUsageDescription: 用于连接康养戒指/手环，读取心率、血氧、睡眠与步数等健康数据。
         UIBackgroundModes:
           - audio
-    dependencies:
-      - framework: Vendor/VeepooBleSDK.framework
-        embed: false
-        codeSign: false
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lingdong.kangyang.voice.ios
@@ -43,4 +39,7 @@ targets:
         CURRENT_PROJECT_VERSION: "1"
         CODE_SIGN_STYLE: Automatic
         OTHER_LDFLAGS: "$(inherited) -ObjC"
-        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(SRCROOT)/Vendor"
+        # VeepooBleSDK 只有 arm64-apple-ios（真机）切片：
+        # 模拟器构建不链接它（BLE 代码走 canImport 兜底），真机架构构建才链接并编译 BLE 实现。
+        "FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]": "$(inherited) $(SRCROOT)/Vendor"
+        "OTHER_LDFLAGS[sdk=iphoneos*]": "$(inherited) -ObjC -framework VeepooBleSDK"

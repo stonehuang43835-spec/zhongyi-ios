@@ -1,4 +1,4 @@
-﻿# iOS 编译 + 模拟器截图（macOS runner）
+# iOS 编译 + 模拟器截图（macOS runner）
 #
 # 只做“能编译 + 能启动”：不签名、不打包、不上传商店，不需要 Apple 开发者账号。
 # 产物：
@@ -64,6 +64,22 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
+            build 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+
+      - name: Build (device arch, BLE SDK linked, no signing)
+        working-directory: hardware/ios/LingdongKangyang
+        run: |
+          set -o pipefail
+          # VeepooBleSDK 只有真机切片：这一步专门编译 BLE 实现，验证 Swift 与 SDK 的桥接正确。
+          xcodebuild \
+            -project LingdongKangyang.xcodeproj \
+            -scheme LingdongKangyang \
+            -configuration Debug \
+            -sdk iphoneos \
+            -derivedDataPath build-device \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
       - name: Boot simulator and capture screenshots
