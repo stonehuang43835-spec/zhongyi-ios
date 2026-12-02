@@ -100,7 +100,7 @@ struct MembershipView: View {
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
 
-                    GhostButton(title: "刷新权益", icon: "arrow.clockwise") {
+                    GhostButton(title: L10n.t("membership.refresh", session.language), icon: "arrow.clockwise") {
                         Task { await load() }
                     }
                 }
@@ -111,7 +111,7 @@ struct MembershipView: View {
     private var plansCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("会员套餐")
+                Text(L10n.t("membership.plans", session.language))
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(Tokens.ink)
                 SegmentPills(items: [("personal", "个人"), ("family", "家庭")], selection: $audience)

@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct PrivacyView: View {
     @EnvironmentObject private var session: SessionStore
@@ -20,7 +20,7 @@ struct PrivacyView: View {
                     HeroCard {
                         VStack(alignment: .leading, spacing: 10) {
                             SectionTitle(title: "导出数据")
-                            GhostButton(title: loading ? "处理中…" : "导出我的数据", icon: "square.and.arrow.down") {
+                            GhostButton(title: loading ? "处理中…" : L10n.t("privacy.export", session.language), icon: "square.and.arrow.down") {
                                 Task { await exportData() }
                             }
                             if !exportSummary.isEmpty {
@@ -34,7 +34,7 @@ struct PrivacyView: View {
 
                     HeroCard {
                         VStack(alignment: .leading, spacing: 10) {
-                            SectionTitle(title: "删除数据")
+                            SectionTitle(title: L10n.t("privacy.delete", session.language))
                             Text("删除后与安卓、鸿蒙端的数据一并清除，不可恢复。")
                                 .font(.system(size: 12))
                                 .foregroundStyle(Tokens.sub)

@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct FamilyView: View {
     @EnvironmentObject private var session: SessionStore
@@ -75,7 +75,7 @@ struct FamilyView: View {
     private var inviteCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "邀请家人")
+                SectionTitle(title: L10n.t("family.invite", session.language))
                 if inviteCode.isEmpty {
                     GhostButton(title: working ? "生成中…" : "生成邀请码", icon: "qrcode") {
                         Task { await createInvite() }
@@ -106,7 +106,7 @@ struct FamilyView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
-                    SectionTitle(title: "家庭成员")
+                    SectionTitle(title: L10n.t("family.members", session.language))
                     Spacer()
                     Text("成员 \(members.count) / 20")
                         .font(.system(size: 12))
@@ -170,7 +170,7 @@ struct FamilyView: View {
     private var pendingCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "待审批加入申请")
+                SectionTitle(title: L10n.t("family.pending", session.language))
                 if pending.isEmpty {
                     Text("暂无待审批申请")
                         .font(.system(size: 13))
