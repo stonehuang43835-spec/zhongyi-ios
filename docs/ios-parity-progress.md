@@ -506,6 +506,19 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 全部服务 | ✅ 新增 `ALL SERVICES` eyebrow + 标题 + 副标题 |
 | 后台监测 | ✅ 裸标题卡片替换为 `PageHeader(MONITORING)`，说明保留 |
 | 编译 | ✅ 两段构建绿（公开仓第 24 次构建） |
+## 程序级对齐 · 第 15 批（PageHeader 第二批）
+
+| 页面 | 改动 |
+|---|---|
+| 预警与消息 | ✅ 裸标题卡片 → `PageHeader(ALERTS)` |
+| 隐私与数据 | ✅ `PageHeader(PRIVACY)`，导出/删除卡片保持 |
+| 知情同意 | ✅ `PageHeader(CONSENT)`，状态与操作卡保持 |
+| 女性健康 | ✅ `PageHeader(WOMEN'S HEALTH)` |
+| 今日日报 | ✅ 新增 `PageHeader(DAILY REPORT)` |
+| 语音指令上报 | ✅ 卡片内补 `VOICE REPORT` eyebrow |
+| 编译 | ✅ 两段构建绿 |
+
+> 至此 39 页中除 5 个有意例外（聊天/语音全屏/分享卡/登录根视图/首页自定义头）外，全部使用统一 `PageHeader` 页头结构。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
