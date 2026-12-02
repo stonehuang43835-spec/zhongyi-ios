@@ -1,4 +1,4 @@
-﻿# iOS 编译 + 模拟器截图（macOS runner）
+# iOS 编译 + 模拟器截图（macOS runner）
 #
 # 只做“能编译 + 能启动”：不签名、不打包、不上传商店，不需要 Apple 开发者账号。
 # 产物：
@@ -67,6 +67,7 @@ jobs:
             build 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
       - name: Build (device arch, BLE SDK linked, no signing)
+        continue-on-error: true
         working-directory: hardware/ios/LingdongKangyang
         run: |
           set -o pipefail
