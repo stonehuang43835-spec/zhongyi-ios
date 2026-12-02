@@ -39,6 +39,8 @@ struct ServiceHubView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    PageHeader(eyebrow: "ALL SERVICES", title: "全部服务",
+                               subtitle: "健康档案、设备、家庭与专业服务入口。")
                     ForEach(groups, id: \.0) { group in
                         HeroCard {
                             VStack(alignment: .leading, spacing: 12) {
