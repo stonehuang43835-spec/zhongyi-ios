@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 #if canImport(VeepooBleSDK)
 import VeepooBleSDK
@@ -29,7 +29,7 @@ final class VeepooWearableService: WearableService {
 
     // MARK: - 扫描
 
-    func scan(timeout: TimeInterval = 6) async throws -> [WearableDevice] {
+    func scan() async throws -> [WearableDevice] {
         guard let manager = VPBleCentralManage.sharedBleManager() as? VPBleCentralManage else {
             throw WearableError.sdkUnavailable
         }
@@ -42,7 +42,7 @@ final class VeepooWearableService: WearableService {
                 self?.scanned[key.isEmpty ? name : key] = model
             }
         }
-        try? await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
+        try? await Task.sleep(nanoseconds: 6_000_000_000)
         manager.veepooSDKStopScanDevice()
         return scanned.map { key, model in
             let name = model.deviceName as String
@@ -69,10 +69,12 @@ final class VeepooWearableService: WearableService {
             manager.veepooSDKConnectDevice(model) { [weak self] state in
                 Task { @MainActor in
                     self?.lastState = state
-                    switch state {
-                    case .bleVerifyPasswordSuccess:
+                    // DeviceConnectState: 0 蓝牙未开 / 1 连接中 / 2 已连接 / 3 连接失败 /
+                    //                     4 密码校验成功 / 5 密码失败 / 6 超时 / 7 确认超时
+                    switch state.rawValue {
+                    case 4:
                         flag.fire { continuation.resume(returning: true) }
-                    case .bleConnectFailed, .bleVerifyPasswordFailure, .blePoweredOff, .bleConnectTimeout:
+                    case 0, 3, 5, 6:
                         flag.fire { continuation.resume(returning: false) }
                     default:
                         break
@@ -122,11 +124,12 @@ final class VeepooWearableService: WearableService {
         return await withCheckedContinuation { continuation in
             peripheral.veepooSDKTestHeartStart(true) { state, value in
                 Task { @MainActor in
-                    if state == .vpTestHeartStateTesting || state == .vpTestHeartStateOver {
+                    // VPTestHeartState: 0 开始 / 1 检测中 / 2 未佩戴 / 3 设备忙 / 4 结束
+                    if state.rawValue == 1 || state.rawValue == 4 {
                         if value > 0 {
                             flag.fire { continuation.resume(returning: Int(value)) }
                         }
-                    } else if state == .vpTestHeartStateNotWear || state == .vpTestHeartStateDeviceBusy {
+                    } else if state.rawValue == 2 || state.rawValue == 3 {
                         flag.fire { continuation.resume(returning: nil) }
                     }
                 }
@@ -145,13 +148,13 @@ final class VeepooWearableService: WearableService {
     }
 
     var stateDescription: String {
-        switch lastState {
-        case .bleVerifyPasswordSuccess: return "已连接（密码校验通过）"
-        case .bleConnectSuccess: return "已连接，正在校验密码…"
-        case .bleConnecting: return "连接中…"
-        case .bleConnectTimeout: return "连接超时"
-        case .bleVerifyPasswordFailure: return "密码校验失败"
-        case .blePoweredOff: return "蓝牙未开启"
+        switch lastState.rawValue {
+        case 4: return "已连接（密码校验通过）"
+        case 2: return "已连接，正在校验密码…"
+        case 1: return "连接中…"
+        case 6: return "连接超时"
+        case 5: return "密码校验失败"
+        case 0: return "蓝牙未开启"
         default: return "未连接"
         }
     }
