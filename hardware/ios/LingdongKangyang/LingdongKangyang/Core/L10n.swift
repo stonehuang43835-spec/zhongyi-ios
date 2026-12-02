@@ -404,6 +404,47 @@ enum L10n {
             "fil": "Pagkakumpleto ng profile", "km": "ភាពពេញលេញនៃប្រវត្តិរូប",
             "lo": "ຄວາມຄົບຖ້ວນຂອງໂປຣໄຟລ໌", "my": "ကိုယ်ရေးအချက်အလက် ပြည့်စုံမှု"
         ],
+        "family.invite": [
+            "zh-CN": "邀请家人", "en": "Invite family", "th": "เชิญครอบครัว", "vi": "Mời gia đình",
+            "id": "Undang keluarga", "ms": "Jemput keluarga", "fil": "Anyayahan ang pamilya",
+            "km": "អញ្ជើញគ្រួសារ", "lo": "ເຊີນຄອບຄົວ", "my": "မိသားစုဖိတ်ခေါ်"
+        ],
+        "family.members": [
+            "zh-CN": "家庭成员", "en": "Family members", "th": "สมาชิกครอบครัว", "vi": "Thành viên gia đình",
+            "id": "Anggota keluarga", "ms": "Ahli keluarga", "fil": "Mga miyembro ng pamilya",
+            "km": "សមាជិកគ្រួសារ", "lo": "ສະມາຊິກຄອບຄົວ", "my": "မိသားစုဝင်များ"
+        ],
+        "family.pending": [
+            "zh-CN": "待审批加入申请", "en": "Pending join requests", "th": "คำขอเข้าร่วมที่รออนุมัติ",
+            "vi": "Yêu cầu chờ duyệt", "id": "Permintaan menunggu", "ms": "Permohonan menunggu",
+            "fil": "Mga hinihintay na kahilingan", "km": "សំណើរង់ចាំអនុម័ត",
+            "lo": "ຄຳຮ້ອງລໍຖ້າອະນຸມັດ", "my": "အတည်ပြုရန် တောင်းဆိုမှုများ"
+        ],
+        "privacy.export": [
+            "zh-CN": "导出我的数据", "en": "Export my data", "th": "ส่งออกข้อมูลของฉัน", "vi": "Xuất dữ liệu của tôi",
+            "id": "Ekspor data saya", "ms": "Eksport data saya", "fil": "I-export ang data ko",
+            "km": "នាំចេញទិន្នន័យរបស់ខ្ញុំ", "lo": "ສົ່ງອອກຂໍ້ມູນຂອງຂ້ອຍ", "my": "ကျွန်ုပ်၏ဒေတာ ထုတ်ယူရန်"
+        ],
+        "privacy.delete": [
+            "zh-CN": "删除数据", "en": "Delete data", "th": "ลบข้อมูล", "vi": "Xóa dữ liệu",
+            "id": "Hapus data", "ms": "Padam data", "fil": "Burahin ang data",
+            "km": "លុបទិន្នន័យ", "lo": "ລຶບຂໍ້ມູນ", "my": "ဒေတာဖျက်ရန်"
+        ],
+        "membership.plans": [
+            "zh-CN": "会员套餐", "en": "Membership plans", "th": "แพ็กเกจสมาชิก", "vi": "Gói hội viên",
+            "id": "Paket keanggotaan", "ms": "Pakej keahlian", "fil": "Mga plano ng miyembro",
+            "km": "កញ្ចប់សមាជិក", "lo": "ແພັກເກດສະມາຊິກ", "my": "အဖွဲ့ဝင်အစီအစဉ်"
+        ],
+        "membership.refresh": [
+            "zh-CN": "刷新权益", "en": "Refresh benefits", "th": "รีเฟรชสิทธิ์", "vi": "Làm mới quyền lợi",
+            "id": "Segarkan manfaat", "ms": "Muat semula faedah", "fil": "I-refresh ang benepisyo",
+            "km": "ធ្វើឱ្យស្រស់អត្ថប្រយោជន៍", "lo": "ໂຫຼດສິດທິຄືນ", "my": "အခွင့်အရေး ပြန်လည်စတင်"
+        ],
+        "report.summary": [
+            "zh-CN": "今日总结", "en": "Today's summary", "th": "สรุปวันนี้", "vi": "Tóm tắt hôm nay",
+            "id": "Ringkasan hari ini", "ms": "Ringkasan hari ini", "fil": "Buod ngayon",
+            "km": "សេចក្តីសង្ខេបថ្ងៃនេះ", "lo": "ສະຫຼຸບມື້ນີ້", "my": "ယနေ့အနှစ်ချုပ်"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",
