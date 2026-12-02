@@ -488,6 +488,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 清单 | ✅ **有 Android 基准的页面全部完成比对：20 / 20** |
 | 截图 | ✅ [04-archive](ios-shots/04-archive.png)、[route-install](ios-shots/route-install.png) |
 | 编译 | ✅ 两段构建绿 |
+## 程序级对齐 · 第 13 批（设计系统一致性巡检）
+
+| 项 | 内容 |
+|---|---|
+| 巡检 | ✅ 39 个页面文件全量静态扫描：裸颜色 0 处、卡片/组件覆盖 36+/39、裸按钮 1 处（已改） |
+| 例外 | ✅ 聊天气泡、语音全屏、分享卡画布、登录根视图、首页自定义头——判定为合理例外并记录理由 |
+| 组件收敛 | ✅ 新增 `PageHeader` 与 `SegmentPills`；档案 Tab、会员中心、历史档案三处胶囊统一复用 |
+| 报告 | ✅ [ios-design-system-audit.md](ios-design-system-audit.md) |
+| 编译 | ✅ 两段构建绿 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
