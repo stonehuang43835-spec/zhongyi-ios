@@ -114,10 +114,7 @@ struct MembershipView: View {
                 Text("会员套餐")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(Tokens.ink)
-                HStack(spacing: 10) {
-                    audiencePill("个人", "personal")
-                    audiencePill("家庭", "family")
-                }
+                SegmentPills(items: [("personal", "个人"), ("family", "家庭")], selection: $audience)
                 if visiblePlans.isEmpty {
                     Text("暂无可选档位")
                         .font(.system(size: 13))
@@ -134,20 +131,7 @@ struct MembershipView: View {
         }
     }
 
-    private func audiencePill(_ title: String, _ value: String) -> some View {
-        Button {
-            audience = value
-        } label: {
-            Text(title)
-                .font(.system(size: 14, weight: audience == value ? .semibold : .regular))
-                .foregroundStyle(audience == value ? .white : Tokens.purple)
-                .frame(maxWidth: .infinity)
-                .frame(height: 40)
-                .background(audience == value ? Tokens.purple : Tokens.purpleSoft.opacity(0.45))
-                .clipShape(Capsule())
-        }
-        .buttonStyle(.plain)
-    }
+
 
     private func planRow(_ plan: [String: Any]) -> some View {
         VStack(alignment: .leading, spacing: 6) {

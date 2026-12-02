@@ -115,23 +115,7 @@ struct ArchiveTabView: View {
     }
 
     private var segmentRow: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                ForEach(Section.allCases, id: \.self) { item in
-                    Button { section = item } label: {
-                        Text(item.rawValue)
-                            .font(.system(size: 13, weight: section == item ? .semibold : .regular))
-                            .foregroundStyle(section == item ? .white : Tokens.ink)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 8)
-                            .background(section == item ? Tokens.purple : Tokens.card)
-                            .clipShape(Capsule())
-                            .overlay(Capsule().stroke(section == item ? Color.clear : Tokens.border, lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
+        SegmentPills(items: Section.allCases.map { ($0, $0.rawValue) }, selection: $section)
     }
 
     // MARK: - 档案段

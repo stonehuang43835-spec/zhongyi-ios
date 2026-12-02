@@ -48,23 +48,10 @@ struct HealthArchiveView: View {
     }
 
     private var periodPills: some View {
-        HStack(spacing: 10) {
-            ForEach(periods, id: \.0) { item in
-                Button {
-                    period = item.0
-                    Task { await load() }
-                } label: {
-                    Text(item.1)
-                        .font(.system(size: 15, weight: period == item.0 ? .semibold : .regular))
-                        .foregroundStyle(period == item.0 ? .white : Tokens.purple)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 40)
-                        .background(period == item.0 ? Tokens.purple : Tokens.purpleSoft.opacity(0.45))
-                        .clipShape(Capsule())
-                }
-                .buttonStyle(.plain)
+        SegmentPills(items: periods.map { ($0.0, $0.1) }, selection: $period)
+            .onChange(of: period) { _ in
+                Task { await load() }
             }
-        }
     }
 
     private var scoreCard: some View {
