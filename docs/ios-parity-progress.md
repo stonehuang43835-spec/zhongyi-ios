@@ -519,6 +519,17 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 编译 | ✅ 两段构建绿 |
 
 > 至此 39 页中除 5 个有意例外（聊天/语音全屏/分享卡/登录根视图/首页自定义头）外，全部使用统一 `PageHeader` 页头结构。
+## 程序级对齐 · 第 16 批（本地化 47 → 54）
+
+| key | 文案 | 接入页面 |
+|---|---|---|
+| metric.average / max / min | 平均 / 最高 / 最低 | 指标详情统计卡 |
+| records.exams / reports / documents / timeline | 体检记录 / 检查报告 / 健康文档 / 时间线 | 记录中心四栏切换 |
+
+| 统计 | 值 |
+|---|---|
+| L10n | 47 → **54 key × 10 语言** |
+| 编译 | ✅ 两段构建绿 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
