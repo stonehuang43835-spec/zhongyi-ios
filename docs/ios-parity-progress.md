@@ -438,6 +438,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 操作 | ✅ 同步一次（`POST /devices/{id}/sync`）、解绑（确认弹窗 → `PATCH /devices/{id}` status=revoked） |
 | 配对 | ✅ 生成配对码（`POST /devices`）+ 输入配对码绑定（`POST /devices/pair`） |
 | 编译与截图 | ✅ 两段构建绿；[11-devices](ios-shots/11-devices.png) 完整渲染 |
+## 程序级对齐 · 第 7 批（教练）
+
+| 项 | 内容 |
+|---|---|
+| 列表 | ✅ eyebrow + 康养师咨询 + 副标题；教练卡补「擅长：」「简介」「已完成 N 次咨询」与「发起咨询」入口 |
+| 详情 | ✅ 咨询方向四选一（体质调理/睡眠改善/饮食营养/情志调节），提交时作为 `title` 传给 `/coach-consultations` |
+| 其他 | ✅ 顺手修掉设备卡型号与名称重复展示 |
+| 编译与截图 | ✅ 两段构建绿；[14-coaches](ios-shots/14-coaches.png)；`coach` 已加入核心截图路由 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |

@@ -47,8 +47,8 @@
 
 | # | iOS 页面 | 文件 | 入口 | iOS 截图 | Android 基准 | 状态 |
 |---|---|---|---|---|---|---|
-| 24 | 教练列表 | `CoachesView.swift` | route `coach` | `14-coaches.png` | `app-native-coach.png` | 有基准·未比对 |
-| 25 | 教练详情 | `CoachDetailView.swift` | 列表内 | 无独立截图 | 无 | 无基准 |
+| 24 | 教练列表 | `CoachesView.swift` | route `coach` | `14-coaches.png` | CoachListActivity 源码 | **已比对** |
+| 25 | 教练详情 | `CoachDetailView.swift` | 列表内 | 无独立截图 | CoachListActivity 咨询表单 | 已实现，未独立截图 |
 | 26 | 教练咨询 | `CoachConsultationsView.swift` | 列表内 | 无独立截图 | 无 | 无基准 |
 | 27 | 专业会诊 | `EscalationsView.swift` | route `escalations` | `route-escalations.png` | 无 | 无基准 |
 | 28 | 临床工具 | `ClinicalToolsView.swift` | route `clinical` | `route-clinical.png` | 无 | 无基准 |
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 |
 |---|---|
-| **已比对** | **12 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
-| 有基准·未比对 | 7 页 |
+| **已比对** | **13 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
+| 有基准·未比对 | 6 页 |
 | 无基准 | 20 页 |
 | 合计 | **39 页** |
 
