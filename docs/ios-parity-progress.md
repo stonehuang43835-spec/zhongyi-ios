@@ -538,6 +538,16 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | membership.rights / days_left / expires_at / tier | 当前权益 / 剩余天数 / 有效期至 / 套餐档位 | 会员中心 |
 
 L10n 累计 **62 key × 10 语言**；两段构建绿。
+## 程序级对齐 · 第 18 批（本地化 62 → 70）
+
+| key | 文案 | 接入 |
+|---|---|---|
+| archive.tab.archive/checkups/family/devices | 档案 / 体检 / 家人 / 设备 | 档案 Tab 分段 |
+| device.sync_once / device.unbind | 同步一次 / 解绑设备 | 设备卡按钮 |
+| tongue.capture | 拍照 / 选择舌象照片 | 舌象页主按钮 |
+| coach.consult | 发起咨询 | 教练卡入口 |
+
+L10n 累计 **70 key × 10 语言**；两段构建绿。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
