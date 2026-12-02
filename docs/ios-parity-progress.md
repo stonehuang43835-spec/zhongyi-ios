@@ -635,6 +635,10 @@ L10n 累计 **87 key × 10 语言**；两段构建绿。
 | profile.membership / family / devices / privacy / monitor / install | 我的页「设备与数据同步」、关于页「隐私与数据」「后台监测」等入口 |
 
 L10n 累计 **94 key × 10 语言**；两段构建绿。
+## 交付索引（第 68 批）
+
+- 新增 [ios-README.md](ios-README.md)：单一入口，串起交付总结、页面清单、差异表、巡检报告、BLE/后端接入与截图位置、构建命令、当前三个数字。
+- 目的：接手的人不再需要在 8 份文档里找状态。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
