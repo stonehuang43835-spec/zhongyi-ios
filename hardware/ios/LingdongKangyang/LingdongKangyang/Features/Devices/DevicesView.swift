@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 对照 Android `DevicesActivity`：
 /// 设备列表（状态 chip / 最近同步 / 同步 / 解绑）→ 近 7 天可穿戴汇总 → 配对码（生成 + 输入绑定）。
@@ -150,7 +150,8 @@ struct DevicesView: View {
                         Text(name)
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(revoked ? Tokens.sub : Tokens.ink)
-                        Text([profileLabel(profile), maskMAC(mac)].filter { !$0.isEmpty }.joined(separator: " · "))
+                        Text([profileLabel(profile) == name ? "" : profileLabel(profile), maskMAC(mac)]
+                            .filter { !$0.isEmpty }.joined(separator: " · "))
                             .font(.system(size: 12))
                             .foregroundStyle(Tokens.sub)
                         Text(lastSync.isEmpty ? "尚未同步" : "最近同步 \(String(lastSync.prefix(16)).replacingOccurrences(of: "T", with: " "))")
