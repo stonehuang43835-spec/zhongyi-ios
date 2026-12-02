@@ -3,7 +3,7 @@
 比对方法：每个页面取 **Android 真机/模拟器截图** 与 **iOS 模拟器 CI 截图**，逐块核对结构与文案。
 Android 基准图在 `docs/`，iOS 截图在 `docs/ios-shots/`。
 
-## 已逐块对齐（17 页）
+## 已逐块对齐（18 页）
 
 | 页面 | Android 基准 | iOS 截图 | 已对齐的结构 | 仍存在的差异 |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ Android 基准图在 `docs/`，iOS 截图在 `docs/ios-shots/`。
 | 历史健康档案 | `android-health-archive-real-1.5.171.png` | `ios-shots/route-archive.png` | `HEALTH ARCHIVE` eyebrow + 标题、日/周/月/年胶囊、本期综合评分卡（分数/状态/摘要）、综合分析与建议（两条建议 + 健康事件/检查报告/健康文档三项统计）、底部说明 | Android 有返回箭头，iOS 用系统导航；胶囊选中色一致 |
 | 会员中心 | `android-membership-tiers-1.5.160.png` | `ios-shots/route-membership.png` | `MEMBERSHIP` eyebrow + 标题、当前权益（套餐/生效中 chip/剩余天数/有效期/档案提示条/档位/年度预算）、本年度 AI 额度三行（已用/剩余/共）、额度说明、刷新权益、会员套餐（个人/家庭、¥99/年、成本预算不超 70%、含额度）、价格结转说明 | iOS 套餐档位只展示不下单（等 IAP）；Android 有下拉选择档位 |
 | 舌象观察 | `android-tongue-analysis-fixed-1.5.167.png` | `ios-shots/route-tongue.png` | `TONGUE OBSERVATION` eyebrow + 标题 + 长说明、照片区 + 状态行 + 全宽按钮、分析后「本次观察」（舌色/舌形/苔色/苔质/证候提示 + 舌象所见）、历史记录完整描述、免责声明 | Android 结果卡在照片下方同屏，iOS 为独立卡片；拍照入口 Android 有相机/相册两个入口，iOS 走系统 PhotosPicker |
+| 问询 Tab | `app-native-chat.png` | `ios-shots/03-chat.png` | 康养陪伴身份头（头像/绿点/副标题/历史入口）、开场白气泡（带姓名）、三条场景 chips、输入栏（附件→记录中心、语音、发送）、流式回复 | Android 输入栏有独立麦克风与发送键叠放布局，iOS 用圆角输入框 |
 | 头像 | Android AvatarActivity（拍照/旋转/裁剪） | `ios-shots/route-avatar.png` | 圆形预览、选择照片 / 拍照 / 旋转 90° / 保存为头像、居中方形裁剪 + 512 压缩、家庭可见说明 | Android 有手势裁剪框，iOS 用自动居中裁剪 |
 | 推荐有礼 | ReferralActivity 源码 | `ios-shots/route-referral.png` | 积分大数字（1 积分=1 元）、推荐码 + 分享链接 + 复制、邀请统计（已邀请/已奖励/待激活）、邀请记录状态、活动规则 4 条 | 二维码未做（Android 有分享二维码） |
 | 加入家庭 | `android-join-family-1.5.74.png` | `ios-shots/route-join.png` | 邀请码输入、校验、加入、隐私说明 | 校验成功后的家庭信息预览 Android 有，iOS 直接加入 |

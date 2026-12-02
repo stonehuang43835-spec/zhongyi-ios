@@ -470,6 +470,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 处理 | ✅ 旋转后居中方形裁剪 + 最长边 512 压缩，再以 multipart 上传 `/records/members/{id}/avatar` |
 | 截图 | ✅ [route-avatar](ios-shots/route-avatar.png) |
 | 编译 | ✅ 两段构建绿 |
+## 程序级对齐 · 第 11 批（问询 Tab）
+
+| 项 | 内容 |
+|---|---|
+| 身份头 | ✅ 「康养陪伴」+ 绿点 + 「带着你的档案，慢慢聊」+ 历史会话入口 |
+| 开场白 | ✅ 带头像与标签的气泡，自动带成员姓名（dossier 取 name） |
+| 场景 chips | ✅ 最近睡不踏实 / 喉咙有点不舒服 / 今天适合做什么 |
+| 输入栏 | ✅ 附件（→记录中心）、语音、圆角输入框、发送；流式回复与 402 额度提示保留 |
+| 截图 | ✅ [03-chat](ios-shots/03-chat.png)；两段构建绿 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |

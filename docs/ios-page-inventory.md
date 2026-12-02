@@ -13,7 +13,7 @@
 | 2 | 注册 | `RegisterView.swift` | route `register` | `route-register.png` | `app-native-register.png` | 有基准·未比对 |
 | 3 | 建档引导 | `OnboardingView.swift` | route `onboarding` | `route-onboarding.png` | `android-register-home-1.5.140.png` | 有基准·未比对 |
 | 4 | 今日（Tab0） | `HomeTabView.swift` | 启动 | `02-home.png` | `android-home-after-approval-sync-1.5.147.png` | **已比对** |
-| 5 | 问询（Tab1） | `ChatTabView.swift` | 启动 | `03-chat.png` | `app-native-chat.png` | 有基准·未比对 |
+| 5 | 问询（Tab1） | `ChatTabView.swift` | 启动 | `03-chat.png` | `app-native-chat.png` | **已比对** |
 | 6 | 档案（Tab2） | `ArchiveTabView.swift` | 启动 | `04-archive.png` | `app-native-care.png` | 有基准·未比对 |
 | 7 | 我的（Tab3） | `ProfileTabView.swift` | 启动 | `05-profile.png` | `android-profile-membership-usage-1.5.160.png` | **已比对** |
 
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 |
 |---|---|
-| **已比对** | **17 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
-| 有基准·未比对 | 2 页 |
+| **已比对** | **18 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
+| 有基准·未比对 | 1 页 |
 | 无基准 | 20 页 |
 | 合计 | **39 页** |
 
