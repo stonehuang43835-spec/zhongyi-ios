@@ -157,7 +157,7 @@ struct ArchiveTabView: View {
         case "舌象记录":
             TongueView()
         case "体检记录":
-            RecordsCenterView(initialTab: .checkups)
+            RecordsCenterView(initialTab: .exams)
         case "健康文档":
             RecordsCenterView(initialTab: .documents)
         case "时间线":
