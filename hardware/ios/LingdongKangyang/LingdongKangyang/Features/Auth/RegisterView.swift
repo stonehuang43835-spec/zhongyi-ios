@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct RegisterView: View {
     @EnvironmentObject private var session: SessionStore
@@ -28,11 +28,11 @@ struct RegisterView: View {
 
                     HeroCard {
                         VStack(alignment: .leading, spacing: 12) {
-                            InputField(placeholder: "昵称", text: $username)
-                            InputField(placeholder: "手机号", text: $phone)
-                            InputField(placeholder: "密码（至少 6 位）", text: $password, secure: true)
+                            InputField(placeholder: L10n.t("auth.nickname", session.language), text: $username)
+                            InputField(placeholder: L10n.t("auth.phone", session.language), text: $phone)
+                            InputField(placeholder: L10n.t("auth.password", session.language) + "（至少 6 位）", text: $password, secure: true)
                             if let errorText { Banner(text: errorText) }
-                            PrimaryButton(title: loading ? "注册中…" : "注册并登录", enabled: canSubmit) {
+                            PrimaryButton(title: loading ? "注册中…" : L10n.t("auth.register", session.language), enabled: canSubmit) {
                                 submit()
                             }
                         }

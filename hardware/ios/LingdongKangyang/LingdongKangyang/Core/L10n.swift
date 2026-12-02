@@ -363,6 +363,47 @@ enum L10n {
             "id": "Mulai konsultasi", "ms": "Mula perundingan", "fil": "Simulan ang konsultasyon",
             "km": "ចាប់ផ្តើមប្រឹក្សា", "lo": "ເລີ່ມປຶກສາ", "my": "ဆွေးနွေးတိုင်ပင်မည်"
         ],
+        "auth.nickname": [
+            "zh-CN": "昵称", "en": "Nickname", "th": "ชื่อเล่น", "vi": "Biệt danh", "id": "Nama panggilan",
+            "ms": "Nama panggilan", "fil": "Palayaw", "km": "ឈ្មោះហៅ", "lo": "ຊື່ຫຼິ້ນ", "my": "အမည်ပြောင်"
+        ],
+        "auth.phone": [
+            "zh-CN": "手机号", "en": "Phone number", "th": "เบอร์โทรศัพท์", "vi": "Số điện thoại",
+            "id": "Nomor telepon", "ms": "Nombor telefon", "fil": "Numero ng telepono",
+            "km": "លេខទូរស័ព្ទ", "lo": "ເບີໂທ", "my": "ဖုန်းနံပါတ်"
+        ],
+        "auth.password": [
+            "zh-CN": "密码", "en": "Password", "th": "รหัสผ่าน", "vi": "Mật khẩu", "id": "Kata sandi",
+            "ms": "Kata laluan", "fil": "Password", "km": "ពាក្យសម្ងាត់", "lo": "ລະຫັດຜ່ານ", "my": "စကားဝှက်"
+        ],
+        "auth.register": [
+            "zh-CN": "注册并登录", "en": "Sign up and log in", "th": "สมัครและเข้าสู่ระบบ", "vi": "Đăng ký và đăng nhập",
+            "id": "Daftar dan masuk", "ms": "Daftar dan log masuk", "fil": "Mag-sign up at mag-log in",
+            "km": "ចុះឈ្មោះ និងចូល", "lo": "ລົງທະບຽນ ແລະ ເຂົ້າໃຊ້", "my": "စာရင်းသွင်းပြီး ဝင်ရောက်ရန်"
+        ],
+        "tongue.tongue_color": [
+            "zh-CN": "舌色", "en": "Tongue color", "th": "สีลิ้น", "vi": "Màu lưỡi", "id": "Warna lidah",
+            "ms": "Warna lidah", "fil": "Kulay ng dila", "km": "ពណ៌អណ្តាត", "lo": "ສີລີ້ນ", "my": "လျှာအရောင်"
+        ],
+        "tongue.tongue_shape": [
+            "zh-CN": "舌形", "en": "Tongue shape", "th": "รูปลิ้น", "vi": "Hình dạng lưỡi", "id": "Bentuk lidah",
+            "ms": "Bentuk lidah", "fil": "Hugis ng dila", "km": "រូបរាងអណ្តាត", "lo": "ຮູບຊົງລີ້ນ", "my": "လျှာပုံသဏ္ဌာန်"
+        ],
+        "tongue.coating_color": [
+            "zh-CN": "苔色", "en": "Coating color", "th": "สีฝ้าลิ้น", "vi": "Màu rêu lưỡi", "id": "Warna selaput",
+            "ms": "Warna selaput", "fil": "Kulay ng sapin", "km": "ពណ៌ស្រទាប់", "lo": "ສີຝ້າລີ້ນ", "my": "လျှာအလွှာအရောင်"
+        ],
+        "tongue.coating_texture": [
+            "zh-CN": "苔质", "en": "Coating texture", "th": "ลักษณะฝ้าลิ้น", "vi": "Tính chất rêu lưỡi",
+            "id": "Tekstur selaput", "ms": "Tekstur selaput", "fil": "Tekstura ng sapin",
+            "km": "លក្ខណៈស្រទាប់", "lo": "ລັກສະນະຝ້າ", "my": "လျှာအလွှာအသွင်အပြင်"
+        ],
+        "records.completeness": [
+            "zh-CN": "档案完整度", "en": "Profile completeness", "th": "ความครบถ้วนของโปรไฟล์",
+            "vi": "Độ đầy đủ hồ sơ", "id": "Kelengkapan profil", "ms": "Kelengkapan profil",
+            "fil": "Pagkakumpleto ng profile", "km": "ភាពពេញលេញនៃប្រវត្តិរូប",
+            "lo": "ຄວາມຄົບຖ້ວນຂອງໂປຣໄຟລ໌", "my": "ကိုယ်ရေးအချက်အလက် ပြည့်စုံမှု"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",
