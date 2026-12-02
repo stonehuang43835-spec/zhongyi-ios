@@ -1,48 +1,137 @@
 import SwiftUI
 
+/// 对照 Android `DevicesActivity`：
+/// 设备列表（状态 chip / 最近同步 / 同步 / 解绑）→ 近 7 天可穿戴汇总 → 配对码（生成 + 输入绑定）。
 struct DevicesView: View {
     @EnvironmentObject private var session: SessionStore
 
     @State private var devices: [[String: Any]] = []
+    @State private var summary: [String: Any] = [:]
     @State private var loading = false
     @State private var errorText: String?
     @State private var message: String?
+    @State private var pairingCode = ""
+    @State private var inputCode = ""
+    @State private var creatingPairing = false
+    @State private var unbinding: String?
+    @State private var pendingUnbind: [String: Any]?
 
     var body: some View {
         ZStack {
             Tokens.background.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("设备与数据")
-                                .font(.system(size: 18, weight: .semibold))
-                                .foregroundStyle(Tokens.ink)
-                            Text("穿戴设备的绑定、同步与能力矩阵与安卓/鸿蒙同一份服务端数据；iOS 端蓝牙连接需厂商 iOS SDK，尚未接入。")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                    if loading && devices.isEmpty {
-                        LoadingBar()
-                    } else if devices.isEmpty {
-                        HeroCard { EmptyState(icon: "externaldrive", title: "还没有绑定设备", message: "在安卓/鸿蒙端绑定后，这里会同步显示。") }
-                    } else {
-                        ForEach(Array(devices.enumerated()), id: \.offset) { _, device in
-                            deviceCard(device)
-                        }
-                    }
+                VStack(alignment: .leading, spacing: 14) {
+                    header
+                    if !summaryItems.isEmpty { summaryCard }
+                    devicesSection
+                    pairingCard
                     if let message { Banner(text: message, tone: Tokens.green) }
                     if let errorText { Banner(text: errorText) }
+                    Text("iOS 端已接入 Veepoo/HBand 官方蓝牙 SDK（扫描/连接/密码校验/电量/心率/步数）；真机实测尚未进行，模拟器上蓝牙不可用。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(16)
+                .padding(.bottom, 24)
             }
             .refreshable { await load() }
         }
         .navigationTitle("设备与数据")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
+        .alert("解绑设备", isPresented: Binding(
+            get: { pendingUnbind != nil },
+            set: { if !$0 { pendingUnbind = nil } }
+        )) {
+            Button("取消", role: .cancel) { pendingUnbind = nil }
+            Button("解绑", role: .destructive) {
+                if let id = pendingUnbind?.str("id") { Task { await unbind(id) } }
+                pendingUnbind = nil
+            }
+        } message: {
+            Text("解绑后将不再接收该设备同步的数据，可稍后重新配对。")
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("DEVICES & DATA")
+                .font(.system(size: 11, weight: .bold))
+                .tracking(1.2)
+                .foregroundStyle(Tokens.purple)
+            Text("设备与数据")
+                .font(.system(size: 26, weight: .bold))
+                .foregroundStyle(Tokens.ink)
+            Text("绑定、同步与能力矩阵与安卓/鸿蒙同一份服务端数据。")
+                .font(.system(size: 13))
+                .foregroundStyle(Tokens.sub)
+        }
+    }
+
+    private var summaryItems: [(String, String, String)] {
+        let meta: [String: (String, String)] = [
+            "steps": ("步数", "步"), "sleep": ("睡眠", "h"), "heart_rate": ("心率", "bpm"),
+            "blood_pressure": ("血压", "mmHg"), "spo2": ("血氧", "%")
+        ]
+        let types = summary.obj("types")
+        var list: [(String, String, String)] = []
+        for (key, title) in meta {
+            guard let node = types[key] as? [String: Any] else { continue }
+            var value = node.str("value_text") ?? ""
+            if value.isEmpty, let number = node.num("value") {
+                value = number == number.rounded() ? String(Int(number)) : String(format: "%.1f", number)
+            }
+            guard !value.isEmpty else { continue }
+            list.append((title.0, value, title.1))
+        }
+        return list
+    }
+
+    private var summaryCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    SectionTitle(title: "近 7 天汇总")
+                    Spacer()
+                    Text("来自已绑定/同步设备")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                }
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ForEach(summaryItems, id: \.0) { item in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.0).font(.system(size: 12)).foregroundStyle(Tokens.sub)
+                            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                                Text(item.1).font(.system(size: 17, weight: .semibold)).foregroundStyle(Tokens.ink)
+                                Text(item.2).font(.system(size: 10)).foregroundStyle(Tokens.sub)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(10)
+                        .background(Tokens.background)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                }
+            }
+        }
+    }
+
+    private var devicesSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if loading && devices.isEmpty {
+                HeroCard { LoadingBar() }
+            } else if devices.isEmpty {
+                HeroCard {
+                    EmptyState(icon: "externaldrive", title: "还没有绑定设备",
+                               message: "生成配对码在设备端输入，或先在安卓/鸿蒙端绑定后这里会自动显示。")
+                }
+            } else {
+                ForEach(Array(devices.enumerated()), id: \.offset) { _, device in
+                    deviceCard(device)
+                }
+            }
+        }
     }
 
     private func deviceCard(_ device: [String: Any]) -> some View {
@@ -51,36 +140,144 @@ struct DevicesView: View {
         let status = device.str("status") ?? ""
         let mac = device.str("external_id") ?? device.str("mac") ?? ""
         let deviceId = device.str("id") ?? ""
+        let lastSync = device.str("last_sync_at") ?? device.str("updated_at") ?? ""
+        let revoked = status == "revoked"
         return HeroCard {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 10) {
-                    IconCircle(systemName: "applewatch", tint: Tokens.purple)
+                    IconCircle(systemName: "applewatch", tint: revoked ? Tokens.sub : Tokens.purple)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(name)
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(Tokens.ink)
-                        Text([profile, maskMAC(mac)].filter { !$0.isEmpty }.joined(separator: " · "))
+                            .foregroundStyle(revoked ? Tokens.sub : Tokens.ink)
+                        Text([profileLabel(profile), maskMAC(mac)].filter { !$0.isEmpty }.joined(separator: " · "))
                             .font(.system(size: 12))
+                            .foregroundStyle(Tokens.sub)
+                        Text(lastSync.isEmpty ? "尚未同步" : "最近同步 \(String(lastSync.prefix(16)).replacingOccurrences(of: "T", with: " "))")
+                            .font(.system(size: 11))
                             .foregroundStyle(Tokens.sub)
                     }
                     Spacer()
-                    if !status.isEmpty {
-                        Chip(text: status == "active" ? "已绑定" : status, tint: status == "active" ? Tokens.green : Tokens.sub)
-                    }
+                    Chip(text: statusLabel(status), tint: revoked ? Tokens.sub : Tokens.green)
                 }
-                if !deviceId.isEmpty {
-                    GhostButton(title: "从服务端同步一次", icon: "arrow.triangle.2.circlepath") {
-                        Task { await sync(deviceId) }
+                if !revoked && !deviceId.isEmpty {
+                    HStack(spacing: 10) {
+                        actionButton("同步一次", Tokens.purple) { Task { await sync(deviceId) } }
+                        actionButton("解绑设备", Tokens.hermes) { pendingUnbind = device }
+                        Spacer()
                     }
                 }
             }
         }
     }
 
+    private func actionButton(_ title: String, _ tint: Color, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(tint)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(tint.opacity(0.12))
+                .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var pairingCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "配对码绑定")
+                if pairingCode.isEmpty {
+                    GhostButton(title: creatingPairing ? "生成中…" : "生成配对码", icon: "qrcode") {
+                        Task { await createPairing() }
+                    }
+                } else {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("配对码")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.sub)
+                        Text(pairingCode)
+                            .font(.system(size: 24, weight: .bold, design: .monospaced))
+                            .foregroundStyle(Tokens.purple)
+                        Text("在设备端输入该码完成绑定；生成后 10 分钟内有效。")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                    }
+                }
+                HStack(spacing: 10) {
+                    InputField(placeholder: "输入配对码", text: $inputCode)
+                    actionButton("绑定", Tokens.purple) { Task { await pair() } }
+                }
+            }
+        }
+    }
+
+    private func profileLabel(_ profile: String) -> String {
+        switch profile {
+        case "veepoo_iz18": return "IZ18 智能戒指"
+        case "veepoo_c16": return "C16 智能手环"
+        case "yucheng_ring": return "玉成戒指"
+        case "": return ""
+        default: return profile
+        }
+    }
+
+    private func statusLabel(_ status: String) -> String {
+        switch status {
+        case "active": return "已绑定"
+        case "revoked": return "已解绑"
+        case "pending": return "待配对"
+        case "": return "未知"
+        default: return status
+        }
+    }
+
     private func maskMAC(_ mac: String) -> String {
         guard mac.count >= 8 else { return mac }
-        let suffix = String(mac.suffix(5))
-        return "MAC ••••:\(suffix)"
+        return "MAC ••••:\(String(mac.suffix(5)))"
+    }
+
+    @MainActor
+    private func createPairing() async {
+        guard let token = session.token, let memberId = session.memberId else { return }
+        creatingPairing = true
+        defer { creatingPairing = false }
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/devices",
+                method: "POST",
+                body: ["member_id": memberId, "platform": "ios"],
+                token: token,
+                language: session.language
+            ))
+            pairingCode = data.str("pairing_code") ?? ""
+            if pairingCode.isEmpty { errorText = "服务端未返回配对码" }
+            await load()
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func pair() async {
+        guard let token = session.token, let memberId = session.memberId else { return }
+        let code = inputCode.trimmingCharacters(in: .whitespaces)
+        guard !code.isEmpty else { return }
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/devices/pair",
+                method: "POST",
+                body: ["pairing_code": code, "member_id": memberId],
+                token: token,
+                language: session.language
+            )
+            message = "设备已绑定"
+            inputCode = ""
+            await load()
+        } catch {
+            errorText = error.localizedDescription
+        }
     }
 
     @MainActor
@@ -102,12 +299,35 @@ struct DevicesView: View {
     }
 
     @MainActor
+    private func unbind(_ deviceId: String) async {
+        guard let token = session.token else { return }
+        unbinding = deviceId
+        defer { unbinding = nil }
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/devices/\(deviceId)",
+                method: "PATCH",
+                body: ["status": "revoked"],
+                token: token,
+                language: session.language
+            )
+            message = "设备已解绑"
+            await load()
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
+    @MainActor
     private func load() async {
         guard let memberId = session.memberId, !memberId.isEmpty else { return }
         loading = true
         defer { loading = false }
         do {
-            devices = try await session.api.devices(memberId: memberId)
+            async let devicesData = session.api.devices(memberId: memberId)
+            async let summaryData = session.api.wearableSummary(memberId: memberId, days: 7)
+            devices = try await devicesData
+            summary = (try? await summaryData) ?? [:]
             errorText = nil
         } catch {
             errorText = error.localizedDescription
