@@ -137,7 +137,8 @@ final class VeepooWearableService: WearableService {
                 andTableID: connectedAddress,
                 changeUserStature: 175
             ) { dict in
-                let step = (dict["Step"] as? NSNumber)?.intValue ?? (dict["Step"] as? Int)
+                let info = dict ?? [:]
+                let step = (info["Step"] as? NSNumber)?.intValue ?? (info["Step"] as? Int)
                 flag.fire { continuation.resume(returning: step) }
             }
             DispatchQueue.global().asyncAfter(deadline: .now() + 6) {
