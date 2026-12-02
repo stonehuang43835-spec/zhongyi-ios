@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct AboutView: View {
     @EnvironmentObject private var session: SessionStore
@@ -43,11 +43,11 @@ struct AboutView: View {
                             Divider().background(Tokens.border)
                             row("用户协议", "服务定位与边界", destination: AnyView(LegalView(document: LegalLibrary.terms)))
                             Divider().background(Tokens.border)
-                            row("隐私与数据", "导出 / 删除", destination: AnyView(PrivacyView()))
+                            row(L10n.t("profile.privacy", session.language), "导出 / 删除", destination: AnyView(PrivacyView()))
                             Divider().background(Tokens.border)
                             row("知情同意", "健康咨询授权", destination: AnyView(ConsentView()))
                             Divider().background(Tokens.border)
-                            row("后台监测", "久坐与提醒设置", destination: AnyView(MonitorSettingsView()))
+                            row(L10n.t("profile.monitor", session.language), "久坐与提醒设置", destination: AnyView(MonitorSettingsView()))
                         }
                     }
 
