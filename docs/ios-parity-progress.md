@@ -454,6 +454,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 交互 | ✅ 说完了（打断）/ 关闭；连接失败显示「重新连接」 |
 | 截图 | ✅ [route-voice](ios-shots/route-voice.png)；`voice` 已加入核心截图路由 |
 | 编译 | ✅ 两段构建绿 |
+## 程序级对齐 · 第 9 批（推荐有礼 + 加入家庭）
+
+| 项 | 内容 |
+|---|---|
+| 推荐有礼 | ✅ 积分卡（1 积分=1 元）、推荐码 + 分享链接 + 复制、`ShareLink` 分享、邀请统计（已邀请/已奖励/待激活）、记录状态 chip、活动规则 4 条；修掉「已奖励」误用 token 数 |
+| 加入家庭 | ✅ 邀请码输入 + 校验 + 加入 + 隐私说明；与 Android 邀请码流程一致 |
+| 截图 | ✅ [route-referral](ios-shots/route-referral.png)、[route-join](ios-shots/route-join.png)；两页已加入核心截图路由 |
+| 编译 | ✅ 两段构建绿（含一次计数修复的后继构建） |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
