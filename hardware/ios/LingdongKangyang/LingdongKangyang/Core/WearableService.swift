@@ -45,7 +45,10 @@ final class UnavailableWearableService: WearableService {
 
 enum WearableFactory {
     static func make() -> WearableService {
-        // TODO: Veepoo / 玉成 iOS SDK 接入后在此返回真实实现。
-        UnavailableWearableService()
+        #if canImport(VeepooBleSDK)
+        return VeepooWearableService()
+        #else
+        return UnavailableWearableService()
+        #endif
     }
 }
