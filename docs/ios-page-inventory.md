@@ -40,7 +40,7 @@
 | 19 | 加入家庭 | `JoinFamilyView.swift` | route `join` | `route-join.png` | `android-join-family-1.5.74.png` | **已比对** |
 | 20 | 推荐有礼 | `ReferralView.swift` | route `referral` | `route-referral.png` | ReferralActivity 源码 | **已比对** |
 | 21 | 分享成果卡 | `ShareCardView.swift` | route `share` | `route-share.png` | 无 | 无基准 |
-| 22 | 头像 | `AvatarView.swift` | route `avatar` | `route-avatar.png` | `android-avatar-circle-1.5.133.png` | 有基准·未比对 |
+| 22 | 头像 | `AvatarView.swift` | route `avatar` | `route-avatar.png` | Android AvatarActivity（拍照/旋转/裁剪） | **已比对** |
 | 23 | 预警 | `AlertsView.swift` | route `alerts` | `route-alerts.png` | 无 | 无基准 |
 
 ## 专业服务
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 |
 |---|---|
-| **已比对** | **16 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
-| 有基准·未比对 | 3 页 |
+| **已比对** | **17 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
+| 有基准·未比对 | 2 页 |
 | 无基准 | 20 页 |
 | 合计 | **39 页** |
 

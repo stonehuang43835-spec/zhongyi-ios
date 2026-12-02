@@ -462,6 +462,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 加入家庭 | ✅ 邀请码输入 + 校验 + 加入 + 隐私说明；与 Android 邀请码流程一致 |
 | 截图 | ✅ [route-referral](ios-shots/route-referral.png)、[route-join](ios-shots/route-join.png)；两页已加入核心截图路由 |
 | 编译 | ✅ 两段构建绿（含一次计数修复的后继构建） |
+## 程序级对齐 · 第 10 批（头像）
+
+| 项 | 内容 |
+|---|---|
+| 入口 | ✅ 选择照片（PhotosPicker）/ 拍照（相机包装，模拟器回落相册）/ 旋转 90° |
+| 处理 | ✅ 旋转后居中方形裁剪 + 最长边 512 压缩，再以 multipart 上传 `/records/members/{id}/avatar` |
+| 截图 | ✅ [route-avatar](ios-shots/route-avatar.png) |
+| 编译 | ✅ 两段构建绿 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
