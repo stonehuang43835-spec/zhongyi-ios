@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 对照 Android `RecordsCenterActivity`：
 /// 档案完整度卡（百分比 + 进度条 + 缺失项）→ 按 doc_type 分栏（体检记录 / 检查报告 / 健康文档 / 时间线）
@@ -36,7 +36,7 @@ struct RecordsCenterView: View {
                         completenessCard
                         Picker("类型", selection: $tab) {
                             ForEach(Tab.allCases, id: \.self) { item in
-                                Text(item.rawValue).tag(item)
+                                Text(tabTitle(item)).tag(item)
                             }
                         }
                         .pickerStyle(.segmented)
@@ -135,6 +135,15 @@ struct RecordsCenterView: View {
     }
 
     // MARK: - 列表
+
+    private func tabTitle(_ item: Tab) -> String {
+        switch item {
+        case .exams: return L10n.t("records.exams", session.language)
+        case .reports: return L10n.t("records.reports", session.language)
+        case .documents: return L10n.t("records.documents", session.language)
+        case .timeline: return L10n.t("records.timeline", session.language)
+        }
+    }
 
     private var currentItems: [[String: Any]] {
         switch tab {

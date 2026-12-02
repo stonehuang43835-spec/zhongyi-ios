@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// 10 语言本地化表（与 Android 的 11 个 values 目录、Harmony 的 10 语言 key 对齐）。
 /// 采用代码内字典而不是 .xcstrings，便于与 Android/Harmony 的 key 语义逐条比对；
@@ -254,6 +254,38 @@ enum L10n {
         "home.pill.devices": [
             "zh-CN": "设备", "en": "Devices", "th": "อุปกรณ์", "vi": "Thiết bị", "id": "Perangkat",
             "ms": "Peranti", "fil": "Mga device", "km": "ឧបករណ៍", "lo": "ອຸປະກອນ", "my": "စက်ပစ္စည်း"
+        ],
+        "metric.average": [
+            "zh-CN": "平均", "en": "Average", "th": "เฉลี่ย", "vi": "Trung bình", "id": "Rata-rata",
+            "ms": "Purata", "fil": "Average", "km": "មធ្យម", "lo": "ສະເລ່ຍ", "my": "ပျမ်းမျှ"
+        ],
+        "metric.max": [
+            "zh-CN": "最高", "en": "Highest", "th": "สูงสุด", "vi": "Cao nhất", "id": "Tertinggi",
+            "ms": "Tertinggi", "fil": "Pinakamataas", "km": "ខ្ពស់បំផុត", "lo": "ສູງສຸດ", "my": "အမြင့်ဆုံး"
+        ],
+        "metric.min": [
+            "zh-CN": "最低", "en": "Lowest", "th": "ต่ำสุด", "vi": "Thấp nhất", "id": "Terendah",
+            "ms": "Terendah", "fil": "Pinakamababa", "km": "ទាបបំផុត", "lo": "ຕ່ຳສຸດ", "my": "အနိမ့်ဆုံး"
+        ],
+        "records.exams": [
+            "zh-CN": "体检记录", "en": "Checkups", "th": "บันทึกตรวจสุขภาพ", "vi": "Hồ sơ khám",
+            "id": "Pemeriksaan", "ms": "Pemeriksaan", "fil": "Checkup", "km": "កំណត់ត្រាពិនិត្យ",
+            "lo": "ບັນທຶກກວດ", "my": "ကျန်းမာရေးစစ်ဆေးမှု"
+        ],
+        "records.reports": [
+            "zh-CN": "检查报告", "en": "Reports", "th": "รายงานตรวจ", "vi": "Báo cáo",
+            "id": "Laporan", "ms": "Laporan", "fil": "Ulat", "km": "របាយការណ៍",
+            "lo": "ລາຍງານ", "my": "အစီရင်ခံစာ"
+        ],
+        "records.documents": [
+            "zh-CN": "健康文档", "en": "Documents", "th": "เอกสารสุขภาพ", "vi": "Tài liệu",
+            "id": "Dokumen", "ms": "Dokumen", "fil": "Dokumento", "km": "ឯកសារ",
+            "lo": "ເອກະສານ", "my": "စာရွက်စာတမ်း"
+        ],
+        "records.timeline": [
+            "zh-CN": "时间线", "en": "Timeline", "th": "ไทม์ไลน์", "vi": "Dòng thời gian",
+            "id": "Linimasa", "ms": "Garis masa", "fil": "Timeline", "km": "បន្ទាត់ពេលវេលា",
+            "lo": "ເສັ້ນເວລາ", "my": "အချိန်ဇယား"
         ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
