@@ -548,6 +548,15 @@ L10n 累计 **62 key × 10 语言**；两段构建绿。
 | coach.consult | 发起咨询 | 教练卡入口 |
 
 L10n 累计 **70 key × 10 语言**；两段构建绿。
+## 程序级对齐 · 第 19 批（本地化 70 → 79）
+
+| key | 接入 |
+|---|---|
+| auth.nickname / phone / password / register | 注册页三个输入框与提交按钮 |
+| tongue.tongue_color / tongue_shape / coating_color / coating_texture | 舌象「本次观察」四项 |
+| records.completeness | 记录中心完整度标题 |
+
+L10n 累计 **79 key × 10 语言**；两段构建绿。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
