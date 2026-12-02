@@ -1,4 +1,4 @@
-# iOS 页面清单与比对状态（2026-12-01）
+﻿# iOS 页面清单与比对状态（2026-12-01）
 
 - **iOS 截图**：`docs/ios-shots/`（GitHub Actions 模拟器实拍）
 - **Android 基准图**：`docs/*.png`（仓库里已有的 Android 真机/模拟器截图）
@@ -22,7 +22,7 @@
 | # | iOS 页面 | 文件 | 入口 | iOS 截图 | Android 基准 | 状态 |
 |---|---|---|---|---|---|---|
 | 8 | 历史健康档案 | `HealthArchiveView.swift` | route `archive` | `route-archive.png` | `android-health-archive-real-1.5.171.png` | **已比对** |
-| 9 | 健康状态 | `HealthStatusView.swift` | route `health` | `07-health-status.png` | `android-health-status-1.5.51.png` | 有基准·未比对 |
+| 9 | 健康状态 | `HealthStatusView.swift` | route `health` | `07-health-status.png` | `android-health-status-1.5.51.png` + 源码 | **已比对** |
 | 10 | 指标详情 | `MetricDetailView.swift` | route `metric` | `06-metric.png` | `android-metric-detail-hr-1.5.58.png` | 有基准·未比对 |
 | 11 | 今日康养准则 | `DailyGuidanceView.swift` | route `guide` | `13-guidance.png` | `android-guidance-full-page-fixed-1.5.165.png` | 有基准·未比对 |
 | 12 | 今日日报 | `DailyReportView.swift` | route `report` | `route-report.png` | 无 | 无基准 |
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 |
 |---|---|
-| **已比对** | **6 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
-| 有基准·未比对 | 13 页 |
+| **已比对** | **7 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
+| 有基准·未比对 | 12 页 |
 | 无基准 | 20 页 |
 | 合计 | **39 页** |
 

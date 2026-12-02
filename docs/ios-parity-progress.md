@@ -374,6 +374,11 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 处置 | 恢复为 10 个核心路由，避免每次提交都排长队；全量截图改走手动 dispatch |
 | 已确认 | 代码本身编译无误（公开仓 13 次构建：11 绿、2 红已修）；只有"30 页一次性截图"这一步未跑通 |
 | 未验证 | 30 页全量截图回归仍属未完成，不得写成已回归 |
+## 程序级对齐补课 · 第 1 批
+
+| 页面 | 代码改动 | 验证 |
+|---|---|---|
+| 健康状态 | 新增「指标速览」（10 项：值/单位/更新时间）与「档案短板与补全」（weaknesses，空态提示）；顺序对齐 Android HealthStatusActivity：综合分 → 维度 → 建议 → 指标速览 → 档案短板 → AI 解读 | ✅ 截图 [07-health-status](ios-shots/07-health-status.png)；`BUILD SUCCEEDED` |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
