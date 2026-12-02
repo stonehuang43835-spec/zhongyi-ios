@@ -1,4 +1,4 @@
-# iOS 页面清单与比对状态（2026-12-01）
+﻿# iOS 页面清单与比对状态（2026-12-01）
 
 - **iOS 截图**：`docs/ios-shots/`（GitHub Actions 模拟器实拍）
 - **Android 基准图**：`docs/*.png`（仓库里已有的 Android 真机/模拟器截图）
@@ -9,7 +9,7 @@
 
 | # | iOS 页面 | 文件 | 入口 | iOS 截图 | Android 基准 | 状态 |
 |---|---|---|---|---|---|---|
-| 1 | 登录 | `LoginView.swift` | 根视图 | `01-login.png` | `app-native-login.png` | 有基准·未比对 |
+| 1 | 登录 | `LoginView.swift` | 根视图 | `01-login.png` | `app-native-login.png` | **已比对** |
 | 2 | 注册 | `RegisterView.swift` | route `register` | `route-register.png` | `app-native-register.png` | 有基准·未比对 |
 | 3 | 建档引导 | `OnboardingView.swift` | route `onboarding` | `route-onboarding.png` | `android-register-home-1.5.140.png` | 有基准·未比对 |
 | 4 | 今日（Tab0） | `HomeTabView.swift` | 启动 | `02-home.png` | `android-home-after-approval-sync-1.5.147.png` | **已比对** |
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 | 含义 |
 |---|---|---|
-| **已逐块比对 Android** | **20 页** | 有 Android 截图或源码，逐区块核对过结构与字段 |
-| 有基准·未比对 | 3 页 | 登录 / 注册 / 建档引导：有 Android 截图，本会话未逐块比对 |
+| **已逐块比对 Android** | **21 页** | 有 Android 截图或源码，逐区块核对过结构与字段 |
+| 有基准·未比对 | 2 页 | 登录 / 注册 / 建档引导：有 Android 截图，本会话未逐块比对 |
 | 无基准 | 16 页 | 无对应 Android 截图，只按设计系统与信息架构一致性验收 |
 | 合计 | **39 页** | |
 
