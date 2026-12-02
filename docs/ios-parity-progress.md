@@ -429,6 +429,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 新建目标 | ✅ 名称 + 目标数值 → `POST /records/goals`，空名称拦截 |
 | 任务 | ✅ 状态 chip（待完成/已逾期/已完成/已跳过/已取消）、完成/跳过/取消三动作、逾期按日期判断 |
 | 编译与截图 | ✅ 两段构建绿；[route-goals](ios-shots/route-goals.png) 三项统计 + 76% 进度条 + 新建表单 + 任务动作完整渲染 |
+## 程序级对齐 · 第 6 批（设备与数据）
+
+| 项 | 内容 |
+|---|---|
+| 近 7 天汇总 | ✅ 血压/步数/睡眠/心率/血氧，来自 `/wearables/summary?days=7` |
+| 设备卡 | ✅ 名称、型号、MAC 打码、最近同步时间、状态 chip（已绑定/已解绑/待配对） |
+| 操作 | ✅ 同步一次（`POST /devices/{id}/sync`）、解绑（确认弹窗 → `PATCH /devices/{id}` status=revoked） |
+| 配对 | ✅ 生成配对码（`POST /devices`）+ 输入配对码绑定（`POST /devices/pair`） |
+| 编译与截图 | ✅ 两段构建绿；[11-devices](ios-shots/11-devices.png) 完整渲染 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
