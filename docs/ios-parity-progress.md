@@ -619,6 +619,15 @@ L10n 累计 **87 key × 10 语言**；两段构建绿。
 | IAP | **未实现** |
 | CI | 模拟器 + 真机架构双硬门禁 |
 | 文档 | [ios-final-delivery.md](ios-final-delivery.md) 已更新为终稿 |
+## 全链路构建复核（第 66 批）
+
+| 项 | 结果 |
+|---|---|
+| 公开仓 main | `218dd17`（commit: `ci: final full-chain verification [shots]`） |
+| 模拟器构建 | ✅ `BUILD SUCCEEDED` |
+| 真机架构构建（链接 BLE SDK） | ✅ `BUILD SUCCEEDED` |
+| 截图产物 | ✅ **23 张**（登录 + 4 Tab + 18 二级页），全部非空 |
+| 入档 | ✅ 关键页截图已回写 `docs/ios-shots/` |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
