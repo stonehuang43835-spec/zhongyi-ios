@@ -59,7 +59,7 @@
 
 | # | iOS 页面 | 文件 | 入口 | iOS 截图 | Android 基准 | 状态 |
 |---|---|---|---|---|---|---|
-| 31 | 语音对话 | `VoiceSheet.swift` | route `voice` / FAB | `route-voice.png` | `android-voice-overview.png` | 有基准·未比对 |
+| 31 | 语音对话 | `VoiceSheet.swift` | route `voice` / FAB | `route-voice.png` | RealtimeVoiceActivity 源码 | **已比对** |
 | 32 | 语音指令上报 | `VoiceCommandView.swift` | route `voicecommand` | `route-voicecommand.png` | 无 | 无基准 |
 
 ## 设置与合规
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 |
 |---|---|
-| **已比对** | **13 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
-| 有基准·未比对 | 6 页 |
+| **已比对** | **14 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
+| 有基准·未比对 | 5 页 |
 | 无基准 | 20 页 |
 | 合计 | **39 页** |
 

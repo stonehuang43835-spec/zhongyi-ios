@@ -446,6 +446,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 详情 | ✅ 咨询方向四选一（体质调理/睡眠改善/饮食营养/情志调节），提交时作为 `title` 传给 `/coach-consultations` |
 | 其他 | ✅ 顺手修掉设备卡型号与名称重复展示 |
 | 编译与截图 | ✅ 两段构建绿；[14-coaches](ios-shots/14-coaches.png)；`coach` 已加入核心截图路由 |
+## 程序级对齐 · 第 8 批（语音对话）
+
+| 项 | 内容 |
+|---|---|
+| 结构 | ✅ 「小安在听」标题 + 右上关闭、收音提示（不构成诊断）、状态圆环、「识别中…」partial、「小安：」回复卡 |
+| 交互 | ✅ 说完了（打断）/ 关闭；连接失败显示「重新连接」 |
+| 截图 | ✅ [route-voice](ios-shots/route-voice.png)；`voice` 已加入核心截图路由 |
+| 编译 | ✅ 两段构建绿 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
