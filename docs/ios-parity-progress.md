@@ -628,6 +628,13 @@ L10n 累计 **87 key × 10 语言**；两段构建绿。
 | 真机架构构建（链接 BLE SDK） | ✅ `BUILD SUCCEEDED` |
 | 截图产物 | ✅ **23 张**（登录 + 4 Tab + 18 二级页），全部非空 |
 | 入档 | ✅ 关键页截图已回写 `docs/ios-shots/` |
+## 程序级对齐 · 第 27 批（本地化 88 → 94）
+
+| key | 接入 |
+|---|---|
+| profile.membership / family / devices / privacy / monitor / install | 我的页「设备与数据同步」、关于页「隐私与数据」「后台监测」等入口 |
+
+L10n 累计 **94 key × 10 语言**；两段构建绿。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
