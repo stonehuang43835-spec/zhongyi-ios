@@ -420,6 +420,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 内容来源 | ✅ 评估取 summary/headline/advice，日常由 meals/activity/sleep/nap 组合，禁忌支持 avoid 或 taboos 数组，复评带固定就医边界句 |
 | 入口 | ✅ 末尾「问问今天的方案」注入对话 prompt |
 | 编译与截图 | ✅ `BUILD SUCCEEDED`（模拟器 + 真机两段）；[13-guidance](ios-shots/13-guidance.png) 六段完整渲染 |
+## 程序级对齐 · 第 5 批（目标与任务）
+
+| 项 | 内容 |
+|---|---|
+| 统计 | ✅ 待完成任务 / 已完成 / 健康目标数 |
+| 目标 | ✅ 进度条 + 百分比 + 目标值（target_text） |
+| 新建目标 | ✅ 名称 + 目标数值 → `POST /records/goals`，空名称拦截 |
+| 任务 | ✅ 状态 chip（待完成/已逾期/已完成/已跳过/已取消）、完成/跳过/取消三动作、逾期按日期判断 |
+| 编译与截图 | ✅ 两段构建绿；[route-goals](ios-shots/route-goals.png) 三项统计 + 76% 进度条 + 新建表单 + 任务动作完整渲染 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
