@@ -73,6 +73,8 @@ struct MetricDetailView: View {
                     rangePicker
                     chartCard
                     statsCard
+                    if days > 1 { summaryCard }
+                    if days > 1 && !dailyAverages.isEmpty { dailyStrip }
                     aiCard
                     Text("该指标来自可穿戴设备的光电估算，不是临床测量值；异常请以医院检测为准。")
                         .font(.system(size: 11))
@@ -152,6 +154,88 @@ struct MetricDetailView: View {
                 }
             }
         }
+    }
+
+    private var summaryCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: days == 7 ? "本周总结" : "本月总结")
+                statRow("平均", averageText)
+                statRow("最高", "\(maxText)（\(maxDay)）")
+                statRow("最低", "\(minText)（\(minDay)）")
+                statRow("数据天数", "\(dailyAverages.count) 天")
+                statRow("较上一日", deltaText)
+            }
+        }
+    }
+
+    private var dailyStrip: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "天级对比")
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(dailyAverages, id: \.day) { item in
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(item.day)
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
+                                Text(format(item.avg))
+                                    .font(.system(size: 17, weight: .semibold))
+                                    .foregroundStyle(Tokens.ink)
+                                Text("\(item.count) 次")
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.sub)
+                            }
+                            .frame(width: 78, alignment: .leading)
+                            .padding(10)
+                            .background(Tokens.background)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func statRow(_ title: String, _ value: String) -> some View {
+        HStack {
+            Text(title).font(.system(size: 13)).foregroundStyle(Tokens.sub)
+            Spacer()
+            Text(value).font(.system(size: 14, weight: .medium)).foregroundStyle(Tokens.ink)
+        }
+    }
+
+    private struct DailyAverage { let day: String; let avg: Double; let count: Int }
+
+    private var dailyAverages: [DailyAverage] {
+        var buckets: [String: [Double]] = [:]
+        for point in points {
+            let day = String(point.label.prefix(5))
+            buckets[day, default: []].append(point.value)
+        }
+        return buckets.keys.sorted().map { key in
+            let list = buckets[key] ?? []
+            return DailyAverage(day: key, avg: list.reduce(0, +) / Double(max(list.count, 1)), count: list.count)
+        }
+    }
+
+    private var maxDay: String { peakDay(max: true) }
+    private var minDay: String { peakDay(max: false) }
+
+    private func peakDay(max isMax: Bool) -> String {
+        guard let target = isMax ? values.max() : values.min() else { return "--" }
+        let filtered = points.filter { $0.value == target }
+        return filtered.first.map { String($0.label.prefix(5)) } ?? "--"
+    }
+
+    private var deltaText: String {
+        guard dailyAverages.count >= 2 else { return "--" }
+        let last = dailyAverages[dailyAverages.count - 1].avg
+        let previous = dailyAverages[dailyAverages.count - 2].avg
+        let diff = last - previous
+        if abs(diff) < 0.05 { return "持平" }
+        return "\(diff > 0 ? "+" : "")\(format(diff))\(metric.unit)"
     }
 
     private var aiCard: some View {
