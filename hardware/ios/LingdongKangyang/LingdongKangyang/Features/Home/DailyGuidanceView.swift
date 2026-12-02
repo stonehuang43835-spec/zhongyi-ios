@@ -1,5 +1,7 @@
-﻿import SwiftUI
+import SwiftUI
 
+/// 对照 Android `DailyGuidanceActivity`：六段式方案卡
+/// 评估 → 目标 → 日常 → 禁忌 → 监测 → 复评与边界，末尾带边界说明与「问问今天的方案」入口。
 struct DailyGuidanceView: View {
     @EnvironmentObject private var session: SessionStore
 
@@ -11,32 +13,13 @@ struct DailyGuidanceView: View {
         ZStack {
             Tokens.background.ignoresSafeArea()
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            if loading && guidance.isEmpty {
-                                LoadingBar()
-                            } else {
-                                Text(guidance.str("headline") ?? "今日康养方案")
-                                    .font(.system(size: 20, weight: .bold))
-                                    .foregroundStyle(Tokens.ink)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                if let slot = guidance.str("slot_label") ?? guidance.str("period"), !slot.isEmpty {
-                                    Chip(text: slot)
-                                }
-                            }
-                        }
+                VStack(alignment: .leading, spacing: 14) {
+                    headerCard
+                    ForEach(Array(segments.enumerated()), id: \.offset) { index, segment in
+                        segmentCard(index + 1, segment)
                     }
-                    ForEach(blocks, id: \.title) { block in
-                        HeroCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                SectionTitle(title: block.title)
-                                Text(block.body)
-                                    .font(.system(size: 14))
-                                    .foregroundStyle(Tokens.ink)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
+                    GhostButton(title: "问问今天的方案", icon: "bubble.left.and.bubble.right") {
+                        session.pendingChatPrompt = "帮我解释一下今天的康养方案，结合我的档案说说哪些要特别注意。"
                     }
                     if let errorText { Banner(text: errorText) }
                     Text("方案按你的档案与今日数据生成，仅作康养安排参考；复查时间与用药以医生意见为准。")
@@ -44,39 +27,125 @@ struct DailyGuidanceView: View {
                         .foregroundStyle(Tokens.sub)
                 }
                 .padding(16)
+                .padding(.bottom, 24)
             }
+            .refreshable { await load() }
         }
         .navigationTitle(L10n.t("guidance.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
     }
 
-    private struct Block { let title: String; let body: String }
+    private var headerCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("TODAY'S CARE PLAN")
+                    .font(.system(size: 11, weight: .bold))
+                    .tracking(1.2)
+                    .foregroundStyle(Tokens.purple)
+                if loading && guidance.isEmpty {
+                    LoadingBar()
+                } else {
+                    Text(guidance.str("headline") ?? "今日康养方案")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: 6) {
+                        if let slot = guidance.str("slot_label") ?? guidance.str("period"), !slot.isEmpty {
+                            Chip(text: slot, tint: Tokens.purple)
+                        }
+                        Chip(text: "六段式方案", tint: Tokens.green)
+                    }
+                    Text("结合你的康养档案、近 3 日记录与最近睡眠生成；按六段式执行，仅作日常康养参考，不构成医疗诊断。")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
 
-    private var blocks: [Block] {
-        var result: [Block] = []
-        let mapping = [
-            ("advice", "今天先做什么"),
-            ("meals", "三餐建议"),
-            ("activity", "活动安排"),
-            ("avoid", "少碰清单"),
-            ("monitor", "需要关注"),
-            ("follow_up", "复查安排"),
-            ("summary", "说明")
+    private func segmentCard(_ index: Int, _ segment: Segment) -> some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 8) {
+                    Text("\(index)")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 22, height: 22)
+                        .background(segment.tint)
+                        .clipShape(Circle())
+                    Text(segment.title)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Spacer()
+                }
+                Text(segment.body)
+                    .font(.system(size: 14))
+                    .foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.leading, 2)
+        }
+    }
+
+    // MARK: - 六段
+
+    private struct Segment {
+        let title: String
+        let body: String
+        let tint: Color
+    }
+
+    private var segments: [Segment] {
+        [
+            Segment(title: "评估", body: assessment, tint: Tokens.purple),
+            Segment(title: "目标", body: goal, tint: Tokens.purple),
+            Segment(title: "日常", body: daily, tint: Tokens.purple),
+            Segment(title: "禁忌", body: taboo, tint: Tokens.hermes),
+            Segment(title: "监测", body: monitoring, tint: Tokens.hermes),
+            Segment(title: "复评与边界", body: review, tint: Tokens.green)
         ]
-        for (key, label) in mapping {
-            if let text = guidance.str(key), !text.isEmpty {
-                result.append(Block(title: label, body: text))
-            }
+    }
+
+    private var assessment: String {
+        let parts = [guidance.str("summary"), guidance.str("headline"), guidance.str("advice")]
+            .compactMap { $0 }
+            .filter { !$0.isEmpty }
+        if parts.isEmpty { return "今天先按既有作息稳住，观察身体反应。" }
+        return parts.joined(separator: "。")
+    }
+
+    private var goal: String {
+        guidance.str("goal") ?? "把今天的作息、饮食和活动稳住，观察身体反应；不追求一次到位。"
+    }
+
+    private var daily: String {
+        var parts: [String] = []
+        if let meals = guidance.str("meals"), !meals.isEmpty { parts.append("饮食：\(meals)") }
+        if let activity = guidance.str("activity"), !activity.isEmpty { parts.append("活动：\(activity)") }
+        if let sleep = guidance.str("sleep"), !sleep.isEmpty { parts.append("睡眠：\(sleep)") }
+        if let nap = guidance.str("nap"), !nap.isEmpty { parts.append("午休：\(nap)") }
+        if parts.isEmpty { return "饮食清淡、少盐少油；活动以慢走为主，量力而行。" }
+        return parts.joined(separator: "\n")
+    }
+
+    private var taboo: String {
+        if let avoid = guidance.str("avoid"), !avoid.isEmpty { return avoid }
+        if let list = guidance["taboos"] as? [Any] {
+            let items = list.compactMap { APIClient.string($0) }
+            if !items.isEmpty { return items.joined(separator: "；") }
         }
-        for section in guidance.listOfDicts("sections") {
-            let title = section.str("title") ?? section.str("name") ?? ""
-            let body = section.str("body") ?? section.str("text") ?? section.str("content") ?? ""
-            if !title.isEmpty || !body.isEmpty {
-                result.append(Block(title: title.isEmpty ? "分项" : title, body: body))
-            }
-        }
-        return result
+        return "明显不适、头晕胸闷或血压异常升高时，先暂停今天的活动安排。"
+    }
+
+    private var monitoring: String {
+        guidance.str("monitor") ?? "按医嘱测血压并记录；出现持续不适及时联系医生。"
+    }
+
+    private var review: String {
+        let base = guidance.str("follow_up") ?? "3 天后回看本方案，对比睡眠、血压与活动完成情况。"
+        return base + "\n症状加重或出现胸痛、晕厥、呼吸困难，请立即就医或拨打 120。\n本方案仅作日常康养参考，不构成医疗诊断或处方；关键判断以医生整体评估为准。"
     }
 
     @MainActor
