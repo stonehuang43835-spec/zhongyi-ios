@@ -14,7 +14,7 @@
 | 3 | 建档引导 | `OnboardingView.swift` | route `onboarding` | `route-onboarding.png` | `android-register-home-1.5.140.png` | 有基准·未比对 |
 | 4 | 今日（Tab0） | `HomeTabView.swift` | 启动 | `02-home.png` | `android-home-after-approval-sync-1.5.147.png` | **已比对** |
 | 5 | 问询（Tab1） | `ChatTabView.swift` | 启动 | `03-chat.png` | `app-native-chat.png` | **已比对** |
-| 6 | 档案（Tab2） | `ArchiveTabView.swift` | 启动 | `04-archive.png` | `app-native-care.png` | 有基准·未比对 |
+| 6 | 档案（Tab2） | `ArchiveTabView.swift` | 启动 | `04-archive.png` | `app-native-care.png` + CareFragment 源码 | **已比对** |
 | 7 | 我的（Tab3） | `ProfileTabView.swift` | 启动 | `05-profile.png` | `android-profile-membership-usage-1.5.160.png` | **已比对** |
 
 ## 健康与数据
@@ -70,7 +70,7 @@
 | 34 | 知情同意 | `ConsentView.swift` | route `consent` | `route-consent.png` | 无 | 无基准 |
 | 35 | 协议正文 | `LegalView.swift` | 关于内 | 无独立截图 | 无 | 无基准 |
 | 36 | 后台监测 | `MonitorSettingsView.swift` | route `monitor` | `route-monitor.png` | 无 | 无基准 |
-| 37 | 安装与更新 | `InstallGuideView.swift` | route `install` | `route-install.png` | `app-native-update.png` | 有基准·未比对 |
+| 37 | 安装与更新 | `InstallGuideView.swift` | route `install` | `route-install.png` | `app-native-update.png` | **已比对（平台差异）** |
 | 38 | 关于 | `AboutView.swift` | route `about` | `route-about.png` | 无 | 无基准 |
 | 39 | 服务台 | `ServiceHubView.swift` | route `hub` | `route-hub.png` | 无 | 无基准 |
 
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 |
 |---|---|
-| **已比对** | **18 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
-| 有基准·未比对 | 1 页 |
+| **已比对** | **20 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
+| 有基准·未比对 | 0 页 |
 | 无基准 | 20 页 |
 | 合计 | **39 页** |
 

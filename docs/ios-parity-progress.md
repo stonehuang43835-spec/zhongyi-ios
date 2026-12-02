@@ -479,6 +479,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 场景 chips | ✅ 最近睡不踏实 / 喉咙有点不舒服 / 今天适合做什么 |
 | 输入栏 | ✅ 附件（→记录中心）、语音、圆角输入框、发送；流式回复与 402 额度提示保留 |
 | 截图 | ✅ [03-chat](ios-shots/03-chat.png)；两段构建绿 |
+## 程序级对齐 · 第 12 批（档案 Tab + 安装更新）
+
+| 项 | 内容 |
+|---|---|
+| 档案 Tab | ✅ 对齐 CareFragment：档案头（姓名/本人·年龄/完整度进度条）、档案/体检/家人/设备四段、三项指标、最近体检（+添加/已归档）、家庭空间、设备卡 |
+| 安装更新 | ✅ 明确 iOS 更新走 App Store（不提供应用内 APK/HAP），已标注为**平台差异**而非缺失 |
+| 清单 | ✅ **有 Android 基准的页面全部完成比对：20 / 20** |
+| 截图 | ✅ [04-archive](ios-shots/04-archive.png)、[route-install](ios-shots/route-install.png) |
+| 编译 | ✅ 两段构建绿 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
