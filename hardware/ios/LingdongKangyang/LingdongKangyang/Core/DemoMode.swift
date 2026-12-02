@@ -196,8 +196,18 @@ enum DemoMode {
         if path.contains("/clinical/escalations") {
             return ["items": [["id": "e1", "title": "血压持续偏高", "status": "open", "created_at": "2026-11-29T09:00:00Z"]]]
         }
-        if path.contains("/records/members/") && !path.contains("/archive") {
-            return ["name": "王阿姨", "role_label": "创建者", "member": ["name": "王阿姨", "age": 68]]
+        if path.contains("/records/members/") && !path.contains("/archive") && !path.contains("/checkups") && !path.contains("/documents") && !path.contains("/timeline") && !path.contains("/wearables") {
+            return [
+                "name": "王阿姨",
+                "role_label": "创建者",
+                "member": ["name": "王阿姨", "age": 68],
+                "profile": [
+                    "basic_info": ["age": 68, "gender": "女", "birth_date": "1957-04-12"],
+                    "medications": "氨氯地平 5mg 每日一次",
+                    "past_history": "高血压 8 年",
+                    "lifestyle": "步行为主，睡眠 6-7 小时"
+                ]
+            ]
         }
         if path.contains("/invites/requests") {
             return ["items": [["id": "r1", "name": "张叔叔", "created_at": "2026-11-30T12:00:00Z"]]]

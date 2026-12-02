@@ -75,6 +75,11 @@ struct HealthAPI {
     func documents(memberId: String) async throws -> [[String: Any]] {
         try await items("/api/v1/records/members/\(memberId)/documents")
     }
+
+    /// 重新解析已归档报告（Android `RecordsCenterActivity.reparseReport`）。
+    func reparseDocument(id: String) async throws -> [String: Any] {
+        APIClient.dict(try await post("/api/v1/records/documents/\(id)/parse"))
+    }
     func timeline(memberId: String, limit: Int = 30) async throws -> [[String: Any]] {
         try await items("/api/v1/records/members/\(memberId)/timeline?limit=\(limit)")
     }
