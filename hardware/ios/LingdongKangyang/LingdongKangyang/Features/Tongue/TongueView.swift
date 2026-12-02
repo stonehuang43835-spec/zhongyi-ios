@@ -77,7 +77,7 @@ struct TongueView: View {
                 PhotosPicker(selection: $pickerItem, matching: .images, photoLibrary: .shared()) {
                     HStack {
                         Image(systemName: "camera.fill")
-                        Text(analyzing ? "分析中…" : "拍照 / 选择舌象照片")
+                        Text(analyzing ? "分析中…" : L10n.t("tongue.capture", session.language))
                     }
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(.white)

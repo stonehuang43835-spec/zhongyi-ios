@@ -163,8 +163,8 @@ struct DevicesView: View {
                 }
                 if !revoked && !deviceId.isEmpty {
                     HStack(spacing: 10) {
-                        actionButton("同步一次", Tokens.purple) { Task { await sync(deviceId) } }
-                        actionButton("解绑设备", Tokens.hermes) { pendingUnbind = device }
+                        actionButton(L10n.t("device.sync_once", session.language), Tokens.purple) { Task { await sync(deviceId) } }
+                        actionButton(L10n.t("device.unbind", session.language), Tokens.hermes) { pendingUnbind = device }
                         Spacer()
                     }
                 }

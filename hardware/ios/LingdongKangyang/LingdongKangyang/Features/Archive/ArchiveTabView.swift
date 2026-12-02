@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 对照 Android `CareFragment`（1.5.17x）：
 /// 健康档案头（姓名/本人·年龄·体质/完整度）→ 档案/体检/家人/设备 四段
@@ -115,10 +115,19 @@ struct ArchiveTabView: View {
     }
 
     private var segmentRow: some View {
-        SegmentPills(items: Section.allCases.map { ($0, $0.rawValue) }, selection: $section)
+        SegmentPills(items: Section.allCases.map { ($0, sectionTitle($0)) }, selection: $section)
     }
 
     // MARK: - 档案段
+
+    private func sectionTitle(_ item: Section) -> String {
+        switch item {
+        case .archive: return L10n.t("archive.tab.archive", session.language)
+        case .checkups: return L10n.t("archive.tab.checkups", session.language)
+        case .family: return L10n.t("archive.tab.family", session.language)
+        case .devices: return L10n.t("archive.tab.devices", session.language)
+        }
+    }
 
     private var archiveSection: some View {
         VStack(alignment: .leading, spacing: 14) {

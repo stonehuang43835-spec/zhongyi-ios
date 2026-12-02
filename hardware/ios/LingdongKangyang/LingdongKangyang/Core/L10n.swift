@@ -326,6 +326,43 @@ enum L10n {
             "id": "Tingkat paket", "ms": "Tahap pakej", "fil": "Antas ng plano",
             "km": "កម្រិតកញ្ចប់", "lo": "ລະດັບແພັກເກດ", "my": "အစီအစဉ်အဆင့်"
         ],
+        "archive.tab.archive": [
+            "zh-CN": "档案", "en": "Profile", "th": "โปรไฟล์", "vi": "Hồ sơ", "id": "Profil",
+            "ms": "Profil", "fil": "Profile", "km": "ប្រវត្តិរូប", "lo": "ໂປຣໄຟລ໌", "my": "ကိုယ်ရေးအချက်အလက်"
+        ],
+        "archive.tab.checkups": [
+            "zh-CN": "体检", "en": "Checkups", "th": "ตรวจสุขภาพ", "vi": "Khám bệnh", "id": "Pemeriksaan",
+            "ms": "Pemeriksaan", "fil": "Checkup", "km": "ពិនិត្យសុខភាព", "lo": "ກວດສຸຂະພາບ", "my": "ကျန်းမာရေးစစ်ဆေးမှု"
+        ],
+        "archive.tab.family": [
+            "zh-CN": "家人", "en": "Family", "th": "ครอบครัว", "vi": "Gia đình", "id": "Keluarga",
+            "ms": "Keluarga", "fil": "Pamilya", "km": "គ្រួសារ", "lo": "ຄອບຄົວ", "my": "မိသားစု"
+        ],
+        "archive.tab.devices": [
+            "zh-CN": "设备", "en": "Devices", "th": "อุปกรณ์", "vi": "Thiết bị", "id": "Perangkat",
+            "ms": "Peranti", "fil": "Device", "km": "ឧបករណ៍", "lo": "ອຸປະກອນ", "my": "စက်ပစ္စည်း"
+        ],
+        "device.sync_once": [
+            "zh-CN": "同步一次", "en": "Sync now", "th": "ซิงค์เลย", "vi": "Đồng bộ ngay",
+            "id": "Sinkronkan", "ms": "Segerakkan", "fil": "I-sync ngayon", "km": "ធ្វើសមកាលកម្ម",
+            "lo": "ຊິງຄ໌ດຽວນີ້", "my": "ယခုပြန်လည်ချိန်ကိုက်"
+        ],
+        "device.unbind": [
+            "zh-CN": "解绑设备", "en": "Unbind device", "th": "ยกเลิกการผูกอุปกรณ์", "vi": "Hủy liên kết",
+            "id": "Lepas perangkat", "ms": "Nyahikat peranti", "fil": "I-unbind ang device",
+            "km": "ផ្ដាច់ឧបករណ៍", "lo": "ຍົກເລີກການເຊື່ອມຕໍ່", "my": "စက်ပစ္စည်းချိတ်ဆက်မှုဖျက်ရန်"
+        ],
+        "tongue.capture": [
+            "zh-CN": "拍照 / 选择舌象照片", "en": "Take / choose tongue photo", "th": "ถ่าย/เลือกรูปลิ้น",
+            "vi": "Chụp/chọn ảnh lưỡi", "id": "Ambil/pilih foto lidah", "ms": "Ambil/pilih foto lidah",
+            "fil": "Kunan/pumili ng larawan ng dila", "km": "ថត/ជ្រើសរូបអណ្តាត",
+            "lo": "ຖ່າຍ/ເລືອກຮູບລີ້ນ", "my": "လျှာပုံရိုက်/ရွေးပါ"
+        ],
+        "coach.consult": [
+            "zh-CN": "发起咨询", "en": "Start consultation", "th": "เริ่มปรึกษา", "vi": "Bắt đầu tư vấn",
+            "id": "Mulai konsultasi", "ms": "Mula perundingan", "fil": "Simulan ang konsultasyon",
+            "km": "ចាប់ផ្តើមប្រឹក្សា", "lo": "ເລີ່ມປຶກສາ", "my": "ဆွေးနွေးတိုင်ပင်မည်"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",
