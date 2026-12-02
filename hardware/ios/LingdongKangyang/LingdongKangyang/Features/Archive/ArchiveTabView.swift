@@ -1,37 +1,36 @@
-﻿import SwiftUI
+import SwiftUI
 
+/// 对照 Android `CareFragment`（1.5.17x）：
+/// 健康档案头（姓名/本人·年龄·体质/完整度）→ 档案/体检/家人/设备 四段
+/// → 档案：三项指标、最近体检、家庭空间、设备卡；其余段为对应列表与入口。
 struct ArchiveTabView: View {
     @EnvironmentObject private var session: SessionStore
 
+    enum Section: String, CaseIterable { case archive = "档案", checkups = "体检", family = "家人", devices = "设备" }
+
+    @State private var section: Section = .archive
     @State private var dossier: [String: Any] = [:]
-    @State private var overview: [String: Any] = [:]
+    @State private var summary: [String: Any] = [:]
+    @State private var checkups: [[String: Any]] = []
+    @State private var devices: [[String: Any]] = []
     @State private var loading = false
     @State private var errorText: String?
-
-    private let sections: [(title: String, icon: String, subtitle: String, done: Bool)] = [
-        ("完整档案", "archivebox", "日/周/月/年归档", true),
-        ("基本信息", "person.text.rectangle", "年龄/性别/身高体重/紧急联系人", true),
-        ("今日上报", "square.and.pencil", "三餐、症状、用药、活动", false),
-        ("人物画像", "wand.and.stars", "AI 画像与偏好", false),
-        ("目标任务", "target", "健康目标与随访任务", true),
-        ("检验趋势", "chart.xyaxis.line", "历次指标对比与复查计划", false),
-        ("设备与数据", "externaldrive", "穿戴设备、同步与能力", true),
-        ("舌象记录", "camera.macro", "舌象拍摄与历史", true),
-        ("体检记录", "list.bullet.rectangle", "体检与检查报告", true),
-        ("健康文档", "folder", "处方、病历、疫苗等", true),
-        ("时间线", "clock.arrow.circlepath", "档案变更与就诊事件", true),
-        ("待确认", "checkmark.seal", "AI 从对话中提取的档案更新", false)
-    ]
 
     var body: some View {
         NavigationStack {
             ZStack {
                 Tokens.background.ignoresSafeArea()
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        heroCard
-                        overviewCard
-                        sectionsCard
+                    VStack(alignment: .leading, spacing: 14) {
+                        header
+                        profileCard
+                        segmentRow
+                        switch section {
+                        case .archive: archiveSection
+                        case .checkups: checkupsSection
+                        case .family: familySection
+                        case .devices: devicesSection
+                        }
                         if let errorText { Banner(text: errorText) }
                         Text("档案数据与安卓、鸿蒙共用同一份；AI 解读仅作康养参考，不替代医生诊断。")
                             .font(.system(size: 11))
@@ -40,69 +39,241 @@ struct ArchiveTabView: View {
                     .padding(16)
                     .padding(.bottom, 96)
                 }
-                .refreshable { await reload(force: true) }
+                .refreshable { await reload() }
             }
             .navigationTitle(L10n.t("archive.title", session.language))
             .navigationBarTitleDisplayMode(.inline)
-            .task { await reload(force: false) }
+            .task { await reload() }
         }
     }
 
-    private var heroCard: some View {
+    // MARK: - 头部
+
+    private var header: some View {
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("MY CARE ARCHIVE")
+                    .font(.system(size: 11, weight: .bold))
+                    .tracking(1.2)
+                    .foregroundStyle(Tokens.purple)
+                Text("健康档案")
+                    .font(.system(size: 26, weight: .bold))
+                    .foregroundStyle(Tokens.ink)
+            }
+            Spacer()
+            NavigationLink { AvatarView() } label: {
+                Image(systemName: "pencil")
+                    .font(.system(size: 15))
+                    .foregroundStyle(Tokens.ink)
+                    .frame(width: 38, height: 38)
+                    .background(Tokens.card)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Tokens.border, lineWidth: 1))
+            }
+        }
+    }
+
+    private var profileCard: some View {
         HeroCard {
-            HStack(spacing: 12) {
-                IconCircle(systemName: "person.crop.circle.fill", tint: Tokens.purple, size: 54)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(memberName)
-                        .font(.system(size: 18, weight: .semibold))
-                        .foregroundStyle(Tokens.ink)
-                    Text(roleLabel)
-                        .font(.system(size: 12))
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .center, spacing: 14) {
+                    Text(String(memberName.prefix(1)))
+                        .font(.system(size: 26, weight: .semibold))
+                        .foregroundStyle(Tokens.purple)
+                        .frame(width: 68, height: 68)
+                        .background(Tokens.purpleSoft.opacity(0.6))
+                        .clipShape(Circle())
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("\(memberName)的康养档案")
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundStyle(Tokens.ink)
+                        Text(profileMeta)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.sub)
+                    }
+                    Spacer()
+                }
+                GeometryReader { proxy in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Tokens.border)
+                        Capsule().fill(Tokens.purple)
+                            .frame(width: proxy.size.width * CGFloat(completeness) / 100)
+                    }
+                }
+                .frame(height: 6)
+                HStack {
+                    Text("档案完整度")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                    Spacer()
+                    Text("\(completeness)%")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Tokens.purple)
+                }
+            }
+        }
+    }
+
+    private var segmentRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(Section.allCases, id: \.self) { item in
+                    Button { section = item } label: {
+                        Text(item.rawValue)
+                            .font(.system(size: 13, weight: section == item ? .semibold : .regular))
+                            .foregroundStyle(section == item ? .white : Tokens.ink)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .background(section == item ? Tokens.purple : Tokens.card)
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(section == item ? Color.clear : Tokens.border, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    // MARK: - 档案段
+
+    private var archiveSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            metricTiles
+            latestCheckupCard
+            familyCard
+            deviceCard
+        }
+    }
+
+    private var metricTiles: some View {
+        HStack(spacing: 10) {
+            metricTile("血压", bloodPressureText, "mmHg", "heart.text.square.fill")
+            metricTile("睡眠", sleepText, "h", "moon.zzz.fill")
+            metricTile("步数", stepsText, "步", "figure.walk")
+        }
+    }
+
+    private func metricTile(_ title: String, _ value: String, _ unit: String, _ icon: String) -> some View {
+        VStack(spacing: 6) {
+            Image(systemName: icon)
+                .font(.system(size: 16))
+                .foregroundStyle(Tokens.purple)
+            Text(value)
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(Tokens.ink)
+            Text(title)
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .background(Tokens.card)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+    }
+
+    private var latestCheckupCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    SectionTitle(title: "最近体检")
+                    Spacer()
+                    NavigationLink { RecordsCenterView() } label: {
+                        Text("+ 添加")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Tokens.purple)
+                    }
+                }
+                if let latest = checkups.first {
+                    HStack(spacing: 10) {
+                        IconCircle(systemName: "doc.text.fill", tint: Tokens.green, size: 36)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(latest.str("title") ?? "体检记录")
+                                .font(.system(size: 15, weight: .medium))
+                                .foregroundStyle(Tokens.ink)
+                            Text([latest.str("date")?.prefix(10).description, latest.str("institution") ?? latest.str("hospital")]
+                                .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.sub)
+                        }
+                        Spacer()
+                        Text("已归档")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                    }
+                } else {
+                    Text("还没有体检记录，点右上「+ 添加」上传。")
+                        .font(.system(size: 13))
                         .foregroundStyle(Tokens.sub)
                 }
-                Spacer()
             }
         }
     }
 
-    private var overviewCard: some View {
+    private var familyCard: some View {
         HeroCard {
-            VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: L10n.t("archive.overview", session.language))
-                if loading && overview.isEmpty {
-                    LoadingBar()
-                } else {
-                    HStack(alignment: .center, spacing: 14) {
-                        VStack(spacing: 2) {
-                            Text(overview.integer("score").map(String.init) ?? "--")
-                                .font(.system(size: 34, weight: .bold))
-                                .foregroundStyle(scoreTone)
-                            Text(overview.str("score_label") ?? "暂无评分")
-                                .font(.system(size: 12))
-                                .foregroundStyle(Tokens.sub)
-                        }
-                        .frame(width: 92)
-                        VStack(alignment: .leading, spacing: 6) {
-                            if let cap = overview.str("risk_cap"), !cap.isEmpty {
-                                Chip(text: "风险封顶 \(cap)", tint: Tokens.hermes)
-                            }
-                            Text(overview.str("score_delta_note") ?? "按风险优先口径计算，数据不足不虚高。")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "家庭空间")
+                Text("家庭成员共用一份档案体系，可管理家人档案与权限。")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                NavigationLink { FamilyView() } label: {
+                    Text("管理家人档案")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(Tokens.purple)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 42)
+                        .background(Tokens.purpleSoft.opacity(0.45))
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private var deviceCard: some View {
+        HeroCard {
+            NavigationLink { DevicesView() } label: {
+                HStack(spacing: 10) {
+                    IconCircle(systemName: "applewatch", tint: Tokens.purple, size: 38)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(devices.first?.str("display_name") ?? "康养设备")
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundStyle(Tokens.ink)
+                        Text(deviceStatusText)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
                     }
-                    NavigationLink {
-                        HealthStatusView(overview: overview)
-                    } label: {
+                    Spacer()
+                    Text("管理")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.purple)
+                }
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    // MARK: - 其他段
+
+    private var checkupsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if checkups.isEmpty {
+                HeroCard { EmptyState(icon: "list.bullet.rectangle", title: "还没有体检记录", message: "在记录中心上传报告后会出现在这里。") }
+            } else {
+                ForEach(Array(checkups.enumerated()), id: \.offset) { _, item in
+                    HeroCard {
                         HStack {
-                            Text(L10n.t("archive.viewHealth", session.language))
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundStyle(Tokens.purple)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.str("title") ?? "体检记录")
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundStyle(Tokens.ink)
+                                Text(item.str("date")?.prefix(10).description ?? "")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
+                            }
                             Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 12))
-                                .foregroundStyle(Tokens.purple.opacity(0.7))
+                            Chip(text: item.str("doc_type") == "report" ? "检查报告" : "体检", tint: Tokens.purple)
                         }
                     }
                 }
@@ -110,114 +281,125 @@ struct ArchiveTabView: View {
         }
     }
 
-    private var sectionsCard: some View {
+    private var familySection: some View {
         HeroCard {
-            VStack(spacing: 0) {
-                ForEach(Array(sections.enumerated()), id: \.offset) { index, item in
-                    NavigationLink {
-                        destination(for: item.0, subtitle: item.2)
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: item.1)
-                                .font(.system(size: 15))
-                                .foregroundStyle(Tokens.purple)
-                                .frame(width: 26)
-                            Text(item.0)
-                                .font(.system(size: 15))
-                                .foregroundStyle(Tokens.ink)
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "家人")
+                Text("邀请家人加入、审批加入申请，与安卓/鸿蒙同源。")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                NavigationLink { FamilyView() } label: {
+                    Text("进入家庭空间")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(Tokens.purple)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 42)
+                        .background(Tokens.purpleSoft.opacity(0.45))
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private var devicesSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if devices.isEmpty {
+                HeroCard { EmptyState(icon: "externaldrive", title: "还没有绑定设备", message: "在「设备与数据」里生成配对码或查看同步状态。") }
+            } else {
+                ForEach(Array(devices.enumerated()), id: \.offset) { _, device in
+                    HeroCard {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(device.str("display_name") ?? "穿戴设备")
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundStyle(Tokens.ink)
+                                Text(device.str("status") == "revoked" ? "已解绑" : "已连接")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
+                            }
                             Spacer()
-                            Text(item.3 ? L10n.t("status.done", session.language) : L10n.t("status.pending", session.language))
-                                .font(.system(size: 11))
-                                .foregroundStyle(item.3 ? Tokens.green : Tokens.sub)
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 11))
-                                .foregroundStyle(Tokens.sub.opacity(0.6))
+                            NavigationLink { DevicesView() } label: {
+                                Text("管理").font(.system(size: 12)).foregroundStyle(Tokens.purple)
+                            }
                         }
-                        .padding(.vertical, 11)
-                    }
-                    if index < sections.count - 1 {
-                        Divider().background(Tokens.border)
                     }
                 }
             }
         }
     }
 
-    @ViewBuilder
-    private func destination(for title: String, subtitle: String) -> some View {
-        switch title {
-        case "完整档案":
-            HealthArchiveView()
-        case "基本信息":
-            OnboardingView()
-        case "目标任务":
-            GoalsTasksView()
-        case "设备与数据":
-            DevicesView()
-        case "舌象记录":
-            TongueView()
-        case "体检记录":
-            RecordsCenterView(initialTab: .exams)
-        case "健康文档":
-            RecordsCenterView(initialTab: .documents)
-        case "时间线":
-            RecordsCenterView(initialTab: .timeline)
-        default:
-            ArchiveSectionView(title: title, subtitle: subtitle)
-        }
-    }
+    // MARK: - 取值
 
     private var memberName: String {
-        dossier.str("name") ?? dossier.obj("member").str("name") ?? session.memberId ?? "家庭成员"
+        dossier.str("name") ?? dossier.obj("member").str("name") ?? "家庭成员"
     }
 
-    private var roleLabel: String {
-        dossier.str("role_label") ?? (dossier.flag("is_creator") ? "创建者" : "家庭成员")
+    private var profileMeta: String {
+        let profile = dossier.obj("profile")
+        let basic = profile.obj("basic_info")
+        var parts = ["本人"]
+        if let age = basic.integer("age") ?? dossier.integer("age") { parts.append("\(age) 岁") }
+        if let constitution = profile.str("constitution"), !constitution.isEmpty { parts.append(constitution) }
+        return parts.joined(separator: " · ")
     }
 
-    private var scoreTone: Color {
-        guard let score = overview.integer("score") else { return Tokens.ink }
-        if score >= 80 { return Tokens.green }
-        if score >= 60 { return Tokens.purple }
-        return Tokens.hermes
+    private var completeness: Int {
+        let profile = dossier.obj("profile")
+        var filled = 0
+        let checks: [Bool] = [
+            profile.str("basic_info") != nil || dossier.integer("age") != nil,
+            !(profile.str("allergies") ?? "").isEmpty,
+            !(profile.str("medications") ?? "").isEmpty,
+            !(profile.str("past_history") ?? "").isEmpty,
+            !(profile.str("lifestyle") ?? "").isEmpty,
+            !checkups.isEmpty
+        ]
+        for ok in checks where ok { filled += 1 }
+        return Int((Double(filled) / Double(checks.count) * 100).rounded())
+    }
+
+    private var bloodPressureText: String {
+        summary.obj("types").obj("blood_pressure").str("value_text") ?? "--"
+    }
+
+    private var sleepText: String {
+        valueText(summary.obj("types").obj("sleep"))
+    }
+
+    private var stepsText: String {
+        valueText(summary.obj("types").obj("steps"))
+    }
+
+    private func valueText(_ node: [String: Any]) -> String {
+        if let text = node.str("value_text"), !text.isEmpty { return text }
+        if let number = node.num("value") {
+            return number == number.rounded() ? String(Int(number)) : String(format: "%.1f", number)
+        }
+        return "--"
+    }
+
+    private var deviceStatusText: String {
+        guard let first = devices.first else { return "未绑定设备" }
+        let status = first.str("status") ?? ""
+        return status == "revoked" ? "已解绑" : "已连接 · 数据随同步更新"
     }
 
     @MainActor
-    private func reload(force: Bool) async {
+    private func reload() async {
         guard let memberId = session.memberId, !memberId.isEmpty else { return }
         loading = true
         defer { loading = false }
-        let api = session.api
         do {
-            async let dossierData = api.dossier(memberId: memberId)
-            async let overviewData = api.healthOverview(memberId: memberId, refresh: force)
-            dossier = try await dossierData
-            overview = try await overviewData
+            async let dossierData = session.api.dossier(memberId: memberId)
+            async let summaryData = session.api.wearableSummary(memberId: memberId, days: 7)
+            async let checkupData = session.api.checkups(memberId: memberId)
+            async let deviceData = session.api.devices(memberId: memberId)
+            dossier = (try? await dossierData) ?? [:]
+            summary = (try? await summaryData) ?? [:]
+            checkups = (try? await checkupData) ?? []
+            devices = (try? await deviceData) ?? []
             errorText = nil
-        } catch {
-            errorText = error.localizedDescription
         }
     }
 }
-
-struct ArchiveSectionView: View {
-    let title: String
-    let subtitle: String
-
-    var body: some View {
-        ZStack {
-            Tokens.background.ignoresSafeArea()
-            VStack(spacing: 10) {
-                EmptyState(icon: "hammer", title: "\(title)待接入", message: subtitle)
-                Text("该分栏按 docs/android-full-page-inventory.md 在后续提交实现。")
-                    .font(.system(size: 12))
-                    .foregroundStyle(Tokens.sub)
-            }
-            .padding(24)
-        }
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-
