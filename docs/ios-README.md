@@ -1,4 +1,4 @@
-# iOS 端交付索引（从这里开始）
+﻿# iOS 端交付索引（从这里开始）
 
 本目录的 iOS 文档按"先结论、再看细节"组织。接手的人只需要读这一页，再按需点进对应文件。
 
@@ -34,7 +34,7 @@
 | iOS 工程 | `hardware/ios/LingdongKangyang/` |
 | 页面源码（39 个） | `hardware/ios/LingdongKangyang/LingdongKangyang/Features/` |
 | 设计系统 | `DesignSystem/Tokens.swift`、`DesignSystem/Components.swift` |
-| 本地化 | `Core/L10n.swift`（94 key × 10 语言） |
+| 本地化 | `Core/L10n.swift`（93 key × 10 语言） |
 | 穿戴 | `Core/VeepooWearableService.swift`、`Core/WearableService.swift`、`Vendor/` |
 
 ## 五、怎么构建和验证
@@ -60,7 +60,7 @@ git fetch -f ios-public ci-shots
 
 - **22 / 22**：有 Android 基准的页面，已完成逐块比对；
 - **17**：无 Android 基准的页面，只做了设计系统一致性验收（**未比对，不可声称一致**）；
-- **94 × 10**：本地化 key × 语言数（页面级中文约 350 条待抽取）。
+- **93 × 10**：本地化 key × 语言数（页面级中文约 350 条待抽取）。
 
 ## 七、还没做、需要外部条件的三件事
 
