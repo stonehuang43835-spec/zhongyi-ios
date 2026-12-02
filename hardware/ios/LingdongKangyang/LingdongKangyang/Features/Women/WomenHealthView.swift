@@ -12,17 +12,8 @@ struct WomenHealthView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("女性健康")
-                                .font(.system(size: 20, weight: .bold))
-                                .foregroundStyle(Tokens.ink)
-                            Text("按年龄段给出筛查与自我监测建议；具体检查项目与频率以妇科医生意见为准。")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
+                    PageHeader(eyebrow: "WOMEN'S HEALTH", title: "女性健康",
+                               subtitle: "按年龄段给出筛查与自我监测建议；具体检查项目与频率以妇科医生意见为准。")
                     if loading && items.isEmpty {
                         LoadingBar()
                     } else if items.isEmpty {

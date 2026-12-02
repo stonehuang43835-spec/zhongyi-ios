@@ -25,6 +25,8 @@ struct DailyReportView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    PageHeader(eyebrow: "DAILY REPORT", title: "今日日报",
+                               subtitle: "今天的情况、活动与建议汇总，可语音播报。")
                     HeroCard {
                         VStack(alignment: .leading, spacing: 8) {
                             if loading && report.isEmpty {

@@ -14,17 +14,8 @@ struct PrivacyView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("隐私与数据")
-                                .font(.system(size: 20, weight: .bold))
-                                .foregroundStyle(Tokens.ink)
-                            Text("你可以导出或删除自己的健康数据；删除不可恢复，操作前请确认。")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
+                    PageHeader(eyebrow: "PRIVACY", title: "隐私与数据",
+                               subtitle: "你可以导出或删除自己的健康数据；删除不可恢复，操作前请确认。")
 
                     HeroCard {
                         VStack(alignment: .leading, spacing: 10) {
