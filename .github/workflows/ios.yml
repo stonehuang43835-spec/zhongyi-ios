@@ -67,7 +67,6 @@ jobs:
             build 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
       - name: Build (device arch, BLE SDK linked, no signing)
-        continue-on-error: true
         working-directory: hardware/ios/LingdongKangyang
         run: |
           set -o pipefail
