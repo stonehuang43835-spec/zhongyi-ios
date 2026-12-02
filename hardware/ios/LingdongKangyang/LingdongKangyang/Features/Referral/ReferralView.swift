@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 对照 Android `ReferralActivity`：推荐码 + 分享链接、累计积分（1 积分 = 1 元）、
 /// 邀请统计与记录、活动规则。
@@ -206,7 +206,8 @@ struct ReferralView: View {
     }
 
     private var rewardedCount: Int {
-        summary.integer("rewarded_count") ?? summary.integer("rewarded_tokens") ?? 0
+        if let count = summary.integer("rewarded_count") { return count }
+        return invitees.filter { ($0.str("status") ?? "") == "rewarded" }.count
     }
 
     private var pendingCount: Int {

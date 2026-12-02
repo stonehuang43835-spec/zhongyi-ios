@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// 演示模式：仅用于 CI 截图与本地预览（启动参数 `-demoSession`）。
 /// 只拦截接口返回，不改业务逻辑；正式包不传参数就不会进入。
@@ -185,7 +185,7 @@ enum DemoMode {
             return ["items": [["id": "cc1", "coach_name": "李教练", "status": "answered", "question": "血压最近偏高怎么办", "created_at": "2026-11-28T10:00:00Z"]]]
         }
         if path.contains("/referral/summary") {
-            return ["code": "LDK-8F2A", "invited_count": 3, "rewarded_tokens": 60, "pending_count": 1]
+            return ["code": "LDK-8F2A", "share_url": "https://tend.ldityun.com/r/LDK-8F2A", "invited_count": 3, "rewarded_count": 2, "rewarded_tokens": 60, "pending_count": 1, "points": 60]
         }
         if path.contains("/referral/invitees") {
             return ["items": [["name": "女儿", "status": "rewarded"]]]
