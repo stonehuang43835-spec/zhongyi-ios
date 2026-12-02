@@ -23,7 +23,7 @@ private final class OnceFlag: @unchecked Sendable {
 final class VeepooWearableService: WearableService {
     private var scanned: [String: VPPeripheralModel] = [:]
     private var connected = false
-    private var lastState: DeviceConnectState = .bleConnectFailed
+    private var lastStateRaw: Int = 0
     private var lastBattery: Int?
     private var lastHeartRate: Int?
 
@@ -68,7 +68,7 @@ final class VeepooWearableService: WearableService {
         let ok: Bool = await withCheckedContinuation { continuation in
             manager.veepooSDKConnectDevice(model) { [weak self] state in
                 Task { @MainActor in
-                    self?.lastState = state
+                    self?.lastStateRaw = state.rawValue
                     // DeviceConnectState: 0 蓝牙未开 / 1 连接中 / 2 已连接 / 3 连接失败 /
                     //                     4 密码校验成功 / 5 密码失败 / 6 超时 / 7 确认超时
                     switch state.rawValue {
@@ -148,7 +148,7 @@ final class VeepooWearableService: WearableService {
     }
 
     var stateDescription: String {
-        switch lastState.rawValue {
+        switch lastStateRaw {
         case 4: return "已连接（密码校验通过）"
         case 2: return "已连接，正在校验密码…"
         case 1: return "连接中…"
