@@ -557,6 +557,17 @@ L10n 累计 **70 key × 10 语言**；两段构建绿。
 | records.completeness | 记录中心完整度标题 |
 
 L10n 累计 **79 key × 10 语言**；两段构建绿。
+## 程序级对齐 · 第 20 批（本地化 79 → 87，最后一轮）
+
+| key | 接入 |
+|---|---|
+| family.invite / family.members / family.pending | 家庭页三个区块标题 |
+| privacy.export / privacy.delete | 隐私页导出按钮与删除标题 |
+| membership.plans / membership.refresh | 会员套餐标题与刷新权益按钮 |
+| report.summary | 日报「今日总结」 |
+
+L10n 累计 **87 key × 10 语言**；两段构建绿。
+说明：页面级中文仍有约 350 条未抽取（多为长段说明与动态文案），属后续批次。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
