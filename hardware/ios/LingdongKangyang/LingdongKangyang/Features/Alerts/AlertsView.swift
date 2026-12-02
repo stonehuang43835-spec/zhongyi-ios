@@ -12,16 +12,8 @@ struct AlertsView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("预警与消息")
-                                .font(.system(size: 18, weight: .semibold))
-                                .foregroundStyle(Tokens.ink)
-                            Text("家庭健康预警、复查提醒与系统通知。")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Tokens.sub)
-                        }
-                    }
+                    PageHeader(eyebrow: "ALERTS", title: "预警与消息",
+                               subtitle: "家庭健康预警、复查提醒与系统通知。")
                     if loading && alerts.isEmpty {
                         LoadingBar()
                     } else if alerts.isEmpty {

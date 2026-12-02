@@ -16,17 +16,8 @@ struct ConsentView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("健康咨询知情同意")
-                                .font(.system(size: 18, weight: .semibold))
-                                .foregroundStyle(Tokens.ink)
-                            Text("同意后，AI 康养师可以基于你的健康档案提供咨询参考；可随时撤回，撤回后不影响已产生的记录。")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
+                    PageHeader(eyebrow: "CONSENT", title: "健康咨询知情同意",
+                               subtitle: "同意后，AI 康养师可以基于你的健康档案提供咨询参考；可随时撤回，撤回后不影响已产生的记录。")
                     statusCard
                     actionCard
                     if let message { Banner(text: message, tone: Tokens.green) }

@@ -18,6 +18,10 @@ struct VoiceCommandView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     HeroCard {
                         VStack(alignment: .leading, spacing: 10) {
+                            Text("VOICE REPORT")
+                                .font(.system(size: 11, weight: .bold))
+                                .tracking(1.2)
+                                .foregroundStyle(Tokens.purple)
                             Text("语音指令上报")
                                 .font(.system(size: 18, weight: .semibold))
                                 .foregroundStyle(Tokens.ink)
