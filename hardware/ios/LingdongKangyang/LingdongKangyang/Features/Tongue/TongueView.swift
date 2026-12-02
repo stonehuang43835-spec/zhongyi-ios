@@ -97,10 +97,10 @@ struct TongueView: View {
                 Text("本次观察")
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(Tokens.ink)
-                row("舌色", result.str("tongue_color"))
-                row("舌形", result.str("tongue_shape"))
-                row("苔色", result.str("coating_color"))
-                row("苔质", result.str("coating_texture"))
+                row(L10n.t("tongue.tongue_color", session.language), result.str("tongue_color"))
+                row(L10n.t("tongue.tongue_shape", session.language), result.str("tongue_shape"))
+                row(L10n.t("tongue.coating_color", session.language), result.str("coating_color"))
+                row(L10n.t("tongue.coating_texture", session.language), result.str("coating_texture"))
                 if let hints = result.str("syndrome_hints"), !hints.isEmpty {
                     row("证候提示", hints)
                 }

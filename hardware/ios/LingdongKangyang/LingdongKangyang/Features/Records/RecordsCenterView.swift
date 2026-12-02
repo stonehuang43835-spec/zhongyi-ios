@@ -69,7 +69,7 @@ struct RecordsCenterView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("档案完整度")
+                    Text(L10n.t("records.completeness", session.language))
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(Tokens.ink)
                     Spacer()
