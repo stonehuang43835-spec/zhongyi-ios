@@ -387,6 +387,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 分栏 | ✅ 按 doc_type 拆成 体检记录(exam) / 检查报告(report) / 健康文档(其他) / 时间线，旧数据用 checkup_type 兜底 |
 | 报告卡 | ✅ 风险徽标（高中低）、同类情况摘要、未识别指标提示 + 「重新解析这份报告」按钮（`POST /records/documents/{id}/parse`） |
 | 编译与截图 | ✅ `BUILD SUCCEEDED`；[12-records](ios-shots/12-records.png) 显示 83% 完整度、过敏史缺失项、四个分栏、重新解析按钮 |
+## 程序级对齐 · 第 3 批（指标详情）
+
+| 项 | 内容 |
+|---|---|
+| 周/月总结 | ✅ 平均值、最高（含日期）、最低（含日期）、数据天数、较上一日（单位跟随指标） |
+| 天级对比 | ✅ 按天聚合的横向滚动卡（日期/均值/次数） |
+| 演示口径 | ⚠️ 演示数据仍是单日 10 点，截图里"数据天数 1 天"；多日演示数据下轮补 |
+| 编译与截图 | ✅ `BUILD SUCCEEDED`；[06-metric](ios-shots/06-metric.png) 显示周视图 + 本周总结 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |

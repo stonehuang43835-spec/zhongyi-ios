@@ -3,7 +3,7 @@
 比对方法：每个页面取 **Android 真机/模拟器截图** 与 **iOS 模拟器 CI 截图**，逐块核对结构与文案。
 Android 基准图在 `docs/`，iOS 截图在 `docs/ios-shots/`。
 
-## 已逐块对齐（8 页）
+## 已逐块对齐（9 页）
 
 | 页面 | Android 基准 | iOS 截图 | 已对齐的结构 | 仍存在的差异 |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ Android 基准图在 `docs/`，iOS 截图在 `docs/ios-shots/`。
 | 历史健康档案 | `android-health-archive-real-1.5.171.png` | `ios-shots/route-archive.png` | `HEALTH ARCHIVE` eyebrow + 标题、日/周/月/年胶囊、本期综合评分卡（分数/状态/摘要）、综合分析与建议（两条建议 + 健康事件/检查报告/健康文档三项统计）、底部说明 | Android 有返回箭头，iOS 用系统导航；胶囊选中色一致 |
 | 会员中心 | `android-membership-tiers-1.5.160.png` | `ios-shots/route-membership.png` | `MEMBERSHIP` eyebrow + 标题、当前权益（套餐/生效中 chip/剩余天数/有效期/档案提示条/档位/年度预算）、本年度 AI 额度三行（已用/剩余/共）、额度说明、刷新权益、会员套餐（个人/家庭、¥99/年、成本预算不超 70%、含额度）、价格结转说明 | iOS 套餐档位只展示不下单（等 IAP）；Android 有下拉选择档位 |
 | 舌象观察 | `android-tongue-analysis-fixed-1.5.167.png` | `ios-shots/route-tongue.png` | `TONGUE OBSERVATION` eyebrow + 标题 + 长说明、照片区 + 状态行 + 全宽按钮、分析后「本次观察」（舌色/舌形/苔色/苔质/证候提示 + 舌象所见）、历史记录完整描述、免责声明 | Android 结果卡在照片下方同屏，iOS 为独立卡片；拍照入口 Android 有相机/相册两个入口，iOS 走系统 PhotosPicker |
+| 指标详情 | `android-metric-detail-hr-1.5.58.png` + 1.5.59 周月总结 | `ios-shots/06-metric.png` | 大数值+单位+更新时间+记录点数、日/周/月切换、折线图+首末时间、统计（平均/最高/最低）、**本周/本月总结卡**（平均值/最高最低含日期/数据天数/较上一日）、**天级对比横向列表**、AI 追问、光电口径提示 | 血压个人校准卡未做（iOS 无 BLE 原始值，暂不适用）；周/月演示数据目前只有单日 |
 | 记录中心 | `huanglei-records.png` + RecordsCenterActivity 源码 | `ios-shots/12-records.png` | 档案完整度（%+进度条+缺失项与提示）、按 doc_type 分栏（体检记录/检查报告/健康文档/时间线）、风险徽标、未识别指标提示 + 重新解析、同类情况摘要 | 上传入口与报告详情弹窗未做（Android 有上传悬浮按钮） |
 | 健康状态 | `android-health-status-1.5.51.png` + Android HealthStatusActivity 源码 | `ios-shots/07-health-status.png` | 综合分环/标签/风险封顶/数据完整度/说明、维度、建议、**指标速览（10 项带更新时间）**、**档案短板与补全**、AI 解读、免责声明 | Android 1.5.51 截图是旧版单卡；结构以 1.5.17x 源码为准 |
 | 家庭 / 健康档案 | `app-native-records.png` | `ios-shots/route-family.png` | `FAMILY RECORDS` eyebrow + 健康档案 + 副标题、家庭卡、成员行（首字头像/默认 chip/本人·年龄/箭头）、成员计数、刷新档案 | iOS 额外提供邀请码/加入家庭/待审批块 |

@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|---|
 | 8 | 历史健康档案 | `HealthArchiveView.swift` | route `archive` | `route-archive.png` | `android-health-archive-real-1.5.171.png` | **已比对** |
 | 9 | 健康状态 | `HealthStatusView.swift` | route `health` | `07-health-status.png` | `android-health-status-1.5.51.png` + 源码 | **已比对** |
-| 10 | 指标详情 | `MetricDetailView.swift` | route `metric` | `06-metric.png` | `android-metric-detail-hr-1.5.58.png` | 有基准·未比对 |
+| 10 | 指标详情 | `MetricDetailView.swift` | route `metric` | `06-metric.png` | `android-metric-detail-hr-1.5.58.png` + 1.5.59 周月总结 | **已比对** |
 | 11 | 今日康养准则 | `DailyGuidanceView.swift` | route `guide` | `13-guidance.png` | `android-guidance-full-page-fixed-1.5.165.png` | 有基准·未比对 |
 | 12 | 今日日报 | `DailyReportView.swift` | route `report` | `route-report.png` | 无 | 无基准 |
 | 13 | 目标与任务 | `GoalsTasksView.swift` | route `goals` | `route-goals.png` | `goals-ui-tasks.png` | 有基准·未比对 |
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 |
 |---|---|
-| **已比对** | **8 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
-| 有基准·未比对 | 11 页 |
+| **已比对** | **9 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
+| 有基准·未比对 | 10 页 |
 | 无基准 | 20 页 |
 | 合计 | **39 页** |
 
