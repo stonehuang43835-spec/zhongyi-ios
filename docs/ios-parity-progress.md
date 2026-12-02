@@ -497,6 +497,15 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 组件收敛 | ✅ 新增 `PageHeader` 与 `SegmentPills`；档案 Tab、会员中心、历史档案三处胶囊统一复用 |
 | 报告 | ✅ [ios-design-system-audit.md](ios-design-system-audit.md) |
 | 编译 | ✅ 两段构建绿 |
+## 程序级对齐 · 第 14 批（PageHeader 接入）
+
+| 页面 | 改动 |
+|---|---|
+| 临床工具 | ✅ 新增 `CLINICAL TOOLS` eyebrow + 大标题 + 副标题（分诊/用药/情绪量表，含不构成诊断边界） |
+| 历史问询 | ✅ 新增 `HISTORY` eyebrow + 标题 + 副标题 |
+| 全部服务 | ✅ 新增 `ALL SERVICES` eyebrow + 标题 + 副标题 |
+| 后台监测 | ✅ 裸标题卡片替换为 `PageHeader(MONITORING)`，说明保留 |
+| 编译 | ✅ 两段构建绿（公开仓第 24 次构建） |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
