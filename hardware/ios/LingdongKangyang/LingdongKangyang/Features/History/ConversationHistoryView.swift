@@ -15,6 +15,8 @@ struct ConversationHistoryView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
+                    PageHeader(eyebrow: "HISTORY", title: "历史问询",
+                               subtitle: "最近与 AI 康养师的对话记录，可继续追问。")
                     if loading && conversations.isEmpty {
                         LoadingBar()
                     } else if conversations.isEmpty {

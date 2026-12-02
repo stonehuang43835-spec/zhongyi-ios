@@ -13,17 +13,8 @@ struct MonitorSettingsView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("后台监测")
-                                .font(.system(size: 20, weight: .bold))
-                                .foregroundStyle(Tokens.ink)
-                            Text("久坐提醒、每日问候与预警开关。iOS 后台限制严格：仅在 App 前台运行时计时，不做常驻后台监听。")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
+                    PageHeader(eyebrow: "MONITORING", title: "后台监测",
+                               subtitle: "久坐提醒、每日问候与预警开关。iOS 后台限制严格：仅在 App 前台运行时计时，不做常驻后台监听。")
 
                     HeroCard {
                         VStack(spacing: 0) {

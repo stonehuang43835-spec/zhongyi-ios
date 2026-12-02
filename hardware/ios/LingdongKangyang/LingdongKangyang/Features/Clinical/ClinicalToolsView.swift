@@ -35,6 +35,10 @@ struct ClinicalToolsView: View {
         ZStack {
             Tokens.background.ignoresSafeArea()
             VStack(spacing: 0) {
+                PageHeader(eyebrow: "CLINICAL TOOLS", title: "临床工具",
+                           subtitle: "分诊、用药核对与情绪量表；结果只作就医前参考，不构成诊断。")
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
                 Picker("工具", selection: $tab) {
                     Text("分诊").tag(0)
                     Text("用药").tag(1)
