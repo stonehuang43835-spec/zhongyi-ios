@@ -404,6 +404,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 工程配置 | ✅ 按 SDK 条件链接；Info.plist 蓝牙权限；`WearableFactory` 自动切换真机/模拟器实现 |
 | CI | ✅ 模拟器构建绿；真机架构**编译绿、链接红**（缺 FMDB/JL_BLEKit 等厂商依赖），步骤设 `continue-on-error` |
 | 详情 | [ios-ble-integration.md](ios-ble-integration.md) |
+### BLE 链接打通（同日）
+
+| 项 | 结果 |
+|---|---|
+| 第三方依赖 | ✅ 9 个厂商 framework + FMDB/MJExtension 源码入库（`Vendor/ThirdParty`，23 MB） |
+| 链接 | ✅ 真机架构 `BUILD SUCCEEDED`，CI 真机步骤改为**硬门禁**（不再 continue-on-error） |
+| 步数 | ✅ `VPDataBaseOperation` 取当天 `Step`，6 秒超时 |
+| 仍未验证 | ⛔ 真机实测（扫描/连接/密码/读数），需要真机 + 已付费签名 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |

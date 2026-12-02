@@ -25,7 +25,7 @@ iOS 工程：`hardware/ios/LingdongKangyang`（SwiftUI + XcodeGen）。
 | TongueActivity | `TongueView` | ✅ | [route-tongue](ios-shots/route-tongue.png) |
 | GoalsTasksActivity | `GoalsTasksView` | ✅ | [route-goals](ios-shots/route-goals.png) |
 | DevicesActivity | `DevicesView` | ✅ | [route-device](ios-shots/route-device.png) |
-| YuchengRingActivity（穿戴连接） | `VeepooWearableService`（官方 SDK 2.2.X 已入库，扫描/连接/密码/电量/心率） | 🟡 | 编译通过，链接缺厂商第三方依赖 |
+| YuchengRingActivity（穿戴连接） | `VeepooWearableService`（官方 SDK 2.2.X + 依赖，扫描/连接/密码/电量/心率/步数） | 🟡 | 编译与链接通过；真机未实测 |
 | MembershipActivity | `MembershipView` | ✅ | [route-membership](ios-shots/route-membership.png) |
 | TokenCenterActivity（购买） | 仅展示 | ⛔ | 等 Apple IAP 商品与验签 |
 | VoiceActivity | `VoiceSheet` + `RealtimeVoiceClient` | ✅ | [route-voice](ios-shots/route-voice.png) |

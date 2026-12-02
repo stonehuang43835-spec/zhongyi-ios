@@ -1,4 +1,4 @@
-# iOS 穿戴 BLE 接入记录（Veepoo/HBand 官方 SDK，2026-12-02）
+﻿# iOS 穿戴 BLE 接入记录（Veepoo/HBand 官方 SDK，2026-12-02）
 
 ## 接入内容
 
@@ -21,31 +21,31 @@
 | 密码 | SDK 连接后自动下发默认 `0000` | 未额外调用 `veepooSDKSynchronizePassword` |
 | 电量 | `VPPeripheralBaseManage.shareVPPeripheralManager().veepooSDKReadDeviceBatteryInfo` | 非百分比模式按 0–4 格 ×25 换算 |
 | 心率 | `veepooSDKTestHeartStart(_:testResult:)` | 12 秒超时；未佩戴/设备忙返回 nil |
-| 步数 | 未接 | 需 `VPDataBaseOperation.veepooSDKGetStepDataWithDate` 或 origin 数据，待下一步 |
+| 步数 | `VPDataBaseOperation.veepooSDKGetStepDataWithDate:andTableID:changeUserStature:result:` | 取当天 `Step` 键；6 秒超时；身高按设备默认 175 换算 |
 
 所有读取失败都返回 `nil`，**不伪造数据**。
 
-## 当前卡点：链接缺第三方依赖
+## 链接依赖（已解决）
 
-真机架构编译已通过（Swift 与 SDK 桥接正确），**链接阶段**缺厂商其余 framework：
+补齐后真机架构**链接已通过**。放进 `Vendor/ThirdParty/` 的依赖：
 
 ```
 ABParTool、GRDFUSDK、JLDialUnit、JL_BLEKit、MJExtension、UIUtilities、ZipZap、FMDB
 （Nordic 路径可能还需要 SwiftCBOR、ZIPFoundation、iOSMcuManagerLibrary）
 ```
 
-这些在 SDK 仓库的 `iOS_sdk_source/doc/K系列第三方库/`、`doc/NordicFramework/`、`doc/GRDFUSDK.framework` 里有一部分；FMDB / MJExtension / UIUtilities 可能来自厂商 Demo 的 Podfile（需 CocoaPods 或直接拿打包好的 framework）。
+`ABParTool`、`DFUnits`、`GRDFUSDK`、`JLDialUnit`、`JL_BLEKit`、`ZipZap`、`iOSMcuManagerLibrary`、`SwiftCBOR`、`ZIPFoundation` 来自 SDK 仓库；`FMDB`、`MJExtension` 用官方 Demo 的 Pods 源码直接编进 App（XcodeGen `sources` + `HEADER_SEARCH_PATHS` + `-lsqlite3`）。「UIUtilities」只出现在链接器 auto-link 警告里，未产生未定义符号，暂不处理。
 
-### 下一步（按顺序）
+### 下一步
 
-1. 把 SDK 仓库里能拿到的第三方 framework 全部复制进 `Vendor/`，逐个加进条件链接；
-2. 缺的（FMDB/MJExtension/UIUtilities）找厂商要，或用 `pod` 装同版本；
-3. 全部链接通过后，把 CI 的 `device arch` 步骤从 `continue-on-error: true` 改回硬性门禁；
-4. 接步数/origin 数据读取，按 Android 的 `RingReader` 口径做（串行、看门狗、只上报真实值）；
-5. 真机验收：扫描 → 连接 → 密码成功 → 电量/心率/步数读数 → 上报后端 `/devices/ingest`。
+1. ~~补齐第三方 framework~~ ✅
+2. ~~真机架构链接~~ ✅（CI 已改成硬门禁）
+3. ~~步数读取~~ ✅
+4. **真机验收**：用 IZ18/C16 实机跑「扫描 → 连接 → 密码成功 → 电量/心率/步数」，需要一台真机和已付费开发者账号签名；
+5. 上报后端 `/devices/ingest`（Android 侧逻辑已有，iOS 需补 token 流程）。
 
 ## CI 现状
 
 - 模拟器构建：**绿**（不链接 SDK，BLE 代码走 `UnavailableWearableService` 兜底）；
-- 真机架构构建：**编译绿、链接红**（缺上述依赖），步骤设为 `continue-on-error: true`，不阻断流水线；
-- 日志里能看到完整 `Undefined symbols` 清单，补齐依赖后即可转硬门禁。
+- 真机架构构建：**编译、链接均绿**，已是硬性门禁；
+
