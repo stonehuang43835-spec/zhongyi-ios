@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -306,19 +306,19 @@ struct HomeTabView: View {
     private var quickEntries: some View {
         HStack(spacing: 10) {
             Button(action: onVoice) {
-                quickCard("语音问询", "mic.fill", Tokens.purple)
+                quickCard(L10n.t("home.quick.voice", session.language), "mic.fill", Tokens.purple)
             }
             .buttonStyle(.plain)
             Button { tab = 2 } label: {
-                quickCard("健康档案", "doc.text.fill", Tokens.green)
+                quickCard(L10n.t("home.quick.archive", session.language), "doc.text.fill", Tokens.green)
             }
             .buttonStyle(.plain)
             NavigationLink { AlertsView() } label: {
-                quickCard("今日提醒", "bell.fill", Tokens.hermes)
+                quickCard(L10n.t("home.quick.alerts", session.language), "bell.fill", Tokens.hermes)
             }
             .buttonStyle(.plain)
             NavigationLink { FamilyView() } label: {
-                quickCard("家庭", "person.2.fill", Tokens.purple)
+                quickCard(L10n.t("home.quick.family", session.language), "person.2.fill", Tokens.purple)
             }
             .buttonStyle(.plain)
         }

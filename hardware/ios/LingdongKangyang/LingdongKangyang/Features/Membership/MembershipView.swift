@@ -74,8 +74,8 @@ struct MembershipView: View {
                 if loading && status.isEmpty {
                     LoadingBar()
                 } else {
-                    statRow("剩余天数", daysLeftText)
-                    statRow("有效期至", expireText)
+                    statRow(L10n.t("membership.days_left", session.language), daysLeftText)
+                    statRow(L10n.t("membership.expires_at", session.language), expireText)
                     if !planName.isEmpty {
                         Text("补全个人档案后，可解锁全部个性化服务。")
                             .font(.system(size: 12))
@@ -86,7 +86,7 @@ struct MembershipView: View {
                             .background(Tokens.purpleSoft.opacity(0.45))
                             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     }
-                    statRow("套餐档位", tierText)
+                    statRow(L10n.t("membership.tier", session.language), tierText)
                     statRow("年度 AI 成本预算", budgetText)
 
                     Text("本年度 AI 额度（已用 / 剩余）")

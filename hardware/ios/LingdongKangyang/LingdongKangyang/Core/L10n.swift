@@ -287,6 +287,45 @@ enum L10n {
             "id": "Linimasa", "ms": "Garis masa", "fil": "Timeline", "km": "បន្ទាត់ពេលវេលា",
             "lo": "ເສັ້ນເວລາ", "my": "အချိန်ဇယား"
         ],
+        "home.quick.voice": [
+            "zh-CN": "语音问询", "en": "Voice chat", "th": "ถามด้วยเสียง", "vi": "Hỏi bằng giọng nói",
+            "id": "Tanya suara", "ms": "Tanya suara", "fil": "Voice chat", "km": "សួរដោយសំឡេង",
+            "lo": "ຖາມດ້ວຍສຽງ", "my": "အသံဖြင့်မေးမြန်း"
+        ],
+        "home.quick.archive": [
+            "zh-CN": "健康档案", "en": "Health records", "th": "บันทึกสุขภาพ", "vi": "Hồ sơ sức khỏe",
+            "id": "Rekam kesehatan", "ms": "Rekod kesihatan", "fil": "Rekord ng kalusugan",
+            "km": "កំណត់ត្រាសុខភាព", "lo": "ບັນທຶກສຸຂະພາບ", "my": "ကျန်းမာရေးမှတ်တမ်း"
+        ],
+        "home.quick.alerts": [
+            "zh-CN": "今日提醒", "en": "Today's reminders", "th": "การแจ้งเตือนวันนี้", "vi": "Nhắc nhở hôm nay",
+            "id": "Pengingat hari ini", "ms": "Peringatan hari ini", "fil": "Mga paalala ngayon",
+            "km": "ការរំលឹកថ្ងៃនេះ", "lo": "ການເຕືອນມື້ນີ້", "my": "ယနေ့သတိပေးချက်"
+        ],
+        "home.quick.family": [
+            "zh-CN": "家庭", "en": "Family", "th": "ครอบครัว", "vi": "Gia đình", "id": "Keluarga",
+            "ms": "Keluarga", "fil": "Pamilya", "km": "គ្រួសារ", "lo": "ຄອບຄົວ", "my": "မိသားစု"
+        ],
+        "membership.rights": [
+            "zh-CN": "当前权益", "en": "Current benefits", "th": "สิทธิ์ปัจจุบัน", "vi": "Quyền lợi hiện tại",
+            "id": "Manfaat saat ini", "ms": "Faedah semasa", "fil": "Kasalukuyang benepisyo",
+            "km": "អត្ថប្រយោជន៍បច្ចុប្បន្ន", "lo": "ສິດທິປະໂຫຍດປັດຈຸບັນ", "my": "လက်ရှိအခွင့်အရေး"
+        ],
+        "membership.days_left": [
+            "zh-CN": "剩余天数", "en": "Days left", "th": "วันที่เหลือ", "vi": "Số ngày còn lại",
+            "id": "Sisa hari", "ms": "Baki hari", "fil": "Natitirang araw",
+            "km": "ថ្ងៃនៅសល់", "lo": "ມື້ທີ່ເຫຼືອ", "my": "လက်ကျန်ရက်"
+        ],
+        "membership.expires_at": [
+            "zh-CN": "有效期至", "en": "Valid until", "th": "ใช้ได้ถึง", "vi": "Có hiệu lực đến",
+            "id": "Berlaku hingga", "ms": "Sah sehingga", "fil": "Valid hanggang",
+            "km": "មានសុពលភាពដល់", "lo": "ໃຊ້ໄດ້ຮອດ", "my": "သက်တမ်းကုန်ဆုံးရက်"
+        ],
+        "membership.tier": [
+            "zh-CN": "套餐档位", "en": "Plan tier", "th": "ระดับแพ็กเกจ", "vi": "Gói dịch vụ",
+            "id": "Tingkat paket", "ms": "Tahap pakej", "fil": "Antas ng plano",
+            "km": "កម្រិតកញ្ចប់", "lo": "ລະດັບແພັກເກດ", "my": "အစီအစဉ်အဆင့်"
+        ],
         "login.register": [            "zh-CN": "还没有账号？去注册", "en": "No account? Sign up", "th": "ไม่มีบัญชี? สมัคร",
             "vi": "Chưa có tài khoản? Đăng ký", "id": "Belum punya akun? Daftar",
             "ms": "Tiada akaun? Daftar", "fil": "Walang account? Mag-sign up",
