@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct MetricPoint: Identifiable {
     let id = UUID()
@@ -59,7 +59,7 @@ struct MetricDetailView: View {
     let metric: MetricKey
     @EnvironmentObject private var session: SessionStore
 
-    @State private var days = 1
+    @State private var days = DemoMode.isEnabled ? 7 : 1
     @State private var items: [[String: Any]] = []
     @State private var loading = false
     @State private var errorText: String?
