@@ -27,7 +27,7 @@
 | 11 | 今日康养准则 | `DailyGuidanceView.swift` | route `guide` | `13-guidance.png` | `android-guidance-full-page-fixed-1.5.165.png` | 有基准·未比对 |
 | 12 | 今日日报 | `DailyReportView.swift` | route `report` | `route-report.png` | 无 | 无基准 |
 | 13 | 目标与任务 | `GoalsTasksView.swift` | route `goals` | `route-goals.png` | `goals-ui-tasks.png` | 有基准·未比对 |
-| 14 | 记录中心 | `RecordsCenterView.swift` | route `records` | `12-records.png` | `huanglei-records.png` | 有基准·未比对 |
+| 14 | 记录中心 | `RecordsCenterView.swift` | route `records` | `12-records.png` | `huanglei-records.png` + 源码 | **已比对** |
 | 15 | 舌象观察 | `TongueView.swift` | route `tongue` | `route-tongue.png` | `android-tongue-analysis-fixed-1.5.167.png` | **已比对** |
 | 16 | 设备与数据 | `DevicesView.swift` | route `device` | `11-devices.png` | `app-native-services.png` | 有基准·未比对 |
 | 17 | 会员中心 | `MembershipView.swift` | route `membership` | `route-membership.png` | `android-membership-tiers-1.5.160.png` | **已比对** |
@@ -78,8 +78,8 @@
 
 | 状态 | 数量 |
 |---|---|
-| **已比对** | **7 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
-| 有基准·未比对 | 12 页 |
+| **已比对** | **8 页**（首页、我的、历史健康档案、舌象观察、会员中心、家庭/健康档案） |
+| 有基准·未比对 | 11 页 |
 | 无基准 | 20 页 |
 | 合计 | **39 页** |
 

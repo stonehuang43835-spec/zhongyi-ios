@@ -379,6 +379,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 | 页面 | 代码改动 | 验证 |
 |---|---|---|
 | 健康状态 | 新增「指标速览」（10 项：值/单位/更新时间）与「档案短板与补全」（weaknesses，空态提示）；顺序对齐 Android HealthStatusActivity：综合分 → 维度 → 建议 → 指标速览 → 档案短板 → AI 解读 | ✅ 截图 [07-health-status](ios-shots/07-health-status.png)；`BUILD SUCCEEDED` |
+## 程序级对齐 · 第 2 批（记录中心）
+
+| 项 | 内容 |
+|---|---|
+| 完整度卡 | ✅ 档案完整度 %、进度条、缺失项（出生信息/过敏史/用药/既往史/生活方式/体检报告）+ 每项提示 |
+| 分栏 | ✅ 按 doc_type 拆成 体检记录(exam) / 检查报告(report) / 健康文档(其他) / 时间线，旧数据用 checkup_type 兜底 |
+| 报告卡 | ✅ 风险徽标（高中低）、同类情况摘要、未识别指标提示 + 「重新解析这份报告」按钮（`POST /records/documents/{id}/parse`） |
+| 编译与截图 | ✅ `BUILD SUCCEEDED`；[12-records](ios-shots/12-records.png) 显示 83% 完整度、过敏史缺失项、四个分栏、重新解析按钮 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
