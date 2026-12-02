@@ -530,6 +530,14 @@ iOS 工程：`hardware/ios/LingdongKangyang`（XcodeGen + SwiftUI，iOS 16+）�
 |---|---|
 | L10n | 47 → **54 key × 10 语言** |
 | 编译 | ✅ 两段构建绿 |
+## 程序级对齐 · 第 17 批（本地化 54 → 62）
+
+| key | 文案 | 接入 |
+|---|---|---|
+| home.quick.voice/archive/alerts/family | 语音问询 / 健康档案 / 今日提醒 / 家庭 | 首页四宫格 |
+| membership.rights / days_left / expires_at / tier | 当前权益 / 剩余天数 / 有效期至 / 套餐档位 | 会员中心 |
+
+L10n 累计 **62 key × 10 语言**；两段构建绿。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
