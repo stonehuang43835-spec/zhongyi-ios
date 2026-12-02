@@ -71,3 +71,4 @@ open LingdongKangyang.xcodeproj
 - 进入语音 Sheet → 说一句话 → 看到 `asr` 文本与逐句 `reply`；
 - 播放中说话 → 触发打断（`interrupt`）→ 停止播放并回到聆听；
 - 断网 → 提示"连接已断开"，返回后不崩溃。
+<!-- shots 2026-12-02 15:47:05 -->
