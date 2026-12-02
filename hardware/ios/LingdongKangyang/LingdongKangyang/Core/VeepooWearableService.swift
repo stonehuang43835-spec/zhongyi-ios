@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 #if canImport(VeepooBleSDK)
 import VeepooBleSDK
@@ -24,6 +24,7 @@ private final class OnceFlag: @unchecked Sendable {
 final class VeepooWearableService: WearableService {
     private var scanned: [String: VPPeripheralModel] = [:]
     private var connected = false
+    private var connectedAddress = ""
     private var lastStateRaw = 0
     private var lastBattery: Int?
     private var lastHeartRate: Int?
@@ -86,6 +87,8 @@ final class VeepooWearableService: WearableService {
         }
         guard ok else { throw WearableError.notConnected }
         connected = true
+        let address = model.deviceAddress as String
+        connectedAddress = address.isEmpty ? device.id : address
     }
 
     // MARK: - 读取
@@ -97,9 +100,10 @@ final class VeepooWearableService: WearableService {
         }
         lastBattery = await readBattery(peripheral)
         lastHeartRate = await readHeartRate(peripheral)
+        let steps = await readSteps()
         return WearableSnapshot(
             battery: lastBattery,
-            steps: nil,
+            steps: steps,
             heartRate: lastHeartRate,
             measuredAt: Date()
         )
@@ -115,6 +119,28 @@ final class VeepooWearableService: WearableService {
                 }
             }
             DispatchQueue.global().asyncAfter(deadline: .now() + 5) {
+                flag.fire { continuation.resume(returning: nil) }
+            }
+        }
+    }
+
+    /// 读取当天步数（SDK 返回 Step/Dis/Cal 三个键，身高按设备默认 175 换算距离与卡路里）。
+    private func readSteps() async -> Int? {
+        guard !connectedAddress.isEmpty else { return nil }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        let today = formatter.string(from: Date())
+        let flag = OnceFlag()
+        return await withCheckedContinuation { continuation in
+            VPDataBaseOperation.veepooSDKGetStepData(
+                withDate: today,
+                andTableID: connectedAddress,
+                changeUserStature: 175
+            ) { dict in
+                let step = (dict["Step"] as? NSNumber)?.intValue ?? (dict["Step"] as? Int)
+                flag.fire { continuation.resume(returning: step) }
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 6) {
                 flag.fire { continuation.resume(returning: nil) }
             }
         }
