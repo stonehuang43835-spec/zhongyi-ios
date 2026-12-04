@@ -94,7 +94,8 @@
 - 家庭语音成员选择后端代码已完成（`zhongyi-agentic/backend/app/src/service/xiaozhi_member.py` + `xiaozhi_gateway.py`：
   “我是黄磊/换成妈妈”解析、成员落库、统一 `chat_preanswer_service` 安全/数据前置、今日上下文注入），
   `backend/tests/test_xiaozhi_member.py` 19/19 通过；**尚未部署**（缺 `DEPLOY_PASS`），真机验收待部署后做。声纹未开始。
-- 真机当前绑定在测试账号 demo 的「我的家庭」（联调遗留），再次绑定会覆盖；设备端无解绑接口。
+- 真机当前绑定在测试账号 demo 的「我的家庭」（`0d3f8138…`，成员王小明 `2f0698bd…`，family 模式，2026-12-04 端到端绑定验证）；
+  该家庭还有 32 个 `空历史成员-*` 测试数据，语音反问只列前 3 个名字；再次绑定会覆盖，设备端无解绑接口。
 
 ## 项目结构
 

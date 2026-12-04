@@ -123,6 +123,14 @@ Set-Location _scratch\MetalioClaw4
 
 **尚未完成**：用该码在 Metalio 设备键盘上完成一次绑定。当前设备绑定在 demo 账号家庭，app 登录的是另一个测试账号，绑定会覆盖设备归属；需要人工在设备上输入一次或等后端部署后再做联合验收。
 
+补充（同日 09:0x）：已用 demo 账号生成新码，并以**真实设备 ID** 调用 `POST /device-bind`（与设备键盘提交的 payload 相同）完成一次端到端绑定：
+
+- `bound=true, mode=family, family=0d3f8138…, member=2f0698bd…（王小明）`；
+- 设备重启后 WS 连接无 4401、`GET /device-binding` 200（`bound=1`），见 `_scratch/claw4_after_bind.log`；
+- 设备当前归属 = demo / 我的家庭 / 王小明 / family 模式（家庭成员里还有 32 个 `空历史成员-*` 测试数据，语音反问只列前 3 个名字）。
+
+**仍未做**：在设备屏幕数字键盘上实际点一次（无人值守环境无法注入触摸）。接口链与设备端 POST payload 已按等价方式验证。
+
 ## 8. 下一步
 
 1. Android / HarmonyOS App 接入 `device-bind-code`：选家庭、成员、`single|family` → 显示 6 位配对码（Android 已完成）；
