@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -171,7 +171,7 @@ struct MainTabView: View {
 
 /// 首页严格对照 Android `HomeFragment`（careOnly=false，1.5.38x 现行版）：
 /// 问候头（头像 / 问候 / 副标题 / 全部服务 / 提醒）→ 天气卡 → 「我的康养」入口
-/// → 健康数据卡（电量 / 健康分析 / 更新时间 / 10 项指标 / 提示 / 健康分按钮）→ 今日情况上报卡 → 免责声明。
+/// → 健康数据卡（电量 / 体质分析 / 更新时间 / 10 项指标 / 提示 / 健康分按钮）→ 今日情况上报卡 → 免责声明。
 /// AI 康养 hero、场景 chips、快捷入口属于「我的康养」页（careOnly=true），不在首页重复。
 struct HomeTabView: View {
     @Binding var tab: Int
@@ -204,10 +204,12 @@ struct HomeTabView: View {
                         reportCard
                         if let failure { Banner(text: failure) }
                         Text("内容用于日常康养参考，不替代专业判断\n如有紧急不适，请立即联系急救或身边可信任的人")
-                            .font(.system(size: 11))
-                            .foregroundStyle(Tokens.sub)
+                            .font(.system(size: 9))
+                            .foregroundStyle(Tokens.muted)
+                            .lineSpacing(3)
                             .multilineTextAlignment(.center)
                             .frame(maxWidth: .infinity)
+                            .padding(.top, 4)
                     }
                     .padding(16)
                     .padding(.bottom, 120)
@@ -225,9 +227,9 @@ struct HomeTabView: View {
         HStack(alignment: .center, spacing: 12) {
             Text(String(memberName.prefix(1)).isEmpty ? "灵" : String(memberName.prefix(1)))
                 .font(.system(size: 18, weight: .medium))
-                .foregroundStyle(Tokens.purple)
+                .foregroundStyle(Tokens.purpleDeep)
                 .frame(width: 46, height: 46)
-                .background(Tokens.purpleSoft.opacity(0.6))
+                .background(Tokens.lavender)
                 .clipShape(Circle())
             VStack(alignment: .leading, spacing: 2) {
                 Text(greeting)
@@ -272,11 +274,11 @@ struct HomeTabView: View {
                     .font(.system(size: 17))
                     .foregroundStyle(Tokens.purple)
                     .frame(width: 40, height: 40)
-                    .background(Tokens.purpleSoft.opacity(0.5))
+                    .background(Tokens.card)
                     .clipShape(Circle())
                 VStack(alignment: .leading, spacing: 2) {
                     Text("我的康养")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(Tokens.ink)
                     Text("AI 康养师 · 今日行动与方案")
                         .font(.system(size: 10))
@@ -286,12 +288,13 @@ struct HomeTabView: View {
                 Spacer()
                 Text("›")
                     .font(.system(size: 22))
-                    .foregroundStyle(Tokens.sub)
+                    .foregroundStyle(Tokens.muted)
             }
-            .padding(16)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
             .background(Tokens.card)
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+            .clipShape(RoundedRectangle(cornerRadius: Tokens.radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: Tokens.radius, style: .continuous).stroke(Tokens.border, lineWidth: 1))
         }
         .buttonStyle(.plain)
     }
@@ -303,28 +306,29 @@ struct HomeTabView: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .center) {
                     Text("健康数据")
-                        .font(.system(size: 17, weight: .semibold))
+                        .font(.system(size: 17, weight: .medium))
                         .foregroundStyle(Tokens.ink)
                     Spacer()
                     Text("电量 --")
                         .font(.system(size: 11))
-                        .foregroundStyle(Tokens.purple)
+                        .foregroundStyle(Tokens.purpleDeep)
                 }
                 HStack(spacing: 8) {
                     NavigationLink { HealthStatusLoaderView() } label: {
                         Text("健康分析")
                             .font(.system(size: 10, weight: .medium))
-                            .foregroundStyle(Tokens.purple)
+                            .foregroundStyle(Tokens.purpleDeep)
                             .padding(.horizontal, 10)
                             .frame(minHeight: 28)
-                            .background(Tokens.purpleSoft.opacity(0.5))
+                            .background(Tokens.card)
                             .clipShape(Capsule())
+                            .overlay(Capsule().stroke(Tokens.chipBorder, lineWidth: 1))
                     }
                     .buttonStyle(.plain)
                     Spacer()
                     Text(updatedAt.isEmpty ? "等待同步" : updatedAt)
                         .font(.system(size: 11))
-                        .foregroundStyle(Tokens.sub)
+                        .foregroundStyle(Tokens.muted)
                         .lineLimit(1)
                 }
                 if loading && metrics.isEmpty {
@@ -347,7 +351,7 @@ struct HomeTabView: View {
                 NavigationLink { HealthStatusLoaderView() } label: {
                     Text("查看健康分与 AI 解读（详细版）")
                         .font(.system(size: 14))
-                        .foregroundStyle(Tokens.purple)
+                        .foregroundStyle(Tokens.purpleDeep)
                         .frame(maxWidth: .infinity)
                         .frame(minHeight: 46)
                         .background(Tokens.card)
@@ -360,7 +364,7 @@ struct HomeTabView: View {
     }
 
     private func metricTile(_ key: MetricKey) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
                 Image(systemName: key.icon)
                     .font(.system(size: 13))
@@ -369,39 +373,56 @@ struct HomeTabView: View {
                     .background(key.tint.opacity(0.12))
                     .clipShape(Circle())
                 Text(key.title)
-                    .font(.system(size: 12))
-                    .foregroundStyle(Tokens.ink)
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.sub)
                 Spacer(minLength: 0)
             }
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(metrics[key]?.text ?? "--")
-                    .font(.system(size: 22, weight: .semibold))
+                    .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(Tokens.ink)
                 Text(key.unit)
-                    .font(.system(size: 10))
-                    .foregroundStyle(Tokens.sub)
+                    .font(.system(size: 9))
+                    .foregroundStyle(Tokens.muted)
+            }
+            .padding(.top, 8)
+            if let time = metrics[key]?.latestAt, !time.isEmpty {
+                Text(Self.shortTime(time))
+                    .font(.system(size: 8))
+                    .foregroundStyle(Tokens.muted)
+                    .padding(.top, 3)
             }
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Tokens.background)
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+        .background(Tokens.tileFill)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Tokens.tileBorder, lineWidth: 1))
+    }
+
+    private static func shortTime(_ raw: String) -> String {
+        let iso = ISO8601DateFormatter()
+        iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let date = iso.date(from: raw) ?? ISO8601DateFormatter().date(from: raw)
+        guard let date else { return String(raw.prefix(16)) }
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        return formatter.string(from: date)
     }
 
     // MARK: - 今日情况上报
 
     private var reportCard: some View {
         HeroCard {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
                     Text("今日情况上报")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(Tokens.ink)
                     Spacer()
                     if reported {
                         Text("今日已上报")
-                            .font(.system(size: 9, weight: .semibold))
+                            .font(.system(size: 9, weight: .bold))
                             .foregroundStyle(.white)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 2)
@@ -426,8 +447,8 @@ struct HomeTabView: View {
             }
         }
         .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(reported ? Color.clear : Tokens.hermes, lineWidth: reported ? 0 : 1)
+            RoundedRectangle(cornerRadius: Tokens.radius, style: .continuous)
+                .strokeBorder(reported ? Color.clear : Tokens.hermes, lineWidth: reported ? 0 : 1)
         )
     }
 
