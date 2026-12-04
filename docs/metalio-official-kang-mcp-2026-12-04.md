@@ -43,7 +43,8 @@
   `EnsureVoiceUiActive()` 兜底拉起；`AudioService` 增加 `wake_word_running_`
   幂等保护，已运行时不重复 `Start`；
 - 中间「康」圆环可点击，直接 `Application::StartListening()`，作为唤醒模型
-  之外的确定性入口；底部提示“点圆环或说‘你好小安’”；
+  之外的确定性入口；圆环内层与“康”图均移除 `LV_OBJ_FLAG_CLICKABLE`，避免
+  子对象吞点击；底部提示“点圆环或说‘你好小安’”。
 - 官方 `ChatScreen::AddMessage` 过滤工具占位气泡；
 - CMake 加入 care_ring_screen/care_mode。
 
