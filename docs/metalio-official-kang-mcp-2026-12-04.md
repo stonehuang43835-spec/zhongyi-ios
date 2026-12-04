@@ -41,7 +41,8 @@
   启动日志确认 `AfeWakeWord: Model 0: wn9_nihaoxiaoan_tts2`；
 - 官方启动流程会在 idle 后关闭 WakeNet：康界面每 2.5s 调
   `EnsureVoiceUiActive()` 兜底拉起；`AudioService` 增加 `wake_word_running_`
-  幂等保护，已运行时不重复 `Start`；
+  幂等保护，已运行时不重复 `Start`；串口已验证
+  `wake word already running, skip Start`，引擎在 idle 后持续运行；
 - 中间「康」圆环可点击，直接 `Application::StartListening()`，作为唤醒模型
   之外的确定性入口；圆环内层与“康”图均移除 `LV_OBJ_FLAG_CLICKABLE`，避免
   子对象吞点击；底部提示“点圆环或说‘你好小安’”。
