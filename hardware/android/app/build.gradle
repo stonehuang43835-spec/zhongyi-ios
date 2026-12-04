@@ -1,0 +1,115 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+}
+
+configurations.all {
+    resolutionStrategy {
+        force "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24"
+        force "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.24"
+    }
+}
+
+android {
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+
+    namespace "com.lingdong.kangyang.voice"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.lingdong.kangyang.voice"
+        minSdk 26
+        targetSdk 34
+        versionCode 460
+        versionName "1.5.426"
+    }
+    buildTypes {
+        release { minifyEnabled false }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "com.google.android.material:material:1.11.0"
+    implementation "androidx.constraintlayout:constraintlayout:2.1.4"
+    implementation "androidx.recyclerview:recyclerview:1.3.2"
+    implementation "androidx.fragment:fragment:1.6.2"
+    implementation "androidx.viewpager2:viewpager2:1.0.0"
+    implementation "androidx.core:core:1.12.0"
+    implementation "androidx.lifecycle:lifecycle-runtime:2.7.0"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.7.0"
+    implementation "androidx.health.connect:connect-client:1.1.0-alpha07"
+    implementation fileTree(dir: 'libs', include: ['*.aar', '*.jar'])
+    implementation 'com.xdcobra.sherpa:sherpa-onnx:1.12.24:java@aar'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'io.livekit:livekit-android:2.16.0'
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'org.greenrobot:eventbus:3.3.1'
+    implementation 'no.nordicsemi.android.support.v18:scanner:1.4.2'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+}
+
+// 玉成 YC SDK 锁定校验：升级/替换 ycbtsdk-release.aar 必须同步更新哈希和验收文档，
+// 否则构建直接失败，避免未经真机核查的 SDK 悄悄进入安装包。
+def ycSdkAar = file('libs/ycbtsdk-release.aar')
+def ycSdkExpectedSha = '34FE7E0922CECD60C50B9E5FF51301E074F296F754BD832E2CA7E400E0DE1C2D'
+tasks.register('verifyYcSdk') {
+    inputs.file(ycSdkAar)
+    doLast {
+        if (!ycSdkAar.exists()) {
+            throw new GradleException("缺少玉成 SDK: ${ycSdkAar}")
+        }
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        ycSdkAar.withInputStream { input ->
+            byte[] buffer = new byte[8192]
+            int read
+            while ((read = input.read(buffer)) > 0) digest.update(buffer, 0, read)
+        }
+        def actual = digest.digest().collect { String.format('%02X', it) }.join('')
+        if (!actual.equalsIgnoreCase(ycSdkExpectedSha)) {
+            throw new GradleException("玉成 SDK 哈希不匹配，需重新做真机指标核查并更新 docs/yc-metric-audit-2026-12-01.md: expected=${ycSdkExpectedSha} actual=${actual}")
+        }
+    }
+}
+tasks.whenTaskAdded { task ->
+    if (task.name == 'preBuild') task.dependsOn('verifyYcSdk', 'verifyK6Sdk')
+}
+
+// CoolWear K6 手环 SDK（2026-09-10，1.4.0）锁定校验：替换 AAR 必须同步更新哈希和验收记录。
+def k6SdkAar = file('libs/coolwear_bluesdk-release.aar')
+def k6SdkExpectedSha = 'AD482D5D69B99941D906038794165C1D479E5E038713954D9CA22059083D0F5F'
+tasks.register('verifyK6Sdk') {
+    inputs.file(k6SdkAar)
+    doLast {
+        if (!k6SdkAar.exists()) {
+            throw new GradleException("缺少 CoolWear K6 SDK: ${k6SdkAar}")
+        }
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        k6SdkAar.withInputStream { input ->
+            byte[] buffer = new byte[8192]
+            int read
+            while ((read = input.read(buffer)) > 0) digest.update(buffer, 0, read)
+        }
+        def actual = digest.digest().collect { String.format('%02X', it) }.join('')
+        if (!actual.equalsIgnoreCase(k6SdkExpectedSha)) {
+            throw new GradleException("CoolWear K6 SDK 哈希不匹配: expected=${k6SdkExpectedSha} actual=${actual}")
+        }
+    }
+}
+
+// 两个 SDK 的校验都在 preBuild 前执行；whenTaskAdded 在老工程里可能早于 verifyK6Sdk 注册，
+// 这里再显式绑定一次，避免哈希门禁被静默跳过。
+tasks.matching { it.name == 'preBuild' }.configureEach {
+    dependsOn('verifyYcSdk', 'verifyK6Sdk')
+}
+

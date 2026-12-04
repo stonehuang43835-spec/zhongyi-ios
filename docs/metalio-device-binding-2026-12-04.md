@@ -111,7 +111,7 @@ Set-Location _scratch\MetalioClaw4
   - 入口卡片在 [DevicesActivity.java](hardware/android/app/src/main/java/com/lingdong/kangyang/voice/DevicesActivity.java)。
 - i18n：26 条中文文案补进 [ui_consent_i18n.json](hardware/android/app/src/main/assets/ui_consent_i18n.json) 的 9 门外语（en/th/vi/id/ms/fil/km/lo/my）。
 
-真机验证（华为 CET-AL00，Android 12，`adb install -r` 本地安装，**未发布**）：
+真机验证（华为 CET-AL00，Android 12，`adb install -r` 本地安装，版本 1.5.426/460，**未发布**）：
 
 | 项 | 结果 |
 |---|---|
