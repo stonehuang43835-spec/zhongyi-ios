@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "updated_at": "2026-12-04",
+  "description": "跨端穿戴设备单一事实源：Android/HarmonyOS/iOS 共用 profile、能力位、指标范围与刷新节奏。任何平台新增设备只补 profile + 对应平台 Driver，不改页面。",
+  "cadence": {
+    "frontend_refresh_seconds": 300,
+    "local_db_persist_seconds": 600,
+    "ai_slot_prefetch_seconds": 7200,
+    "auto_sync_min_interval_seconds": 300
+  },
+  "metric_ranges": {
+    "heart_rate": {"min": 30, "max": 220, "unit": "bpm"},
+    "blood_pressure": {"systolic_min": 50, "systolic_max": 260, "diastolic_min": 20, "diastolic_max": 180, "unit": "mmHg"},
+    "spo2": {"min": 1, "max": 100, "unit": "%"},
+    "hrv": {"min": 1, "max": 400, "unit": "ms"},
+    "stress": {"min": 1, "max": 100, "unit": ""},
+    "temperature": {"min": 30, "max": 45, "unit": "C"},
+    "sleep": {"min": 0, "max": 24, "unit": "h"},
+    "steps": {"min": 0, "max": 200000, "unit": "count"},
+    "active_energy": {"min": 0, "max": 20000, "unit": "kcal"},
+    "distance": {"min": 0, "max": 500, "unit": "km"},
+    "met": {"min": 0, "max": 25, "unit": ""}
+  },
+  "devices": [
+    {
+      "id": "veepoo_iz18",
+      "display_name": "IZ18 智能戒指",
+      "protocol": "veepoo",
+      "type": "ring",
+      "driver_class": "com.lingdong.kangyang.voice.VeepooWearableDriver",
+      "match": {"name_patterns": ["IZ18", "Veepoo"], "mac_known": ["EA:53:FE:52:50:28"]},
+      "capabilities": {
+        "heart_rate": true, "blood_pressure": "optical_estimate", "spo2": true,
+        "hrv": true, "stress": true, "temperature": false, "sleep": true,
+        "steps": true, "distance": true, "active_energy": true, "met": true,
+        "ecg": false, "women_health": false
+      },
+      "native": {"android": "veepoo", "harmonyos": "veepoo", "ios": "veepoo"}
+    },
+    {
+      "id": "veepoo_c16",
+      "display_name": "C16 智能手环",
+      "protocol": "veepoo",
+      "type": "band",
+      "driver_class": "com.lingdong.kangyang.voice.VeepooWearableDriver",
+      "match": {"name_patterns": ["C16", "Smart band", "Smartband"], "mac_known": ["41:42:1D:C0:9C:BA"]},
+      "capabilities": {
+        "heart_rate": true, "blood_pressure": false, "spo2": true,
+        "hrv": false, "stress": false, "temperature": false, "sleep": true,
+        "steps": true, "distance": true, "active_energy": true, "met": false,
+        "ecg": false, "women_health": false
+      },
+      "native": {"android": "veepoo", "harmonyos": "veepoo", "ios": "veepoo"}
+    },
+    {
+      "id": "yucheng_ring",
+      "display_name": "玉成智能戒指",
+      "protocol": "yucheng",
+      "type": "ring",
+      "driver_class": "com.lingdong.kangyang.voice.YuchengWearableDriver",
+      "match": {"name_patterns": ["YC121", "玉成"], "mac_known": ["C4:F7:DD:1A:71:F2"]},
+      "capabilities": {
+        "heart_rate": true, "blood_pressure": true, "spo2": true,
+        "hrv": true, "stress": true, "temperature": true, "sleep": true,
+        "steps": true, "distance": true, "active_energy": true, "met": false,
+        "ecg": true, "women_health": true
+      },
+      "native": {"android": "yucheng", "harmonyos": "backend_only", "ios": "backend_only"}
+    },
+    {
+      "id": "coolwear_k6",
+      "display_name": "CoolWear K6 手环",
+      "protocol": "coolwear",
+      "type": "band",
+      "driver_class": "com.lingdong.kangyang.voice.CoolWearWearableDriver",
+      "match": {"name_patterns": ["K6", "QW800"], "mac_known": ["42:57:60:00:6B:30"]},
+      "capabilities": {
+        "heart_rate": true, "blood_pressure": true, "spo2": true,
+        "hrv": true, "stress": true, "temperature": true, "sleep": true,
+        "steps": true, "distance": true, "active_energy": true, "met": false,
+        "ecg": false, "women_health": false
+      },
+      "native": {"android": "coolwear", "harmonyos": "backend_only", "ios": "coolwear_framework"}
+    }
+  ]
+}
