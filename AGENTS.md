@@ -43,6 +43,8 @@
   数据/天气/日期/记录/结束语仍走确定性后端或腾讯，不让 Qwen 猜数据；Qwen 轮次以 `channel=voice_qwen` 落库。
 - **所有问询入口**（Android `ChatFragment`、Harmony `chatTurn`、iOS `ChatService`、Web `chat.ts`、语音 `/voice/turn*`、实时 `/companion/stream`）必须复用
   `backend/app/src/service/chat_preanswer_service.py`：安全 → 真实数据 → 本地知识库 → 日期/时间 → LLM。
+- **全局实时上下文（1.5.426 起）**：所有康养问答必须注入今日上报、舌象、最近检查/体检、档案文档、
+  每日健康档案、穿戴数据和按问题检索的知识库；不得只凭模型常识回答，也不得说“看不到”已存在的数据。
 - 本地命中不扣 AI 次数、不调用 LLM；带图片/舌象也必须先过安全闸门，不能漏急症。
 - 文字对话框的 LLM 轮次同样注入 V3 人格 + 今日真实上下文（`/chat/generate` 已在代码里接）。
 - 客户端只能做“本地确定性”补充：Android 天气用 `HomeWeather.voiceSummary`（与首页同源）、日期/时间规则回答；
@@ -97,6 +99,14 @@
   生产已用设备 token 模拟完整 WS 验证（ASR `我是李芳` → TTS `好，现在按李芳来说。`、`preanswer type=data_local`、切回王小明）；
   **真人对着 Metalio 设备说话尚未验证**（PC 扬声器播放未能可靠触发，设备现场会拾取环境人声），需人工对设备说一次。
   声纹识别按用户 2026-12-04 决定**暂不做**。
+- **灵动「康」主界面（2026-12-04 已烧录）**：`CareRingScreen`（圆形康 + 状态 + 设置 + A/B/C 模式）、
+  灵动开机 Logo、`care_mode` 上行、VAD 静音/15s 收尾、答完复用同一 WS 聆听；源码与真机证据见
+  `docs/metalio-care-ring-ui-2026-12-04.md`。当前唤醒模型仍是原厂「Hi 钛灵」，「小安」需后端 ASR 文本层实现。
+- **烧录硬规则**：esptool 4.8.1 是 24 位地址，写 `0xf00000` 的 4MB resources 会回卷到 0x0 冲掉引导区，
+  设备无限 WDT 复位；resources 已改到 **0xB00000**（`partitions/v1/32m_dual.csv`），任何 `write_flash`
+  都要带 `--flash_size 32MB` 且地址+长度 < 0x1000000。只改代码时只写 0x200000。
+- 语音/模型优先级（用户 2026-12-04 指定）：**1 小智 token + 人声；2 Qwen；3 腾讯 TTS**。
+  Metalio 设备继续用 xiaozhi token（OTA 下发）与我方后端，不接原厂问答。
 - 真机当前绑定在测试账号 demo 的「我的家庭」（`0d3f8138…`，成员王小明 `2f0698bd…`，family 模式，2026-12-04 端到端绑定验证）；
   该家庭还有 32 个 `空历史成员-*` 测试数据，语音反问只列前 3 个名字；再次绑定会覆盖，设备端无解绑接口。
 
