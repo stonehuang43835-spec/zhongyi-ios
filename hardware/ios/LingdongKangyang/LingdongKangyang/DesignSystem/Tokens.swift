@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 设计 tokens 与 Android `care_*` 一一对应，见 docs/cross-platform-ui-parity.md。
 enum Tokens {
@@ -16,6 +16,7 @@ enum Tokens {
     static let chipBorder = Color(hex: 0xE6E3F4)
     static let tileFill = Color(hex: 0xFBFAFF)
     static let tileBorder = Color(hex: 0xEDEAF8)
+    static let soft = Color(hex: 0xF9F8FF)
     static let green = Color(hex: 0x2E6B57)
 
     static let radius: CGFloat = 22
