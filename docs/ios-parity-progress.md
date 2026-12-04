@@ -639,6 +639,26 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 
 - 新增 [ios-README.md](ios-README.md)：单一入口，串起交付总结、页面清单、差异表、巡检报告、BLE/后端接入与截图位置、构建命令、当前三个数字。
 - 目的：接手的人不再需要在 8 份文档里找状态。
+## 首页 100% 对齐 Android 现行版（第 31 批）
+
+对照源：`fragment_home.xml` + `HomeFragment.applyModeVisibility()`（1.5.38x 现行版），而非旧截图 `android-home-after-approval-sync-1.5.147.png`。
+
+| Android 首页区块 | iOS 现在 |
+|---|---|
+| 问候头：头像首字 + 「早上好，姓名」+ 数据驱动副标题 + 全部服务圆钮 + 提醒圆钮 | ✅ |
+| 天气卡：`时段 · 天气与穿衣`、城市/天气、体感·最高·最低·空气、温度、时段场景、今日节奏、分隔、穿衣建议、个性化提示、更新时间 | ✅ 新增 `HomeWeather`（Open-Meteo，城市取档案） |
+| 我的康养入口：叶子图标 + 我的康养 / AI 康养师 · 今日行动与方案 + › | ✅ 新增 `MyCareView` |
+| 健康数据卡：标题 + 电量 -- + 健康分析 chip + 更新时间 + 10 项指标两列 + 提示 + 查看健康分按钮 | ✅ |
+| 今日情况上报卡：标题 + 今日已上报 chip + 副标题 + 去上报/继续补充 | ✅ 未上报时橙色描边 |
+| 免责声明两句 | ✅ |
+| 旧版首页的 hero / 场景 chips / 快捷入口 | ✅ 移到「我的康养」页（Android 也是 careOnly 模式才显示） |
+
+编译与截图：✅ 两段构建绿；[02-home.png](ios-shots/02-home.png)
+
+已知差异（诚实记录）：
+1. 天气为 Open-Meteo 实时数据，演示模式用样例（中山市 阴 28°）；
+2. 今日情况上报按钮进入日报页，iOS 侧暂无独立的上报表单页（Android 为 `DailyReportActivity`）；
+3. 电量暂无真实值，显示 `--`。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |

@@ -12,7 +12,7 @@
 | 1 | 登录 | `LoginView.swift` | 根视图 | `01-login.png` | `app-native-login.png` | **已比对** |
 | 2 | 注册 | `RegisterView.swift` | route `register` | `route-register.png` | `app-native-register.png` | **已比对** |
 | 3 | 建档引导 | `OnboardingView.swift` | route `onboarding` | `route-onboarding.png` | 无（该基线图实为「注册后首页」，非建档页） | 无基准 |
-| 4 | 今日（Tab0） | `HomeTabView.swift` | 启动 | `02-home.png` | `android-home-after-approval-sync-1.5.147.png` | **已比对** |
+| 4 | 今日（Tab0） | `HomeTabView.swift` + `MyCareView.swift` | 启动 | `02-home.png` | HomeFragment 源码（现行版，旧截图已过期） | **已比对** |
 | 5 | 问询（Tab1） | `ChatTabView.swift` | 启动 | `03-chat.png` | `app-native-chat.png` | **已比对** |
 | 6 | 档案（Tab2） | `ArchiveTabView.swift` | 启动 | `04-archive.png` | `app-native-care.png` + CareFragment 源码 | **已比对** |
 | 7 | 我的（Tab3） | `ProfileTabView.swift` | 启动 | `05-profile.png` | `android-profile-membership-usage-1.5.160.png` | **已比对** |
