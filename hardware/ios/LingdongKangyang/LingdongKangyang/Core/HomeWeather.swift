@@ -80,8 +80,8 @@ struct HomeWeatherCard: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("\(period.title) · 天气与穿衣")
                             .font(.system(size: 10, weight: .semibold))
-                            .tracking(1.2)
-                            .foregroundStyle(Tokens.purple)
+                            .tracking(0.8)
+                            .foregroundStyle(Tokens.purpleDeep)
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(weather.city)
                                 .font(.system(size: 16, weight: .semibold))
@@ -136,8 +136,8 @@ struct HomeWeatherCard: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("\(period.title) · 天气与穿衣")
                             .font(.system(size: 10, weight: .semibold))
-                            .tracking(1.2)
-                            .foregroundStyle(Tokens.purple)
+                            .tracking(0.8)
+                            .foregroundStyle(Tokens.purpleDeep)
                         Text(loading ? "正在获取天气…" : "天气暂不可用，下拉刷新重试")
                             .font(.system(size: 13))
                             .foregroundStyle(Tokens.sub)

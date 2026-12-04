@@ -659,6 +659,28 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 1. 天气为 Open-Meteo 实时数据，演示模式用样例（中山市 阴 28°）；
 2. 今日情况上报按钮进入日报页，iOS 侧暂无独立的上报表单页（Android 为 `DailyReportActivity`）；
 3. 电量暂无真实值，显示 `--`。
+## 首页细节对齐（第 32 批）
+
+逐项对照 Android `colors.xml`、`fragment_home.xml`、`NativeUi`、`buildMetricCell`，把"看起来像"改成"数值一致"：
+
+| 细节 | Android | iOS 改前 | iOS 现在 |
+|---|---|---|---|
+| 次级文字色 | `care_sub #73758A` | `#6B6C7E` | ✅ `#73758A` |
+| 弱化文字色 | `care_muted #A6A8BA` | 无此 token | ✅ 新增 `muted` |
+| 深紫 | `care_purple_deep #5140C8` | 无此 token | ✅ 新增 `purpleDeep`（电池/眉标/健康分析/链接） |
+| 绿色 | `care_green #2E6B57` | `#2E9E6B` | ✅ `#2E6B57` |
+| 卡片圆角 | `NativeUi.card` 22dp | 18 | ✅ 22 |
+| 主按钮 | 13sp / 46dp / 24dp 圆角 | 17sp / 52 / 14 | ✅ 13 / 46 / Capsule |
+| 指标格 | 背景 `#FBFAFF`、描边 `#EDEAF8`、圆角 18、内边距 12 | 背景 `background`、圆角 14 | ✅ |
+| 指标文字 | 标签 10sp sub、数值 18sp bold、单位 9sp muted、时间 8sp muted | 12 / 22 / 10、无时间 | ✅ |
+| 健康分析 chip | 白底 + `#E6E3F4` 描边、10sp、28dp 高、文字 purple_deep | 紫底无描边、文字 "体质分析" | ✅ 文案与样式都改了 |
+| 天气场景 | 86×76dp | 64×60 | ✅ |
+| 天气分隔线 | `#18000000` | Divider 25% | ✅ 黑色 9% |
+| 天气眉标 | 时段 + " · 天气与穿衣"，purple_deep，字距 0.08em | "· 天气"、purple、1.2 | ✅ |
+| 上报卡 | 标题 13sp bold、芯片 9sp bold 绿底、副标题 10sp、按钮 13sp | 13 semibold / 9 semibold / 14 medium | ✅ |
+| 免责声明 | 9sp muted、行距 3、上边距 18 | 11sp sub | ✅ |
+
+构建与截图：✅ 两段构建绿；[02-home.png](ios-shots/02-home.png)
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
