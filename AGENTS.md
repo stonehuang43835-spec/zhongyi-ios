@@ -48,8 +48,8 @@
   `backend/app/src/service/chat_preanswer_service.py`：安全 → 真实数据 → 本地知识库 → 日期/时间 → LLM。
 - **全局实时上下文（1.5.426 起）**：所有康养问答必须注入今日上报、舌象、最近检查/体检、档案文档、
   每日健康档案、穿戴数据和按问题检索的知识库；不得只凭模型常识回答，也不得说“看不到”已存在的数据。
-- **全局语音播放开关（1.5.427 起）**：所有语音播放页右上角有「语音」开关；60 岁及以上默认开、60 岁以下默认关，
-  手动选择持久化；关闭后 ServerTts/LocalTts/实时 PCM/LiveKit 远端音轨都必须静音。
+- **全局语音播放开关（1.5.428 起）**：所有语音播放页右上角有「语音」开关；60 岁及以上默认开、60 岁以下默认关，
+  手动选择持久化；关闭后 ServerTts/LocalTts/实时 PCM/Qwen Live 音频/LiveKit 远端音轨都必须静音。
 - 本地命中不扣 AI 次数、不调用 LLM；带图片/舌象也必须先过安全闸门，不能漏急症。
 - 文字对话框的 LLM 轮次同样注入 V3 人格 + 今日真实上下文（`/chat/generate` 已在代码里接）。
 - 客户端只能做“本地确定性”补充：Android 天气用 `HomeWeather.voiceSummary`（与首页同源）、日期/时间规则回答；
@@ -112,6 +112,10 @@
   都要带 `--flash_size 32MB` 且地址+长度 < 0x1000000。只改代码时只写 0x200000。
 - 语音/模型优先级（用户 2026-12-04 指定）：**1 小智 token + 人声；2 Qwen；3 腾讯 TTS**。
   Metalio 设备继续用 xiaozhi token（OTA 下发）与我方后端，不接原厂问答。
+- **Metalio 语音延迟/截断（2026-12-04 定位）**：6 秒首音来自串行 ASR→LLM→TTS；说几个字停
+  来自无 AEC 的 VAD 自打断。已加唤醒 fast path（“小安”→不经过 LLM，直接“我在”）、删除每轮垫句、
+  暂关 speaking 期 VAD barge-in、静音 0.7s + 200ms tick。原厂丝滑是实时语音模型 + AEC 的差距，
+  下一步按优先级接 Qwen 实时；详见 `docs/metalio-voice-latency-2026-12-04.md`。
 - **小智 token 链路（2026-12-04 已验证）**：token 只来自我方 OTA，不是固件/原厂预置：
   `POST /api/v1/xiaozhi/ota/ (mac)` → `ensure_device()` 首建/复用 `secrets.token_urlsafe(24)` →
   响应 `websocket.token` → 固件 `ota.cc` 写 NVS `websocket/token` → WS 用该 token 鉴权。
