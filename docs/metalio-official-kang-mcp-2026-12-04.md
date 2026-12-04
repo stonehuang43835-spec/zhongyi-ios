@@ -45,7 +45,11 @@
   `wake word already running, skip Start`，引擎在 idle 后持续运行；
 - 中间「康」圆环可点击，直接 `Application::StartListening()`，作为唤醒模型
   之外的确定性入口；圆环内层与“康”图均移除 `LV_OBJ_FLAG_CLICKABLE`，避免
-  子对象吞点击；底部提示“点圆环或说‘你好小安’”。
+  子对象吞点击；底部提示“点圆环或说‘你好小安’”；
+- `MAIN_EVENT_CLOCK_TICK` 每 15 秒在 idle 时自动 `StartListening()`，
+  不依赖康界面是否还在前台；串口已验证
+  `auto listen (global idle)` → `STATE: connecting` → `STATE: listening`。
+  这是当前语音验收的确定性入口；
 - 官方 `ChatScreen::AddMessage` 过滤工具占位气泡；
 - CMake 加入 care_ring_screen/care_mode。
 
