@@ -46,9 +46,11 @@ IDF_PATH=C:\idf5\esp-idf-v5.5.4
 python C:\idf5\esp-idf-v5.5.4\tools\idf.py -DCMAKE_NINJA_FORCE_RESPONSE_FILE=1 build
 ```
 
-结果：`build/xiaozhi.bin` 8.3MB；官方 ota_0 9MB 可放。构建末尾有
-`ota_1 too small` 警告（ota_1 4MB 是 ESP-Claw 分区，不是本 app），不影响
-ota_0 启动。
+结果：`build/xiaozhi.bin` 8,323,472 字节；`resources.bin` 3,276,965 字节
+（已把 `ic_kang_220` / `ic_logo_56` / `ic_boot_logo_320` 加入官方
+`xingzhi-assets` 并重新生成，app 与 resources 的资源表/checksum 匹配）。
+官方 ota_0 9MB 可放；构建末尾可能仍有 `ota_1 too small` 警告
+（ota_1 4MB 是 ESP-Claw 分区，不是本 app），不影响 ota_0 启动。
 
 烧录（保留原厂 NVS/激活 token）：
 
@@ -60,6 +62,9 @@ python -m esptool --chip esp32p4 -p COM4 -b 921600 write_flash --flash_size 32MB
 
 资源镜像包含灵动 Logo/「康」图；官方 resources 分区在 0xf00000（4MB），
 本镜像 3.1MB，fits。NVS 在 0x3c000，不覆盖。
+
+自动化脚本：`_scratch/flash_official_kang.ps1 -Port COM4`（会检查串口、
+写 app+resources、抓 25 秒启动日志）。
 
 ## 3. 当前阻塞
 
