@@ -36,6 +36,14 @@
   `HomeScreen`，保留官方 xiaozhi 协议/agent/语音；
 - `Application` 增加 `SendCareModeToServer()` 空实现（官方 agent 不消费 A/B/C）；
 - 开机 Logo 改为灵动资源（`ic_boot_logo_320.spng`）；
+- 唤醒词改为 **“你好小安”**：使用 ESP-SR 内置 `wn9_nihaoxiaoan_tts2` 模型
+  （没有 “Hi 小安” 内置模型），打包为新 `srmodels.bin` 写 `0x111000`，
+  启动日志确认 `AfeWakeWord: Model 0: wn9_nihaoxiaoan_tts2`；
+- 官方启动流程会在 idle 后关闭 WakeNet：康界面每 2.5s 调
+  `EnsureVoiceUiActive()` 兜底拉起；`AudioService` 增加 `wake_word_running_`
+  幂等保护，已运行时不重复 `Start`；
+- 中间「康」圆环可点击，直接 `Application::StartListening()`，作为唤醒模型
+  之外的确定性入口；底部提示“点圆环或说‘你好小安’”；
 - 官方 `ChatScreen::AddMessage` 过滤工具占位气泡；
 - CMake 加入 care_ring_screen/care_mode。
 
