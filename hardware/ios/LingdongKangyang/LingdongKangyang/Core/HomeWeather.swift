@@ -78,7 +78,7 @@ struct HomeWeatherCard: View {
             if let weather {
                 HStack(alignment: .top) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("\(period.title) · 天气")
+                        Text("\(period.title) · 天气与穿衣")
                             .font(.system(size: 10, weight: .semibold))
                             .tracking(1.2)
                             .foregroundStyle(Tokens.purple)
@@ -134,7 +134,7 @@ struct HomeWeatherCard: View {
                         .font(.system(size: 26))
                         .foregroundStyle(Tokens.purple.opacity(0.6))
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("\(period.title) · 天气")
+                        Text("\(period.title) · 天气与穿衣")
                             .font(.system(size: 10, weight: .semibold))
                             .tracking(1.2)
                             .foregroundStyle(Tokens.purple)
