@@ -1,5 +1,101 @@
 # 灵动康养云 · 工作区约定（D:\DSH\zhongyi）
 
+## ⚠️ 头等强制规则：穿戴同步与 AI 栏目（2026-12-02 用户指定，P0，最高优先级）
+
+- **所有任何设备/穿戴（IZ18、C16、玉成 YC、其它已接入型号）都必须每 5 分钟同步一次数据到前端**。
+  前端页面/内存缓存（`WearableLatest`、首页、档案页、健康状态页）展示的数据不得超过 5 分钟；
+  不得用 10 分钟缓存把用户挡在旧数据上。
+- **所有设备数据必须每 10 分钟保存一次到本地数据表（`LocalDataDb`）**。
+  前端 5 分钟刷新与数据表 10 分钟落库必须解耦：`HomeFragment.saveHomeSnapshot` 只更新前端快照，
+  数据表写入按 10 分钟窗口节流；`DataPrefetcher.maybePersistEvery10Min` 必须 force 绕过 slot 预取节流，
+  保证每 10 分钟真正执行一次落库（日志 `db snapshot saved`）。
+- **所有 AI 分析的栏目都必须按 2 小时时段、在边界前 1 分钟后台自动预取，到点自动展示最新**：
+  康养准则、AI 今日行动、首页问候、健康概览、健康概览 AI 解读、今日方案（以及后续新增的任何 AI 栏目）。
+  统一入口 `AiSlotPrefetcher` + `AiSlotCache`；页面读取时用 `AiSlotCache.isCurrentSlot` 判断，
+  当前时段已有预取快照就直接展示，**不得再用 10 分钟新鲜度重复触发 AI 分析**。
+- 首页 `guidanceTicker` 每 15 秒检查 2 小时 slot，跨边界自动重新渲染 AI 卡片；健康状态/档案页打开时
+  按时段读取预取快照。
+- 设备选择：`RingDeviceRestore` 按 `last_metric_at` 选账号下最近活跃设备；本地设备超过 30 分钟无新指标、
+  另一台 10 分钟内有新指标时自动切换（黄磊 IZ18/旧 C16 并存场景），切换后立即用新 MAC 同步。
+- **AI 问询必须每轮注入今日真实上下文**：用户主动上报的具体三餐（不是“已记录 N 餐”）、睡眠感受、
+  设备最新心率/血压/血氧/最近睡眠（`build_live_daily_context`）；直连 `/voice/turn*`、`/companion/stream`、
+  `/chat/generate` 和 Agent `chat_servcie` 四条链路都要注入。问“历史心率/趋势图”时客户端必须在问询气泡内渲染真实折线图，
+  不得只回答“看不到/不知道”。
+- 违反上述任何一条视为 **P0**，必须从代码级修复并给出日志/截图证据；不得只在文档里写“已排期”。
+
+## HarmonyOS 后台语音唤醒（1.2.46 起，必读）
+
+- `WakeWordService.ets`：Core Speech Kit 长时识别（online/long）+ `backgroundTaskManager` 持续任务（`AUDIO_RECORDING`）；
+  命中用户自定义唤醒词后暂停监听、`PendingNav.page='realtimeVoice'`、`startAbility` 拉起 EntryAbility，
+  Index `consumePendingNav` 直接 `startRealtimeVoice()`。
+- `module.json5` 必须有 `backgroundModes: ["dataTransfer","audioRecording"]`；`MICROPHONE` 的 `usedScene.when` 用 `always`。
+- 唤醒开关在「定义唤醒词」页（`wake_phrases.enabled`，默认开）；实时语音/按住说话期间 `WakeWordService.pause()`，
+  结束 `resume()`，避免抢麦克风；识别结束/错误自动重启并 8 秒冷却。
+- 1.2.46 已在线发布（HAP `D926BA81…2791`）；**鸿蒙真机未连接（hdc 空），运行时未验证**，不得写成已验证。
+- 鸿蒙仍未补齐：天气穿衣卡、问询内嵌心率折线图、全 AI 栏目 2 小时预取、Android 式 10 分钟 LocalDataDb 落库。
+- 详见 `docs/harmony-wakeword-2026-12-02.md`。
+
+## 所有对话框回答规则（2026-12-03，P0）
+
+- **语音体验（1.5.420 起）**：句子里只要包含“小安”就唤醒，先回应“我在”；数据/天气/日期直接短答且不写对话历史；
+  康养知识库/大模型问答最多播 3 句、先答后问；TTS 全程 barge-in；结束语（退下/本轮结束/不说了/安静）立即停播并只告别一次。
+- **Qwen 优先（1.5.424 起）**：开放式康养语音优先 Qwen Live；只有 Qwen 握手/能力不足才回退腾讯 TTS。
+  数据/天气/日期/记录/结束语仍走确定性后端或腾讯，不让 Qwen 猜数据；Qwen 轮次以 `channel=voice_qwen` 落库。
+- **所有问询入口**（Android `ChatFragment`、Harmony `chatTurn`、iOS `ChatService`、Web `chat.ts`、语音 `/voice/turn*`、实时 `/companion/stream`）必须复用
+  `backend/app/src/service/chat_preanswer_service.py`：安全 → 真实数据 → 本地知识库 → 日期/时间 → LLM。
+- 本地命中不扣 AI 次数、不调用 LLM；带图片/舌象也必须先过安全闸门，不能漏急症。
+- 文字对话框的 LLM 轮次同样注入 V3 人格 + 今日真实上下文（`/chat/generate` 已在代码里接）。
+- 客户端只能做“本地确定性”补充：Android 天气用 `HomeWeather.voiceSummary`（与首页同源）、日期/时间规则回答；
+  不得在客户端另写数据/知识库/用药规则，避免各端口径漂移。
+- 规则全文见 `docs/voice-communication-rules-2026-12-03.md` §4；改任何问询入口必须回归“急症/自伤/用药/心率/睡眠/天气/日期/知识库/开放问答”。
+
+## 会话实时落库与每日汇总（2026-12-03，P0）
+
+- **只记录需要康养对话的轮次**：知识库直答、大模型/Agent、医疗安全、用药咨询、健康兜底进入
+  `conversations`/`messages`；穿戴数据查询、天气、日期/时间、提醒/指令、澄清语**不进入对话框历史**。
+- 本地直答（天气/日期/时间）不得再调用 `/api/v1/voice/record-turn` 或前端记录器；只显示/播报，不写会话。
+- 每日 23:50 `daily_health_archive_task` 遍历 active 成员，把上报/穿戴/问询汇总为
+  `health_events.daily_summary`；即使当天没主动上报也要生成。
+- 每日汇总必须覆盖：吃（三餐/加餐）、运动/活动、睡眠、病情/症状/心情/备注、用药/康养、
+  当天检查（含异常项）、档案文档、健康事件、康养问询、穿戴数据；结构化存 `details.sections`。
+- 查询入口：Android「我的 → 历史健康档案（或 档案 → 查看完整档案）→ 每日健康记录」；Web「健康档案 → 时间线」。
+  接口 `/api/v1/records/members/{id}/timeline?event_type=daily_summary`；今天记录要等 23:50 任务后出现。
+- 改完后端必须同时重建 backend + worker/beat；只重启 backend 不会执行每日任务。
+- 详见 `docs/conversation-persistence-daily-archive-2026-12-03.md`。
+
+## 语音唤醒锁定（Android 1.5.385 起，必读）
+
+- **语音“结束/退下/停止”只能结束本轮会话，绝不允许 `setEnabled(false)`/`stopSelf` 关闭常驻唤醒**；
+  关闭唤醒只允许通知栏/设置页明确操作，否则用户随口一句“结束”后再也喊不应。
+- `WakeWordService.applyWakeLockPolicy()` 策略版本 2：升级后一次性清除旧版语音停止留下的 `user_stopped`；
+  `ensureStarted`/`resumeIfEnabled`/BootReceiver/WakeRestartReceiver 都先应用策略。
+- 常驻唤醒 ASR 必须主动刷新 token：`CloudVoice.transcribe` 请求前检查 JWT exp（提前 2 分钟），
+  401/403 刷新后重试一次；不能拿旧 token 一直空转。
+- 唤醒 ASR 超时：等待 12s、connect 6s、read 10s；单片失败继续，不得停止服务。
+- 1.5.385/419 已发布（APK SHA `C30C6251…FFEE`）；**真机 adb 未识别（USB 调试未开/未授权），运行时未验证**，
+  语音门禁未执行；详见 `docs/android-wake-lock-2026-12-02.md`。
+
+## Metalio Claw4 小智固件（2026-12-04 起，必读）
+
+- 工程在 `_scratch/MetalioClaw4`（CloudZao/MetalioClaw4 主线，ESP32-P4，720×720，COM4 真机 MAC `80:f1:b2:d2:ec:a7`）；
+  OTA/WS 已指向 `tend.ldityun.com` 生产网关。
+- 构建环境：`IDF_PATH=C:\idf5\esp-idf-v5.5.4`、`IDF_TOOLS_PATH=C:\Espressif`、`ESP_IDF_VERSION=5.5`；
+  `ninja.exe` 在 `C:\Espressif\python_env\idf5.5_py3.12_env\Scripts`，`cmake` 在 `C:\Espressif\tools\cmake\3.30.2\bin`，
+  `riscv32-esp-elf-gcc` 在 `C:\Espressif\tools\riscv32-esp-elf\esp-14.2.0_20260121\riscv32-esp-elf\bin`；PATH 里默认都没有。
+- 构建 `python C:\idf5\esp-idf-v5.5.4\tools\idf.py -DCMAKE_NINJA_FORCE_RESPONSE_FILE=1 build`；只写 app 分区
+  `python -m esptool --chip esp32p4 -p COM4 -b 921600 write_flash 0x200000 build/xiaozhi.bin`（约 8.3MB/45s）。
+- `idf.py monitor` 在 GBK 控制台会 UnicodeEncodeError；抓日志用 `_scratch/claw4_capture.py`（DTR/RTS 不拉高，带重连）。
+- **切 LVGL 必须 `esp_lv_adapter_lock`**：`LVAdapterDisplay::Lock()` 是空实现，`DisplayLockGuard` 不互斥；
+  从主事件循环直接 `lv_screen_load` 会卡死 + task_wdt（已修 `application.cc`）。
+- 设备绑定页 `DeviceBindingScreen` 已实现：开机未绑定引导、系统信息入口、6 位配对码键盘、已绑定家庭/模式/成员；
+  详见 `docs/metalio-device-binding-2026-12-04.md`。
+- Android 端「生成配对码」页已完成并本地 adb 安装验证（`我的 → 设备与数据同步 → 小智语音设备`，
+  `XiaozhiBindActivity`，9 语言 i18n）；尚未用该码在设备键盘上做联合绑定验收。**仅本地安装，未发布。**
+- 家庭语音成员选择后端代码已完成（`zhongyi-agentic/backend/app/src/service/xiaozhi_member.py` + `xiaozhi_gateway.py`：
+  “我是黄磊/换成妈妈”解析、成员落库、统一 `chat_preanswer_service` 安全/数据前置、今日上下文注入），
+  `backend/tests/test_xiaozhi_member.py` 19/19 通过；**尚未部署**（缺 `DEPLOY_PASS`），真机验收待部署后做。声纹未开始。
+- 真机当前绑定在测试账号 demo 的「我的家庭」（联调遗留），再次绑定会覆盖；设备端无解绑接口。
+
 ## 项目结构
 
 - `hardware/android/`：原生 Android App（`com.lingdong.kangyang.voice`，Java + 少量 Kotlin，Gradle 工程）。
@@ -226,6 +322,12 @@ D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
 
 ## 发布与部署工具（1.5.174 起）
 
+- **部署 `service/chat_servcie.py` 时必须同时确认生产存在 `utils/chat_display.py`**（2026-12-02 事故：
+  只传 chat_servcie 导致 `ModuleNotFoundError: app.src.utils.chat_display`，backend 崩溃、plans 502；
+  补传该文件重建后恢复）。部署前先 `docker exec zhongyi-backend test -f /app/app/src/utils/chat_display.py`。
+- **发布门禁 TTS 503 先查 token 是否过期**：`release_gate_voice.py` 用设备 `voice_robot_session.xml` 的 token；
+  模拟器旧 token 过期时 TTS 返回 503（“服务暂时不可用”），不要误判为生产 TTS 故障。无有效登录态不能伪造 PASS；
+  用户明确要求先上线时，记录“语音门禁未过 + 用户手机升级后实测语音”。
 - Android/Harmony 在线发布：`_scratch/publish_next.py`（自动读 build.gradle 版本；复制 APK/HAP；更新 `zhongyi-agentic/updates/app-version.json`；
   changelog 读 `_scratch/changelog_current.txt`；`--execute` 上传，顺序 APK→native 别名→HAP→清单最后，远端 sha256 核对）。
 - 后端修复部署：`_scratch/deploy_backend_fix.py --files <相对 backend/app/src 路径…>`（自动备份到 `/opt/zhongyi-agentic/backend/_backup_*`、
@@ -246,6 +348,19 @@ D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
 - 客户端展示：Android RecordsCenterActivity.addCohortFields（11 语言标签 cohort_strings.xml）；Harmony riskDetailCard（10 语言 key c_cohort_*）；Web CheckupsPanel（10 语言 chk.cohort*）。字段缺失整段隐藏（向后兼容）。
 - 文案边界：只做趋势科普与控制建议，不做诊断/用药指令；文本不得出现未定义具体百分比（回归断言覆盖）。
 - 回归：_scratch/backend_fix/test_backend_fixes.py 67/67（时间相关用例已冻结时钟）；_scratch/cohort/report.md 18/18；三端 UI 由 cross-tester 真测。
+
+
+## 语音功能发布强制门禁（2026-12-02 起，严禁绕过）
+
+- 每次 Android 发布前必须运行 `_scratch/release_gate_voice.py` 并看到 **VOICE_GATE PASS**；该脚本会检查：
+  - `WakeWordService` 是前台 microphone 服务、`wake_keepalive enabled=true/user_stopped=false`、RECORD_AUDIO appops=allow；
+  - 生产 `/voice/tts` 能合成“你好小安”；
+  - 生产 `/voice/transcribe` 能识别这段 TTS 音频（证明腾讯 ASR/凭证/链路正常）；
+  - 静音 WAV 必须返回 200 空文本，不能是 503（静音误报会打断唤醒）；
+  - debug 注入“你好小安”文本后 `containsWake→handleWakeCommand` 命中。
+- `_scratch/publish_next.py --execute` 会校验 `_scratch/voice_gate_pass.json`：必须 passed、appVersion 与待发布版本一致、2 小时内；否则拒绝上传 APK/清单。
+- 2026-12-02 事故根因：WakeWordService 进程/麦克风正常，但腾讯 ASR 对 2 秒切片返回“未识别到语音内容”，后端把空结果转成 503，客户端按空文本继续听；唤醒完全依赖云端 ASR，因此进程常驻也唤不醒。静音空文本已改为 200，唤醒麦克风改 MIC/3 秒窗口，并加本门禁。
+- 真机门禁只证明服务/ASR/TTS/唤醒处理器链路；发布前仍需用户用真人声做一次“你好小安”验收，不能把注入测试写成真人声学通过。
 
 ## 发布强制门禁（2026-11-28 起，严禁绕过）
 
@@ -313,6 +428,15 @@ D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
   `WWY0222A10002808 device product:CET-AL00 model:CET_AL00 device:HWCET`（所有 adb 命令都要在该进程中带此环境变量）。
 - 手机端仍需开启「USB 调试」（开发者选项）、USB 连接方式选「传输文件」；连上后首次需在手机允许 USB 调试。
 - 实测记录：真机换机恢复/解绑/重绑全流程 `_scratch/real_device/evidence_20261130_0941/`。
+
+## CoolWear K6 手环 SDK（1.5.413 起，验证阶段）
+
+- 来源：`玉成SDK/Android&iOS_SDK20260910.zip`；Android AAR `app/libs/coolwear_bluesdk-release.aar`（SHA256 `AD482D5D…0F5F`），
+  在 `LingdongApp` 初始化；入口「我的 → CoolWear K6 手环」→ `K6BandActivity`。
+- 当前只做扫描/连接/实时数据验证，**不写健康档案/后端**；不得把未验证指标写进 `daily_reports`/`health_events`/`LocalDataDb`。
+- SDK AAR 哈希由 `app/build.gradle` 的 `verifyK6Sdk` 锁定；替换必须更新哈希与本记录。
+- iOS framework 暂存 `hardware/ios/LingdongKangyang/Vendor/CoolWear/`，未接 Xcode/未验证。
+- 详见 `docs/coolwear-k6-band-sdk-2026-12-03.md`。
 
 ## 穿戴设备多型号（IZ18 / C16）与账号绑定（2026-11-30 真机更新）
 
@@ -423,6 +547,42 @@ D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
 - 后端 `sedentary_reminder.INACTIVE_THRESHOLD_MIN` 已改 60（未部署）；旧服务端返回 should_remind=false 时客户端仍按本地60min提醒。
 - 手环未佩戴/未同步时步数不增量，可能漏判；久坐"无步数"不区分站着/坐着，但都适合起身活动。
 - 测试：debug-only intent extra `debug_sedentary_minutes=70` 可模拟；验收看通知 id 7201 与 TTS 引擎连接日志。
+
+### 久坐提醒前强制刷新与戒指步数（1.5.382 起，必读）
+
+- 用户反馈黄磊中途走动了仍提示"120 分钟没动"。根因有两个：只有 bandMode（C16）在
+  `RingReader.finish` 里 `saveDayTotals`，IZ18 戒指与玉成 YC 的步数变化不写 day totals →
+  `SedentaryReminder.onWearableDaySteps` 不触发；且提醒判定只读本地 `last_movement`，提醒前不刷新设备。
+- 修复：`RingReader.finish` 对所有设备 `steps>=0` 保存 day totals（戒指 kcal/distance 未知存 -1）；
+  `YuchengRingReader.parseSport` 按本地日期累计今日运动步数写 day totals；两者都会触发久坐活动信号。
+- `SedentaryReminder` 新增 pending 状态机：达到 60 分钟阈值先 `RingAutoSync.syncNow`（force），
+  等 90s（同步中可到 180s）；步数增量 ≥10（手机 ≥5）或 last_movement 更新 → 取消提醒并重置计时；
+  确实无变化才发通知+语音。`onMovement`/debugSetLastMovement 清 pending。
+- 阈值：`onWearableDaySteps` 增加 ≥10 步才算起身（避免设备微动清零计时）；手机 ≥5 步。
+- 验证：模拟器 debug `debug_sedentary_minutes=70` 日志 `pre-refresh: request device sync ... wearable=-1`
+  → 118903ms 无变化 → 提醒；把 `ring_device` day_steps 100→150 后重启 → `movement detected, reminder cancelled`。
+
+## 首页天气与穿衣卡（1.5.382 起，必读）
+
+- **1.5.389 起按时段动态化**：`WeatherSceneView` 画动态太阳/月亮/云/雨/雪/雾；
+  时段 05–08 清晨/09–11 上午/12–13 午间/14–17 午后/18–20 傍晚/21–04 夜间，各自渐变与文字色；
+  `HomeWeather.refreshPeriod` 由首页 15s ticker 调用，跨时段自动重绘；时段文案已补 9 语言。
+- **TTS 为腾讯云，不是 MOSS**：生产 `VOICE_TTS_PROVIDER=tencent`；1.5.389 起默认 `101002` 亲切女声、
+  `TENCENT_TTS_SPEED=0.95`、`VOICE_TTS_CHUNK_MODE=sentence`（原 101001/0.75/clause 偏慢偏硬）。
+- 位置：首页问候头与 AI 康养 hero 之间（`fragment_home.xml` `cardHomeWeather`），即「康养准则」之前。
+- 数据源（无需 API Key）：城市=IP 定位 pconline（GBK）→ 档案 `profile.basic_info.city` → 本地缓存；
+  天气=Open-Meteo forecast（当前/体感/湿度/风/降水/今日最高最低）；空气=Open-Meteo air-quality（可选，4s 超时）。
+- 城市 geocode：先去掉「市/地区」后缀再查，并按 population 取最大；**不要**直接查"中山市"（会命中湛江同名村庄，
+  实测 21.31,110.57 错误坐标）。正确中山为 22.52,113.38。
+- 刷新：每天 **06:00** 后第一次打开/后台巡检刷新（`HomeWeather.refreshIfDue` + `HealthMonitorService.tick`）；
+  其余时间用缓存；失败保留旧缓存，10 分钟后重试；首页 onResume/5 分钟轮询只重渲染。
+- 穿衣建议 `WeatherAdvice`：按体感分档 + 雨雪/大风/温差/AQI 最多补一条；个性化按高血压（含高温变体）/心脏/
+  呼吸/关节/糖尿病/阳虚/阴虚/年龄；无档案不编造个人提示。
+- 文案全部走 `UiTranslator`，已补 `ui_consent_i18n.json` 9 语言 42 键；新增天气/穿衣文案必须继续补 9 语言。
+- 验证：模拟器 1.5.382 首页显示「中山市 阴 28° / 体感 31°C · 最高 29° / 最低 19° · 空气 轻度污染」+ 穿衣建议；
+  把缓存 at 改成昨天 05:00 后打开首页，日志 `HomeWeather: weather updated` 证明 6 点后自动刷新。
+  截图 `_scratch/home_clean.png`。模拟器 system process 偶发 ANR 属模拟器问题，非 App 崩溃。
+
 
 ## 首页问候与「今日陪伴」（2026-11-30 起）
 
