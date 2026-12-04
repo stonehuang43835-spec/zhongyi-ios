@@ -39,12 +39,17 @@
 
 - **语音体验（1.5.420 起）**：句子里只要包含“小安”就唤醒，先回应“我在”；数据/天气/日期直接短答且不写对话历史；
   康养知识库/大模型问答最多播 3 句、先答后问；TTS 全程 barge-in；结束语（退下/本轮结束/不说了/安静）立即停播并只告别一次。
+- **垫句/等待提示（2026-12-04 用户指定）**：唤醒时只说一次“我在”，**不得每轮重复“我在听/我在”**；
+  需要知识库或大模型时统一“我先思考下，请稍等”，只说一次；不再使用“嗯，我在听”
+  “我正在咨询AI康养师/大师”。后端 `xiaozhi_gateway.py` 已移除每轮垫句，Android `ve_thinking*` 11 语言已同步。
 - **Qwen 优先（1.5.424 起）**：开放式康养语音优先 Qwen Live；只有 Qwen 握手/能力不足才回退腾讯 TTS。
   数据/天气/日期/记录/结束语仍走确定性后端或腾讯，不让 Qwen 猜数据；Qwen 轮次以 `channel=voice_qwen` 落库。
 - **所有问询入口**（Android `ChatFragment`、Harmony `chatTurn`、iOS `ChatService`、Web `chat.ts`、语音 `/voice/turn*`、实时 `/companion/stream`）必须复用
   `backend/app/src/service/chat_preanswer_service.py`：安全 → 真实数据 → 本地知识库 → 日期/时间 → LLM。
 - **全局实时上下文（1.5.426 起）**：所有康养问答必须注入今日上报、舌象、最近检查/体检、档案文档、
   每日健康档案、穿戴数据和按问题检索的知识库；不得只凭模型常识回答，也不得说“看不到”已存在的数据。
+- **全局语音播放开关（1.5.427 起）**：所有语音播放页右上角有「语音」开关；60 岁及以上默认开、60 岁以下默认关，
+  手动选择持久化；关闭后 ServerTts/LocalTts/实时 PCM/LiveKit 远端音轨都必须静音。
 - 本地命中不扣 AI 次数、不调用 LLM；带图片/舌象也必须先过安全闸门，不能漏急症。
 - 文字对话框的 LLM 轮次同样注入 V3 人格 + 今日真实上下文（`/chat/generate` 已在代码里接）。
 - 客户端只能做“本地确定性”补充：Android 天气用 `HomeWeather.voiceSummary`（与首页同源）、日期/时间规则回答；
@@ -107,6 +112,11 @@
   都要带 `--flash_size 32MB` 且地址+长度 < 0x1000000。只改代码时只写 0x200000。
 - 语音/模型优先级（用户 2026-12-04 指定）：**1 小智 token + 人声；2 Qwen；3 腾讯 TTS**。
   Metalio 设备继续用 xiaozhi token（OTA 下发）与我方后端，不接原厂问答。
+- **小智 token 链路（2026-12-04 已验证）**：token 只来自我方 OTA，不是固件/原厂预置：
+  `POST /api/v1/xiaozhi/ota/ (mac)` → `ensure_device()` 首建/复用 `secrets.token_urlsafe(24)` →
+  响应 `websocket.token` → 固件 `ota.cc` 写 NVS `websocket/token` → WS 用该 token 鉴权。
+  实测 OTA token == 设备 NVS token == WS 会话设备；复现脚本 `_scratch/verify_xiaozhi_token.py`（打印 PASS）。
+  详见 `docs/xiaozhi-token-flow-2026-12-04.md`。
 - 真机当前绑定在测试账号 demo 的「我的家庭」（`0d3f8138…`，成员王小明 `2f0698bd…`，family 模式，2026-12-04 端到端绑定验证）；
   该家庭还有 32 个 `空历史成员-*` 测试数据，语音反问只列前 3 个名字；再次绑定会覆盖，设备端无解绑接口。
 

@@ -5303,3 +5303,28 @@ ecords/cache.ts（localStorage 最近数据缓存）；RecordsHome/MemberDossier
   `_scratch/xiaozhi_bind_screen.png`（中文）、`_scratch/xiaozhi_bind_en.png`（英文）。
 - **仅本地 `adb install -r`，未发布**；尚未用该码在 Metalio 设备键盘完成联合绑定。
 - 版本 1.5.426 / versionCode 460（线上仍是 1.5.425/459）。
+
+## Round 463（2026-12-04 对话框全局上下文/舌象直答/标题排版/睡眠时间修复，1.5.426）
+
+- 所有文字/语音问询统一注入今日上报、舌象、最近检查/体检、档案文档、每日健康档案、穿戴数据和知识库检索。
+- “今天的舌象咋样”直接读舌象记录（local_tongue），不再回答“没记录”；测试账号实测通过。
+- 首页健康数据标题长辈模式强制横排，电量/更新时间移到下一行，模拟器 uiautomator 实测横向。
+- 0.4h 午睡按本地时间识别为今日午睡，不再被晚间提醒写成“昨夜仅睡 0.4 小时”。
+- 发布 Android 1.5.426/460（90,507,553 字节，SHA256 77EA76E61C0F6D5DFCA1FA888D54767FDF8BFE32C212534D3E760AA6FA56BABB）；HarmonyOS 保持 1.2.46。
+- 详细：docs/dialog-global-context-2026-12-04.md。
+
+
+## Round 464（2026-12-04 语音垫句与等待提示统一）
+- 移除每轮重复的「嗯，我在听/我在」垫句；只有真正唤醒时回应一次「我在」（xiaozhi_gateway.py）。
+- AI 等待提示：Android e_thinking / e_thinking_master 11 语言统一为「我先思考下，请稍等」语义，
+  不再说「我正在咨询 AI 康养师/大师」；只在需要等待 AI 时提示一次。
+- 后端已重建镜像；Android 仅本地构建/安装，未发布。
+
+## Round 464（2026-12-04 全局语音播放开关，1.5.427）
+
+- 所有语音播放页右上角新增「语音」开关；60 岁及以上默认开，60 岁以下默认关，手动选择持久化。
+- 覆盖问询、全屏语音、云端语音、实时语音、LiveKit、今日方案、档案概览、精简读要、语音机器人。
+- 关闭后 ServerTts/LocalTts/唤醒播报/实时 PCM/LiveKit 远端音轨统一静音。
+- 模拟器实测 age=65 默认 checked=true，手动关闭写入 enabled=false 并保持；黄磊 51 岁默认关。
+- 发布 Android 1.5.427/461（89,492,877 字节，SHA256 41C21FDA82EB47F6AD884974D1BD1DC67DA2B59C4A8CDAE9290BB680443DCCE2）；HarmonyOS 保持 1.2.46。
+- 详细：docs/voice-playback-toggle-2026-12-04.md。

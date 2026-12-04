@@ -14,7 +14,7 @@
 | LLM | 复用 V3 康养师提示词（`voice_prompt_v3`）+ APIYI `deepseek-v4-flash` 直连 |
 | TTS | 复用腾讯云流式 TTS（PCM 16k）→ libopus 编码 60ms 帧 |
 | 打断 | 设备 `listen state=detect` → 取消回答并立即停发音频（实测停后 0 字节） |
-| 首音垫句 | 默认先播“嗯，我在听。”（`XIAOZHI_FILLER=0` 关闭），实测首音 **1002ms** |
+| 首音垫句 | 无每轮垫句（避免重复“我在听”）；真正唤醒时只回应一次“我在”，随后直接正式回答 |
 | 流量 | `xiaozhi_traffic` 表按设备/天累计；`GET /xiaozhi/usage/{device_id}` |
 | 设备鉴权 | `xiaozhi_devices` 表：OTA 首次登记设备 → 下发独立 token；WS 按 token 查设备，可绑定 `member_id`；旧全局 token 仅联调兼容 |
 | 管理页 | PC 管理端「小智设备」`/admin/xiaozhi`：设备列表、本月流量百分比、绑定成员、重置 token、复制 OTA 地址（截图 `_scratch/admin_xiaozhi.png`） |
@@ -87,7 +87,7 @@
 | LLM | V3 口吻：“最近睡不好，白天确实没精神，挺难受的。您一般是躺下睡不着，还是半夜总醒？” |
 | TTS | Opus 音频下发，文字无 `[[p=]]` 标记 |
 | 打断 | `detect` 后 `audio_after_detect = 0` |
-| 首音 | 垫句“嗯，我在听”后 **551ms**（另一次 1002ms），随后 V3 正式回答 |
+| 首音 | 不再垫“我在听”；直接等 LLM 首 token，实测首音仍受 LLM/TTS 首包约束 |
 | 流量 | 单轮约 46–69KB（含 partial 文本与垫句）；300MB ≈ 20–27 小时/月；95.4% 配额实测 `blocked=true` |
 | 语音记录 | “记一下血压 130/80” → 语音“记下了，血压 130/80 mmHg”，DB 落 `blood_pressure/130-80/source=voice`；7 条解析用例全过（含“我最近血压 130/80”不触发） |
 | 公网链路 | 容器内走 `https://…/api/v1/xiaozhi/ota/` 拿 token → 公网 `wss://…/api/v1/xiaozhi/v1/` 完整对话：`first_audio_ms=1088` |
