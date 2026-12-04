@@ -5,14 +5,20 @@ enum Tokens {
     static let background = Color(hex: 0xF6F5FD)
     static let card = Color.white
     static let ink = Color(hex: 0x20212F)
-    static let sub = Color(hex: 0x6B6C7E)
+    static let sub = Color(hex: 0x73758A)
+    static let muted = Color(hex: 0xA6A8BA)
     static let purple = Color(hex: 0x6C5CE7)
+    static let purpleDeep = Color(hex: 0x5140C8)
     static let purpleSoft = Color(hex: 0xDCD5FF)
+    static let lavender = Color(hex: 0xEEECFF)
     static let hermes = Color(hex: 0xF37021)
     static let border = Color(hex: 0xE9E7F5)
-    static let green = Color(hex: 0x2E9E6B)
+    static let chipBorder = Color(hex: 0xE6E3F4)
+    static let tileFill = Color(hex: 0xFBFAFF)
+    static let tileBorder = Color(hex: 0xEDEAF8)
+    static let green = Color(hex: 0x2E6B57)
 
-    static let radius: CGFloat = 18
+    static let radius: CGFloat = 22
     static let padding: CGFloat = 16
 }
 
@@ -56,12 +62,12 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 17, weight: .semibold))
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-                .frame(height: 52)
+                .frame(minHeight: 46)
                 .background(enabled ? Tokens.purple : Tokens.purple.opacity(0.4))
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .clipShape(Capsule())
         }
         .disabled(!enabled)
     }

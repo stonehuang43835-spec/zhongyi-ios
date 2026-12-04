@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 首页天气数据：对照 Android `HomeWeather`（Open-Meteo，城市来自档案，失败保留旧缓存）。
 struct WeatherInfo {
@@ -92,7 +92,7 @@ struct HomeWeatherCard: View {
                         }
                         Text("体感 \(weather.apparent)°C · 最高 \(weather.high)° / 最低 \(weather.low)° · 空气 \(weather.aqiText)")
                             .font(.system(size: 10))
-                            .foregroundStyle(Tokens.sub)
+                            .foregroundStyle(Tokens.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     Spacer(minLength: 12)
@@ -103,7 +103,7 @@ struct HomeWeatherCard: View {
                         Image(systemName: period.icon)
                             .font(.system(size: 30))
                             .foregroundStyle(Tokens.purple.opacity(0.65))
-                            .frame(width: 64, height: 60)
+                            .frame(width: 86, height: 76)
                     }
                 }
                 Text(weather.rhythm)
@@ -111,7 +111,7 @@ struct HomeWeatherCard: View {
                     .foregroundStyle(Tokens.sub)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 8)
-                Divider().opacity(0.25).padding(.top, 10)
+                Rectangle().fill(Color.black.opacity(0.09)).frame(height: 1).padding(.top, 10)
                 Text(weather.dress)
                     .font(.system(size: 13))
                     .foregroundStyle(Tokens.ink)
@@ -120,13 +120,13 @@ struct HomeWeatherCard: View {
                 if !weather.personal.isEmpty {
                     Text(weather.personal)
                         .font(.system(size: 11))
-                        .foregroundStyle(Tokens.purple)
+                        .foregroundStyle(Tokens.purpleDeep)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 4)
                 }
                 Text(weather.updatedText)
                     .font(.system(size: 9))
-                    .foregroundStyle(Tokens.sub)
+                    .foregroundStyle(Tokens.muted)
                     .padding(.top, 6)
             } else {
                 HStack(spacing: 12) {
