@@ -134,6 +134,6 @@ Set-Location _scratch\MetalioClaw4
 ## 8. 下一步
 
 1. Android / HarmonyOS App 接入 `device-bind-code`：选家庭、成员、`single|family` → 显示 6 位配对码（Android 已完成）；
-2. 家庭语音成员选择：后端代码已完成（`xiaozhi_member.py` + `xiaozhi_gateway.py`，19 条单测），**待部署 + 真机验收**，见 `docs/xiaozhi-metalio-claw4-gateway.md` §4.1；
-3. 声纹注册/验证：腾讯云 VPR（优先，已有腾讯云账号）或 WeSpeaker/ECAPA 本地 CPU；
+2. 家庭语音成员选择：已部署生产并用模拟设备 WS 验证（19/19 单测 + 生产 ASR/TTS），真人对设备说话待人工验收，见 `docs/xiaozhi-metalio-claw4-gateway.md` §4.1；
+3. 声纹注册/验证：用户 2026-12-04 决定**暂不做**（以后按腾讯云 VPR 或 WeSpeaker/ECAPA 方案评估）；
 4. 二维码、解绑、绑定状态推送。

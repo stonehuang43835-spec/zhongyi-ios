@@ -91,9 +91,12 @@
   详见 `docs/metalio-device-binding-2026-12-04.md`。
 - Android 端「生成配对码」页已完成并本地 adb 安装验证（`我的 → 设备与数据同步 → 小智语音设备`，
   `XiaozhiBindActivity`，9 语言 i18n）；尚未用该码在设备键盘上做联合绑定验收。**仅本地安装，未发布。**
-- 家庭语音成员选择后端代码已完成（`zhongyi-agentic/backend/app/src/service/xiaozhi_member.py` + `xiaozhi_gateway.py`：
-  “我是黄磊/换成妈妈”解析、成员落库、统一 `chat_preanswer_service` 安全/数据前置、今日上下文注入），
-  `backend/tests/test_xiaozhi_member.py` 19/19 通过；**尚未部署**（缺 `DEPLOY_PASS`），真机验收待部署后做。声纹未开始。
+- 家庭语音成员选择后端已完成并**部署生产**（2026-12-04，`xiaozhi_member.py` + `xiaozhi_gateway.py`）：
+  “我是李芳/换成妈妈”解析、成员写回 `xiaozhi_devices.member_id` + `device_bindings.default_member_id`、
+  统一 `chat_preanswer_service` 安全/数据前置、今日上下文注入；19/19 单测通过。
+  生产已用设备 token 模拟完整 WS 验证（ASR `我是李芳` → TTS `好，现在按李芳来说。`、`preanswer type=data_local`、切回王小明）；
+  **真人对着 Metalio 设备说话尚未验证**（PC 扬声器播放未能可靠触发，设备现场会拾取环境人声），需人工对设备说一次。
+  声纹识别按用户 2026-12-04 决定**暂不做**。
 - 真机当前绑定在测试账号 demo 的「我的家庭」（`0d3f8138…`，成员王小明 `2f0698bd…`，family 模式，2026-12-04 端到端绑定验证）；
   该家庭还有 32 个 `空历史成员-*` 测试数据，语音反问只列前 3 个名字；再次绑定会覆盖，设备端无解绑接口。
 

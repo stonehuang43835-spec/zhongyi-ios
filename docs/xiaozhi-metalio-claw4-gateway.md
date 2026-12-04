@@ -94,7 +94,7 @@
 | 重启不丢 | 重启 backend 后同一设备 OTA token 不变（`same_token_after_restart=True`） |
 | 管理接口 | 列表/绑定成员/重置 token 均 200，重置后 OTA 立即返回新 token |
 
-## 4.1 家庭语音成员选择（2026-12-04，代码完成，待部署）
+## 4.1 家庭语音成员选择（2026-12-04，已部署验证）
 
 设备绑定为 `family` 模式时，一次语音会话内可以直接说：
 
@@ -118,14 +118,30 @@
 - 未绑定设备没有档案，仍执行安全闸门；具体指标问题会返回“暂时没有记录”，不编造；
 - 所有回答复用 `chat_preanswer_service.preanswer`（急症/自伤/用药安全、真实数据、知识库、日期/时间），这正是 2026-12-03 P0 规则要求的统一入口。
 
-**部署状态：未部署。** 需要 `DEPLOY_PASS` 用 `_scratch/deploy_backend_fix.py --files app/src/service/xiaozhi_member.py app/src/service/xiaozhi_gateway.py` 重建 backend；无数据库迁移。部署后真机验收：
+**部署状态：已部署（2026-12-04 09:0x）。** `deploy_backend_fix.py` 上传 2 个文件并重建 backend，备份目录
+`/opt/zhongyi-agentic/backend/_backup_20261204-085351`；容器 healthy，plans/manifest 200；无数据库迁移。
+
+部署后验证（生产）：
+
+| 项 | 证据 |
+|---|---|
+| 设备会话加载绑定上下文 | `[xiaozhi] session device=80:f1:b2:d2:ec:a7 member=2f0698bd… family=我的家庭 mode=family members=35` |
+| 语音切换成员 | 用设备 token/device_id 模拟设备走完整 WS（hello → 31 帧 Opus → listen stop）：ASR `我是李芳。` → TTS `好，现在按李芳来说。`；`member switch … member=李芳` |
+| 切换持久化 | `xiaozhi_devices.member_id` 与 `device_bindings.default_member_id` 都变为 `320ffadd…（李芳）`；下一会话 `session … member=320ffadd…` |
+| 统一前置回答 | 李芳下问“我最新血压多少” → `preanswer … type=data_local member=320ffadd…` → TTS `没有查到血压记录。`（不编造） |
+| 反向切换 | “我是王小明” → `member switch … member=王小明`，持久化回 `2f0698bd…`（恢复原状态） |
+
+验证脚本在 `_scratch/run_ws_member_test.py` + `_scratch/ws_member_test.py`（容器内运行，音频由 Windows TTS 生成 16k WAV）。
+**真人对着 Metalio 设备说话尚未验证**：设备在现场会拾取环境人声（串口可见 `Application: >>` 转写），本轮 PC 扬声器播放未能可靠触发；需人工对设备说“我是李芳”再核对绑定页当前成员。
+
+人工对设备验收（待做，结果同样会写日志/文档）：
 
 1. 设备绑定为 `family` 模式（≥2 个成员）；
-2. 对设备说“我是黄磊”，应听到“好，现在按黄磊来说。”；
-3. 紧接着问“我最新血压多少”，回答只能引用黄磊的数据；
-4. 「系统信息 → 设备绑定」刷新，当前成员应为黄磊。
+2. 对设备说“我是李芳”，应听到“好，现在按李芳来说。”；
+3. 紧接着问“我最新血压多少”，回答只能引用李芳的数据；
+4. 「系统信息 → 设备绑定」刷新，当前成员应为李芳。
 
-声纹识别（按人自动识别，不再口头报名）尚未接入，等确定腾讯云 VPR 或 WeSpeaker 后再做；在接入前，先说话报名 + 设备显示当前成员是可验收的最小闭环。
+声纹识别按用户 2026-12-04 决定**暂不做**；当前“口头报名 + 持久化 + 设备显示当前成员”即为可验收闭环，以后要加再按腾讯云 VPR / WeSpeaker 方案评估。
 
 ## 5. 已知限制（下一轮）
 
