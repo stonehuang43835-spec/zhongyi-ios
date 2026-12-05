@@ -1,4 +1,4 @@
-# iOS 签名 + 上传 TestFlight（手动签名，CI 内创建分发证书与 App Store 描述文件）
+﻿# iOS 签名 + 上传 TestFlight（手动签名，CI 内创建分发证书与 App Store 描述文件）
 #
 # 需要仓库 Secrets：
 #   APPSTORE_KEY_ID / APPSTORE_ISSUER_ID / APPSTORE_PRIVATE_KEY_B64 / APPLE_TEAM_ID
@@ -36,9 +36,9 @@ jobs:
           printf '%s' "${{ secrets.APPSTORE_PRIVATE_KEY_B64 }}" | base64 --decode > "$KEY"
           chmod 600 "$KEY"
           echo "KEY_PATH=$KEY" >> "$GITHUB_ENV"
-          export ASC_KEY_PATH="$KEY" ASC_KEY_ID="$KEY_ID" ASC_ISSUER_ID="$ISSUER_ID" ASC_BUNDLE_ID="$BUNDLE_ID"
-          python3 -m pip install --quiet cryptography
-          echo "ASC_ENV_OK=1" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/ascvenv"
+          "$RUNNER_TEMP/ascvenv/bin/pip" install --quiet --upgrade pip cryptography
+          echo "ASC_PY=$RUNNER_TEMP/ascvenv/bin/python" >> "$GITHUB_ENV"
 
       # ---- 手动签名材料：自建分发证书 + App Store 描述文件 ----
       - name: Create distribution certificate and profile
@@ -49,7 +49,7 @@ jobs:
           openssl req -new -newkey rsa:2048 -nodes \
             -keyout dist.key -out dist.csr \
             -subj "/CN=Lingdong CI Distribution/O=Lingdong/C=CN" >/dev/null 2>&1
-          python3 "$GITHUB_WORKSPACE/tools/asc_signing.py" cert dist.csr cert.cer cert.id
+          "$ASC_PY" "$GITHUB_WORKSPACE/tools/asc_signing.py" cert dist.csr cert.cer cert.id
           CERT_ID=$(cat cert.id)
           openssl x509 -inform DER -in cert.cer -out cert.pem
           openssl pkcs12 -export -inkey dist.key -in cert.pem -out dist.p12 -passout pass:ci
@@ -60,7 +60,7 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k ci build.keychain >/dev/null
           security list-keychains -d user -s build.keychain login.keychain
           security find-identity -v -p codesigning build.keychain
-          python3 "$GITHUB_WORKSPACE/tools/asc_signing.py" profile "$CERT_ID" profile.mobileprovision profile.name
+          "$ASC_PY" "$GITHUB_WORKSPACE/tools/asc_signing.py" profile "$CERT_ID" profile.mobileprovision profile.name
           PROFILE_NAME=$(cat profile.name)
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
           UUID=$(security cms -D -i profile.mobileprovision | /usr/libexec/PlistBuddy -c 'Print UUID' /dev/stdin)
