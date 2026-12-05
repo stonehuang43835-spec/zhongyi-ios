@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -133,6 +133,7 @@ struct MainTabView: View {
             }
         }
         .task {
+            StoreKitService.shared.start()
             if let value = DemoMode.route, demoRoute == nil {
                 demoRoute = DemoRoute(id: value)
             }

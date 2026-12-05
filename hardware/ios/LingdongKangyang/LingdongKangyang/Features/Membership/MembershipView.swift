@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MembershipText {
     static func status(_ raw: String) -> String {
@@ -24,6 +24,7 @@ struct MembershipView: View {
     @State private var loading = false
     @State private var errorText: String?
     @State private var audience = "personal"
+    @StateObject private var store = StoreKitService.shared
 
     var body: some View {
         ZStack {
@@ -33,6 +34,7 @@ struct MembershipView: View {
                     header
                     rightsCard
                     plansCard
+                    subscriptionCard
                     if let errorText { Banner(text: errorText) }
                     HeroCard {
                         VStack(alignment: .leading, spacing: 8) {
@@ -52,6 +54,67 @@ struct MembershipView: View {
         .navigationTitle(L10n.t("membership.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
+    }
+
+    private var subscriptionCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "App Store 订阅")
+                Text("会员与 AI 额度按 Apple 内购规则购买；订阅由 App Store 验证后生效。")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 8) {
+                    Text(store.product?.displayName ?? "灵动康养年度会员")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    Spacer()
+                    Text(store.priceText)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Tokens.purpleDeep)
+                }
+                Text(store.purchased ? "订阅状态：已订阅" : "订阅状态：未订阅")
+                    .font(.system(size: 11))
+                    .foregroundStyle(store.purchased ? Tokens.green : Tokens.sub)
+                if !store.statusText.isEmpty {
+                    Text(store.statusText)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                }
+                if let error = store.errorText {
+                    Banner(text: error)
+                }
+                HStack(spacing: 10) {
+                    Button {
+                        Task { await store.purchase() }
+                    } label: {
+                        Text(store.loading ? "请稍候…" : "通过 App Store 订阅")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .frame(minHeight: 46)
+                            .background(store.product == nil ? Tokens.purple.opacity(0.4) : Tokens.purple)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(store.product == nil || store.loading)
+                    Button {
+                        Task { await store.restore() }
+                    } label: {
+                        Text("恢复购买")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .padding(.horizontal, 14)
+                            .frame(minHeight: 46)
+                            .background(Tokens.lavender)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(store.loading)
+                }
+            }
+        }
+        .task { await store.load() }
     }
 
     private var header: some View {

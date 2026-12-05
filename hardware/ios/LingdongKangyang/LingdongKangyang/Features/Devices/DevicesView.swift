@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 对照 Android `DevicesActivity`：
 /// 设备列表（状态 chip / 最近同步 / 同步 / 解绑）→ 近 7 天可穿戴汇总 → 配对码（生成 + 输入绑定）。
@@ -15,6 +15,7 @@ struct DevicesView: View {
     @State private var creatingPairing = false
     @State private var unbinding: String?
     @State private var pendingUnbind: [String: Any]?
+    @StateObject private var health = HealthKitService.shared
 
     var body: some View {
         ZStack {
@@ -22,6 +23,7 @@ struct DevicesView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     header
+                    healthCard
                     NavigationLink {
                         WearableNativeView()
                     } label: {
@@ -74,6 +76,56 @@ struct DevicesView: View {
         } message: {
             Text("解绑后将不再接收该设备同步的数据，可稍后重新配对。")
         }
+    }
+
+    private var healthCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "Apple 健康")
+                Text("授权后读取步数、心率等健康数据，把 App 内主动测量的结果写回健康。")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 14) {
+                    Text("步数 \(health.todaySteps.map { String($0) } ?? "--")")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    Text("最近心率 \(health.latestHeartRate.map { String($0) } ?? "--")")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                }
+                if let error = health.lastError {
+                    Banner(text: error)
+                }
+                HStack(spacing: 10) {
+                    Button {
+                        Task { await health.requestAuthorization() }
+                    } label: {
+                        Text(health.authorized ? "重新授权" : "授权 Apple 健康")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .frame(minHeight: 46)
+                            .background(Tokens.purple)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    Button {
+                        Task { await health.refresh() }
+                    } label: {
+                        Text("刷新")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .padding(.horizontal, 16)
+                            .frame(minHeight: 46)
+                            .background(Tokens.lavender)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .task { if health.available { await health.refresh() } }
     }
 
     private var header: some View {
