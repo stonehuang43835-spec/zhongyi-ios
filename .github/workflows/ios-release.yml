@@ -138,6 +138,19 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/export.log"
           ls -la "$RUNNER_TEMP/export"
 
+      - name: Inspect IPA
+        run: |
+          set -euo pipefail
+          IPA=$(find "$RUNNER_TEMP/export" -name '*.ipa' | head -1)
+          rm -rf "$RUNNER_TEMP/ipa" && mkdir -p "$RUNNER_TEMP/ipa"
+          unzip -q "$IPA" -d "$RUNNER_TEMP/ipa"
+          INFO="$RUNNER_TEMP/ipa/Payload/LingdongKangyang.app/Info.plist"
+          echo "bundle_id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$INFO")"
+          echo "short_version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$INFO")"
+          echo "build=$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$INFO")"
+          echo "bundle_name=$(/usr/libexec/PlistBuddy -c 'Print CFBundleName' "$INFO")"
+          ls -la "$RUNNER_TEMP/ipa/Payload/LingdongKangyang.app" | head -10
+
       - name: Upload to App Store Connect (TestFlight)
         run: |
           set -o pipefail
