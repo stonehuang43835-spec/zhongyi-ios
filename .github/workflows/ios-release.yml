@@ -1,4 +1,4 @@
-# iOS 签名 + 上传 App Store Connect（TestFlight）
+﻿# iOS 签名 + 上传 App Store Connect（TestFlight）
 #
 # 只在打 tag 或手动触发时运行；需要仓库 Secrets：
 #   APPSTORE_KEY_ID         App Store Connect API Key ID（如 4Y997WU92X）
@@ -16,7 +16,7 @@ on:
       - "ios-v*"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   archive-and-upload:
@@ -100,6 +100,23 @@ jobs:
             --apiKey "$KEY_ID" \
             --apiIssuer "$ISSUER_ID" \
             --verbose 2>&1 | tee "$RUNNER_TEMP/upload.log"
+
+      - name: Publish build log (always)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          rm -rf release-log && git init -q release-log
+          cd release-log
+          git checkout -q -b ios-release-log
+          cp "$RUNNER_TEMP/archive.log" archive.log 2>/dev/null || true
+          cp "$RUNNER_TEMP/export.log" export.log 2>/dev/null || true
+          cp "$RUNNER_TEMP/upload.log" upload.log 2>/dev/null || true
+          echo "run=$GITHUB_RUN_ID tag=$GITHUB_REF_NAME status=${{ job.status }}" > meta.txt
+          git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com add -A
+          git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -q -m "release log $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ios-release-log
 
       - name: Cleanup key
         if: always()
