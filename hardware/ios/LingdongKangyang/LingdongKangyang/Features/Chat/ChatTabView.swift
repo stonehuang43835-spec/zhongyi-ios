@@ -151,7 +151,7 @@ struct ChatTabView: View {
     private func bubbleView(_ bubble: ChatBubble) -> some View {
         HStack {
             if bubble.role == .user { Spacer(minLength: 40) }
-            Text(bubble.text.isEmpty ? (bubble.streaming ? "正在思考…" : "") : bubble.text)
+            Text(displayText(bubble.text.isEmpty ? (bubble.streaming ? "正在思考…" : "") : bubble.text))
                 .font(.system(size: 15))
                 .foregroundStyle(bubble.role == .user ? Color.white : Tokens.ink)
                 .padding(12)
@@ -160,6 +160,17 @@ struct ChatTabView: View {
                 .fixedSize(horizontal: false, vertical: true)
             if bubble.role == .assistant { Spacer(minLength: 40) }
         }
+    }
+
+    private func displayText(_ text: String) -> String {
+        var value = text
+        value = value.replacingOccurrences(
+            of: "\\[\\[?p=\\s*\\d{1,4}\\s*\\]\\]?",
+            with: "",
+            options: .regularExpression
+        )
+        value = value.replacingOccurrences(of: "**", with: "")
+        return value.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private var inputBar: some View {
