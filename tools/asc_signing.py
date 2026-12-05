@@ -103,12 +103,24 @@ def newest_distribution_cert_id() -> str:
     return items[0]["id"]
 
 
+def cleanup_ci_certs() -> None:
+    auth = token()
+    status, resp = call("GET", "/v1/certificates?filter[certificateType]=DISTRIBUTION&limit=20", auth=auth)
+    for cert in resp.get("data", []):
+        name = cert["attributes"].get("name") or ""
+        if "Lingdong CI" in name:
+            call("DELETE", f"/v1/certificates/{cert['id']}", auth=auth)
+            print("deleted old certificate", cert["id"], name)
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         print(__doc__)
         raise SystemExit(2)
     action = sys.argv[1]
-    if action == "certid":
+    if action == "cleanup":
+        cleanup_ci_certs()
+    elif action == "certid":
         print(newest_distribution_cert_id())
     elif action == "cert":
         csr_path, out_cer, out_id = sys.argv[2], sys.argv[3], sys.argv[4]
