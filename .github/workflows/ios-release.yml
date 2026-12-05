@@ -48,6 +48,12 @@ jobs:
           export ASC_KEY_PATH="$KEY_PATH" ASC_KEY_ID="$KEY_ID" ASC_ISSUER_ID="$ISSUER_ID" ASC_BUNDLE_ID="$BUNDLE_ID"
           cd "$RUNNER_TEMP"
           printf '%s' "${{ secrets.APPSTORE_DIST_P12_B64 }}" | base64 --decode > dist.p12
+          SIZE=$(wc -c < dist.p12 | tr -d ' ')
+          echo "dist.p12 bytes=$SIZE"
+          if [ "$SIZE" -lt 1000 ]; then
+            echo "::error::APPSTORE_DIST_P12_B64 未配置或内容为空，请运行 tools/add_ios_dist_secret.ps1 后把值加进仓库 Secret"
+            exit 1
+          fi
           CERT_ID=$("$ASC_PY" "$GITHUB_WORKSPACE/tools/asc_signing.py" certid)
           echo "using distribution certificate $CERT_ID"
           security create-keychain -p ci build.keychain
