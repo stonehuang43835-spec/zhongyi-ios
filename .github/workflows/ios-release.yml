@@ -30,15 +30,31 @@ jobs:
         run: brew install xcodegen
 
       - name: Write App Store Connect API key
+        env:
+          SECRET_B64: ${{ secrets.APPSTORE_PRIVATE_KEY_B64 }}
         run: |
           set -euo pipefail
           KEY="$RUNNER_TEMP/AuthKey_${KEY_ID}.p8"
-          printf '%s' "${{ secrets.APPSTORE_PRIVATE_KEY_B64 }}" | base64 --decode > "$KEY"
+          export KEY
+          python3 - <<'PY'
+          import base64, os
+          raw = base64.b64decode(os.environ["SECRET_B64"].strip(), validate=False)
+          open(os.environ["KEY"], "wb").write(raw)
+          first = raw.splitlines()[0] if raw.splitlines() else b""
+          print("key bytes:", len(raw))
+          print("key header:", first[:40].decode("utf-8", "replace"))
+          PY
           chmod 600 "$KEY"
           echo "KEY_PATH=$KEY" >> "$GITHUB_ENV"
           python3 -m venv "$RUNNER_TEMP/ascvenv"
           "$RUNNER_TEMP/ascvenv/bin/pip" install --quiet --upgrade pip cryptography
           echo "ASC_PY=$RUNNER_TEMP/ascvenv/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/ascvenv/bin/python" - <<'PY'
+          import os
+          from cryptography.hazmat.primitives import serialization
+          key = serialization.load_pem_private_key(open(os.environ["KEY"], "rb").read(), password=None)
+          print("key parsed ok, bits:", key.key_size)
+          PY
 
       # ---- 手动签名材料：自建分发证书 + App Store 描述文件 ----
       - name: Create distribution certificate and profile
