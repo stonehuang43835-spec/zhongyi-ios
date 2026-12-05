@@ -104,13 +104,17 @@ def newest_distribution_cert_id() -> str:
 
 
 def cleanup_ci_certs() -> None:
+    """发布前清空团队现有 Distribution 证书：CI 每次自建新证书 + 新私钥。
+
+    注意：这会吊销团队下所有分发证书；本仓库当前只有 Lingdong 一个 App，
+    发布流程由 CI 独占签名材料。若团队后续有其它 App 也需要分发证书，必须改为
+    使用固定的 p12 Secret，而不要走这个清理逻辑。
+    """
     auth = token()
     status, resp = call("GET", "/v1/certificates?filter[certificateType]=DISTRIBUTION&limit=20", auth=auth)
     for cert in resp.get("data", []):
-        name = cert["attributes"].get("name") or ""
-        if "Lingdong CI" in name:
-            call("DELETE", f"/v1/certificates/{cert['id']}", auth=auth)
-            print("deleted old certificate", cert["id"], name)
+        call("DELETE", f"/v1/certificates/{cert['id']}", auth=auth)
+        print("deleted distribution certificate", cert["id"], cert["attributes"].get("name"))
 
 
 def main() -> None:
