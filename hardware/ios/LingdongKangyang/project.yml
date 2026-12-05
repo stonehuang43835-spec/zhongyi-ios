@@ -41,6 +41,9 @@ targets:
           - audio
           - location
     settings:
+      configs:
+        Release:
+          CODE_SIGN_IDENTITY: "Apple Distribution"
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.lingdong.kangyang
         TARGETED_DEVICE_FAMILY: "1"
