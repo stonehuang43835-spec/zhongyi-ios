@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 @main
 struct LingdongKangyangApp: App {
@@ -26,13 +26,13 @@ struct RootView: View {
         }
         .onAppear {
             if session.isLoggedIn {
-                WakeWordService.shared.startIfPossible()
+                if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
                 Task { await restoreElderLocation() }
             }
         }
         .onChange(of: session.isLoggedIn) { loggedIn in
             if loggedIn {
-                WakeWordService.shared.startIfPossible()
+                if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
                 Task { await restoreElderLocation() }
             } else {
                 WakeWordService.shared.stop()
