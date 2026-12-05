@@ -6,6 +6,7 @@ struct HealthArchiveView: View {
 
     @State private var period = "day"
     @State private var archive: [String: Any] = [:]
+    @State private var daily: [[String: Any]] = []
     @State private var loading = false
     @State private var errorText: String?
 
@@ -20,7 +21,13 @@ struct HealthArchiveView: View {
                     periodPills
                     scoreCard
                     analysisCard
-                    if let errorText { Banner(text: errorText) }
+                    dailyCard
+                    if let errorText {
+                        Banner(text: errorText)
+                        GhostButton(title: "重试", icon: "arrow.clockwise") {
+                            Task { await load() }
+                        }
+                    }
                     Text("评分随记录动态计算；历史档案仅作健康管理参考。")
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
@@ -57,7 +64,7 @@ struct HealthArchiveView: View {
     private var scoreCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 8) {
-                Text("本期综合评分")
+                Text(periodScoreTitle)
                     .font(.system(size: 13))
                     .foregroundStyle(Tokens.sub)
                 if loading && archive.isEmpty {
@@ -103,6 +110,40 @@ struct HealthArchiveView: View {
         }
     }
 
+    private var dailyCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("每日健康记录")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Tokens.ink)
+                if daily.isEmpty {
+                    Text("暂无每日汇总；当天记录会在 23:50 汇总后出现。")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                } else {
+                    ForEach(Array(daily.prefix(10).enumerated()), id: \.offset) { _, item in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.str("title") ?? "每日健康记录")
+                                .font(.system(size: 13))
+                                .foregroundStyle(Tokens.ink)
+                            Text(item.str("event_time") ?? "")
+                                .font(.system(size: 10))
+                                .foregroundStyle(Tokens.sub)
+                            if let summary = item.str("summary"), !summary.isEmpty {
+                                Text(summary)
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
+                                    .lineLimit(3)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 3)
+                    }
+                }
+            }
+        }
+    }
+
     private func statRow(_ title: String, _ value: String) -> some View {
         HStack {
             Text(title)
@@ -119,6 +160,15 @@ struct HealthArchiveView: View {
         archive.integer("score").map(String.init)
             ?? archive.obj("overview").integer("score").map(String.init)
             ?? "--"
+    }
+
+    private var periodScoreTitle: String {
+        switch period {
+        case "week": return "本周综合评分"
+        case "month": return "本月综合评分"
+        case "year": return "本年综合评分"
+        default: return "今日综合评分"
+        }
     }
 
     private var summaryLine: String {
@@ -140,15 +190,15 @@ struct HealthArchiveView: View {
     }
 
     private var eventCount: Int? {
-        archive.integer("health_events") ?? archive.integer("event_count")
+        archive.obj("counts").integer("events") ?? archive.integer("health_events") ?? archive.integer("event_count")
     }
 
     private var checkupCount: Int? {
-        archive.integer("checkup_count") ?? archive.integer("checkups")
+        archive.obj("counts").integer("checkups") ?? archive.integer("checkup_count") ?? archive.integer("checkups")
     }
 
     private var documentCount: Int? {
-        archive.integer("document_count") ?? archive.integer("documents")
+        archive.obj("counts").integer("documents") ?? archive.integer("document_count") ?? archive.integer("documents")
     }
 
     @MainActor
@@ -158,6 +208,8 @@ struct HealthArchiveView: View {
         defer { loading = false }
         do {
             archive = try await session.api.archive(memberId: memberId, period: period)
+            let timeline = (try? await session.api.timeline(memberId: memberId)) ?? []
+            daily = timeline.filter { $0.str("event_type") == "daily_summary" }
             errorText = nil
         } catch {
             errorText = error.localizedDescription

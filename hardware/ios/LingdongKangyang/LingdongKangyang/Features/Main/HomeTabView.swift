@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -117,6 +117,16 @@ struct MainTabView: View {
             }
         }
         .sheet(isPresented: $showVoice) { VoiceSheet() }
+        .onReceive(NotificationCenter.default.publisher(for: WakeWordService.triggeredNotification)) { _ in
+            showVoice = true
+        }
+        .onChange(of: showVoice) { shown in
+            if shown {
+                WakeWordService.shared.pause()
+            } else {
+                WakeWordService.shared.resumeIfEnabled()
+            }
+        }
         .fullScreenCover(item: $demoRoute) { route in
             NavigationStack {
                 demoDestination(route.id)
@@ -314,8 +324,8 @@ struct HomeTabView: View {
                         .foregroundStyle(Tokens.purpleDeep)
                 }
                 HStack(spacing: 8) {
-                    NavigationLink { HealthStatusLoaderView() } label: {
-                        Text("健康分析")
+                    NavigationLink { ConstitutionAnalysisView() } label: {
+                        Text("体质分析")
                             .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(Tokens.purpleDeep)
                             .padding(.horizontal, 10)
@@ -434,7 +444,7 @@ struct HomeTabView: View {
                     .font(.system(size: 10))
                     .foregroundStyle(Tokens.sub)
                     .fixedSize(horizontal: false, vertical: true)
-                NavigationLink { DailyReportView() } label: {
+                NavigationLink { DailyReportFormView() } label: {
                     Text(reported ? "继续补充" : "去上报")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(.white)

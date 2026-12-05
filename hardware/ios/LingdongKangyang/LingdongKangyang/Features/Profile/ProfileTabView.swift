@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 struct ProfileTabView: View {
     @EnvironmentObject private var session: SessionStore
@@ -8,6 +8,8 @@ struct ProfileTabView: View {
     @State private var errorText: String?
     @State private var showLanguage = false
     @State private var elderMode = false
+    @State private var showSafety = false
+    @State private var showLogout = false
     @AppStorage("greeting_voice_enabled") private var greetingVoice = true
 
     private let languages: [(String, String)] = [
@@ -27,7 +29,7 @@ struct ProfileTabView: View {
                         householdCard
                         sectionLabel(L10n.t("section.services", session.language))
                         menuCard
-                        Button("退出登录") { session.logout() }
+                        Button("退出登录") { showLogout = true }
                             .font(.system(size: 15))
                             .foregroundStyle(Tokens.hermes)
                             .frame(maxWidth: .infinity)
@@ -42,6 +44,19 @@ struct ProfileTabView: View {
             .toolbar(.hidden, for: .navigationBar)
             .task { await loadMembership() }
             .sheet(isPresented: $showLanguage) { languageSheet }
+            .alert("安全边界与能力说明", isPresented: $showSafety) {
+                Button("知道了", role: .cancel) {}
+            } message: {
+                Text("AI 康养师能做什么\n看得懂检查报告、判断身体不适的轻重、给居家养护与体质调理建议、陪你说说话。\n\n"
+                    + "AI 康养师不做什么\n不开药、不改医嘱、不下诊断结论、不推销保健品；出现急症请立即拨打 120。\n\n"
+                    + "隐私与来源\n健康数据默认不共享，授权可随时撤回；关键建议标注参考来源与更新时间。")
+            }
+            .alert("退出登录", isPresented: $showLogout) {
+                Button("取消", role: .cancel) {}
+                Button("退出登录", role: .destructive) { session.logout() }
+            } message: {
+                Text("退出后本机登录状态将清除；云端健康数据不会删除，可重新登录恢复。")
+            }
         }
     }
 
@@ -103,7 +118,7 @@ struct ProfileTabView: View {
     }
 
     private var householdCard: some View {
-        NavigationLink { FamilyView() } label: {
+        NavigationLink { FamilyRecordsView() } label: {
             HStack(spacing: 12) {
                 IconCircle(systemName: "person.2.fill", tint: Tokens.purple, size: 42)
                 VStack(alignment: .leading, spacing: 2) {
@@ -141,15 +156,32 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow("健康档案", "doc.text.fill", "概览 / 趋势 / 记录", HealthArchiveView())
                 Divider().background(Tokens.border)
-                Button { greetingVoice.toggle() } label: {
+                navRow("我的慢病策略", "heart.text.square.fill", "指标 / 复查 / 红旗", DiseaseStrategyView())
+                Divider().background(Tokens.border)
+                navRow("复检计划", "calendar.badge.clock", "复查建议与时间", FollowUpPlanView())
+                Divider().background(Tokens.border)
+                navRow("我的健康档案", "folder.fill", "记录 / 时间线", RecordsCenterView())
+                Divider().background(Tokens.border)
+                NavigationLink { MorningGreetingSettingsView() } label: {
                     rowContent(L10n.t("profile.greeting", session.language), "sparkles", greetingVoice ? "语音开" : "语音关", tint: Tokens.sub)
                 }
+                .buttonStyle(.plain)
+                Divider().background(Tokens.border)
+                navRow("语音机器人", "waveform.circle.fill", "音色 / 离线包 / 唤醒词", VoiceRobotView())
+                Divider().background(Tokens.border)
+                navRow("老人外出定位", "location.fill", "65+ / 每 30 分钟 / 家庭提醒", ElderLocationSettingsView())
                 Divider().background(Tokens.border)
                 navRow(L10n.t("profile.referral", session.language), "gift.fill", "分享得积分", ReferralView(), trailingTint: Tokens.hermes)
+                Divider().background(Tokens.border)
+                Button { showSafety = true } label: {
+                    rowContent("安全边界与能力说明", "checkmark.shield.fill", "能力边界")
+                }
                 Divider().background(Tokens.border)
                 navRow(L10n.t("profile.consent", session.language), "checkmark.shield.fill", "健康咨询授权", ConsentView())
                 Divider().background(Tokens.border)
                 navRow(L10n.t("profile.devices", session.language), "externaldrive.fill", "绑定 / 同步 / 能力", DevicesView())
+                Divider().background(Tokens.border)
+                navRow("全部服务", "square.grid.2x2.fill", "工具与入口", ServiceHubView())
                 Divider().background(Tokens.border)
                 navRow("玲珑戒指", "circle.hexagongrid.fill", "未连接", DevicesView())
                 Divider().background(Tokens.border)
