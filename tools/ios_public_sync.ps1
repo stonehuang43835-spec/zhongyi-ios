@@ -34,8 +34,8 @@ try {
     git worktree add $worktree $branch 2>$null | Out-Null
     Push-Location $worktree
     try {
-        git checkout master -- hardware/ios .github/workflows/ios.yml .github/workflows/ios-release.yml 2>$null
-        git add hardware/ios .github/workflows/ios.yml .github/workflows/ios-release.yml
+        git checkout master -- hardware/ios .github/workflows/ios.yml .github/workflows/ios-release.yml tools/asc_signing.py 2>$null
+        git add hardware/ios .github/workflows/ios.yml .github/workflows/ios-release.yml tools/asc_signing.py
         $diff = git status --porcelain
         if (-not $diff -and $Shots) {
             # A commit that touches no path is filtered out by the workflow path filter,
