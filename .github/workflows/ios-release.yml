@@ -72,7 +72,11 @@ jobs:
           CERT_ID=$(cat cert.id)
           echo "using distribution certificate $CERT_ID"
           openssl x509 -inform DER -in cert.cer -out cert.pem
-          openssl pkcs12 -export -inkey dist.key -in cert.pem -out dist.p12 -passout pass:ci
+          OSSL="$(brew --prefix openssl@3 2>/dev/null)/bin/openssl"
+          if [ ! -x "$OSSL" ]; then brew install openssl@3 >/dev/null; OSSL="$(brew --prefix openssl@3)/bin/openssl"; fi
+          echo "using $OSSL"
+          "$OSSL" version
+          "$OSSL" pkcs12 -export -legacy -inkey dist.key -in cert.pem -out dist.p12 -passout pass:ci
           security create-keychain -p ci build.keychain
           security set-keychain-settings -lut 21600 build.keychain
           security unlock-keychain -p ci build.keychain
