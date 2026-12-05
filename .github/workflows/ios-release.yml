@@ -1,12 +1,8 @@
-﻿# iOS 签名 + 上传 App Store Connect（TestFlight）
+# iOS 签名 + 上传 TestFlight（手动签名，CI 内创建分发证书与 App Store 描述文件）
 #
-# 只在打 tag 或手动触发时运行；需要仓库 Secrets：
-#   APPSTORE_KEY_ID         App Store Connect API Key ID（如 4Y997WU92X）
-#   APPSTORE_ISSUER_ID      Issuer ID
-#   APPSTORE_PRIVATE_KEY_B64  .p8 私钥的 base64（`base64 -w0 AuthKey_XXX.p8`；Windows 用 [Convert]::ToBase64String）
-#   APPLE_TEAM_ID           Team ID（如 P56X82JB4U）
-#
-# 私钥只写入 runner 的临时目录并上传后销毁；不要把 .p8 提交到仓库。
+# 需要仓库 Secrets：
+#   APPSTORE_KEY_ID / APPSTORE_ISSUER_ID / APPSTORE_PRIVATE_KEY_B64 / APPLE_TEAM_ID
+# 私钥只在 runner 临时目录，结束时删除；不写入仓库。
 name: ios-release
 
 on:
@@ -26,6 +22,7 @@ jobs:
       KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
       ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      BUNDLE_ID: com.lingdong.kangyang
     steps:
       - uses: actions/checkout@v4
 
@@ -35,18 +32,47 @@ jobs:
       - name: Write App Store Connect API key
         run: |
           set -euo pipefail
-          KEY_DIR="$RUNNER_TEMP/private_keys"
-          mkdir -p "$KEY_DIR" "$HOME/.appstoreconnect/private_keys"
-          printf '%s' "${{ secrets.APPSTORE_PRIVATE_KEY_B64 }}" | base64 --decode > "$KEY_DIR/AuthKey_${KEY_ID}.p8"
-          cp "$KEY_DIR/AuthKey_${KEY_ID}.p8" "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8"
-          chmod 600 "$KEY_DIR/AuthKey_${KEY_ID}.p8" "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8"
-          echo "KEY_PATH=$KEY_DIR/AuthKey_${KEY_ID}.p8" >> "$GITHUB_ENV"
+          KEY="$RUNNER_TEMP/AuthKey_${KEY_ID}.p8"
+          printf '%s' "${{ secrets.APPSTORE_PRIVATE_KEY_B64 }}" | base64 --decode > "$KEY"
+          chmod 600 "$KEY"
+          echo "KEY_PATH=$KEY" >> "$GITHUB_ENV"
+          export ASC_KEY_PATH="$KEY" ASC_KEY_ID="$KEY_ID" ASC_ISSUER_ID="$ISSUER_ID" ASC_BUNDLE_ID="$BUNDLE_ID"
+          python3 -m pip install --quiet cryptography
+          echo "ASC_ENV_OK=1" >> "$GITHUB_ENV"
+
+      # ---- 手动签名材料：自建分发证书 + App Store 描述文件 ----
+      - name: Create distribution certificate and profile
+        run: |
+          set -euo pipefail
+          export ASC_KEY_PATH="$KEY_PATH" ASC_KEY_ID="$KEY_ID" ASC_ISSUER_ID="$ISSUER_ID" ASC_BUNDLE_ID="$BUNDLE_ID"
+          cd "$RUNNER_TEMP"
+          openssl req -new -newkey rsa:2048 -nodes \
+            -keyout dist.key -out dist.csr \
+            -subj "/CN=Lingdong CI Distribution/O=Lingdong/C=CN" >/dev/null 2>&1
+          python3 "$GITHUB_WORKSPACE/tools/asc_signing.py" cert dist.csr cert.cer cert.id
+          CERT_ID=$(cat cert.id)
+          openssl x509 -inform DER -in cert.cer -out cert.pem
+          openssl pkcs12 -export -inkey dist.key -in cert.pem -out dist.p12 -passout pass:ci
+          security create-keychain -p ci build.keychain
+          security set-keychain-settings -lut 21600 build.keychain
+          security unlock-keychain -p ci build.keychain
+          security import dist.p12 -k build.keychain -P ci -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k ci build.keychain >/dev/null
+          security list-keychains -d user -s build.keychain login.keychain
+          security find-identity -v -p codesigning build.keychain
+          python3 "$GITHUB_WORKSPACE/tools/asc_signing.py" profile "$CERT_ID" profile.mobileprovision profile.name
+          PROFILE_NAME=$(cat profile.name)
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          UUID=$(security cms -D -i profile.mobileprovision | /usr/libexec/PlistBuddy -c 'Print UUID' /dev/stdin)
+          cp profile.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/${UUID}.mobileprovision"
+          echo "PROFILE_NAME=$PROFILE_NAME" >> "$GITHUB_ENV"
+          echo "profile=$PROFILE_NAME uuid=$UUID cert=$CERT_ID"
 
       - name: Generate project
         working-directory: hardware/ios/LingdongKangyang
         run: xcodegen generate
 
-      - name: Archive (App Store, automatic signing)
+      - name: Archive (manual distribution signing)
         working-directory: hardware/ios/LingdongKangyang
         run: |
           set -o pipefail
@@ -56,25 +82,27 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$KEY_ID" \
-            -authenticationKeyIssuerID "$ISSUER_ID" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
             archive 2>&1 | tee "$RUNNER_TEMP/archive.log"
 
       - name: Export IPA
         run: |
           set -euo pipefail
-          cat > "$RUNNER_TEMP/ExportOptions.plist" <<'PLIST'
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
             <key>method</key><string>app-store-connect</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
             <key>destination</key><string>export</string>
             <key>uploadSymbols</key><true/>
+            <key>provisioningProfiles</key>
+            <dict><key>${BUNDLE_ID}</key><string>${PROFILE_NAME}</string></dict>
           </dict>
           </plist>
           PLIST
@@ -82,11 +110,7 @@ jobs:
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportPath "$RUNNER_TEMP/export" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$KEY_ID" \
-            -authenticationKeyIssuerID "$ISSUER_ID" \
-            DEVELOPMENT_TEAM="$TEAM_ID" 2>&1 | tee "$RUNNER_TEMP/export.log"
+            2>&1 | tee "$RUNNER_TEMP/export.log"
           ls -la "$RUNNER_TEMP/export"
 
       - name: Upload to App Store Connect (TestFlight)
@@ -94,6 +118,8 @@ jobs:
           set -o pipefail
           IPA=$(find "$RUNNER_TEMP/export" -name '*.ipa' | head -1)
           echo "ipa=$IPA"
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          cp "$KEY_PATH" "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8"
           xcrun altool --upload-app \
             --file "$IPA" \
             --type ios \
@@ -113,23 +139,14 @@ jobs:
           cp "$RUNNER_TEMP/archive.log" archive.log 2>/dev/null || true
           cp "$RUNNER_TEMP/export.log" export.log 2>/dev/null || true
           cp "$RUNNER_TEMP/upload.log" upload.log 2>/dev/null || true
-          echo "run=$GITHUB_RUN_ID tag=$GITHUB_REF_NAME status=${{ job.status }}" > meta.txt
+          echo "run=$GITHUB_RUN_ID tag=$GITHUB_REF_NAME" > meta.txt
           git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com add -A
           git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -q -m "release log $GITHUB_RUN_ID"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ios-release-log
 
-      - name: Cleanup key
+      - name: Cleanup key and keychain
         if: always()
         run: |
-          rm -f "$KEY_PATH" "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8" || true
-
-      - name: Upload logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-release-logs
-          path: |
-            ${{ runner.temp }}/archive.log
-            ${{ runner.temp }}/export.log
-            ${{ runner.temp }}/upload.log
-          if-no-files-found: ignore
+          rm -f "$KEY_PATH" "$RUNNER_TEMP/dist.key" "$RUNNER_TEMP/dist.p12" || true
+          rm -f "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8" || true
+          security delete-keychain build.keychain || true
