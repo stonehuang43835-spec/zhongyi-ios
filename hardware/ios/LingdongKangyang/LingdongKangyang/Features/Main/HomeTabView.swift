@@ -147,6 +147,7 @@ struct MainTabView: View {
         case "health": HealthStatusLoaderView()
         case "tongue": TongueView()
         case "membership": MembershipView()
+        case "tokens": TokenCenterView()
         case "family": FamilyView()
         case "device": DevicesView()
         case "records": RecordsCenterView()
