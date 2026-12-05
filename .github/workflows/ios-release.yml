@@ -1,0 +1,118 @@
+# iOS 签名 + 上传 App Store Connect（TestFlight）
+#
+# 只在打 tag 或手动触发时运行；需要仓库 Secrets：
+#   APPSTORE_KEY_ID         App Store Connect API Key ID（如 4Y997WU92X）
+#   APPSTORE_ISSUER_ID      Issuer ID
+#   APPSTORE_PRIVATE_KEY_B64  .p8 私钥的 base64（`base64 -w0 AuthKey_XXX.p8`；Windows 用 [Convert]::ToBase64String）
+#   APPLE_TEAM_ID           Team ID（如 P56X82JB4U）
+#
+# 私钥只写入 runner 的临时目录并上传后销毁；不要把 .p8 提交到仓库。
+name: ios-release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "ios-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  archive-and-upload:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+      ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Write App Store Connect API key
+        run: |
+          set -euo pipefail
+          KEY_DIR="$RUNNER_TEMP/private_keys"
+          mkdir -p "$KEY_DIR" "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "${{ secrets.APPSTORE_PRIVATE_KEY_B64 }}" | base64 --decode > "$KEY_DIR/AuthKey_${KEY_ID}.p8"
+          cp "$KEY_DIR/AuthKey_${KEY_ID}.p8" "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8"
+          chmod 600 "$KEY_DIR/AuthKey_${KEY_ID}.p8" "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8"
+          echo "KEY_PATH=$KEY_DIR/AuthKey_${KEY_ID}.p8" >> "$GITHUB_ENV"
+
+      - name: Generate project
+        working-directory: hardware/ios/LingdongKangyang
+        run: xcodegen generate
+
+      - name: Archive (App Store, automatic signing)
+        working-directory: hardware/ios/LingdongKangyang
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project LingdongKangyang.xcodeproj \
+            -scheme LingdongKangyang \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            archive 2>&1 | tee "$RUNNER_TEMP/archive.log"
+
+      - name: Export IPA
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>destination</key><string>export</string>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" 2>&1 | tee "$RUNNER_TEMP/export.log"
+          ls -la "$RUNNER_TEMP/export"
+
+      - name: Upload to App Store Connect (TestFlight)
+        run: |
+          set -o pipefail
+          IPA=$(find "$RUNNER_TEMP/export" -name '*.ipa' | head -1)
+          echo "ipa=$IPA"
+          xcrun altool --upload-app \
+            --file "$IPA" \
+            --type ios \
+            --apiKey "$KEY_ID" \
+            --apiIssuer "$ISSUER_ID" \
+            --verbose 2>&1 | tee "$RUNNER_TEMP/upload.log"
+
+      - name: Cleanup key
+        if: always()
+        run: |
+          rm -f "$KEY_PATH" "$HOME/.appstoreconnect/private_keys/AuthKey_${KEY_ID}.p8" || true
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-release-logs
+          path: |
+            ${{ runner.temp }}/archive.log
+            ${{ runner.temp }}/export.log
+            ${{ runner.temp }}/upload.log
+          if-no-files-found: ignore

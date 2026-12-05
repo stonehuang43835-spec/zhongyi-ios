@@ -1,11 +1,11 @@
-# Sync iOS sources from the private main repo to the public CI repo (zhongyi-ios).
+﻿# Sync iOS sources from the private main repo to the public CI repo (zhongyi-ios).
 #
 # Usage (run from D:\DSH\zhongyi):
 #   powershell -File tools\ios_public_sync.ps1                 # sync + build only
 #   powershell -File tools\ios_public_sync.ps1 -Shots          # sync + build + screenshots
 #   powershell -File tools\ios_public_sync.ps1 -Shots -Message "custom message"
 #
-# The public repo only carries hardware/ios and .github/workflows/ios.yml.
+# The public repo only carries hardware/ios and the two iOS workflows (ios.yml / ios-release.yml).
 # This script uses a throwaway worktree, so it never touches the main working tree
 # (the repo root holds ~8 GB of untracked files; never run `git add -A` there).
 
@@ -34,8 +34,8 @@ try {
     git worktree add $worktree $branch 2>$null | Out-Null
     Push-Location $worktree
     try {
-        git checkout master -- hardware/ios .github/workflows/ios.yml 2>$null
-        git add hardware/ios .github/workflows/ios.yml
+        git checkout master -- hardware/ios .github/workflows/ios.yml .github/workflows/ios-release.yml 2>$null
+        git add hardware/ios .github/workflows/ios.yml .github/workflows/ios-release.yml
         $diff = git status --porcelain
         if (-not $diff -and $Shots) {
             # A commit that touches no path is filtered out by the workflow path filter,

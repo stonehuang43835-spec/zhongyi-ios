@@ -5,7 +5,7 @@ struct ServiceHubView: View {
 
     private var groups: [(String, [(String, String, AnyView)])] {
         [
-            ("健康", [
+            ("我的康养", [
                 ("健康状态", "heart.text.square", AnyView(HealthStatusLoaderView())),
                 ("完整档案", "archivebox", AnyView(HealthArchiveView())),
                 ("记录中心", "list.bullet.rectangle", AnyView(RecordsCenterView())),
@@ -14,7 +14,7 @@ struct ServiceHubView: View {
                 ("今日日报", "doc.plaintext", AnyView(DailyReportView())),
                 ("今日方案", "list.clipboard", AnyView(DailyGuidanceView()))
             ]),
-            ("服务", [
+            ("问询与康养", [
                 ("康养教练", "stethoscope", AnyView(CoachesView())),
                 ("我的咨询", "bubble.left.and.bubble.right", AnyView(CoachConsultationsView())),
                 ("临床工具", "cross.case", AnyView(ClinicalToolsView())),
@@ -23,7 +23,7 @@ struct ServiceHubView: View {
                 ("家庭", "person.2", AnyView(FamilyView())),
                 ("预警", "bell", AnyView(AlertsView()))
             ]),
-            ("设置", [
+            ("安全与隐私", [
                 ("会员与额度", "crown", AnyView(MembershipView())),
                 ("设备与数据", "externaldrive", AnyView(DevicesView())),
                 ("隐私与数据", "lock.shield", AnyView(PrivacyView())),

@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 对照 Android `DevicesActivity`：
 /// 设备列表（状态 chip / 最近同步 / 同步 / 解绑）→ 近 7 天可穿戴汇总 → 配对码（生成 + 输入绑定）。
@@ -22,6 +22,28 @@ struct DevicesView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     header
+                    NavigationLink {
+                        WearableNativeView()
+                    } label: {
+                        HeroCard {
+                            HStack(spacing: 10) {
+                                IconCircle(systemName: "applewatch", tint: Tokens.purple)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("智能穿戴设备")
+                                        .font(.system(size: 15, weight: .semibold))
+                                        .foregroundStyle(Tokens.ink)
+                                    Text("扫描 / 连接 / 读取（与安卓同一入口）")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.sub)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(Tokens.sub)
+                            }
+                        }
+                    }
+                    .buttonStyle(.plain)
                     if !summaryItems.isEmpty { summaryCard }
                     devicesSection
                     pairingCard

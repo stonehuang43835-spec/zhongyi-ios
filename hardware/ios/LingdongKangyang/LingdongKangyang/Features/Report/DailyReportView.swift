@@ -63,6 +63,16 @@ struct DailyReportView: View {
                     }
 
                     if let errorText { Banner(text: errorText) }
+                    NavigationLink { DailyReportFormView() } label: {
+                        Text(reportedToday ? "编辑今日情况" : "去上报今日情况")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundStyle(Tokens.purple)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 44)
+                            .background(Tokens.purpleSoft)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
                     Text("日报由今日上报与穿戴数据生成，仅作康养记录；身体不适请及时就医。")
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
@@ -84,6 +94,10 @@ struct DailyReportView: View {
             guard let text = report.str(key), !text.isEmpty else { return nil }
             return Block(title: label, body: text)
         }
+    }
+
+    private var reportedToday: Bool {
+        !report.isEmpty
     }
 
     @MainActor

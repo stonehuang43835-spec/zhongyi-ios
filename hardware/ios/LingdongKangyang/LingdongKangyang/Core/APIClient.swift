@@ -68,6 +68,91 @@ struct APIClient {
         return data
     }
 
+    /// 老人外出定位设置/记录。
+    static func locationSetting(memberId: String, token: String?, language: String) async throws -> [String: Any] {
+        dict(try await payload("/api/v1/locations/members/\(memberId)/setting",
+                               token: token, language: language))
+    }
+
+    static func saveLocationSetting(memberId: String, body: [String: Any],
+                                    token: String?, language: String) async throws -> [String: Any] {
+        dict(try await payload("/api/v1/locations/members/\(memberId)/setting",
+                               method: "PUT", body: body, token: token, language: language))
+    }
+
+    static func postLocationRecord(memberId: String, body: [String: Any],
+                                   token: String?, language: String) async throws {
+        _ = try await payload("/api/v1/locations/members/\(memberId)/records",
+                              method: "POST", body: body, token: token, language: language)
+    }
+
+    /// 上传声音样本（仅保存样本，后端不做未授权的声纹复刻）。
+    static func uploadVoiceSample(
+        sampleBase64: String,
+        fileName: String,
+        token: String?,
+        language: String = "zh-CN"
+    ) async throws -> [String: Any] {
+        let payload = try await payload(
+            "/api/v1/voice/robot/sample",
+            method: "POST",
+            body: ["sample_base64": sampleBase64, "filename": fileName],
+            token: token,
+            language: language
+        )
+        return dict(payload)
+    }
+
+    /// 上传体检/检查/健康文档（multipart，字段与 Android/Harmony 一致：file/doc_type/title）。
+    static func uploadDocument(
+        memberId: String,
+        fileData: Data,
+        fileName: String,
+        docType: String,
+        token: String?,
+        language: String = "zh-CN"
+    ) async throws -> Any {
+        guard let url = URL(string: "/api/v1/records/members/\(memberId)/documents", relativeTo: baseURL)?.absoluteURL else {
+            throw Failure.transport("非法上传路径")
+        }
+        let boundary = "Boundary-\(UUID().uuidString)"
+        var body = Data()
+        func append(_ text: String) {
+            body.append(Data(text.utf8))
+        }
+        append("--\(boundary)\r\n")
+        append("Content-Disposition: form-data; name=\"doc_type\"\r\n\r\n\(docType)\r\n")
+        append("--\(boundary)\r\n")
+        append("Content-Disposition: form-data; name=\"title\"\r\n\r\n\(fileName)\r\n")
+        append("--\(boundary)\r\n")
+        append("Content-Disposition: form-data; name=\"file\"; filename=\"\(fileName)\"\r\n")
+        append("Content-Type: application/octet-stream\r\n\r\n")
+        body.append(fileData)
+        append("\r\n--\(boundary)--\r\n")
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.timeoutInterval = 60
+        request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
+        request.setValue(language, forHTTPHeaderField: "Accept-Language")
+        if let token, !token.isEmpty {
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        }
+        request.httpBody = body
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard let http = response as? HTTPURLResponse else { throw Failure.transport("无响应") }
+        guard (200..<300).contains(http.statusCode) else {
+            throw Failure.http(http.statusCode, String(data: data, encoding: .utf8) ?? "")
+        }
+        guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw Failure.payload("响应不是 JSON 对象")
+        }
+        if let payload = object["Data"] ?? object["data"], !(payload is NSNull) {
+            return payload
+        }
+        throw Failure.payload((object["Message"] ?? object["message"]) as? String ?? "上传未返回数据")
+    }
+
     // MARK: - 快捷取值（与 Android JSONObject 用法一致）
 
     static func dict(_ value: Any?) -> [String: Any] { value as? [String: Any] ?? [:] }

@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MembershipText {
     static func status(_ raw: String) -> String {
@@ -34,10 +34,15 @@ struct MembershipView: View {
                     rightsCard
                     plansCard
                     if let errorText { Banner(text: errorText) }
-                    Text("iOS 端数字内容必须走 Apple 内购（IAP）。当前版本先展示套餐与额度，购买通道接入 IAP 后开放。")
-                        .font(.system(size: 11))
-                        .foregroundStyle(Tokens.sub)
-                        .fixedSize(horizontal: false, vertical: true)
+                    HeroCard {
+                        VStack(alignment: .leading, spacing: 8) {
+                            SectionTitle(title: "说明")
+                            Text("iOS 端数字内容必须走 Apple 内购（IAP）。当前版本先展示套餐与额度，购买通道接入 IAP 后开放。")
+                                .font(.system(size: 12))
+                                .foregroundStyle(Tokens.sub)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
                 }
                 .padding(16)
                 .padding(.bottom, 40)
