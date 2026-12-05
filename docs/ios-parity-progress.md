@@ -681,6 +681,19 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | 免责声明 | 9sp muted、行距 3、上边距 18 | 11sp sub | ✅ |
 
 构建与截图：✅ 两段构建绿；[02-home.png](ios-shots/02-home.png)
+## TestFlight 首次可用构建（第 33 批）
+
+| 项 | 结果 |
+|---|---|
+| 版本/构建 | **1.0 (5)**，`processingState = VALID`，`usesNonExemptEncryption = false` |
+| Delivery UUID | build 5 = `5fed5250-e612-41ce-94eb-4a43858fb923`（build 4 上传成功，build 3 被 ITMS-90683 拒绝） |
+| 拒收原因与修复 | ITMS-90683 缺 `NSAppleMusicUsageDescription`（SDK 引用媒体库 API）→ 已在 Info.plist 补齐并重传 |
+| signature | CI 自建 Distribution 证书 + IOS_APP_STORE 描述文件，手动签名，`EXPORT SUCCEEDED` |
+| TestFlight | 已创建内部测试组「内部测试」并把 build 5 加入 |
+| 商店记录 | bundle id `com.lingdong.kangyang`、版本 1.0、build 5 已关联 |
+
+> 发布链路的完整命令与 Secrets 在 `.github/workflows/ios-release.yml`；
+> 每次发布先用 `tools/ios_public_sync.ps1` 同步，再推 `ios-v*` tag。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
