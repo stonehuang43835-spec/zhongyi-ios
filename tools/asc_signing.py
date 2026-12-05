@@ -1,4 +1,4 @@
-"""App Store Connect 签名材料助手（CI 用，不含任何密钥本身）。
+﻿"""App Store Connect 签名材料助手（CI 用，不含任何密钥本身）。
 
 用法：
   python tools/asc_signing.py cert <csr.pem> <out_cert.cer> <out_cert_id.txt>
@@ -93,12 +93,24 @@ def create_profile(cert_id: str) -> tuple[str, bytes]:
     return name, base64.b64decode(data["attributes"]["profileContent"])
 
 
+def newest_distribution_cert_id() -> str:
+    auth = token()
+    status, resp = call("GET", "/v1/certificates?filter[certificateType]=DISTRIBUTION&limit=10", auth=auth)
+    items = resp.get("data", [])
+    if not items:
+        raise SystemExit("团队没有可用的 Distribution 证书")
+    items.sort(key=lambda c: c["attributes"].get("expirationDate", ""), reverse=True)
+    return items[0]["id"]
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         print(__doc__)
         raise SystemExit(2)
     action = sys.argv[1]
-    if action == "cert":
+    if action == "certid":
+        print(newest_distribution_cert_id())
+    elif action == "cert":
         csr_path, out_cer, out_id = sys.argv[2], sys.argv[3], sys.argv[4]
         cert_id, cer = create_cert(csr_path)
         open(out_cer, "wb").write(cer)
