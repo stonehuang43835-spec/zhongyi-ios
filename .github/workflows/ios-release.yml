@@ -43,7 +43,8 @@ jobs:
       # ---- 手动签名材料：自建分发证书 + App Store 描述文件 ----
       - name: Create distribution certificate and profile
         run: |
-          set -euo pipefail
+          set -xeuo pipefail
+          exec > >(tee -a "$RUNNER_TEMP/signing.log") 2>&1
           export ASC_KEY_PATH="$KEY_PATH" ASC_KEY_ID="$KEY_ID" ASC_ISSUER_ID="$ISSUER_ID" ASC_BUNDLE_ID="$BUNDLE_ID"
           cd "$RUNNER_TEMP"
           openssl req -new -newkey rsa:2048 -nodes \
@@ -63,7 +64,8 @@ jobs:
           "$ASC_PY" "$GITHUB_WORKSPACE/tools/asc_signing.py" profile "$CERT_ID" profile.mobileprovision profile.name
           PROFILE_NAME=$(cat profile.name)
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
-          UUID=$(security cms -D -i profile.mobileprovision | /usr/libexec/PlistBuddy -c 'Print UUID' /dev/stdin)
+          security cms -D -i profile.mobileprovision > profile.plist
+          UUID=$(/usr/libexec/PlistBuddy -c 'Print UUID' profile.plist)
           cp profile.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/${UUID}.mobileprovision"
           echo "PROFILE_NAME=$PROFILE_NAME" >> "$GITHUB_ENV"
           echo "profile=$PROFILE_NAME uuid=$UUID cert=$CERT_ID"
@@ -136,6 +138,7 @@ jobs:
           rm -rf release-log && git init -q release-log
           cd release-log
           git checkout -q -b ios-release-log
+          cp "$RUNNER_TEMP/signing.log" signing.log 2>/dev/null || true
           cp "$RUNNER_TEMP/archive.log" archive.log 2>/dev/null || true
           cp "$RUNNER_TEMP/export.log" export.log 2>/dev/null || true
           cp "$RUNNER_TEMP/upload.log" upload.log 2>/dev/null || true
