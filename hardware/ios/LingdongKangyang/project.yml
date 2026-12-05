@@ -22,7 +22,7 @@ targets:
       properties:
         CFBundleDisplayName: 灵动康养云
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "4"
+        CFBundleVersion: "5"
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
@@ -36,6 +36,7 @@ targets:
         NSBluetoothPeripheralUsageDescription: 用于连接康养戒指/手环，读取心率、血氧、睡眠与步数等健康数据。
         NSHealthShareUsageDescription: 用于读取您的健康数据以生成健康报告
         NSHealthUpdateUsageDescription: 用于将检测结果写入健康数据
+        NSAppleMusicUsageDescription: 用于在语音播报时读取系统媒体播放状态、避免覆盖你正在播放的音乐；不会访问或上传音乐资料库。
         NSLocationWhenInUseUsageDescription: 用于设置家庭位置；老人开启外出定位后记录位置并通知家人。
         NSLocationAlwaysAndWhenInUseUsageDescription: 用于老人外出时每 30 分钟记录位置并通知家人；仅用于家庭看护。
         UIBackgroundModes:
@@ -49,7 +50,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.lingdong.kangyang
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: LingdongKangyang/LingdongKangyang.entitlements
