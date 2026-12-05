@@ -99,6 +99,7 @@ final class VeepooWearableService: WearableService {
             throw WearableError.sdkUnavailable
         }
         lastBattery = await readBattery(peripheral)
+        if let lastBattery { UserDefaults.standard.set(lastBattery, forKey: "wearable_battery_pct") }
         lastHeartRate = await readHeartRate(peripheral)
         let steps = await readSteps()
         return WearableSnapshot(

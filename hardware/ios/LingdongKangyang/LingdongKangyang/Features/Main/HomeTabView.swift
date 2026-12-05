@@ -199,6 +199,7 @@ struct HomeTabView: View {
     @State private var loading = false
     @State private var failure: String?
     @State private var updatedAt = ""
+    @State private var batteryText = "--"
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
@@ -320,7 +321,7 @@ struct HomeTabView: View {
                         .font(.system(size: 17, weight: .medium))
                         .foregroundStyle(Tokens.ink)
                     Spacer()
-                    Text("电量 --")
+                    Text("电量 \(batteryText)")
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.purpleDeep)
                 }
@@ -522,6 +523,11 @@ struct HomeTabView: View {
             report = (try? await reportData) ?? [:]
             memberName = dossier.str("name") ?? dossier.obj("member").str("name") ?? ""
             updatedAt = Self.timestamp(session.language)
+            if let pct = UserDefaults.standard.object(forKey: "wearable_battery_pct") as? Int {
+                batteryText = "\(pct)%"
+            } else {
+                batteryText = "--"
+            }
             weather = await HomeWeatherService.shared.load(city: city, personal: personalAdvice, language: session.language)
         } catch {
             failure = error.localizedDescription
