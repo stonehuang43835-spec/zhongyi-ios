@@ -1,0 +1,3387 @@
+Running altool at path '/Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
+
+2026-12-05 13:56:21.537 DEBUG: [altool.7C0C30380] INFO PLIST extracted from archive without expansion.
+2026-12-05 13:56:22.861 DEBUG: [altool.1014D6D10] 
+=======================================
+GET APP SETTINGS REQUEST:
+
+         URL: https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/clientApplicationSettings?filter[applicationName]=altool&filter[applicationVersion]=26.40.1 (174001)
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:23.068 DEBUG: [altool.7C0C31900] Download task 1 did write 5098 bytes.
+2026-12-05 13:56:23.069 DEBUG: [altool.7C0C31900] Download task 1 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_EcNnm3.tmp
+2026-12-05 13:56:23.069 DEBUG: [altool.1014D6D10] 
+=======================================
+GET APP SETTINGS RESPONSE:
+
+         URL: https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/clientApplicationSettings?filter[applicationName]=altool&filter[applicationVersion]=26.40.1 (174001)
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Length" = 1364;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:23 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "Accept-Encoding";
+    "apple-originating-system" = MZContentDeliveryService;
+    "apple-seq" = "0.0";
+    "apple-timing-app" = 13;
+    "apple-tk" = false;
+    b3 = "c903015f1314296280fcc506269244f1-72bfa1320438a615";
+    "x-apple-jingle-correlation-key" = ZEBQCXYTCQUWFAH4YUDCNESE6E;
+    "x-apple-request-uuid" = "c903015f-1314-2962-80fc-c506269244f1";
+    "x-b3-parentspanid" = 7a6abc2182b4f67f;
+    "x-b3-spanid" = 72bfa1320438a615;
+    "x-b3-traceid" = 93a5f9a1f854d7c3;
+    "x-daiquiri-debug-worker-pid" = "74092, 39961, 50147";
+    "x-daiquiri-instance" = "daiquiri:31338002:pv52p00it-qujn10213502:7987:26HOTFIX52:daiquiri-amp-all-l7shared-int-001-pv, daiquiri:33624002:pv50p00it-hyhk12033901:7987:26HOTFIX52:daiquiri-amp-processing-shared-int-001-pv, daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-daiquiri-rate-limit-timing-user" = 0;
+    "x-daiquiri-rate-limit-user" = "user-hour-lim:3600;user-hour-rem:3548;";
+}
+    httpBody: {
+  "data" : [ {
+    "type" : "clientApplicationSettings",
+    "id" : "159d68f6-ad88-48c2-8d5c-401d5eb57cca",
+    "attributes" : {
+      "applicationName" : "altool",
+      "applicationVersion" : "26.40.1.0.0.174001",
+      "applicationSettings" : {
+        "AllowsMetadataOnlyInitialImport" : false,
+        "MZWebServiceTimeOut" : 900,
+        "InstructionalTextDefaultName" : null,
+        "ITunesCrashLogServiceAddress" : "https://contentdelivery.itunes.apple.com/WebObjects/MZLabelService.woa/json/MZITunesProducerService",
+        "TerritoriesAllowedToAlterPlusQuality" : [ "JP" ],
+        "IsDisplayArtistVisible" : false,
+        "IsEnabledForMasteredForItunes" : false,
+        "IsISBNOptional" : true,
+        "IsPublicationDateOptional" : false,
+        "ShouldPricingTabBeDisplayed" : true,
+        "IsVendorIDEditablePreferenceEnabled" : true,
+        "BookSeriesSequenceNumberFormatter" : "#.#;0;#0.#",
+        "ShouldShowAllPublicationVersioningFields" : null,
+        "PublicationSubjectSchemesForPreferences" : null,
+        "VerifyZipIntegrity" : true,
+        "PerformServerVerification" : true,
+        "SkipValidatePurpleSPIUsage" : false,
+        "SkipValidateProductErrors" : true,
+        "SkipValidateFirenzeSPIUsage" : false,
+        "MZWebServiceValidateSoftwareSPIUsageMaximumSize" : 20971520,
+        "ITunesTransporterProxyDiscoveryEnabled" : null,
+        "ITunesTransporterExtraArgs" : null,
+        "musicUserGuideFilePath" : null,
+        "filmUserGuideFilePath" : null,
+        "softwareUserGuideFilePath" : "https://help.apple.com/itc/apploader/",
+        "publicationUserGuideFilePath" : null,
+        "CDEnableImportErrorChecking" : true,
+        "EnableAppBundleUploads" : false,
+        "AppBundleUploadsManifestFileLimit" : 2000
+      },
+      "allowedPlatforms" : [ {
+        "type" : 1,
+        "displayName" : "iOS App",
+        "serverID" : "Purple",
+        "sdkID" : "com.apple.platform.iphoneos",
+        "xmlID" : "ios",
+        "xmlIDAliases" : null,
+        "validationMethod" : "ios",
+        "platformCriteria" : {
+          "plistEntries" : {
+            "MinimumOSVersion" : "",
+            "LSRequiresIPhoneOS" : ""
+          }
+        },
+        "platformDirectory" : "iPhoneOS.platform",
+        "restApiPlatformUTI" : "com.apple.ipa",
+        "restApiPlatformEnum" : "IOS"
+      }, {
+        "type" : 2,
+        "displayName" : "macOS App",
+        "serverID" : "Firenze",
+        "sdkID" : "com.apple.platform.macosx",
+        "xmlID" : "osx",
+        "xmlIDAliases" : [ "macos" ],
+        "validationMethod" : "osx",
+        "platformCriteria" : {
+          "plistEntries" : {
+            "LSMinimumSystemVersion" : ""
+          }
+        },
+        "platformDirectory" : "MacOSX.platform",
+        "restApiPlatformUTI" : "com.apple.pkg",
+        "restApiPlatformEnum" : "MAC_OS"
+      }, {
+        "type" : 3,
+        "displayName" : "In-App Purchase",
+        "serverID" : "InAppPurchase",
+        "sdkID" : null,
+        "xmlID" : null,
+        "xmlIDAliases" : null,
+        "validationMethod" : "iap",
+        "platformCriteria" : null,
+        "platformDirectory" : null,
+        "restApiPlatformUTI" : null,
+        "restApiPlatformEnum" : null
+      }, {
+        "type" : 4,
+        "displayName" : "tvOS App",
+        "serverID" : "AppleTVOS",
+        "sdkID" : "com.apple.platform.appletvos",
+        "xmlID" : "appletvos",
+        "xmlIDAliases" : null,
+        "validationMethod" : "ios",
+        "platformCriteria" : {
+          "plistEntries" : {
+            "UIDeviceFamily" : "3"
+          }
+        },
+        "platformDirectory" : "AppleTVOS.platform",
+        "restApiPlatformUTI" : "com.apple.ipa",
+        "restApiPlatformEnum" : "TV_OS"
+      }, {
+        "type" : 6,
+        "displayName" : "watchOS",
+        "serverID" : null,
+        "sdkID" : "com.apple.platform.watchos",
+        "xmlID" : null,
+        "xmlIDAliases" : null,
+        "validationMethod" : "ios",
+        "platformCriteria" : null,
+        "platformDirectory" : "WatchOS.platform",
+        "restApiPlatformUTI" : null,
+        "restApiPlatformEnum" : null
+      }, {
+        "type" : 7,
+        "displayName" : "visionOS App",
+        "serverID" : "XROS",
+        "sdkID" : "com.apple.platform.xros",
+        "xmlID" : "xros",
+        "xmlIDAliases" : [ "visionos" ],
+        "validationMethod" : "xros",
+        "platformCriteria" : {
+          "plistEntries" : {
+            "UIDeviceFamily" : "7"
+          }
+        },
+        "platformDirectory" : "XROS.platform",
+        "restApiPlatformUTI" : "com.apple.ipa",
+        "restApiPlatformEnum" : "VISION_OS"
+      } ]
+    },
+    "links" : {
+      "self" : "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/clientApplicationSettings/159d68f6-ad88-48c2-8d5c-401d5eb57cca"
+    }
+  } ],
+  "links" : {
+    "self" : "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/clientApplicationSettings?filter%5BapplicationVersion%5D=26.40.1+%28174001%29&filter%5BapplicationName%5D=altool"
+  },
+  "meta" : {
+    "paging" : {
+      "limit" : 50
+    }
+  }
+}
+=======================================
+2026-12-05 13:56:23.078 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API list-apps REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/apps?include=appStoreVersions&limit=50&filter[bundleId]="com.lingdong.kangyang"&filter[appStoreVersions.platform]=IOS
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+    "x-tx-correlation-key" = "990125D7-7372-4BB0-8F5D-BA22448A4E11-0";
+    "x-tx-request-id" = "20261205-135623-0";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:23.477 DEBUG: [CDASCAPI.7C0C31900] Download task 1 did write 18693 bytes.
+2026-12-05 13:56:23.478 DEBUG: [CDASCAPI.7C0C31900] Download task 1 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_GY7dWX.tmp
+2026-12-05 13:56:23.478 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API list-apps RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/apps?include=appStoreVersions&limit=50&filter[bundleId]="com.lingdong.kangyang"&filter[appStoreVersions.platform]=IOS
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:24 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "63 ms";
+    b3 = "c7ebb5a6d844ce1522630b09a3e0cde3-ca6b86d528cbdf4e";
+    "x-apple-jingle-correlation-key" = Y7V3LJWYITHBKITDBME2HYGN4M;
+    "x-b3-parentspanid" = cbd17de8ae0e8dd3;
+    "x-b3-spanid" = ca6b86d528cbdf4e;
+    "x-b3-traceid" = deb3d84eb59de18f;
+    "x-daiquiri-debug-worker-pid" = "55925, 50281";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3570;";
+    "x-request-id" = Y7V3LJWYITHBKITDBME2HYGN4M;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-6znww:ac-gateway-api-main-865dfd9b8f-6znww:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : [ {
+    "type" : "apps",
+    "id" : "6843284382",
+    "attributes" : {
+      "accessibilityUrl" : null,
+      "name" : "灵动康养云",
+      "bundleId" : "com.lingdong.kangyang",
+      "sku" : "lingdong-kangyang-001",
+      "primaryLocale" : "zh-Hans",
+      "isOrEverWasMadeForKids" : false,
+      "subscriptionStatusUrl" : null,
+      "subscriptionStatusUrlVersion" : null,
+      "subscriptionStatusUrlForSandbox" : null,
+      "subscriptionStatusUrlVersionForSandbox" : null,
+      "contentRightsDeclaration" : null,
+      "streamlinedPurchasingEnabled" : true,
+      "groupPurchaseInvitationMode" : "APPLE_HOSTED"
+    },
+    "relationships" : {
+      "accessibilityDeclarations" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/accessibilityDeclarations",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/accessibilityDeclarations"
+        }
+      },
+      "ciProduct" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/ciProduct",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/ciProduct"
+        }
+      },
+      "betaTesters" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/betaTesters"
+        }
+      },
+      "betaGroups" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/betaGroups",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/betaGroups"
+        }
+      },
+      "appStoreVersions" : {
+        "meta" : {
+          "paging" : {
+            "total" : 1,
+            "limit" : 10
+          }
+        },
+        "data" : [ {
+          "type" : "appStoreVersions",
+          "id" : "64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76"
+        } ],
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appStoreVersions",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appStoreVersions"
+        }
+      },
+      "appTags" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appTags",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appTags"
+        }
+      },
+      "preReleaseVersions" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/preReleaseVersions",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/preReleaseVersions"
+        }
+      },
+      "betaAppLocalizations" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/betaAppLocalizations",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/betaAppLocalizations"
+        }
+      },
+      "builds" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/builds",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/builds"
+        }
+      },
+      "betaLicenseAgreement" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/betaLicenseAgreement",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/betaLicenseAgreement"
+        }
+      },
+      "betaAppReviewDetail" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/betaAppReviewDetail",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/betaAppReviewDetail"
+        }
+      },
+      "appInfos" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appInfos",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appInfos"
+        }
+      },
+      "appClips" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appClips",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appClips"
+        }
+      },
+      "appPricePoints" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appPricePoints",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appPricePoints"
+        }
+      },
+      "endUserLicenseAgreement" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/endUserLicenseAgreement",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/endUserLicenseAgreement"
+        }
+      },
+      "appPriceSchedule" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appPriceSchedule",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appPriceSchedule"
+        }
+      },
+      "appAvailabilityV2" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appAvailabilityV2",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appAvailabilityV2"
+        }
+      },
+      "inAppPurchases" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/inAppPurchases",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/inAppPurchases"
+        }
+      },
+      "subscriptionGroups" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/subscriptionGroups",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/subscriptionGroups"
+        }
+      },
+      "retentionMessages" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/retentionMessages",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/retentionMessages"
+        }
+      },
+      "gameCenterEnabledVersions" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/gameCenterEnabledVersions",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/gameCenterEnabledVersions"
+        }
+      },
+      "performanceOverviews" : {
+        "links" : {
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/performanceOverviews"
+        }
+      },
+      "perfPowerMetrics" : {
+        "links" : {
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/perfPowerMetrics"
+        }
+      },
+      "appCustomProductPages" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appCustomProductPages",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appCustomProductPages"
+        }
+      },
+      "inAppPurchasesV2" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/inAppPurchasesV2",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/inAppPurchasesV2"
+        }
+      },
+      "promotedPurchases" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/promotedPurchases",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/promotedPurchases"
+        }
+      },
+      "appEvents" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appEvents",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appEvents"
+        }
+      },
+      "reviewSubmissions" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/reviewSubmissions",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/reviewSubmissions"
+        }
+      },
+      "subscriptionGracePeriod" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/subscriptionGracePeriod",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/subscriptionGracePeriod"
+        }
+      },
+      "customerReviews" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/customerReviews",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/customerReviews"
+        }
+      },
+      "customerReviewSummarizations" : {
+        "links" : {
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/customerReviewSummarizations"
+        }
+      },
+      "gameCenterDetail" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/gameCenterDetail",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/gameCenterDetail"
+        }
+      },
+      "appStoreVersionExperimentsV2" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/appStoreVersionExperimentsV2",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/appStoreVersionExperimentsV2"
+        }
+      },
+      "alternativeDistributionKey" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/alternativeDistributionKey",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/alternativeDistributionKey"
+        }
+      },
+      "analyticsReportRequests" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/analyticsReportRequests",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/analyticsReportRequests"
+        }
+      },
+      "marketplaceSearchDetail" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/marketplaceSearchDetail",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/marketplaceSearchDetail"
+        }
+      },
+      "betaBackgroundAssetReviewSubmissions" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/betaBackgroundAssetReviewSubmissions",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/betaBackgroundAssetReviewSubmissions"
+        }
+      },
+      "buildUploads" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/buildUploads",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/buildUploads"
+        }
+      },
+      "backgroundAssets" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/backgroundAssets",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/backgroundAssets"
+        }
+      },
+      "assetLibrary" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/assetLibrary",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/assetLibrary"
+        }
+      },
+      "betaFeedbackScreenshotSubmissions" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/betaFeedbackScreenshotSubmissions",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/betaFeedbackScreenshotSubmissions"
+        }
+      },
+      "betaFeedbackCrashSubmissions" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/betaFeedbackCrashSubmissions",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/betaFeedbackCrashSubmissions"
+        }
+      },
+      "searchKeywords" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/searchKeywords",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/searchKeywords"
+        }
+      },
+      "webhooks" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/webhooks",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/webhooks"
+        }
+      },
+      "androidToIosAppMappingDetails" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/relationships/androidToIosAppMappingDetails",
+          "related" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/androidToIosAppMappingDetails"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382"
+    }
+  } ],
+  "included" : [ {
+    "type" : "appStoreVersions",
+    "id" : "64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76",
+    "attributes" : {
+      "platform" : "IOS",
+      "versionString" : "1.0",
+      "appStoreState" : "PREPARE_FOR_SUBMISSION",
+      "appVersionState" : "PREPARE_FOR_SUBMISSION",
+      "copyright" : null,
+      "reviewType" : "APP_STORE",
+      "releaseType" : "AFTER_APPROVAL",
+      "earliestReleaseDate" : null,
+      "usesIdfa" : null,
+      "downloadable" : true,
+      "createdDate" : "2026-12-05T00:38:26-08:00"
+    },
+    "relationships" : {
+      "appStoreVersionLocalizations" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/appStoreVersionLocalizations",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/appStoreVersionLocalizations"
+        }
+      },
+      "build" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/build",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/build"
+        }
+      },
+      "appStoreVersionPhasedRelease" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/appStoreVersionPhasedRelease",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/appStoreVersionPhasedRelease"
+        }
+      },
+      "gameCenterAppVersion" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/gameCenterAppVersion",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/gameCenterAppVersion"
+        }
+      },
+      "routingAppCoverage" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/routingAppCoverage",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/routingAppCoverage"
+        }
+      },
+      "appStoreReviewDetail" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/appStoreReviewDetail",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/appStoreReviewDetail"
+        }
+      },
+      "appStoreVersionSubmission" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/appStoreVersionSubmission",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/appStoreVersionSubmission"
+        }
+      },
+      "appClipDefaultExperience" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/appClipDefaultExperience",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/appClipDefaultExperience"
+        }
+      },
+      "appStoreVersionExperiments" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/appStoreVersionExperiments",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/appStoreVersionExperiments"
+        }
+      },
+      "appStoreVersionExperimentsV2" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/appStoreVersionExperimentsV2",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/appStoreVersionExperimentsV2"
+        }
+      },
+      "customerReviews" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/customerReviews",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/customerReviews"
+        }
+      },
+      "alternativeDistributionPackage" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/relationships/alternativeDistributionPackage",
+          "related" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76/alternativeDistributionPackage"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/appStoreVersions/64bcaf2e-dbf2-4d14-8fc0-68e5f1caca76"
+    }
+  } ],
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/apps?filter%5BappStoreVersions.platform%5D=IOS&filter%5BbundleId%5D=%22com.lingdong.kangyang%22&include=appStoreVersions&limit=50"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 1,
+      "limit" : 50
+    }
+  }
+}
+=======================================
+2026-12-05 13:56:23.480 DEBUG: [altool.7C0C30380] DETERMINING appleID for apps and bundleID.
+2026-12-05 13:56:23.481 DEBUG: [altool.7C0C30380] CDP8KeyFile: p8 private key loaded from '/Users/runner/.appstoreconnect/private_keys/AuthKey_4Y997WU92X.p8'.
+2026-12-05 13:56:23.484 DEBUG: [altool.7C0C32940] 
+==========================
+KPI REQUEST (CD altool version:26.40.1.174001 ran uploadPackage using JWT(null))
+  URLRequest:
+    endpoint: https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging
+     timeout: 900 seconds
+      method: POST
+ httpHeaders: {
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 187;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"items":[{"level":"INFO","message":"CD altool version:26.40.1.174001 ran uploadPackage using JWT(null)"}],"sourceApplication":"altool"},"type":"metricsAndLogging"}}
+==========================
+2026-12-05 13:56:23.490 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+--- altool ---
+ContentDelivery version 26.40.1 (174001) (API 1)
+Macintosh; macOS 26.7.2 25G332 (arm64)
+Free disk space: 95.683GB
+2026-12-05 13:56:23.491 DEBUG: [ContentDelivery.Uploader.7C0C30380] Created log file at path '~/Library/Logs/ContentDelivery/com.apple.itunes.altool/com.apple.itunes.altool_Upload_2026-12-05_13-56-23_489.txt'.
+2026-12-05 13:56:23.492 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Contacting Apple Services…
+2026-12-05 13:56:23.493 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API list-builds REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/builds?filter[app]=6843284382&filter[version]=5&filter[preReleaseVersion.platform]=IOS&include=preReleaseVersion,appStoreVersion,betaAppReviewSubmission,buildBetaDetail
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+    "x-tx-correlation-key" = "C2D63F63-8767-49A9-9ABB-AF57DF0592CD-0";
+    "x-tx-request-id" = "20261205-135623-0";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:23.663 DEBUG: [altool.7C0C31800] 
+==========================
+KPI RESPONSE (CD altool version:26.40.1.174001 ran uploadPackage using JWT(null))
+
+         URL: https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging
+ status code: 201 (created)
+    httpBody: {
+  "data" : {
+    "type" : "metricsAndLogging",
+    "id" : "6c9223e1-3f05-4664-967d-77d4ebe67c2d",
+    "links" : {
+      "self" : "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging/6c9223e1-3f05-4664-967d-77d4ebe67c2d"
+    }
+  },
+  "links" : {
+    "self" : "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging"
+  }
+}
+==========================
+2026-12-05 13:56:23.663 DEBUG: [altool.7C0C31800] logKPIName: jsonOutput as dictionary = {
+    data =     {
+        id = "6c9223e1-3f05-4664-967d-77d4ebe67c2d";
+        links =         {
+            self = "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging/6c9223e1-3f05-4664-967d-77d4ebe67c2d";
+        };
+        type = metricsAndLogging;
+    };
+    links =     {
+        self = "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging";
+    };
+}
+2026-12-05 13:56:23.664 DEBUG: [altool.7C0C31800] Sent KPI OK.
+2026-12-05 13:56:23.703 DEBUG: [CDASCAPI.7C0C31800] Download task 1 did write 379 bytes.
+2026-12-05 13:56:23.704 DEBUG: [CDASCAPI.7C0C31800] Download task 1 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_Tm70B3.tmp
+2026-12-05 13:56:23.704 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API list-builds RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/builds?filter[app]=6843284382&filter[version]=5&filter[preReleaseVersion.platform]=IOS&include=preReleaseVersion,appStoreVersion,betaAppReviewSubmission,buildBetaDetail
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:24 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "35 ms";
+    b3 = "386faeec27b29be37c78ca3fc7ac2b43-5361cee27149b6d5";
+    "x-apple-jingle-correlation-key" = HBX253BHWKN6G7DYZI74PLBLIM;
+    "x-b3-parentspanid" = 0b0456b51af7fe9a;
+    "x-b3-spanid" = 5361cee27149b6d5;
+    "x-b3-traceid" = b49032e146cd5c6b;
+    "x-daiquiri-debug-worker-pid" = "51351, 50157";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3569;";
+    "x-request-id" = HBX253BHWKN6G7DYZI74PLBLIM;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-l8nbr:ac-gateway-api-main-865dfd9b8f-l8nbr:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : [ ],
+  "included" : [ ],
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/builds?filter%5BpreReleaseVersion.platform%5D=IOS&filter%5Bversion%5D=5&filter%5Bapp%5D=6843284382&include=preReleaseVersion%2CbetaAppReviewSubmission%2CappStoreVersion%2CbuildBetaDetail"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 0,
+      "limit" : 50
+    }
+  }
+}
+=======================================
+2026-12-05 13:56:23.706 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API list-buildUploads REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/apps/6843284382/buildUploads?filter[cfBundleShortVersionString]=1.0&filter[cfBundleVersion]=5&filter[platform]=IOS
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+    "x-tx-correlation-key" = "5719CE5A-2570-4F2E-8A13-C9FF50AD41C1-0";
+    "x-tx-request-id" = "20261205-135623-0";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:23.979 DEBUG: [CDASCAPI.7C0C31900] Download task 1 did write 299 bytes.
+2026-12-05 13:56:23.981 DEBUG: [CDASCAPI.7C0C31900] Download task 1 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_vJlWJL.tmp
+2026-12-05 13:56:23.982 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API list-buildUploads RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/apps/6843284382/buildUploads?filter[cfBundleShortVersionString]=1.0&filter[cfBundleVersion]=5&filter[platform]=IOS
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:24 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "103 ms";
+    b3 = "319beb4844ee09b2082db6c614fb3f10-54c0e01cfdda5a2a";
+    "x-apple-jingle-correlation-key" = GGN6WSCE5YE3ECBNW3DBJ6Z7CA;
+    "x-b3-parentspanid" = 7700a8ec0264d389;
+    "x-b3-spanid" = 54c0e01cfdda5a2a;
+    "x-b3-traceid" = 010db050effd8de5;
+    "x-daiquiri-debug-worker-pid" = "55931, 50179";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3568;";
+    "x-request-id" = GGN6WSCE5YE3ECBNW3DBJ6Z7CA;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-92hwl:ac-gateway-api-main-865dfd9b8f-92hwl:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : [ ],
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/apps/6843284382/buildUploads?filter%5BcfBundleVersion%5D=5&filter%5Bplatform%5D=IOS&filter%5BcfBundleShortVersionString%5D=1.0"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 0,
+      "limit" : 50
+    }
+  }
+}
+=======================================
+2026-12-05 13:56:23.987 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CREATE BUILD (ASSET_UPLOAD) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploads
+     timeout: 900 seconds
+      method: POST
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 188;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"cfBundleShortVersionString":"1.0","cfBundleVersion":"5","platform":"IOS"},"relationships":{"app":{"data":{"id":"6843284382","type":"apps"}}},"type":"buildUploads"}}
+========================================
+2026-12-05 13:56:23.997 DEBUG: [ContentDelivery.Uploader.7C0C31900] *** Launching: /usr/bin/log stream --predicate process contains "altool" and subsystem == "com.apple.network" --debug --info --style compact
+2026-12-05 13:56:23.998 DEBUG: [ContentDelivery.Uploader.7C0C31900] Executing: /usr/bin/log stream --predicate process contains "altool" and subsystem == "com.apple.network" --debug --info --style compact
+2026-12-05 13:56:24.169 DEBUG: [ContentDelivery.Uploader.7C0C32940] Download task 1 sent 188 bytes (188 of 188 bytes sent).
+2026-12-05 13:56:24.466 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 1 did write 1611 bytes.
+2026-12-05 13:56:24.467 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 1 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_ltdh7s.tmp
+2026-12-05 13:56:24.468 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CREATE BUILD (ASSET_UPLOAD) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploads
+ status code: 201 (created)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:25 GMT";
+    Location = "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "231 ms";
+    b3 = "f8ad28886cc3288b4ce20db8f9ad2607-12a4e2f6ffd4dbf9";
+    "x-apple-jingle-correlation-key" = 7CWSRCDMYMUIWTHCBW4PTLJGA4;
+    "x-b3-parentspanid" = 5a0fb43ad3e7795c;
+    "x-b3-spanid" = 12a4e2f6ffd4dbf9;
+    "x-b3-traceid" = f679b46d9c093b1d;
+    "x-daiquiri-debug-worker-pid" = "55937, 50322";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3567;";
+    "x-request-id" = 7CWSRCDMYMUIWTHCBW4PTLJGA4;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-q68b8:ac-gateway-api-main-865dfd9b8f-q68b8:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploads",
+    "id" : "b316f6cc-9efc-4711-8c86-83ae164bd52b",
+    "attributes" : {
+      "cfBundleShortVersionString" : "1.0",
+      "cfBundleVersion" : "5",
+      "createdDate" : "2026-12-05T05:56:24.867-08:00",
+      "state" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "infos" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "platform" : "IOS",
+      "uploadedDate" : null
+    },
+    "relationships" : {
+      "buildUploadFiles" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/buildUploadFiles",
+          "related" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadFiles"
+        }
+      },
+      "buildUploadBundles" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/buildUploadBundles",
+          "related" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadBundles"
+        }
+      },
+      "deliveryNotifications" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/deliveryNotifications"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads"
+  }
+}
+=======================================
+2026-12-05 13:56:24.469 DEBUG: [ContentDelivery.Uploader.7C0C30380] Received buildUploads ID: b316f6cc-9efc-4711-8c86-83ae164bd52b
+2026-12-05 13:56:24.487 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+--- altool ---
+ContentDelivery version 26.40.1 (174001) (API 1)
+Macintosh; macOS 26.7.2 25G332 (arm64)
+Free disk space: 95.683GB
+2026-12-05 13:56:24.489 DEBUG: [ContentDelivery.Uploader.7C0C30380] Created log file at path '~/Library/Logs/ContentDelivery/com.apple.itunes.altool/com.apple.itunes.altool_Upload_2026-12-05_13-56-24_486.txt'.
+2026-12-05 13:56:24.489 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state machine...
+2026-12-05 13:56:24.489 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStateBegin'...
+2026-12-05 13:56:24.491 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Making copy of ‘LingdongKangyang.ipa’…
+2026-12-05 13:56:24.492 DEBUG: [ContentDelivery.Uploader.7C0C30380] Copied '~/work/_temp/export/LingdongKangyang.ipa' to '~/Library/Caches/com.apple.cds/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955/LingdongKangyang.ipa'.
+2026-12-05 13:56:24.522 DEBUG: [ContentDelivery.Uploader.7C0C30380] Uploading file: LingdongKangyang.ipa
+           File size: 5697695
+            Apple ID: 6843284382
+Short version string: 1.0
+      Version string: 5
+            Platform: iOS App
+2026-12-05 13:56:24.522 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Preparing to upload ‘LingdongKangyang.ipa’…
+2026-12-05 13:56:24.522 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStateComputeAssetChecksum'...
+2026-12-05 13:56:24.547 DEBUG: [ContentDelivery.Uploader.7C0C30380] Estimated part size: 5242880
+Part checksums:(
+    CD995E0AB74E2E0DACA9EEC0DA1FA9DD,
+    216B99F37E4AFACE5A8813A92709DB32
+)
+2026-12-05 13:56:24.547 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStateRequestCreateContainer'...
+2026-12-05 13:56:24.551 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API build-uploads REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+    "x-tx-correlation-key" = "AA5948AA-8061-470D-80B6-70F1838C292B-0";
+    "x-tx-request-id" = "20261205-135624-0";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:24.899 DEBUG: [CDASCAPI.7C0C33C00] Download task 1 did write 1644 bytes.
+2026-12-05 13:56:24.899 DEBUG: [CDASCAPI.7C0C33C00] Download task 1 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_2WbxkH.tmp
+2026-12-05 13:56:24.900 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API build-uploads RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:25 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "164 ms";
+    b3 = "5b99e85adcced715bc32a136e79de6a6-aaa4596809669fed";
+    "x-apple-jingle-correlation-key" = LOM6QWW4Z3LRLPBSUE3OPHPGUY;
+    "x-b3-parentspanid" = 3693ae5c9993e2be;
+    "x-b3-spanid" = aaa4596809669fed;
+    "x-b3-traceid" = ffba891b66bae11f;
+    "x-daiquiri-debug-worker-pid" = "51362, 50309";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3566;";
+    "x-request-id" = LOM6QWW4Z3LRLPBSUE3OPHPGUY;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-bcq46:ac-gateway-api-main-865dfd9b8f-bcq46:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploads",
+    "id" : "b316f6cc-9efc-4711-8c86-83ae164bd52b",
+    "attributes" : {
+      "cfBundleShortVersionString" : "1.0",
+      "cfBundleVersion" : "5",
+      "createdDate" : "2026-12-05T05:56:24-08:00",
+      "state" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "infos" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "platform" : "IOS",
+      "uploadedDate" : null
+    },
+    "relationships" : {
+      "buildUploadFiles" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/buildUploadFiles",
+          "related" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadFiles"
+        }
+      },
+      "buildUploadBundles" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/buildUploadBundles",
+          "related" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadBundles"
+        }
+      },
+      "deliveryNotifications" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/deliveryNotifications"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b"
+  }
+}
+=======================================
+2026-12-05 13:56:24.901 DEBUG: [ContentDelivery.Uploader.7C0C30380] buildUpload 'b316f6cc-9efc-4711-8c86-83ae164bd52b' is in state AWAITING_UPLOAD; looking for buildUploadFiles.
+2026-12-05 13:56:24.903 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadFiles
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+    "x-tx-correlation-key" = "AA5948AA-8061-470D-80B6-70F1838C292B-1";
+    "x-tx-request-id" = "20261205-135624-1";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:25.096 DEBUG: [CDASCAPI.7C0C33C00] Download task 2 did write 239 bytes.
+2026-12-05 13:56:25.097 DEBUG: [CDASCAPI.7C0C33C00] Download task 2 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_0Q9Y40.tmp
+2026-12-05 13:56:25.098 DEBUG: [CDASCAPI.7C0C30380] 
+=======================================
+APP STORE CONNECT API RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadFiles
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:25 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "123 ms";
+    b3 = "66b263fa0d1368334d77f17ca81f511b-5479e91d5a3b452d";
+    "x-apple-jingle-correlation-key" = M2ZGH6QNCNUDGTLX6F6KQH2RDM;
+    "x-b3-parentspanid" = 67ba086d88f67fd2;
+    "x-b3-spanid" = 5479e91d5a3b452d;
+    "x-b3-traceid" = 321f4e9463343d37;
+    "x-daiquiri-debug-worker-pid" = "51350, 50309";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3565;";
+    "x-request-id" = M2ZGH6QNCNUDGTLX6F6KQH2RDM;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-cxqzk:ac-gateway-api-main-865dfd9b8f-cxqzk:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : [ ],
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadFiles"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 0,
+      "limit" : 50
+    }
+  }
+}
+=======================================
+2026-12-05 13:56:25.098 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStateUploadAssetDescription'...
+2026-12-05 13:56:25.100 DEBUG: [ContentDelivery.Uploader.7C0C30380] No asset describer was set; using default describer.
+2026-12-05 13:56:25.101 DEBUG: [ContentDelivery.Uploader.7C0C30380] myBundlePath: /Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework
+2026-12-05 13:56:25.117 DEBUG: [ContentDelivery.Uploader.7C0C30380] Searching for swinfo at: /Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/swinfo
+2026-12-05 13:56:25.118 DEBUG: [ContentDelivery.Uploader.7C0C30380] Calling swinfo at '/Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/swinfo'.
+2026-12-05 13:56:25.120 DEBUG: [ContentDelivery.Uploader.7C0C30380] Executing: /Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/swinfo -f /Users/runner/work/_temp/export/LingdongKangyang.ipa --extra-args /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/swinfo-extra-args-01E03B09-90C4-4775-BD0D-7E552D00EC36.plist --platform ios -o /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml --plistFormat binary --output-spi
+2026-12-05 13:56:51.558 DEBUG: [ContentDelivery.Uploader.7C0C30380] Task ‘CDTask’ did terminate in ‘CDSwinfoCommandExecutor’ with exit code 0.
+2026-12-05 13:56:51.560 DEBUG: [ContentDelivery.Uploader.7C0C30380] Finished: '/Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/swinfo -f /Users/runner/work/_temp/export/LingdongKangyang.ipa --extra-args /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/swinfo-extra-args-01E03B09-90C4-4775-BD0D-7E552D00EC36.plist --platform ios -o /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml --plistFormat binary --output-spi' with status 0
+2026-12-05 13:56:51.560 DEBUG: [ContentDelivery.Uploader.7C0C30380] *** /Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/swinfo
+stdout: spi-output-file: /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip
+
+2026-12-05 13:56:51.562 DEBUG: [ContentDelivery.Uploader.7C0C30380] dealloc CDAbstractToolExecutor (CDSwinfoCommandExecutor), cdTask=/Applications/Xcode_26.6.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/swinfo -f /Users/runner/work/_temp/export/LingdongKangyang.ipa --extra-args /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/swinfo-extra-args-01E03B09-90C4-4775-BD0D-7E552D00EC36.plist --platform ios -o /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml --plistFormat binary --output-spi
+2026-12-05 13:56:51.563 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Analyzing package…
+2026-12-05 13:56:51.563 DEBUG: [ContentDelivery.Uploader.7C0C30380] Asset description file: /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml
+2026-12-05 13:56:51.563 DEBUG: [ContentDelivery.Uploader.7C0C30380] SPI file: /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip
+2026-12-05 13:56:51.570 DEBUG: [ContentDelivery.Uploader.7C0C30380] Creating container for asset description.
+2026-12-05 13:56:51.571 DEBUG: [ContentDelivery.Uploader.7C0C30380] Getting upload instructions for asset description.
+2026-12-05 13:56:51.573 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+RETRIEVE UPLOAD OPERATIONS (UPLOADING ASSET DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles
+     timeout: 900 seconds
+      method: POST
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 322;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"assetType":"ASSET_DESCRIPTION","fileName":"asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml","fileSize":1339695,"uti":"com.apple.binary-property-list"},"relationships":{"buildUpload":{"data":{"id":"b316f6cc-9efc-4711-8c86-83ae164bd52b","type":"buildUploads"}}},"type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:56:51.574 DEBUG: [ContentDelivery.Uploader.7C0C32940] *** Launching: /usr/bin/log stream --predicate process contains "altool" and subsystem == "com.apple.network" --debug --info --style compact
+2026-12-05 13:56:51.575 DEBUG: [ContentDelivery.Uploader.7C0C32940] Executing: /usr/bin/log stream --predicate process contains "altool" and subsystem == "com.apple.network" --debug --info --style compact
+2026-12-05 13:56:51.704 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 1 sent 322 bytes (322 of 322 bytes sent).
+2026-12-05 13:56:52.137 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 1 did write 1864 bytes.
+2026-12-05 13:56:52.138 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 1 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_TA0Y1t.tmp
+2026-12-05 13:56:52.139 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+RETRIEVE UPLOAD OPERATIONS (UPLOADING ASSET DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles
+ status code: 201 (created)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:52 GMT";
+    Location = "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "365 ms";
+    b3 = "f0e085930d880ea5732b55d4b0012e08-2553c99cc7c1c1d3";
+    "x-apple-jingle-correlation-key" = 6DQILEYNRAHKK4ZLKXKLAAJOBA;
+    "x-b3-parentspanid" = 92f80832210ba6e0;
+    "x-b3-spanid" = 2553c99cc7c1c1d3;
+    "x-b3-traceid" = f0b8ebaba6b401ec;
+    "x-daiquiri-debug-worker-pid" = "55936, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3564;";
+    "x-request-id" = 6DQILEYNRAHKK4ZLKXKLAAJOBA;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-bcq46:ac-gateway-api-main-865dfd9b8f-bcq46:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : null,
+        "composite" : null
+      },
+      "uploadOperations" : [ {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/xP-NB7A2EU5gjAtvJG-TVQPB3dHRppAAvIuX4K1URa4_U003d-1796479012434?partNumber=1&uploadId=b9558d80-f0b3-11f1-907f-765723068b2d&apple-asset-repo-correlation-key=6DQILEYNRAHKK4ZLKXKLAAJOBA&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135652Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=6293d315abf37309cd731386ae664750080d430718aaf1eab1046dc197226946",
+        "length" : 1339695,
+        "offset" : 0,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:56:52.601-08:00",
+        "partNumber" : 1,
+        "entityTag" : null
+      } ],
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles"
+  }
+}
+=======================================
+2026-12-05 13:56:52.144 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+UPDATE buildUploadFiles CHECKSUM REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: PATCH
+ httpHeaders: {
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 272;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"sourceFileChecksums":{"composite":{"algorithm":"MD5","hash":"4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695"},"file":{"algorithm":"MD5","hash":"D662F17BFC6E733665AEA8F2BD618DEE"}}},"id":"17ac23d6-c2e3-4d1d-ba71-5335e6789629","type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:56:52.148 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 2 sent 272 bytes (272 of 272 bytes sent).
+2026-12-05 13:56:52.801 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 2 did write 2095 bytes.
+2026-12-05 13:56:52.802 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 2 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_RDS3Ga.tmp
+2026-12-05 13:56:52.803 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+UPDATE buildUploadFiles CHECKSUM RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:53 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "585 ms";
+    b3 = "082dcf41a05f6ebe9163d852d7b1ded4-5dca7de01e835ae9";
+    "x-apple-jingle-correlation-key" = BAW46QNAL5XL5ELD3BJNPMO62Q;
+    "x-b3-parentspanid" = 98c17b41a354db76;
+    "x-b3-spanid" = 5dca7de01e835ae9;
+    "x-b3-traceid" = 1c3adafb455df0e0;
+    "x-daiquiri-debug-worker-pid" = "55943, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3563;";
+    "x-request-id" = BAW46QNAL5XL5ELD3BJNPMO62Q;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-bcq46:ac-gateway-api-main-865dfd9b8f-bcq46:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : [ {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/xP-NB7A2EU5gjAtvJG-TVQPB3dHRppAAvIuX4K1URa4_U003d-1796479012434?partNumber=1&uploadId=b9558d80-f0b3-11f1-907f-765723068b2d&apple-asset-repo-correlation-key=6DQILEYNRAHKK4ZLKXKLAAJOBA&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135652Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=6293d315abf37309cd731386ae664750080d430718aaf1eab1046dc197226946",
+        "length" : 1339695,
+        "offset" : 0,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:56:52.601-08:00",
+        "partNumber" : 1,
+        "entityTag" : null
+      } ],
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:56:52.804 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Sending analysis to App Store Connect…
+2026-12-05 13:56:52.804 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+UPLOADING ASSET DESCRIPTION
+=======================================
+2026-12-05 13:56:52.807 DEBUG: [ContentDelivery.Uploader.7C0C30380] Created the temporary directory '/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:56:52.819 DEBUG: [ContentDelivery.Uploader.7C0C30380] Part 1 still needs to be uploaded (1339695 bytes).
+2026-12-05 13:56:52.820 DEBUG: [ContentDelivery.Uploader.7C0C30380] Part 1 will expire on 2026-12-12T13:56:52.601000+00:00.
+2026-12-05 13:56:52.829 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote part 1 to temp file '/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955/Part-1.tmp'.
+2026-12-05 13:56:52.830 DEBUG: [ContentDelivery.Uploader.7C0C30380] Adding upload task for part 1.
+2026-12-05 13:56:52.831 DEBUG: [ContentDelivery.Uploader.7C0C30380] Waiting for 1 upload task to finish.
+2026-12-05 13:56:53.181 DEBUG: [ContentDelivery.Uploader.7C0C33100] PROGRESS - PART 1 (1339695) - 'asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml' 100.00% (1339695/1339695)
+2026-12-05 13:56:53.705 DEBUG: [ContentDelivery.Uploader.7C08AC200] COMPLETED - PART 1 - asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml - eTag: "D662F17BFC6E733665AEA8F2BD618DEE"
+2026-12-05 13:56:53.707 DEBUG: [ContentDelivery.Uploader.7C08AC200] Removed temporary part file '/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955/Part-1.tmp'.
+2026-12-05 13:56:53.708 DEBUG: [ContentDelivery.Uploader.7C08AC200] Saving uploader state (CDUploaderStateUploadAssetDescription) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:56:53.714 DEBUG: [ContentDelivery.Uploader.7C08AC200] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:56:53.714 DEBUG: [ContentDelivery.Uploader.7C08AC200] All parts have been uploaded.
+2026-12-05 13:56:53.715 DEBUG: [ContentDelivery.Uploader.7C0C30380] Time to transfer: 0.352 seconds
+2026-12-05 13:56:53.716 DEBUG: [ContentDelivery.Uploader.7C0C30380] Removed temporary directory '/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:56:53.720 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:54.131 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 4 did write 2125 bytes.
+2026-12-05 13:56:54.132 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 4 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_hSrpBQ.tmp
+2026-12-05 13:56:54.133 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:54 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "335 ms";
+    b3 = "8b4355b6a038b413d0c5b8bf0132c7e3-b3b7b0b44f77f095";
+    "x-apple-jingle-correlation-key" = RNBVLNVAHC2BHUGFXC7QCMWH4M;
+    "x-b3-parentspanid" = 37cae502e9860a6e;
+    "x-b3-spanid" = b3b7b0b44f77f095;
+    "x-b3-traceid" = 69ee27721d2d1af1;
+    "x-daiquiri-debug-worker-pid" = "55954, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3562;";
+    "x-request-id" = RNBVLNVAHC2BHUGFXC7QCMWH4M;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-pv4wg:ac-gateway-api-main-865dfd9b8f-pv4wg:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : [ {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/xP-NB7A2EU5gjAtvJG-TVQPB3dHRppAAvIuX4K1URa4_U003d-1796479012434?partNumber=1&uploadId=b9558d80-f0b3-11f1-907f-765723068b2d&apple-asset-repo-correlation-key=6DQILEYNRAHKK4ZLKXKLAAJOBA&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135652Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=6293d315abf37309cd731386ae664750080d430718aaf1eab1046dc197226946",
+        "length" : 1339695,
+        "offset" : 0,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:56:52.601-08:00",
+        "partNumber" : 1,
+        "entityTag" : "D662F17BFC6E733665AEA8F2BD618DEE"
+      } ],
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:56:54.134 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Waiting for App Store Connect analysis response…
+2026-12-05 13:56:54.135 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (UPLOADING ASSET DESCRIPTION)
+=======================================
+2026-12-05 13:56:54.138 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (UPLOADING ASSET DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: PATCH
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 111;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"uploaded":true},"id":"17ac23d6-c2e3-4d1d-ba71-5335e6789629","type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:56:54.142 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 5 sent 111 bytes (111 of 111 bytes sent).
+2026-12-05 13:56:55.788 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 5 did write 1162 bytes.
+2026-12-05 13:56:55.789 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 5 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_yK2dYy.tmp
+2026-12-05 13:56:55.791 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (UPLOADING ASSET DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:56 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "1593 ms";
+    b3 = "b22c9094642c5da86cd61b16c8e21666-6a808166160b2fd8";
+    "x-apple-jingle-correlation-key" = WIWJBFDEFRO2Q3GWDMLMRYQWMY;
+    "x-b3-parentspanid" = bef7f9506e78b0fe;
+    "x-b3-spanid" = 6a808166160b2fd8;
+    "x-b3-traceid" = 60510390f7f30722;
+    "x-daiquiri-debug-worker-pid" = "51331, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3561;";
+    "x-request-id" = WIWJBFDEFRO2Q3GWDMLMRYQWMY;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-5v8ft:ac-gateway-api-main-865dfd9b8f-5v8ft:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:56:55.793 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+========================================
+Set ASSET_DESCRIPTION status to UPLOAD_COMPLETE
+========================================
+2026-12-05 13:56:55.795 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:55.962 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 6 did write 1162 bytes.
+2026-12-05 13:56:55.964 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 6 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_MOt9tv.tmp
+2026-12-05 13:56:55.969 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:56 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "108 ms";
+    b3 = "0365be8d89c9314d8a8c814939008305-bc722dfd535ee182";
+    "x-apple-jingle-correlation-key" = ANS35DMJZEYU3CUMQFETSAEDAU;
+    "x-b3-parentspanid" = e712dd731591b0e9;
+    "x-b3-spanid" = bc722dfd535ee182;
+    "x-b3-traceid" = dec3c57ead4f7658;
+    "x-daiquiri-debug-worker-pid" = "51331, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3560;";
+    "x-request-id" = ANS35DMJZEYU3CUMQFETSAEDAU;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-5v8ft:ac-gateway-api-main-865dfd9b8f-5v8ft:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:56:55.975 DEBUG: [ContentDelivery.Uploader.7C0C30380] Waiting for 'ASSET_DESCRIPTION' to complete.
+2026-12-05 13:56:55.977 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Waiting for App Store Connect analysis response…
+2026-12-05 13:56:55.979 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:56:56.162 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 7 did write 1162 bytes.
+2026-12-05 13:56:56.163 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 7 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_jXqfCv.tmp
+2026-12-05 13:56:56.165 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:56:56 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "125 ms";
+    b3 = "e9ac3c1326ba06bb2f18e262741a1602-f0b16315c0609f0e";
+    "x-apple-jingle-correlation-key" = 5GWDYEZGXIDLWLYY4JRHIGQWAI;
+    "x-b3-parentspanid" = 3086b801788cb8c5;
+    "x-b3-spanid" = f0b16315c0609f0e;
+    "x-b3-traceid" = a098fd01764ed722;
+    "x-daiquiri-debug-worker-pid" = "47660, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3559;";
+    "x-request-id" = 5GWDYEZGXIDLWLYY4JRHIGQWAI;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-cxqzk:ac-gateway-api-main-865dfd9b8f-cxqzk:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:56:56.167 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'UPLOAD_COMPLETE' (200).
+2026-12-05 13:56:56.168 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will check again in 5 seconds.
+2026-12-05 13:57:01.177 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:01.330 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 8 did write 1162 bytes.
+2026-12-05 13:57:01.330 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 8 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_g7TxO9.tmp
+2026-12-05 13:57:01.331 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:01 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "97 ms";
+    b3 = "d07534511a228f73bb9c6e2069860e11-c55ab20691d58aa9";
+    "x-apple-jingle-correlation-key" = 2B2TIUI2EKHXHO44NYQGTBQOCE;
+    "x-b3-parentspanid" = e62d483bce2e8216;
+    "x-b3-spanid" = c55ab20691d58aa9;
+    "x-b3-traceid" = 44f4b8fd724b3a07;
+    "x-daiquiri-debug-worker-pid" = "55936, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3558;";
+    "x-request-id" = 2B2TIUI2EKHXHO44NYQGTBQOCE;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-4xdn2:ac-gateway-api-main-865dfd9b8f-4xdn2:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:57:01.332 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'UPLOAD_COMPLETE' (200).
+2026-12-05 13:57:01.332 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will check again in 5 seconds.
+2026-12-05 13:57:06.393 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:06.549 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 9 did write 1162 bytes.
+2026-12-05 13:57:06.549 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 9 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_8BB62L.tmp
+2026-12-05 13:57:06.550 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:07 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "102 ms";
+    b3 = "6719f11182c00d806c533b763787b9bd-f3b3f0025bb37707";
+    "x-apple-jingle-correlation-key" = M4M7CEMCYAGYA3CTHN3DPB5ZXU;
+    "x-b3-parentspanid" = 3c803121a4d07a94;
+    "x-b3-spanid" = f3b3f0025bb37707;
+    "x-b3-traceid" = 67103759ca2eac86;
+    "x-daiquiri-debug-worker-pid" = "51335, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3557;";
+    "x-request-id" = M4M7CEMCYAGYA3CTHN3DPB5ZXU;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-l5rwp:ac-gateway-api-main-865dfd9b8f-l5rwp:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:57:06.551 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'UPLOAD_COMPLETE' (200).
+2026-12-05 13:57:06.551 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will check again in 5 seconds.
+2026-12-05 13:57:11.641 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:11.806 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 10 did write 1162 bytes.
+2026-12-05 13:57:11.806 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 10 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_XMlC5w.tmp
+2026-12-05 13:57:11.808 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:12 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "85 ms";
+    b3 = "9f246fe0530514bf724bc408d4fe84b2-92285c46991c67d8";
+    "x-apple-jingle-correlation-key" = T4SG7YCTAUKL64SLYQENJ7UEWI;
+    "x-b3-parentspanid" = e00a799fa792d47d;
+    "x-b3-spanid" = 92285c46991c67d8;
+    "x-b3-traceid" = f61ae53801ee69f4;
+    "x-daiquiri-debug-worker-pid" = "51335, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3556;";
+    "x-request-id" = T4SG7YCTAUKL64SLYQENJ7UEWI;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-kvb4b:ac-gateway-api-main-865dfd9b8f-kvb4b:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:57:11.809 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'UPLOAD_COMPLETE' (200).
+2026-12-05 13:57:11.810 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will check again in 5 seconds.
+2026-12-05 13:57:16.927 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:17.083 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 11 did write 1476 bytes.
+2026-12-05 13:57:17.084 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 11 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_iwPRDz.tmp
+2026-12-05 13:57:17.086 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_DESCRIPTION) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:17 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "72 ms";
+    b3 = "e99946552a0a508eb0e78bb5aca9fcd7-2ee7e644181895a1";
+    "x-apple-jingle-correlation-key" = 5GMUMVJKBJII5MHHRO22ZKP424;
+    "x-b3-parentspanid" = f6bb00ee2a4503fc;
+    "x-b3-spanid" = 2ee7e644181895a1;
+    "x-b3-traceid" = e9a8bf0723aa4c24;
+    "x-daiquiri-debug-worker-pid" = "47659, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3555;";
+    "x-request-id" = 5GMUMVJKBJII5MHHRO22ZKP424;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-92hwl:ac-gateway-api-main-865dfd9b8f-92hwl:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "17ac23d6-c2e3-4d1d-ba71-5335e6789629",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ {
+          "code" : "90725",
+          "description" : "SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution."
+        } ],
+        "state" : "COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/435d77a2-73df-40cf-bf44-c0dd6901e270",
+      "assetType" : "ASSET_DESCRIPTION",
+      "fileName" : "asset-description-3C356929-C225-4302-9D33-DC220A23815E.xml",
+      "fileSize" : 1339695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "D662F17BFC6E733665AEA8F2BD618DEE",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "4FFE4EA1A973EDA3DAB9AD09B9A204C4-1-1339695",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.apple.binary-property-list"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/17ac23d6-c2e3-4d1d-ba71-5335e6789629"
+  }
+}
+=======================================
+2026-12-05 13:57:17.087 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'COMPLETE' (200).
+2026-12-05 13:57:17.092 DEBUG: [ContentDelivery.Uploader.7C0C30380] Saving uploader state (CDUploaderStateUploadAssetDescription) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:17.106 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:17.127 DEBUG: [ContentDelivery.Uploader.7C0C30380] Creating container for SPI analysis.
+2026-12-05 13:57:17.127 DEBUG: [ContentDelivery.Uploader.7C0C30380] Getting upload instructions for SPI analysis.
+2026-12-05 13:57:17.129 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+RETRIEVE UPLOAD OPERATIONS (UPLOADING SPI ANALYSIS) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles
+     timeout: 900 seconds
+      method: POST
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 317;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"assetType":"ASSET_SPI","fileName":"DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip","fileSize":2679414,"uti":"com.pkware.zip-archive"},"relationships":{"buildUpload":{"data":{"id":"b316f6cc-9efc-4711-8c86-83ae164bd52b","type":"buildUploads"}}},"type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:57:17.132 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 12 sent 317 bytes (317 of 317 bytes sent).
+2026-12-05 13:57:17.569 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 12 did write 1859 bytes.
+2026-12-05 13:57:17.570 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 12 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_vqacfD.tmp
+2026-12-05 13:57:17.571 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+RETRIEVE UPLOAD OPERATIONS (UPLOADING SPI ANALYSIS) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles
+ status code: 201 (created)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:18 GMT";
+    Location = "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "381 ms";
+    b3 = "fe75e851e0e624835d0675d6c98ddf96-3815b47008049abd";
+    "x-apple-jingle-correlation-key" = 7Z26QUPA4YSIGXIGOXLMTDO7SY;
+    "x-b3-parentspanid" = 6b579ff7a42093d0;
+    "x-b3-spanid" = 3815b47008049abd;
+    "x-b3-traceid" = fca795e35540a031;
+    "x-daiquiri-debug-worker-pid" = "47659, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3554;";
+    "x-request-id" = 7Z26QUPA4YSIGXIGOXLMTDO7SY;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-2tdbr:ac-gateway-api-main-865dfd9b8f-2tdbr:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : null,
+        "composite" : null
+      },
+      "uploadOperations" : [ {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/5zRdiuHAP0aZtvJqIt3TWNM1MDGtm2ywg2wJrmQEqjo_U003d-1796479037829?partNumber=1&uploadId=c878d3d0-f0b3-11f1-8684-7a39433c5b9d&apple-asset-repo-correlation-key=7Z26QUPA4YSIGXIGOXLMTDO7SY&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135718Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=d082205b3654db7bb815e7a032ef143f0fb92d4495b9a034614158d632b38496",
+        "length" : 2679414,
+        "offset" : 0,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:57:18.018-08:00",
+        "partNumber" : 1,
+        "entityTag" : null
+      } ],
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles"
+  }
+}
+=======================================
+2026-12-05 13:57:17.576 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+UPDATE buildUploadFiles CHECKSUM REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: PATCH
+ httpHeaders: {
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 272;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"sourceFileChecksums":{"composite":{"algorithm":"MD5","hash":"B48CD3698BFD528495C4B1297286E9B0-1-2679414"},"file":{"algorithm":"MD5","hash":"FC6E1A5B5D16A08E8DD37DE983E52C01"}}},"id":"67c91a5e-4999-4e43-83db-c5b1fb2082c1","type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:57:17.585 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 13 sent 272 bytes (272 of 272 bytes sent).
+2026-12-05 13:57:18.212 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 13 did write 2090 bytes.
+2026-12-05 13:57:18.213 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 13 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_OtR6r6.tmp
+2026-12-05 13:57:18.215 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+UPDATE buildUploadFiles CHECKSUM RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:18 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "555 ms";
+    b3 = "98fd53711c3db38b1b87fff58764e483-96be9d5d6122dd6b";
+    "x-apple-jingle-correlation-key" = TD6VG4I4HWZYWG4H772YOZHEQM;
+    "x-b3-parentspanid" = aab88eedaa0b8dda;
+    "x-b3-spanid" = 96be9d5d6122dd6b;
+    "x-b3-traceid" = bc34bc1ededadab5;
+    "x-daiquiri-debug-worker-pid" = "55943, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3553;";
+    "x-request-id" = TD6VG4I4HWZYWG4H772YOZHEQM;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-x7lrp:ac-gateway-api-main-865dfd9b8f-x7lrp:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : [ {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/5zRdiuHAP0aZtvJqIt3TWNM1MDGtm2ywg2wJrmQEqjo_U003d-1796479037829?partNumber=1&uploadId=c878d3d0-f0b3-11f1-8684-7a39433c5b9d&apple-asset-repo-correlation-key=7Z26QUPA4YSIGXIGOXLMTDO7SY&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135718Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=d082205b3654db7bb815e7a032ef143f0fb92d4495b9a034614158d632b38496",
+        "length" : 2679414,
+        "offset" : 0,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:57:18.018-08:00",
+        "partNumber" : 1,
+        "entityTag" : null
+      } ],
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:18.218 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Sending SPI analysis to App Store Connect…
+2026-12-05 13:57:18.219 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+UPLOADING SPI ANALYSIS
+=======================================
+2026-12-05 13:57:18.220 DEBUG: [ContentDelivery.Uploader.7C0C30380] Created the temporary directory '/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:18.227 DEBUG: [ContentDelivery.Uploader.7C0C30380] Part 1 still needs to be uploaded (2679414 bytes).
+2026-12-05 13:57:18.228 DEBUG: [ContentDelivery.Uploader.7C0C30380] Part 1 will expire on 2026-12-12T13:57:18.018000+00:00.
+2026-12-05 13:57:18.240 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote part 1 to temp file '/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955/Part-1.tmp'.
+2026-12-05 13:57:18.241 DEBUG: [ContentDelivery.Uploader.7C0C30380] Adding upload task for part 1.
+2026-12-05 13:57:18.243 DEBUG: [ContentDelivery.Uploader.7C0C30380] Waiting for 1 upload task to finish.
+2026-12-05 13:57:18.310 DEBUG: [ContentDelivery.Uploader.7C0C33100] PROGRESS - PART 1 (2679414) - 'DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip' 100.00% (2679414/2679414)
+2026-12-05 13:57:18.625 DEBUG: [ContentDelivery.Uploader.7C0C33C00] COMPLETED - PART 1 - DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip - eTag: "FC6E1A5B5D16A08E8DD37DE983E52C01"
+2026-12-05 13:57:18.628 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Removed temporary part file '/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955/Part-1.tmp'.
+2026-12-05 13:57:18.629 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Saving uploader state (CDUploaderStateUploadAssetDescription) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:18.633 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:18.633 DEBUG: [ContentDelivery.Uploader.7C0C33C00] All parts have been uploaded.
+2026-12-05 13:57:18.634 DEBUG: [ContentDelivery.Uploader.7C0C30380] Time to transfer: 0.071 seconds
+2026-12-05 13:57:18.635 DEBUG: [ContentDelivery.Uploader.7C0C30380] Removed temporary directory '/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:18.639 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:19.045 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 15 did write 2120 bytes.
+2026-12-05 13:57:19.046 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 15 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_U4xJaz.tmp
+2026-12-05 13:57:19.047 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:19 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "337 ms";
+    b3 = "6e13715dcbb3dd4aef89e1d442bd52c5-23158033c0e48b90";
+    "x-apple-jingle-correlation-key" = NYJXCXOLWPOUV34J4HKEFPKSYU;
+    "x-b3-parentspanid" = 2b8c610eddf6ede5;
+    "x-b3-spanid" = 23158033c0e48b90;
+    "x-b3-traceid" = 080872cda5f5c714;
+    "x-daiquiri-debug-worker-pid" = "55954, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3552;";
+    "x-request-id" = NYJXCXOLWPOUV34J4HKEFPKSYU;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-4xdn2:ac-gateway-api-main-865dfd9b8f-4xdn2:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : [ {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/5zRdiuHAP0aZtvJqIt3TWNM1MDGtm2ywg2wJrmQEqjo_U003d-1796479037829?partNumber=1&uploadId=c878d3d0-f0b3-11f1-8684-7a39433c5b9d&apple-asset-repo-correlation-key=7Z26QUPA4YSIGXIGOXLMTDO7SY&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135718Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=d082205b3654db7bb815e7a032ef143f0fb92d4495b9a034614158d632b38496",
+        "length" : 2679414,
+        "offset" : 0,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:57:18.018-08:00",
+        "partNumber" : 1,
+        "entityTag" : "FC6E1A5B5D16A08E8DD37DE983E52C01"
+      } ],
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:19.050 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Waiting for App Store Connect SPI analysis response…
+2026-12-05 13:57:19.051 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (UPLOADING SPI ANALYSIS)
+=======================================
+2026-12-05 13:57:19.054 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (UPLOADING SPI ANALYSIS) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: PATCH
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 111;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"uploaded":true},"id":"67c91a5e-4999-4e43-83db-c5b1fb2082c1","type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:57:19.059 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 16 sent 111 bytes (111 of 111 bytes sent).
+2026-12-05 13:57:20.861 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 16 did write 1157 bytes.
+2026-12-05 13:57:20.863 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 16 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_w66JHX.tmp
+2026-12-05 13:57:20.865 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (UPLOADING SPI ANALYSIS) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:21 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "1750 ms";
+    b3 = "344ac208806eb29adf88b5d4d8455acf-1f3fb86af37acae4";
+    "x-apple-jingle-correlation-key" = GRFMECEAN2ZJVX4IWXKNQRK2Z4;
+    "x-b3-parentspanid" = c578bf540e4e4976;
+    "x-b3-spanid" = 1f3fb86af37acae4;
+    "x-b3-traceid" = 15be03442c2a409b;
+    "x-daiquiri-debug-worker-pid" = "47686, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3551;";
+    "x-request-id" = GRFMECEAN2ZJVX4IWXKNQRK2Z4;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-pqxj6:ac-gateway-api-main-865dfd9b8f-pqxj6:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:20.867 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+========================================
+Set ASSET_SPI status to UPLOAD_COMPLETE
+========================================
+2026-12-05 13:57:20.869 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:21.211 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 17 did write 1157 bytes.
+2026-12-05 13:57:21.212 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 17 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_wCgSng.tmp
+2026-12-05 13:57:21.213 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:21 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "97 ms";
+    b3 = "f2bd94ca4938b8e4fbf0b22581a60525-1f19c8cc7bf3764a";
+    "x-apple-jingle-correlation-key" = 6K6ZJSSJHC4OJ67QWISYDJQFEU;
+    "x-b3-parentspanid" = 886cf963b4f7f046;
+    "x-b3-spanid" = 1f19c8cc7bf3764a;
+    "x-b3-traceid" = 2b9be9287239476c;
+    "x-daiquiri-debug-worker-pid" = "51331, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3550;";
+    "x-request-id" = 6K6ZJSSJHC4OJ67QWISYDJQFEU;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-n6dt8:ac-gateway-api-main-865dfd9b8f-n6dt8:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:21.217 DEBUG: [ContentDelivery.Uploader.7C0C30380] Waiting for 'ASSET_SPI' to complete.
+2026-12-05 13:57:21.217 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Waiting for App Store Connect SPI analysis response…
+2026-12-05 13:57:21.219 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:21.364 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 18 did write 1157 bytes.
+2026-12-05 13:57:21.364 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 18 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_tZEdZx.tmp
+2026-12-05 13:57:21.365 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:21 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "90 ms";
+    b3 = "22b3fc9c631b6c73af2921744f35626d-6c97cfa02f6ce79c";
+    "x-apple-jingle-correlation-key" = EKZ7ZHDDDNWHHLZJEF2E6NLCNU;
+    "x-b3-parentspanid" = 3696f3c48c29da5b;
+    "x-b3-spanid" = 6c97cfa02f6ce79c;
+    "x-b3-traceid" = e3083fbfd5b058da;
+    "x-daiquiri-debug-worker-pid" = "51331, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3549;";
+    "x-request-id" = EKZ7ZHDDDNWHHLZJEF2E6NLCNU;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-l8nbr:ac-gateway-api-main-865dfd9b8f-l8nbr:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:21.366 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'UPLOAD_COMPLETE' (200).
+2026-12-05 13:57:21.367 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will check again in 5 seconds.
+2026-12-05 13:57:26.474 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:26.632 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 19 did write 1157 bytes.
+2026-12-05 13:57:26.633 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 19 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_ZxoFoG.tmp
+2026-12-05 13:57:26.634 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:27 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "99 ms";
+    b3 = "222de0fc7e158c9e9e41d4af79d7d0e3-66cc1f2b6af300ca";
+    "x-apple-jingle-correlation-key" = EIW6B7D6CWGJ5HSB2SXXTV6Q4M;
+    "x-b3-parentspanid" = 924c4f68327b3053;
+    "x-b3-spanid" = 66cc1f2b6af300ca;
+    "x-b3-traceid" = 679ee149fdd1cfec;
+    "x-daiquiri-debug-worker-pid" = "47659, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3548;";
+    "x-request-id" = EIW6B7D6CWGJ5HSB2SXXTV6Q4M;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-gwc4p:ac-gateway-api-main-865dfd9b8f-gwc4p:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:26.635 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'UPLOAD_COMPLETE' (200).
+2026-12-05 13:57:26.636 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will check again in 5 seconds.
+2026-12-05 13:57:31.665 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:31.842 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 20 did write 1157 bytes.
+2026-12-05 13:57:31.842 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 20 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_7Wqlbr.tmp
+2026-12-05 13:57:31.844 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:32 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "121 ms";
+    b3 = "729052a4c643b4c3822b4d9586614ef0-2faee8f1bd57196e";
+    "x-apple-jingle-correlation-key" = OKIFFJGGIO2MHARLJWKYMYKO6A;
+    "x-b3-parentspanid" = c4a218b06a3ecd32;
+    "x-b3-spanid" = 2faee8f1bd57196e;
+    "x-b3-traceid" = fe60188e0e01368d;
+    "x-daiquiri-debug-worker-pid" = "51334, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3547;";
+    "x-request-id" = OKIFFJGGIO2MHARLJWKYMYKO6A;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-wxzpq:ac-gateway-api-main-865dfd9b8f-wxzpq:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:31.845 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'UPLOAD_COMPLETE' (200).
+2026-12-05 13:57:31.845 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will check again in 5 seconds.
+2026-12-05 13:57:36.855 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:36.993 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 21 did write 1157 bytes.
+2026-12-05 13:57:36.993 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 21 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_j9J0Ge.tmp
+2026-12-05 13:57:36.994 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:37 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "85 ms";
+    b3 = "cf0b0afdc1f1730193beab8530d75f16-94287e04db998afc";
+    "x-apple-jingle-correlation-key" = Z4FQV7OB6FZQDE56VOCTBV27CY;
+    "x-b3-parentspanid" = ba24131ff29b64c4;
+    "x-b3-spanid" = 94287e04db998afc;
+    "x-b3-traceid" = bf9edcf84d1a3295;
+    "x-daiquiri-debug-worker-pid" = "51334, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3546;";
+    "x-request-id" = Z4FQV7OB6FZQDE56VOCTBV27CY;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-l5rwp:ac-gateway-api-main-865dfd9b8f-l5rwp:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "UPLOAD_COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:36.995 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'UPLOAD_COMPLETE' (200).
+2026-12-05 13:57:36.995 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will check again in 5 seconds.
+2026-12-05 13:57:42.103 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:42.281 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 22 did write 1150 bytes.
+2026-12-05 13:57:42.282 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Download task 22 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_3LKYoc.tmp
+2026-12-05 13:57:42.285 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET UPLOAD STATE (ASSET_SPI) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:42 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "121 ms";
+    b3 = "eb785e262a0ab4c54971b7d009a9bb43-d89b7f1a2aa3b33c";
+    "x-apple-jingle-correlation-key" = 5N4F4JRKBK2MKSLRW7IATKN3IM;
+    "x-b3-parentspanid" = 68c2f3fe20f76826;
+    "x-b3-spanid" = d89b7f1a2aa3b33c;
+    "x-b3-traceid" = 74ab8b5f7c02cd44;
+    "x-daiquiri-debug-worker-pid" = "51331, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3545;";
+    "x-request-id" = 5N4F4JRKBK2MKSLRW7IATKN3IM;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-wkvfc:ac-gateway-api-main-865dfd9b8f-wkvfc:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "67c91a5e-4999-4e43-83db-c5b1fb2082c1",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/89a83dbb-42b7-4bcc-9e2c-48aaa4f3ae3a",
+      "assetType" : "ASSET_SPI",
+      "fileName" : "DTAppAnalyzerExtractorOutput-1913F074-5A27-4678-9B81-3F61F51C8059.zip",
+      "fileSize" : 2679414,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "FC6E1A5B5D16A08E8DD37DE983E52C01",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "B48CD3698BFD528495C4B1297286E9B0-1-2679414",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.pkware.zip-archive"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/67c91a5e-4999-4e43-83db-c5b1fb2082c1"
+  }
+}
+=======================================
+2026-12-05 13:57:42.286 DEBUG: [ContentDelivery.Uploader.7C0C30380] Upload state is 'COMPLETE' (200).
+2026-12-05 13:57:42.289 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+[GRAPH-OVERALL],time,Mbps,totalBytesSent
+[GRAPH-PART-COMPLETE],time,Mbps
+2026-12-05 13:57:42.290 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStateRetrieveUploadOperations'...
+2026-12-05 13:57:42.291 DEBUG: [ContentDelivery.Uploader.7C0C30380] Saving uploader state (CDUploaderStateRetrieveUploadOperations) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:42.295 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:42.296 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Requesting upload instructions from App Store Connect…
+2026-12-05 13:57:42.301 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+RETRIEVE UPLOAD OPERATIONS (ASSET_UPLOAD) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles
+     timeout: 900 seconds
+      method: POST
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 255;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"assetType":"ASSET","fileName":"LingdongKangyang.ipa","fileSize":5697695,"uti":"com.apple.ipa"},"relationships":{"buildUpload":{"data":{"id":"b316f6cc-9efc-4711-8c86-83ae164bd52b","type":"buildUploads"}}},"type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:57:42.305 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 23 sent 255 bytes (255 of 255 bytes sent).
+2026-12-05 13:57:42.904 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 23 did write 2741 bytes.
+2026-12-05 13:57:42.905 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 23 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_31ZJqM.tmp
+2026-12-05 13:57:42.907 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+RETRIEVE UPLOAD OPERATIONS (ASSET_UPLOAD) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles
+ status code: 201 (created)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:43 GMT";
+    Location = "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "547 ms";
+    b3 = "944e5f0637cf3520e4990d7087479a48-67eeb088efa7cee5";
+    "x-apple-jingle-correlation-key" = SRHF6BRXZ42SBZEZBVYIOR42JA;
+    "x-b3-parentspanid" = e362692a912f2726;
+    "x-b3-spanid" = 67eeb088efa7cee5;
+    "x-b3-traceid" = b94ad1faa6a198e5;
+    "x-daiquiri-debug-worker-pid" = "51331, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3544;";
+    "x-request-id" = SRHF6BRXZ42SBZEZBVYIOR42JA;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-kvb4b:ac-gateway-api-main-865dfd9b8f-kvb4b:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "6e7599c6-308d-407e-9cce-b591856aa5e4",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/f4bc7b12-992d-434a-8ca8-15eb1d9abcc1.ipa",
+      "assetType" : "ASSET",
+      "fileName" : "LingdongKangyang.ipa",
+      "fileSize" : 5697695,
+      "sourceFileChecksums" : {
+        "file" : null,
+        "composite" : null
+      },
+      "uploadOperations" : [ {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/D9pqT1boP0JCzx8T0hYRfdn9p7cUCbOiEvKKY7XRUcc_U003d-1796479063005?partNumber=2&uploadId=d77a1330-f0b3-11f1-b3bf-4e15f6b984c7&apple-asset-repo-correlation-key=SRHF6BRXZ42SBZEZBVYIOR42JA&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135743Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=29d551446ea52ea9695322da33b60a36afcfba0452dd85de5f81bd5eef8c650d",
+        "length" : 454815,
+        "offset" : 5242880,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:57:43.165-08:00",
+        "partNumber" : 2,
+        "entityTag" : null
+      }, {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/D9pqT1boP0JCzx8T0hYRfdn9p7cUCbOiEvKKY7XRUcc_U003d-1796479063005?partNumber=1&uploadId=d77a1330-f0b3-11f1-b3bf-4e15f6b984c7&apple-asset-repo-correlation-key=SRHF6BRXZ42SBZEZBVYIOR42JA&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135743Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=4601bc9db0d0de7dc6f7a47f174df36afdf4d3a8c9af04d2f45f8239240f87d0",
+        "length" : 5242880,
+        "offset" : 0,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:57:43.165-08:00",
+        "partNumber" : 1,
+        "entityTag" : null
+      } ],
+      "uti" : "com.apple.ipa"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles"
+  }
+}
+=======================================
+2026-12-05 13:57:42.915 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+UPDATE buildUploadFiles CHECKSUM REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4
+     timeout: 900 seconds
+      method: PATCH
+ httpHeaders: {
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 272;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"sourceFileChecksums":{"composite":{"algorithm":"MD5","hash":"5A99F20AB1F68DA400A24F9883C58747-2-5242880"},"file":{"algorithm":"MD5","hash":"BD0BE573C5FB29CCA7694EC1EBD806E0"}}},"id":"6e7599c6-308d-407e-9cce-b591856aa5e4","type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:57:42.922 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 24 sent 272 bytes (272 of 272 bytes sent).
+2026-12-05 13:57:43.592 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 24 did write 2972 bytes.
+2026-12-05 13:57:43.593 DEBUG: [ContentDelivery.Uploader.7C08AC200] Download task 24 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_n8DgmK.tmp
+2026-12-05 13:57:43.594 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+UPDATE buildUploadFiles CHECKSUM RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:44 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "601 ms";
+    b3 = "1ed560c405fcc1dfa693819fea8cb6ed-d28e415c0149c488";
+    "x-apple-jingle-correlation-key" = D3KWBRAF7TA57JUTQGP6VDFW5U;
+    "x-b3-parentspanid" = 55732a73eaca51d4;
+    "x-b3-spanid" = d28e415c0149c488;
+    "x-b3-traceid" = 0514931af44e284f;
+    "x-daiquiri-debug-worker-pid" = "55943, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3543;";
+    "x-request-id" = D3KWBRAF7TA57JUTQGP6VDFW5U;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-rckf7:ac-gateway-api-main-865dfd9b8f-rckf7:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "6e7599c6-308d-407e-9cce-b591856aa5e4",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "AWAITING_UPLOAD"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/f4bc7b12-992d-434a-8ca8-15eb1d9abcc1.ipa",
+      "assetType" : "ASSET",
+      "fileName" : "LingdongKangyang.ipa",
+      "fileSize" : 5697695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "BD0BE573C5FB29CCA7694EC1EBD806E0",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "5A99F20AB1F68DA400A24F9883C58747-2-5242880",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : [ {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/D9pqT1boP0JCzx8T0hYRfdn9p7cUCbOiEvKKY7XRUcc_U003d-1796479063005?partNumber=2&uploadId=d77a1330-f0b3-11f1-b3bf-4e15f6b984c7&apple-asset-repo-correlation-key=SRHF6BRXZ42SBZEZBVYIOR42JA&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135743Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=29d551446ea52ea9695322da33b60a36afcfba0452dd85de5f81bd5eef8c650d",
+        "length" : 454815,
+        "offset" : 5242880,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:57:43.165-08:00",
+        "partNumber" : 2,
+        "entityTag" : null
+      }, {
+        "method" : "PUT",
+        "url" : "https://northamerica-1.object-storage.apple.com/itms-assets-prod-200001/PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/D9pqT1boP0JCzx8T0hYRfdn9p7cUCbOiEvKKY7XRUcc_U003d-1796479063005?partNumber=1&uploadId=d77a1330-f0b3-11f1-b3bf-4e15f6b984c7&apple-asset-repo-correlation-key=SRHF6BRXZ42SBZEZBVYIOR42JA&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261205T135743Z&X-Amz-SignedHeaders=host&X-Amz-Credential=PKIAI0ZGNAD8WKMSOOX0%2F20261205%2Fnorthamerica-1%2Fs3%2Faws4_request&X-Amz-Expires=604800&X-Amz-Signature=4601bc9db0d0de7dc6f7a47f174df36afdf4d3a8c9af04d2f45f8239240f87d0",
+        "length" : 5242880,
+        "offset" : 0,
+        "requestHeaders" : [ {
+          "name" : "Content-Type",
+          "value" : "application/octet-stream"
+        } ],
+        "expiration" : "2026-12-12T05:57:43.165-08:00",
+        "partNumber" : 1,
+        "entityTag" : null
+      } ],
+      "uti" : "com.apple.ipa"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4"
+  }
+}
+=======================================
+2026-12-05 13:57:43.596 DEBUG: [ContentDelivery.Uploader.7C0C30380] File checksum matched the file.
+2026-12-05 13:57:43.597 DEBUG: [ContentDelivery.Uploader.7C0C30380] Composite checksum matched the file.
+2026-12-05 13:57:43.597 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStatePrepareAssetUpload'...
+2026-12-05 13:57:43.598 DEBUG: [ContentDelivery.Uploader.7C0C30380] Saving uploader state (CDUploaderStatePrepareAssetUpload) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:43.600 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:43.601 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Preparing file for upload to App Store Connect…
+2026-12-05 13:57:43.602 DEBUG: [ContentDelivery.Uploader.7C0C30380] Build ID b316f6cc-9efc-4711-8c86-83ae164bd52b is in state AWAITING_UPLOAD
+2026-12-05 13:57:43.603 DEBUG: [ContentDelivery.Uploader.7C0C30380] Part 1 still needs to be uploaded (5242880 bytes).
+2026-12-05 13:57:43.604 DEBUG: [ContentDelivery.Uploader.7C0C30380] Part 1 will expire on 2026-12-12T13:57:43.165000+00:00.
+2026-12-05 13:57:43.604 DEBUG: [ContentDelivery.Uploader.7C0C30380] Part 2 still needs to be uploaded (454815 bytes).
+2026-12-05 13:57:43.605 DEBUG: [ContentDelivery.Uploader.7C0C30380] Part 2 will expire on 2026-12-12T13:57:43.165000+00:00.
+2026-12-05 13:57:43.606 DEBUG: [ContentDelivery.Uploader.7C0C30380] 2 upload operations were requested for 2 parts. (Build ID = b316f6cc-9efc-4711-8c86-83ae164bd52b)
+2026-12-05 13:57:43.608 DEBUG: [ContentDelivery.Uploader.7C0C30380] Created RESUME file at path: '~/Library/Caches/com.apple.cds.vbtx/ResumeFiles/6843284382/IOS_5_1.0'.
+2026-12-05 13:57:43.610 DEBUG: [ContentDelivery.Uploader.7C0C30380] Created temporary directory '/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:43.613 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStateUploadAssetDirectly'...
+2026-12-05 13:57:43.613 DEBUG: [ContentDelivery.Uploader.7C0C30380] Saving uploader state (CDUploaderStateUploadAssetDirectly) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:43.616 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:43.616 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Preparing file for upload to App Store Connect…
+2026-12-05 13:57:43.617 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Uploading to App Store Connect…
+2026-12-05 13:57:43.618 DEBUG: [ContentDelivery.Uploader.7C0C30380] Will upload up to 6 parts concurrently.
+2026-12-05 13:57:43.618 DEBUG: [ContentDelivery.Uploader.7C0C30380] Waiting for 2 parts to upload.
+2026-12-05 13:57:43.618 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Created upload task ID 25 for part 1.
+2026-12-05 13:57:43.619 DEBUG: [ContentDelivery.Uploader.7C0C33C00] PART 1 STARTED
+2026-12-05 13:57:43.619 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Waiting for part 1 to upload.
+2026-12-05 13:57:43.619 DEBUG: [ContentDelivery.Uploader.7C0C33100] Created upload task ID 26 for part 2.
+2026-12-05 13:57:43.620 DEBUG: [ContentDelivery.Uploader.7C0C33100] PART 2 STARTED
+2026-12-05 13:57:43.620 DEBUG: [ContentDelivery.Uploader.7C0C33100] Waiting for part 2 to upload.
+2026-12-05 13:57:43.691 DEBUG: [ContentDelivery.Uploader.7C08AF640] PROGRESS - PART 1 (5242880) - 'LingdongKangyang.ipa' 100.00% (5242880/5242880)
+2026-12-05 13:57:43.692 DEBUG: [ContentDelivery.Uploader.7C08AF640] Show Progress: Uploading to App Store Connect…
+2026-12-05 13:57:43.785 DEBUG: [ContentDelivery.Uploader.7C08AF940] PROGRESS - PART 2 (454815) - 'LingdongKangyang.ipa' 100.00% (454815/454815)
+2026-12-05 13:57:43.982 DEBUG: [ContentDelivery.Uploader.7C08AF640] COMPLETED - PART 1 - LingdongKangyang.ipa - eTag: "CD995E0AB74E2E0DACA9EEC0DA1FA9DD"
+2026-12-05 13:57:43.983 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Done with uploading part 1.
+2026-12-05 13:57:43.983 DEBUG: [ContentDelivery.Uploader.7C08AF640] Saving uploader state (CDUploaderStateUploadAssetDirectly) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:43.986 DEBUG: [ContentDelivery.Uploader.7C08AF640] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:43.986 DEBUG: [ContentDelivery.Uploader.7C08AF640] There is one part remaining to upload.
+2026-12-05 13:57:43.986 DEBUG: [ContentDelivery.Uploader.7C0C33C00] PART 1 THROUGHPUT - 5242880 bytes in 0.368 seconds, 114.002 Mbps
+[GRAPH-PART-COMPLETE-1],0.179608083333278,114.0019735275857
+2026-12-05 13:57:44.465 DEBUG: [ContentDelivery.Uploader.7C0C31800] COMPLETED - PART 2 - LingdongKangyang.ipa - eTag: "216B99F37E4AFACE5A8813A92709DB32"
+2026-12-05 13:57:44.466 DEBUG: [ContentDelivery.Uploader.7C0C31800] Saving uploader state (CDUploaderStateUploadAssetDirectly) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:44.467 DEBUG: [ContentDelivery.Uploader.7C0C33100] Done with uploading part 2.
+2026-12-05 13:57:44.468 DEBUG: [ContentDelivery.Uploader.7C0C31800] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:44.468 DEBUG: [ContentDelivery.Uploader.7C0C31800] All parts have been uploaded.
+2026-12-05 13:57:44.469 DEBUG: [ContentDelivery.Uploader.7C0C33100] PART 2 THROUGHPUT - 454815 bytes in 0.849 seconds, 4.286 Mbps
+[GRAPH-PART-COMPLETE-2],0.179608083333278,4.285593049418923
+2026-12-05 13:57:44.470 DEBUG: [ContentDelivery.Uploader.7C0C30380] Removed temporary directory '/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/com.apple.cds.vbtx/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:44.470 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStateChangeUploadStateToComplete'...
+2026-12-05 13:57:44.471 DEBUG: [ContentDelivery.Uploader.7C0C30380] Saving uploader state (CDUploaderStateChangeUploadStateToComplete) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:44.473 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:44.473 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Completing upload…
+2026-12-05 13:57:44.474 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (ASSET_UPLOAD)
+=======================================
+2026-12-05 13:57:44.477 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (ASSET_UPLOAD) REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4
+     timeout: 900 seconds
+      method: PATCH
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 111;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"uploaded":true},"id":"6e7599c6-308d-407e-9cce-b591856aa5e4","type":"buildUploadFiles"}}
+========================================
+2026-12-05 13:57:44.481 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 27 sent 111 bytes (111 of 111 bytes sent).
+2026-12-05 13:57:46.010 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 27 did write 1092 bytes.
+2026-12-05 13:57:46.011 DEBUG: [ContentDelivery.Uploader.7C0C33100] Download task 27 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_t0ey6R.tmp
+2026-12-05 13:57:46.012 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+CHANGE UPLOAD STATE TO COMPLETE (ASSET_UPLOAD) RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:46 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "1477 ms";
+    b3 = "4b2c966241bac24742359fdebf695587-d6aff2268c9fa463";
+    "x-apple-jingle-correlation-key" = JMWJMYSBXLBEOQRVT7PL62KVQ4;
+    "x-b3-parentspanid" = fbfc65f675fe29a8;
+    "x-b3-spanid" = d6aff2268c9fa463;
+    "x-b3-traceid" = cd1e9e689ea4c4c3;
+    "x-daiquiri-debug-worker-pid" = "51331, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3542;";
+    "x-request-id" = JMWJMYSBXLBEOQRVT7PL62KVQ4;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-cxqzk:ac-gateway-api-main-865dfd9b8f-cxqzk:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploadFiles",
+    "id" : "6e7599c6-308d-407e-9cce-b591856aa5e4",
+    "attributes" : {
+      "assetDeliveryState" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "state" : "COMPLETE"
+      },
+      "assetToken" : "PurpleSource221/v4/ca/4f/52/ca4f520c-8ce2-7196-d5a2-f4b401d9321b/f4bc7b12-992d-434a-8ca8-15eb1d9abcc1.ipa",
+      "assetType" : "ASSET",
+      "fileName" : "LingdongKangyang.ipa",
+      "fileSize" : 5697695,
+      "sourceFileChecksums" : {
+        "file" : {
+          "hash" : "BD0BE573C5FB29CCA7694EC1EBD806E0",
+          "algorithm" : "MD5"
+        },
+        "composite" : {
+          "hash" : "5A99F20AB1F68DA400A24F9883C58747-2-5242880",
+          "algorithm" : "MD5"
+        }
+      },
+      "uploadOperations" : null,
+      "uti" : "com.apple.ipa"
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploadFiles/6e7599c6-308d-407e-9cce-b591856aa5e4"
+  }
+}
+=======================================
+2026-12-05 13:57:46.013 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+========================================
+Set ASSET status to COMPLETE
+========================================
+2026-12-05 13:57:46.013 DEBUG: [ContentDelivery.Uploader.7C0C30380] Running state 'CDUploaderStateCheckForProcessing'...
+2026-12-05 13:57:46.015 DEBUG: [ContentDelivery.Uploader.7C0C30380] Saving uploader state (CDUploaderStateCheckForProcessing) for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:46.052 DEBUG: [ContentDelivery.Uploader.7C0C32940] Task ‘CDTask’ did terminate in ‘CDOSLogFilter’ with exit code 143.
+2026-12-05 13:57:46.054 DEBUG: [ContentDelivery.Uploader.7C0C32940] Finished: '/usr/bin/log stream --predicate process contains "altool" and subsystem == "com.apple.network" --debug --info --style compact' with status 143
+2026-12-05 13:57:46.054 DEBUG: [ContentDelivery.Uploader.7C0C33100] Sending upload complete (INFO) KPI for 'VoiceBoxClient-CD'. type=app_ipa, numPartsToUpload=2, numPartsUploaded=2, numPartsPreviouslyUploaded=0, numPartsRetried=0, numRetries=0, bytesLost=0, bytesSent=5697695, elapsedTimeSecs=0.180s, throughput=31722931 bytes/sec, throughputMbps=253.783, API=1, transport=HTTPS
+2026-12-05 13:57:46.055 DEBUG: [ContentDelivery.Uploader.7C0C32940] *** /usr/bin/log result: 143
+stdout: (null)
+stderr: 
+2026-12-05 13:57:46.057 DEBUG: [ContentDelivery.Uploader.7C0C33100] 
+==========================
+KPI REQUEST (VoiceBoxClient-CD)
+  URLRequest:
+    endpoint: https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging
+     timeout: 900 seconds
+      method: POST
+ httpHeaders: {
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Length" = 569;
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: {"data":{"attributes":{"items":[{"correlationKey":"b316f6cc-9efc-4711-8c86-83ae164bd52b","kpiValue":31722931,"kpiValueType":"Counter","level":"INFO","message":"type=app_ipa, numPartsToUpload=2, numPartsUploaded=2, numPartsPreviouslyUploaded=0, numPartsRetried=0, numRetries=0, bytesLost=0, bytesSent=5697695, elapsedTimeSecs=0.180s, throughput=31722931 bytes/sec, throughputMbps=253.783, API=1, transport=HTTPS","name":"VoiceBoxClient-CD - Upload throughput (bytes/sec)","timestamp":"2026-12-05T13:57:46.013"}],"sourceApplication":"altool"},"type":"metricsAndLogging"}}
+==========================
+2026-12-05 13:57:46.062 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:46.064 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Waiting for package to begin processing…
+2026-12-05 13:57:46.065 DEBUG: [altool.7C0C30380] File 'LingdongKangyang.ipa' upload complete.
+2026-12-05 13:57:46.065 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+======================
+GET BUILD UPLOAD STATE
+======================
+2026-12-05 13:57:46.067 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET BUILD UPLOAD STATE REQUEST:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b
+     timeout: 900 seconds
+      method: GET
+ httpHeaders: {
+    Accept = "application/json";
+    "Accept-Language" = "en-US";
+    Authorization = "**hidden value**";
+    "Content-Type" = "application/json";
+    "User-Agent" = "altool/26.40.1-174001 (Macintosh; macOS 26.7.2 25G332 (arm64)) ContentDelivery/26.40.1-174001";
+}
+    httpBody: 
+========================================
+2026-12-05 13:57:46.265 DEBUG: [ContentDelivery.Uploader.7C0C33C00] 
+==========================
+KPI RESPONSE (VoiceBoxClient-CD)
+
+         URL: https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging
+ status code: 201 (created)
+    httpBody: {
+  "data" : {
+    "type" : "metricsAndLogging",
+    "id" : "8cd8ce83-a5f7-4d0f-8daa-0b41b9537554",
+    "links" : {
+      "self" : "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging/8cd8ce83-a5f7-4d0f-8daa-0b41b9537554"
+    }
+  },
+  "links" : {
+    "self" : "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging"
+  }
+}
+==========================
+2026-12-05 13:57:46.265 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 28 did write 1662 bytes.
+2026-12-05 13:57:46.265 DEBUG: [ContentDelivery.Uploader.7C0C33C00] logKPIName: jsonOutput as dictionary = {
+    data =     {
+        id = "8cd8ce83-a5f7-4d0f-8daa-0b41b9537554";
+        links =         {
+            self = "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging/8cd8ce83-a5f7-4d0f-8daa-0b41b9537554";
+        };
+        type = metricsAndLogging;
+    };
+    links =     {
+        self = "https://contentdelivery.itunes.apple.com/MZContentDeliveryService/iris/v1/metricsAndLogging";
+    };
+}
+2026-12-05 13:57:46.266 DEBUG: [ContentDelivery.Uploader.7C0C31800] Download task 28 did write file: file:///var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/CFNetworkDownload_xs94Lq.tmp
+2026-12-05 13:57:46.266 DEBUG: [ContentDelivery.Uploader.7C0C33C00] Sent KPI OK.
+2026-12-05 13:57:46.266 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+=======================================
+GET BUILD UPLOAD STATE RESPONSE:
+
+         URL: https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b
+ status code: 200 (no error)
+ httpHeaders: {
+    "Content-Encoding" = gzip;
+    "Content-Type" = "application/json";
+    Date = "Sat, 05 Dec 2026 13:57:46 GMT";
+    Server = "daiquiri/5";
+    "Strict-Transport-Security" = "max-age=31536000; includeSubDomains";
+    Vary = "accept-encoding";
+    "apple-timing-app" = "131 ms";
+    b3 = "5de33362e455b0392b609fe4c74f944e-5c92e2b7baea9d9d";
+    "x-apple-jingle-correlation-key" = LXRTGYXEKWYDSK3AT7SMOT4UJY;
+    "x-b3-parentspanid" = bd24e71851c1332d;
+    "x-b3-spanid" = 5c92e2b7baea9d9d;
+    "x-b3-traceid" = 6536f01efb55d588;
+    "x-daiquiri-debug-worker-pid" = "47686, 50165";
+    "x-daiquiri-instance" = "daiquiri:18493001:mr85p00it-hyhk03154801:7987:26HOTFIX52:daiquiri-amp-all-shared-ext-001-mr";
+    "x-rate-limit" = "user-hour-lim:3600;user-hour-rem:3541;";
+    "x-request-id" = LXRTGYXEKWYDSK3AT7SMOT4UJY;
+    "x-responding-instance" = "ac-gateway-api:ac-gateway-api-main-865dfd9b8f-5v8ft:ac-gateway-api-main-865dfd9b8f-5v8ft:-1::::prod";
+    "x-unicorn-originated" = true;
+}
+    httpBody: {
+  "data" : {
+    "type" : "buildUploads",
+    "id" : "b316f6cc-9efc-4711-8c86-83ae164bd52b",
+    "attributes" : {
+      "cfBundleShortVersionString" : "1.0",
+      "cfBundleVersion" : "5",
+      "createdDate" : "2026-12-05T05:56:24-08:00",
+      "state" : {
+        "errors" : [ ],
+        "warnings" : [ ],
+        "infos" : [ ],
+        "state" : "PROCESSING"
+      },
+      "platform" : "IOS",
+      "uploadedDate" : "2026-12-05T05:57:46-08:00"
+    },
+    "relationships" : {
+      "buildUploadFiles" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/buildUploadFiles",
+          "related" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadFiles"
+        }
+      },
+      "buildUploadBundles" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/buildUploadBundles",
+          "related" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/buildUploadBundles"
+        }
+      },
+      "deliveryNotifications" : {
+        "links" : {
+          "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b/relationships/deliveryNotifications"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b"
+    }
+  },
+  "links" : {
+    "self" : "https://api.appstoreconnect.apple.com/v1/buildUploads/b316f6cc-9efc-4711-8c86-83ae164bd52b"
+  }
+}
+=======================================
+2026-12-05 13:57:46.267 DEBUG: [ContentDelivery.Uploader.7C0C30380] 
+==================================
+Upload State: PROCESSING
+==================================
+2026-12-05 13:57:46.267 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Uploaded package is processing.
+2026-12-05 13:57:46.268 DEBUG: [ContentDelivery.Uploader.7C0C30380] Removing uploader state for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'
+2026-12-05 13:57:46.270 DEBUG: [ContentDelivery.Uploader.7C0C30380] Wrote state to '~/Library/Application Support/com.apple.itunes.altool/CDUploads/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955.plist'.
+2026-12-05 13:57:46.271 DEBUG: [ContentDelivery.Uploader.7C0C30380] Removed the temporary asset directory '~/Library/Caches/com.apple.cds/com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:46.271 DEBUG: [ContentDelivery.Uploader.7C0C30380] Removing uploader saved state for identifier 'com.apple.cds_2936E131-8722-43FD-A091-AC2B4F55F955'.
+2026-12-05 13:57:46.272 DEBUG: [ContentDelivery.Uploader.7C0C30380] Show Progress: Upload succeeded.
+2026-12-05 13:57:46.273  INFO: [ContentDelivery.Uploader.7C0C30380] 
+==========================================
+UPLOAD SUCCEEDED with no errors, 1 warning
+Delivery UUID: b316f6cc-9efc-4711-8c86-83ae164bd52b
+Transferred 5697695 bytes in 0.180 seconds (31.7MB/s, 253.783Mbps)
+==========================================
+2026-12-05 13:57:46.273 DEBUG: [ContentDelivery.Uploader.7C0C30380] Log file path: ~/Library/Logs/ContentDelivery/com.apple.itunes.altool/com.apple.itunes.altool_Upload_2026-12-05_13-56-24_486.txt
+2026-12-05 13:57:46.276  WARN: [altool.7C0C30380] SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution. (90725)
+   server_warning : 
+      code : 90725
+      description : SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
+No errors, 1 warnings, uploading archive at '/Users/runner/work/_temp/export/LingdongKangyang.ipa'.
