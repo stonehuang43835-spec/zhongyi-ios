@@ -46,10 +46,18 @@
 - 中间「康」圆环可点击，直接 `Application::StartListening()`，作为唤醒模型
   之外的确定性入口；圆环内层与“康”图均移除 `LV_OBJ_FLAG_CLICKABLE`，避免
   子对象吞点击；底部提示“点圆环或说‘你好小安’”；
-- `MAIN_EVENT_CLOCK_TICK` 每 15 秒在 idle 时自动 `StartListening()`，
-  不依赖康界面是否还在前台；串口已验证
-  `auto listen (global idle)` → `STATE: connecting` → `STATE: listening`。
-  这是当前语音验收的确定性入口；
+- 康界面点圆环不再直接在康页聆听，而是加载官方 `ChatScreen`（原厂语音页），
+  并在 350ms 后 `StartListening()`；真机日志
+  `ring clicked -> open ChatScreen` → `ChatScreen: load` → `STATE: connecting` →
+  `STATE: listening`。此前“康页聆听中但无响应”是因为官方语音页不在前台。
+- **传输层优先 WebSocket（关键修复）**：OTA 同时下发 `mqtt` 和 `websocket`；
+  官方旧代码先选 MQTT，导致语音进了旧通道。改为
+  `if (ota.HasWebsocketConfig()) WebsocketProtocol; else MqttProtocol`。
+  真机/生产验证：用户说“帮我看一下我的血压记录”，后端日志
+  `[xiaozhi-mcp] llm q=帮我看一下我的血压记录 len=72`、
+  `tools/call ... ms=7024`，证明 WebSocket → agent → MCP 已通。
+- 康界面右上角新增 WiFi/4G 信号图标，每 500ms 按
+  `Board::GetInstance().GetNetworkStateIcon()` 刷新。
 - 官方 `ChatScreen::AddMessage` 过滤工具占位气泡；
 - CMake 加入 care_ring_screen/care_mode。
 
