@@ -694,6 +694,20 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 
 > 发布链路的完整命令与 Secrets 在 `.github/workflows/ios-release.yml`；
 > 每次发布先用 `tools/ios_public_sync.ps1` 同步，再推 `ios-v*` tag。
+## 补齐缺失页面批次（第 34 批）
+
+| 页面 | 接口 | 状态 |
+|---|---|---|
+| 语音记录 `VoiceHistoryView` | GET /voice/utterances、POST /reminders/events | ✅ 列表 + 转成提醒 |
+| 我的知识库 `PrivateKbView` | GET /private-kb/docs、/wiki、POST /ask | ✅ 资料 / Wiki / 提问 |
+| 用药咨询 `MedicineConsultView` | POST /voice/medicine | ✅ 问题 + 非处方建议 |
+| 语音设备绑定 `XiaozhiBindView` | POST /xiaozhi/device-bind-code | ✅ 家庭成员 + 配对码 |
+| 等待家庭审核 `PendingApprovalView` | GET /invites/my-requests | ✅ 状态 + 重新检查 |
+| 额度中心 `TokenCenterView` | GET /membership/status | ✅ 三类额度 |
+
+配套修复：演示模式彻底跳过唤醒（含 didBecomeActive 回调），截图不再被语音识别权限弹窗遮挡；会员页截图已用于 IAP 审核截图（`assetDeliveryState=COMPLETE`）。
+
+构建：✅ 两段构建绿；新增 5 张路由截图。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |

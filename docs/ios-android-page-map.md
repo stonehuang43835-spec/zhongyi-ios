@@ -1,4 +1,4 @@
-# iOS ↔ Android 页面/功能对照（逐页）
+﻿# iOS ↔ Android 页面/功能对照（逐页）
 
 对照源：`hardware/android/app/src/main/java` 下 65 个 Activity / 4 个 Fragment。
 iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个页面文件。
@@ -24,7 +24,7 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个�
 | LoginActivity | `LoginView` | ✅ |
 | RegisterActivity | `RegisterView` | ✅ |
 | OnboardingActivity | `OnboardingView` | ✅ |
-| PendingApprovalActivity | 无独立页 | ❌ 家庭审批等待页缺失（iOS 走接口报错提示） |
+| PendingApprovalActivity | `PendingApprovalView` | ✅ 已补 |
 | DailyGuidanceActivity | `DailyGuidanceView` | ✅ |
 | DailyReportActivity | `DailyReportFormView` + `DailyReportView` | ✅ |
 | HealthAnalysisActivity | `HealthStatusView` | 🟡 合并为健康状态页 |
@@ -38,12 +38,12 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个�
 | FollowUpPlanActivity | `FollowUpPlanView` | ✅ |
 | GoalsTasksActivity | `GoalsTasksView` | ✅ |
 | DevicesActivity / BleDevicesActivity | `DevicesView` | ✅（+ HealthKit 卡） |
-| DeviceCapabilitiesActivity | 无独立页 | ❌ 设备能力矩阵页缺失 |
+| DeviceCapabilitiesActivity | `DevicesView` 能力/汇总区 | 🟡 未做独立能力矩阵页 |
 | YuchengRingActivity / YcCapabilityProbeActivity | `WearableNativeView` | 🟡 Veepoo 原生页可用，玉成/探针页未做 |
 | HealthConnectActivity | `DevicesView` 内的 Apple 健康卡 | ✅ |
 | EcgMeasureActivity | 无 | ❌ ECG 采集页缺失（依赖 BLE 真机） |
 | MembershipActivity | `MembershipView` | ✅（+ StoreKit 订阅卡） |
-| TokenCenterActivity | 会员页内额度区 | 🟡 未做独立「额度中心」 |
+| TokenCenterActivity | `TokenCenterView` | ✅ 已补 |
 | ReferralActivity | `ReferralView` | ✅ |
 | ShareCardActivity | `ShareCardView` | ✅ |
 | AvatarCropActivity | `AvatarView`（含裁剪） | ✅ |
@@ -66,9 +66,9 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个�
 | CoachEscalationsActivity / UserEscalationActivity | `EscalationsView` | ✅ |
 | UnifiedCoachActivity / CoachMainActivity / CoachRegistrationActivity | 无 | ❌ 教练端入口未做（用户端不需要） |
 | ClinicalToolsActivity | `ClinicalToolsView` | ✅ |
-| MedicineConsultActivity | 无 | ❌ 用药咨询独立页缺失 |
+| MedicineConsultActivity | `MedicineConsultView` | ✅ 已补 |
 | WomenHealthActivity | `WomenHealthView` | ✅ |
-| PrivateKbActivity | 无 | ❌ 私人知识库页缺失 |
+| PrivateKbActivity | `PrivateKbView` | ✅ 已补 |
 | ConsultationChatActivity | `ChatTabView` | ✅ |
 
 ## 四、语音
@@ -77,9 +77,9 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个�
 |---|---|---|
 | VoiceActivity / RealtimeVoiceActivity / LiveKitVoiceActivity / CloudVoiceActivity | `VoiceSheet` | ✅ |
 | VoiceRobotActivity | `VoiceRobotView` | ✅ |
-| VoiceHistoryActivity | 无独立页 | ❌ 语音历史页缺失 |
-| WakePhraseActivity | 无 | ❌ 唤醒词设置页缺失（iOS 有 `WakeWordService`，无 UI） |
-| XiaozhiBindActivity / RobotBindActivity | 无 | ❌ 小智语音设备绑定页缺失（涉及设备端配对） |
+| VoiceHistoryActivity | `VoiceHistoryView` | ✅ 已补 |
+| WakePhraseActivity | `VoiceRobotView` 内唤醒词卡 | ✅ 已覆盖 |
+| XiaozhiBindActivity | `XiaozhiBindView` | ✅ 配对码页已补；RobotBind 双通道扫描未做 |
 
 ## 五、本轮结论
 
