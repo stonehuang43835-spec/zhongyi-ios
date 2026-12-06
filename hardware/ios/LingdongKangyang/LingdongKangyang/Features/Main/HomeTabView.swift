@@ -133,7 +133,6 @@ struct MainTabView: View {
             }
         }
         .task {
-            StoreKitService.shared.start()
             if let value = DemoMode.route, demoRoute == nil {
                 demoRoute = DemoRoute(id: value)
             }
