@@ -1,4 +1,4 @@
-import AVFoundation
+﻿import AVFoundation
 import Foundation
 import Speech
 import UIKit
@@ -82,6 +82,8 @@ final class WakeWordService: NSObject, ObservableObject {
     }
 
     func startIfPossible() {
+        // 演示/截图模式不启动唤醒：避免权限弹窗污染截图，也避免 CI 里反复申请权限。
+        guard !DemoMode.isEnabled else { return }
         guard enabled, !paused else { return }
         guard permissionGranted else {
             requestPermissions()
