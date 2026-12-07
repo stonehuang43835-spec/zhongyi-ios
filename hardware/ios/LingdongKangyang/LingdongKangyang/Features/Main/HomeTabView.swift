@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -153,6 +153,10 @@ struct MainTabView: View {
         case "xiaozhibind": XiaozhiBindView()
         case "pending": PendingApprovalView()
         case "capabilities": DeviceCapabilitiesView()
+        case "weekly": WeeklyStoryView()
+        case "scripts": CaregiverScriptsView()
+        case "dialect": DialectView()
+        case "sos": SosView()
         case "family": FamilyView()
         case "device": DevicesView()
         case "records": RecordsCenterView()
