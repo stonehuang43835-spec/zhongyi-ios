@@ -23,7 +23,7 @@ python _scratch/deploy_backend_fix.py --files `
   app/src/controller/clinical_safety_router.py
 ```
 
-部署后验证：
+已部署（2026-12-07 21:05，哈希核对一致，backend 重建成功）；验证结果 PRIVACY_ENDPOINTS PASS（5/5）。部署后验证：
 
 ```powershell
 cd D:\DSH\zhongyi

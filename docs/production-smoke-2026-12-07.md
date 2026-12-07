@@ -50,3 +50,6 @@
 `PRIVACY_ENDPOINTS PASS`。部署哈希与本地一致，backend 已重建（health starting → 正常）。
 
 > 说明：验证脚本此前 FAIL 是因为 PowerShell 5.1 用 ISO-8859-1 发送中文 body；已改为 UTF-8 字节并加 BOM。
+
+- 注销申请幂等：连续两次请求返回同一 request_id ef0ceb3b-…。
+- 删除测试清空了演示账号临床数据，已重新播种 10 条穿戴指标 + 今日上报 + 手工事件；archive 分数 33（事件 13 条）。
