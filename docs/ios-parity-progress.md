@@ -848,6 +848,16 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 入口：我的 → 本周小结 / 照护话术卡 / 语音与方言 / 紧急求助
 - 构建两段绿（commit `2cce362`）；路由截图 `weekly/scripts/dialect/sos` 已加入 CI
 - 仍未覆盖：Burnout、CheckIn、Geofence、LiveLocation、ElderLocationRecords、RobotBind
+## 再补三页（第 51 批）
+
+| Android | iOS | 接口 |
+|---|---|---|
+| CheckInActivity | `CheckInView` | POST /api/v1/care/check-in（wake/out/back/safe） |
+| BurnoutActivity | `BurnoutView` | GET/POST /api/v1/care/burnout（量表+结果+建议） |
+| ElderLocationRecordsActivity | `ElderLocationRecordsView` | GET /locations/members/{id}/records + live-request |
+
+- 构建两段绿（commit `9b4b1f3`）；路由截图已加入 CI。
+- 全清单剩余：Geofence、LiveLocation、RobotBind 三个（均偏设备/地图交互）。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
