@@ -1,4 +1,4 @@
-﻿import { common, bundleManager, Want } from '@kit.AbilityKit';
+import { common, bundleManager, Want } from '@kit.AbilityKit';
 import { i18n } from '@kit.LocalizationKit';
 import { promptAction, componentSnapshot } from '@kit.ArkUI';
 import { picker, fileIo } from '@kit.CoreFileKit';
