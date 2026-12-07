@@ -802,6 +802,12 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | App Store 版本 | 1.0 已关联 build 11 |
 | 对照抽查 | `MyCareActivity` 仅标题+WebView 内容，iOS `MyCareView` 为完整实现，无缺口 |
 | Beta | build 6 仍 `WAITING_FOR_REVIEW` |
+## App Store 截图刷新（第 45 批）
+
+- 旧 4 张截图是 build 6 之前 UI；已删除并重新上传最新 4 张（首页 hero / 问询 / 档案健康概览 / 我的），全部 `COMPLETE`。
+- 6.7 英寸 `APP_IPHONE_67`，尺寸 1290×2796；来源为最新 `ci-shots`。
+- 本轮抽查：登录页与 `LoginActivity` 结构一致、今日上报字段覆盖饮食/活动/调理/身体/心情睡眠/备注，无缺口。
+- Beta：build 6 仍 `WAITING_FOR_REVIEW`。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
