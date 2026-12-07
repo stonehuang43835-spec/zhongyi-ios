@@ -792,6 +792,16 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | 问询页 | 补「今日状态」快捷 chip、历史旁的「健康档案」入口、输入栏上方 AI 急症边界文案（对齐 fragment_chat） |
 | 构建 | 两段绿（commit `d8dfeb6`） |
 | Beta | build 6 仍 `WAITING_FOR_REVIEW`；出结果后提交 build 10 |
+## build 11（第 44 批）
+
+| 项 | 值 |
+|---|---|
+| 构建 | **1.0 (11)** `2d50e17f-b1e3-4aab-bc7f-8565705ed93f`，`VALID` |
+| 内容 | 问询页「今日状态」chip、健康档案入口、AI 急症边界 |
+| 组 | 已加入内部/外部测试 |
+| App Store 版本 | 1.0 已关联 build 11 |
+| 对照抽查 | `MyCareActivity` 仅标题+WebView 内容，iOS `MyCareView` 为完整实现，无缺口 |
+| Beta | build 6 仍 `WAITING_FOR_REVIEW` |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
