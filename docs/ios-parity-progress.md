@@ -834,6 +834,20 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | 组 | 内部、外部测试均已加入；App Store 版本 1.0 已关联 |
 | TestFlight | 已写入 What to Test（外部审核信息完整） |
 | Beta | build 6 仍 `WAITING_FOR_REVIEW`；出结果后提交 build 12 |
+## 补四个 Android 页面（第 50 批）
+
+对照清单发现并实现：
+
+| Android | iOS | 接口 |
+|---|---|---|
+| WeeklyStoryActivity | `WeeklyStoryView` | GET /api/v1/care/weekly-story?days=7 |
+| CaregiverScriptsActivity | `CaregiverScriptsView` | GET /api/v1/care/scripts |
+| DialectActivity | `DialectView` | GET/PUT /api/v1/care/dialect |
+| SosActivity | `SosView` | POST /api/v1/sos（5 秒倒计时、家人电话） |
+
+- 入口：我的 → 本周小结 / 照护话术卡 / 语音与方言 / 紧急求助
+- 构建两段绿（commit `2cce362`）；路由截图 `weekly/scripts/dialect/sos` 已加入 CI
+- 仍未覆盖：Burnout、CheckIn、Geofence、LiveLocation、ElderLocationRecords、RobotBind
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
