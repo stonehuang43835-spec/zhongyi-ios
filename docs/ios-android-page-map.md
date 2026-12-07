@@ -12,7 +12,7 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 55 个 
 
 | Android | iOS | 状态 |
 |---|---|---|
-| MainActivity + HomeFragment | `MainTabView` + `HomeTabView` | ✅ 结构与 NativeUi 数值已对齐 |
+| MainActivity + HomeFragment | `MainTabView` + `HomeTabView` | ✅ 问候头/天气/hero（每日康养/场景 chips/快捷入口）/健康数据/免责声明，均按 fragment_home 对齐 |
 | ChatFragment | `ChatTabView` | ✅ |
 | CareFragment | `ArchiveTabView` | ✅ |
 | ProfileFragment | `ProfileTabView` | ✅ |
