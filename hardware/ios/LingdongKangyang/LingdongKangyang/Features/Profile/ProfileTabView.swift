@@ -187,6 +187,7 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow("用药咨询", "pills.fill", "药名 / 剂量 / 相互作用", MedicineConsultView())
             navRow("语音设备绑定", "dot.radiowaves.left.and.right", "小智设备配对码", XiaozhiBindView())
+            navRow("灵动机器人", "hifispeaker.fill", "已绑定设备 / 配对扫描", RobotBindView())
             navRow("本周小结", "chart.bar.doc.horizontal.fill", "本周身体与睡眠回顾", WeeklyStoryView())
             navRow("照护话术卡", "text.bubble.fill", "可以这样说 / 别这样说", CaregiverScriptsView())
             navRow("语音与方言", "globe.asia.australia.fill", "选择更熟悉的说话方式", DialectView())
