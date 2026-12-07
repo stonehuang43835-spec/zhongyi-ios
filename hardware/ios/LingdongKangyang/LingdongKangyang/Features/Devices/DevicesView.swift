@@ -24,6 +24,7 @@ struct DevicesView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     header
                     healthCard
+            capabilitiesCard
                     NavigationLink {
                         WearableNativeView()
                     } label: {
@@ -78,6 +79,26 @@ struct DevicesView: View {
         }
     }
 
+    private var capabilitiesCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 6) {
+                SectionTitle(title: "设备能力 / 更多查看")
+                Text("查看当前账号下的设备、接入通道与 IZ18 规格矩阵。")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                NavigationLink { DeviceCapabilitiesView() } label: {
+                    Text("查看设备能力")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: 42)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
     private var healthCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 8) {

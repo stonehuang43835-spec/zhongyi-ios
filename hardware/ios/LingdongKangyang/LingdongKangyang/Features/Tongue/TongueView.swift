@@ -13,6 +13,7 @@ struct TongueView: View {
     @State private var loadingHistory = false
     @State private var errorText: String?
     @State private var preview: UIImage?
+    @State private var expandedId: String?
 
     var body: some View {
         ZStack {
@@ -133,16 +134,48 @@ struct TongueView: View {
                 } else if history.isEmpty {
                     EmptyState(icon: "camera.macro", title: "还没有舌象记录")
                 } else {
-                    ForEach(Array(history.prefix(10).enumerated()), id: \.offset) { _, item in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(Self.dateLabel(item.str("analyzed_at") ?? item.str("created_at")))
-                                .font(.system(size: 12))
-                                .foregroundStyle(Tokens.sub)
-                            Text(item.str("analysis_summary") ?? item.str("syndrome_hints") ?? "舌象记录")
-                                .font(.system(size: 14))
-                                .foregroundStyle(Tokens.ink)
-                                .lineLimit(3)
-                                .fixedSize(horizontal: false, vertical: true)
+                    ForEach(Array(history.prefix(10).enumerated()), id: \.offset) { pair in
+                        let item = pair.element
+                        VStack(alignment: .leading, spacing: 6) {
+                            Button {
+                                expandedId = expandedId == item.str("id") ? nil : item.str("id")
+                            } label: {
+                                HStack(alignment: .top, spacing: 10) {
+                                    if let url = item.str("image_url"), !url.isEmpty {
+                                        AuthedImage(urlString: url, token: session.token)
+                                            .frame(width: 54, height: 54)
+                                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                                    }
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(Self.dateLabel(item.str("analyzed_at") ?? item.str("created_at")))
+                                            .font(.system(size: 12))
+                                            .foregroundStyle(Tokens.sub)
+                                        Text(item.str("analysis_summary") ?? item.str("syndrome_hints") ?? "舌象记录")
+                                            .font(.system(size: 14))
+                                            .foregroundStyle(Tokens.ink)
+                                            .lineLimit(expandedId == item.str("id") ? nil : 2)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                    Spacer(minLength: 0)
+                                    Image(systemName: "chevron.right")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.muted)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            if expandedId == item.str("id") {
+                                if let analysis = item.str("analysis"), !analysis.isEmpty {
+                                    Text(analysis)
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(Tokens.sub)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                if let hints = item["syndrome_hints"] as? [String], !hints.isEmpty {
+                                    Text("证型提示：" + hints.joined(separator: "、"))
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(Tokens.sub)
+                                }
+                            }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 4)
