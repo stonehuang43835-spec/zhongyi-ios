@@ -730,6 +730,19 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | 账号注销 | ⏳ 后端无接口，待补 |
 
 截图管线修复：`simctl launch` 前已 `terminate`，CI 现在会在 `shots/launch.log`、`shots/app.log` 留启动证据；tab-0/1/2/3 哈希已不同，不再出现「四张截图同一张」。
+## App Store 元数据补齐（第 37 批）
+
+| 项 | 值 |
+|---|---|
+| 版本构建 | build 6 已关联 |
+| 截图 | 6.7 英寸 4 张，全部 COMPLETE |
+| 描述 / 关键词 / 支持 URL / 副标题 | 已填，zh-Hans |
+| 隐私政策 URL | `https://cdn.jsdelivr.net/gh/stonehuang43835-spec/zhongyi-ios@aa2685e/docs/privacy-policy.html`（源文件 `docs/privacy-policy.html`） |
+| 年龄分级 | 已填（含医疗信息/健康话题/共享位置/聊天，其余 NONE） |
+| 类别 | HEALTH_AND_FITNESS |
+| 审核联系人 / 演示账号 | 408506421@qq.com / 19900000001 |
+
+剩余：App 隐私标签（网页问卷）、账号注销入口（需后端接口）、Beta 审核等待。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
