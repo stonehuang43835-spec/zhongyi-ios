@@ -1,4 +1,4 @@
-﻿# iOS 编译 + 模拟器截图（macOS runner）
+# iOS 编译 + 模拟器截图（macOS runner）
 #
 # 只做“能编译 + 能启动”：不签名、不打包、不上传商店，不需要 Apple 开发者账号。
 # 产物：
@@ -100,9 +100,10 @@ jobs:
           xcrun simctl io "$DEVICE" screenshot shots/00-login.png 2>&1 | tail -2
           for TAB in 0 1 2 3; do
             xcrun simctl terminate "$DEVICE" com.lingdong.kangyang 2>/dev/null
-            xcrun simctl launch "$DEVICE" com.lingdong.kangyang -demoSession -demoTab "$TAB" 2>&1 | tail -1
-            sleep 5
+            xcrun simctl launch "$DEVICE" com.lingdong.kangyang -demoSession -demoTab "$TAB" 2>&1 | tee -a shots/launch.log | tail -1
+            sleep 6
             xcrun simctl io "$DEVICE" screenshot "shots/tab-$TAB.png" 2>&1 | tail -1
+            xcrun simctl spawn "$DEVICE" log show --last 30s --predicate 'process == "LingdongKangyang"' 2>/dev/null | tail -40 >> shots/app.log || true
           done
           CORE_ROUTES="archive metric health tongue membership family device records share guide goals coach voice referral join avatar install register tokens voicehistory privatekb medicine xiaozhibind pending capabilities"
           FULL_ROUTES="$CORE_ROUTES register onboarding report goals join referral history clinical women alerts privacy monitor voicecommand escalations about hub avatar install archive voice consent"
@@ -150,7 +151,7 @@ jobs:
           git checkout --orphan ci-shots-tmp
           git rm -rfq . || true
           mkdir -p ci-shots
-          cp shots/*.png ci-shots/ 2>/dev/null || true
+          cp shots/* ci-shots/ 2>/dev/null || true
           ls -la ci-shots
           git add -f ci-shots
           git commit -m "ci shots ${{ github.run_id }}" || echo "nothing to commit"
