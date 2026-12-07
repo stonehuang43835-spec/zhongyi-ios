@@ -743,6 +743,15 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | 审核联系人 / 演示账号 | 408506421@qq.com / 19900000001 |
 
 剩余：App 隐私标签（网页问卷）、账号注销入口（需后端接口）、Beta 审核等待。
+## 外部测试切到 build 6（第 38 批）
+
+- 发现：外部组 Beta 审核一直挂在 **build 5**（含旧内购入口），build 6 无法提交。
+- 处理：`PATCH /v1/builds/{b5}` 将 build 5 置 `expired=true`，随后 **提交 build 6** 成功（201）。
+- 现状：
+  - 外部审核：**build 6 — WAITING_FOR_REVIEW**（2026-12-06 18:45 美西提交）
+  - 外部组：build 6 可测（build 5 已过期）
+  - 公开链接：`https://testflight.apple.com/join/NxrDNXCf`（保持开启）
+- 通过后链接即可安装，无需邀请邮件；测试账号 19900000001 / Ldky2026iOS。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
