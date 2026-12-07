@@ -784,6 +784,14 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | 构建 | **1.0 (9)** `ec15a39a-630f-4880-9862-b089e1193d79`，`VALID`；已入内部/外部组并关联版本 |
 | 截图 | `docs/ios-shots/04-archive.png`（健康分 78 良好、维度、需要留意） |
 | Beta | build 6 仍 `WAITING_FOR_REVIEW`；出结果后提交 build 9/10 |
+## build 10 + 问询页对齐（第 43 批）
+
+| 项 | 内容 |
+|---|---|
+| build 10 | `f35f87ca-5ad3-4076-bab0-9f3d27d2e0e6`，`VALID`，已入内部/外部组并关联版本 |
+| 问询页 | 补「今日状态」快捷 chip、历史旁的「健康档案」入口、输入栏上方 AI 急症边界文案（对齐 fragment_chat） |
+| 构建 | 两段绿（commit `d8dfeb6`） |
+| Beta | build 6 仍 `WAITING_FOR_REVIEW`；出结果后提交 build 10 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
