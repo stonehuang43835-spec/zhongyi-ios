@@ -867,6 +867,15 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 
 - 构建两段绿（commit `7aa2595`）；路由截图已加 `geofence/livelocation`。
 - 用户端页面清单只剩 `RobotBindActivity`（需设备端配合）与教练角色端。
+## 页面全覆盖 + build 14（第 53 批）
+
+| 项 | 内容 |
+|---|---|
+| RobotBindActivity | `RobotBindView`：已绑定设备列表、解绑、配对扫描（POST /xiaozhi/pair/scan）+ 状态轮询 |
+| 页面清单 | 用户端 Android 页面**全部覆盖**；仅剩教练角色端 3 页 |
+| build 14 | `46132a11-c571-4a05-a63a-f58f98a328c2`，`VALID`，已入内部/外部组并关联版本 |
+| 截图 | 新增 weekly/scripts/dialect/sos/checkin/burnout/locationrecords/geofence/livelocation/robotbind 路由 |
+| Beta | build 6 仍 `WAITING_FOR_REVIEW` |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
