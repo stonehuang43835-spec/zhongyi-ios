@@ -155,7 +155,7 @@ struct ProfileTabView: View {
                 navRow("会员充值", "crown", membershipSubtitle, MembershipView())
             navRow("额度中心", "gauge.with.dots.needle.50percent", "AI 对话 / 解析 / 解读", TokenCenterView())
                 Divider().background(Tokens.border)
-                navRow("健康档案", "doc.text.fill", "概览 / 趋势 / 记录", HealthArchiveView())
+                navRow("历史健康档案", "doc.text.fill", "概览 / 趋势 / 记录", HealthArchiveView())
                 Divider().background(Tokens.border)
                 navRow("我的慢病策略", "heart.text.square.fill", "指标 / 复查 / 红旗", DiseaseStrategyView())
                 Divider().background(Tokens.border)
