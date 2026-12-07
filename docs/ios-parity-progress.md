@@ -775,6 +775,15 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 截图证据：`docs/ios-shots/02-home.png`；构建两段绿（commit `54bfbbc`）。
 - build 8（`148501ac-…`）已上传、`VALID`，加入内部/外部组并关联 App Store 版本 1.0。
 - Beta 审核仍挂在 build 6；出结果后提交 build 8。
+## build 9 + 档案概览/问候入口（第 42 批）
+
+| 项 | 内容 |
+|---|---|
+| 档案页 | 补「健康概览」卡：健康分/等级/维度/优势/需要留意/建议/免责声明 + 语音/刷新 + 查看入口，接口 `/records/members/{id}/health-overview` |
+| 我的页 | 补「每日问候语」入口（Android `menuMorningGreeting`），复用 `MorningGreetingSettingsView` |
+| 构建 | **1.0 (9)** `ec15a39a-630f-4880-9862-b089e1193d79`，`VALID`；已入内部/外部组并关联版本 |
+| 截图 | `docs/ios-shots/04-archive.png`（健康分 78 良好、维度、需要留意） |
+| Beta | build 6 仍 `WAITING_FOR_REVIEW`；出结果后提交 build 9/10 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
