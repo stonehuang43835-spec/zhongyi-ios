@@ -98,11 +98,11 @@ struct PrivacyView: View {
             _ = try await APIClient.payload(
                 "/api/v1/clinical/privacy/delete",
                 method: "POST",
-                body: ["reason": "用户在 iOS 端主动申请删除", "confirm": true],
+                body: ["confirm_text": "确认删除", "reason": "用户在 iOS 端主动申请删除"],
                 token: session.token,
                 language: session.language
             )
-            message = "删除请求已提交，处理完成后会通知你"
+            message = "健康数据已删除（临床业务数据），账号可继续使用或按需注销"
         } catch {
             errorText = error.localizedDescription
         }
