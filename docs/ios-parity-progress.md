@@ -813,6 +813,13 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 查 `betaAppLocalizations` 发现 zh-Hans 的 `privacyPolicyUrl` 与 `marketingUrl` 均为 null；外部 Beta 审核/测试员隐私页依赖该字段。
 - 已 PATCH 补齐：隐私政策（jsDelivr 托管）与官网 URL。
 - Beta App Review 仍 `WAITING_FOR_REVIEW`；若此前因缺隐私链接卡住，这一项现已满足。
+## 设备页「添加新设备」（第 47 批）
+
+- 对照 `DevicesActivity.buildAddDeviceCard`：Android 有设备名称输入、6 个平台 chips（通用/Apple 健康/Health Connect/华为/小米/其他）、「创建待配对设备」按钮；iOS 原先只有生成/输入配对码。
+- 已补：`AddDeviceCard` → `POST /api/v1/devices {member_id,name,platform}`，成功回填配对码并刷新列表。
+- 生产冒烟：登录/健康概览/穿戴汇总/穿戴日序列/设备列表/体检/会员 9 项全部 Success（见 `docs/production-smoke-2026-12-07.md`）。
+- 构建两段绿（commit `cb4f408`）。
+- Beta：build 6 仍 `WAITING_FOR_REVIEW`。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
