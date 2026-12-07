@@ -10,6 +10,7 @@ struct PrivacyView: View {
     @State private var showDeleteConfirm = false
     @State private var showDeleteAccount = false
     @State private var accountDeleting = false
+    @State private var supportsAccountDeletion = false
 
     var body: some View {
         ZStack {
@@ -54,27 +55,29 @@ struct PrivacyView: View {
                         }
                     }
 
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 10) {
-                            SectionTitle(title: "注销账号")
-                            Text("注销后账号将停用，账号与关联数据会在 15 个工作日内删除；此操作不可恢复。")
-                                .font(.system(size: 12))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                            Button(role: .destructive) {
-                                showDeleteAccount = true
-                            } label: {
-                                Text(accountDeleting ? "提交中…" : "申请注销账号")
-                                    .font(.system(size: 14, weight: .medium))
-                                    .foregroundStyle(Tokens.hermes)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 44)
-                                    .background(Tokens.hermes.opacity(0.10))
-                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Tokens.hermes.opacity(0.4), lineWidth: 1))
+                    if supportsAccountDeletion {
+                        HeroCard {
+                            VStack(alignment: .leading, spacing: 10) {
+                                SectionTitle(title: "注销账号")
+                                Text("注销后账号将停用，账号与关联数据会在 15 个工作日内删除；此操作不可恢复。")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(Tokens.sub)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                Button(role: .destructive) {
+                                    showDeleteAccount = true
+                                } label: {
+                                    Text(accountDeleting ? "提交中…" : "申请注销账号")
+                                        .font(.system(size: 14, weight: .medium))
+                                        .foregroundStyle(Tokens.hermes)
+                                        .frame(maxWidth: .infinity)
+                                        .frame(height: 44)
+                                        .background(Tokens.hermes.opacity(0.10))
+                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Tokens.hermes.opacity(0.4), lineWidth: 1))
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(accountDeleting)
                             }
-                            .buttonStyle(.plain)
-                            .disabled(accountDeleting)
                         }
                     }
 
@@ -86,6 +89,7 @@ struct PrivacyView: View {
         }
         .navigationTitle("隐私与数据")
         .navigationBarTitleDisplayMode(.inline)
+        .task { await probePrivacySupport() }
         .alert("确认注销账号？", isPresented: $showDeleteAccount) {
             Button("取消", role: .cancel) {}
             Button("提交注销申请", role: .destructive) { Task { await requestAccountDeletion() } }
@@ -119,6 +123,20 @@ struct PrivacyView: View {
             message = "导出请求已提交"
         } catch {
             errorText = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func probePrivacySupport() async {
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/clinical/privacy/retention/policy",
+                token: session.token,
+                language: session.language
+            )
+            supportsAccountDeletion = true
+        } catch {
+            supportsAccountDeletion = false
         }
     }
 
