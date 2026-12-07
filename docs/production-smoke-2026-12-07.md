@@ -1,4 +1,4 @@
-# 生产接口冒烟（2026-12-07）
+﻿# 生产接口冒烟（2026-12-07）
 
 - 环境：`https://tend.ldityun.com`
 - 账号：测试账号 `19900000001`（App ID 见审核备注）
@@ -18,3 +18,19 @@
 | `GET /api/v1/clinical/privacy/export` | ❌ 404（后端已修但未部署） |
 
 结论：iOS 首页/档案/设备/会员等页依赖的在线接口均可用；唯一不可用的是临床隐私导出/删除（部署后可用）。
+
+## 新增页面接口（2026-12-07 晚）
+
+| 接口 | 结果 |
+|---|---|
+| GET /api/v1/care/weekly-story?days=7 | ✅ Success |
+| GET /api/v1/care/scripts | ✅ Success |
+| GET /api/v1/care/dialect | ✅ Success |
+| GET /api/v1/care/burnout | ✅ Success |
+| POST /api/v1/care/check-in | ✅ Success |
+| GET /api/v1/locations/members/{id}/records | ✅ Success |
+| GET /api/v1/locations/members/{id}/fences | ✅ Success |
+| GET /api/v1/locations/family/members | ✅ Success |
+| GET /api/v1/xiaozhi/bindings | ✅ Success |
+
+本周小结/照护话术/方言/倦怠/报平安/外出记录/围栏/家人位置/机器人绑定所依赖的接口全部可用。
