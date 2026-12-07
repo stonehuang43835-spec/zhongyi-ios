@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 对照 Android `DevicesActivity`：
 /// 设备列表（状态 chip / 最近同步 / 同步 / 解绑）→ 近 7 天可穿戴汇总 → 配对码（生成 + 输入绑定）。
@@ -15,6 +15,13 @@ struct DevicesView: View {
     @State private var creatingPairing = false
     @State private var unbinding: String?
     @State private var pendingUnbind: [String: Any]?
+    @State private var deviceName = ""
+    @State private var platform = "generic"
+    @State private var creatingDevice = false
+    private let platforms: [(String, String)] = [
+        ("generic", "通用设备"), ("apple_health", "Apple 健康"), ("health_connect", "Health Connect"),
+        ("huawei", "华为"), ("xiaomi", "小米"), ("other", "其他")
+    ]
     @StateObject private var health = HealthKitService.shared
 
     var body: some View {
@@ -49,6 +56,7 @@ struct DevicesView: View {
                     .buttonStyle(.plain)
                     if !summaryItems.isEmpty { summaryCard }
                     devicesSection
+                    addDeviceCard
                     pairingCard
                     if let message { Banner(text: message, tone: Tokens.green) }
                     if let errorText { Banner(text: errorText) }
@@ -278,6 +286,68 @@ struct DevicesView: View {
                 .clipShape(Capsule())
         }
         .buttonStyle(.plain)
+    }
+
+    private var addDeviceCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "添加新设备")
+                Text("创建后会生成配对码；配对成功后设备状态变为「已绑定」，并不代表当前蓝牙在线。")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                InputField(placeholder: "设备名称（如 小米手环 8）", text: $deviceName)
+                Text("设备平台")
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Tokens.ink)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 8) {
+                    ForEach(platforms, id: \.0) { item in
+                        Button {
+                            platform = item.0
+                        } label: {
+                            Text(item.1)
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundStyle(platform == item.0 ? .white : Tokens.purpleDeep)
+                                .frame(maxWidth: .infinity)
+                                .frame(minHeight: 36)
+                                .background(platform == item.0 ? Tokens.purple : Tokens.card)
+                                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Tokens.chipBorder, lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                PrimaryButton(title: creatingDevice ? "正在创建…" : "创建待配对设备", enabled: !creatingDevice && !deviceName.trimmingCharacters(in: .whitespaces).isEmpty) {
+                    Task { await createDevice() }
+                }
+            }
+        }
+    }
+
+    @MainActor
+    private func createDevice() async {
+        guard let memberId = session.memberId else { return }
+        let name = deviceName.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty else { return }
+        creatingDevice = true
+        defer { creatingDevice = false }
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/devices", method: "POST",
+                body: ["member_id": memberId, "name": name, "platform": platform],
+                token: session.token, language: session.language))
+            if let code = data.str("pairing_code"), !code.isEmpty {
+                pairingCode = code
+                message = "设备已创建，配对码 \(code)"
+            } else {
+                message = "设备已创建"
+            }
+            deviceName = ""
+            errorText = nil
+            await load()
+        } catch {
+            errorText = "创建设备失败：\(error.localizedDescription)"
+        }
     }
 
     private var pairingCard: some View {
