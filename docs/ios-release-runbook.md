@@ -51,7 +51,7 @@ powershell -File tools\verify_privacy_endpoints.ps1
 1. App Store Connect → 版本 1.0 → 确认构建为最新（build 12）；
 2. 「App 内购买」无（免费版）；
 3. 检查截图（6.7" 4 张）、隐私政策 URL、年龄分级、类别、审核备注（演示账号）；
-4. 点「提交审核」。
+4. 点「提交审核」；或运行一条命令：`python tools/submit_app_store.py --check`（校验）→ `--submit`（提交）。
 
 ## F. 提交后
 
