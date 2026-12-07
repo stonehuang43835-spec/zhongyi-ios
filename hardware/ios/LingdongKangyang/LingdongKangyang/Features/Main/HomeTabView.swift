@@ -152,6 +152,7 @@ struct MainTabView: View {
         case "medicine": MedicineConsultView()
         case "xiaozhibind": XiaozhiBindView()
         case "pending": PendingApprovalView()
+        case "capabilities": DeviceCapabilitiesView()
         case "family": FamilyView()
         case "device": DevicesView()
         case "records": RecordsCenterView()

@@ -492,6 +492,129 @@ enum L10n {
             "vi": "Bắt đầu trò chuyện bằng giọng nói", "id": "Mulai obrolan suara",
             "ms": "Mula sembang suara", "fil": "Simulan ang voice chat",
             "km": "ចាប់ផ្តើមសន្ទនាដោយសំឡេង", "lo": "ເລີ່ມສົນທະນາດ້ວຍສຽງ", "my": "အသံဖြင့် စကားပြောစတင်"
-        ]
+        ],
+        "care.title": [
+            "zh-CN": "康养关怀", "en": "Wellness Care", "th": "การดูแลสุขภาพ", "vi": "Chăm sóc sức khỏe", "id": "Perawatan Kesehatan", "ms": "Penjagaan Kesihatan", "fil": "Pangangalaga sa Kalusugan", "km": "ការថែទាំសុខភាព", "lo": "ການດູແລສຸຂະພາບ", "my": "ကျန်းမာရေးစောင့်ရှောက်မှု"
+        ],
+        "care.week": [
+            "zh-CN": "本周小结", "en": "Weekly Summary", "th": "สรุปประจำสัปดาห์", "vi": "Tóm tắt tuần này", "id": "Ringkasan Minggu Ini", "ms": "Ringkasan Mingguan", "fil": "Buod ng Linggo", "km": "សង្ខេបប្រចាំសប្តាហ៍", "lo": "ສະຫຼຸບປະຈຳອາທິດ", "my": "ဤအပတ်အကျဉ်းချုပ်"
+        ],
+        "care.checkin": [
+            "zh-CN": "报个平安", "en": "Check In", "th": "แจ้งความปลอดภัย", "vi": "Báo bình an", "id": "Kabari Aman", "ms": "Lapor Selamat", "fil": "Magpaalam ng Ligtas", "km": "រាយការណ៍សុវត្ថិភាព", "lo": "ລາຍງານຄວາມປອດໄພ", "my": "လုံခြုံကြောင်းအကြောင်းကြား"
+        ],
+        "care.checkin.hint": [
+            "zh-CN": "点一下，家人就会收到消息，不用打电话。", "en": "Tap once and your family will get the message—no need to call.", "th": "แตะครั้งเดียว ครอบครัวจะได้รับข้อความ ไม่ต้องโทรหา", "vi": "Chạm một cái, gia đình sẽ nhận được tin, không cần gọi điện.", "id": "Sentuh sekali, keluarga akan terima pesan, tidak perlu telepon.", "ms": "Sentuh sekali, keluarga akan terima mesej, tak perlu telefon.", "fil": "Pindot lang, makakatanggap ang pamilya ng mensahe, hindi na kailangang tumawag.", "km": "ប៉ះម្តង ក្រុមគ្រួសារនឹងទទួលសារ មិនចាំបាច់ទូរស័ព្ទទេ។", "lo": "ແຕະເທື່ອດຽວ ຄອບຄົວຈະໄດ້ຮັບຂໍ້ຄວາມ ບໍ່ຕ້ອງໂທຫາ.", "my": "တစ်ချက်နှိပ်ရုံဖြင့် မိသားစုက မက်ဆေ့ရမည်၊ ဖုန်းခေါ်စရာမလို။"
+        ],
+        "care.wake": [
+            "zh-CN": "我起床了", "en": "I'm up", "th": "ฉันตื่นแล้ว", "vi": "Tôi dậy rồi", "id": "Saya sudah bangun", "ms": "Saya sudah bangun", "fil": "Gising na ako", "km": "ខ្ញុំក្រោកហើយ", "lo": "ຂ້ອຍຕື່ນແລ້ວ", "my": "ကျွန်တော် နိုးပြီ"
+        ],
+        "care.leave": [
+            "zh-CN": "我出门了", "en": "I'm out", "th": "ฉันออกไปแล้ว", "vi": "Tôi ra ngoài rồi", "id": "Saya sudah keluar", "ms": "Saya sudah keluar", "fil": "Lumabas na ako", "km": "ខ្ញុំចេញទៅហើយ", "lo": "ຂ້ອຍອອກໄປແລ້ວ", "my": "ကျွန်တော် ထွက်သွားပြီ"
+        ],
+        "care.return": [
+            "zh-CN": "我回来了", "en": "I'm back", "th": "ฉันกลับมาแล้ว", "vi": "Tôi về rồi", "id": "Saya sudah pulang", "ms": "Saya sudah balik", "fil": "Bumalik na ako", "km": "ខ្ញុំត្រឡប់មកវិញហើយ", "lo": "ຂ້ອຍກັບມາແລ້ວ", "my": "ကျွန်တော် ပြန်လာပြီ"
+        ],
+        "care.safe": [
+            "zh-CN": "报个平安", "en": "Check In", "th": "แจ้งความปลอดภัย", "vi": "Báo bình an", "id": "Kabari Aman", "ms": "Lapor Selamat", "fil": "Magpaalam ng Ligtas", "km": "រាយការណ៍សុវត្ថិភាព", "lo": "ລາຍງານຄວາມປອດໄພ", "my": "လုံခြုံကြောင်းအကြောင်းကြား"
+        ],
+        "care.messages": [
+            "zh-CN": "家人留言", "en": "Family message", "th": "ข้อความจากครอบครัว", "vi": "Lời nhắn gia đình", "id": "Pesan keluarga", "ms": "Mesej keluarga", "fil": "Mensahe ng pamilya", "km": "សារគ្រួសារ", "lo": "ຂໍ້ຄວາມຄອບຄົວ", "my": "မိသားစု မက်ဆေ့ခ်ျ"
+        ],
+        "care.no.messages": [
+            "zh-CN": "还没有留言，先给家人说一句吧。", "en": "No messages yet, say something to your family first.", "th": "ยังไม่มีข้อความ พูดกับครอบครัวก่อนนะ", "vi": "Chưa có lời nhắn, hãy nói với gia đình trước nhé.", "id": "Belum ada pesan, sampaikan sesuatu ke keluarga dulu ya.", "ms": "Belum ada mesej, ucapkan sesuatu kepada keluarga dahulu.", "fil": "Wala pang mensahe, magsabi muna sa pamilya.", "km": "មិនទាន់មានសារទេ និយាយទៅក្រុមគ្រួសារមុនសិន។", "lo": "ຍັງບໍ່ມີຂໍ້ຄວາມ, ເວົ້າກັບຄອບຄົວກ່ອນເດີ້.", "my": "မှတ်ချက်မရှိသေးပါ၊ မိသားစုကို ဦးစွာပြောလိုက်ပါ။"
+        ],
+        "care.festivals": [
+            "zh-CN": "节日与生日", "en": "Holidays and Birthdays", "th": "เทศกาลและวันเกิด", "vi": "Lễ hội và sinh nhật", "id": "Hari raya dan ulang tahun", "ms": "Perayaan dan hari lahir", "fil": "Pista at kaarawan", "km": "ពិធីបុណ្យ និងថ្ងៃកំណើត", "lo": "ງານບຸນ ແລະວັນເກີດ", "my": "ပွဲတော်များနှင့် မွေးနေ့များ"
+        ],
+        "care.none.upcoming": [
+            "zh-CN": "45 天内没有节日或生日。", "en": "No holidays or birthdays within 45 days.", "th": "ไม่มีเทศกาลหรือวันเกิดใน 45 วัน", "vi": "Không có lễ hội hoặc sinh nhật trong 45 ngày.", "id": "Tidak ada hari raya atau ulang tahun dalam 45 hari.", "ms": "Tiada perayaan atau hari lahir dalam 45 hari.", "fil": "Walang pista o kaarawan sa loob ng 45 araw.", "km": "គ្មានពិធីបុណ្យ ឬថ្ងៃកំណើតក្នុងរយៈពេល ៤៥ ថ្ងៃ។", "lo": "ບໍ່ມີງານບຸນ ຫຼືວັນເກີດໃນ 45 ວັນ.", "my": "၄၅ ရက်အတွင်း ပွဲတော် သို့မဟုတ် မွေးနေ့မရှိပါ။"
+        ],
+        "care.sos": [
+            "zh-CN": "紧急求助", "en": "Emergency Help", "th": "ขอความช่วยเหลือฉุกเฉิน", "vi": "Cứu khẩn cấp", "id": "Bantuan darurat", "ms": "Bantuan kecemasan", "fil": "Emergency na tulong", "km": "សុំជំនួយបន្ទាន់", "lo": "ຂໍຄວາມຊ່ວຍເຫຼືອສຸກເສີນ", "my": "အရေးပေါ်အကူအညီ"
+        ],
+        "care.sos.hint": [
+            "zh-CN": "通知家人并共享当前位置；不会自动拨打 120。", "en": "Notify family and share your location; it will not automatically call 120.", "th": "แจ้งครอบครัวและแชร์ตำแหน่งปัจจุบัน; จะไม่โทร 120 อัตโนมัติ", "vi": "Thông báo cho gia đình và chia sẻ vị trí hiện tại; sẽ không tự động gọi 120.", "id": "Beri tahu keluarga dan bagikan lokasi saat ini; tidak akan menelepon 120 secara otomatis.", "ms": "Maklumkan keluarga dan kongsi lokasi semasa; tidak akan menghubungi 120 secara automatik.", "fil": "Ipaalam sa pamilya at ibahagi ang kasalukuyang lokasyon; hindi awtomatikong tatawag sa 120.", "km": "ជូនដំណឹងដល់គ្រួសារ និងចែករំលែកទីតាំងបច្ចុប្បន្ន; នឹងមិនហៅ 120 ដោយស្វ័យប្រវត្តិ។", "lo": "ແຈ້ງຄອບຄົວ ແລະ ແບ່ງປັນຕຳແໜ່ງປັດຈຸບັນ; ຈະບໍ່ໂທ 120 ອັດຕະໂນມັດ.", "my": "မိသားစုကို အကြောင်းကြားပြီး လက်ရှိတည်နေရာကို မျှဝေပါ; 120 ကို အလိုအလျောက် ခေါ်ဆိုမည်မဟုတ်ပါ။"
+        ],
+        "care.sos.confirm": [
+            "zh-CN": "确认通知家人？家人会收到紧急提醒；不会自动拨打 120。", "en": "Confirm notifying family? They will receive an emergency alert; it will not automatically call 120.", "th": "ยืนยันการแจ้งครอบครัว? ครอบครัวจะได้รับการแจ้งเตือนฉุกเฉิน; จะไม่โทร 120 อัตโนมัติ", "vi": "Xác nhận thông báo cho gia đình? Gia đình sẽ nhận cảnh báo khẩn cấp; sẽ không tự động gọi 120.", "id": "Konfirmasi memberi tahu keluarga? Keluarga akan menerima peringatan darurat; tidak akan menelepon 120 secara otomatis.", "ms": "Sahkan maklumkan keluarga? Keluarga akan menerima amaran kecemasan; tidak akan menghubungi 120 secara automatik.", "fil": "Kumpirmahin ang pag-abiso sa pamilya? Makakatanggap sila ng emergency alert; hindi awtomatikong tatawag sa 120.", "km": "បញ្ជាក់ការជូនដំណឹងដល់គ្រួសារ? គ្រួសារនឹងទទួលការជូនដំណឹងបន្ទាន់; នឹងមិនហៅ 120 ដោយស្វ័យប្រវត្តិ។", "lo": "ຢືນຢັນການແຈ້ງຄອບຄົວ? ຄອບຄົວຈະໄດ້ຮັບການແຈ້ງເຕືອນສຸກເສີນ; ຈະບໍ່ໂທ 120 ອັດຕະໂນມັດ.", "my": "မိသားစုကို အကြောင်းကြားရန် အတည်ပြုမလား? မိသားစုသည် အရေးပေါ်သတိပေးချက် ရရှိမည်; 120 ကို အလိုအလျောက် ခေါ်ဆိုမည်မဟုတ်ပါ။"
+        ],
+        "care.sos.action": [
+            "zh-CN": "通知家人", "en": "Notify family", "th": "แจ้งครอบครัว", "vi": "Thông báo cho gia đình", "id": "Beri tahu keluarga", "ms": "Maklumkan keluarga", "fil": "Ipaalam sa pamilya", "km": "ជូនដំណឹងដល់គ្រួសារ", "lo": "ແຈ້ງຄອບຄົວ", "my": "မိသားစုကို အကြောင်းကြားပါ"
+        ],
+        "care.dialect": [
+            "zh-CN": "语音与方言", "en": "Voice and dialect", "th": "เสียงและภาษาถิ่น", "vi": "Giọng nói và phương ngữ", "id": "Suara dan dialek", "ms": "Suara dan dialek", "fil": "Boses at diyalekto", "km": "សំឡេង និងគ្រាមភាសា", "lo": "ສຽງ ແລະ ພາສາທ້ອງຖິ່ນ", "my": "အသံနှင့် ဒေသိယစကား"
+        ],
+        "care.dialect.hint": [
+            "zh-CN": "选择后，回答会用对应口吻。", "en": "After selection, replies will match that tone.", "th": "เมื่อเลือกแล้ว คำตอบจะใช้สำนวนที่ตรงกัน", "vi": "Sau khi chọn, câu trả lời sẽ dùng giọng điệu tương ứng.", "id": "Setelah dipilih, jawaban akan menggunakan nada yang sesuai.", "ms": "Selepas dipilih, jawapan akan menggunakan nada yang sepadan.", "fil": "Pagkatapos pumili, ang sagot ay gagamit ng katumbas na tono.", "km": "បន្ទាប់ពីជ្រើសរើស ចម្លើយនឹងប្រើសំនៀងដែលត្រូវគ្នា។", "lo": "ຫຼັງຈາກເລືອກ ຄຳຕອບຈະໃຊ້ນ້ຳສຽງທີ່ກົງກັນ.", "my": "ရွေးချယ်ပြီးပါက အဖြေသည် သက်ဆိုင်သော လေသံဖြင့် ဖြေပါမည်။"
+        ],
+        "care.dialect.mandarin": [
+            "zh-CN": "普通话", "en": "Mandarin", "th": "ภาษาจีนกลาง", "vi": "Tiếng Quan Thoại", "id": "Mandarin", "ms": "Mandarin", "fil": "Mandarin", "km": "ភាសាចិនកណ្តាល", "lo": "ພາສາຈີນກາງ", "my": "မန်ဒရင်း"
+        ],
+        "care.dialect.yue": [
+            "zh-CN": "粤语", "en": "Cantonese", "th": "ภาษากวางตุ้ง", "vi": "Tiếng Quảng Đông", "id": "Kantonis", "ms": "Kantonis", "fil": "Cantonese", "km": "ភាសាកាតាំង", "lo": "ພາສາກວາງຕຸ້ງ", "my": "ကန်တုံ"
+        ],
+        "care.dialect.sichuan": [
+            "zh-CN": "四川话", "en": "Sichuanese", "th": "ภาษเสฉวน", "vi": "Tiếng Tứ Xuyên", "id": "Sichuan", "ms": "Sichuan", "fil": "Sichuan", "km": "ភាសាស៊ីឈួន", "lo": "ພາສາຊີຈວນ", "my": "ဆီချွမ်"
+        ],
+        "care.privacy": [
+            "zh-CN": "隐私与授权", "en": "Privacy & Authorization", "th": "ความเป็นส่วนตัวและการอนุญาต", "vi": "Quyền riêng tư và ủy quyền", "id": "Privasi & Otorisasi", "ms": "Privasi & Kebenaran", "fil": "Privacy at Pahintulot", "km": "ភាពឯកជន និងការអនុញ្ញាត", "lo": "ຄວາມເປັນສ່ວນຕົວ ແລະການອະນຸຍາດ", "my": "ကိုယ်ရေးကိုယ်တာနှင့် ခွင့်ပြုချက်"
+        ],
+        "care.privacy.hint": [
+            "zh-CN": "麦克风、相册权限在系统设置里管理。", "en": "Manage microphone and photo permissions in system settings.", "th": "จัดการสิทธิ์ไมโครโฟนและอัลบั้มในตั้งค่าระบบ", "vi": "Quản lý quyền mic và thư viện ảnh trong cài đặt hệ thống.", "id": "Kelola izin mikrofon dan galeri di pengaturan sistem.", "ms": "Urus kebenaran mikrofon dan album dalam tetapan sistem.", "fil": "Pamahalaan ang mga pahintulot ng mikropono at album sa mga setting ng system.", "km": "គ្រប់គ្រងសិទ្ធិមីក្រូហ្វូន និងអាល់ប៊ុមនៅក្នុងការកំណត់ប្រព័ន្ធ។", "lo": "ຈັດການສິດອະນຸຍາດໄມໂຄຣໂຟນ ແລະອັລບັມໃນການຕັ້ງຄ່າລະບົບ.", "my": "မိုက်ခရိုဖုန်းနှင့် ဓာတ်ပုံအယ်လ်ဘမ်ခွင့်ပြုချက်များကို စနစ်ဆက်တင်များတွင် စီမံပါ။"
+        ],
+        "care.location": [
+            "zh-CN": "外出定位", "en": "Outdoor Location", "th": "ตำแหน่งเมื่อออกนอกบ้าน", "vi": "Định vị khi ra ngoài", "id": "Lokasi Saat Keluar", "ms": "Lokasi Keluar", "fil": "Lokasyon Kapag Lumabas", "km": "ទីតាំងពេលចេញក្រៅ", "lo": "ຕຳແໜ່ງເມື່ອອອກນອກ", "my": "အပြင်ထွက်သည့်နေရာ"
+        ],
+        "care.on": [
+            "zh-CN": "已开启", "en": "Enabled", "th": "เปิดแล้ว", "vi": "Đã bật", "id": "Aktif", "ms": "Diaktifkan", "fil": "Naka-on", "km": "បានបើក", "lo": "ເປີດແລ້ວ", "my": "ဖွင့်ထားသည်"
+        ],
+        "care.off": [
+            "zh-CN": "已关闭", "en": "Closed", "th": "ปิดแล้ว", "vi": "Đã đóng", "id": "Ditutup", "ms": "Ditutup", "fil": "Sarado", "km": "បានបិទ", "lo": "ປິດແລ້ວ", "my": "ပိတ်ထားသည်"
+        ],
+        "care.withdraw": [
+            "zh-CN": "撤回", "en": "Withdraw", "th": "ถอน", "vi": "Rút lại", "id": "Tarik kembali", "ms": "Tarik balik", "fil": "Bawiin", "km": "ដកវិញ", "lo": "ຖອນ", "my": "ပြန်ရုတ်သိမ်း"
+        ],
+        "care.regrant": [
+            "zh-CN": "重新开启", "en": "Reopen", "th": "เปิดใหม่", "vi": "Mở lại", "id": "Buka kembali", "ms": "Buka semula", "fil": "Buksan muli", "km": "បើកឡើងវិញ", "lo": "ເປີດໃໝ່", "my": "ပြန်ဖွင့်သည်"
+        ],
+        "care.burnout": [
+            "zh-CN": "照护者倦怠自评", "en": "Caregiver Burnout Self-Assessment", "th": "ประเมินความเหนื่อยล้าของผู้ดูแล", "vi": "Tự đánh giá kiệt sức người chăm sóc", "id": "Penilaian kelelahan pengasuh", "ms": "Penilaian keletihan penjaga", "fil": "Pagsusuri sa pagkapagod ng tagapag-alaga", "km": "ការវាយតម្លៃភាពអស់កម្លាំងអ្នកថែទាំ", "lo": "ການປະເມີນຄວາມເມື່ອຍລ້າຂອງຜູ້ເບິ່ງແຍງ", "my": "စောင့်ရှောက်သူ ပင်ပန်းမှု မိမိကိုယ်ကို အကဲဖြတ်ခြင်း"
+        ],
+        "care.burnout.hint": [
+            "zh-CN": "6 道题，看看自己累到什么程度（不是诊断）。", "en": "6 questions to see how tired you are (not a diagnosis).", "th": "6 ข้อ ดูว่าตัวเองเหนื่อยแค่ไหน (ไม่ใช่การวินิจฉัย)", "vi": "6 câu hỏi để xem bạn mệt đến mức nào (không phải chẩn đoán).", "id": "6 pertanyaan untuk melihat seberapa lelah Anda (bukan diagnosis).", "ms": "6 soalan untuk lihat betapa penatnya anda (bukan diagnosis).", "fil": "6 tanong para malaman kung gaano ka pagod (hindi diagnosis).", "km": "៦ សំណួរ ដើម្បីមើលថាអ្នកហត់ប៉ុណ្ណា (មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ)។", "lo": "6 ຄຳຖາມ ເພື່ອເບິ່ງວ່າເຈົ້າເມື່ອຍຫຼາຍປານໃດ (ບໍ່ແມ່ນການວິນິດໄສ).", "my": "မေးခွန်း ၆ ခု၊ သင်ဘယ်လောက်ပင်ပန်းနေလဲ ကြည့်ရန် (ရောဂါရှာဖွေမှုမဟုတ်ပါ)။"
+        ],
+        "care.submit": [
+            "zh-CN": "提交", "en": "Submit", "th": "ส่ง", "vi": "Gửi", "id": "Kirim", "ms": "Hantar", "fil": "Isumite", "km": "ដាក់ស្នើ", "lo": "ສົ່ງ", "my": "တင်သွင်းရန်"
+        ],
+        "care.referral": [
+            "zh-CN": "就医转介单", "en": "Medical referral form", "th": "ใบส่งต่อพบแพทย์", "vi": "Phiếu chuyển khám bệnh", "id": "Surat rujukan medis", "ms": "Borang rujukan perubatan", "fil": "Form ng referral sa doktor", "km": "លិខិតបញ្ជូនទៅពេទ្យ", "lo": "ໃບສົ່ງຕໍ່ໄປພົບໝໍ", "my": "ဆေးကုသမှုလွှဲပြောင်းလွှာ"
+        ],
+        "firstcheck.title": [
+            "zh-CN": "今日首检", "en": "First check today", "th": "ตรวจแรกวันนี้", "vi": "Kiểm tra đầu tiên hôm nay", "id": "Pemeriksaan pertama hari ini", "ms": "Pemeriksaan pertama hari ini", "fil": "Unang check ngayon", "km": "ពិនិត្យដំបូងថ្ងៃនេះ", "lo": "ກວດຄັ້ງທຳອິດມື້ນີ້", "my": "ယနေ့ပထမဆုံးစစ်ဆေးမှု"
+        ],
+        "firstcheck.subtitle": [
+            "zh-CN": "先拍正面照，再拍舌照；分析只作日常康养参考，不作诊断。", "en": "Take a front photo first, then a tongue photo; analysis is for daily wellness reference only, not diagnosis.", "th": "ถ่ายรูปด้านหน้าก่อน แล้วถ่ายรูปลิ้น; การวิเคราะห์ใช้เป็นข้อมูลอ้างอิงเพื่อสุขภาพประจำวันเท่านั้น ไม่ใช่การวินิจฉัย", "vi": "Chụp ảnh mặt trước trước, rồi chụp ảnh lưỡi; phân tích chỉ để tham khảo chăm sóc sức khỏe hàng ngày, không phải chẩn đoán.", "id": "Ambil foto depan dulu, lalu foto lidah; analisis hanya untuk referensi kesehatan harian, bukan diagnosis.", "ms": "Ambil gambar hadapan dahulu, kemudian gambar lidah; analisis hanya untuk rujukan kesihatan harian, bukan diagnosis.", "fil": "Kumuha muna ng front photo, pagkatapos ay tongue photo; ang pagsusuri ay para sa pang-araw-araw na wellness reference lamang, hindi diagnosis.", "km": "ថតរូបខាងមុខមុន រួចថតរូបអណ្តាត; ការវិភាគគ្រាន់តែជាឯកសារយោងសម្រាប់សុខភាពប្រចាំថ្ងៃ មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ។", "lo": "ຖ່າຍຮູບດ້ານໜ້າກ່ອນ ແລ້ວຖ່າຍຮູບລີ້ນ; ການວິເຄາະແມ່ນພຽງແຕ່ອ້າງອີງສຳລັບການດູແລສຸຂະພາບປະຈຳວັນ ບໍ່ແມ່ນການວິນິດໄສ.", "my": "ရှေ့ဓာတ်ပုံအရင်ရိုက်ပါ၊ ပြီးရင် လျှာဓာတ်ပုံရိုက်ပါ; ခွဲခြမ်းစိတ်ဖြာမှုသည် နေ့စဉ်ကျန်းမာရေးစောင့်ရှောက်မှုအတွက် ရည်ညွှန်းချက်သာဖြစ်ပြီး ရောဂါရှာဖွေမှုမဟုတ်ပါ။"
+        ],
+        "firstcheck.take.face": [
+            "zh-CN": "拍正面照", "en": "Take front photo", "th": "ถ่ายรูปด้านหน้า", "vi": "Chụp ảnh mặt trước", "id": "Ambil foto depan", "ms": "Ambil gambar hadapan", "fil": "Kumuha ng front photo", "km": "ថតរូបខាងមុខ", "lo": "ຖ່າຍຮູບດ້ານໜ້າ", "my": "ရှေ့ဓာတ်ပုံရိုက်ပါ"
+        ],
+        "firstcheck.take.tongue": [
+            "zh-CN": "拍舌照", "en": "Take tongue photo", "th": "ถ่ายรูปลิ้น", "vi": "Chụp ảnh lưỡi", "id": "Ambil foto lidah", "ms": "Ambil gambar lidah", "fil": "Kumuha ng tongue photo", "km": "ថតរូបអណ្តាត", "lo": "ຖ່າຍຮູບລີ້ນ", "my": "လျှာဓာတ်ပုံရိုက်ပါ"
+        ],
+        "firstcheck.submit": [
+            "zh-CN": "提交分析", "en": "Submit analysis", "th": "ส่งวิเคราะห์", "vi": "Gửi phân tích", "id": "Kirim analisis", "ms": "Hantar analisis", "fil": "Isumite ang pagsusuri", "km": "ដាក់ស្នើការវិភាគ", "lo": "ສົ່ງການວິເຄາະ", "my": "ခွဲခြမ်းစိတ်ဖြာမှုတင်ပြပါ"
+        ],
+        "firstcheck.analyzing": [
+            "zh-CN": "正在分析…", "en": "Analyzing...", "th": "กำลังวิเคราะห์...", "vi": "Đang phân tích...", "id": "Sedang menganalisis...", "ms": "Sedang menganalisis...", "fil": "Sinusuri...", "km": "កំពុងវិភាគ...", "lo": "ກຳລັງວິເຄາະ...", "my": "ခွဲခြမ်းစိတ်ဖြာနေသည်..."
+        ],
+        "firstcheck.result": [
+            "zh-CN": "今日首检结果", "en": "Today's First Check Result", "th": "ผลการตรวจครั้งแรกวันนี้", "vi": "Kết quả kiểm tra đầu tiên hôm nay", "id": "Hasil pemeriksaan pertama hari ini", "ms": "Keputusan pemeriksaan pertama hari ini", "fil": "Resulta ng unang pagsusuri ngayon", "km": "លទ្ធផលពិនិត្យដំបូងថ្ងៃនេះ", "lo": "ຜົນການກວດຄັ້ງທຳອິດມື້ນີ້", "my": "ယနေ့ ပထမဆုံးစစ်ဆေးမှုရလဒ်"
+        ],
+        "firstcheck.history": [
+            "zh-CN": "历史首检", "en": "Historical First Checks", "th": "ประวัติการตรวจครั้งแรก", "vi": "Lịch sử kiểm tra đầu tiên", "id": "Riwayat pemeriksaan pertama", "ms": "Sejarah pemeriksaan pertama", "fil": "Kasaysayan ng unang pagsusuri", "km": "ប្រវត្តិពិនិត្យដំបូង", "lo": "ປະຫວັດການກວດຄັ້ງທຳອິດ", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း"
+        ],
+        "firstcheck.none": [
+            "zh-CN": "还没有历史首检。", "en": "No historical first checks yet.", "th": "ยังไม่มีประวัติการตรวจครั้งแรก", "vi": "Chưa có lịch sử kiểm tra đầu tiên.", "id": "Belum ada riwayat pemeriksaan pertama.", "ms": "Tiada sejarah pemeriksaan pertama lagi.", "fil": "Wala pang kasaysayan ng unang pagsusuri.", "km": "មិនទាន់មានប្រវត្តិពិនិត្យដំបូងទេ។", "lo": "ຍັງບໍ່ມີປະຫວັດການກວດຄັ້ງທຳອິດ.", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း မရှိသေးပါ။"
+        ],
     ]
 }

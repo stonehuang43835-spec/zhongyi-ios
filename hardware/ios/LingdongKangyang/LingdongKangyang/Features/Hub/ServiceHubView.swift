@@ -10,6 +10,8 @@ struct ServiceHubView: View {
                 ("完整档案", "archivebox", AnyView(HealthArchiveView())),
                 ("记录中心", "list.bullet.rectangle", AnyView(RecordsCenterView())),
                 ("舌象记录", "camera.macro", AnyView(TongueView())),
+                ("康养关怀", "heart.text.square", AnyView(CareHubView())),
+                ("今日首检", "camera.viewfinder", AnyView(FirstCheckView())),
                 ("目标与任务", "target", AnyView(GoalsTasksView())),
                 ("今日日报", "doc.plaintext", AnyView(DailyReportView())),
                 ("今日方案", "list.clipboard", AnyView(DailyGuidanceView()))
