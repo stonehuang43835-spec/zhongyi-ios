@@ -43,3 +43,5 @@ Answers to what data your app collects and how it's used are needed.
 ```
 
 即：**App Store 提交唯一剩余阻塞是 App 隐私问卷**；该资源无公开创建接口（`POST /v1/appDataUsages` 返回 404），只能网页填写并发布。
+
+最终校验（2026-12-07 20:20）：dd version item: 409，associatedErrors 仅 /v1/appDataUsages/ STATE_ERROR.APP_DATA_USAGES_REQUIRED；Beta 仍 WAITING_FOR_REVIEW。
