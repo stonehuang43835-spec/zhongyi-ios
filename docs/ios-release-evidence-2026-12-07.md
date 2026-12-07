@@ -1,4 +1,4 @@
-# iOS 1.0 发布证据（截至 2026-12-07 11:20）
+﻿# iOS 1.0 发布证据（截至 2026-12-07 11:20）
 
 ## 1. 构建与 TestFlight
 
@@ -38,7 +38,7 @@
 ## 4. 代码与构建证据
 
 - CI 日志分支 `ci-logs`（`last-build.log` 两段 `BUILD SUCCEEDED`）
-- 截图分支 `ci-shots`（tab-0..3 哈希不同，`launch.log`/`app.log` 记录启动）
+- 截图分支 `ci-shots`（tab-0/1/3 哈希不同，`launch.log`/`app.log` 记录启动；`route-capabilities.png` 已人工核对：当前设备 IZ18、接入通道、IZ18 规格矩阵均正常渲染）
 - 页面清单：`docs/ios-android-page-map.md`（用户端全覆盖，剩硬件/教练端）
 - 隐私接口修复：`clinical_privacy_controller.py` + OCR 审查记录（未部署）
 
