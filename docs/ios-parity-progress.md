@@ -876,6 +876,11 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | build 14 | `46132a11-c571-4a05-a63a-f58f98a328c2`，`VALID`，已入内部/外部组并关联版本 |
 | 截图 | 新增 weekly/scripts/dialect/sos/checkin/burnout/locationrecords/geofence/livelocation/robotbind 路由 |
 | Beta | build 6 仍 `WAITING_FOR_REVIEW` |
+## 新页面截图复核（第 54 批）
+
+- 拉取最新 `ci-shots`，10 个新路由截图全部存在且为真实页面（非桌面）：weekly/scripts/dialect/sos/checkin/burnout/locationrecords/geofence/livelocation/robotbind。
+- 人工核对 `route-robotbind.png`：配对输入、开始配对、空态均正常；已将 robotbind/geofence/sos 截图存入 `docs/ios-shots/`。
+- Beta：build 6 仍 `WAITING_FOR_REVIEW`。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
