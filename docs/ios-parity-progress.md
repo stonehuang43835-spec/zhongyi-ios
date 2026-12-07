@@ -825,6 +825,15 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 查 `betaBuildLocalizations` 发现 build 6/11 的 `whatsNew`（TestFlight 外部测试「测试内容」）为 **null**；外部 Beta 审核要求说明测试范围。
 - 已 PATCH 两版：首页/问询/档案/我的/设备 5 个重点 + 测试账号提示。
 - 这可能是外部审核迟迟未出结果的原因之一；补齐后继续等待状态变化。
+## build 12（第 49 批）
+
+| 项 | 值 |
+|---|---|
+| 构建 | **1.0 (12)** `670ec4ee-4e1d-4d53-87fb-43f1ebad5d0b`，`VALID` |
+| 内容 | 设备页「添加新设备」卡（名称/6 平台/创建待配对设备/回填配对码） |
+| 组 | 内部、外部测试均已加入；App Store 版本 1.0 已关联 |
+| TestFlight | 已写入 What to Test（外部审核信息完整） |
+| Beta | build 6 仍 `WAITING_FOR_REVIEW`；出结果后提交 build 12 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
