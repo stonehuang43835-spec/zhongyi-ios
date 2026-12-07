@@ -820,6 +820,11 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 生产冒烟：登录/健康概览/穿戴汇总/穿戴日序列/设备列表/体检/会员 9 项全部 Success（见 `docs/production-smoke-2026-12-07.md`）。
 - 构建两段绿（commit `cb4f408`）。
 - Beta：build 6 仍 `WAITING_FOR_REVIEW`。
+## TestFlight「What to Test」补齐（第 48 批）
+
+- 查 `betaBuildLocalizations` 发现 build 6/11 的 `whatsNew`（TestFlight 外部测试「测试内容」）为 **null**；外部 Beta 审核要求说明测试范围。
+- 已 PATCH 两版：首页/问询/档案/我的/设备 5 个重点 + 测试账号提示。
+- 这可能是外部审核迟迟未出结果的原因之一；补齐后继续等待状态变化。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
