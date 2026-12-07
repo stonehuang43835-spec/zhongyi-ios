@@ -888,6 +888,15 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 审查：OCR 审查记录 `zhongyi-agentic/docs/reviews/ocr-review-20261207-account-delete.md`，无 Critical/High。
 - 构建：两段绿；**未上传 TestFlight**（等后端部署后一起上，避免按钮 404）。
 - Beta：build 6 仍 `WAITING_FOR_REVIEW`。
+## 新 train 绕过卡住的 1.0 Beta 审核（第 56 批）
+
+- 背景：1.0 (build 6) 的 Beta 审核 WAITING_FOR_REVIEW 超过 24h；移除/取消提交均被 Apple 拒绝（DELETE 403 / 422 ANOTHER_BUILD_IN_REVIEW）。
+- 处理：改用新版本 **1.0.1 (build 16)**（新 pre-release train），上传后加入外部组并重新提交 Beta 审核 → **201 接受**，`WAITING_FOR_REVIEW`。
+- 影响：
+  - 新审核通过后，公开链接 `https://testflight.apple.com/join/NxrDNXCf` 将可安装 **1.0.1 (16)**；
+  - 旧的 1.0 (6) 提交仍挂着，但不再阻塞新 train；
+  - App Store 版本 1.0 仍关联 build 15（不受影响）。
+- 构建：1.0.1 / 16 上传成功，`VALID`。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
