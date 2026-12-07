@@ -91,7 +91,7 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 55 个 
 ## 五、结论（2026-12-07）
 
 - 用户端主流程（登录→首页→问询→档案→我的→记录/指标/方案/目标/设备/会员/家庭/推荐/头像/教练/舌象/语音/知识库/用药/语音记录/审批/能力页）**已全覆盖**；
-- 仍缺：`GeofenceActivity`（电子围栏）、`LiveLocationActivity`（实时位置）、`RobotBindActivity`（小智双通道扫描）。
+- 仍缺：`RobotBindActivity`（小智双通道扫描，依赖设备端配合）、教练角色端 3 页（用户端不需要）。
   1. **依赖硬件**：ECG 采集（Veepoo 原生测量）、玉成/能力探针、RobotBind 双通道扫描；
   2. **教练角色端**：UnifiedCoach / CoachMain / CoachRegistration（用户端不需要）。
 - 依赖硬件的页面保留 ❌，等真机到位再补；不谎称已对齐。

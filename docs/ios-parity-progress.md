@@ -858,6 +858,15 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 
 - 构建两段绿（commit `9b4b1f3`）；路由截图已加入 CI。
 - 全清单剩余：Geofence、LiveLocation、RobotBind 三个（均偏设备/地图交互）。
+## 定位类页面补齐（第 52 批）
+
+| Android | iOS | 接口 |
+|---|---|---|
+| GeofenceActivity | `GeofenceView` | GET/POST /locations/members/{id}/fences、DELETE /locations/fences/{id} |
+| LiveLocationActivity | `LiveLocationView` | GET /locations/family/members、POST live-request |
+
+- 构建两段绿（commit `7aa2595`）；路由截图已加 `geofence/livelocation`。
+- 用户端页面清单只剩 `RobotBindActivity`（需设备端配合）与教练角色端。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
