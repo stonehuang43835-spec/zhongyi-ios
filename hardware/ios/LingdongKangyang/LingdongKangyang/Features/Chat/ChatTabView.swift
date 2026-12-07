@@ -21,7 +21,7 @@ struct ChatTabView: View {
     @State private var showVoice = false
     @State private var memberName = ""
 
-    private static let starters = ["最近睡不踏实", "喉咙有点不舒服", "今天适合做什么"]
+    private static let starters = ["今日状态", "最近睡不踏实", "喉咙有点不舒服", "今天适合做什么"]
 
     var body: some View {
         NavigationStack {
@@ -47,6 +47,13 @@ struct ChatTabView: View {
                         }
                     }
                     starterChips
+                    Text("AI 康养师仅作康养参考，不替代医生诊疗；急症请立即拨打 120。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.muted)
+                        .lineSpacing(2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 18)
+                        .padding(.bottom, 8)
                     inputBar
                 }
             }
@@ -84,6 +91,15 @@ struct ChatTabView: View {
             Spacer()
             NavigationLink { ConversationHistoryView() } label: {
                 Image(systemName: "clock.arrow.circlepath")
+                    .font(.system(size: 15))
+                    .foregroundStyle(Tokens.ink)
+                    .frame(width: 38, height: 38)
+                    .background(Tokens.card)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Tokens.border, lineWidth: 1))
+            }
+            NavigationLink { HealthArchiveView() } label: {
+                Image(systemName: "folder.fill")
                     .font(.system(size: 15))
                     .foregroundStyle(Tokens.ink)
                     .frame(width: 38, height: 38)
