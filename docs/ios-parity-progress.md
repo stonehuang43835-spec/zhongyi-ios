@@ -752,6 +752,14 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
   - 外部组：build 6 可测（build 5 已过期）
   - 公开链接：`https://testflight.apple.com/join/NxrDNXCf`（保持开启）
 - 通过后链接即可安装，无需邀请邮件；测试账号 19900000001 / Ldky2026iOS。
+## 隐私导出/删除接口修复（第 39 批）
+
+- 发现：Android `ConsentPrivacyActivity`、iOS `PrivacyView` 调用的 `/api/v1/clinical/privacy/export|delete` 在**生产返回 404**（后端只注册了 `/api/v1/privacy` 授权开关），「导出/删除健康数据」按钮实际不可用。
+- 后端：新增 `controller/clinical_privacy_controller.py`（导出/删除/留存策略/清理），挂到 `clinical_safety_router._DOMAIN_MODULES`；删除要求 `confirm_text="确认删除"`，清理默认 dry_run、仅管理员可执行。
+- iOS：`PrivacyView` 删除请求体改为 `{"confirm_text":"确认删除","reason":...}`，与后端校验一致。
+- 验证：后端 `py_compile` 通过；iOS 两段构建绿（commit `c45ae5e`）。
+- **未部署**：本机没有 `DEPLOY_PASS`，生产仍是 404；需执行
+  `python _scratch/deploy_backend_fix.py --files app/src/controller/clinical_privacy_controller.py app/src/controller/clinical_safety_router.py`。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
