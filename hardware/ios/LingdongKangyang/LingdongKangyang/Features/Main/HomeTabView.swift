@@ -162,6 +162,7 @@ struct MainTabView: View {
         case "locationrecords": ElderLocationRecordsView()
         case "geofence": GeofenceView()
         case "livelocation": LiveLocationView()
+        case "robotbind": RobotBindView()
         case "family": FamilyView()
         case "device": DevicesView()
         case "records": RecordsCenterView()
