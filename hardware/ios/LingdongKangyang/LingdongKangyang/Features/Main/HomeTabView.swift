@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -217,7 +217,7 @@ struct HomeTabView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         header
                         HomeWeatherCard(weather: weather, loading: loading)
-                        myCareEntry
+                        homeHero
                         metricsCard
                         reportCard
                         if let failure { Banner(text: failure) }
@@ -281,41 +281,135 @@ struct HomeTabView: View {
         }
     }
 
-    // MARK: - 我的康养入口
+    // MARK: - 康养问询 hero（对齐 Android fragment_home heroCard）
+    @Environment(\.openURL) private var openURL
 
-    private var myCareEntry: some View {
-        NavigationLink {
-            MyCareView(tab: $tab, onVoice: onVoice)
-        } label: {
-            HStack(spacing: 0) {
-                Image(systemName: "leaf.fill")
-                    .font(.system(size: 17))
-                    .foregroundStyle(Tokens.purple)
-                    .frame(width: 40, height: 40)
-                    .background(Tokens.card)
-                    .clipShape(Circle())
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("我的康养")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(Tokens.ink)
-                    Text("AI 康养师 · 今日行动与方案")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Tokens.sub)
-                }
-                .padding(.leading, 12)
-                Spacer()
-                Text("›")
-                    .font(.system(size: 22))
-                    .foregroundStyle(Tokens.muted)
+    private var scenarioChips: [String] { ["报告看不懂", "身体不舒服", "睡不着", "想找人说说", "测体质", "紧急 · 拨 120"] }
+
+    private var homeHero: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("每日康养")
+                .font(.system(size: 11, weight: .medium))
+                .tracking(1.3)
+                .foregroundStyle(Tokens.purpleDeep)
+            Text("今天，想调养\n哪里？")
+                .font(.system(size: 24, weight: .bold))
+                .foregroundStyle(Tokens.ink)
+                .padding(.top, 8)
+            Text("看得懂报告 · 判断轻重 · 给居家办法 · 听您说说")
+                .font(.system(size: 15))
+                .foregroundStyle(Tokens.ink)
+                .padding(.top, 8)
+            Text("我不开药、不下诊断；急症请拨 120，关键判断听医生的。")
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub)
+                .padding(.top, 6)
+            Text("睡眠、饮食、情绪或身体的小不适，说一件就好，我们按康养节奏一步步来。")
+                .font(.system(size: 14))
+                .foregroundStyle(Tokens.ink)
+                .lineSpacing(5)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 10)
+            Button {
+                session.pendingChatPrompt = "我想做一次康养问询"
+                tab = 1
+            } label: {
+                Text("开始今日康养问询")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 20)
+                    .frame(minHeight: 48)
+                    .background(Tokens.purple)
+                    .clipShape(Capsule())
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .background(Tokens.card)
-            .clipShape(RoundedRectangle(cornerRadius: Tokens.radius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Tokens.radius, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+            .buttonStyle(.plain)
+            .padding(.top, 16)
+            HStack(spacing: 16) {
+                Button("查看今日康养方案") {
+                    session.pendingChatPrompt = "查看今日康养方案"
+                    tab = 1
+                }
+                Button("紧急情况，拨打 120") {
+                    if let url = URL(string: "tel://120") { openURL(url) }
+                }
+            }
+            .font(.system(size: 12))
+            .foregroundStyle(Tokens.purpleDeep)
+            .padding(.top, 6)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(scenarioChips, id: \.self) { chip in
+                        Button {
+                            if chip.contains("120") {
+                                if let url = URL(string: "tel://120") { openURL(url) }
+                            } else {
+                                session.pendingChatPrompt = chip
+                                tab = 1
+                            }
+                        } label: {
+                            Text(chip)
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(chip.contains("120") ? Tokens.hermes : Tokens.purpleDeep)
+                                .padding(.horizontal, 16)
+                                .frame(minHeight: 44)
+                                .background(Tokens.card)
+                                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Tokens.chipBorder, lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            .padding(.top, 12)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    quickTile("语音问询", icon: "mic.fill") { onVoice() }
+                    quickTile("健康档案", icon: "doc.text.fill") { tab = 2 }
+                    NavigationLink { GoalsTasksView() } label: { quickTileLabel("今日提醒", icon: "bell.fill") }
+                        .buttonStyle(.plain)
+                    NavigationLink { FamilyView() } label: { quickTileLabel("家庭", icon: "person.2.fill") }
+                        .buttonStyle(.plain)
+                    NavigationLink { ServiceHubView() } label: { quickTileLabel("全部服务", icon: "square.grid.2x2.fill") }
+                        .buttonStyle(.plain)
+                }
+            }
+            .padding(.top, 14)
+        }
+        .padding(22)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            LinearGradient(colors: [Tokens.card, Tokens.lavender.opacity(0.55)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: Tokens.radius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Tokens.radius, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+    }
+
+    private func quickTileLabel(_ title: String, icon: String) -> some View {
+        VStack(spacing: 7) {
+            Image(systemName: icon)
+                .font(.system(size: 19))
+                .foregroundStyle(Tokens.purple)
+                .frame(width: 40, height: 40)
+                .background(Tokens.lavender)
+                .clipShape(Circle())
+            Text(title)
+                .font(.system(size: 12))
+                .foregroundStyle(Tokens.ink)
+        }
+        .frame(width: 98, height: 100)
+        .background(Tokens.card)
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+    }
+
+    private func quickTile(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            quickTileLabel(title, icon: icon)
         }
         .buttonStyle(.plain)
     }
+
 
     // MARK: - 健康数据
 
