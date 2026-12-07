@@ -1,4 +1,4 @@
-# iOS 1.0 发布剩余步骤（Runbook）
+﻿# iOS 1.0 发布剩余步骤（Runbook）
 
 > 更新时间：2026-12-07。已完成的自动化步骤见 `docs/ios-release-evidence-2026-12-07.md`。
 
@@ -33,7 +33,7 @@ powershell -File tools\verify_privacy_endpoints.ps1
 
 ## C. 账号注销（Apple 5.1.1(v)）
 
-现状：iOS 只有「删除健康数据」，没有「注销账号」；后端也无 `DELETE /users/me`。
+现状（2026-12-07 更新）：iOS 已加「申请注销账号」入口（异步申请，承诺 15 个工作日），后端新增 `POST /api/v1/clinical/privacy/account-delete-request`（只写申请、不破坏数据、幂等）。**待部署后生效**；后台实际删除流程仍需运维按 SLA 执行。
 
 两种补齐方式：
 

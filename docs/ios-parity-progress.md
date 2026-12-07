@@ -881,6 +881,13 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 拉取最新 `ci-shots`，10 个新路由截图全部存在且为真实页面（非桌面）：weekly/scripts/dialect/sos/checkin/burnout/locationrecords/geofence/livelocation/robotbind。
 - 人工核对 `route-robotbind.png`：配对输入、开始配对、空态均正常；已将 robotbind/geofence/sos 截图存入 `docs/ios-shots/`。
 - Beta：build 6 仍 `WAITING_FOR_REVIEW`。
+## 账号注销申请（第 55 批）
+
+- iOS「隐私与数据」新增「申请注销账号」：二次确认 → POST `/api/v1/clinical/privacy/account-delete-request` → 显示申请编号与 15 个工作日时限。
+- 后端：新增接口，只写入 `clinical_privacy_requests`（type=account_delete，status=pending），不执行破坏性删除；同用户幂等。
+- 审查：OCR 审查记录 `zhongyi-agentic/docs/reviews/ocr-review-20261207-account-delete.md`，无 Critical/High。
+- 构建：两段绿；**未上传 TestFlight**（等后端部署后一起上，避免按钮 404）。
+- Beta：build 6 仍 `WAITING_FOR_REVIEW`。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
