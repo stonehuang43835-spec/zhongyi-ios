@@ -1,4 +1,5 @@
-﻿import SwiftUI
+import SwiftUI
+import AVFoundation
 
 /// 对照 Android `CareFragment`（1.5.17x）：
 /// 健康档案头（姓名/本人·年龄·体质/完整度）→ 档案/体检/家人/设备 四段
@@ -14,6 +15,9 @@ struct ArchiveTabView: View {
     @State private var checkups: [[String: Any]] = []
     @State private var devices: [[String: Any]] = []
     @State private var loading = false
+    @State private var overview: [String: Any] = [:]
+    @State private var overviewLoading = false
+    private let overviewSpeaker = AVSpeechSynthesizer()
     @State private var errorText: String?
 
     var body: some View {
@@ -131,6 +135,7 @@ struct ArchiveTabView: View {
 
     private var archiveSection: some View {
         VStack(alignment: .leading, spacing: 14) {
+            overviewCard
             metricTiles
             latestCheckupCard
             familyCard
@@ -163,6 +168,145 @@ struct ArchiveTabView: View {
         .background(Tokens.card)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+    }
+
+    private var overviewCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .center) {
+                    SectionTitle(title: "健康概览")
+                    Spacer()
+                    Button { speakOverview() } label: {
+                        Text("语音").font(.system(size: 10)).foregroundStyle(Tokens.purple)
+                    }
+                    .buttonStyle(.plain)
+                    Button {
+                        Task { await loadOverview(memberId: session.memberId ?? "") }
+                    } label: {
+                        Text("刷新").font(.system(size: 10)).foregroundStyle(Tokens.purple)
+                    }
+                    .buttonStyle(.plain)
+                }
+                if overviewLoading && overview.isEmpty { LoadingBar() }
+                let summaryText = overviewText("summary")
+                if !summaryText.isEmpty {
+                    Text(summaryText)
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.sub)
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(overviewText("score").isEmpty ? "--" : overviewText("score"))
+                        .font(.system(size: 30, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                    Text("分")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.sub)
+                    let label = overviewText("score_label").isEmpty ? overviewText("label") : overviewText("score_label")
+                    if !label.isEmpty {
+                        Text(label).font(.system(size: 10)).foregroundStyle(Tokens.sub)
+                    }
+                }
+                let dimensions = overviewList("dimensions")
+                if !dimensions.isEmpty {
+                    Text(dimensions.joined(separator: "　"))
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                let strengths = overviewList("strengths")
+                if !strengths.isEmpty {
+                    Text("健康优势\n" + strengths.joined(separator: "\n"))
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.green)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                let weaknesses = overviewList("weaknesses")
+                if !weaknesses.isEmpty {
+                    Text("需要留意\n" + weaknesses.joined(separator: "\n"))
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.hermes)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                let recommendations = overviewList("recommendations")
+                if !recommendations.isEmpty {
+                    Text("建议\n" + recommendations.joined(separator: "\n"))
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                let disclaimer = overviewText("disclaimer")
+                if !disclaimer.isEmpty {
+                    Text(disclaimer)
+                        .font(.system(size: 8))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                NavigationLink { HealthStatusLoaderView() } label: {
+                    Text("查看健康分与 AI 解读")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: 40)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func overviewText(_ key: String) -> String {
+        if let value = overview[key] as? String { return value }
+        if let value = overview[key] as? Int { return String(value) }
+        if let value = overview[key] as? Double { return String(Int(value)) }
+        if let value = overview[key] as? NSNumber { return value.stringValue }
+        return ""
+    }
+
+    private func overviewList(_ key: String) -> [String] {
+        guard let rows = overview[key] as? [Any] else { return [] }
+        return rows.compactMap { row -> String? in
+            if let text = row as? String { return text }
+            if let dict = row as? [String: Any] {
+                let name = (dict["name"] as? String) ?? (dict["title"] as? String) ?? ""
+                let score = dict["score"].map { "\($0)" } ?? ""
+                if name.isEmpty { return score.isEmpty ? nil : score }
+                return score.isEmpty ? name : "\(name) · \(score)"
+            }
+            return nil
+        }
+    }
+
+    @MainActor
+    private func loadOverview(memberId: String) async {
+        guard !memberId.isEmpty else { return }
+        overviewLoading = true
+        defer { overviewLoading = false }
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/records/members/\(memberId)/health-overview?refresh=true",
+                token: session.token,
+                language: session.language
+            ))
+            if !data.isEmpty { overview = data }
+        } catch {
+            // 概览失败不阻断档案页；保留占位，用户可点「刷新」重试
+        }
+    }
+
+    private func speakOverview() {
+        let score = overviewText("score")
+        let summary = overviewText("summary")
+        let parts = [score.isEmpty ? "" : "健康分 \(score) 分", summary].filter { !$0.isEmpty }
+        guard !parts.isEmpty else { return }
+        if overviewSpeaker.isSpeaking {
+            overviewSpeaker.stopSpeaking(at: .immediate)
+        }
+        let utterance = AVSpeechUtterance(string: parts.joined(separator: "，"))
+        utterance.voice = AVSpeechSynthesisVoice(language: "zh-CN")
+        overviewSpeaker.speak(utterance)
     }
 
     private var latestCheckupCard: some View {
@@ -392,6 +536,7 @@ struct ArchiveTabView: View {
             summary = (try? await summaryData) ?? [:]
             checkups = (try? await checkupData) ?? []
             devices = (try? await deviceData) ?? []
+            await loadOverview(memberId: memberId)
             errorText = nil
         }
     }
