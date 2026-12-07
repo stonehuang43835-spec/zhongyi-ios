@@ -168,7 +168,8 @@ struct ProfileTabView: View {
                 }
                 .buttonStyle(.plain)
                 Divider().background(Tokens.border)
-                navRow("语音机器人", "waveform.circle.fill", "音色 / 离线包 / 唤醒词", VoiceRobotView())
+                navRow("每日问候语", "sunrise.fill", "语音开/关 · 问候内容", MorningGreetingSettingsView())
+            navRow("语音机器人", "waveform.circle.fill", "音色 / 离线包 / 唤醒词", VoiceRobotView())
             navRow("语音记录", "waveform", "识别结果 / 转成提醒", VoiceHistoryView())
             navRow("我的知识库", "tray.full.fill", "私库资料 / 提问", PrivateKbView())
                 Divider().background(Tokens.border)
