@@ -194,6 +194,8 @@ struct ProfileTabView: View {
             navRow("报个平安", "hand.thumbsup.fill", "起床 / 出门 / 回来 / 平安", CheckInView())
             navRow("照护者状态", "figure.stand", "几道题看看自己累不累", BurnoutView())
             navRow("外出记录", "map.fill", "最近 7 天位置与查询", ElderLocationRecordsView())
+            navRow("电子围栏", "circle.dashed", "安全区域与进出提醒", GeofenceView())
+            navRow("家人位置", "location.fill", "最近位置 / 实时请求", LiveLocationView())
             navRow("全部服务", "square.grid.2x2.fill", "工具与入口", ServiceHubView())
                 Divider().background(Tokens.border)
                 navRow("玲珑戒指", "circle.hexagongrid.fill", "未连接", DevicesView())

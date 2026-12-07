@@ -160,6 +160,8 @@ struct MainTabView: View {
         case "checkin": CheckInView()
         case "burnout": BurnoutView()
         case "locationrecords": ElderLocationRecordsView()
+        case "geofence": GeofenceView()
+        case "livelocation": LiveLocationView()
         case "family": FamilyView()
         case "device": DevicesView()
         case "records": RecordsCenterView()
