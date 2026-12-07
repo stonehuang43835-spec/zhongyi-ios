@@ -769,6 +769,12 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | 组 | 已加入内部测试、外部测试 |
 | App Store 版本 | 1.0 已关联 build 7 |
 | Beta 审核 | build 6 仍在审；build 7 待 build 6 出结果后提交 |
+## 首页 hero 对齐 + build 8（第 41 批）
+
+- 对照 `fragment_home.xml` 发现 iOS 首页缺 heroCard：已补「每日康养」eyebrow、24sp 标题、能力/边界、14sp 引导、48h 主按钮、方案/120 链接、6 个场景 chips、5 个 98×100 快捷入口（语音/档案/提醒/家庭/全部服务）。
+- 截图证据：`docs/ios-shots/02-home.png`；构建两段绿（commit `54bfbbc`）。
+- build 8（`148501ac-…`）已上传、`VALID`，加入内部/外部组并关联 App Store 版本 1.0。
+- Beta 审核仍挂在 build 6；出结果后提交 build 8。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
