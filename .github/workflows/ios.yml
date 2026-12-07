@@ -105,7 +105,7 @@ jobs:
             xcrun simctl io "$DEVICE" screenshot "shots/tab-$TAB.png" 2>&1 | tail -1
             xcrun simctl spawn "$DEVICE" log show --last 30s --predicate 'process == "LingdongKangyang"' 2>/dev/null | tail -40 >> shots/app.log || true
           done
-          CORE_ROUTES="archive metric health tongue membership family device records share guide goals coach voice referral join avatar install register tokens voicehistory privatekb medicine xiaozhibind pending capabilities weekly scripts dialect sos checkin burnout locationrecords geofence livelocation robotbind"
+          CORE_ROUTES="archive metric health tongue membership family device records share guide goals coach voice referral join avatar install register tokens voicehistory privatekb medicine xiaozhibind pending capabilities weekly scripts dialect sos checkin burnout locationrecords geofence livelocation robotbind privacy"
           FULL_ROUTES="$CORE_ROUTES register onboarding report goals join referral history clinical women alerts privacy monitor voicecommand escalations about hub avatar install archive voice consent"
           if [ "${{ inputs.full_screenshots }}" = "true" ]; then
             ROUTES="$FULL_ROUTES"
