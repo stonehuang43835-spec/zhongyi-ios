@@ -34,3 +34,19 @@
 | GET /api/v1/xiaozhi/bindings | ✅ Success |
 
 本周小结/照护话术/方言/倦怠/报平安/外出记录/围栏/家人位置/机器人绑定所依赖的接口全部可用。
+
+## 隐私接口部署后实测（2026-12-07 21:0x）
+
+部署 `clinical_privacy_controller.py` + `clinical_safety_router.py` 后：
+
+| 接口 | 结果 |
+|---|---|
+| GET /api/v1/clinical/privacy/export | ✅ Success |
+| GET /api/v1/clinical/privacy/retention/policy | ✅ Success |
+| POST /api/v1/clinical/privacy/delete（错误确认文本） | ✅ 400（预期） |
+| POST /api/v1/clinical/privacy/delete（确认删除） | ✅ Success |
+| POST /api/v1/clinical/privacy/account-delete-request | ✅ Success |
+
+`PRIVACY_ENDPOINTS PASS`。部署哈希与本地一致，backend 已重建（health starting → 正常）。
+
+> 说明：验证脚本此前 FAIL 是因为 PowerShell 5.1 用 ISO-8859-1 发送中文 body；已改为 UTF-8 字节并加 BOM。
