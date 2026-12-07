@@ -14,7 +14,7 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 55 个 
 |---|---|---|
 | MainActivity + HomeFragment | `MainTabView` + `HomeTabView` | ✅ 问候头/天气/hero（每日康养/场景 chips/快捷入口）/健康数据/免责声明，均按 fragment_home 对齐 |
 | ChatFragment | `ChatTabView` | ✅ |
-| CareFragment | `ArchiveTabView` | ✅ |
+| CareFragment | `ArchiveTabView` | ✅ 档案头/四段/健康概览（评分·维度·优势·留意·建议·语音·刷新）/指标/最近体检/家庭/设备 |
 | ProfileFragment | `ProfileTabView` | ✅ |
 
 ## 二、用户端主流程
