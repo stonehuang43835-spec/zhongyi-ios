@@ -760,6 +760,15 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 验证：后端 `py_compile` 通过；iOS 两段构建绿（commit `c45ae5e`）。
 - **未部署**：本机没有 `DEPLOY_PASS`，生产仍是 404（2026-12-07 用 `tools/verify_privacy_endpoints.ps1` 实测 export/retention/delete 均 404）；需执行
   `python _scratch/deploy_backend_fix.py --files app/src/controller/clinical_privacy_controller.py app/src/controller/clinical_safety_router.py`。
+## build 7 上传（第 40 批）
+
+| 项 | 值 |
+|---|---|
+| 构建 | **1.0 (7)**，`VALID` |
+| 内容 | 设备能力页 + 隐私删除请求体修复（`confirm_text`） |
+| 组 | 已加入内部测试、外部测试 |
+| App Store 版本 | 1.0 已关联 build 7 |
+| Beta 审核 | build 6 仍在审；build 7 待 build 6 出结果后提交 |
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
