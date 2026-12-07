@@ -38,7 +38,7 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个�
 | FollowUpPlanActivity | `FollowUpPlanView` | ✅ |
 | GoalsTasksActivity | `GoalsTasksView` | ✅ |
 | DevicesActivity / BleDevicesActivity | `DevicesView` | ✅（+ HealthKit 卡） |
-| DeviceCapabilitiesActivity | `DevicesView` 能力/汇总区 | 🟡 未做独立能力矩阵页 |
+| DeviceCapabilitiesActivity | `DeviceCapabilitiesView` | ✅ 当前设备 / 接入通道 / IZ18 规格矩阵；SDK 能力位需真机连接后读取 |
 | YuchengRingActivity / YcCapabilityProbeActivity | `WearableNativeView` | 🟡 Veepoo 原生页可用，玉成/探针页未做 |
 | HealthConnectActivity | `DevicesView` 内的 Apple 健康卡 | ✅ |
 | EcgMeasureActivity | 无 | ❌ ECG 采集页缺失（依赖 BLE 真机） |

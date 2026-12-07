@@ -708,6 +708,16 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 配套修复：演示模式彻底跳过唤醒（含 didBecomeActive 回调），截图不再被语音识别权限弹窗遮挡；会员页截图已用于 IAP 审核截图（`assetDeliveryState=COMPLETE`）。
 
 构建：✅ 两段构建绿；新增 5 张路由截图。
+## 设备能力页与编译修复（第 35 批）
+
+| 项 | 内容 |
+|---|---|
+| 新页面 | `DeviceCapabilitiesView`：当前账号设备、接入通道（IZ18/C16/CoolWear K6/玉成）、IZ18 规格矩阵 |
+| 入口 | 「我的 → 设备与数据同步 → 设备能力 / 更多查看」，演示路由 `capabilities` |
+| 编译修复 | 舌象页引用但仓库缺失的 `AuthedImage` 已补齐（Bearer Token 拉图 + 失败占位） |
+| 构建 | ✅ 两段构建绿 |
+
+> 外部 TestFlight 链接当前审核对象是 build 5；build 6 已加入外部组，等 build 5 审核结束后再提交 build 6。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
