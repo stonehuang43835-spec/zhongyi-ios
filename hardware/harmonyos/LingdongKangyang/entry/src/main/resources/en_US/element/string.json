@@ -1,0 +1,5572 @@
+{
+  "string": [
+    {
+      "name": "nav_home",
+      "value": "Today"
+    },
+    {
+      "name": "nav_chat",
+      "value": "Chat"
+    },
+    {
+      "name": "nav_records",
+      "value": "Records"
+    },
+    {
+      "name": "nav_me",
+      "value": "Me"
+    },
+    {
+      "name": "settings_title",
+      "value": "Settings"
+    },
+    {
+      "name": "language_label",
+      "value": "Language"
+    },
+    {
+      "name": "settings_account",
+      "value": "Account & devices"
+    },
+    {
+      "name": "settings_privacy",
+      "value": "Privacy & safety"
+    },
+    {
+      "name": "settings_about",
+      "value": "About & privacy"
+    },
+    {
+      "name": "logout",
+      "value": "Log out"
+    },
+    {
+      "name": "health_records",
+      "value": "Health records"
+    },
+    {
+      "name": "profile_completeness",
+      "value": "Profile completeness"
+    },
+    {
+      "name": "recent_checkups",
+      "value": "Recent checkups"
+    },
+    {
+      "name": "family_space",
+      "value": "Family space"
+    },
+    {
+      "name": "devices_data",
+      "value": "Devices & data"
+    },
+    {
+      "name": "health_tools",
+      "value": "Health tools"
+    },
+    {
+      "name": "view_records",
+      "value": "View records"
+    },
+    {
+      "name": "coach",
+      "value": "Coach"
+    },
+    {
+      "name": "my_consultations",
+      "value": "My consultations"
+    },
+    {
+      "name": "no_coach",
+      "value": "No coach yet"
+    },
+    {
+      "name": "me_title",
+      "value": "Me"
+    },
+    {
+      "name": "harmony_edition",
+      "value": "Lingdong Care Cloud · HarmonyOS native"
+    },
+    {
+      "name": "membership_center",
+      "value": "Membership"
+    },
+    {
+      "name": "models",
+      "value": "Models"
+    },
+    {
+      "name": "disclaimer",
+      "value": "This app is for daily care records and consultation reference only; it does not replace professional medical judgment."
+    },
+    {
+      "name": "opening_space",
+      "value": "Opening care space…"
+    },
+    {
+      "name": "hui_396c4b7ade31",
+      "value": "Lingdong Wellness Cloud"
+    },
+    {
+      "name": "hui_87e041809d75",
+      "value": "No rush, what would you like to talk about today?"
+    },
+    {
+      "name": "hui_8d358c910482",
+      "value": "Your wellness companion space. Track your body, sleep, and mood, and record every day you're cared for."
+    },
+    {
+      "name": "hui_c66d12e54f57",
+      "value": "First time here? Register a new account."
+    },
+    {
+      "name": "hui_2825e7a293c7",
+      "value": "By logging in, you agree that health records are used only for daily wellness reference."
+    },
+    {
+      "name": "hui_c9f3520d54a1",
+      "value": "Take it slow today, and take care of yourself first."
+    },
+    {
+      "name": "hui_a6d080b7501f",
+      "value": "What would you like to know today?"
+    },
+    {
+      "name": "hui_9664aaf61bc4",
+      "value": "Clearly describe the one thing that matters most to you right now, and we'll take it from there step by step."
+    },
+    {
+      "name": "hui_cef5eb3a227f",
+      "value": "Start Wellness Consultation"
+    },
+    {
+      "name": "hui_d2a51079092f",
+      "value": "Health tools"
+    },
+    {
+      "name": "hui_eab1a5686a7f",
+      "value": "Profile complete, keep it up."
+    },
+    {
+      "name": "hui_b571eca2de21",
+      "value": "All ›"
+    },
+    {
+      "name": "hui_3c219c6065a3",
+      "value": "No health check records yet. Upload a report and it will be automatically parsed and archived."
+    },
+    {
+      "name": "hui_e8b80b5f0998",
+      "value": "Manage ›"
+    },
+    {
+      "name": "hui_851b69dafd55",
+      "value": "Standard Bluetooth Connection ›"
+    },
+    {
+      "name": "hui_c3b56768ac20",
+      "value": "Health Consultation"
+    },
+    {
+      "name": "hui_98fd0cbd9c31",
+      "value": "Model"
+    },
+    {
+      "name": "hui_28ff5ffe95bb",
+      "value": "Health"
+    },
+    {
+      "name": "hui_c1ee9f019045",
+      "value": "Members"
+    },
+    {
+      "name": "hui_be78b2058534",
+      "value": "History"
+    },
+    {
+      "name": "hui_2e8e70958c4a",
+      "value": "Upgrade"
+    },
+    {
+      "name": "hui_6c14bd7f6f9e",
+      "value": "Close"
+    },
+    {
+      "name": "hui_8adb086c297e",
+      "value": "New Inquiry"
+    },
+    {
+      "name": "hui_659beec76707",
+      "value": "No historical inquiries yet"
+    },
+    {
+      "name": "hui_65fc81e16119",
+      "value": "Open"
+    },
+    {
+      "name": "hui_3755f56f2f83",
+      "value": "Delete"
+    },
+    {
+      "name": "hui_df3f35d450f2",
+      "value": "Health Consultation Informed Consent"
+    },
+    {
+      "name": "hui_7243f790257e",
+      "value": "The consultation will provide wellness references based on your health records, and does not replace a doctor's diagnosis. Please confirm that you have read and agree."
+    },
+    {
+      "name": "hui_4edd1d00875d",
+      "value": "Copy"
+    },
+    {
+      "name": "hui_2e19057052a3",
+      "value": "Regenerate"
+    },
+    {
+      "name": "hui_01e687206f11",
+      "value": "Contact Wellness Coach"
+    },
+    {
+      "name": "hui_0df16289bb4f",
+      "value": "Organizing based on your health records..."
+    },
+    {
+      "name": "hui_2f752c005ec5",
+      "value": "Remove"
+    },
+    {
+      "name": "hui_be8da62ea113",
+      "value": "Image"
+    },
+    {
+      "name": "hui_49deaf7da20d",
+      "value": "File"
+    },
+    {
+      "name": "hui_1214d633a448",
+      "value": "Send"
+    },
+    {
+      "name": "hui_c33ca2dc8099",
+      "value": "Upgrade to Human"
+    },
+    {
+      "name": "hui_e70e291bad60",
+      "value": "Submit for emergencies or when a wellness coach needs to follow up; for acute emergencies, call 120 directly."
+    },
+    {
+      "name": "hui_38108eaa1d32",
+      "value": "Refresh"
+    },
+    {
+      "name": "hui_b35a5530d746",
+      "value": "View Full Report"
+    },
+    {
+      "name": "hui_87026265e0ff",
+      "value": "No physical examination records yet"
+    },
+    {
+      "name": "hui_2ae44c6d203e",
+      "value": "Full Health Record"
+    },
+    {
+      "name": "hui_8c59a69b6752",
+      "value": "Edit profile"
+    },
+    {
+      "name": "hui_b7388a34a241",
+      "value": "Checkup List"
+    },
+    {
+      "name": "hui_ddb961b9ec41",
+      "value": "Health Documents"
+    },
+    {
+      "name": "hui_19e0e3f3df89",
+      "value": "History"
+    },
+    {
+      "name": "hui_fbbed0446f84",
+      "value": "Goals & Tasks"
+    },
+    {
+      "name": "hui_4f8ef92599cf",
+      "value": "Timeline"
+    },
+    {
+      "name": "hui_376df657e6c7",
+      "value": "Trends"
+    },
+    {
+      "name": "hui_01f2c16cda65",
+      "value": "Devices"
+    },
+    {
+      "name": "hui_d9db02d07adb",
+      "value": "Update"
+    },
+    {
+      "name": "hui_6fc6088e9255",
+      "value": "Family members"
+    },
+    {
+      "name": "hui_bf9511e6d5f2",
+      "value": "Profile"
+    },
+    {
+      "name": "hui_379cb9ddb27b",
+      "value": "Basic info and physique are editable; checkups and documents share the same backend data as PC."
+    },
+    {
+      "name": "hui_196fa681393b",
+      "value": "Invited registration"
+    },
+    {
+      "name": "hui_2cf315a79620",
+      "value": "Enter the invitation code to join your family's health record space."
+    },
+    {
+      "name": "hui_acd2ba9ba8c6",
+      "value": "Invitation code valid"
+    },
+    {
+      "name": "hui_68b5096eb02d",
+      "value": "Register and join"
+    },
+    {
+      "name": "hui_354c82629e59",
+      "value": "Register new account"
+    },
+    {
+      "name": "hui_141d8c4dfcfe",
+      "value": "I have read and agree"
+    },
+    {
+      "name": "hui_2ffef09c5ce1",
+      "value": "User Agreement and Privacy Policy"
+    },
+    {
+      "name": "hui_60430a48e8c8",
+      "value": "After registration, enter the first-time onboarding to complete your profile"
+    },
+    {
+      "name": "hui_e79d2b9aabc7",
+      "value": "First, complete your wellness profile"
+    },
+    {
+      "name": "hui_687b5b9eda52",
+      "value": "This information will serve as the basis for consultations and your profile. You can continue to supplement it later in the profile."
+    },
+    {
+      "name": "hui_77cf867de771",
+      "value": "No history records yet"
+    },
+    {
+      "name": "hui_28a5a04e3393",
+      "value": "Physical examination records"
+    },
+    {
+      "name": "hui_2cd9e6ce817d",
+      "value": "Add"
+    },
+    {
+      "name": "hui_a977650db1ae",
+      "value": "Upload"
+    },
+    {
+      "name": "hui_913e27627526",
+      "value": "No health documents yet"
+    },
+    {
+      "name": "hui_3ef22197ed7c",
+      "value": "One item per line below; appended to your profile upon saving:"
+    },
+    {
+      "name": "hui_b1b430342c2b",
+      "value": "Lifestyle"
+    },
+    {
+      "name": "hui_83b4580159f0",
+      "value": "Physical Exam Details"
+    },
+    {
+      "name": "hui_6b2add2649dd",
+      "value": "Report Details"
+    },
+    {
+      "name": "hui_af57b02c34e8",
+      "value": "Analysis"
+    },
+    {
+      "name": "hui_ea1e9e81fcb8",
+      "value": "Generate by Profile"
+    },
+    {
+      "name": "hui_dd6083e39e2c",
+      "value": "Weekly Report"
+    },
+    {
+      "name": "hui_5adb4f79d1c8",
+      "value": "This Week's Report"
+    },
+    {
+      "name": "hui_5444202bfd22",
+      "value": "Add Goal"
+    },
+    {
+      "name": "hui_88aadc3fdd27",
+      "value": "Save Progress"
+    },
+    {
+      "name": "hui_3b6ea0c5b129",
+      "value": "Health Goals"
+    },
+    {
+      "name": "hui_8476f0e11ec2",
+      "value": "No goals yet"
+    },
+    {
+      "name": "hui_57043c0a0eb5",
+      "value": "Log progress"
+    },
+    {
+      "name": "hui_2de2818c5b9f",
+      "value": "Add task"
+    },
+    {
+      "name": "hui_3172b317f9fc",
+      "value": "Tasks"
+    },
+    {
+      "name": "hui_15652e6de74c",
+      "value": "No tasks yet"
+    },
+    {
+      "name": "hui_33246f6a5e5b",
+      "value": "Done"
+    },
+    {
+      "name": "hui_31a98593f16d",
+      "value": "Skip"
+    },
+    {
+      "name": "hui_4d0b4688c787",
+      "value": "Cancel"
+    },
+    {
+      "name": "hui_97dad377a986",
+      "value": "Health timeline"
+    },
+    {
+      "name": "hui_4562024ddec7",
+      "value": "Apps"
+    },
+    {
+      "name": "hui_1fac91cd5440",
+      "value": "No timeline events yet"
+    },
+    {
+      "name": "hui_56686fff04d6",
+      "value": "Health Check Trends"
+    },
+    {
+      "name": "hui_c26b7c3462c0",
+      "value": "Standard Bluetooth Scan"
+    },
+    {
+      "name": "hui_f000094b4fcd",
+      "value": "Tap a device to connect; standard health characteristics are read automatically."
+    },
+    {
+      "name": "hui_ec3c7af0ccf1",
+      "value": "No registered devices yet"
+    },
+    {
+      "name": "hui_e44d78b62909",
+      "value": "Scan and try connecting to standard BLE health devices; standard health characteristics are subscribed after connecting."
+    },
+    {
+      "name": "hui_a821c2342f2f",
+      "value": "Psychological Scale"
+    },
+    {
+      "name": "hui_b4b7603f32a3",
+      "value": "Please indicate how often the following issues have bothered you in the past two weeks."
+    },
+    {
+      "name": "hui_e8365dd4f051",
+      "value": "Structured Inquiry"
+    },
+    {
+      "name": "hui_6cc83276d3f6",
+      "value": "Analyze Symptoms"
+    },
+    {
+      "name": "hui_90f9f722b9ca",
+      "value": "Tongue Analysis"
+    },
+    {
+      "name": "hui_83a7d9ceab95",
+      "value": "Structured Consultation Record (SOAP)"
+    },
+    {
+      "name": "hui_e70f7a88d16c",
+      "value": "Psychological Scales (PHQ-9 / GAD-7)"
+    },
+    {
+      "name": "hui_595532224e21",
+      "value": "Medication Safety"
+    },
+    {
+      "name": "hui_ed58a95ba831",
+      "value": "Medication Check"
+    },
+    {
+      "name": "hui_81ffc26ce4c1",
+      "value": "Preventive Care"
+    },
+    {
+      "name": "hui_953229c1f70b",
+      "value": "Get Prevention Recommendations"
+    },
+    {
+      "name": "hui_183414408d44",
+      "value": "Model Management"
+    },
+    {
+      "name": "hui_d5474e1393f7",
+      "value": "Configure API Key, service address, verify connectivity, and add custom models/providers; leave blank to use the system default model."
+    },
+    {
+      "name": "hui_7f06ec27ae46",
+      "value": "Current Selection"
+    },
+    {
+      "name": "hui_96861813fa96",
+      "value": "Add Provider"
+    },
+    {
+      "name": "hui_a6cc75c182f1",
+      "value": "Add Custom Provider"
+    },
+    {
+      "name": "hui_5d5815647c76",
+      "value": "Collapse"
+    },
+    {
+      "name": "hui_a5ddc0524d43",
+      "value": "Add Custom Model"
+    },
+    {
+      "name": "hui_d7d7ce790b9a",
+      "value": "Settings"
+    },
+    {
+      "name": "hui_a7f814c0a40d",
+      "value": "Edit"
+    },
+    {
+      "name": "hui_f24ddc2bef8f",
+      "value": "Selected"
+    },
+    {
+      "name": "hui_70b208202ce5",
+      "value": "Select"
+    },
+    {
+      "name": "hui_eecf139e11d5",
+      "value": "Custom Provider"
+    },
+    {
+      "name": "hui_f9301cbf146e",
+      "value": "API Key is encrypted and stored by the backend; verification and custom models use the same interface as PC."
+    },
+    {
+      "name": "hui_1ded56371d1a",
+      "value": "About & Privacy"
+    },
+    {
+      "name": "hui_b9ab95b1a7be",
+      "value": "HarmonyOS Native Version 1.0.0"
+    },
+    {
+      "name": "hui_4e970631b4a1",
+      "value": "A health and wellness care record and inquiry tool based on medicine, not providing diagnosis, prescriptions, or treatment."
+    },
+    {
+      "name": "hui_4ca624a6d275",
+      "value": "Privacy Statement"
+    },
+    {
+      "name": "hui_a682ed7a7195",
+      "value": "1. Health records are used only for your wellness care records, inquiry context, and report analysis."
+    },
+    {
+      "name": "hui_f47e01715d79",
+      "value": "2. Data is stored under your account and not sold to unrelated third parties."
+    },
+    {
+      "name": "hui_d0b0950e9f9c",
+      "value": "3. Uploaded reports are used only for analysis and archiving, and can be managed in your records at any time."
+    },
+    {
+      "name": "hui_89e2190d802d",
+      "value": "4. Inquiry content will generate reference suggestions based on your records, and does not replace a doctor's judgment."
+    },
+    {
+      "name": "hui_e82379264531",
+      "value": "5. To cancel your account or delete data, please contact the administrator via in-app feedback."
+    },
+    {
+      "name": "hui_e961612a3539",
+      "value": "6. Inquiries are generated by AI and may contain errors; they do not constitute diagnosis, prescriptions, or treatment advice."
+    },
+    {
+      "name": "hui_1025a260cb9b",
+      "value": "7. Tongue images/photos are used only for this analysis and record-keeping, and will not be used to train third-party models."
+    },
+    {
+      "name": "hui_826abe03b659",
+      "value": "8. For emergencies or mental health crises, call 120 / 12356 immediately; do not rely solely on online replies."
+    },
+    {
+      "name": "hui_86e118291ed4",
+      "value": "Service Address"
+    },
+    {
+      "name": "hui_6954c60cb8f5",
+      "value": "Consultation Details"
+    },
+    {
+      "name": "hui_188896795f1d",
+      "value": "Export"
+    },
+    {
+      "name": "hui_7c107cebfcc3",
+      "value": "Markdown Export"
+    },
+    {
+      "name": "hui_74b9e25cb5ac",
+      "value": "Public Tongue Image Dataset"
+    },
+    {
+      "name": "hui_aef6cb305a57",
+      "value": "Model Baseline Evaluation"
+    },
+    {
+      "name": "hui_019cb5b8b5b4",
+      "value": "Sample Preview"
+    },
+    {
+      "name": "hui_b41561d80765",
+      "value": "Previous Page"
+    },
+    {
+      "name": "hui_67a246a344ae",
+      "value": "Next Page"
+    },
+    {
+      "name": "hui_4d7707edde19",
+      "value": "Consultation Records"
+    },
+    {
+      "name": "hui_6e029eb2f7ab",
+      "value": "Historical Consultation Records"
+    },
+    {
+      "name": "hui_b12ffe6600fe",
+      "value": "View Details / Export ›"
+    },
+    {
+      "name": "hui_ad2a7710a6ff",
+      "value": "Wellness Consultant Details"
+    },
+    {
+      "name": "hui_da76744b0d4a",
+      "value": "Start Consultation"
+    },
+    {
+      "name": "hui_3507dd0bd43a",
+      "value": "My Wellness Consultations"
+    },
+    {
+      "name": "hui_53a7f806c951",
+      "value": "No consultation records yet"
+    },
+    {
+      "name": "hui_f9f59759615c",
+      "value": "Tongue analysis is for wellness reference only and does not replace a doctor's diagnosis."
+    },
+    {
+      "name": "hui_432b3447b1fb",
+      "value": "Pending Updates"
+    },
+    {
+      "name": "hui_7db287d173d4",
+      "value": "No updates pending confirmation"
+    },
+    {
+      "name": "hui_d84129b8beb2",
+      "value": "Ignore"
+    },
+    {
+      "name": "hui_f05cd1f881c7",
+      "value": "Rebuild"
+    },
+    {
+      "name": "hui_ec38b8e8b562",
+      "value": "Profile Summary"
+    },
+    {
+      "name": "hui_6327f51285d1",
+      "value": "Health Literacy"
+    },
+    {
+      "name": "hui_fadf24dbc5a9",
+      "value": "Save"
+    },
+    {
+      "name": "hui_b728dae549d7",
+      "value": "No profile yet. Click Rebuild to generate."
+    },
+    {
+      "name": "hui_9146d466ac8c",
+      "value": "Generate Profile"
+    },
+    {
+      "name": "hui_ea277bcf2114",
+      "value": "Risk Tags"
+    },
+    {
+      "name": "hui_c2b13591678b",
+      "value": "Recent Concerns"
+    },
+    {
+      "name": "hui_90b874836baf",
+      "value": "Profile Goals"
+    },
+    {
+      "name": "hui_dde5b0f72f75",
+      "value": "Edit Profile"
+    },
+    {
+      "name": "hui_9a92fb3f8583",
+      "value": "Family Profile"
+    },
+    {
+      "name": "hui_3d96750f4657",
+      "value": "Invite"
+    },
+    {
+      "name": "hui_0cda8d1c7182",
+      "value": "Create"
+    },
+    {
+      "name": "hui_e605800c96c1",
+      "value": "Family Invite Code"
+    },
+    {
+      "name": "hui_cbdbc9e57bb5",
+      "value": "After logging in, family members can join by entering the invite code in \"My - Family Profile\"."
+    },
+    {
+      "name": "hui_bd09d526e374",
+      "value": "Add Member"
+    },
+    {
+      "name": "hui_3968f1b3aa89",
+      "value": "Delete Family"
+    },
+    {
+      "name": "hui_ea5fba905162",
+      "value": "Save Member"
+    },
+    {
+      "name": "hui_25e74dceac64",
+      "value": "Current"
+    },
+    {
+      "name": "hui_e14cce449318",
+      "value": "Switch to This Member"
+    },
+    {
+      "name": "hui_d5ec81af291b",
+      "value": "Health data is used solely for your profile, inquiry context, and report analysis; it is not uploaded to unrelated third parties."
+    },
+    {
+      "name": "hui_2edefd2d6b77",
+      "value": "Bluetooth permission is used only when you click to scan/connect devices; you can turn it off anytime in system settings."
+    },
+    {
+      "name": "hui_60f5c19aea2b",
+      "value": "For emergencies/mental health crises, please call 120 or 12356."
+    },
+    {
+      "name": "hui_fd99384600ee",
+      "value": "Withdraw Informed Consent"
+    },
+    {
+      "name": "hui_2efda4632a73",
+      "value": "Membership Center"
+    },
+    {
+      "name": "hui_adee6d0d59e3",
+      "value": "Number of family plan members"
+    },
+    {
+      "name": "hui_4912771a4216",
+      "value": "people"
+    },
+    {
+      "name": "hui_46e3dbac42ff",
+      "value": "During development, payments are simulated and no real charges will be made; family plans are billed per number of people."
+    },
+    {
+      "name": "hmsg_d2e621643d22",
+      "value": "Language saved"
+    },
+    {
+      "name": "hmsg_0c8a5dcdd48b",
+      "value": "Informed consent withdrawn"
+    },
+    {
+      "name": "hmsg_c29032031db5",
+      "value": "Informed consent for health consultation accepted"
+    },
+    {
+      "name": "hmsg_9ab47e3824cc",
+      "value": "Goal archived"
+    },
+    {
+      "name": "hmsg_462dc8bcfe23",
+      "value": "Profile update applied"
+    },
+    {
+      "name": "hmsg_c44f306a10b2",
+      "value": "Membership activated"
+    },
+    {
+      "name": "hmsg_14bd8135122a",
+      "value": "Goal progress updated"
+    },
+    {
+      "name": "hmsg_adbd70ad912a",
+      "value": "Consultation submitted, waiting for health coach response"
+    },
+    {
+      "name": "hmsg_85752ec40caa",
+      "value": "Parsing triggered"
+    },
+    {
+      "name": "hmsg_299eaf8e797e",
+      "value": "Household name cannot be empty"
+    },
+    {
+      "name": "hmsg_58e5ee1c84d7",
+      "value": "Family information updated"
+    },
+    {
+      "name": "hmsg_072c94a0318a",
+      "value": "Please fill in family name"
+    },
+    {
+      "name": "hmsg_b08423d86650",
+      "value": "Family created"
+    },
+    {
+      "name": "hmsg_65e9636d7b79",
+      "value": "Please select a family first"
+    },
+    {
+      "name": "hmsg_ea19f8eecc88",
+      "value": "Please fill in member name"
+    },
+    {
+      "name": "hmsg_63a87380d452",
+      "value": "Family member added"
+    },
+    {
+      "name": "hmsg_8db82a330b77",
+      "value": "Invitation code generated"
+    },
+    {
+      "name": "hmsg_b03c4a661ec9",
+      "value": "Family deleted"
+    },
+    {
+      "name": "hmsg_94edf469ed65",
+      "value": "Please fill in physical exam summary or at least one indicator"
+    },
+    {
+      "name": "hmsg_03007f529597",
+      "value": "Physical exam record added"
+    },
+    {
+      "name": "hmsg_d41e8d2e5bd6",
+      "value": "Report uploaded, backend is auto-parsing."
+    },
+    {
+      "name": "hmsg_2a96e01672c0",
+      "value": "Parsing triggered, please refresh later."
+    },
+    {
+      "name": "hmsg_f60c1c741c30",
+      "value": "Record saved."
+    },
+    {
+      "name": "hmsg_5b71afbd9259",
+      "value": "Markdown generated, ready to copy."
+    },
+    {
+      "name": "hmsg_f40a93705786",
+      "value": "Please allow microphone permission to use voice input."
+    },
+    {
+      "name": "hmsg_e381a5763d5f",
+      "value": "Copied."
+    },
+    {
+      "name": "hmsg_376b5a4ac3b9",
+      "value": "Adherence must be 0-100."
+    },
+    {
+      "name": "hmsg_78afcd9f3f0f",
+      "value": "Profile summary cannot be empty."
+    },
+    {
+      "name": "hmsg_c61f90f657bf",
+      "value": "Profile saved."
+    },
+    {
+      "name": "hmsg_2c7a2823ac26",
+      "value": "Please fill in the provider and model ID."
+    },
+    {
+      "name": "hmsg_488b763fbf1e",
+      "value": "Model updated"
+    },
+    {
+      "name": "hmsg_b0f838c3dee9",
+      "value": "Custom model added"
+    },
+    {
+      "name": "hmsg_3e50704d1db0",
+      "value": "Provider deleted"
+    },
+    {
+      "name": "hmsg_b16386c8a910",
+      "value": "Model deleted"
+    },
+    {
+      "name": "hmsg_ad1e48b46c6e",
+      "value": "Please enter provider name and service address"
+    },
+    {
+      "name": "hmsg_6bb2f5e96403",
+      "value": "Custom provider added"
+    },
+    {
+      "name": "hmsg_cc3c9b7eab3f",
+      "value": "Model selected"
+    },
+    {
+      "name": "hmsg_ff99ad181cf7",
+      "value": "Please fill in the reason why you need manual assistance"
+    },
+    {
+      "name": "hmsg_a76a174a6d77",
+      "value": "Manual escalation submitted. A health specialist will handle it as soon as possible."
+    },
+    {
+      "name": "hmsg_a80f75eb65e9",
+      "value": "Please enter the invitation code"
+    },
+    {
+      "name": "hmsg_5a9cc5e89148",
+      "value": "Mobile number"
+    },
+    {
+      "name": "hmsg_c839a8ff1788",
+      "value": "Password"
+    },
+    {
+      "name": "hmsg_cb5cf8f77464",
+      "value": "Search inquiry history"
+    },
+    {
+      "name": "hmsg_b8cfb5e3f909",
+      "value": "Share how you're feeling now, or something you'd like to ask…"
+    },
+    {
+      "name": "hmsg_a7104a7239dc",
+      "value": "Reason for requesting assistance"
+    },
+    {
+      "name": "hmsg_0e9ddc7863da",
+      "value": "Contact information (optional)"
+    },
+    {
+      "name": "hmsg_271a3d8ecdf7",
+      "value": "e.g., ABC12345"
+    },
+    {
+      "name": "hmsg_cb9f5ebac6da",
+      "value": "Username (at least 2 characters)"
+    },
+    {
+      "name": "hmsg_699ec2aa3910",
+      "value": "Password (at least 6 characters)"
+    },
+    {
+      "name": "hmsg_be4c2616b177",
+      "value": "Name"
+    },
+    {
+      "name": "hmsg_ded1020a7cac",
+      "value": "Gender (male/female)"
+    },
+    {
+      "name": "hmsg_13831fe825ea",
+      "value": "Date of birth YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_338681292ca1",
+      "value": "Height cm"
+    },
+    {
+      "name": "hmsg_1b1ba27447b3",
+      "value": "Weight kg"
+    },
+    {
+      "name": "hmsg_d665968de1c9",
+      "value": "City of residence"
+    },
+    {
+      "name": "hmsg_49933f51d427",
+      "value": "Checkup date YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_36948e4dea0b",
+      "value": "Health checkup institution"
+    },
+    {
+      "name": "hmsg_6c7015a7397e",
+      "value": "Health checkup summary"
+    },
+    {
+      "name": "hmsg_5dc84200e9b1",
+      "value": "Indicator name"
+    },
+    {
+      "name": "hmsg_321b9558401a",
+      "value": "Value"
+    },
+    {
+      "name": "hmsg_8ec8c8c712be",
+      "value": "Unit"
+    },
+    {
+      "name": "hmsg_79bc23adfdc9",
+      "value": "Place of residence"
+    },
+    {
+      "name": "hmsg_cfd2d7c195e3",
+      "value": "Occupation"
+    },
+    {
+      "name": "hmsg_001b59dcefb9",
+      "value": "Marital status"
+    },
+    {
+      "name": "hmsg_480ab1cb3b07",
+      "value": "Emergency contact"
+    },
+    {
+      "name": "hmsg_26c2bc3e354d",
+      "value": "Emergency contact phone"
+    },
+    {
+      "name": "hmsg_bc35c750a1ed",
+      "value": "Health constitution (e.g., Yang deficiency)"
+    },
+    {
+      "name": "hmsg_3c7c00796233",
+      "value": "Allergy history (one per line)"
+    },
+    {
+      "name": "hmsg_68b7a08d5742",
+      "value": "Medication usage (one per line)"
+    },
+    {
+      "name": "hmsg_47f6b0142d62",
+      "value": "Past medical history (one per line)"
+    },
+    {
+      "name": "hmsg_e13f9142a68f",
+      "value": "Family history (one per line)"
+    },
+    {
+      "name": "hmsg_10504f06c5ee",
+      "value": "Surgical history (one item per line)"
+    },
+    {
+      "name": "hmsg_060e62993f10",
+      "value": "Vaccinations (one item per line)"
+    },
+    {
+      "name": "hmsg_8a912812a24d",
+      "value": "Supplements (one item per line)"
+    },
+    {
+      "name": "hmsg_9aee95f4c594",
+      "value": "Sleep: e.g., 23:00-7:00, about 7 hours"
+    },
+    {
+      "name": "hmsg_4b2a7fdf0617",
+      "value": "Diet: e.g., light, low oil and salt"
+    },
+    {
+      "name": "hmsg_205ea4deae78",
+      "value": "Exercise: e.g., brisk walking 3 times per week"
+    },
+    {
+      "name": "hmsg_9e14acbd7b68",
+      "value": "Smoking: none / 5 cigarettes per day"
+    },
+    {
+      "name": "hmsg_068f644c531e",
+      "value": "Alcohol: none / occasionally"
+    },
+    {
+      "name": "hmsg_16d7447b755a",
+      "value": "Emotional state: e.g., high work stress"
+    },
+    {
+      "name": "hmsg_db6ddb242302",
+      "value": "Medical record notes"
+    },
+    {
+      "name": "hmsg_188505f544b3",
+      "value": "Tags (comma-separated), e.g., hypertension, vegetarian"
+    },
+    {
+      "name": "hmsg_86ed31cae6db",
+      "value": "New goal title"
+    },
+    {
+      "name": "hmsg_ba60a36336b6",
+      "value": "Target value"
+    },
+    {
+      "name": "hmsg_8b0db6787147",
+      "value": "Current value"
+    },
+    {
+      "name": "hmsg_0b6b8694b87d",
+      "value": "New task title"
+    },
+    {
+      "name": "hmsg_7a1377b1bb31",
+      "value": "Describe current symptoms or concerns…"
+    },
+    {
+      "name": "hmsg_5cd55b45d25f",
+      "value": "Medication names, separated by commas"
+    },
+    {
+      "name": "hmsg_28c02ea68433",
+      "value": "Age"
+    },
+    {
+      "name": "hmsg_fe8aa4ef93bd",
+      "value": "Gender"
+    },
+    {
+      "name": "hmsg_bfe3206090f1",
+      "value": "Provider identifier (English, e.g., my-gateway)"
+    },
+    {
+      "name": "hmsg_75ae6a8a7dd1",
+      "value": "Display name"
+    },
+    {
+      "name": "hmsg_6c14e3750d21",
+      "value": "Service address (Base URL)"
+    },
+    {
+      "name": "hmsg_3bf58a94057f",
+      "value": "Base URL (optional)"
+    },
+    {
+      "name": "hmsg_0bcc310d05f0",
+      "value": "Model ID (same as console)"
+    },
+    {
+      "name": "hmsg_8e759b9280c5",
+      "value": "Display name (optional)"
+    },
+    {
+      "name": "hmsg_bbeec9b14698",
+      "value": "Chief complaint (required)"
+    },
+    {
+      "name": "hmsg_4263dbc90c5e",
+      "value": "History of present illness"
+    },
+    {
+      "name": "hmsg_2b2923ac6680",
+      "value": "Past medical history"
+    },
+    {
+      "name": "hmsg_35fef159378f",
+      "value": "Family history"
+    },
+    {
+      "name": "hmsg_e5b9866ff71d",
+      "value": "Describe the question you want to consult..."
+    },
+    {
+      "name": "hmsg_bfa073ae7d4c",
+      "value": "Additional notes..."
+    },
+    {
+      "name": "hmsg_2db39cf01d82",
+      "value": "Adherence 0-100"
+    },
+    {
+      "name": "hmsg_4bce75232e6c",
+      "value": "Health goals (one per line)"
+    },
+    {
+      "name": "hmsg_1017bc3c8069",
+      "value": "Risk labels (comma-separated)"
+    },
+    {
+      "name": "hmsg_adca3e6fd27b",
+      "value": "Family name, e.g., My Family"
+    },
+    {
+      "name": "hmsg_dde95eb32fff",
+      "value": "Notes (optional)"
+    },
+    {
+      "name": "hmsg_3ce41dfa2231",
+      "value": "Family name"
+    },
+    {
+      "name": "hmsg_e0361480e3a5",
+      "value": "Notes"
+    },
+    {
+      "name": "hmsg_7dcc5ec1ee0c",
+      "value": "Member name/nickname"
+    },
+    {
+      "name": "ring_title",
+      "value": "Ring connection"
+    },
+    {
+      "name": "ring_scan",
+      "value": "Scan ring"
+    },
+    {
+      "name": "ring_scanning",
+      "value": "Scanning…"
+    },
+    {
+      "name": "ring_disconnect",
+      "value": "Disconnect"
+    },
+    {
+      "name": "ring_no_device",
+      "value": "No device found"
+    },
+    {
+      "name": "ring_tap_scan",
+      "value": "Tap to scan for a ring"
+    },
+    {
+      "name": "ring_failed",
+      "value": "Connection failed. Make sure the ring is awake and nearby."
+    },
+    {
+      "name": "ring_connected",
+      "value": "Connected"
+    },
+    {
+      "name": "ring_scanning_status",
+      "value": "Scanning for rings…"
+    },
+    {
+      "name": "ring_no_found",
+      "value": "No connectable ring found"
+    },
+    {
+      "name": "ring_select",
+      "value": "Select a device"
+    },
+    {
+      "name": "ring_hint",
+      "value": "Note: IZ18 must be Veepoo-compatible (advertises 0xF8F8) and authorized by the vendor."
+    },
+    {
+      "name": "ring_unnamed",
+      "value": "Unnamed"
+    },
+    {
+      "name": "ring_disconnected",
+      "value": "Disconnected"
+    },
+    {
+      "name": "ring_connecting",
+      "value": "Connecting"
+    },
+    {
+      "name": "h2_health_data",
+      "value": "Health data"
+    },
+    {
+      "name": "h2_wait_ring_sync",
+      "value": "Waiting for ring sync"
+    },
+    {
+      "name": "h2_health_status_link",
+      "value": "Health status ›"
+    },
+    {
+      "name": "h2_reading_wearable",
+      "value": "Loading wearable data…"
+    },
+    {
+      "name": "h2_abnormal",
+      "value": "Abnormal"
+    },
+    {
+      "name": "h2_more_metrics",
+      "value": "More health metrics"
+    },
+    {
+      "name": "h2_collapse",
+      "value": "Collapse"
+    },
+    {
+      "name": "h2_more",
+      "value": "More"
+    },
+    {
+      "name": "h2_sync_now",
+      "value": "Sync now"
+    },
+    {
+      "name": "h2_syncing",
+      "value": "Syncing"
+    },
+    {
+      "name": "h2_go_connect",
+      "value": "Connect ›"
+    },
+    {
+      "name": "h2_comprehensive_score",
+      "value": "Overall health score"
+    },
+    {
+      "name": "h2_calculating",
+      "value": "Calculating…"
+    },
+    {
+      "name": "h2_focus_risks",
+      "value": "Needs attention"
+    },
+    {
+      "name": "h2_no_abnormal",
+      "value": "No abnormal metrics. Keep recording."
+    },
+    {
+      "name": "h2_dimensions",
+      "value": "Dimension scores"
+    },
+    {
+      "name": "h2_no_dimensions",
+      "value": "No dimension data"
+    },
+    {
+      "name": "h2_ai_analysis",
+      "value": "AI deep analysis"
+    },
+    {
+      "name": "h2_weaknesses",
+      "value": "Record gaps"
+    },
+    {
+      "name": "h2_weakness_none",
+      "value": "Record looks complete."
+    },
+    {
+      "name": "h2_priority_suggestions",
+      "value": "Do first"
+    },
+    {
+      "name": "h2_brief_button",
+      "value": "Brief (conclusion / evidence / action)"
+    },
+    {
+      "name": "h2_metrics_overview",
+      "value": "Metrics overview"
+    },
+    {
+      "name": "h2_brief_title",
+      "value": "Brief"
+    },
+    {
+      "name": "h2_brief_subtitle",
+      "value": "Conclusion, evidence, and next action."
+    },
+    {
+      "name": "h2_conclusion",
+      "value": "Conclusion"
+    },
+    {
+      "name": "h2_basis",
+      "value": "Evidence"
+    },
+    {
+      "name": "h2_action",
+      "value": "Action"
+    },
+    {
+      "name": "h2_got_it",
+      "value": "Got it"
+    },
+    {
+      "name": "h2_close",
+      "value": "Close"
+    },
+    {
+      "name": "h2_ecg_title",
+      "value": "ECG measurement"
+    },
+    {
+      "name": "h2_ecg_connected",
+      "value": "Ring connected: ready for single-lead ECG"
+    },
+    {
+      "name": "h2_ecg_not_connected",
+      "value": "Ring not connected: connect IZ18 first"
+    },
+    {
+      "name": "h2_start_measure",
+      "value": "Start"
+    },
+    {
+      "name": "h2_measuring",
+      "value": "Measuring…"
+    },
+    {
+      "name": "h2_stop",
+      "value": "Stop"
+    },
+    {
+      "name": "h2_live_waveform",
+      "value": "Live waveform"
+    },
+    {
+      "name": "h2_result",
+      "value": "Result"
+    },
+    {
+      "name": "h2_ai_interpret",
+      "value": "AI interpretation"
+    },
+    {
+      "name": "h2_ai_working",
+      "value": "Analyzing…"
+    },
+    {
+      "name": "h2_archive",
+      "value": "Archive"
+    },
+    {
+      "name": "h2_ai_interpretation",
+      "value": "AI interpretation"
+    },
+    {
+      "name": "h2_metric_detail",
+      "value": "Metric detail"
+    },
+    {
+      "name": "h2_ai_followup",
+      "value": "Ask AI about this metric"
+    },
+    {
+      "name": "h2_women_title",
+      "value": "Menstrual cycle"
+    },
+    {
+      "name": "h2_refresh",
+      "value": "Reload"
+    },
+    {
+      "name": "h2_women_ai",
+      "value": "Ask AI about cycle care"
+    },
+    {
+      "name": "h2_sync_card_title",
+      "value": "Sync data to health record"
+    },
+    {
+      "name": "h2_connected",
+      "value": "Connected"
+    },
+    {
+      "name": "h2_disconnected",
+      "value": "Not connected"
+    },
+    {
+      "name": "h2_bp_title",
+      "value": "Measure resting BP"
+    },
+    {
+      "name": "h2_temp_title",
+      "value": "Measure temperature"
+    },
+    {
+      "name": "h2_monitor_entry",
+      "value": "Alerts & background monitoring"
+    },
+    {
+      "name": "h2_notifications",
+      "value": "Health alerts"
+    },
+    {
+      "name": "h2_enable_notify",
+      "value": "Enable notifications"
+    },
+    {
+      "name": "h2_recheck_notify",
+      "value": "Re-check notification permission"
+    },
+    {
+      "name": "h2_check_once",
+      "value": "Check now"
+    },
+    {
+      "name": "h2_bg_monitor",
+      "value": "Background monitoring"
+    },
+    {
+      "name": "h2_start_bg",
+      "value": "Start background monitoring"
+    },
+    {
+      "name": "h2_stop_bg",
+      "value": "Stop background monitoring"
+    },
+    {
+      "name": "h2_sync_ring_title",
+      "value": "Sync data to health record"
+    },
+    {
+      "name": "module_desc",
+      "value": "Module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Lingdong Kangyang Cloud health records"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "voice_reason",
+      "value": "Used for voice input of health consultation content"
+    },
+    {
+      "name": "bluetooth_reason",
+      "value": "Used to scan and connect standard Bluetooth health devices"
+    },
+    {
+      "name": "location_reason",
+      "value": "Used to scan and connect Bluetooth health devices"
+    },
+    {
+      "name": "location_background_reason",
+      "value": "Used to get the elder's location in the background at the configured interval and notify family when they go out or leave the safe area."
+    },
+    {
+      "name": "h2_voice_hint",
+      "value": "Voice entry: say \"Health status\", \"Brief\", \"More metrics\", \"Measure ECG\" or \"Measure BP\" to jump directly."
+    },
+    {
+      "name": "h2_monitor_settings_btn",
+      "value": "Alerts & background monitoring"
+    },
+    {
+      "name": "h2_bp_note",
+      "value": "Measured values are saved to the health record; device BP is a periodic estimate, for trend reference only, clinical measurement takes priority."
+    },
+    {
+      "name": "h2_temp_note",
+      "value": "If IZ18 does not support temperature, the app says so and never fabricates a value; supported devices write to the health record."
+    },
+    {
+      "name": "h2_metrics_caveat",
+      "value": "PPG estimates; BP/SpO2/HRV are trend references only, clinical measurement takes priority."
+    },
+    {
+      "name": "h2_health_status_title",
+      "value": "Health status"
+    },
+    {
+      "name": "h2_ai_analyzing",
+      "value": "AI is analyzing records, checkups and wearable data…"
+    },
+    {
+      "name": "h2_health_disclaimer",
+      "value": "This page is generated automatically from records, checkups and wearable data. It is for daily wellness reference only, not a medical diagnosis, and does not replace a doctor."
+    },
+    {
+      "name": "h2_brief_note",
+      "value": "This brief is generated by AI from recorded data and metrics. It is for wellness reference only, not a medical diagnosis."
+    },
+    {
+      "name": "h2_ecg_disclaimer",
+      "value": "Note: ECG requires ring ECG support; results and AI interpretation are for wellness reference only, not a medical diagnosis. Seek immediate care for chest pain, syncope or persistent palpitations."
+    },
+    {
+      "name": "h2_metric_source_note",
+      "value": "Data comes from wearable backend records (last 30 days); PPG estimates are trend references only, clinical measurement takes priority."
+    },
+    {
+      "name": "h2_women_note",
+      "value": "Note: the HarmonyOS build only reads cycle settings from the device (cycle length, interval, last period). Writing cycle settings and predictions requires device capability and vendor authorization, so it is not enabled to avoid writing device data by mistake."
+    },
+    {
+      "name": "h2_monitor_alert_rules",
+      "value": "Thresholds match the Android app: HR <50 or >110 bpm, SpO2 ≤93%, temperature ≥37.3 or <36 ℃, sleep <5 h, HRV <15 ms, BP ≥140/90 or <90/60, stress >80. A local notification is sent when triggered."
+    },
+    {
+      "name": "h2_monitor_bg_desc",
+      "value": "Enabling asks for a HarmonyOS continuous task (dataTransfer): while the app is alive it pulls the wearable summary every 5 minutes and checks for anomalies; data updates after ring sync. The system may reject continuous tasks due to power policy, and the reason is shown on failure."
+    },
+    {
+      "name": "h2_monitor_bg_note",
+      "value": "Note: HarmonyOS has no equivalent of Android foreground services. Continuous tasks require system approval and show a persistent notification; background BLE scheduled sync is restricted by system Bluetooth background limits. This build pulls the backend summary while in foreground/continuous task and sends local notifications; true background BLE collection still needs system permission and vendor SDK support."
+    },
+    {
+      "name": "h2_bp_saved",
+      "value": "Measured BP saved to the health record"
+    },
+    {
+      "name": "h2_temp_saved",
+      "value": "Measured temperature saved to the health record"
+    },
+    {
+      "name": "h2_ai_generating",
+      "value": "AI analysis is still generating, please wait…"
+    },
+    {
+      "name": "h2_archived",
+      "value": "Archived to the health record timeline"
+    },
+    {
+      "name": "h2_exit_title",
+      "value": "Exit Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "h2_exit_message",
+      "value": "Are you sure you want to exit?"
+    },
+    {
+      "name": "h2_exit_ok",
+      "value": "Exit"
+    },
+    {
+      "name": "h2_sync_failed_prefix",
+      "value": "Sync failed: "
+    },
+    {
+      "name": "h2_upload_failed_prefix",
+      "value": "Upload failed: "
+    },
+    {
+      "name": "h2_no_new_metrics",
+      "value": "No new metrics to upload"
+    },
+    {
+      "name": "h2_upload_rejected_prefix",
+      "value": "Upload partially rejected: "
+    },
+    {
+      "name": "h2_upload_ok_prefix",
+      "value": "Uploaded: "
+    },
+    {
+      "name": "h2_no_member",
+      "value": "Not signed in or no member selected"
+    },
+    {
+      "name": "h2_sync_no_ring",
+      "value": "Ring not connected: scan and connect IZ18 first"
+    },
+    {
+      "name": "h2_reading_ring_data",
+      "value": "Reading ring data…"
+    },
+    {
+      "name": "h2_uploading_health",
+      "value": "Uploading to the health record…"
+    },
+    {
+      "name": "h2_no_ring_data",
+      "value": "No ring data: make sure the ring fits well and is connected"
+    },
+    {
+      "name": "h2_notify_on",
+      "value": "Notifications on: local alerts when thresholds are met"
+    },
+    {
+      "name": "h2_notify_off",
+      "value": "Notifications off: allow notifications for Lingdong Kangyang Cloud in system settings"
+    },
+    {
+      "name": "h2_bg_on",
+      "value": "Background monitoring on: pulls the wearable summary every 5 minutes and checks anomalies"
+    },
+    {
+      "name": "h2_bg_off",
+      "value": "Background monitoring off"
+    },
+    {
+      "name": "h2_bg_failed_prefix",
+      "value": "Failed to start background monitoring: "
+    },
+    {
+      "name": "h2_bg_failed_suffix",
+      "value": ". HarmonyOS restricts continuous tasks; this build falls back to foreground checks plus local notifications."
+    },
+    {
+      "name": "h2_measure_failed_prefix",
+      "value": "Measurement failed: "
+    },
+    {
+      "name": "h2_unknown_reason",
+      "value": "unknown reason"
+    },
+    {
+      "name": "h2_bp_no_capability",
+      "value": "The ring reports no blood pressure measurement capability, so measurement is unavailable"
+    },
+    {
+      "name": "h2_temp_no_capability",
+      "value": "IZ18 reports no temperature capability; temperature measurement is unsupported"
+    },
+    {
+      "name": "h2_bp_start_failed",
+      "value": "Failed to start BP measurement: check the ring fit and retry"
+    },
+    {
+      "name": "h2_temp_start_failed",
+      "value": "Failed to start temperature measurement: check the ring fit and retry"
+    },
+    {
+      "name": "h2_no_ring_measure",
+      "value": "Ring not connected: scan and connect IZ18 below"
+    },
+    {
+      "name": "h2_ring_status_pending",
+      "value": "Connected, pending sync"
+    },
+    {
+      "name": "h2_ring_status_offline",
+      "value": "Ring not connected"
+    },
+    {
+      "name": "h2_ring_syncing_hint",
+      "value": "Syncing ring data…"
+    },
+    {
+      "name": "h2_home_ring_connected",
+      "value": "Ring connected, ready to sync"
+    },
+    {
+      "name": "h2_home_ring_not_connected",
+      "value": "Ring not connected: open the ring page to connect and auto-upload"
+    },
+    {
+      "name": "h2_chart_7d",
+      "value": "Last 7 days"
+    },
+    {
+      "name": "h2_chart_30d",
+      "value": "Last 30 days"
+    },
+    {
+      "name": "h2_chart_avg",
+      "value": "Average"
+    },
+    {
+      "name": "h2_chart_max",
+      "value": "Highest"
+    },
+    {
+      "name": "h2_chart_min",
+      "value": "Lowest"
+    },
+    {
+      "name": "h2_data_days",
+      "value": "Days with data"
+    },
+    {
+      "name": "h2_chart_empty",
+      "value": "No trend data yet, sync the ring first"
+    },
+    {
+      "name": "h2_chart_loading",
+      "value": "Loading trend…"
+    },
+    {
+      "name": "h2_bp_calib_title",
+      "value": "Personal BP calibration"
+    },
+    {
+      "name": "h2_bp_calib_desc",
+      "value": "Calibrate ring estimates with clinic/home blood pressure readings; it only affects the app display and AI interpretation, never rewrites backend raw values or writes to the device."
+    },
+    {
+      "name": "h2_bp_calib_ref_sys",
+      "value": "Reference systolic mmHg"
+    },
+    {
+      "name": "h2_bp_calib_ref_dia",
+      "value": "Reference diastolic mmHg"
+    },
+    {
+      "name": "h2_bp_calib_apply",
+      "value": "Calibrate"
+    },
+    {
+      "name": "h2_bp_calib_clear",
+      "value": "Clear calibration"
+    },
+    {
+      "name": "h2_bp_calib_estimate",
+      "value": "Calibrated estimate"
+    },
+    {
+      "name": "h2_bp_confidence",
+      "value": "Confidence"
+    },
+    {
+      "name": "h2_bp_original",
+      "value": "Raw ring value"
+    },
+    {
+      "name": "h2_bp_calib_saved",
+      "value": "Calibration saved"
+    },
+    {
+      "name": "h2_bp_calib_cleared",
+      "value": "Calibration cleared"
+    },
+    {
+      "name": "h2_bp_calib_invalid",
+      "value": "Enter valid reference values (systolic 60–260 / diastolic 30–160, systolic higher than diastolic)"
+    },
+    {
+      "name": "h2_bp_calib_no_raw",
+      "value": "No raw ring BP value yet, sync first"
+    },
+    {
+      "name": "h2_temp_result_suffix",
+      "value": " (surface/wrist temperature, not clinical)"
+    },
+    {
+      "name": "h3_join_title",
+      "value": "Join a family"
+    },
+    {
+      "name": "h3_join_subtitle",
+      "value": "Enter the invitation code shared by your family member and submit an application. You can join after the family creator approves it."
+    },
+    {
+      "name": "h3_invite_code",
+      "value": "Invitation code (e.g. ABC12345)"
+    },
+    {
+      "name": "h3_submit_join",
+      "value": "Submit join request"
+    },
+    {
+      "name": "h3_join_submitting",
+      "value": "Submitting…"
+    },
+    {
+      "name": "h3_join_pending",
+      "value": "Submitted. Waiting for the family creator to review."
+    },
+    {
+      "name": "h3_join_approved",
+      "value": "Approved. You have joined the family."
+    },
+    {
+      "name": "h3_join_rejected",
+      "value": "Your request was rejected."
+    },
+    {
+      "name": "h3_join_none",
+      "value": "No join requests yet"
+    },
+    {
+      "name": "h3_my_requests",
+      "value": "My join requests"
+    },
+    {
+      "name": "h3_status_pending",
+      "value": "Pending"
+    },
+    {
+      "name": "h3_status_approved",
+      "value": "Approved"
+    },
+    {
+      "name": "h3_status_rejected",
+      "value": "Rejected"
+    },
+    {
+      "name": "h3_status_unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "h3_code_required",
+      "value": "Please enter the invitation code"
+    },
+    {
+      "name": "h3_join_failed_prefix",
+      "value": "Submit failed: "
+    },
+    {
+      "name": "h3_review_title",
+      "value": "Join request review"
+    },
+    {
+      "name": "h3_review_pending_count",
+      "value": "Pending:"
+    },
+    {
+      "name": "h3_review_empty",
+      "value": "No pending join requests"
+    },
+    {
+      "name": "h3_review_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "h3_review_load_failed",
+      "value": "Failed to load join requests: "
+    },
+    {
+      "name": "h3_review_loading",
+      "value": "Loading…"
+    },
+    {
+      "name": "h3_approve",
+      "value": "Approve"
+    },
+    {
+      "name": "h3_reject",
+      "value": "Reject"
+    },
+    {
+      "name": "h3_review_approved_toast",
+      "value": "Request approved"
+    },
+    {
+      "name": "h3_review_rejected_toast",
+      "value": "Request rejected"
+    },
+    {
+      "name": "h3_review_failed_prefix",
+      "value": "Review action failed: "
+    },
+    {
+      "name": "h3_relation",
+      "value": "Relation"
+    },
+    {
+      "name": "h3_gender",
+      "value": "Gender"
+    },
+    {
+      "name": "h3_phone",
+      "value": "Phone"
+    },
+    {
+      "name": "h3_applied_at",
+      "value": "Applied at"
+    },
+    {
+      "name": "h3_join_entry",
+      "value": "Join with code"
+    },
+    {
+      "name": "h3_review_entry",
+      "value": "Review requests"
+    },
+    {
+      "name": "h3_notify_creator_title",
+      "value": "Family join request"
+    },
+    {
+      "name": "h3_notify_creator_body",
+      "value": "You have pending join requests. Tap to review: "
+    },
+    {
+      "name": "h3_notify_applicant_title",
+      "value": "Family request result"
+    },
+    {
+      "name": "h3_notify_applicant_approved",
+      "value": "Your join request was approved"
+    },
+    {
+      "name": "h3_notify_applicant_rejected",
+      "value": "Your join request was rejected"
+    },
+    {
+      "name": "h3_notify_applicant_family",
+      "value": "Family: "
+    },
+    {
+      "name": "h3_code_hint",
+      "value": "Invite link: https://tend.ldityun.com/downloads/join.html?code=XXXX or lingdongkangyang://join?code=XXXX"
+    },
+    {
+      "name": "h3_register_pending_hint",
+      "value": "After registration, a join request will be submitted for the family creator to review."
+    },
+    {
+      "name": "h3_go_review",
+      "value": "View pending requests"
+    },
+    {
+      "name": "h6_close",
+      "value": "Close"
+    },
+    {
+      "name": "h6_status_title",
+      "value": "Last night sleep and today status"
+    },
+    {
+      "name": "h6_advice_title",
+      "value": "Today care advice"
+    },
+    {
+      "name": "h6_voice_toggle",
+      "value": "Voice greeting"
+    },
+    {
+      "name": "h6_voice_hint",
+      "value": "Today greeting is spoken by default; turn it off if you prefer, and the setting is remembered."
+    },
+    {
+      "name": "h6_daily_care_entry",
+      "value": "Daily care companion"
+    },
+    {
+      "name": "h6_got_it",
+      "value": "Got it"
+    },
+    {
+      "name": "h6_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "h6_sleep_state",
+      "value": "Sleep state"
+    },
+    {
+      "name": "h6_sleep_on_short",
+      "value": "Sleep mode on tonight (later reminders off)"
+    },
+    {
+      "name": "h6_sleep_off_short",
+      "value": "Sleep mode off"
+    },
+    {
+      "name": "h6_nap_state",
+      "value": "Nap detection"
+    },
+    {
+      "name": "h6_nap_detected_short",
+      "value": "Detected and recorded"
+    },
+    {
+      "name": "h6_nap_none",
+      "value": "Not detected yet"
+    },
+    {
+      "name": "h6_reminders",
+      "value": "Today's reminders"
+    },
+    {
+      "name": "h6_no_reminders",
+      "value": "No reminders today"
+    },
+    {
+      "name": "h6_done",
+      "value": "Done"
+    },
+    {
+      "name": "h6_snooze",
+      "value": "Snooze 15 min"
+    },
+    {
+      "name": "h6_sleep_toggle",
+      "value": "Toggle sleep state"
+    },
+    {
+      "name": "h6_reminder_note",
+      "value": "Reminders fire locally per backend schedule; the app must be running or background monitoring enabled."
+    },
+    {
+      "name": "h6_reminder_notify_title",
+      "value": "Care reminder"
+    },
+    {
+      "name": "h6_checkin_done",
+      "value": "Marked as done"
+    },
+    {
+      "name": "h6_sleep_on",
+      "value": "Sleep mode on; remaining reminders for tonight are off"
+    },
+    {
+      "name": "h6_snooze_set",
+      "value": "Reminder snoozed for 15 minutes"
+    },
+    {
+      "name": "h6_nap_detected",
+      "value": "Nap detected and recorded automatically"
+    },
+    {
+      "name": "h6_morning_settings",
+      "value": "Daily greeting"
+    },
+    {
+      "name": "h6_morning_settings_desc",
+      "value": "Shows the morning greeting on the first open between 05:00 and 11:00; voice can be turned off."
+    },
+    {
+      "name": "h6_preview",
+      "value": "Preview greeting"
+    },
+    {
+      "name": "h6_previewing",
+      "value": "Generating…"
+    },
+    {
+      "name": "h6_preview_popup",
+      "value": "Preview morning greeting popup"
+    },
+    {
+      "name": "h6_referral_title",
+      "value": "Refer & earn"
+    },
+    {
+      "name": "h6_referral_desc",
+      "value": "Share the app with friends. When they register with your code, you earn points (1 point ≈ ¥1)."
+    },
+    {
+      "name": "h6_referral_code",
+      "value": "My referral code"
+    },
+    {
+      "name": "h6_referral_link",
+      "value": "Registration link"
+    },
+    {
+      "name": "h6_copy_referral",
+      "value": "Copy code / link"
+    },
+    {
+      "name": "h6_referral_copied",
+      "value": "Referral code and link copied"
+    },
+    {
+      "name": "h6_invited",
+      "value": "Invited (people)"
+    },
+    {
+      "name": "h6_points",
+      "value": "Total points (≈ CNY)"
+    },
+    {
+      "name": "h6_invitees",
+      "value": "Friends I invited"
+    },
+    {
+      "name": "h6_no_invitees",
+      "value": "No invites yet. Tap \"Copy code / link\" above to share with friends."
+    },
+    {
+      "name": "h6_referral_rules",
+      "value": "Points and trials follow platform rules; final interpretation belongs to the platform."
+    },
+    {
+      "name": "h6_pending_title",
+      "value": "Join request pending review"
+    },
+    {
+      "name": "h6_pending_family",
+      "value": "Family requested"
+    },
+    {
+      "name": "h6_pending_desc",
+      "value": "Your join request has been submitted and is waiting for the family creator to review; records load automatically once approved."
+    },
+    {
+      "name": "h6_pending_refresh",
+      "value": "Refresh review status"
+    },
+    {
+      "name": "h6_pending_reapply",
+      "value": "Enter invite code again"
+    },
+    {
+      "name": "h6_readonly_banner",
+      "value": "Read-only: you are viewing a family member's health record and cannot edit it."
+    },
+    {
+      "name": "h6_readonly_toast",
+      "value": "Read-only mode: family member records cannot be edited"
+    },
+    {
+      "name": "h6_date_select",
+      "value": "Select date"
+    },
+    {
+      "name": "h6_date_picker_title",
+      "value": "Select year / month / day"
+    },
+    {
+      "name": "h6_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "h6_confirm",
+      "value": "Confirm"
+    },
+    {
+      "name": "h6_register_referral",
+      "value": "Referral code (optional)"
+    },
+    {
+      "name": "h6_ignore",
+      "value": "Ignore"
+    },
+    {
+      "name": "g_title",
+      "value": "Today care guidance"
+    },
+    {
+      "name": "g_headline",
+      "value": "Today focus"
+    },
+    {
+      "name": "g_basis",
+      "value": "Basis"
+    },
+    {
+      "name": "g_exercise",
+      "value": "Exercise"
+    },
+    {
+      "name": "g_meals",
+      "value": "Meals"
+    },
+    {
+      "name": "g_breakfast",
+      "value": "Breakfast"
+    },
+    {
+      "name": "g_lunch",
+      "value": "Lunch"
+    },
+    {
+      "name": "g_dinner",
+      "value": "Dinner"
+    },
+    {
+      "name": "g_energy",
+      "value": "Energy"
+    },
+    {
+      "name": "g_avoid",
+      "value": "Least suitable"
+    },
+    {
+      "name": "g_taboo",
+      "value": "Avoid / taboo"
+    },
+    {
+      "name": "g_watch",
+      "value": "Watch"
+    },
+    {
+      "name": "g_disclaimer",
+      "value": "This guidance is generated by AI from your records and recent 3-day data; for wellness reference only, not a medical diagnosis."
+    },
+    {
+      "name": "g_refresh",
+      "value": "Refresh"
+    },
+    {
+      "name": "g_loading",
+      "value": "Generating today guidance…"
+    },
+    {
+      "name": "g_failed",
+      "value": "Failed to generate"
+    },
+    {
+      "name": "g_open",
+      "value": "View full guidance"
+    },
+    {
+      "name": "g_home",
+      "value": "Back"
+    },
+    {
+      "name": "f_qr",
+      "value": "My referral QR"
+    },
+    {
+      "name": "f_share",
+      "value": "Share with friends"
+    },
+    {
+      "name": "f_share_fail",
+      "value": "Share panel unavailable; link copied"
+    },
+    {
+      "name": "f_share_text",
+      "value": "Try Lingdong Kangyang Cloud. Use referral code when registering: "
+    },
+    {
+      "name": "s_system_on",
+      "value": "System calendar reminders created (they work even when the app is closed)"
+    },
+    {
+      "name": "s_system_off",
+      "value": "System reminders unavailable; falling back to in-app reminders"
+    },
+    {
+      "name": "s_system_note",
+      "value": "System reminders do not sync with in-app actions; please check in inside the app"
+    },
+    {
+      "name": "t_fallback",
+      "value": "No system voice for current language; falling back to Chinese voice"
+    },
+    {
+      "name": "t_lang_note",
+      "value": "Voice uses the system voice for your language when available, otherwise falls back to Chinese."
+    },
+    {
+      "name": "r_guidance_entry",
+      "value": "Full care guidance"
+    },
+    {
+      "name": "w_kangyang_user",
+      "value": "Care user"
+    },
+    {
+      "name": "w_unknown",
+      "value": "Unknown"
+    },
+    {
+      "name": "w_none",
+      "value": "None"
+    },
+    {
+      "name": "w_record",
+      "value": "Record"
+    },
+    {
+      "name": "w_date_unfilled",
+      "value": "Date not set"
+    },
+    {
+      "name": "w_org_unfilled",
+      "value": "Institution not set"
+    },
+    {
+      "name": "w_family_invite",
+      "value": "Family invite"
+    },
+    {
+      "name": "w_user_invite",
+      "value": "User invite"
+    },
+    {
+      "name": "w_not_graded",
+      "value": "Not graded"
+    },
+    {
+      "name": "w_dataset",
+      "value": "Dataset"
+    },
+    {
+      "name": "w_unlabeled",
+      "value": "Unlabeled"
+    },
+    {
+      "name": "w_online",
+      "value": "Online"
+    },
+    {
+      "name": "w_offline",
+      "value": "Offline"
+    },
+    {
+      "name": "w_age_unfilled",
+      "value": "Age not set"
+    },
+    {
+      "name": "w_unassessed",
+      "value": "Not assessed"
+    },
+    {
+      "name": "w_rule_fallback",
+      "value": "(rule fallback)"
+    },
+    {
+      "name": "w_unnamed",
+      "value": "Unnamed"
+    },
+    {
+      "name": "w_list_sep",
+      "value": ", "
+    },
+    {
+      "name": "tpl_greeting",
+      "value": "Good morning, {0}"
+    },
+    {
+      "name": "tpl_missing_items",
+      "value": "{0} items missing: {1}"
+    },
+    {
+      "name": "tpl_pair",
+      "value": "{0} · {1}"
+    },
+    {
+      "name": "tpl_completeness",
+      "value": "Record completeness {0}%"
+    },
+    {
+      "name": "tpl_missing_prefix",
+      "value": "To add: {0}"
+    },
+    {
+      "name": "tpl_recent_checkup",
+      "value": "Latest checkup: {0} · Documents {1}"
+    },
+    {
+      "name": "tpl_message_count",
+      "value": "{0} messages"
+    },
+    {
+      "name": "tpl_attachment",
+      "value": "Selected image: {0}"
+    },
+    {
+      "name": "tpl_escalations",
+      "value": "{0} records already"
+    },
+    {
+      "name": "tpl_invite_type",
+      "value": "Invite type: {0}"
+    },
+    {
+      "name": "tpl_invite_family",
+      "value": "Invited family: {0}"
+    },
+    {
+      "name": "tpl_checkup_metrics",
+      "value": "{0} metrics in total"
+    },
+    {
+      "name": "tpl_status",
+      "value": "Status: {0}"
+    },
+    {
+      "name": "tpl_selected_metrics",
+      "value": "{0} metrics"
+    },
+    {
+      "name": "tpl_weekly_goal",
+      "value": "Overdue {0} · Goals achieved {1}"
+    },
+    {
+      "name": "tpl_goal_progress",
+      "value": "Current {0} / Target {1} {2}"
+    },
+    {
+      "name": "tpl_profile_updates",
+      "value": "{0} updates to confirm"
+    },
+    {
+      "name": "tpl_abnormal_metrics",
+      "value": "{0} abnormal metrics"
+    },
+    {
+      "name": "tpl_trend_point",
+      "value": "{0} data points · {1}"
+    },
+    {
+      "name": "tpl_heart_rate",
+      "value": "Live heart rate: {0} ({1})"
+    },
+    {
+      "name": "tpl_bp",
+      "value": "Blood pressure: {0}"
+    },
+    {
+      "name": "tpl_spo2",
+      "value": "Blood oxygen: {0}"
+    },
+    {
+      "name": "tpl_weight",
+      "value": "Weight: {0}"
+    },
+    {
+      "name": "tpl_temperature",
+      "value": "Temperature: {0}"
+    },
+    {
+      "name": "tpl_glucose",
+      "value": "Blood glucose: {0}"
+    },
+    {
+      "name": "tpl_device_status",
+      "value": "Status: {0} · Last sync: {1}"
+    },
+    {
+      "name": "tpl_score",
+      "value": "Score: {0}"
+    },
+    {
+      "name": "tpl_triage",
+      "value": "Triage: {0}"
+    },
+    {
+      "name": "tpl_risk",
+      "value": "Risk: {0}"
+    },
+    {
+      "name": "tpl_supplier",
+      "value": "Provider: {0}"
+    },
+    {
+      "name": "tpl_config",
+      "value": "Config: {0}"
+    },
+    {
+      "name": "tpl_version",
+      "value": "Version: {0} · Full native ArkUI"
+    },
+    {
+      "name": "tpl_tongue_datasets",
+      "value": "{0} datasets"
+    },
+    {
+      "name": "tpl_tongue_samples_total",
+      "value": "{0} sample metadata in total"
+    },
+    {
+      "name": "tpl_tongue_count",
+      "value": "{0} items"
+    },
+    {
+      "name": "tpl_tongue_benchmark",
+      "value": "{0} · {1} samples"
+    },
+    {
+      "name": "tpl_tongue_sample",
+      "value": "{0} · {1} · {2}"
+    },
+    {
+      "name": "tpl_tongue_total_offset",
+      "value": "{0} in total, current offset {1}"
+    },
+    {
+      "name": "tpl_coach_meta",
+      "value": "{0} · {1} years experience · {2}"
+    },
+    {
+      "name": "tpl_coach_rating",
+      "value": "Rating {0} · {1} consultations"
+    },
+    {
+      "name": "tpl_coach_specialties",
+      "value": "Specialties: {0}"
+    },
+    {
+      "name": "tpl_coach_advice",
+      "value": "Coach advice: {0}"
+    },
+    {
+      "name": "tpl_persona",
+      "value": "Health literacy: {0} · Adherence: {1}%"
+    },
+    {
+      "name": "tpl_member_meta",
+      "value": "{0} · Age {1} · {2}"
+    },
+    {
+      "name": "tpl_current_member",
+      "value": "Current member: {0} ({1})"
+    },
+    {
+      "name": "tpl_server_url",
+      "value": "Server: https://tend.ldityun.com"
+    },
+    {
+      "name": "tpl_membership_status",
+      "value": "Current status: {0}"
+    },
+    {
+      "name": "tpl_membership_plan",
+      "value": "Plan: {0} · {1} days left"
+    },
+    {
+      "name": "tpl_membership_expire",
+      "value": "Expires: {0}"
+    },
+    {
+      "name": "tpl_coach_meta_short",
+      "value": "{0} · {1} years experience"
+    },
+    {
+      "name": "tpl_coach_online_rating",
+      "value": "{0} · Rating {1}"
+    },
+    {
+      "name": "tpl_membership_line",
+      "value": "Membership: {0} · {1} · {2} days left"
+    },
+    {
+      "name": "tpl_ai_model",
+      "value": "Analysis model: {0}{1}"
+    },
+    {
+      "name": "tpl_weekly_progress",
+      "value": "Completed {0}/{1} · Completion {2}%"
+    },
+    {
+      "name": "tpl_mental_severity",
+      "value": "Severity: {0}{1}"
+    },
+    {
+      "name": "tpl_mental_score",
+      "value": "({0}/{1})"
+    },
+    {
+      "name": "tpl_concern_mention",
+      "value": "(mentioned {0} times)"
+    },
+    {
+      "name": "tpl_wearable_note",
+      "value": "Wearable data {0} · Photoelectric estimate; BP/SpO2/HRV are trend references only"
+    },
+    {
+      "name": "tpl_ecg_progress",
+      "value": "Progress {0}% · Samples {1} · Keep your other hand on the outer ring electrode"
+    },
+    {
+      "name": "w_unsynced",
+      "value": "Not synced"
+    },
+    {
+      "name": "tpl_persona_created",
+      "value": "Goals generated from persona: {0} new goals"
+    },
+    {
+      "name": "tpl_persona_rebuilt",
+      "value": "Persona rebuilt (version {0})"
+    },
+    {
+      "name": "w_invite_invalid",
+      "value": "Invite code is invalid or expired"
+    },
+    {
+      "name": "tpl_msg_000",
+      "value": "Heart rate: {0} bpm"
+    },
+    {
+      "name": "tpl_msg_001",
+      "value": "Blood pressure: {0} mmHg"
+    },
+    {
+      "name": "tpl_msg_002",
+      "value": "Blood oxygen: {0}%"
+    },
+    {
+      "name": "tpl_msg_003",
+      "value": "Found {0} devices"
+    },
+    {
+      "name": "tpl_err_004",
+      "value": "Failed to save language: {0}"
+    },
+    {
+      "name": "tpl_err_005",
+      "value": "Failed to load record: {0}"
+    },
+    {
+      "name": "tpl_err_006",
+      "value": "Registration failed: {0}"
+    },
+    {
+      "name": "tpl_err_007",
+      "value": "Failed to finish onboarding: {0}"
+    },
+    {
+      "name": "tpl_err_008",
+      "value": "Failed to load trends: {0}"
+    },
+    {
+      "name": "tpl_err_009",
+      "value": "Scan failed: {0}"
+    },
+    {
+      "name": "tpl_msg_010",
+      "value": "{0} synced to records"
+    },
+    {
+      "name": "tpl_err_011",
+      "value": "Data read; sync failed: {0}"
+    },
+    {
+      "name": "tpl_msg_012",
+      "value": "Connecting to {0}…"
+    },
+    {
+      "name": "tpl_err_013",
+      "value": "Connection failed: {0}"
+    },
+    {
+      "name": "tpl_err_014",
+      "value": "Failed to read services: {0}"
+    },
+    {
+      "name": "tpl_err_015",
+      "value": "Failed to load device: {0}"
+    },
+    {
+      "name": "tpl_err_016",
+      "value": "Failed to load timeline: {0}"
+    },
+    {
+      "name": "tpl_err_017",
+      "value": "Failed to load consultations: {0}"
+    },
+    {
+      "name": "tpl_err_018",
+      "value": "Failed to create consultation: {0}"
+    },
+    {
+      "name": "tpl_err_019",
+      "value": "Failed to submit questionnaire: {0}"
+    },
+    {
+      "name": "tpl_err_020",
+      "value": "Tongue image analysis failed: {0}"
+    },
+    {
+      "name": "tpl_err_021",
+      "value": "Analysis failed: {0}"
+    },
+    {
+      "name": "tpl_err_022",
+      "value": "Medication check failed: {0}"
+    },
+    {
+      "name": "tpl_err_023",
+      "value": "Failed to load prevention advice: {0}"
+    },
+    {
+      "name": "tpl_err_024",
+      "value": "Withdrawal failed: {0}"
+    },
+    {
+      "name": "tpl_err_025",
+      "value": "Approval failed: {0}"
+    },
+    {
+      "name": "tpl_err_026",
+      "value": "Failed to delete goal: {0}"
+    },
+    {
+      "name": "tpl_err_027",
+      "value": "Failed to cancel task: {0}"
+    },
+    {
+      "name": "tpl_err_028",
+      "value": "Failed to update task: {0}"
+    },
+    {
+      "name": "tpl_err_029",
+      "value": "Failed to apply update: {0}"
+    },
+    {
+      "name": "tpl_err_030",
+      "value": "Failed to load coach: {0}"
+    },
+    {
+      "name": "tpl_err_031",
+      "value": "Activation failed: {0}"
+    },
+    {
+      "name": "tpl_err_032",
+      "value": "Failed to update goal: {0}"
+    },
+    {
+      "name": "tpl_err_033",
+      "value": "Failed to create goal: {0}"
+    },
+    {
+      "name": "tpl_err_034",
+      "value": "Failed to create task: {0}"
+    },
+    {
+      "name": "tpl_err_035",
+      "value": "Failed to load consultation: {0}"
+    },
+    {
+      "name": "tpl_err_036",
+      "value": "Failed to load consultation detail: {0}"
+    },
+    {
+      "name": "tpl_err_037",
+      "value": "Sending failed: {0}"
+    },
+    {
+      "name": "tpl_err_038",
+      "value": "Failed to submit consultation: {0}"
+    },
+    {
+      "name": "tpl_err_039",
+      "value": "Failed to generate goals from persona: {0}"
+    },
+    {
+      "name": "tpl_err_040",
+      "value": "Failed to load weekly report: {0}"
+    },
+    {
+      "name": "tpl_err_041",
+      "value": "Failed to load goals: {0}"
+    },
+    {
+      "name": "tpl_err_042",
+      "value": "Failed to load history: {0}"
+    },
+    {
+      "name": "tpl_err_043",
+      "value": "Failed to load report: {0}"
+    },
+    {
+      "name": "tpl_err_044",
+      "value": "Parsing failed: {0}"
+    },
+    {
+      "name": "tpl_err_045",
+      "value": "Failed to load family: {0}"
+    },
+    {
+      "name": "tpl_err_046",
+      "value": "Failed to update family: {0}"
+    },
+    {
+      "name": "tpl_err_047",
+      "value": "Failed to create family: {0}"
+    },
+    {
+      "name": "tpl_err_048",
+      "value": "Failed to add member: {0}"
+    },
+    {
+      "name": "tpl_err_049",
+      "value": "Failed to generate invite: {0}"
+    },
+    {
+      "name": "tpl_err_050",
+      "value": "Failed to delete family: {0}"
+    },
+    {
+      "name": "tpl_err_051",
+      "value": "Failed to switch member: {0}"
+    },
+    {
+      "name": "tpl_err_052",
+      "value": "Failed to add checkup: {0}"
+    },
+    {
+      "name": "tpl_err_053",
+      "value": "Failed to load checkups: {0}"
+    },
+    {
+      "name": "tpl_err_054",
+      "value": "Upload failed: {0}"
+    },
+    {
+      "name": "tpl_err_055",
+      "value": "Failed to load documents: {0}"
+    },
+    {
+      "name": "tpl_err_056",
+      "value": "Save failed: {0}"
+    },
+    {
+      "name": "tpl_err_057",
+      "value": "Export failed: {0}"
+    },
+    {
+      "name": "tpl_err_058",
+      "value": "Voice input failed to start: {0}"
+    },
+    {
+      "name": "tpl_err_059",
+      "value": "Copy failed: {0}"
+    },
+    {
+      "name": "tpl_err_060",
+      "value": "Failed to delete message: {0}"
+    },
+    {
+      "name": "tpl_err_061",
+      "value": "Failed to load tongue datasets: {0}"
+    },
+    {
+      "name": "tpl_err_062",
+      "value": "Failed to load samples: {0}"
+    },
+    {
+      "name": "tpl_err_063",
+      "value": "Failed to load pending updates: {0}"
+    },
+    {
+      "name": "tpl_err_064",
+      "value": "Failed to load persona: {0}"
+    },
+    {
+      "name": "tpl_err_065",
+      "value": "Rebuild failed: {0}"
+    },
+    {
+      "name": "tpl_err_066",
+      "value": "Failed to save persona: {0}"
+    },
+    {
+      "name": "tpl_err_067",
+      "value": "Failed to load model list: {0}"
+    },
+    {
+      "name": "tpl_msg_068",
+      "value": "Verification passed{0}"
+    },
+    {
+      "name": "tpl_err_069",
+      "value": "Verification failed{0}"
+    },
+    {
+      "name": "tpl_err_070",
+      "value": "Verification failed: {0}"
+    },
+    {
+      "name": "tpl_err_071",
+      "value": "Failed to save model: {0}"
+    },
+    {
+      "name": "tpl_err_072",
+      "value": "Failed to delete provider: {0}"
+    },
+    {
+      "name": "tpl_err_073",
+      "value": "Failed to delete model: {0}"
+    },
+    {
+      "name": "tpl_err_074",
+      "value": "Failed to add provider: {0}"
+    },
+    {
+      "name": "tpl_err_075",
+      "value": "Failed to select image: {0}"
+    },
+    {
+      "name": "tpl_err_076",
+      "value": "Failed to select file: {0}"
+    },
+    {
+      "name": "tpl_msg_077",
+      "value": "Unable to answer: {0}"
+    },
+    {
+      "name": "tpl_err_078",
+      "value": "Failed to load inquiry history: {0}"
+    },
+    {
+      "name": "tpl_err_079",
+      "value": "Failed to load sessions: {0}"
+    },
+    {
+      "name": "tpl_err_080",
+      "value": "Failed to delete session: {0}"
+    },
+    {
+      "name": "tpl_err_081",
+      "value": "Failed to submit upgrade: {0}"
+    },
+    {
+      "name": "tpl_err_082",
+      "value": "Invite code verification failed: {0}"
+    },
+    {
+      "name": "tpl_msg_083",
+      "value": "Age {0}"
+    },
+    {
+      "name": "tpl_msg_084",
+      "value": "Today {0}"
+    },
+    {
+      "name": "tpl_msg_085",
+      "value": "Yesterday {0}"
+    },
+    {
+      "name": "tpl_msg_086",
+      "value": "Updated {0}"
+    },
+    {
+      "name": "tpl_err_087",
+      "value": "Wearable data unavailable: {0}"
+    },
+    {
+      "name": "tpl_err_088",
+      "value": "Health overview unavailable: {0}"
+    },
+    {
+      "name": "tpl_err_089",
+      "value": "AI comprehensive interpretation unavailable: {0}"
+    },
+    {
+      "name": "tpl_msg_090",
+      "value": "Overall: {0}\n"
+    },
+    {
+      "name": "tpl_msg_091",
+      "value": "Body status: {0}\n"
+    },
+    {
+      "name": "tpl_msg_092",
+      "value": "Current situation: {0}\n"
+    },
+    {
+      "name": "tpl_msg_093",
+      "value": "Advice: {0}\n"
+    },
+    {
+      "name": "tpl_msg_094",
+      "value": "Generated {0}"
+    },
+    {
+      "name": "tpl_msg_095",
+      "value": "Overall health score {0} ({1})."
+    },
+    {
+      "name": "tpl_msg_096",
+      "value": "Last 30 days {0} records · Avg {1} {2}"
+    },
+    {
+      "name": "tpl_msg_097",
+      "value": " · Min {0} · Max {1}"
+    },
+    {
+      "name": "tpl_err_098",
+      "value": "Failed to load metric details: {0}"
+    },
+    {
+      "name": "tpl_msg_099",
+      "value": "Heart rate {0} bpm"
+    },
+    {
+      "name": "tpl_msg_100",
+      "value": "Respiration {0} /min"
+    },
+    {
+      "name": "tpl_msg_101",
+      "value": "Device category hint codes {0}"
+    },
+    {
+      "name": "tpl_msg_102",
+      "value": "Risk index {0}"
+    },
+    {
+      "name": "tpl_msg_103",
+      "value": "(rule fallback) {0}"
+    },
+    {
+      "name": "tpl_err_104",
+      "value": "AI interpretation service unavailable: {0}\nPlease refer to the device analysis; seek medical help if unwell."
+    },
+    {
+      "name": "tpl_msg_105",
+      "value": "Cycle status: {0}\n"
+    },
+    {
+      "name": "tpl_msg_106",
+      "value": "Period length: {0} days\n"
+    },
+    {
+      "name": "tpl_msg_107",
+      "value": "Cycle interval: {0} days\n"
+    },
+    {
+      "name": "tpl_msg_108",
+      "value": "Last period: {0}-{1}-{2}\n"
+    },
+    {
+      "name": "tpl_msg_109",
+      "value": "Updated {0}"
+    },
+    {
+      "name": "tpl_msg_113",
+      "value": "Wearable {0}"
+    },
+    {
+      "name": "w_attention",
+      "value": "Needs attention"
+    },
+    {
+      "name": "m_personal",
+      "value": "Personal member"
+    },
+    {
+      "name": "m_family",
+      "value": "Family member"
+    },
+    {
+      "name": "m_tier_pick",
+      "value": "Choose annual tier"
+    },
+    {
+      "name": "m_price_year",
+      "value": "¥{0} / year"
+    },
+    {
+      "name": "m_price_person",
+      "value": "¥{0} / person / year"
+    },
+    {
+      "name": "m_quota_title",
+      "value": "This year AI quota (used / remaining)"
+    },
+    {
+      "name": "m_quota_line",
+      "value": "Used {0} / Remaining {1} (total {2})"
+    },
+    {
+      "name": "m_quota_note",
+      "value": "Quota resets each calendar year; family plans share one quota pool."
+    },
+    {
+      "name": "m_my_membership",
+      "value": "Membership: ¥{0}/year · AI chat left {1} · Report parsing left {2} · Health analysis left {3}"
+    },
+    {
+      "name": "m_no_quota",
+      "value": "No quota info"
+    },
+    {
+      "name": "m_buy",
+      "value": "Subscribe now"
+    },
+    {
+      "name": "m_renew",
+      "value": "Renew"
+    },
+    {
+      "name": "m_busy",
+      "value": "Processing"
+    },
+    {
+      "name": "m_family_hint",
+      "value": "Family plans are billed by current family member count and share one quota pool; quota scales with members."
+    },
+    {
+      "name": "m_price_only_hint",
+      "value": "Price is shown only after selecting a tier; quota refreshes yearly and unused quota does not roll over."
+    },
+    {
+      "name": "m_feature_ai",
+      "value": "AI chat"
+    },
+    {
+      "name": "m_feature_report",
+      "value": "Report parsing"
+    },
+    {
+      "name": "m_feature_analysis",
+      "value": "Health analysis"
+    },
+    {
+      "name": "c_risk_pending",
+      "value": "Pending"
+    },
+    {
+      "name": "c_risk_low",
+      "value": "Low risk"
+    },
+    {
+      "name": "c_risk_medium",
+      "value": "Medium risk"
+    },
+    {
+      "name": "c_risk_high",
+      "value": "High risk"
+    },
+    {
+      "name": "c_analysis_btn",
+      "value": "View full medical interpretation and care advice"
+    },
+    {
+      "name": "c_analysis_title",
+      "value": "Medical report interpretation"
+    },
+    {
+      "name": "c_overall",
+      "value": "Overall assessment: {0}"
+    },
+    {
+      "name": "c_item_analysis",
+      "value": "Item interpretations"
+    },
+    {
+      "name": "c_item_line",
+      "value": "{0}: {1} {2} · {3}"
+    },
+    {
+      "name": "c_reference",
+      "value": "Reference: {0}"
+    },
+    {
+      "name": "c_item_advice",
+      "value": "Advice: {0}"
+    },
+    {
+      "name": "c_care_section",
+      "value": "Care and follow-up advice"
+    },
+    {
+      "name": "c_notes",
+      "value": "Report also notes: {0}"
+    },
+    {
+      "name": "c_close",
+      "value": "Close"
+    },
+    {
+      "name": "c_no_analysis",
+      "value": "No interpretation yet"
+    },
+    {
+      "name": "g_wait_0700",
+      "value": "Today guidance will update before 07:00 (once per day)"
+    },
+    {
+      "name": "g_already",
+      "value": "Today guidance was already generated; it will update tomorrow morning"
+    },
+    {
+      "name": "g_generating",
+      "value": "Generating today guidance (once per day)…"
+    },
+    {
+      "name": "g_failed_daily",
+      "value": "Failed to generate today guidance; it will retry tomorrow morning"
+    },
+    {
+      "name": "m_quota_exceeded",
+      "value": "This year AI quota is used up. Please upgrade your tier or try next year."
+    },
+    {
+      "name": "m_quota_line_short",
+      "value": "Used {0} / Remaining {1}"
+    },
+    {
+      "name": "m_family_bonus_title",
+      "value": "Family perk: each member gets +30 AI chat turns per year"
+    },
+    {
+      "name": "m_family_bonus_line",
+      "value": "Family tier: {0} AI chat turns per member per year (personal same tier {1} + {2})"
+    },
+    {
+      "name": "m_family_seats_note",
+      "value": "Family quota expands by seats: total quota = per-member quota × number of family members"
+    },
+    {
+      "name": "arc_title",
+      "value": "Health history archive"
+    },
+    {
+      "name": "arc_entry",
+      "value": "Health history archive"
+    },
+    {
+      "name": "arc_subtitle",
+      "value": "Daily / weekly / monthly / yearly score and summary"
+    },
+    {
+      "name": "arc_period_day",
+      "value": "Day"
+    },
+    {
+      "name": "arc_period_week",
+      "value": "Week"
+    },
+    {
+      "name": "arc_period_month",
+      "value": "Month"
+    },
+    {
+      "name": "arc_period_year",
+      "value": "Year"
+    },
+    {
+      "name": "arc_score",
+      "value": "Composite score"
+    },
+    {
+      "name": "arc_score_note",
+      "value": "Score is calculated dynamically from recent records"
+    },
+    {
+      "name": "arc_summary_title",
+      "value": "Period overview"
+    },
+    {
+      "name": "arc_focus_title",
+      "value": "Focus areas"
+    },
+    {
+      "name": "arc_counts_title",
+      "value": "Record counts"
+    },
+    {
+      "name": "arc_metrics_title",
+      "value": "Health metrics"
+    },
+    {
+      "name": "arc_count_events",
+      "value": "Health events: {0}"
+    },
+    {
+      "name": "arc_count_checkups",
+      "value": "Checkup reports: {0}"
+    },
+    {
+      "name": "arc_count_abnormal",
+      "value": "Medium/high-risk reports: {0}"
+    },
+    {
+      "name": "arc_count_documents",
+      "value": "Health documents: {0}"
+    },
+    {
+      "name": "arc_metric_sleep",
+      "value": "Average sleep {0} h"
+    },
+    {
+      "name": "arc_metric_steps",
+      "value": "Steps {0}"
+    },
+    {
+      "name": "arc_metric_hr",
+      "value": "Heart rate {0} bpm"
+    },
+    {
+      "name": "arc_metric_bp",
+      "value": "Blood pressure {0} mmHg"
+    },
+    {
+      "name": "arc_metric_none",
+      "value": "n/a"
+    },
+    {
+      "name": "arc_updated",
+      "value": "Updated {0}"
+    },
+    {
+      "name": "arc_cached",
+      "value": "Cached locally for 10 minutes; auto-refreshes every 10 minutes while this page is open"
+    },
+    {
+      "name": "arc_loading",
+      "value": "Generating health archive…"
+    },
+    {
+      "name": "arc_empty",
+      "value": "Few records in this period. Add sleep, activity and checkup data for a better summary"
+    },
+    {
+      "name": "arc_error",
+      "value": "Failed to load the archive. Please try again later"
+    },
+    {
+      "name": "arc_no_member",
+      "value": "Please complete your health profile first"
+    },
+    {
+      "name": "fa_title",
+      "value": "Family health alerts"
+    },
+    {
+      "name": "fa_entry",
+      "value": "Family health alerts"
+    },
+    {
+      "name": "fa_subtitle",
+      "value": "Health anomaly alerts for all family members, including you"
+    },
+    {
+      "name": "fa_loading",
+      "value": "Loading alerts…"
+    },
+    {
+      "name": "fa_empty",
+      "value": "No family health alerts"
+    },
+    {
+      "name": "fa_error",
+      "value": "Failed to load alerts. Please try again later"
+    },
+    {
+      "name": "fa_no_family",
+      "value": "You have not joined a family yet, so there are no family alerts"
+    },
+    {
+      "name": "fa_severity_high",
+      "value": "High risk"
+    },
+    {
+      "name": "fa_severity_medium",
+      "value": "Medium risk"
+    },
+    {
+      "name": "fa_severity_low",
+      "value": "Low risk"
+    },
+    {
+      "name": "fa_severity_info",
+      "value": "Notice"
+    },
+    {
+      "name": "fa_member",
+      "value": "Member"
+    },
+    {
+      "name": "fa_all_members",
+      "value": "Includes you and all family members"
+    },
+    {
+      "name": "fa_notify_on",
+      "value": "Local notifications are on; new alerts will be pushed instantly"
+    },
+    {
+      "name": "fa_notify_off",
+      "value": "Notifications are off; real-time alerts may be missed"
+    },
+    {
+      "name": "fa_notify_enable",
+      "value": "Enable notifications"
+    },
+    {
+      "name": "fa_new",
+      "value": "New"
+    },
+    {
+      "name": "fa_count",
+      "value": "{0} in total"
+    },
+    {
+      "name": "fa_polling",
+      "value": "Auto-refresh every {0} s in foreground"
+    },
+    {
+      "name": "fa_notify_title",
+      "value": "Family health alert"
+    },
+    {
+      "name": "fa_alert_body",
+      "value": "{0}: {1}"
+    },
+    {
+      "name": "tg_title",
+      "value": "Tongue observation"
+    },
+    {
+      "name": "tg_camera",
+      "value": "Take photo"
+    },
+    {
+      "name": "tg_album",
+      "value": "Choose from album"
+    },
+    {
+      "name": "tg_pick_hint",
+      "value": "Take a front-facing tongue photo in good lighting"
+    },
+    {
+      "name": "tg_analyzing",
+      "value": "Analyzing {0}%"
+    },
+    {
+      "name": "tg_processing",
+      "value": "Processing photo…"
+    },
+    {
+      "name": "tg_result_title",
+      "value": "Analysis result"
+    },
+    {
+      "name": "tg_history_title",
+      "value": "History"
+    },
+    {
+      "name": "tg_history_loading",
+      "value": "Loading history…"
+    },
+    {
+      "name": "tg_history_empty",
+      "value": "No tongue observations yet"
+    },
+    {
+      "name": "tg_history_more",
+      "value": "Load more"
+    },
+    {
+      "name": "tg_history_total",
+      "value": "{0} in total"
+    },
+    {
+      "name": "tg_camera_failed",
+      "value": "Failed to take photo: {0}"
+    },
+    {
+      "name": "tg_pick_failed",
+      "value": "Failed to pick photo: {0}"
+    },
+    {
+      "name": "tg_compress_failed",
+      "value": "Failed to compress photo; using the original image"
+    },
+    {
+      "name": "tg_analyze_failed",
+      "value": "Tongue analysis failed: {0}"
+    },
+    {
+      "name": "tg_empty_result",
+      "value": "The tongue analysis service returned no result"
+    },
+    {
+      "name": "tg_tongue_color",
+      "value": "Tongue color"
+    },
+    {
+      "name": "tg_tongue_shape",
+      "value": "Tongue shape"
+    },
+    {
+      "name": "tg_coating_color",
+      "value": "Coating color"
+    },
+    {
+      "name": "tg_coating_texture",
+      "value": "Coating texture"
+    },
+    {
+      "name": "tg_syndrome",
+      "value": "Syndrome hints"
+    },
+    {
+      "name": "tg_disclaimer",
+      "value": "Tongue observation is for daily care reference only and cannot replace a doctor's diagnosis"
+    },
+    {
+      "name": "m_family_total_line",
+      "value": "Family total quota: {0} turns/year ({1} members × {2} each)"
+    },
+    {
+      "name": "sc_label_high_risk",
+      "value": "High risk, handle first"
+    },
+    {
+      "name": "sc_label_insufficient",
+      "value": "Insufficient data, to be completed"
+    },
+    {
+      "name": "sc_label_partial_day",
+      "value": "Today's data is incomplete"
+    },
+    {
+      "name": "sc_label_attention",
+      "value": "Needs attention"
+    },
+    {
+      "name": "sc_label_excellent",
+      "value": "Excellent"
+    },
+    {
+      "name": "sc_label_good",
+      "value": "Good"
+    },
+    {
+      "name": "sc_label_risk_high",
+      "value": "Higher risk"
+    },
+    {
+      "name": "sc_note",
+      "value": "Score notes"
+    },
+    {
+      "name": "sc_basis",
+      "value": "Basis"
+    },
+    {
+      "name": "sc_risk_cap",
+      "value": "Risk cap"
+    },
+    {
+      "name": "sc_hint",
+      "value": "Note"
+    },
+    {
+      "name": "rp_key_items",
+      "value": "Key risk items"
+    },
+    {
+      "name": "rp_unverified",
+      "value": "To be verified"
+    },
+    {
+      "name": "rp_reference",
+      "value": "Reference range"
+    },
+    {
+      "name": "rp_meaning",
+      "value": "Medical meaning"
+    },
+    {
+      "name": "rp_advice",
+      "value": "Advice"
+    },
+    {
+      "name": "wl_recent_record",
+      "value": "Recent record · {0}"
+    },
+    {
+      "name": "wl_partial_hint",
+      "value": "Some metrics are recent records, not real-time values"
+    },
+    {
+      "name": "fr_creator",
+      "value": "Creator"
+    },
+    {
+      "name": "fr_member",
+      "value": "Family member"
+    },
+    {
+      "name": "tg_group_today",
+      "value": "Today"
+    },
+    {
+      "name": "tg_group_yesterday",
+      "value": "Yesterday"
+    },
+    {
+      "name": "tg_expand_hint",
+      "value": "Tap a record to expand the full analysis."
+    },
+    {
+      "name": "tg_analysis_title",
+      "value": "Analysis"
+    },
+    {
+      "name": "tg_hints_title",
+      "value": "Care hints"
+    },
+    {
+      "name": "tg_suggestions_title",
+      "value": "Care suggestions"
+    },
+    {
+      "name": "tg_record_time",
+      "value": "Recorded at"
+    },
+    {
+      "name": "tg_fields_missing",
+      "value": "This record only saved a summary; full fields are unavailable (saved by an older version)."
+    },
+    {
+      "name": "tg_not_saved",
+      "value": "Not saved this time"
+    },
+    {
+      "name": "tg_retry_analysis",
+      "value": "Retry analysis"
+    },
+    {
+      "name": "tg_not_saved_hint",
+      "value": "Analysis failed and was not saved. Your photo is kept; you can retry."
+    },
+    {
+      "name": "tg_too_large",
+      "value": "Photo is too large. Please choose another (under 6 MB recommended)"
+    },
+    {
+      "name": "an_percent",
+      "value": "Analyzing… {0}%"
+    },
+    {
+      "name": "an_health_status",
+      "value": "Analyzing profile and metrics… {0}%"
+    },
+    {
+      "name": "an_ai_overview",
+      "value": "AI is combining profile, checkups and wearable data… {0}%"
+    },
+    {
+      "name": "an_ecg_ai",
+      "value": "AI is interpreting… {0}%"
+    },
+    {
+      "name": "an_guidance",
+      "value": "Generating today guidance… {0}%"
+    },
+    {
+      "name": "an_records_parsing",
+      "value": "Parsing the report to identify the real checkup date, institution and items… {0}%"
+    },
+    {
+      "name": "an_persona",
+      "value": "AI is building your care profile… {0}%"
+    },
+    {
+      "name": "an_chat_thinking",
+      "value": "AI is thinking… {0}%"
+    },
+    {
+      "name": "c_cohort_compare",
+      "value": "Similar cases comparison"
+    },
+    {
+      "name": "c_cohort_trend",
+      "value": "Trend reference"
+    },
+    {
+      "name": "c_cohort_control",
+      "value": "How to control"
+    },
+    {
+      "name": "c_cohort_note",
+      "value": "Reference note"
+    },
+    {
+      "name": "an_loading",
+      "value": "Loading… {0}%"
+    },
+    {
+      "name": "an_archive",
+      "value": "Building health archive… {0}%"
+    },
+    {
+      "name": "an_thinking_label",
+      "value": "Thinking"
+    },
+    {
+      "name": "lk_empty",
+      "value": "No records yet"
+    },
+    {
+      "name": "upd_found_title",
+      "value": "New version {0} is available"
+    },
+    {
+      "name": "upd_found_body",
+      "value": "HarmonyOS does not allow installing a HAP by tapping it in a browser or file manager. Install it via PC hdc / DevEco Studio, or from HUAWEI AppGallery after release."
+    },
+    {
+      "name": "upd_view_help",
+      "value": "View install guide"
+    },
+    {
+      "name": "upd_later",
+      "value": "Later"
+    },
+    {
+      "name": "upd_entry",
+      "value": "Update / Install help"
+    },
+    {
+      "name": "upd_check",
+      "value": "Check for updates"
+    },
+    {
+      "name": "upd_current",
+      "value": "Current version: {0}"
+    },
+    {
+      "name": "upd_up_to_date",
+      "value": "You are using the latest version"
+    },
+    {
+      "name": "upd_check_failed",
+      "value": "Failed to check for updates. Please check your network and try again"
+    },
+    {
+      "name": "ih_title",
+      "value": "How to install the HarmonyOS app"
+    },
+    {
+      "name": "ih_intro",
+      "value": "The HarmonyOS NEXT app is a .hap file; browsers or file managers cannot install it by tapping. On HarmonyOS 4.x and below, install the Android APK."
+    },
+    {
+      "name": "ih_next_title",
+      "value": "HarmonyOS NEXT / 5.x / 6.x / 7.x (install HAP)"
+    },
+    {
+      "name": "ih_step1",
+      "value": "① Phone: Settings → About phone → tap \"Software version\" 7 times to enable Developer mode"
+    },
+    {
+      "name": "ih_step2",
+      "value": "② Settings → System → Developer options → turn on \"USB debugging\", connect to a PC via USB and allow debugging"
+    },
+    {
+      "name": "ih_step3",
+      "value": "③ Install hdc on the PC (bundled with DevEco Studio) and run the command below"
+    },
+    {
+      "name": "ih_cmd",
+      "value": "hdc install -r lingdong-kangyang-harmonyos-{0}.hap"
+    },
+    {
+      "name": "ih_copy_cmd",
+      "value": "Copy install command"
+    },
+    {
+      "name": "ih_market",
+      "value": "④ Official release: search \"Lingdong Kangyang Cloud\" in HUAWEI AppGallery (after review approval)"
+    },
+    {
+      "name": "ih_old_title",
+      "value": "HarmonyOS 4.x and below / Android (install APK)"
+    },
+    {
+      "name": "ih_old_body",
+      "value": "Please download and install the Android APK; the HAP cannot run on older systems."
+    },
+    {
+      "name": "ih_help_url",
+      "value": "Install guide page: {0}"
+    },
+    {
+      "name": "ih_copy_url",
+      "value": "Copy guide link"
+    },
+    {
+      "name": "ih_note",
+      "value": "Do not root your device or bypass system security policies. Contact support if installation fails."
+    },
+    {
+      "name": "ih_copied",
+      "value": "Copied"
+    },
+    {
+      "name": "upd_dev_tip",
+      "value": "Developers: open the project in DevEco Studio, sign in with a HUAWEI account, check \"Automatically generate signature\" in Project Structure → Signing Configs, then run."
+    },
+    {
+      "name": "dr_entry_title",
+      "value": "Today's report"
+    },
+    {
+      "name": "dr_entry_sub",
+      "value": "What you ate, how much you moved, any discomfort"
+    },
+    {
+      "name": "dr_go",
+      "value": "Report now"
+    },
+    {
+      "name": "dr_voice",
+      "value": "Voice report"
+    },
+    {
+      "name": "dr_continue",
+      "value": "Add more"
+    },
+    {
+      "name": "dr_meals",
+      "value": "Meals"
+    },
+    {
+      "name": "dr_breakfast",
+      "value": "Breakfast"
+    },
+    {
+      "name": "dr_lunch",
+      "value": "Lunch"
+    },
+    {
+      "name": "dr_dinner",
+      "value": "Dinner"
+    },
+    {
+      "name": "dr_snacks",
+      "value": "Snacks"
+    },
+    {
+      "name": "dr_meal_tags",
+      "value": "Light|Balanced|Eating out|Less oil|Skipped"
+    },
+    {
+      "name": "dr_activity",
+      "value": "Activity & wellness exercise"
+    },
+    {
+      "name": "dr_activity_tags",
+      "value": "Walk|Brisk walk|Jog|Tai Chi|Baduanjin|Square dance|Housework|Cycling|Stretch"
+    },
+    {
+      "name": "dr_duration",
+      "value": "Duration (minutes)"
+    },
+    {
+      "name": "dr_symptoms",
+      "value": "How you feel"
+    },
+    {
+      "name": "dr_symptom_tags",
+      "value": "Fatigue|Dizziness|Poor sleep|Joint pain|Bloating|Cough|Palpitations|Low mood|Other"
+    },
+    {
+      "name": "dr_severity",
+      "value": "Severity"
+    },
+    {
+      "name": "dr_severity_tags",
+      "value": "Mild|Moderate|Severe"
+    },
+    {
+      "name": "dr_mood",
+      "value": "Mood"
+    },
+    {
+      "name": "dr_mood_tags",
+      "value": "Good|Okay|Low"
+    },
+    {
+      "name": "dr_sleep_feel",
+      "value": "Sleep feeling"
+    },
+    {
+      "name": "dr_sleep_tags",
+      "value": "Good|Okay|Poor"
+    },
+    {
+      "name": "dr_notes",
+      "value": "Notes"
+    },
+    {
+      "name": "dr_notes_placeholder",
+      "value": "Record your meals, activity or how you feel today…"
+    },
+    {
+      "name": "dr_voice_input",
+      "value": "Voice input"
+    },
+    {
+      "name": "dr_voice_tip",
+      "value": "Tap the mic and speak, or use the keyboard voice key"
+    },
+    {
+      "name": "dr_voice_unavailable",
+      "value": "Voice input is unavailable; please use the keyboard voice key or type"
+    },
+    {
+      "name": "dr_save",
+      "value": "Save today's report"
+    },
+    {
+      "name": "dr_saved",
+      "value": "Today's report saved"
+    },
+    {
+      "name": "dr_save_failed",
+      "value": "Save failed. Draft kept; please retry when online"
+    },
+    {
+      "name": "dr_summary_none",
+      "value": "Not reported yet today"
+    },
+    {
+      "name": "rem_title",
+      "value": "Today's reminders"
+    },
+    {
+      "name": "rem_sedentary",
+      "value": "You have been sitting for {0} minutes. Stand up and move for 2 minutes"
+    },
+    {
+      "name": "rem_moved",
+      "value": "I moved"
+    },
+    {
+      "name": "rem_snooze",
+      "value": "Remind me later"
+    },
+    {
+      "name": "rem_report",
+      "value": "Report"
+    },
+    {
+      "name": "rem_none",
+      "value": "No reminders"
+    },
+    {
+      "name": "rem_load_failed",
+      "value": "Failed to load reminders"
+    },
+    {
+      "name": "rem_background_note",
+      "value": "Reminders work while the app is in the foreground; background limits may prevent notifications after closing the app"
+    },
+    {
+      "name": "rem_more",
+      "value": "Show all"
+    },
+    {
+      "name": "rem_less",
+      "value": "Collapse"
+    },
+    {
+      "name": "dr_chip_meals",
+      "value": "{0} meals"
+    },
+    {
+      "name": "dr_chip_activity",
+      "value": "{0} min activity"
+    },
+    {
+      "name": "dr_chip_nosymptom",
+      "value": "No discomfort"
+    },
+    {
+      "name": "dr_chip_symptom",
+      "value": "{0} discomfort item(s)"
+    },
+    {
+      "name": "lp_brand",
+      "value": "Lingdong Care Cloud"
+    },
+    {
+      "name": "lp_brand_en",
+      "value": "CARE CLOUD"
+    },
+    {
+      "name": "lp_title",
+      "value": "Take your time.\nWhat would you like to talk about today?"
+    },
+    {
+      "name": "lp_sub",
+      "value": "Your companion space for care. Record your body, sleep and mood, and the days you are cared for."
+    },
+    {
+      "name": "lp_role_user",
+      "value": "User"
+    },
+    {
+      "name": "lp_role_coach",
+      "value": "Coach"
+    },
+    {
+      "name": "lp_welcome_back",
+      "value": "WELCOME BACK"
+    },
+    {
+      "name": "lp_card_title",
+      "value": "Back to your care routine"
+    },
+    {
+      "name": "lp_account_hint",
+      "value": "Phone / Email"
+    },
+    {
+      "name": "lp_password_hint",
+      "value": "Password"
+    },
+    {
+      "name": "lp_action",
+      "value": "Enter my care space"
+    },
+    {
+      "name": "lp_first_time",
+      "value": "First time here?"
+    },
+    {
+      "name": "lp_register",
+      "value": "Create an account"
+    },
+    {
+      "name": "lp_connection",
+      "value": "Connection settings"
+    },
+    {
+      "name": "lp_disclaimer",
+      "value": "Your data is used only for daily care conversations.\nNot a substitute for professional advice. Seek help if you feel unwell."
+    },
+    {
+      "name": "lp_language",
+      "value": "Language"
+    },
+    {
+      "name": "lp_server_hint",
+      "value": "Server address"
+    },
+    {
+      "name": "lp_action_loading",
+      "value": "Signing in…"
+    },
+    {
+      "name": "lp_register_coach",
+      "value": "Register as coach"
+    },
+    {
+      "name": "lp_coach_hint",
+      "value": "Coach email"
+    },
+    {
+      "name": "lp_error_account_required",
+      "value": "Enter your phone number or email"
+    },
+    {
+      "name": "lp_error_password_short",
+      "value": "Password must be at least 6 characters"
+    },
+    {
+      "name": "lp_coach_unavailable",
+      "value": "Coach sign-in is not available in the HarmonyOS app yet. Please use the Android app or try again later."
+    },
+    {
+      "name": "hp_avatar_desc",
+      "value": "Profile photo"
+    },
+    {
+      "name": "hp_brand",
+      "value": "Lingdong Care Cloud"
+    },
+    {
+      "name": "hp_wearable_title",
+      "value": "Lingdong wearable device"
+    },
+    {
+      "name": "hp_greeting_morning",
+      "value": "Good morning"
+    },
+    {
+      "name": "hp_greet_sub",
+      "value": "Take it slow today, and take care of yourself first."
+    },
+    {
+      "name": "hp_daily_care",
+      "value": "Daily Wellness"
+    },
+    {
+      "name": "hp_hero_title",
+      "value": "What would you like\\nto care for today?"
+    },
+    {
+      "name": "hp_hero_body",
+      "value": "Sleep, food, mood or any small discomfort — just share one thing and we will take it step by step at a wellness pace."
+    },
+    {
+      "name": "hp_start_inquiry",
+      "value": "Start today\\'s wellness consultation"
+    },
+    {
+      "name": "hp_action_voice",
+      "value": "Voice Consultation"
+    },
+    {
+      "name": "hp_action_records",
+      "value": "Health profile"
+    },
+    {
+      "name": "hp_action_reminder",
+      "value": "Today\\'s Reminders"
+    },
+    {
+      "name": "hp_action_family",
+      "value": "Family"
+    },
+    {
+      "name": "hp_services",
+      "value": "All Services"
+    },
+    {
+      "name": "hp_reminder",
+      "value": "Reminders"
+    },
+    {
+      "name": "hp_me_title",
+      "value": "Me"
+    },
+    {
+      "name": "hp_tag_trial",
+      "value": "7-day consultation trial in progress"
+    },
+    {
+      "name": "hp_edit_profile",
+      "value": "Edit Profile"
+    },
+    {
+      "name": "hp_family_title",
+      "value": "My Household"
+    },
+    {
+      "name": "hp_family_sub",
+      "value": "Family space"
+    },
+    {
+      "name": "hp_section_services",
+      "value": "Wellness Services"
+    },
+    {
+      "name": "hp_membership",
+      "value": "Membership top-up"
+    },
+    {
+      "name": "hp_archive_entry",
+      "value": "My Health Records"
+    },
+    {
+      "name": "hp_consent",
+      "value": "Informed Consent and Safety"
+    },
+    {
+      "name": "hp_devices",
+      "value": "Device and Data Sync"
+    },
+    {
+      "name": "hp_connected",
+      "value": "Connected"
+    },
+    {
+      "name": "hp_section_other",
+      "value": "Other"
+    },
+    {
+      "name": "hp_language",
+      "value": "Language"
+    },
+    {
+      "name": "hp_about",
+      "value": "About Lingdong Health Cloud"
+    },
+    {
+      "name": "hp_logout",
+      "value": "Log Out"
+    },
+    {
+      "name": "hp_footer_profile",
+      "value": "Lingdong Health Cloud · Take it slow, that’s fine too\nContent is for daily wellness reference only, not a substitute for professional judgment."
+    },
+    {
+      "name": "hp_footer_home",
+      "value": "Content is for daily wellness reference only, not a substitute for professional judgment.\nIf you experience urgent discomfort, please contact emergency services or a trusted person nearby immediately."
+    },
+    {
+      "name": "hp_default_name",
+      "value": "Lingdong Health User"
+    },
+    {
+      "name": "hp_phone_unbound",
+      "value": "No phone number linked"
+    },
+    {
+      "name": "hp_avatar_letter",
+      "value": "Ling"
+    },
+    {
+      "name": "hp_home_metrics_hint",
+      "value": "Data will appear automatically after syncing and refreshes every 15 seconds. Wear your band/wearable device to see all wellness metrics."
+    },
+    {
+      "name": "hp_home_battery_label",
+      "value": "Battery {0}%%"
+    },
+    {
+      "name": "hp_home_battery_none",
+      "value": "Battery --"
+    },
+    {
+      "name": "hp_home_waiting_sync",
+      "value": "Waiting to sync"
+    },
+    {
+      "name": "hp_fb_partial_recent_hint",
+      "value": "Some metrics are latest records, not real-time values"
+    },
+    {
+      "name": "hp_dr_home_title",
+      "value": "Today\\'s report"
+    },
+    {
+      "name": "hp_dr_home_subtitle",
+      "value": "What you ate, how much you moved, how you feel"
+    },
+    {
+      "name": "hp_dr_home_go",
+      "value": "Report now"
+    },
+    {
+      "name": "hp_dr_home_continue",
+      "value": "Add more"
+    },
+    {
+      "name": "hp_dr_home_reported",
+      "value": "Reported today"
+    },
+    {
+      "name": "hp_care_user",
+      "value": "Care user"
+    },
+    {
+      "name": "hp_gd_ai_tag",
+      "value": "AI · time-slot guidance"
+    },
+    {
+      "name": "hp_lk_cached_at",
+      "value": "Showing latest record · {0}"
+    },
+    {
+      "name": "hp_care_device_disconnected",
+      "value": "No device connected · Tap to add"
+    },
+    {
+      "name": "hp_wearable_connected_generic",
+      "value": "Wearable device connected"
+    },
+    {
+      "name": "hp_wearable_low_battery",
+      "value": "{0} battery is only {1}%%, please charge soon"
+    },
+    {
+      "name": "hp_wearable_connected_battery",
+      "value": "{0} connected · Battery {1}%%"
+    },
+    {
+      "name": "hp_wearable_connected_battery_unknown",
+      "value": "{0} connected · Battery unknown"
+    },
+    {
+      "name": "hp_wearable_offline_battery",
+      "value": "{0} not nearby · Last connected {1} · Battery unknown"
+    },
+    {
+      "name": "hp_health_ai_detail",
+      "value": "View health score & AI analysis (detailed)"
+    },
+    {
+      "name": "hp_guidance_title",
+      "value": "Today's care guidance"
+    },
+    {
+      "name": "hp_view_full_guidance",
+      "value": "View full guidance"
+    },
+    {
+      "name": "hp_health_data",
+      "value": "Health data"
+    },
+    {
+      "name": "hp_companion_title",
+      "value": "Today's companion"
+    },
+    {
+      "name": "hp_companion_hint",
+      "value": "Tap done in reminders"
+    },
+    {
+      "name": "hp_more_metrics",
+      "value": "More health metrics"
+    },
+    {
+      "name": "hp_more",
+      "value": "More"
+    },
+    {
+      "name": "hp_updated_prefix",
+      "value": "Updated {0}"
+    },
+    {
+      "name": "hp_wearable_caveat",
+      "value": "Wearable data is a photoplethysmography estimate. Blood pressure, SpO2 and HRV are for trend reference only; clinical measurements take priority."
+    },
+    {
+      "name": "hp_morning_voice_on",
+      "value": "Voice on"
+    },
+    {
+      "name": "hp_morning_voice_off",
+      "value": "Voice off"
+    },
+    {
+      "name": "hp_morning_entry",
+      "value": "Daily greeting"
+    },
+    {
+      "name": "hp_referral_title",
+      "value": "Referral rewards"
+    },
+    {
+      "name": "hp_referral_sub",
+      "value": "Share to earn points"
+    },
+    {
+      "name": "hp_membership_sub",
+      "value": "View annual quota after activation"
+    },
+    {
+      "name": "hp_home_date_suffix",
+      "value": " · Daily care"
+    },
+    {
+      "name": "hp_greeting_night",
+      "value": "Late night"
+    },
+    {
+      "name": "hp_greeting_noon",
+      "value": "Good afternoon"
+    },
+    {
+      "name": "hp_greeting_afternoon",
+      "value": "Good afternoon"
+    },
+    {
+      "name": "hp_greeting_evening",
+      "value": "Good evening"
+    },
+    {
+      "name": "hp_companion_morning",
+      "value": "Morning greeting"
+    },
+    {
+      "name": "hp_companion_nap",
+      "value": "Nap"
+    },
+    {
+      "name": "hp_companion_dinner",
+      "value": "Dinner"
+    },
+    {
+      "name": "hp_companion_sleep",
+      "value": "Sleep"
+    },
+    {
+      "name": "hp_companion_done",
+      "value": "Recorded"
+    },
+    {
+      "name": "hp_companion_todo",
+      "value": "To record"
+    },
+    {
+      "name": "hp_companion_greeted",
+      "value": "Greeted"
+    },
+    {
+      "name": "hp_companion_pending_greet",
+      "value": "To greet"
+    },
+    {
+      "name": "hp_chat_title",
+      "value": "Health Consultation"
+    },
+    {
+      "name": "hp_chat_sub",
+      "value": "Start a wellness consultation with your profile."
+    },
+    {
+      "name": "hp_chat_welcome",
+      "value": "Hello, {0}.\nHow are your body and mood today? Describe at your own pace, or write down what you would like to know."
+    },
+    {
+      "name": "hp_chat_hint",
+      "value": "Share how you feel now, or ask one question…"
+    },
+    {
+      "name": "hp_chat_quick_daily",
+      "value": "How is my body doing today?"
+    },
+    {
+      "name": "hp_chat_quick_sleep",
+      "value": "I\\'ve been sleeping poorly lately"
+    },
+    {
+      "name": "hp_chat_quick_throat",
+      "value": "My throat feels a little uncomfortable"
+    },
+    {
+      "name": "hp_chat_quick_today",
+      "value": "What should I do today?"
+    },
+    {
+      "name": "hp_chat_history",
+      "value": "Consultation History"
+    },
+    {
+      "name": "hp_chat_archive",
+      "value": "Records"
+    },
+    {
+      "name": "hp_chat_attach",
+      "value": "Attachments"
+    },
+    {
+      "name": "hp_chat_voice",
+      "value": "Voice"
+    },
+    {
+      "name": "hp_chat_send",
+      "value": "Send"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_title",
+      "value": "Voice unavailable"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_msg",
+      "value": "No speech recognition service is available on this device. You can install or enable one in system settings, or switch to text input."
+    },
+    {
+      "name": "hp_chat_use_text",
+      "value": "Use text instead"
+    },
+    {
+      "name": "hp_chat_voice_error",
+      "value": "Speech recognition failed. You can switch to text input."
+    },
+    {
+      "name": "hp_chat_default_title",
+      "value": "Care consultation"
+    },
+    {
+      "name": "hp_care_title",
+      "value": "Health profile"
+    },
+    {
+      "name": "hp_care_edit",
+      "value": "Edit profile"
+    },
+    {
+      "name": "hp_care_name",
+      "value": "My wellness profile"
+    },
+    {
+      "name": "hp_care_meta",
+      "value": "Self · Age unknown · Constitution not assessed"
+    },
+    {
+      "name": "hp_care_overview_title",
+      "value": "Health Overview"
+    },
+    {
+      "name": "hp_care_overview_loading",
+      "value": "Generating overview from profiles, checkups, documents, and daily records…"
+    },
+    {
+      "name": "hp_care_overview_voice",
+      "value": "Voice Summary"
+    },
+    {
+      "name": "hp_care_overview_refresh",
+      "value": "Refresh Analysis"
+    },
+    {
+      "name": "hp_care_tab_archive",
+      "value": "Records"
+    },
+    {
+      "name": "hp_care_tab_checkup",
+      "value": "Checkup"
+    },
+    {
+      "name": "hp_care_tab_family",
+      "value": "Family"
+    },
+    {
+      "name": "hp_care_tab_device",
+      "value": "Devices"
+    },
+    {
+      "name": "hp_care_bp",
+      "value": "Blood pressure"
+    },
+    {
+      "name": "hp_care_sleep",
+      "value": "Sleep"
+    },
+    {
+      "name": "hp_care_steps",
+      "value": "Steps"
+    },
+    {
+      "name": "hp_care_recent_checkup",
+      "value": "Recent checkup"
+    },
+    {
+      "name": "hp_care_add",
+      "value": "+ Add"
+    },
+    {
+      "name": "hp_care_upload_doc",
+      "value": "Upload health document"
+    },
+    {
+      "name": "hp_care_no_checkup",
+      "value": "No checkup records yet"
+    },
+    {
+      "name": "hp_care_checkup_hint",
+      "value": "Automatically archived after uploading checkup report"
+    },
+    {
+      "name": "hp_care_pending",
+      "value": "To be added"
+    },
+    {
+      "name": "hp_care_family",
+      "value": "Family space"
+    },
+    {
+      "name": "hp_care_family_sub",
+      "value": "Family of 5 · 2 joined"
+    },
+    {
+      "name": "hp_care_manage_family",
+      "value": "Manage Family Profiles"
+    },
+    {
+      "name": "hp_care_device",
+      "value": "Wellness Band"
+    },
+    {
+      "name": "hp_care_device_none",
+      "value": "No device connected · Tap to add"
+    },
+    {
+      "name": "hp_care_manage",
+      "value": "Manage"
+    },
+    {
+      "name": "hp_care_wearable_updated",
+      "value": "Wearable data · waiting to sync"
+    },
+    {
+      "name": "hp_care_more",
+      "value": "More archive features"
+    },
+    {
+      "name": "hp_care_family_placeholder",
+      "value": "My family"
+    },
+    {
+      "name": "hp_care_eyebrow",
+      "value": "MY CARE ARCHIVE"
+    },
+    {
+      "name": "hp_tk_title",
+      "value": "TOKEN top-up"
+    },
+    {
+      "name": "hp_tk_balance",
+      "value": "TOKEN balance"
+    },
+    {
+      "name": "hp_tk_balance_line",
+      "value": "Current balance: {0} points"
+    },
+    {
+      "name": "hp_tk_total_bought",
+      "value": "Purchased {0} points"
+    },
+    {
+      "name": "hp_tk_total_used",
+      "value": "Used {0} points"
+    },
+    {
+      "name": "hp_tk_expiring",
+      "value": "{0} points expire on {1}"
+    },
+    {
+      "name": "hp_tk_products",
+      "value": "Buy TOKEN"
+    },
+    {
+      "name": "hp_tk_tokens",
+      "value": "{0} points"
+    },
+    {
+      "name": "hp_tk_valid_single",
+      "value": "{0} days valid · ¥{1}/point"
+    },
+    {
+      "name": "hp_tk_fold",
+      "value": "≈ {0} chats · {1} report parses · {2} health analyses"
+    },
+    {
+      "name": "hp_tk_buy",
+      "value": "Buy now"
+    },
+    {
+      "name": "hp_tk_buying",
+      "value": "Buying…"
+    },
+    {
+      "name": "hp_tk_daily_limit",
+      "value": "Daily limit {0} points"
+    },
+    {
+      "name": "hp_tk_usage",
+      "value": "Usage & purchase history"
+    },
+    {
+      "name": "hp_tk_orders",
+      "value": "Order history"
+    },
+    {
+      "name": "hp_tk_empty",
+      "value": "No records yet"
+    },
+    {
+      "name": "hp_tk_mock_note",
+      "value": "Development mock payment only; no real charge is made."
+    },
+    {
+      "name": "hp_tk_refund",
+      "value": "Unpaid orders can be cancelled; paid refunds are based on unused points; consumed points are non-refundable."
+    },
+    {
+      "name": "hp_tk_req_title",
+      "value": "Quota used up"
+    },
+    {
+      "name": "hp_tk_req_body",
+      "value": "Your quota is used up. Buy a TOKEN pack to continue. Points apply to AI chat, report parsing and health analysis only."
+    },
+    {
+      "name": "hp_tk_buy_retry",
+      "value": "Buy and continue"
+    },
+    {
+      "name": "hp_tk_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "hp_tk_plan_title",
+      "value": "Current membership plan"
+    },
+    {
+      "name": "hp_tk_plan_line",
+      "value": "Used {0} / limit {1}"
+    },
+    {
+      "name": "hp_tk_feature_chat",
+      "value": "AI health chat"
+    },
+    {
+      "name": "hp_tk_feature_analysis",
+      "value": "Health analysis"
+    },
+    {
+      "name": "hp_tk_feature_report",
+      "value": "Report parsing"
+    },
+    {
+      "name": "hp_tk_retry_hint",
+      "value": "Purchased. Retrying your request…"
+    },
+    {
+      "name": "hp_tk_ledger_purchase",
+      "value": "TOKEN purchase"
+    },
+    {
+      "name": "hp_tk_ledger_consume",
+      "value": "Consumption"
+    },
+    {
+      "name": "hp_tk_entry_link",
+      "value": "Out of quota? Buy a TOKEN pack"
+    },
+    {
+      "name": "hp_tk_bought",
+      "value": "Purchase successful; balance updated"
+    },
+    {
+      "name": "m_plan_quota_title",
+      "value": "Annual quota in this plan"
+    },
+    {
+      "name": "m_plan_quota_line",
+      "value": "{0} times/year"
+    },
+    {
+      "name": "hp_tk_quota_title",
+      "value": "Annual plan quota (used / remaining)"
+    },
+    {
+      "name": "hp_tk_feature_line",
+      "value": "{0}: used {1} / remaining {2}"
+    },
+    {
+      "name": "hp_tk_daily_used",
+      "value": "Used today {0} points"
+    },
+    {
+      "name": "hp_tk_pack_validity",
+      "value": "Valid {0} days · about ¥{1} per point"
+    },
+    {
+      "name": "hp_benefits_title",
+      "value": "Current benefits"
+    },
+    {
+      "name": "hp_benefit_days",
+      "value": "Days left"
+    },
+    {
+      "name": "hp_benefit_expiry",
+      "value": "Valid until"
+    },
+    {
+      "name": "hp_benefit_seats",
+      "value": "Family seats"
+    },
+    {
+      "name": "hp_benefit_quota",
+      "value": "Annual quota (used / left / total)"
+    },
+    {
+      "name": "hp_benefit_no_quota",
+      "value": "View annual quota after activation"
+    },
+    {
+      "name": "hp_benefit_trial",
+      "value": "In trial"
+    },
+    {
+      "name": "hp_plan_quota_line",
+      "value": "AI chat {0}/yr · Report parsing {1} · Health analysis {2}"
+    },
+    {
+      "name": "hp_plan_family_bonus",
+      "value": "Family +{0} AI chats per seat"
+    },
+    {
+      "name": "hp_voice_page_title",
+      "value": "Voice inquiry"
+    },
+    {
+      "name": "hp_voice_tap",
+      "value": "Tap the mic and say your question"
+    },
+    {
+      "name": "hp_voice_listening",
+      "value": "Listening…"
+    },
+    {
+      "name": "hp_voice_text",
+      "value": "Ask in text"
+    },
+    {
+      "name": "hp_voice_send",
+      "value": "Send"
+    },
+    {
+      "name": "hp_alert_title",
+      "value": "Health alerts"
+    },
+    {
+      "name": "hp_alert_empty",
+      "value": "No alerts; all steady"
+    },
+    {
+      "name": "hp_alert_ack",
+      "value": "Got it"
+    },
+    {
+      "name": "hp_caps_title",
+      "value": "Device capabilities"
+    },
+    {
+      "name": "hp_caps_conn",
+      "value": "Connection"
+    },
+    {
+      "name": "hp_caps_supp",
+      "value": "Supported"
+    },
+    {
+      "name": "hp_caps_unsupp",
+      "value": "Not supported"
+    },
+    {
+      "name": "hp_caps_hint",
+      "value": "Capabilities come from the paired wearable; for wellness reference only."
+    },
+    {
+      "name": "hp_cap_hr",
+      "value": "Heart rate"
+    },
+    {
+      "name": "hp_cap_spo2",
+      "value": "SpO2"
+    },
+    {
+      "name": "hp_cap_sleep_steps",
+      "value": "Sleep / steps"
+    },
+    {
+      "name": "hp_cap_ecg",
+      "value": "ECG"
+    },
+    {
+      "name": "hp_cap_women",
+      "value": "Women's health"
+    },
+    {
+      "name": "hp_cap_temp",
+      "value": "Body temperature"
+    },
+    {
+      "name": "hp_elder_title",
+      "value": "Elderly mode"
+    },
+    {
+      "name": "hp_elder_on",
+      "value": "Elderly mode on"
+    },
+    {
+      "name": "hp_elder_off",
+      "value": "Elderly mode off"
+    },
+    {
+      "name": "hp_elder_today",
+      "value": "Today"
+    },
+    {
+      "name": "hp_elder_body",
+      "value": "Take it slow; take care of yourself"
+    },
+    {
+      "name": "hp_voice_hold",
+      "value": "Hold to talk"
+    },
+    {
+      "name": "hp_voice_release",
+      "value": "Release to finish"
+    },
+    {
+      "name": "hp_voice_parsing",
+      "value": "Parsing…"
+    },
+    {
+      "name": "hp_voice_archive_ok",
+      "value": "Record saved and archived. Rest assured."
+    },
+    {
+      "name": "hp_voice_undo",
+      "value": "Undo"
+    },
+    {
+      "name": "hp_voice_modify",
+      "value": "Modify"
+    },
+    {
+      "name": "hp_voice_time",
+      "value": "Time"
+    },
+    {
+      "name": "hp_voice_meal",
+      "value": "Meal"
+    },
+    {
+      "name": "hp_voice_items",
+      "value": "Items"
+    },
+    {
+      "name": "hp_voice_symptoms",
+      "value": "Symptoms"
+    },
+    {
+      "name": "hp_voice_not_ready",
+      "value": "Voice command service not ready; send to chat instead"
+    },
+    {
+      "name": "hp_voice_mock_title",
+      "value": "Demo record (not saved)"
+    },
+    {
+      "name": "hp_voice_mock_note",
+      "value": "Demo mode: not written to your archive; sample only."
+    },
+    {
+      "name": "hp_voice_undo_mock",
+      "value": "Demo record cannot be undone"
+    },
+    {
+      "name": "hp_voice_failed",
+      "value": "Voice processing failed; please retry"
+    },
+    {
+      "name": "hp_reg_submit",
+      "value": "Register and sign in"
+    },
+    {
+      "name": "hp_reg_submitting",
+      "value": "Registering…"
+    },
+    {
+      "name": "hp_onb_submit",
+      "value": "Finish and go to Home"
+    },
+    {
+      "name": "hp_onb_submitting",
+      "value": "Saving…"
+    },
+    {
+      "name": "hp_consent_title",
+      "value": "Consent & privacy"
+    },
+    {
+      "name": "hp_consent_status",
+      "value": "Current status"
+    },
+    {
+      "name": "hp_consent_version",
+      "value": "Consent version"
+    },
+    {
+      "name": "hp_consent_history",
+      "value": "Consent history"
+    },
+    {
+      "name": "hp_consent_history_pending",
+      "value": "History will show real records once the API is ready"
+    },
+    {
+      "name": "hp_consent_active",
+      "value": "Accepted"
+    },
+    {
+      "name": "hp_consent_revoked",
+      "value": "Revoked"
+    },
+    {
+      "name": "hp_consent_accept",
+      "value": "Accept"
+    },
+    {
+      "name": "hp_consent_revoke",
+      "value": "Revoke"
+    },
+    {
+      "name": "hp_avatar_title",
+      "value": "Avatar & crop"
+    },
+    {
+      "name": "hp_avatar_pick",
+      "value": "Choose photo"
+    },
+    {
+      "name": "hp_avatar_empty",
+      "value": "No photo selected yet"
+    },
+    {
+      "name": "hp_avatar_rotate",
+      "value": "Rotate 90°"
+    },
+    {
+      "name": "hp_avatar_zoom_in",
+      "value": "Zoom in"
+    },
+    {
+      "name": "hp_avatar_zoom_out",
+      "value": "Zoom out"
+    },
+    {
+      "name": "hp_avatar_save",
+      "value": "Save"
+    },
+    {
+      "name": "hp_avatar_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "hp_avatar_pending",
+      "value": "Avatar upload API is pending; saving is disabled for now"
+    },
+    {
+      "name": "hp_clinical_tools_title",
+      "value": "Clinical tools"
+    },
+    {
+      "name": "hp_servicehub_title",
+      "value": "All services"
+    },
+    {
+      "name": "hp_escalation_title",
+      "value": "Escalations"
+    },
+    {
+      "name": "hp_coach_reg_title",
+      "value": "Coach registration"
+    },
+    {
+      "name": "hp_pending_online",
+      "value": "Integration in progress; list is empty until the API is ready"
+    },
+    {
+      "name": "hp_consent_versions",
+      "value": "Consent versions"
+    },
+    {
+      "name": "hp_consent_empty_history",
+      "value": "No consent records yet"
+    },
+    {
+      "name": "hp_consent_effective",
+      "value": "Effective"
+    },
+    {
+      "name": "hp_consent_revoked_at",
+      "value": "Revoked at"
+    },
+    {
+      "name": "hp_consent_recorded_at",
+      "value": "Recorded at"
+    },
+    {
+      "name": "hp_uc_title",
+      "value": "Coach workspace"
+    },
+    {
+      "name": "hp_uc_welcome",
+      "value": "Welcome back"
+    },
+    {
+      "name": "hp_uc_sub",
+      "value": "Coach · here for every need"
+    },
+    {
+      "name": "hp_uc_work",
+      "value": "My work"
+    },
+    {
+      "name": "hp_uc_consult",
+      "value": "Consultations"
+    },
+    {
+      "name": "hp_uc_escalation",
+      "value": "Escalations"
+    },
+    {
+      "name": "hp_uc_profile",
+      "value": "Coach profile"
+    },
+    {
+      "name": "hp_uc_logout",
+      "value": "Sign out of coach account"
+    },
+    {
+      "name": "hp_uc_save",
+      "value": "Save profile"
+    },
+    {
+      "name": "hp_uc_submit",
+      "value": "Submit for verification"
+    },
+    {
+      "name": "hp_uc_empty",
+      "value": "No data yet (real list after integration)"
+    },
+    {
+      "name": "hp_uu_title",
+      "value": "Care services"
+    },
+    {
+      "name": "hp_uu_dashboard",
+      "value": "CARE SERVICES"
+    },
+    {
+      "name": "hp_avatar_saved",
+      "value": "Avatar updated"
+    },
+    {
+      "name": "hp_avatar_failed",
+      "value": "Avatar upload failed"
+    },
+    {
+      "name": "hp_avatar_note",
+      "value": "Rotation and zoom are applied to the saved avatar (center crop)"
+    },
+    {
+      "name": "hp_prof_name",
+      "value": "Display name"
+    },
+    {
+      "name": "hp_prof_title",
+      "value": "Title"
+    },
+    {
+      "name": "hp_prof_specialties",
+      "value": "Specialties (comma separated)"
+    },
+    {
+      "name": "hp_prof_intro",
+      "value": "Introduction"
+    },
+    {
+      "name": "hp_prof_price",
+      "value": "Price (CNY)"
+    },
+    {
+      "name": "hp_prof_status",
+      "value": "Verification status"
+    },
+    {
+      "name": "hp_esc_note",
+      "value": "Note"
+    },
+    {
+      "name": "hp_esc_add_note",
+      "value": "Add note"
+    },
+    {
+      "name": "hp_esc_close",
+      "value": "Close ticket"
+    },
+    {
+      "name": "hp_esc_level",
+      "value": "Level"
+    },
+    {
+      "name": "hp_esc_status",
+      "value": "Status"
+    },
+    {
+      "name": "hp_esc_empty",
+      "value": "No tickets yet"
+    },
+    {
+      "name": "hp_prof_saved",
+      "value": "Profile saved"
+    },
+    {
+      "name": "hp_prof_submitted",
+      "value": "Submitted for verification"
+    },
+    {
+      "name": "hp_chart_1d",
+      "value": "Today"
+    },
+    {
+      "name": "hp_metric_stats_title",
+      "value": "Statistics"
+    },
+    {
+      "name": "hp_metric_advice_title",
+      "value": "Insights & advice"
+    },
+    {
+      "name": "hp_metric_advice_empty",
+      "value": "No in-depth analysis yet (shown once the analysis API is ready)"
+    },
+    {
+      "name": "pf_all",
+      "value": "All"
+    },
+    {
+      "name": "pf_retry",
+      "value": "Retry"
+    },
+    {
+      "name": "pf_merged",
+      "value": "Merged {0} similar records"
+    },
+    {
+      "name": "pf_empty_filter",
+      "value": "No records under this filter"
+    },
+    {
+      "name": "arc_version",
+      "value": "Archive version {0}"
+    },
+    {
+      "name": "sc_title",
+      "value": "Share health progress"
+    },
+    {
+      "name": "sc_entry_sub",
+      "value": "Create daily/weekly progress cards to share with family"
+    },
+    {
+      "name": "sc_brand_note",
+      "value": "Lingdong Care Cloud · Daily care"
+    },
+    {
+      "name": "sc_daily",
+      "value": "Daily card"
+    },
+    {
+      "name": "sc_weekly",
+      "value": "Weekly card"
+    },
+    {
+      "name": "sc_today_title",
+      "value": "Today's health progress"
+    },
+    {
+      "name": "sc_week_title",
+      "value": "This week's progress"
+    },
+    {
+      "name": "sc_invite",
+      "value": "Invite code: {0}"
+    },
+    {
+      "name": "sc_disclaimer",
+      "value": "For daily wellness reference only; not a diagnosis or prescription."
+    },
+    {
+      "name": "sc_privacy_name",
+      "value": "Hide name"
+    },
+    {
+      "name": "sc_privacy_metrics",
+      "value": "Hide metrics"
+    },
+    {
+      "name": "sc_save_action",
+      "value": "Save image"
+    },
+    {
+      "name": "sc_share_action",
+      "value": "Share"
+    },
+    {
+      "name": "sc_saved",
+      "value": "Image saved"
+    },
+    {
+      "name": "sc_save_fail",
+      "value": "Failed to save image"
+    },
+    {
+      "name": "sc_share_fail",
+      "value": "Share failed"
+    },
+    {
+      "name": "hp_my_care_title",
+      "value": "My Care"
+    },
+    {
+      "name": "hp_my_care_sub",
+      "value": "AI caregiver · today's actions and plan"
+    },
+    {
+      "name": "care_title",
+      "value": "Wellness Care"
+    },
+    {
+      "name": "care_week",
+      "value": "Weekly Summary"
+    },
+    {
+      "name": "care_checkin",
+      "value": "Check In"
+    },
+    {
+      "name": "care_checkin_hint",
+      "value": "Tap once and your family will get the message—no need to call."
+    },
+    {
+      "name": "care_wake",
+      "value": "I'm up"
+    },
+    {
+      "name": "care_leave",
+      "value": "I'm heading out"
+    },
+    {
+      "name": "care_return",
+      "value": "I'm back"
+    },
+    {
+      "name": "care_safe",
+      "value": "Check In"
+    },
+    {
+      "name": "care_messages",
+      "value": "Family message"
+    },
+    {
+      "name": "care_no_messages",
+      "value": "No messages yet, say something to your family first."
+    },
+    {
+      "name": "care_festivals",
+      "value": "Holidays and Birthdays"
+    },
+    {
+      "name": "care_none_upcoming",
+      "value": "No holidays or birthdays within 45 days."
+    },
+    {
+      "name": "care_sos",
+      "value": "Emergency Help"
+    },
+    {
+      "name": "care_sos_hint",
+      "value": "Notify family and share your current location; it will not automatically call 120."
+    },
+    {
+      "name": "care_sos_confirm",
+      "value": "Confirm notifying family? They will receive an emergency alert. It will not automatically call 120."
+    },
+    {
+      "name": "care_dialect",
+      "value": "Voice and dialect"
+    },
+    {
+      "name": "care_dialect_hint",
+      "value": "After selection, responses will use the corresponding tone."
+    },
+    {
+      "name": "care_privacy",
+      "value": "Privacy & Permissions"
+    },
+    {
+      "name": "care_privacy_hint",
+      "value": "Manage microphone and photo permissions in system settings."
+    },
+    {
+      "name": "care_location",
+      "value": "Location when out"
+    },
+    {
+      "name": "care_on",
+      "value": "Enabled"
+    },
+    {
+      "name": "care_off",
+      "value": "Closed"
+    },
+    {
+      "name": "care_withdraw",
+      "value": "Withdraw"
+    },
+    {
+      "name": "care_regrant",
+      "value": "Reopen"
+    },
+    {
+      "name": "care_burnout",
+      "value": "Caregiver Burnout Self-Assessment"
+    },
+    {
+      "name": "care_burnout_hint",
+      "value": "6 questions to see how tired you are (not a diagnosis)."
+    },
+    {
+      "name": "care_submit",
+      "value": "Submit"
+    },
+    {
+      "name": "care_referral",
+      "value": "Medical referral form"
+    },
+    {
+      "name": "care_first_check",
+      "value": "Today's first check"
+    },
+    {
+      "name": "care_first_check_hint",
+      "value": "Take a front photo first, then a tongue photo; analysis is for daily wellness reference only, not diagnosis."
+    },
+    {
+      "name": "care_take_face",
+      "value": "Take front photo"
+    },
+    {
+      "name": "care_take_tongue",
+      "value": "Take tongue photo"
+    },
+    {
+      "name": "care_submit_analysis",
+      "value": "Submit analysis"
+    },
+    {
+      "name": "care_history",
+      "value": "First historical check"
+    },
+    {
+      "name": "care_saved",
+      "value": "Saved"
+    },
+    {
+      "name": "care_save_failed",
+      "value": "Save failed, please try again later"
+    },
+    {
+      "name": "care_notify",
+      "value": "Notify family"
+    },
+    {
+      "name": "care_dialect_mandarin",
+      "value": "Mandarin"
+    },
+    {
+      "name": "care_dialect_yue",
+      "value": "Cantonese"
+    },
+    {
+      "name": "care_dialect_sichuan",
+      "value": "Sichuanese"
+    },
+    {
+      "name": "care_analyzing",
+      "value": "Analyzing…"
+    }
+  ]
+}

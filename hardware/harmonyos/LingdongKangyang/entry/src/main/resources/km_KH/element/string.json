@@ -1,0 +1,5564 @@
+{
+  "string": [
+    {
+      "name": "nav_home",
+      "value": "ថ្ងៃនេះ"
+    },
+    {
+      "name": "nav_chat",
+      "value": "ជជែក"
+    },
+    {
+      "name": "nav_records",
+      "value": "កំណត់ត្រា"
+    },
+    {
+      "name": "nav_me",
+      "value": "ខ្ញុំ"
+    },
+    {
+      "name": "settings_title",
+      "value": "ការកំណត់"
+    },
+    {
+      "name": "language_label",
+      "value": "ភាសា"
+    },
+    {
+      "name": "settings_account",
+      "value": "គណនី និងឧបករណ៍"
+    },
+    {
+      "name": "settings_privacy",
+      "value": "ឯកជនភាព និងសុវត្ថិភាព"
+    },
+    {
+      "name": "settings_about",
+      "value": "អំពី និងឯកជនភាព"
+    },
+    {
+      "name": "logout",
+      "value": "ចាកចេញ"
+    },
+    {
+      "name": "health_records",
+      "value": "កំណត់ត្រាសុខភាព"
+    },
+    {
+      "name": "profile_completeness",
+      "value": "ភាពពេញលេញនៃប្រវត្តិរូប"
+    },
+    {
+      "name": "recent_checkups",
+      "value": "ការពិនិត្យថ្មីៗ"
+    },
+    {
+      "name": "family_space",
+      "value": "កន្លែងគ្រួសារ"
+    },
+    {
+      "name": "devices_data",
+      "value": "ឧបករណ៍ និងទិន្នន័យ"
+    },
+    {
+      "name": "health_tools",
+      "value": "ឧបករណ៍សុខភាព"
+    },
+    {
+      "name": "view_records",
+      "value": "មើលកំណត់ត្រា"
+    },
+    {
+      "name": "coach",
+      "value": "គ្រូបង្វឹក"
+    },
+    {
+      "name": "my_consultations",
+      "value": "ការពិគ្រោះរបស់ខ្ញុំ"
+    },
+    {
+      "name": "no_coach",
+      "value": "មិនទាន់មានគ្រូបង្វឹកនៅឡើយទេ"
+    },
+    {
+      "name": "me_title",
+      "value": "Me"
+    },
+    {
+      "name": "harmony_edition",
+      "value": "Lingdong Care Cloud · HarmonyOS native"
+    },
+    {
+      "name": "membership_center",
+      "value": "Membership"
+    },
+    {
+      "name": "models",
+      "value": "Models"
+    },
+    {
+      "name": "disclaimer",
+      "value": "This app is for daily care records and consultation reference only; it does not replace professional medical judgment."
+    },
+    {
+      "name": "opening_space",
+      "value": "Opening care space…"
+    },
+    {
+      "name": "hui_396c4b7ade31",
+      "value": "Lingdong Wellness Cloud"
+    },
+    {
+      "name": "hui_87e041809d75",
+      "value": "No rush, what would you like to talk about today?"
+    },
+    {
+      "name": "hui_8d358c910482",
+      "value": "Your wellness companion space. Track your body, sleep, and mood, and record every day you're cared for."
+    },
+    {
+      "name": "hui_c66d12e54f57",
+      "value": "First time here? Register a new account."
+    },
+    {
+      "name": "hui_2825e7a293c7",
+      "value": "By logging in, you agree that health records are used only for daily wellness reference."
+    },
+    {
+      "name": "hui_c9f3520d54a1",
+      "value": "Take it slow today, and take care of yourself first."
+    },
+    {
+      "name": "hui_a6d080b7501f",
+      "value": "What would you like to know today?"
+    },
+    {
+      "name": "hui_9664aaf61bc4",
+      "value": "Clearly describe the one thing that matters most to you right now, and we'll take it from there step by step."
+    },
+    {
+      "name": "hui_cef5eb3a227f",
+      "value": "Start Wellness Consultation"
+    },
+    {
+      "name": "hui_d2a51079092f",
+      "value": "Health tools"
+    },
+    {
+      "name": "hui_eab1a5686a7f",
+      "value": "Profile complete, keep it up."
+    },
+    {
+      "name": "hui_b571eca2de21",
+      "value": "All ›"
+    },
+    {
+      "name": "hui_3c219c6065a3",
+      "value": "No health check records yet. Upload a report and it will be automatically parsed and archived."
+    },
+    {
+      "name": "hui_e8b80b5f0998",
+      "value": "Manage ›"
+    },
+    {
+      "name": "hui_851b69dafd55",
+      "value": "ការតភ្ជាប់ Bluetooth ស្តង់ដារ ›"
+    },
+    {
+      "name": "hui_c3b56768ac20",
+      "value": "ការពិគ្រោះសុខភាព"
+    },
+    {
+      "name": "hui_98fd0cbd9c31",
+      "value": "ម៉ូដែល"
+    },
+    {
+      "name": "hui_28ff5ffe95bb",
+      "value": "សុខភាព"
+    },
+    {
+      "name": "hui_c1ee9f019045",
+      "value": "សមាជិក"
+    },
+    {
+      "name": "hui_be78b2058534",
+      "value": "ប្រវត្តិ"
+    },
+    {
+      "name": "hui_2e8e70958c4a",
+      "value": "ធ្វើឱ្យប្រសើរឡើង"
+    },
+    {
+      "name": "hui_6c14bd7f6f9e",
+      "value": "បិទ"
+    },
+    {
+      "name": "hui_8adb086c297e",
+      "value": "ការសាកសួរថ្មី"
+    },
+    {
+      "name": "hui_659beec76707",
+      "value": "មិនទាន់មានការសាកសួរពីមុនទេ"
+    },
+    {
+      "name": "hui_65fc81e16119",
+      "value": "បើក"
+    },
+    {
+      "name": "hui_3755f56f2f83",
+      "value": "លុប"
+    },
+    {
+      "name": "hui_df3f35d450f2",
+      "value": "ការយល់ព្រមដោយដឹងព័ត៌មានសម្រាប់ការពិគ្រោះសុខភាព"
+    },
+    {
+      "name": "hui_7243f790257e",
+      "value": "ការពិគ្រោះនេះនឹងផ្តល់ឯកសារយោងសុខភាពដោយផ្អែកលើកំណត់ត្រាសុខភាពរបស់អ្នក ហើយមិនជំនួសការធ្វើរោគវិនិច្ឆ័យរបស់វេជ្ជបណ្ឌិតឡើយ។ សូមបញ្ជាក់ថាអ្នកបានអាន និងយល់ព្រម។"
+    },
+    {
+      "name": "hui_4edd1d00875d",
+      "value": "ចម្លង"
+    },
+    {
+      "name": "hui_2e19057052a3",
+      "value": "បង្កើតឡើងវិញ"
+    },
+    {
+      "name": "hui_01e687206f11",
+      "value": "ទាក់ទងគ្រូបង្វឹកសុខភាព"
+    },
+    {
+      "name": "hui_0df16289bb4f",
+      "value": "កំពុងរៀបចំដោយផ្អែកលើកំណត់ត្រាសុខភាពរបស់អ្នក..."
+    },
+    {
+      "name": "hui_2f752c005ec5",
+      "value": "ដកចេញ"
+    },
+    {
+      "name": "hui_be8da62ea113",
+      "value": "រូបភាព"
+    },
+    {
+      "name": "hui_49deaf7da20d",
+      "value": "ឯកសារ"
+    },
+    {
+      "name": "hui_1214d633a448",
+      "value": "ផ្ញើ"
+    },
+    {
+      "name": "hui_c33ca2dc8099",
+      "value": "ដំឡើងទៅជាមនុស្ស"
+    },
+    {
+      "name": "hui_e70e291bad60",
+      "value": "ដាក់ស្នើសម្រាប់គ្រាអាសន្ន ឬនៅពេលដែលគ្រូបង្វឹកសុខភាពត្រូវតាមដាន; សម្រាប់គ្រាអាសន្នធ្ងន់ធ្ងរ សូមទូរស័ព្ទទៅ 120 ដោយផ្ទាល់។"
+    },
+    {
+      "name": "hui_38108eaa1d32",
+      "value": "ធ្វើឱ្យស្រស់"
+    },
+    {
+      "name": "hui_b35a5530d746",
+      "value": "មើលរបាយការណ៍ពេញលេញ"
+    },
+    {
+      "name": "hui_87026265e0ff",
+      "value": "មិនទាន់មានកំណត់ត្រាការពិនិត្យរាងកាយទេ"
+    },
+    {
+      "name": "hui_2ae44c6d203e",
+      "value": "កំណត់ត្រាសុខភាពពេញលេញ"
+    },
+    {
+      "name": "hui_8c59a69b6752",
+      "value": "កែប្រែប្រវត្តិរូប"
+    },
+    {
+      "name": "hui_b7388a34a241",
+      "value": "បញ្ជីពិនិត្យសុខភាព"
+    },
+    {
+      "name": "hui_ddb961b9ec41",
+      "value": "ឯកសារសុខភាព"
+    },
+    {
+      "name": "hui_19e0e3f3df89",
+      "value": "ប្រវត្តិ"
+    },
+    {
+      "name": "hui_fbbed0446f84",
+      "value": "គោលដៅ និងកិច្ចការ"
+    },
+    {
+      "name": "hui_4f8ef92599cf",
+      "value": "បន្ទាត់ពេលវេលា"
+    },
+    {
+      "name": "hui_376df657e6c7",
+      "value": "និន្នាការ"
+    },
+    {
+      "name": "hui_01f2c16cda65",
+      "value": "ឧបករណ៍"
+    },
+    {
+      "name": "hui_d9db02d07adb",
+      "value": "ធ្វើបច្ចុប្បន្នភាព"
+    },
+    {
+      "name": "hui_6fc6088e9255",
+      "value": "សមាជិកគ្រួសារ"
+    },
+    {
+      "name": "hui_bf9511e6d5f2",
+      "value": "ប្រវត្តិរូប"
+    },
+    {
+      "name": "hui_379cb9ddb27b",
+      "value": "ព័ត៌មានមូលដ្ឋាន និងរូបរាងកាយអាចកែប្រែបាន; ការពិនិត្យសុខភាព និងឯកសារចែករំលែកទិន្នន័យផ្នែកខាងក្រោយដូចគ្នាជាមួយកុំព្យូទ័រ។"
+    },
+    {
+      "name": "hui_196fa681393b",
+      "value": "ការចុះឈ្មោះតាមការអញ្ជើញ"
+    },
+    {
+      "name": "hui_2cf315a79620",
+      "value": "បញ្ចូលលេខកូដអញ្ជើញដើម្បីចូលរួមកន្លែងកំណត់ត្រាសុខភាពគ្រួសាររបស់អ្នក។"
+    },
+    {
+      "name": "hui_acd2ba9ba8c6",
+      "value": "លេខកូដអញ្ជើញត្រឹមត្រូវ"
+    },
+    {
+      "name": "hui_68b5096eb02d",
+      "value": "ចុះឈ្មោះ និងចូលរួម"
+    },
+    {
+      "name": "hui_354c82629e59",
+      "value": "ចុះឈ្មោះគណនីថ្មី"
+    },
+    {
+      "name": "hui_141d8c4dfcfe",
+      "value": "ខ្ញុំបានអាន និងយល់ព្រម"
+    },
+    {
+      "name": "hui_2ffef09c5ce1",
+      "value": "កិច្ចព្រមព្រៀងអ្នកប្រើប្រាស់ និងគោលការណ៍ឯកជនភាព"
+    },
+    {
+      "name": "hui_60430a48e8c8",
+      "value": "បន្ទាប់ពីចុះឈ្មោះ សូមចូលក្នុងការណែនាំដំបូងដើម្បីបំពេញប្រវត្តិរូបរបស់អ្នក"
+    },
+    {
+      "name": "hui_e79d2b9aabc7",
+      "value": "ដំបូង សូមបំពេញប្រវត្តិរូបសុខភាពរបស់អ្នក"
+    },
+    {
+      "name": "hui_687b5b9eda52",
+      "value": "ព័ត៌មាននេះនឹងជាមូលដ្ឋានសម្រាប់ការពិគ្រោះ និងប្រវត្តិរូបរបស់អ្នក។ អ្នកអាចបន្ថែមវានៅពេលក្រោយក្នុងប្រវត្តិរូប។"
+    },
+    {
+      "name": "hui_77cf867de771",
+      "value": "មិនទាន់មានកំណត់ត្រាប្រវត្តិទេ"
+    },
+    {
+      "name": "hui_28a5a04e3393",
+      "value": "កំណត់ត្រាការពិនិត្យរាងកាយ"
+    },
+    {
+      "name": "hui_2cd9e6ce817d",
+      "value": "បន្ថែម"
+    },
+    {
+      "name": "hui_a977650db1ae",
+      "value": "ផ្ទុកឡើង"
+    },
+    {
+      "name": "hui_913e27627526",
+      "value": "មិនទាន់មានឯកសារសុខភាពទេ"
+    },
+    {
+      "name": "hui_3ef22197ed7c",
+      "value": "មួយធាតុក្នុងមួយបន្ទាត់ខាងក្រោម៖ នឹងត្រូវបន្ថែមទៅក្នុងប្រវត្តិរូបរបស់អ្នកពេលរក្សាទុក។"
+    },
+    {
+      "name": "hui_b1b430342c2b",
+      "value": "របៀបរស់នៅ"
+    },
+    {
+      "name": "hui_83b4580159f0",
+      "value": "ព័ត៌មានលម្អិតនៃការពិនិត្យរាងកាយ"
+    },
+    {
+      "name": "hui_6b2add2649dd",
+      "value": "ព័ត៌មានលម្អិតរបាយការណ៍"
+    },
+    {
+      "name": "hui_af57b02c34e8",
+      "value": "ការវិភាគ"
+    },
+    {
+      "name": "hui_ea1e9e81fcb8",
+      "value": "បង្កើតដោយប្រវត្តិរូប"
+    },
+    {
+      "name": "hui_dd6083e39e2c",
+      "value": "របាយការណ៍ប្រចាំសប្តាហ៍"
+    },
+    {
+      "name": "hui_5adb4f79d1c8",
+      "value": "របាយការណ៍សប្តាហ៍នេះ"
+    },
+    {
+      "name": "hui_5444202bfd22",
+      "value": "បន្ថែមគោលដៅ"
+    },
+    {
+      "name": "hui_88aadc3fdd27",
+      "value": "រក្សាទុកវឌ្ឍនភាព"
+    },
+    {
+      "name": "hui_3b6ea0c5b129",
+      "value": "គោលដៅសុខភាព"
+    },
+    {
+      "name": "hui_8476f0e11ec2",
+      "value": "មិនទាន់មានគោលដៅនៅឡើយទេ"
+    },
+    {
+      "name": "hui_57043c0a0eb5",
+      "value": "កត់ត្រាវឌ្ឍនភាព"
+    },
+    {
+      "name": "hui_2de2818c5b9f",
+      "value": "បន្ថែមកិច្ចការ"
+    },
+    {
+      "name": "hui_3172b317f9fc",
+      "value": "កិច្ចការ"
+    },
+    {
+      "name": "hui_15652e6de74c",
+      "value": "មិនទាន់មានកិច្ចការនៅឡើយទេ"
+    },
+    {
+      "name": "hui_33246f6a5e5b",
+      "value": "រួចរាល់"
+    },
+    {
+      "name": "hui_31a98593f16d",
+      "value": "រំលង"
+    },
+    {
+      "name": "hui_4d0b4688c787",
+      "value": "បោះបង់"
+    },
+    {
+      "name": "hui_97dad377a986",
+      "value": "បន្ទាត់ពេលវេលាសុខភាព"
+    },
+    {
+      "name": "hui_4562024ddec7",
+      "value": "កម្មវិធី"
+    },
+    {
+      "name": "hui_1fac91cd5440",
+      "value": "មិនទាន់មានព្រឹត្តិការណ៍បន្ទាត់ពេលវេលានៅឡើយទេ"
+    },
+    {
+      "name": "hui_56686fff04d6",
+      "value": "និន្នាការពិនិត្យសុខភាព"
+    },
+    {
+      "name": "hui_c26b7c3462c0",
+      "value": "ការស្កែនប៊្លូធូសស្តង់ដារ"
+    },
+    {
+      "name": "hui_f000094b4fcd",
+      "value": "ប៉ះឧបករណ៍ដើម្បីភ្ជាប់ រួចអានលក្ខណៈសុខភាពស្តង់ដារដោយស្វ័យប្រវត្តិ។"
+    },
+    {
+      "name": "hui_ec3c7af0ccf1",
+      "value": "មិនទាន់មានឧបករណ៍ដែលបានចុះបញ្ជីនៅឡើយទេ"
+    },
+    {
+      "name": "hui_e44d78b62909",
+      "value": "ស្កេន និងព្យាយាមភ្ជាប់ឧបករណ៍សុខភាព BLE ស្តង់ដារ។ បន្ទាប់ពីភ្ជាប់ លក្ខណៈសុខភាពស្តង់ដារនឹងត្រូវបានជាវ។"
+    },
+    {
+      "name": "hui_a821c2342f2f",
+      "value": "មាត្រដ្ឋានចិត្តសាស្ត្រ"
+    },
+    {
+      "name": "hui_b4b7603f32a3",
+      "value": "សូមបង្ហាញពីភាពញឹកញាប់ដែលបញ្ហាខាងក្រោមបានរំខានអ្នកក្នុងរយៈពេលពីរសប្តាហ៍កន្លងទៅ។"
+    },
+    {
+      "name": "hui_e8365dd4f051",
+      "value": "ការសាកសួរតាមរចនាសម្ព័ន្ធ"
+    },
+    {
+      "name": "hui_6cc83276d3f6",
+      "value": "វិភាគរោគសញ្ញា"
+    },
+    {
+      "name": "hui_90f9f722b9ca",
+      "value": "ការវិភាគអណ្តាត"
+    },
+    {
+      "name": "hui_83a7d9ceab95",
+      "value": "កំណត់ត្រាពិគ្រោះយោបល់តាមរចនាសម្ព័ន្ធ (SOAP)"
+    },
+    {
+      "name": "hui_e70f7a88d16c",
+      "value": "មាត្រដ្ឋានចិត្តសាស្ត្រ (PHQ-9 / GAD-7)"
+    },
+    {
+      "name": "hui_595532224e21",
+      "value": "សុវត្ថិភាពថ្នាំ"
+    },
+    {
+      "name": "hui_ed58a95ba831",
+      "value": "ការពិនិត្យថ្នាំ"
+    },
+    {
+      "name": "hui_81ffc26ce4c1",
+      "value": "ការថែទាំបង្ការ"
+    },
+    {
+      "name": "hui_953229c1f70b",
+      "value": "ទទួលបានការណែនាំបង្ការ"
+    },
+    {
+      "name": "hui_183414408d44",
+      "value": "ការគ្រប់គ្រងម៉ូដែល"
+    },
+    {
+      "name": "hui_d5474e1393f7",
+      "value": "កំណត់រចនាសម្ព័ន្ធ API Key, អាសយដ្ឋានសេវាកម្ម, ផ្ទៀងផ្ទាត់ការតភ្ជាប់, និងបន្ថែមម៉ូដែល/អ្នកផ្តល់សេវាកម្មផ្ទាល់ខ្លួន; ទុកឲ្យនៅទទេដើម្បីប្រើម៉ូដែលលំនាំដើមរបស់ប្រព័ន្ធ។"
+    },
+    {
+      "name": "hui_7f06ec27ae46",
+      "value": "ការជ្រើសរើសបច្ចុប្បន្ន"
+    },
+    {
+      "name": "hui_96861813fa96",
+      "value": "បន្ថែមអ្នកផ្តល់សេវាកម្ម"
+    },
+    {
+      "name": "hui_a6cc75c182f1",
+      "value": "បន្ថែមអ្នកផ្តល់សេវាកម្មផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "hui_5d5815647c76",
+      "value": "បត់"
+    },
+    {
+      "name": "hui_a5ddc0524d43",
+      "value": "បន្ថែមម៉ូដែលផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "hui_d7d7ce790b9a",
+      "value": "Settings"
+    },
+    {
+      "name": "hui_a7f814c0a40d",
+      "value": "Edit"
+    },
+    {
+      "name": "hui_f24ddc2bef8f",
+      "value": "Selected"
+    },
+    {
+      "name": "hui_70b208202ce5",
+      "value": "Select"
+    },
+    {
+      "name": "hui_eecf139e11d5",
+      "value": "Custom Provider"
+    },
+    {
+      "name": "hui_f9301cbf146e",
+      "value": "API Key is encrypted and stored by the backend; verification and custom models use the same interface as PC."
+    },
+    {
+      "name": "hui_1ded56371d1a",
+      "value": "About & Privacy"
+    },
+    {
+      "name": "hui_b9ab95b1a7be",
+      "value": "HarmonyOS Native Version 1.0.0"
+    },
+    {
+      "name": "hui_4e970631b4a1",
+      "value": "A health and wellness care record and inquiry tool based on medicine, not providing diagnosis, prescriptions, or treatment."
+    },
+    {
+      "name": "hui_4ca624a6d275",
+      "value": "Privacy Statement"
+    },
+    {
+      "name": "hui_a682ed7a7195",
+      "value": "1. Health records are used only for your wellness care records, inquiry context, and report analysis."
+    },
+    {
+      "name": "hui_f47e01715d79",
+      "value": "2. Data is stored under your account and not sold to unrelated third parties."
+    },
+    {
+      "name": "hui_d0b0950e9f9c",
+      "value": "3. Uploaded reports are used only for analysis and archiving, and can be managed in your records at any time."
+    },
+    {
+      "name": "hui_89e2190d802d",
+      "value": "4. Inquiry content will generate reference suggestions based on your records, and does not replace a doctor's judgment."
+    },
+    {
+      "name": "hui_e82379264531",
+      "value": "5. To cancel your account or delete data, please contact the administrator via in-app feedback."
+    },
+    {
+      "name": "hui_e961612a3539",
+      "value": "6. Inquiries are generated by AI and may contain errors; they do not constitute diagnosis, prescriptions, or treatment advice."
+    },
+    {
+      "name": "hui_1025a260cb9b",
+      "value": "7. Tongue images/photos are used only for this analysis and record-keeping, and will not be used to train third-party models."
+    },
+    {
+      "name": "hui_826abe03b659",
+      "value": "8. For emergencies or mental health crises, call 120 / 12356 immediately; do not rely solely on online replies."
+    },
+    {
+      "name": "hui_86e118291ed4",
+      "value": "Service Address"
+    },
+    {
+      "name": "hui_6954c60cb8f5",
+      "value": "Consultation Details"
+    },
+    {
+      "name": "hui_188896795f1d",
+      "value": "នាំចេញ"
+    },
+    {
+      "name": "hui_7c107cebfcc3",
+      "value": "នាំចេញ Markdown"
+    },
+    {
+      "name": "hui_74b9e25cb5ac",
+      "value": "សំណុំទិន្នន័យរូបភាពអណ្តាតសាធារណៈ"
+    },
+    {
+      "name": "hui_aef6cb305a57",
+      "value": "ការវាយតម្លៃគំរូមូលដ្ឋាន"
+    },
+    {
+      "name": "hui_019cb5b8b5b4",
+      "value": "ការមើលជាមុនគំរូ"
+    },
+    {
+      "name": "hui_b41561d80765",
+      "value": "ទំព័រមុន"
+    },
+    {
+      "name": "hui_67a246a344ae",
+      "value": "ទំព័របន្ទាប់"
+    },
+    {
+      "name": "hui_4d7707edde19",
+      "value": "កំណត់ត្រាពិគ្រោះយោបល់"
+    },
+    {
+      "name": "hui_6e029eb2f7ab",
+      "value": "កំណត់ត្រាពិគ្រោះយោបល់ប្រវត្តិ"
+    },
+    {
+      "name": "hui_b12ffe6600fe",
+      "value": "មើលព័ត៌មានលម្អិត / នាំចេញ ›"
+    },
+    {
+      "name": "hui_ad2a7710a6ff",
+      "value": "ព័ត៌មានលម្អិតអ្នកប្រឹក្សាសុខភាព"
+    },
+    {
+      "name": "hui_da76744b0d4a",
+      "value": "ចាប់ផ្តើមការពិគ្រោះយោបល់"
+    },
+    {
+      "name": "hui_3507dd0bd43a",
+      "value": "ការពិគ្រោះយោបល់សុខភាពរបស់ខ្ញុំ"
+    },
+    {
+      "name": "hui_53a7f806c951",
+      "value": "មិនទាន់មានកំណត់ត្រាពិគ្រោះយោបល់នៅឡើយទេ"
+    },
+    {
+      "name": "hui_f9f59759615c",
+      "value": "ការវិភាគអណ្តាតគឺសម្រាប់ជាឯកសារយោងសុខភាពតែប៉ុណ្ណោះ ហើយមិនជំនួសការធ្វើរោគវិនិច្ឆ័យរបស់គ្រូពេទ្យឡើយ។"
+    },
+    {
+      "name": "hui_432b3447b1fb",
+      "value": "បច្ចុប្បន្នភាពដែលកំពុងរង់ចាំ"
+    },
+    {
+      "name": "hui_7db287d173d4",
+      "value": "មិនមានបច្ចុប្បន្នភាពដែលកំពុងរង់ចាំការបញ្ជាក់ទេ"
+    },
+    {
+      "name": "hui_d84129b8beb2",
+      "value": "មិនអើពើ"
+    },
+    {
+      "name": "hui_f05cd1f881c7",
+      "value": "សាងសង់ឡើងវិញ"
+    },
+    {
+      "name": "hui_ec38b8e8b562",
+      "value": "សង្ខេបប្រវត្តិរូប"
+    },
+    {
+      "name": "hui_6327f51285d1",
+      "value": "អក្ខរកម្មសុខភាព"
+    },
+    {
+      "name": "hui_fadf24dbc5a9",
+      "value": "រក្សាទុក"
+    },
+    {
+      "name": "hui_b728dae549d7",
+      "value": "មិនទាន់មានទម្រង់ផ្ទាល់ខ្លួននៅឡើយទេ។ ចុច បង្កើតឡើងវិញ ដើម្បីបង្កើត។"
+    },
+    {
+      "name": "hui_9146d466ac8c",
+      "value": "បង្កើតទម្រង់ផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "hui_ea277bcf2114",
+      "value": "ស្លាកហានិភ័យ"
+    },
+    {
+      "name": "hui_c2b13591678b",
+      "value": "កង្វល់ថ្មីៗ"
+    },
+    {
+      "name": "hui_90b874836baf",
+      "value": "គោលដៅទម្រង់ផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "hui_dde5b0f72f75",
+      "value": "កែសម្រួលទម្រង់ផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "hui_9a92fb3f8583",
+      "value": "ទម្រង់គ្រួសារ"
+    },
+    {
+      "name": "hui_3d96750f4657",
+      "value": "អញ្ជើញ"
+    },
+    {
+      "name": "hui_0cda8d1c7182",
+      "value": "បង្កើត"
+    },
+    {
+      "name": "hui_e605800c96c1",
+      "value": "លេខកូដអញ្ជើញគ្រួសារ"
+    },
+    {
+      "name": "hui_cbdbc9e57bb5",
+      "value": "បន្ទាប់ពីចូលគណនីរួច សមាជិកគ្រួសារអាចចូលរួមបានដោយបញ្ចូលលេខកូដអញ្ជើញនៅក្នុង \"ខ្ញុំ - ទម្រង់គ្រួសារ\"។"
+    },
+    {
+      "name": "hui_bd09d526e374",
+      "value": "បន្ថែមសមាជិក"
+    },
+    {
+      "name": "hui_3968f1b3aa89",
+      "value": "លុបគ្រួសារ"
+    },
+    {
+      "name": "hui_ea5fba905162",
+      "value": "រក្សាទុកសមាជិក"
+    },
+    {
+      "name": "hui_25e74dceac64",
+      "value": "បច្ចុប្បន្ន"
+    },
+    {
+      "name": "hui_e14cce449318",
+      "value": "ប្តូរទៅសមាជិកនេះ"
+    },
+    {
+      "name": "hui_d5ec81af291b",
+      "value": "ទិន្នន័យសុខភាពត្រូវបានប្រើប្រាស់តែសម្រាប់ទម្រង់ផ្ទាល់ខ្លួន បរិបទសាកសួរ និងការវិភាគរបាយការណ៍របស់អ្នកប៉ុណ្ណោះ។ វាមិនត្រូវបានផ្ទុកឡើងជូនភាគីទីបីដែលមិនពាក់ព័ន្ធឡើយ។"
+    },
+    {
+      "name": "hui_2edefd2d6b77",
+      "value": "ការអនុញ្ញាតប៊្លូធូសត្រូវបានប្រើតែនៅពេលអ្នកចុចដើម្បីស្កេន/ភ្ជាប់ឧបករណ៍ប៉ុណ្ណោះ។ អ្នកអាចបិទវានៅពេលណាក៏បាននៅក្នុងការកំណត់ប្រព័ន្ធ។"
+    },
+    {
+      "name": "hui_60f5c19aea2b",
+      "value": "សម្រាប់គ្រាអាសន្ន/វិបត្តិសុខភាពផ្លូវចិត្ត សូមទូរសព្ទទៅ 120 ឬ 12356។"
+    },
+    {
+      "name": "hui_fd99384600ee",
+      "value": "ដកហូតការយល់ព្រមដោយចំណេះដឹង"
+    },
+    {
+      "name": "hui_2efda4632a73",
+      "value": "មជ្ឈមណ្ឌលសមាជិកភាព"
+    },
+    {
+      "name": "hui_adee6d0d59e3",
+      "value": "ចំនួនសមាជិកនៃគម្រោងគ្រួសារ"
+    },
+    {
+      "name": "hui_4912771a4216",
+      "value": "នាក់"
+    },
+    {
+      "name": "hui_46e3dbac42ff",
+      "value": "ក្នុងអំឡុងពេលអភិវឌ្ឍន៍ ការទូទាត់គឺជាការក្លែងធ្វើ ហើយនឹងមិនមានការគិតប្រាក់ពិតប្រាកដទេ។ គម្រោងគ្រួសារត្រូវបានគិតថ្លៃតាមចំនួនមនុស្ស។"
+    },
+    {
+      "name": "hmsg_d2e621643d22",
+      "value": "ភាសាត្រូវបានរក្សាទុក"
+    },
+    {
+      "name": "hmsg_0c8a5dcdd48b",
+      "value": "ការយល់ព្រមដោយចំណេះដឹងត្រូវបានដកហូត"
+    },
+    {
+      "name": "hmsg_c29032031db5",
+      "value": "ការយល់ព្រមដោយចំណេះដឹងសម្រាប់ការពិគ្រោះយោបល់សុខភាពត្រូវបានទទួលយក"
+    },
+    {
+      "name": "hmsg_9ab47e3824cc",
+      "value": "គោលដៅត្រូវបានរក្សាទុកក្នុងប័ណ្ណសារ"
+    },
+    {
+      "name": "hmsg_462dc8bcfe23",
+      "value": "ការធ្វើបច្ចុប្បន្នភាពប្រវត្តិរូបត្រូវបានអនុវត្ត"
+    },
+    {
+      "name": "hmsg_c44f306a10b2",
+      "value": "សមាជិកភាពត្រូវបានធ្វើឱ្យសកម្ម"
+    },
+    {
+      "name": "hmsg_14bd8135122a",
+      "value": "វឌ្ឍនភាពគោលដៅត្រូវបានធ្វើបច្ចុប្បន្នភាព"
+    },
+    {
+      "name": "hmsg_adbd70ad912a",
+      "value": "ការពិគ្រោះយោបល់ត្រូវបានដាក់ស្នើ រង់ចាំការឆ្លើយតបពីគ្រូបង្វឹកសុខភាព"
+    },
+    {
+      "name": "hmsg_85752ec40caa",
+      "value": "ការញែកត្រូវបានកេះ"
+    },
+    {
+      "name": "hmsg_299eaf8e797e",
+      "value": "ឈ្មោះគ្រួសារមិនអាចទទេបានទេ"
+    },
+    {
+      "name": "hmsg_58e5ee1c84d7",
+      "value": "ព័ត៌មានគ្រួសារត្រូវបានធ្វើបច្ចុប្បន្នភាព"
+    },
+    {
+      "name": "hmsg_072c94a0318a",
+      "value": "សូមបំពេញឈ្មោះគ្រួសារ"
+    },
+    {
+      "name": "hmsg_b08423d86650",
+      "value": "គ្រួសារត្រូវបានបង្កើត"
+    },
+    {
+      "name": "hmsg_65e9636d7b79",
+      "value": "សូមជ្រើសរើសគ្រួសារជាមុនសិន"
+    },
+    {
+      "name": "hmsg_ea19f8eecc88",
+      "value": "សូមបំពេញឈ្មោះសមាជិក"
+    },
+    {
+      "name": "hmsg_63a87380d452",
+      "value": "បានបន្ថែមសមាជិកគ្រួសារ"
+    },
+    {
+      "name": "hmsg_8db82a330b77",
+      "value": "បានបង្កើតកូដអញ្ជើញ"
+    },
+    {
+      "name": "hmsg_b03c4a661ec9",
+      "value": "បានលុបគ្រួសារ"
+    },
+    {
+      "name": "hmsg_94edf469ed65",
+      "value": "សូមបំពេញសេចក្តីសង្ខេបនៃការពិនិត្យរាងកាយ ឬសូចនាករយ៉ាងហោចណាស់មួយ"
+    },
+    {
+      "name": "hmsg_03007f529597",
+      "value": "បានបន្ថែមកំណត់ត្រាពិនិត្យរាងកាយ"
+    },
+    {
+      "name": "hmsg_d41e8d2e5bd6",
+      "value": "បានផ្ទុករបាយការណ៍ឡើង ប្រព័ន្ធខាងក្រោយកំពុងវិភាគដោយស្វ័យប្រវត្តិ។"
+    },
+    {
+      "name": "hmsg_2a96e01672c0",
+      "value": "បានចាប់ផ្តើមវិភាគ សូមធ្វើឱ្យស្រស់នៅពេលក្រោយ។"
+    },
+    {
+      "name": "hmsg_f60c1c741c30",
+      "value": "បានរក្សាទុកកំណត់ត្រា។"
+    },
+    {
+      "name": "hmsg_5b71afbd9259",
+      "value": "បានបង្កើត Markdown រួចរាល់ដើម្បីចម្លង។"
+    },
+    {
+      "name": "hmsg_f40a93705786",
+      "value": "សូមអនុញ្ញាតការអនុញ្ញាតមីក្រូហ្វូនដើម្បីប្រើការបញ្ចូលសំឡេង។"
+    },
+    {
+      "name": "hmsg_e381a5763d5f",
+      "value": "បានចម្លង។"
+    },
+    {
+      "name": "hmsg_376b5a4ac3b9",
+      "value": "ការប្រកាន់ខ្ជាប់ត្រូវតែមានចន្លោះ 0-100។"
+    },
+    {
+      "name": "hmsg_78afcd9f3f0f",
+      "value": "សេចក្តីសង្ខេបប្រវត្តិរូបមិនអាចទទេបានទេ។"
+    },
+    {
+      "name": "hmsg_c61f90f657bf",
+      "value": "បានរក្សាទុកប្រវត្តិរូប។"
+    },
+    {
+      "name": "hmsg_2c7a2823ac26",
+      "value": "សូមបំពេញអ្នកផ្តល់សេវា និងលេខសម្គាល់គំរូ។"
+    },
+    {
+      "name": "hmsg_488b763fbf1e",
+      "value": "បានធ្វើបច្ចុប្បន្នភាពគំរូ"
+    },
+    {
+      "name": "hmsg_b0f838c3dee9",
+      "value": "បានបន្ថែមគំរូផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "hmsg_3e50704d1db0",
+      "value": "បានលុបអ្នកផ្តល់សេវា"
+    },
+    {
+      "name": "hmsg_b16386c8a910",
+      "value": "បានលុបគំរូ"
+    },
+    {
+      "name": "hmsg_ad1e48b46c6e",
+      "value": "សូមបញ្ចូលឈ្មោះអ្នកផ្តល់សេវា និងអាសយដ្ឋានសេវា"
+    },
+    {
+      "name": "hmsg_6bb2f5e96403",
+      "value": "បានបន្ថែមអ្នកផ្តល់សេវាតាមបំណង"
+    },
+    {
+      "name": "hmsg_cc3c9b7eab3f",
+      "value": "បានជ្រើសរើសម៉ូដែល"
+    },
+    {
+      "name": "hmsg_ff99ad181cf7",
+      "value": "សូមបំពេញហេតុផលដែលអ្នកត្រូវការជំនួយពីមនុស្ស"
+    },
+    {
+      "name": "hmsg_a76a174a6d77",
+      "value": "បានដាក់ស្នើសំណើសុំជំនួយពីមនុស្ស។ អ្នកឯកទេសសុខភាពនឹងដោះស្រាយឱ្យបានឆាប់តាមដែលអាចធ្វើទៅបាន។"
+    },
+    {
+      "name": "hmsg_a80f75eb65e9",
+      "value": "សូមបញ្ចូលលេខកូដអញ្ជើញ"
+    },
+    {
+      "name": "hmsg_5a9cc5e89148",
+      "value": "លេខទូរស័ព្ទចល័ត"
+    },
+    {
+      "name": "hmsg_c839a8ff1788",
+      "value": "ពាក្យសម្ងាត់"
+    },
+    {
+      "name": "hmsg_cb5cf8f77464",
+      "value": "ស្វែងរកប្រវត្តិការសាកសួរ"
+    },
+    {
+      "name": "hmsg_b8cfb5e3f909",
+      "value": "ចែករំលែកពីអារម្មណ៍របស់អ្នកឥឡូវនេះ ឬអ្វីដែលអ្នកចង់សួរ…"
+    },
+    {
+      "name": "hmsg_a7104a7239dc",
+      "value": "ហេតុផលសម្រាប់ស្នើសុំជំនួយ"
+    },
+    {
+      "name": "hmsg_0e9ddc7863da",
+      "value": "ព័ត៌មានទំនាក់ទំនង (ស្រេចចិត្ត)"
+    },
+    {
+      "name": "hmsg_271a3d8ecdf7",
+      "value": "ឧទាហរណ៍ ABC12345"
+    },
+    {
+      "name": "hmsg_cb9f5ebac6da",
+      "value": "ឈ្មោះអ្នកប្រើប្រាស់ (យ៉ាងហោចណាស់ 2 តួអក្សរ)"
+    },
+    {
+      "name": "hmsg_699ec2aa3910",
+      "value": "ពាក្យសម្ងាត់ (យ៉ាងហោចណាស់ 6 តួអក្សរ)"
+    },
+    {
+      "name": "hmsg_be4c2616b177",
+      "value": "ឈ្មោះ"
+    },
+    {
+      "name": "hmsg_ded1020a7cac",
+      "value": "ភេទ (ប្រុស/ស្រី)"
+    },
+    {
+      "name": "hmsg_13831fe825ea",
+      "value": "ថ្ងៃខែឆ្នាំកំណើត YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_338681292ca1",
+      "value": "កម្ពស់ (សង់ទីម៉ែត្រ)"
+    },
+    {
+      "name": "hmsg_1b1ba27447b3",
+      "value": "ទម្ងន់ (គីឡូក្រាម)"
+    },
+    {
+      "name": "hmsg_d665968de1c9",
+      "value": "ទីក្រុងរស់នៅ"
+    },
+    {
+      "name": "hmsg_49933f51d427",
+      "value": "កាលបរិច្ឆេទពិនិត្យសុខភាព YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_36948e4dea0b",
+      "value": "ស្ថាប័នពិនិត្យសុខភាព"
+    },
+    {
+      "name": "hmsg_6c7015a7397e",
+      "value": "សង្ខេបពិនិត្យសុខភាព"
+    },
+    {
+      "name": "hmsg_5dc84200e9b1",
+      "value": "ឈ្មោះសូចនាករ"
+    },
+    {
+      "name": "hmsg_321b9558401a",
+      "value": "តម្លៃ"
+    },
+    {
+      "name": "hmsg_8ec8c8c712be",
+      "value": "ឯកតា"
+    },
+    {
+      "name": "hmsg_79bc23adfdc9",
+      "value": "ទីកន្លែងរស់នៅ"
+    },
+    {
+      "name": "hmsg_cfd2d7c195e3",
+      "value": "មុខរបរ"
+    },
+    {
+      "name": "hmsg_001b59dcefb9",
+      "value": "ស្ថានភាពអាពាហ៍ពិពាហ៍"
+    },
+    {
+      "name": "hmsg_480ab1cb3b07",
+      "value": "អ្នកទំនាក់ទំនងបន្ទាន់"
+    },
+    {
+      "name": "hmsg_26c2bc3e354d",
+      "value": "ទូរស័ព្ទទំនាក់ទំនងបន្ទាន់"
+    },
+    {
+      "name": "hmsg_bc35c750a1ed",
+      "value": "ប្រភេទសុខភាព (ឧទាហរណ៍ ខ្វះយ៉ាង)"
+    },
+    {
+      "name": "hmsg_3c7c00796233",
+      "value": "ប្រវត្តិអាឡែស៊ី (មួយក្នុងមួយបន្ទាត់)"
+    },
+    {
+      "name": "hmsg_68b7a08d5742",
+      "value": "ការប្រើប្រាស់ថ្នាំ (មួយក្នុងមួយបន្ទាត់)"
+    },
+    {
+      "name": "hmsg_47f6b0142d62",
+      "value": "ប្រវត្តិវេជ្ជសាស្ត្រពីមុន (មួយក្នុងមួយបន្ទាត់)"
+    },
+    {
+      "name": "hmsg_e13f9142a68f",
+      "value": "ប្រវត្តិគ្រួសារ (មួយក្នុងមួយបន្ទាត់)"
+    },
+    {
+      "name": "hmsg_10504f06c5ee",
+      "value": "ប្រវត្តិវះកាត់ (មួយក្នុងមួយបន្ទាត់)"
+    },
+    {
+      "name": "hmsg_060e62993f10",
+      "value": "ការចាក់វ៉ាក់សាំង (មួយក្នុងមួយបន្ទាត់)"
+    },
+    {
+      "name": "hmsg_8a912812a24d",
+      "value": "អាហារបំប៉ន (មួយក្នុងមួយបន្ទាត់)"
+    },
+    {
+      "name": "hmsg_9aee95f4c594",
+      "value": "ការគេង: ឧទាហរណ៍ 23:00-7:00, ប្រហែល 7 ម៉ោង"
+    },
+    {
+      "name": "hmsg_4b2a7fdf0617",
+      "value": "របបអាហារ: ឧទាហរណ៍ ស្រាល, ប្រេង និងអំបិលតិច"
+    },
+    {
+      "name": "hmsg_205ea4deae78",
+      "value": "លំហាត់ប្រាណ: ឧទាហរណ៍ ដើរលឿន 3 ដងក្នុងមួយសប្តាហ៍"
+    },
+    {
+      "name": "hmsg_9e14acbd7b68",
+      "value": "ការជក់បារី: គ្មាន / 5 បារីក្នុងមួយថ្ងៃ"
+    },
+    {
+      "name": "hmsg_068f644c531e",
+      "value": "គ្រឿងស្រវឹង: គ្មាន / ម្តងម្កាល"
+    },
+    {
+      "name": "hmsg_16d7447b755a",
+      "value": "ស្ថានភាពអារម្មណ៍: ឧទាហរណ៍ ភាពតានតឹងការងារខ្លាំង"
+    },
+    {
+      "name": "hmsg_db6ddb242302",
+      "value": "កំណត់ចំណាំកំណត់ត្រាវេជ្ជសាស្ត្រ"
+    },
+    {
+      "name": "hmsg_188505f544b3",
+      "value": "ស្លាក (បំបែកដោយក្បៀស), ឧទាហរណ៍ លើសឈាម, អ្នកបួស"
+    },
+    {
+      "name": "hmsg_86ed31cae6db",
+      "value": "ចំណងជើងគោលដៅថ្មី"
+    },
+    {
+      "name": "hmsg_ba60a36336b6",
+      "value": "តម្លៃគោលដៅ"
+    },
+    {
+      "name": "hmsg_8b0db6787147",
+      "value": "តម្លៃបច្ចុប្បន្ន"
+    },
+    {
+      "name": "hmsg_0b6b8694b87d",
+      "value": "ចំណងជើងកិច្ចការថ្មី"
+    },
+    {
+      "name": "hmsg_7a1377b1bb31",
+      "value": "ពណ៌នាអំពីរោគសញ្ញា ឬកង្វល់បច្ចុប្បន្ន…"
+    },
+    {
+      "name": "hmsg_5cd55b45d25f",
+      "value": "ឈ្មោះថ្នាំ, បំបែកដោយក្បៀស"
+    },
+    {
+      "name": "hmsg_28c02ea68433",
+      "value": "អាយុ"
+    },
+    {
+      "name": "hmsg_fe8aa4ef93bd",
+      "value": "ភេទ"
+    },
+    {
+      "name": "hmsg_bfe3206090f1",
+      "value": "លេខសម្គាល់អ្នកផ្តល់សេវា (ជាភាសាអង់គ្លេស, ឧទាហរណ៍ my-gateway)"
+    },
+    {
+      "name": "hmsg_75ae6a8a7dd1",
+      "value": "ឈ្មោះបង្ហាញ"
+    },
+    {
+      "name": "hmsg_6c14e3750d21",
+      "value": "អាសយដ្ឋានសេវា (Base URL)"
+    },
+    {
+      "name": "hmsg_3bf58a94057f",
+      "value": "Base URL (ស្រេចចិត្ត)"
+    },
+    {
+      "name": "hmsg_0bcc310d05f0",
+      "value": "លេខសម្គាល់ម៉ូដែល (ដូចគ្នានឹងកុងសូល)"
+    },
+    {
+      "name": "hmsg_8e759b9280c5",
+      "value": "ឈ្មោះបង្ហាញ (ស្រេចចិត្ត)"
+    },
+    {
+      "name": "hmsg_bbeec9b14698",
+      "value": "រោគសញ្ញាចម្បង (តម្រូវ)"
+    },
+    {
+      "name": "hmsg_4263dbc90c5e",
+      "value": "ប្រវត្តិជំងឺបច្ចុប្បន្ន"
+    },
+    {
+      "name": "hmsg_2b2923ac6680",
+      "value": "ប្រវត្តិវេជ្ជសាស្ត្រពីមុន"
+    },
+    {
+      "name": "hmsg_35fef159378f",
+      "value": "ប្រវត្តិគ្រួសារ"
+    },
+    {
+      "name": "hmsg_e5b9866ff71d",
+      "value": "ពិពណ៌នាសំណួរដែលអ្នកចង់ពិគ្រោះ..."
+    },
+    {
+      "name": "hmsg_bfa073ae7d4c",
+      "value": "កំណត់ចំណាំបន្ថែម..."
+    },
+    {
+      "name": "hmsg_2db39cf01d82",
+      "value": "ការប្រកាន់ខ្ជាប់ 0-100"
+    },
+    {
+      "name": "hmsg_4bce75232e6c",
+      "value": "គោលដៅសុខភាព (មួយក្នុងមួយបន្ទាត់)"
+    },
+    {
+      "name": "hmsg_1017bc3c8069",
+      "value": "ស្លាកហានិភ័យ (បំបែកដោយក្បៀស)"
+    },
+    {
+      "name": "hmsg_adca3e6fd27b",
+      "value": "ឈ្មោះគ្រួសារ ឧ. គ្រួសារខ្ញុំ"
+    },
+    {
+      "name": "hmsg_dde95eb32fff",
+      "value": "កំណត់ចំណាំ (ស្រេចចិត្ត)"
+    },
+    {
+      "name": "hmsg_3ce41dfa2231",
+      "value": "ឈ្មោះគ្រួសារ"
+    },
+    {
+      "name": "hmsg_e0361480e3a5",
+      "value": "កំណត់ចំណាំ"
+    },
+    {
+      "name": "hmsg_7dcc5ec1ee0c",
+      "value": "ឈ្មោះសមាជិក/ឈ្មោះហៅក្រៅ"
+    },
+    {
+      "name": "ring_title",
+      "value": "ការភ្ជាប់ចិញ្ចៀន"
+    },
+    {
+      "name": "ring_scan",
+      "value": "ស្កេនចិញ្ចៀន"
+    },
+    {
+      "name": "ring_scanning",
+      "value": "កំពុងស្កេន…"
+    },
+    {
+      "name": "ring_disconnect",
+      "value": "ផ្តាច់ការតភ្ជាប់"
+    },
+    {
+      "name": "ring_no_device",
+      "value": "រកមិនឃើញឧបករណ៍"
+    },
+    {
+      "name": "ring_tap_scan",
+      "value": "ប៉ះដើម្បីស្កេនរកចិញ្ចៀន"
+    },
+    {
+      "name": "ring_failed",
+      "value": "ការតភ្ជាប់បានបរាជ័យ។ សូមប្រាកដថាចិញ្ចៀនភ្ញាក់ និងនៅក្បែរ។"
+    },
+    {
+      "name": "ring_connected",
+      "value": "បានភ្ជាប់"
+    },
+    {
+      "name": "ring_scanning_status",
+      "value": "កំពុងស្កេនរកចិញ្ចៀន…"
+    },
+    {
+      "name": "ring_no_found",
+      "value": "រកមិនឃើញចិញ្ចៀនដែលអាចភ្ជាប់បាន"
+    },
+    {
+      "name": "ring_select",
+      "value": "ជ្រើសរើសឧបករណ៍"
+    },
+    {
+      "name": "ring_hint",
+      "value": "ចំណាំ៖ IZ18 ត្រូវតែឆបគ្នាជាមួយ Veepoo (ផ្សាយ 0xF8F8) និងត្រូវបានអនុញ្ញាតដោយអ្នកផ្គត់ផ្គង់។"
+    },
+    {
+      "name": "ring_unnamed",
+      "value": "គ្មានឈ្មោះ"
+    },
+    {
+      "name": "ring_disconnected",
+      "value": "បានផ្តាច់"
+    },
+    {
+      "name": "ring_connecting",
+      "value": "កំពុងភ្ជាប់"
+    },
+    {
+      "name": "module_desc",
+      "value": "ការពិពណ៌នាម៉ូឌុល"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "កំណត់ត្រាសុខភាព Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "លីងដុង កាំងយ៉ាង"
+    },
+    {
+      "name": "voice_reason",
+      "value": "ប្រើសម្រាប់ការបញ្ចូលសំឡេងនៃខ្លឹមសារប្រឹក្សាសុខភាព"
+    },
+    {
+      "name": "bluetooth_reason",
+      "value": "ប្រើសម្រាប់ស្កេន និងភ្ជាប់ឧបករណ៍សុខភាពប៊្លូធូសស្តង់ដារ"
+    },
+    {
+      "name": "location_reason",
+      "value": "ប្រើសម្រាប់ស្កេន និងភ្ជាប់ឧបករណ៍សុខភាពប៊្លូធូស"
+    },
+    {
+      "name": "location_background_reason",
+      "value": "ប្រើដើម្បីទទួលទីតាំងរបស់មនុស្សចាស់នៅផ្ទៃខាងក្រោយតាមចន្លោះពេលដែលបានកំណត់ និងជូនដំណឹងដល់គ្រួសារនៅពេលចេញក្រៅ ឬចាកចេញពីតំបន់សុវត្ថិភាព។"
+    },
+    {
+      "name": "h2_health_data",
+      "value": "ទិន្នន័យសុខភាព"
+    },
+    {
+      "name": "h2_wait_ring_sync",
+      "value": "កំពុងរង់ចាំសមកាលកម្មចិញ្ចៀន"
+    },
+    {
+      "name": "h2_health_status_link",
+      "value": "ស្ថានភាពសុខភាព ›"
+    },
+    {
+      "name": "h2_reading_wearable",
+      "value": "កំពុងអានទិន្នន័យឧបករណ៍ពាក់…"
+    },
+    {
+      "name": "h2_abnormal",
+      "value": "មិនធម្មតា"
+    },
+    {
+      "name": "h2_more_metrics",
+      "value": "សូចនាករសុខភាពបន្ថែម"
+    },
+    {
+      "name": "h2_collapse",
+      "value": "បង្រួម"
+    },
+    {
+      "name": "h2_more",
+      "value": "បន្ថែម"
+    },
+    {
+      "name": "h2_sync_now",
+      "value": "ធ្វើសមកាលកម្មឥឡូវ"
+    },
+    {
+      "name": "h2_syncing",
+      "value": "កំពុងធ្វើសមកាលកម្ម"
+    },
+    {
+      "name": "h2_go_connect",
+      "value": "ភ្ជាប់ ›"
+    },
+    {
+      "name": "h2_comprehensive_score",
+      "value": "ពិន្ទុសុខភាពរួម"
+    },
+    {
+      "name": "h2_calculating",
+      "value": "កំពុងគណនា…"
+    },
+    {
+      "name": "h2_focus_risks",
+      "value": "ត្រូវយកចិត្តទុកដាក់"
+    },
+    {
+      "name": "h2_no_abnormal",
+      "value": "មិនមានសូចនាករមិនធម្មតា។ សូមបន្តកត់ត្រា។"
+    },
+    {
+      "name": "h2_dimensions",
+      "value": "ពិន្ទុតាមផ្នែក"
+    },
+    {
+      "name": "h2_no_dimensions",
+      "value": "មិនមានទិន្នន័យផ្នែក"
+    },
+    {
+      "name": "h2_ai_analysis",
+      "value": "ការវិភាគស៊ីជម្រៅដោយ AI"
+    },
+    {
+      "name": "h2_weaknesses",
+      "value": "ចន្លោះនៃកំណត់ត្រាសុខភាព"
+    },
+    {
+      "name": "h2_weakness_none",
+      "value": "កំណត់ត្រាសុខភាពពេញលេញគ្រប់គ្រាន់។"
+    },
+    {
+      "name": "h2_priority_suggestions",
+      "value": "គួរធ្វើមុន"
+    },
+    {
+      "name": "h2_brief_button",
+      "value": "សេចក្តីសង្ខេបខ្លី (សេចក្តីសន្និដ្ឋាន / ភស្តុតាង / សកម្មភាព)"
+    },
+    {
+      "name": "h2_metrics_overview",
+      "value": "ទិដ្ឋភាពសូចនាករ"
+    },
+    {
+      "name": "h2_brief_title",
+      "value": "សេចក្តីសង្ខេបខ្លី"
+    },
+    {
+      "name": "h2_brief_subtitle",
+      "value": "បីប្រយោគ៖ សេចក្តីសន្និដ្ឋាន ភស្តុតាង និងជំហានបន្ទាប់។"
+    },
+    {
+      "name": "h2_conclusion",
+      "value": "សេចក្តីសន្និដ្ឋាន"
+    },
+    {
+      "name": "h2_basis",
+      "value": "ភស្តុតាង"
+    },
+    {
+      "name": "h2_action",
+      "value": "សកម្មភាព"
+    },
+    {
+      "name": "h2_got_it",
+      "value": "យល់ហើយ"
+    },
+    {
+      "name": "h2_close",
+      "value": "បិទ"
+    },
+    {
+      "name": "h2_ecg_title",
+      "value": "ការវាស់ ECG"
+    },
+    {
+      "name": "h2_ecg_connected",
+      "value": "ចិញ្ចៀនបានភ្ជាប់ អាចវាស់ ECG មួយស្រទាប់"
+    },
+    {
+      "name": "h2_ecg_not_connected",
+      "value": "ចិញ្ចៀនមិនបានភ្ជាប់៖ សូមភ្ជាប់ IZ18 មុនវាស់"
+    },
+    {
+      "name": "h2_start_measure",
+      "value": "ចាប់ផ្តើមវាស់"
+    },
+    {
+      "name": "h2_measuring",
+      "value": "កំពុងវាស់…"
+    },
+    {
+      "name": "h2_stop",
+      "value": "ឈប់"
+    },
+    {
+      "name": "h2_live_waveform",
+      "value": "រលកផ្ទាល់"
+    },
+    {
+      "name": "h2_result",
+      "value": "លទ្ធផលពេលនេះ"
+    },
+    {
+      "name": "h2_ai_interpret",
+      "value": "ការបកស្រាយ AI ពិសេស"
+    },
+    {
+      "name": "h2_ai_working",
+      "value": "AI កំពុងវិភាគ…"
+    },
+    {
+      "name": "h2_archive",
+      "value": "រក្សាទុកក្នុងបន្ទាត់ពេលវេលា"
+    },
+    {
+      "name": "h2_ai_interpretation",
+      "value": "ការបកស្រាយ AI"
+    },
+    {
+      "name": "h2_metric_detail",
+      "value": "ព័ត៌មានលម្អិតសូចនាករ"
+    },
+    {
+      "name": "h2_ai_followup",
+      "value": "សួរ AI អំពីសូចនាករនេះ"
+    },
+    {
+      "name": "h2_women_title",
+      "value": "វដ្តរដូវ"
+    },
+    {
+      "name": "h2_refresh",
+      "value": "អានឡើងវិញ"
+    },
+    {
+      "name": "h2_women_ai",
+      "value": "សួរ AI៖ ការថែទាំវដ្តរដូវ"
+    },
+    {
+      "name": "h2_sync_card_title",
+      "value": "ធ្វើសមកាលកម្មទិន្នន័យទៅកំណត់ត្រាសុខភាព"
+    },
+    {
+      "name": "h2_connected",
+      "value": "បានភ្ជាប់"
+    },
+    {
+      "name": "h2_disconnected",
+      "value": "មិនបានភ្ជាប់"
+    },
+    {
+      "name": "h2_bp_title",
+      "value": "វាស់សម្ពាធឈាមពេលសម្រាកម្តង"
+    },
+    {
+      "name": "h2_temp_title",
+      "value": "វាស់សីតុណ្ហភាពខ្លួនម្តង"
+    },
+    {
+      "name": "h2_monitor_entry",
+      "value": "ការជូនដំណឹងមិនធម្មតា និងការត្រួតពិនិត្យផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "h2_notifications",
+      "value": "ការជូនដំណឹងសុខភាព"
+    },
+    {
+      "name": "h2_enable_notify",
+      "value": "បើកសិទ្ធិជូនដំណឹង"
+    },
+    {
+      "name": "h2_recheck_notify",
+      "value": "ពិនិត្យសិទ្ធិជូនដំណឹងឡើងវិញ"
+    },
+    {
+      "name": "h2_check_once",
+      "value": "ពិនិត្យ និងជូនដំណឹងឥឡូវ"
+    },
+    {
+      "name": "h2_bg_monitor",
+      "value": "ការត្រួតពិនិត្យផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "h2_start_bg",
+      "value": "បើកការត្រួតពិនិត្យផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "h2_stop_bg",
+      "value": "បិទការត្រួតពិនិត្យផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "h2_sync_ring_title",
+      "value": "ធ្វើសមកាលកម្មទិន្នន័យទៅកំណត់ត្រាសុខភាព"
+    },
+    {
+      "name": "h2_voice_hint",
+      "value": "ច្រកចូលសំឡេង៖ និយាយ \"ស្ថានភាពសុខភាព\" \"សេចក្តីសង្ខេប\" \"សូចនាករបន្ថែម\" \"វាស់ ECG\" ឬ \"វាស់សម្ពាធឈាម\" ដើម្បីលោតភ្លាម។"
+    },
+    {
+      "name": "h2_monitor_settings_btn",
+      "value": "ការជូនដំណឹង និងការកំណត់ត្រួតពិនិត្យផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "h2_bp_note",
+      "value": "តម្លៃវាស់ត្រូវបានរក្សាទុកក្នុងកំណត់ត្រាសុខភាព។ សម្ពាធឈាមពីឧបករណ៍គឺជាការប៉ាន់ស្មានតាមវដ្ត សម្រាប់យោងនិន្នាការប៉ុណ្ណោះ ការវាស់គ្លីនិកមានអាទិភាព។"
+    },
+    {
+      "name": "h2_temp_note",
+      "value": "ប្រសិនបើ IZ18 មិនគាំទ្រសីតុណ្ហភាព កម្មវិធីនឹងប្រាប់ច្បាស់ និងមិនបង្កើតតម្លៃក្លែងក្លាយ។ ឧបករណ៍គាំទ្រនឹងរក្សាទុកក្នុងកំណត់ត្រាសុខភាព។"
+    },
+    {
+      "name": "h2_metrics_caveat",
+      "value": "ការប៉ាន់ស្មានអុបទិក; សម្ពាធឈាម/SpO2/HRV សម្រាប់យោងនិន្នាការប៉ុណ្ណោះ ការវាស់គ្លីនិកមានអាទិភាព។"
+    },
+    {
+      "name": "h2_health_status_title",
+      "value": "ស្ថានភាពសុខភាព"
+    },
+    {
+      "name": "h2_ai_analyzing",
+      "value": "AI កំពុងរួមបញ្ចូលកំណត់ត្រា លទ្ធផលពិនិត្យ និងទិន្នន័យឧបករណ៍ពាក់…"
+    },
+    {
+      "name": "h2_health_disclaimer",
+      "value": "ទំព័រនេះបង្កើតដោយស្វ័យប្រវត្តិពីកំណត់ត្រា លទ្ធផលពិនិត្យ និងទិន្នន័យឧបករណ៍ពាក់។ សម្រាប់យោងសុខភាពប្រចាំថ្ងៃប៉ុណ្ណោះ មិនមែនការធ្វើរោគវិនិច្ឆ័យវេជ្ជសាស្ត្រ និងមិនជំនួសវេជ្ជបណ្ឌិត។"
+    },
+    {
+      "name": "h2_brief_note",
+      "value": "សេចក្តីសង្ខេបនេះបង្កើតដោយ AI ពីទិន្នន័យ និងសូចនាករដែលបានកត់ត្រា។ សម្រាប់យោងសុខភាពប៉ុណ្ណោះ មិនមែនការធ្វើរោគវិនិច្ឆ័យវេជ្ជសាស្ត្រ។"
+    },
+    {
+      "name": "h2_ecg_disclaimer",
+      "value": "ចំណាំ៖ ការវាស់ ECG ត្រូវការចិញ្ចៀនគាំទ្រ ECG; លទ្ធផល និងការបកស្រាយ AI សម្រាប់យោងសុខភាពប៉ុណ្ណោះ មិនមែនការធ្វើរោគវិនិច្ឆ័យវេជ្ជសាស្ត្រ។ ប្រសិនបើឈឺទ្រូង សន្លប់ ឬចង្វាក់បេះដូងលោតញាប់បន្ត សូមទៅពេទ្យភ្លាម។"
+    },
+    {
+      "name": "h2_metric_source_note",
+      "value": "ទិន្នន័យមកពីកំណត់ត្រាឧបករណ៍ពាក់ផ្នែកម៉ាស៊ីនមេ (30 ថ្ងៃចុងក្រោយ); ការប៉ាន់ស្មានអុបទិកសម្រាប់យោងនិន្នាការប៉ុណ្ណោះ ការវាស់គ្លីនិកមានអាទិភាព។"
+    },
+    {
+      "name": "h2_women_note",
+      "value": "ចំណាំ៖ កំណែ HarmonyOS បច្ចុប្បន្នអានតែការកំណត់វដ្តពីឧបករណ៍ (ប្រវែងវដ្ត/ចន្លោះ/វដ្តចុងក្រោយ)។ ការសរសេរការកំណត់វដ្ត និងការព្យាករណ៍ត្រូវការសមត្ថភាពឧបករណ៍ និងការអនុញ្ញាតពីអ្នកផលិត ដូច្នេះមិនទាន់បើក ដើម្បីជៀសវាងសរសេរទិន្នន័យឧបករណ៍ខុស។"
+    },
+    {
+      "name": "h2_monitor_alert_rules",
+      "value": "កម្រិតដូចកម្មវិធី Android៖ ចង្វាក់បេះដូង <50 ឬ >110 bpm, SpO2 ≤93%, សីតុណ្ហភាព ≥37.3 ឬ <36 ℃, ការគេង <5 ម៉ោង, HRV <15 ms, សម្ពាធឈាម ≥140/90 ឬ <90/60, ស្ត្រេស >80។ នឹងផ្ញើការជូនដំណឹងក្នុងឧបករណ៍នៅពេលឈានដល់។"
+    },
+    {
+      "name": "h2_monitor_bg_desc",
+      "value": "នៅពេលបើក នឹងស្នើ continuous task របស់ HarmonyOS (dataTransfer)៖ ខណៈកម្មវិធីដំណើរការ នឹងទាញសេចក្តីសង្ខេបឧបករណ៍ពាក់រៀងរាល់ 5 នាទី និងពិនិត្យភាពមិនធម្មតា; ទិន្នន័យធ្វើបច្ចុប្បន្នភាពបន្ទាប់ពីសមកាលកម្មចិញ្ចៀន។ ប្រព័ន្ធអាចបដិសេធតាមគោលនយោបាយថាមពល ហើយបង្ហាញហេតុផលនៅពេលបរាជ័យ។"
+    },
+    {
+      "name": "h2_monitor_bg_note",
+      "value": "ចំណាំ៖ HarmonyOS គ្មានសេវាស្មើនឹង foreground service របស់ Android។ continuous task ត្រូវការការអនុញ្ញាតពីប្រព័ន្ធ និងបង្ហាញការជូនដំណឹងអចិន្ត្រៃយ៍; ការសមកាលកម្ម BLE តាមកាលវិភាគផ្ទៃខាងក្រោយត្រូវបានកំណត់ដោយគោលនយោបាយប៊្លូធូស។ កំណែនេះទាញសេចក្តីសង្ខេបពីម៉ាស៊ីនមេខណៈកម្មវិធីដំណើរការ និងផ្ញើការជូនដំណឹងក្នុងឧបករណ៍; ការប្រមូល BLE ផ្ទៃខាងក្រោយពិតប្រាកដនៅតែត្រូវការការអនុញ្ញាតពីប្រព័ន្ធ និង SDK អ្នកផលិត។"
+    },
+    {
+      "name": "h2_bp_saved",
+      "value": "សម្ពាធឈាមវាស់ត្រូវរក្សាទុកក្នុងកំណត់ត្រាសុខភាព"
+    },
+    {
+      "name": "h2_temp_saved",
+      "value": "សីតុណ្ហភាពវាស់ត្រូវរក្សាទុកក្នុងកំណត់ត្រាសុខភាព"
+    },
+    {
+      "name": "h2_ai_generating",
+      "value": "AI កំពុងបង្កើតការវិភាគ សូមរង់ចាំ…"
+    },
+    {
+      "name": "h2_archived",
+      "value": "បានរក្សាទុកក្នុងបន្ទាត់ពេលវេលាសុខភាព"
+    },
+    {
+      "name": "h2_exit_title",
+      "value": "ចាកចេញពី Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "h2_exit_message",
+      "value": "តើអ្នកប្រាកដជាចង់ចាកចេញឬ?"
+    },
+    {
+      "name": "h2_exit_ok",
+      "value": "ចាកចេញ"
+    },
+    {
+      "name": "h2_sync_failed_prefix",
+      "value": "សមកាលកម្មបរាជ័យ៖ "
+    },
+    {
+      "name": "h2_upload_failed_prefix",
+      "value": "ផ្ញើបរាជ័យ៖ "
+    },
+    {
+      "name": "h2_no_new_metrics",
+      "value": "គ្មានសូចនាករថ្មីត្រូវផ្ញើ"
+    },
+    {
+      "name": "h2_upload_rejected_prefix",
+      "value": "ការផ្ញើត្រូវបានទទួលយកមួយផ្នែក៖ "
+    },
+    {
+      "name": "h2_upload_ok_prefix",
+      "value": "ផ្ញើជោគជ័យ៖ បន្ថែម "
+    },
+    {
+      "name": "h2_no_member",
+      "value": "មិនបានចូល ឬមិនបានជ្រើសសមាជិក"
+    },
+    {
+      "name": "h2_sync_no_ring",
+      "value": "ចិញ្ចៀនមិនបានភ្ជាប់៖ សូមស្កេន និងភ្ជាប់ IZ18 មុន"
+    },
+    {
+      "name": "h2_reading_ring_data",
+      "value": "កំពុងអានទិន្នន័យចិញ្ចៀន…"
+    },
+    {
+      "name": "h2_uploading_health",
+      "value": "កំពុងផ្ញើទៅកំណត់ត្រាសុខភាព…"
+    },
+    {
+      "name": "h2_no_ring_data",
+      "value": "អានទិន្នន័យចិញ្ចៀនមិនបាន៖ សូមប្រាកដថាពាក់ត្រឹមត្រូវ និងបានភ្ជាប់"
+    },
+    {
+      "name": "h2_notify_on",
+      "value": "បានបើកការជូនដំណឹង៖ នឹងជូនដំណឹងក្នុងឧបករណ៍នៅពេលឈានដល់កម្រិតមិនធម្មតា"
+    },
+    {
+      "name": "h2_notify_off",
+      "value": "មិនបានបើកការជូនដំណឹង៖ សូមអនុញ្ញាតការជូនដំណឹងរបស់ Lingdong Kangyang Cloud ក្នុងការកំណត់ប្រព័ន្ធ"
+    },
+    {
+      "name": "h2_bg_on",
+      "value": "បានបើកការត្រួតពិនិត្យផ្ទៃខាងក្រោយ៖ ទាញសេចក្តីសង្ខេបឧបករណ៍ពាក់រៀងរាល់ 5 នាទី និងពិនិត្យភាពមិនធម្មតា"
+    },
+    {
+      "name": "h2_bg_off",
+      "value": "បានបិទការត្រួតពិនិត្យផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "h2_bg_failed_prefix",
+      "value": "ចាប់ផ្តើមការត្រួតពិនិត្យផ្ទៃខាងក្រោយបរាជ័យ៖ "
+    },
+    {
+      "name": "h2_bg_failed_suffix",
+      "value": "។ HarmonyOS កំណត់ continuous task; អ្នកប្រើត្រូវអនុញ្ញាតឱ្យដំណើរការផ្ទៃខាងក្រោយក្នុងការកំណត់ប្រព័ន្ធ; កំណែនេះបានថយក្រោយទៅការពិនិត្យខណៈកម្មវិធីដំណើរការ + ការជូនដំណឹងក្នុងឧបករណ៍។"
+    },
+    {
+      "name": "h2_measure_failed_prefix",
+      "value": "ការវាស់បរាជ័យ៖ "
+    },
+    {
+      "name": "h2_unknown_reason",
+      "value": "មូលហេតុមិនស្គាល់"
+    },
+    {
+      "name": "h2_bp_no_capability",
+      "value": "ចិញ្ចៀនមិនរាយការណ៍សមត្ថភាពវាស់សម្ពាធឈាម (bloodPressure=0) ដូច្នេះវាស់មិនបាន"
+    },
+    {
+      "name": "h2_temp_no_capability",
+      "value": "IZ18 មិនរាយការណ៍សមត្ថភាពសីតុណ្ហភាព (bit សមត្ថភាព=0) ដូច្នេះមិនគាំទ្រការវាស់សីតុណ្ហភាព"
+    },
+    {
+      "name": "h2_bp_start_failed",
+      "value": "ចាប់ផ្តើមវាស់សម្ពាធឈាមបរាជ័យ៖ សូមប្រាកដថាពាក់ចិញ្ចៀនត្រឹមត្រូវ ហើយព្យាយាមម្តងទៀត"
+    },
+    {
+      "name": "h2_temp_start_failed",
+      "value": "ចាប់ផ្តើមវាស់សីតុណ្ហភាពបរាជ័យ៖ សូមប្រាកដថាពាក់ចិញ្ចៀនត្រឹមត្រូវ ហើយព្យាយាមម្តងទៀត"
+    },
+    {
+      "name": "h2_no_ring_measure",
+      "value": "ចិញ្ចៀនមិនបានភ្ជាប់៖ សូមស្កេន និងភ្ជាប់ IZ18 ខាងក្រោម"
+    },
+    {
+      "name": "h2_ring_status_pending",
+      "value": "បានភ្ជាប់ រង់ចាំសមកាលកម្ម"
+    },
+    {
+      "name": "h2_ring_status_offline",
+      "value": "មិនបានភ្ជាប់ចិញ្ចៀន"
+    },
+    {
+      "name": "h2_ring_syncing_hint",
+      "value": "កំពុងធ្វើសមកាលកម្មទិន្នន័យចិញ្ចៀន…"
+    },
+    {
+      "name": "h2_home_ring_connected",
+      "value": "ចិញ្ចៀនបានភ្ជាប់ រួចរាល់សមកាលកម្ម"
+    },
+    {
+      "name": "h2_home_ring_not_connected",
+      "value": "ចិញ្ចៀនមិនបានភ្ជាប់៖ បើកទំព័រចិញ្ចៀនដើម្បីភ្ជាប់ ហើយផ្ញើដោយស្វ័យប្រវត្តិ"
+    },
+    {
+      "name": "h2_chart_7d",
+      "value": "7 ថ្ងៃចុងក្រោយ"
+    },
+    {
+      "name": "h2_chart_30d",
+      "value": "30 ថ្ងៃចុងក្រោយ"
+    },
+    {
+      "name": "h2_chart_avg",
+      "value": "មធ្យម"
+    },
+    {
+      "name": "h2_chart_max",
+      "value": "ខ្ពស់បំផុត"
+    },
+    {
+      "name": "h2_chart_min",
+      "value": "ទាបបំផុត"
+    },
+    {
+      "name": "h2_data_days",
+      "value": "ចំនួនថ្ងៃមានទិន្នន័យ"
+    },
+    {
+      "name": "h2_chart_empty",
+      "value": "មិនទាន់មានទិន្នន័យនិន្នាការ សូមសមកាលកម្មចិញ្ចៀនមុន"
+    },
+    {
+      "name": "h2_chart_loading",
+      "value": "កំពុងផ្ទុកនិន្នាការ…"
+    },
+    {
+      "name": "h2_bp_calib_title",
+      "value": "ការក្រិតសម្ពាធឈាមផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "h2_bp_calib_desc",
+      "value": "ក្រិតការប៉ាន់ស្មានរបស់ចិញ្ចៀនដោយតម្លៃវាស់សម្ពាធឈាមពីគ្លីនិក/ផ្ទះ; ប៉ះពាល់តែការបង្ហាញ និងការបកស្រាយ AI មិនសរសេរជាន់លើតម្លៃដើមផ្នែកម៉ាស៊ីនមេ និងមិនសរសេរទៅឧបករណ៍។"
+    },
+    {
+      "name": "h2_bp_calib_ref_sys",
+      "value": "Systolic យោង mmHg"
+    },
+    {
+      "name": "h2_bp_calib_ref_dia",
+      "value": "Diastolic យោង mmHg"
+    },
+    {
+      "name": "h2_bp_calib_apply",
+      "value": "ក្រិត"
+    },
+    {
+      "name": "h2_bp_calib_clear",
+      "value": "លុបការក្រិត"
+    },
+    {
+      "name": "h2_bp_calib_estimate",
+      "value": "ការប៉ាន់ស្មានក្រោយក្រិត"
+    },
+    {
+      "name": "h2_bp_confidence",
+      "value": "ភាពជឿជាក់"
+    },
+    {
+      "name": "h2_bp_original",
+      "value": "តម្លៃដើមពីចិញ្ចៀន"
+    },
+    {
+      "name": "h2_bp_calib_saved",
+      "value": "បានរក្សាទុកការក្រិត"
+    },
+    {
+      "name": "h2_bp_calib_cleared",
+      "value": "បានលុបការក្រិត"
+    },
+    {
+      "name": "h2_bp_calib_invalid",
+      "value": "សូមបញ្ចូលតម្លៃយោងត្រឹមត្រូវ (systolic 60–260 / diastolic 30–160 និង systolic ខ្ពស់ជាង diastolic)"
+    },
+    {
+      "name": "h2_bp_calib_no_raw",
+      "value": "មិនទាន់មានតម្លៃសម្ពាធឈាមដើមពីចិញ្ចៀន សូមសមកាលកម្មមុន"
+    },
+    {
+      "name": "h2_temp_result_suffix",
+      "value": " (សីតុណ្ហភាពផ្ទៃ/កដៃ មិនមែនសីតុណ្ហភាពគ្លីនិក)"
+    },
+    {
+      "name": "h3_join_title",
+      "value": "ចូលរួមគ្រួសារ"
+    },
+    {
+      "name": "h3_join_subtitle",
+      "value": "បញ្ចូលកូដអញ្ជើញដែលសមាជិកគ្រួសារចែករំលែក ហើយដាក់សំណើ។ អ្នកអាចចូលរួមបានបន្ទាប់ពីអ្នកបង្កើតគ្រួសារអនុម័ត។"
+    },
+    {
+      "name": "h3_invite_code",
+      "value": "កូដអញ្ជើញ (ឧ. ABC12345)"
+    },
+    {
+      "name": "h3_submit_join",
+      "value": "ដាក់សំណើចូលរួម"
+    },
+    {
+      "name": "h3_join_submitting",
+      "value": "កំពុងដាក់សំណើ…"
+    },
+    {
+      "name": "h3_join_pending",
+      "value": "បានដាក់សំណើហើយ។ កំពុងរង់ចាំអ្នកបង្កើតគ្រួសារពិនិត្យ។"
+    },
+    {
+      "name": "h3_join_approved",
+      "value": "បានអនុម័ត។ អ្នកបានចូលរួមគ្រួសារហើយ។"
+    },
+    {
+      "name": "h3_join_rejected",
+      "value": "សំណើរបស់អ្នកត្រូវបានបដិសេធ។"
+    },
+    {
+      "name": "h3_join_none",
+      "value": "មិនទាន់មានសំណើចូលរួម"
+    },
+    {
+      "name": "h3_my_requests",
+      "value": "សំណើចូលរួមរបស់ខ្ញុំ"
+    },
+    {
+      "name": "h3_status_pending",
+      "value": "រង់ចាំពិនិត្យ"
+    },
+    {
+      "name": "h3_status_approved",
+      "value": "បានអនុម័ត"
+    },
+    {
+      "name": "h3_status_rejected",
+      "value": "បានបដិសេធ"
+    },
+    {
+      "name": "h3_status_unknown",
+      "value": "ស្ថានភាពមិនស្គាល់"
+    },
+    {
+      "name": "h3_code_required",
+      "value": "សូមបញ្ចូលកូដអញ្ជើញ"
+    },
+    {
+      "name": "h3_join_failed_prefix",
+      "value": "ដាក់សំណើបរាជ័យ៖ "
+    },
+    {
+      "name": "h3_review_title",
+      "value": "ពិនិត្យសំណើចូលរួម"
+    },
+    {
+      "name": "h3_review_pending_count",
+      "value": "រង់ចាំពិនិត្យ៖"
+    },
+    {
+      "name": "h3_review_empty",
+      "value": "គ្មានសំណើចូលរួមដែលរង់ចាំពិនិត្យ"
+    },
+    {
+      "name": "h3_review_refresh",
+      "value": "ផ្ទុកឡើងវិញ"
+    },
+    {
+      "name": "h3_review_load_failed",
+      "value": "ផ្ទុកសំណើបរាជ័យ៖ "
+    },
+    {
+      "name": "h3_review_loading",
+      "value": "កំពុងផ្ទុក…"
+    },
+    {
+      "name": "h3_approve",
+      "value": "អនុម័ត"
+    },
+    {
+      "name": "h3_reject",
+      "value": "បដិសេធ"
+    },
+    {
+      "name": "h3_review_approved_toast",
+      "value": "បានអនុម័តសំណើ"
+    },
+    {
+      "name": "h3_review_rejected_toast",
+      "value": "បានបដិសេធសំណើ"
+    },
+    {
+      "name": "h3_review_failed_prefix",
+      "value": "សកម្មភាពពិនិត្យបរាជ័យ៖ "
+    },
+    {
+      "name": "h3_relation",
+      "value": "ទំនាក់ទំនង"
+    },
+    {
+      "name": "h3_gender",
+      "value": "ភេទ"
+    },
+    {
+      "name": "h3_phone",
+      "value": "លេខទូរស័ព្ទ"
+    },
+    {
+      "name": "h3_applied_at",
+      "value": "ពេលដាក់សំណើ"
+    },
+    {
+      "name": "h3_join_entry",
+      "value": "ចូលរួមដោយកូដ"
+    },
+    {
+      "name": "h3_review_entry",
+      "value": "ពិនិត្យសំណើ"
+    },
+    {
+      "name": "h3_notify_creator_title",
+      "value": "ការជូនដំណឹងសំណើចូលរួមគ្រួសារ"
+    },
+    {
+      "name": "h3_notify_creator_body",
+      "value": "មានសំណើចូលរួមរង់ចាំពិនិត្យ។ ចុចដើម្បីដោះស្រាយ៖ "
+    },
+    {
+      "name": "h3_notify_applicant_title",
+      "value": "លទ្ធផលសំណើចូលរួមគ្រួសារ"
+    },
+    {
+      "name": "h3_notify_applicant_approved",
+      "value": "សំណើចូលរួមរបស់អ្នកត្រូវបានអនុម័ត"
+    },
+    {
+      "name": "h3_notify_applicant_rejected",
+      "value": "សំណើចូលរួមរបស់អ្នកត្រូវបានបដិសេធ"
+    },
+    {
+      "name": "h3_notify_applicant_family",
+      "value": "គ្រួសារ៖ "
+    },
+    {
+      "name": "h3_code_hint",
+      "value": "តំណអញ្ជើញ៖ https://tend.ldityun.com/downloads/join.html?code=XXXX ឬ lingdongkangyang://join?code=XXXX"
+    },
+    {
+      "name": "h3_register_pending_hint",
+      "value": "បន្ទាប់ពីចុះឈ្មោះ សំណើចូលរួមនឹងត្រូវផ្ញើទៅអ្នកបង្កើតគ្រួសារពិនិត្យ។"
+    },
+    {
+      "name": "h3_go_review",
+      "value": "មើលសំណើរង់ចាំពិនិត្យ"
+    },
+    {
+      "name": "h6_close",
+      "value": "បិទ"
+    },
+    {
+      "name": "h6_status_title",
+      "value": "ការគេងយប់មិញ និងស្ថានភាពថ្ងៃនេះ"
+    },
+    {
+      "name": "h6_advice_title",
+      "value": "ដំបូន្មានថែទាំថ្ងៃនេះ"
+    },
+    {
+      "name": "h6_voice_toggle",
+      "value": "សំឡេងអានការស្វាគមន៍"
+    },
+    {
+      "name": "h6_voice_hint",
+      "value": "តាមលំនាំដើមនឹងអានការស្វាគមន៍ដោយសំឡេង; បើមិនចង់ស្តាប់ អាចបិទកុងតាក់នេះ ការកំណត់នឹងត្រូវចងចាំ។"
+    },
+    {
+      "name": "h6_daily_care_entry",
+      "value": "ការអមដំណើរថែទាំប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "h6_got_it",
+      "value": "យល់ហើយ"
+    },
+    {
+      "name": "h6_refresh",
+      "value": "ផ្ទុកឡើងវិញ"
+    },
+    {
+      "name": "h6_sleep_state",
+      "value": "ស្ថានភាពគេង"
+    },
+    {
+      "name": "h6_sleep_on_short",
+      "value": "បានចូលរបៀបគេងយប់នេះ (បិទការជូនដំណឹងនៅសល់)"
+    },
+    {
+      "name": "h6_sleep_off_short",
+      "value": "មិនទាន់ចូលរបៀបគេង"
+    },
+    {
+      "name": "h6_nap_state",
+      "value": "ការរកឃើញការគេងថ្ងៃត្រង់"
+    },
+    {
+      "name": "h6_nap_detected_short",
+      "value": "បានរកឃើញ និងកត់ត្រា"
+    },
+    {
+      "name": "h6_nap_none",
+      "value": "មិនទាន់រកឃើញ"
+    },
+    {
+      "name": "h6_reminders",
+      "value": "ការជូនដំណឹងថ្ងៃនេះ"
+    },
+    {
+      "name": "h6_no_reminders",
+      "value": "ថ្ងៃនេះគ្មានការជូនដំណឹង"
+    },
+    {
+      "name": "h6_done",
+      "value": "រួចរាល់"
+    },
+    {
+      "name": "h6_snooze",
+      "value": "ពន្យារ 15 នាទី"
+    },
+    {
+      "name": "h6_sleep_toggle",
+      "value": "ប្តូរស្ថានភាពគេង"
+    },
+    {
+      "name": "h6_reminder_note",
+      "value": "ការជូនដំណឹងដំណើរការក្នុងឧបករណ៍តាមកាលវិភាគម៉ាស៊ីនមេ; កម្មវិធីត្រូវដំណើរការ ឬបើកការត្រួតពិនិត្យផ្ទៃខាងក្រោយ។"
+    },
+    {
+      "name": "h6_reminder_notify_title",
+      "value": "ការជូនដំណឹងថែទាំ"
+    },
+    {
+      "name": "h6_checkin_done",
+      "value": "បានកត់ត្រាថារួចរាល់"
+    },
+    {
+      "name": "h6_sleep_on",
+      "value": "បានចូលរបៀបគេង បិទការជូនដំណឹងនៅសល់យប់នេះ"
+    },
+    {
+      "name": "h6_snooze_set",
+      "value": "បានពន្យារការជូនដំណឹង 15 នាទី"
+    },
+    {
+      "name": "h6_nap_detected",
+      "value": "បានរកឃើញការគេងថ្ងៃត្រង់ និងកត់ត្រាស្វ័យប្រវត្តិ"
+    },
+    {
+      "name": "h6_morning_settings",
+      "value": "ការស្វាគមន៍ប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "h6_morning_settings_desc",
+      "value": "បង្ហាញការស្វាគមន៍ពេលបើកកម្មវិធីដំបូងពី 05:00–11:00; អាចបិទសំឡេងបាន។"
+    },
+    {
+      "name": "h6_preview",
+      "value": "មើលការស្វាគមន៍ជាមុន"
+    },
+    {
+      "name": "h6_previewing",
+      "value": "កំពុងបង្កើត…"
+    },
+    {
+      "name": "h6_preview_popup",
+      "value": "មើលផ្ទាំងស្វាគមន៍ពេលព្រឹកជាមុន"
+    },
+    {
+      "name": "h6_referral_title",
+      "value": "ណែនាំហើយទទួលរង្វាន់"
+    },
+    {
+      "name": "h6_referral_desc",
+      "value": "ចែករំលែកកម្មវិធីទៅមិត្តភក្តិ។ ពេលពួកគេចុះឈ្មោះដោយកូដរបស់អ្នក អ្នកទទួលបានពិន្ទុ (1 ពិន្ទុ ≈ 1 យន់)។"
+    },
+    {
+      "name": "h6_referral_code",
+      "value": "កូដណែនាំរបស់ខ្ញុំ"
+    },
+    {
+      "name": "h6_referral_link",
+      "value": "តំណចុះឈ្មោះ"
+    },
+    {
+      "name": "h6_copy_referral",
+      "value": "ចម្លងកូដ/តំណ"
+    },
+    {
+      "name": "h6_referral_copied",
+      "value": "បានចម្លងកូដ និងតំណ"
+    },
+    {
+      "name": "h6_invited",
+      "value": "បានអញ្ជើញ (នាក់)"
+    },
+    {
+      "name": "h6_points",
+      "value": "ពិន្ទុសរុប (≈ យន់)"
+    },
+    {
+      "name": "h6_invitees",
+      "value": "មិត្តភក្តិដែលខ្ញុំបានអញ្ជើញ"
+    },
+    {
+      "name": "h6_no_invitees",
+      "value": "មិនទាន់មានកំណត់ត្រាអញ្ជើញ។ ចុច \"ចម្លងកូដ/តំណ\" ខាងលើដើម្បីចែករំលែក។"
+    },
+    {
+      "name": "h6_referral_rules",
+      "value": "ពិន្ទុ និងរយៈពេលសាកល្បងអនុវត្តតាមវិធានវេទិកា។"
+    },
+    {
+      "name": "h6_pending_title",
+      "value": "សំណើចូលរួមកំពុងរង់ចាំពិនិត្យ"
+    },
+    {
+      "name": "h6_pending_family",
+      "value": "គ្រួសារដែលបានស្នើ"
+    },
+    {
+      "name": "h6_pending_desc",
+      "value": "សំណើចូលរួមត្រូវបានផ្ញើ ហើយកំពុងរង់ចាំអ្នកបង្កើតគ្រួសារពិនិត្យ; បន្ទាប់ពីអនុម័ត កំណត់ត្រានឹងផ្ទុកដោយស្វ័យប្រវត្តិ។"
+    },
+    {
+      "name": "h6_pending_refresh",
+      "value": "ផ្ទុកស្ថានភាពពិនិត្យឡើងវិញ"
+    },
+    {
+      "name": "h6_pending_reapply",
+      "value": "បញ្ចូលកូដអញ្ជើញម្តងទៀត"
+    },
+    {
+      "name": "h6_readonly_banner",
+      "value": "អានតែប៉ុណ្ណោះ៖ អ្នកកំពុងមើលកំណត់ត្រាសុខភាពសមាជិកគ្រួសារ មិនអាចកែបានទេ។"
+    },
+    {
+      "name": "h6_readonly_toast",
+      "value": "របៀបអានតែប៉ុណ្ណោះ៖ មិនអាចកែកំណត់ត្រាសមាជិកគ្រួសារបានទេ"
+    },
+    {
+      "name": "h6_date_select",
+      "value": "ជ្រើសរើសកាលបរិច្ឆេទ"
+    },
+    {
+      "name": "h6_date_picker_title",
+      "value": "ជ្រើសរើសឆ្នាំ/ខែ/ថ្ងៃ"
+    },
+    {
+      "name": "h6_cancel",
+      "value": "បោះបង់"
+    },
+    {
+      "name": "h6_confirm",
+      "value": "យល់ព្រម"
+    },
+    {
+      "name": "h6_register_referral",
+      "value": "កូដណែនាំ (ស្រេចចិត្ត)"
+    },
+    {
+      "name": "h6_ignore",
+      "value": "មិនយកចិត្តទុកដាក់"
+    },
+    {
+      "name": "g_title",
+      "value": "គោលការណ៍ថែទាំថ្ងៃនេះ"
+    },
+    {
+      "name": "g_headline",
+      "value": "ចំណុចសំខាន់ថ្ងៃនេះ"
+    },
+    {
+      "name": "g_basis",
+      "value": "មូលដ្ឋាន"
+    },
+    {
+      "name": "g_exercise",
+      "value": "ដំបូន្មានហាត់ប្រាណ"
+    },
+    {
+      "name": "g_meals",
+      "value": "ដំបូន្មានអាហារ"
+    },
+    {
+      "name": "g_breakfast",
+      "value": "អាហារពេលព្រឹក"
+    },
+    {
+      "name": "g_lunch",
+      "value": "អាហារពេលថ្ងៃត្រង់"
+    },
+    {
+      "name": "g_dinner",
+      "value": "អាហារពេលល្ងាច"
+    },
+    {
+      "name": "g_energy",
+      "value": "បំពេញថាមពល"
+    },
+    {
+      "name": "g_avoid",
+      "value": "អ្វីដែលមិនគួរធ្វើបំផុត"
+    },
+    {
+      "name": "g_taboo",
+      "value": "ការហាមឃាត់ / អាហារហាម"
+    },
+    {
+      "name": "g_watch",
+      "value": "ត្រូវយកចិត្តទុកដាក់"
+    },
+    {
+      "name": "g_disclaimer",
+      "value": "គោលការណ៍នេះបង្កើតដោយ AI ពីកំណត់ត្រា និងទិន្នន័យ 3 ថ្ងៃចុងក្រោយ; សម្រាប់យោងសុខភាពប៉ុណ្ណោះ មិនមែនការធ្វើរោគវិនិច្ឆ័យវេជ្ជសាស្ត្រ។"
+    },
+    {
+      "name": "g_refresh",
+      "value": "ផ្ទុកឡើងវិញ"
+    },
+    {
+      "name": "g_loading",
+      "value": "កំពុងបង្កើតគោលការណ៍ថ្ងៃនេះ…"
+    },
+    {
+      "name": "g_failed",
+      "value": "បង្កើតបរាជ័យ"
+    },
+    {
+      "name": "g_open",
+      "value": "មើលគោលការណ៍ពេញលេញ"
+    },
+    {
+      "name": "g_home",
+      "value": "ត្រឡប់ក្រោយ"
+    },
+    {
+      "name": "f_qr",
+      "value": "កូដ QR ណែនាំរបស់ខ្ញុំ"
+    },
+    {
+      "name": "f_share",
+      "value": "ចែករំលែកទៅមិត្តភក្តិ"
+    },
+    {
+      "name": "f_share_fail",
+      "value": "ផ្ទាំងចែករំលែកមិនអាចប្រើបាន បានចម្លងតំណ"
+    },
+    {
+      "name": "f_share_text",
+      "value": "សាកល្បង Lingdong Kangyang Cloud ចុះឈ្មោះដោយកូដណែនាំ: "
+    },
+    {
+      "name": "s_system_on",
+      "value": "បានបង្កើតការរំលឹកប្រតិទិនប្រព័ន្ធ (ដំណើរការទោះបិទកម្មវិធី)"
+    },
+    {
+      "name": "s_system_off",
+      "value": "ការរំលឹកប្រព័ន្ធមិនអាចប្រើបាន បានប្តូរទៅការរំលឹកក្នុងកម្មវិធី"
+    },
+    {
+      "name": "s_system_note",
+      "value": "ការរំលឹកប្រព័ន្ធមិនសមកាលកម្មជាមួយសកម្មភាពក្នុងកម្មវិធី សូមចុះឈ្មោះក្នុងកម្មវិធី"
+    },
+    {
+      "name": "t_fallback",
+      "value": "គ្មានសំឡេងប្រព័ន្ធសម្រាប់ភាសានេះ ប្រើសំឡេងចិនជំនួស"
+    },
+    {
+      "name": "t_lang_note",
+      "value": "សំឡេងប្រើភាសាប្រព័ន្ធបើមាន បើគ្មានប្រើភាសាចិន។"
+    },
+    {
+      "name": "r_guidance_entry",
+      "value": "គោលការណ៍ថែទាំពេញលេញ"
+    },
+    {
+      "name": "w_kangyang_user",
+      "value": "អ្នកប្រើថែទាំ"
+    },
+    {
+      "name": "w_unknown",
+      "value": "មិនដឹង"
+    },
+    {
+      "name": "w_none",
+      "value": "គ្មាន"
+    },
+    {
+      "name": "w_record",
+      "value": "កំណត់ត្រា"
+    },
+    {
+      "name": "w_date_unfilled",
+      "value": "មិនបានបំពេញកាលបរិច្ឆេទ"
+    },
+    {
+      "name": "w_org_unfilled",
+      "value": "មិនបានបំពេញស្ថាប័ន"
+    },
+    {
+      "name": "w_family_invite",
+      "value": "ការអញ្ជើញគ្រួសារ"
+    },
+    {
+      "name": "w_user_invite",
+      "value": "ការអញ្ជើញអ្នកប្រើ"
+    },
+    {
+      "name": "w_not_graded",
+      "value": "មិនបានចាត់ថ្នាក់"
+    },
+    {
+      "name": "w_dataset",
+      "value": "សំណុំទិន្នន័យ"
+    },
+    {
+      "name": "w_unlabeled",
+      "value": "មិនបានដាក់ស្លាក"
+    },
+    {
+      "name": "w_online",
+      "value": "អនឡាញ"
+    },
+    {
+      "name": "w_offline",
+      "value": "អុហ្វឡាញ"
+    },
+    {
+      "name": "w_age_unfilled",
+      "value": "មិនបានបំពេញអាយុ"
+    },
+    {
+      "name": "w_unassessed",
+      "value": "មិនបានវាយតម្លៃ"
+    },
+    {
+      "name": "w_rule_fallback",
+      "value": "(បម្រុងដោយច្បាប់)"
+    },
+    {
+      "name": "w_unnamed",
+      "value": "គ្មានឈ្មោះ"
+    },
+    {
+      "name": "w_list_sep",
+      "value": ", "
+    },
+    {
+      "name": "tpl_greeting",
+      "value": "អរុណសួស្តី {0}"
+    },
+    {
+      "name": "tpl_missing_items",
+      "value": "នៅខ្វះ {0} ធាតុ: {1}"
+    },
+    {
+      "name": "tpl_pair",
+      "value": "{0} · {1}"
+    },
+    {
+      "name": "tpl_completeness",
+      "value": "ភាពពេញលេញនៃកំណត់ត្រា {0}%"
+    },
+    {
+      "name": "tpl_missing_prefix",
+      "value": "ត្រូវបន្ថែម: {0}"
+    },
+    {
+      "name": "tpl_recent_checkup",
+      "value": "ការពិនិត្យសុខភាពចុងក្រោយ: {0} · ឯកសារ {1}"
+    },
+    {
+      "name": "tpl_message_count",
+      "value": "{0} សារ"
+    },
+    {
+      "name": "tpl_attachment",
+      "value": "រូបភាពដែលបានជ្រើស: {0}"
+    },
+    {
+      "name": "tpl_escalations",
+      "value": "មាន {0} កំណត់ត្រារួចហើយ"
+    },
+    {
+      "name": "tpl_invite_type",
+      "value": "ប្រភេទការអញ្ជើញ: {0}"
+    },
+    {
+      "name": "tpl_invite_family",
+      "value": "គ្រួសារដែលបានអញ្ជើញ: {0}"
+    },
+    {
+      "name": "tpl_checkup_metrics",
+      "value": "ចំនួនវិមាត្រសរុប {0}"
+    },
+    {
+      "name": "tpl_status",
+      "value": "ស្ថានភាព: {0}"
+    },
+    {
+      "name": "tpl_selected_metrics",
+      "value": "វិមាត្រ {0}"
+    },
+    {
+      "name": "tpl_weekly_goal",
+      "value": "ហួសកំណត់ {0} · សម្រេចគោលដៅ {1}"
+    },
+    {
+      "name": "tpl_goal_progress",
+      "value": "បច្ចុប្បន្ន {0} / គោលដៅ {1} {2}"
+    },
+    {
+      "name": "tpl_profile_updates",
+      "value": "{0} ការអាប់ដេតរង់ចាំបញ្ជាក់"
+    },
+    {
+      "name": "tpl_abnormal_metrics",
+      "value": "វិមាត្រខុសប្រក្រតី {0}"
+    },
+    {
+      "name": "tpl_trend_point",
+      "value": "{0} ចំណុចទិន្នន័យ · {1}"
+    },
+    {
+      "name": "tpl_heart_rate",
+      "value": "ចង្វាក់បេះដូងផ្ទាល់: {0} ({1})"
+    },
+    {
+      "name": "tpl_bp",
+      "value": "សម្ពាធឈាម: {0}"
+    },
+    {
+      "name": "tpl_spo2",
+      "value": "អុកស៊ីសែនក្នុងឈាម: {0}"
+    },
+    {
+      "name": "tpl_weight",
+      "value": "ទម្ងន់: {0}"
+    },
+    {
+      "name": "tpl_temperature",
+      "value": "សីតុណ្ហភាព: {0}"
+    },
+    {
+      "name": "tpl_glucose",
+      "value": "ជាតិស្ករក្នុងឈាម: {0}"
+    },
+    {
+      "name": "tpl_device_status",
+      "value": "ស្ថានភាព: {0} · សមកាលកម្មចុងក្រោយ: {1}"
+    },
+    {
+      "name": "tpl_score",
+      "value": "ពិន្ទុ: {0}"
+    },
+    {
+      "name": "tpl_triage",
+      "value": "ការចាត់ថ្នាក់: {0}"
+    },
+    {
+      "name": "tpl_risk",
+      "value": "ហានិភ័យ: {0}"
+    },
+    {
+      "name": "tpl_supplier",
+      "value": "អ្នកផ្គត់ផ្គង់: {0}"
+    },
+    {
+      "name": "tpl_config",
+      "value": "ការកំណត់: {0}"
+    },
+    {
+      "name": "tpl_version",
+      "value": "កំណែ: {0} · ArkUI ដើមទាំងស្រុង"
+    },
+    {
+      "name": "tpl_tongue_datasets",
+      "value": "{0} សំណុំទិន្នន័យ"
+    },
+    {
+      "name": "tpl_tongue_samples_total",
+      "value": "{0} មេតាដាតាគំរូសរុប"
+    },
+    {
+      "name": "tpl_tongue_count",
+      "value": "{0} ធាតុ"
+    },
+    {
+      "name": "tpl_tongue_benchmark",
+      "value": "{0} · {1} គំរូ"
+    },
+    {
+      "name": "tpl_tongue_sample",
+      "value": "{0} · {1} · {2}"
+    },
+    {
+      "name": "tpl_tongue_total_offset",
+      "value": "សរុប {0} ធាតុ អុហ្វសិតបច្ចុប្បន្ន {1}"
+    },
+    {
+      "name": "tpl_coach_meta",
+      "value": "{0} · បទពិសោធន៍ {1} ឆ្នាំ · {2}"
+    },
+    {
+      "name": "tpl_coach_rating",
+      "value": "ពិន្ទុ {0} · ប្រឹក្សា {1} ដង"
+    },
+    {
+      "name": "tpl_coach_specialties",
+      "value": "ជំនាញ: {0}"
+    },
+    {
+      "name": "tpl_coach_advice",
+      "value": "ដំបូន្មានអ្នកថែទាំ: {0}"
+    },
+    {
+      "name": "tpl_persona",
+      "value": "ចំណេះដឹងសុខភាព: {0} · ការគោរពតាម: {1}%"
+    },
+    {
+      "name": "tpl_member_meta",
+      "value": "{0} · អាយុ {1} · {2}"
+    },
+    {
+      "name": "tpl_current_member",
+      "value": "សមាជិកបច្ចុប្បន្ន: {0} ({1})"
+    },
+    {
+      "name": "tpl_server_url",
+      "value": "អាសយដ្ឋានម៉ាស៊ីនមេ: https://tend.ldityun.com"
+    },
+    {
+      "name": "tpl_membership_status",
+      "value": "ស្ថានភាពបច្ចុប្បន្ន: {0}"
+    },
+    {
+      "name": "tpl_membership_plan",
+      "value": "កញ្ចប់: {0} · នៅសល់ {1} ថ្ងៃ"
+    },
+    {
+      "name": "tpl_membership_expire",
+      "value": "ផុតកំណត់: {0}"
+    },
+    {
+      "name": "tpl_coach_meta_short",
+      "value": "{0} · បទពិសោធន៍ {1} ឆ្នាំ"
+    },
+    {
+      "name": "tpl_coach_online_rating",
+      "value": "{0} · ពិន្ទុ {1}"
+    },
+    {
+      "name": "tpl_membership_line",
+      "value": "ស្ថានភាពសមាជិក: {0} · {1} · នៅសល់ {2} ថ្ងៃ"
+    },
+    {
+      "name": "tpl_ai_model",
+      "value": "គំរូវិភាគ: {0}{1}"
+    },
+    {
+      "name": "tpl_weekly_progress",
+      "value": "បានបញ្ចប់ {0}/{1} · អត្រាបញ្ចប់ {2}%"
+    },
+    {
+      "name": "tpl_mental_severity",
+      "value": "កម្រិត៖ {0}{1}"
+    },
+    {
+      "name": "tpl_mental_score",
+      "value": "({0}/{1})"
+    },
+    {
+      "name": "tpl_concern_mention",
+      "value": "(បានលើកឡើង {0} ដង)"
+    },
+    {
+      "name": "tpl_wearable_note",
+      "value": "ទិន្នន័យឧបករណ៍ពាក់ {0} · ការប៉ាន់ស្មានដោយពន្លឺ; សម្ពាធឈាម/SpO2/HRV គ្រាន់តែជាឯកសារយោងនិន្នាការ"
+    },
+    {
+      "name": "tpl_ecg_progress",
+      "value": "វឌ្ឍនភាព {0}% · គំរូ {1} · ដាក់ដៃម្ខាងទៀតលើអេឡិចត្រូតខាងក្រៅរបស់ចិញ្ចៀន"
+    },
+    {
+      "name": "w_unsynced",
+      "value": "មិនបានសមកាលកម្ម"
+    },
+    {
+      "name": "tpl_persona_created",
+      "value": "បានបង្កើតគោលដៅពីប្រវត្តិរូប បន្ថែម {0} គោលដៅ"
+    },
+    {
+      "name": "tpl_persona_rebuilt",
+      "value": "បានកសាងប្រវត្តិរូបឡើងវិញ (កំណែ {0})"
+    },
+    {
+      "name": "w_invite_invalid",
+      "value": "កូដអញ្ជើញមិនត្រឹមត្រូវ ឬផុតកំណត់"
+    },
+    {
+      "name": "tpl_msg_000",
+      "value": "ចង្វាក់បេះដូង៖ {0} bpm"
+    },
+    {
+      "name": "tpl_msg_001",
+      "value": "សម្ពាធឈាម៖ {0} mmHg"
+    },
+    {
+      "name": "tpl_msg_002",
+      "value": "អុកស៊ីសែនក្នុងឈាម៖ {0}%"
+    },
+    {
+      "name": "tpl_msg_003",
+      "value": "រកឃើញ {0} ឧបករណ៍"
+    },
+    {
+      "name": "tpl_err_004",
+      "value": "រក្សាទុកភាសាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_005",
+      "value": "ផ្ទុកកំណត់ត្រាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_006",
+      "value": "ចុះឈ្មោះបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_007",
+      "value": "បញ្ចប់ការណែនាំបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_008",
+      "value": "ផ្ទុកនិន្នាការបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_009",
+      "value": "ស្កេនបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_msg_010",
+      "value": "{0} បានសមកាលកម្មទៅកំណត់ត្រា"
+    },
+    {
+      "name": "tpl_err_011",
+      "value": "អានទិន្នន័យហើយ សមកាលកម្មបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_msg_012",
+      "value": "កំពុងភ្ជាប់ {0}…"
+    },
+    {
+      "name": "tpl_err_013",
+      "value": "ភ្ជាប់បរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_014",
+      "value": "អានសេវាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_015",
+      "value": "ផ្ទុកឧបករណ៍បរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_016",
+      "value": "ផ្ទុកបន្ទាត់ពេលវេលាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_017",
+      "value": "ផ្ទុកកំណត់ត្រាប្រឹក្សាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_018",
+      "value": "បង្កើតកំណត់ត្រាប្រឹក្សាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_019",
+      "value": "ដាក់ស្នើកម្រងសំណួរបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_020",
+      "value": "វិភាគរូបភាពអណ្តាតបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_021",
+      "value": "វិភាគបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_022",
+      "value": "ពិនិត្យថ្នាំបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_023",
+      "value": "ផ្ទុកដំបូន្មានបង្ការបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_024",
+      "value": "ដកវិញបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_025",
+      "value": "អនុម័តបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_026",
+      "value": "លុបគោលដៅបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_027",
+      "value": "បោះបង់ភារកិច្ចបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_028",
+      "value": "ធ្វើបច្ចុប្បន្នភាពភារកិច្ចបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_029",
+      "value": "អនុវត្តបច្ចុប្បន្នភាពបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_030",
+      "value": "ផ្ទុកអ្នកប្រឹក្សាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_031",
+      "value": "ធ្វើឱ្យសកម្មបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_032",
+      "value": "ធ្វើបច្ចុប្បន្នភាពគោលដៅបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_033",
+      "value": "បង្កើតគោលដៅបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_034",
+      "value": "បង្កើតភារកិច្ចបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_035",
+      "value": "ផ្ទុកការប្រឹក្សាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_036",
+      "value": "ផ្ទុកព័ត៌មានលម្អិតប្រឹក្សាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_037",
+      "value": "ផ្ញើបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_038",
+      "value": "ដាក់ស្នើការប្រឹក្សាបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_039",
+      "value": "បង្កើតគោលដៅពីប្រវត្តិរូបបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_040",
+      "value": "ផ្ទុករបាយការណ៍ប្រចាំសប្តាហ៍បរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_041",
+      "value": "ផ្ទុកគោលដៅបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_042",
+      "value": "ផ្ទុកប្រវត្តិបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_043",
+      "value": "ផ្ទុករបាយការណ៍បរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_044",
+      "value": "ញែកវិភាគបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_045",
+      "value": "ផ្ទុកគ្រួសារបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_046",
+      "value": "ធ្វើបច្ចុប្បន្នភាពគ្រួសារបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_047",
+      "value": "បង្កើតគ្រួសារបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_048",
+      "value": "បន្ថែមសមាជិកបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_049",
+      "value": "បង្កើតការអញ្ជើញបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_050",
+      "value": "លុបគ្រួសារបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_051",
+      "value": "ប្តូរសមាជិកបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_052",
+      "value": "បន្ថែមការពិនិត្យសុខភាពបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_053",
+      "value": "ផ្ទុកការពិនិត្យសុខភាពបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_054",
+      "value": "ផ្ទុកឡើងបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_055",
+      "value": "ផ្ទុកឯកសារបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_056",
+      "value": "រក្សាទុកបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_057",
+      "value": "នាំចេញបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_058",
+      "value": "ចាប់ផ្តើមបញ្ចូលសំឡេងបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_059",
+      "value": "ចម្លងបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_060",
+      "value": "លុបសារបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_061",
+      "value": "ផ្ទុកសំណុំទិន្នន័យអណ្តាតបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_062",
+      "value": "ផ្ទុកគំរូបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_063",
+      "value": "ផ្ទុកបច្ចុប្បន្នភាពរង់ចាំបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_064",
+      "value": "ផ្ទុកប្រវត្តិរូបបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_065",
+      "value": "កសាងឡើងវិញបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_066",
+      "value": "រក្សាទុកប្រវត្តិរូបបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_067",
+      "value": "ផ្ទុកបញ្ជីម៉ូដែលបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_msg_068",
+      "value": "ការផ្ទៀងផ្ទាត់ជោគជ័យ{0}"
+    },
+    {
+      "name": "tpl_err_069",
+      "value": "ការផ្ទៀងផ្ទាត់បរាជ័យ{0}"
+    },
+    {
+      "name": "tpl_err_070",
+      "value": "ការផ្ទៀងផ្ទាត់បរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_071",
+      "value": "រក្សាទុកម៉ូដែលបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_072",
+      "value": "លុបអ្នកផ្គត់ផ្គង់បរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_073",
+      "value": "លុបម៉ូដែលបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_074",
+      "value": "បន្ថែមអ្នកផ្គត់ផ្គង់បរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_075",
+      "value": "ជ្រើសរើសរូបភាពបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_076",
+      "value": "ជ្រើសរើសឯកសារបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_msg_077",
+      "value": "មិនអាចឆ្លើយបាន៖ {0}"
+    },
+    {
+      "name": "tpl_err_078",
+      "value": "ផ្ទុកប្រវត្តិសំណួរបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_079",
+      "value": "ផ្ទុកសម័យបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_080",
+      "value": "លុបសម័យបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_081",
+      "value": "ដាក់ស្នើការដំឡើងបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_err_082",
+      "value": "ផ្ទៀងផ្ទាត់កូដអញ្ជើញបរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_msg_083",
+      "value": "អាយុ {0}"
+    },
+    {
+      "name": "tpl_msg_084",
+      "value": "ថ្ងៃនេះ {0}"
+    },
+    {
+      "name": "tpl_msg_085",
+      "value": "ម្សិលមិញ {0}"
+    },
+    {
+      "name": "tpl_msg_086",
+      "value": "បានធ្វើបច្ចុប្បន្នភាព {0}"
+    },
+    {
+      "name": "tpl_err_087",
+      "value": "ទិន្នន័យឧបករណ៍ពាក់មិនអាចប្រើបាន៖ {0}"
+    },
+    {
+      "name": "tpl_err_088",
+      "value": "ទិដ្ឋភាពសុខភាពមិនអាចប្រើបាន៖ {0}"
+    },
+    {
+      "name": "tpl_err_089",
+      "value": "ការបកស្រាយ AI មិនអាចប្រើបាន៖ {0}"
+    },
+    {
+      "name": "tpl_msg_090",
+      "value": "រួម៖ {0}\n"
+    },
+    {
+      "name": "tpl_msg_091",
+      "value": "ស្ថានភាពរាងកាយ៖ {0}\n"
+    },
+    {
+      "name": "tpl_msg_092",
+      "value": "ស្ថានភាពបច្ចុប្បន្ន៖ {0}\n"
+    },
+    {
+      "name": "tpl_msg_093",
+      "value": "ដំបូន្មាន៖ {0}\n"
+    },
+    {
+      "name": "tpl_msg_094",
+      "value": "បង្កើតនៅ {0}"
+    },
+    {
+      "name": "tpl_msg_095",
+      "value": "ពិន្ទុសុខភាពរួម {0} ({1})"
+    },
+    {
+      "name": "tpl_msg_096",
+      "value": "30 ថ្ងៃចុងក្រោយ {0} កំណត់ត្រា · មធ្យម {1} {2}"
+    },
+    {
+      "name": "tpl_msg_097",
+      "value": " · អប្បបរមា {0} · អតិបរមា {1}"
+    },
+    {
+      "name": "tpl_err_098",
+      "value": "ផ្ទុកព័ត៌មានលម្អិតវិមាត្របរាជ័យ៖ {0}"
+    },
+    {
+      "name": "tpl_msg_099",
+      "value": "ចង្វាក់បេះដូង {0} bpm"
+    },
+    {
+      "name": "tpl_msg_100",
+      "value": "ដង្ហើម {0} /នាទី"
+    },
+    {
+      "name": "tpl_msg_101",
+      "value": "កូដជំនួយប្រភេទឧបករណ៍ {0}"
+    },
+    {
+      "name": "tpl_msg_102",
+      "value": "សន្ទស្សន៍ហានិភ័យ {0}"
+    },
+    {
+      "name": "tpl_msg_103",
+      "value": "(បម្រុងដោយច្បាប់) {0}"
+    },
+    {
+      "name": "tpl_err_104",
+      "value": "សេវាបកស្រាយ AI មិនអាចប្រើបាន៖ {0}\nសូមយោងលើការវិភាគឧបករណ៍ ប្រសិនបើមិនស្រួលសូមទៅពេទ្យ។"
+    },
+    {
+      "name": "tpl_msg_105",
+      "value": "ស្ថានភាពវដ្ត៖ {0}\n"
+    },
+    {
+      "name": "tpl_msg_106",
+      "value": "រយៈពេលរដូវ៖ {0} ថ្ងៃ\n"
+    },
+    {
+      "name": "tpl_msg_107",
+      "value": "ចន្លោះវដ្ត៖ {0} ថ្ងៃ\n"
+    },
+    {
+      "name": "tpl_msg_108",
+      "value": "រដូវចុងក្រោយ៖ {0}-{1}-{2}\n"
+    },
+    {
+      "name": "tpl_msg_109",
+      "value": "បានធ្វើបច្ចុប្បន្នភាព {0}"
+    },
+    {
+      "name": "tpl_msg_113",
+      "value": "ឧបករណ៍ពាក់ {0}"
+    },
+    {
+      "name": "w_attention",
+      "value": "ត្រូវយកចិត្តទុកដាក់"
+    },
+    {
+      "name": "m_personal",
+      "value": "សមាជិកបុគ្គល"
+    },
+    {
+      "name": "m_family",
+      "value": "សមាជិកគ្រួសារ"
+    },
+    {
+      "name": "m_tier_pick",
+      "value": "ជ្រើសរើសកម្រិតប្រចាំឆ្នាំ"
+    },
+    {
+      "name": "m_price_year",
+      "value": "¥{0} / ឆ្នាំ"
+    },
+    {
+      "name": "m_price_person",
+      "value": "¥{0} / នាក់ / ឆ្នាំ"
+    },
+    {
+      "name": "m_quota_title",
+      "value": "កូតា AI ឆ្នាំនេះ (ប្រើ / នៅសល់)"
+    },
+    {
+      "name": "m_quota_line",
+      "value": "ប្រើ {0} / នៅសល់ {1} (សរុប {2})"
+    },
+    {
+      "name": "m_quota_note",
+      "value": "កូតាកំណត់ឡើងវិញតាមឆ្នាំប្រតិទិន; គម្រោងគ្រួសារចែករំលែកកូតាតែមួយ។"
+    },
+    {
+      "name": "m_my_membership",
+      "value": "សមាជិកភាព: ¥{0}/ឆ្នាំ · AI នៅសល់ {1} · ញែករបាយការណ៍ {2} · វិភាគសុខភាព {3}"
+    },
+    {
+      "name": "m_no_quota",
+      "value": "គ្មានព័ត៌មានកូតា"
+    },
+    {
+      "name": "m_buy",
+      "value": "ជាវឥឡូវ"
+    },
+    {
+      "name": "m_renew",
+      "value": "បន្ត"
+    },
+    {
+      "name": "m_busy",
+      "value": "កំពុងដំណើរការ"
+    },
+    {
+      "name": "m_family_hint",
+      "value": "គម្រោងគ្រួសារគិតតាមចំនួនសមាជិកបច្ចុប្បន្ន និងចែករំលែកកូតា; កូតាកើនតាមចំនួនសមាជិក។"
+    },
+    {
+      "name": "m_price_only_hint",
+      "value": "តម្លៃបង្ហាញបន្ទាប់ពីជ្រើសកម្រិត; កូតាធ្វើឱ្យស្រស់ជារៀងរាល់ឆ្នាំ និងមិនរមូរទៅឆ្នាំក្រោយ។"
+    },
+    {
+      "name": "m_feature_ai",
+      "value": "AI chat"
+    },
+    {
+      "name": "m_feature_report",
+      "value": "ញែករបាយការណ៍"
+    },
+    {
+      "name": "m_feature_analysis",
+      "value": "វិភាគសុខភាព"
+    },
+    {
+      "name": "c_risk_pending",
+      "value": "រង់ចាំបកស្រាយ"
+    },
+    {
+      "name": "c_risk_low",
+      "value": "ហានិភ័យទាប"
+    },
+    {
+      "name": "c_risk_medium",
+      "value": "ហានិភ័យមធ្យម"
+    },
+    {
+      "name": "c_risk_high",
+      "value": "ហានិភ័យខ្ពស់"
+    },
+    {
+      "name": "c_analysis_btn",
+      "value": "មើលការបកស្រាយវេជ្ជសាស្ត្រពេញលេញ និងដំបូន្មាន"
+    },
+    {
+      "name": "c_analysis_title",
+      "value": "ការបកស្រាយរបាយការណ៍ពិនិត្យ"
+    },
+    {
+      "name": "c_overall",
+      "value": "ការវាយតម្លៃរួម: {0}"
+    },
+    {
+      "name": "c_item_analysis",
+      "value": "ការបកស្រាយវិមាត្រនីមួយៗ"
+    },
+    {
+      "name": "c_item_line",
+      "value": "{0}: {1} {2} · {3}"
+    },
+    {
+      "name": "c_reference",
+      "value": "ជួរយោង: {0}"
+    },
+    {
+      "name": "c_item_advice",
+      "value": "ដំបូន្មាន: {0}"
+    },
+    {
+      "name": "c_care_section",
+      "value": "ដំបូន្មានថែទាំ និងតាមដាន"
+    },
+    {
+      "name": "c_notes",
+      "value": "របាយការណ៍ក៏បានលើកឡើង: {0}"
+    },
+    {
+      "name": "c_close",
+      "value": "បិទ"
+    },
+    {
+      "name": "c_no_analysis",
+      "value": "មិនទាន់មានការបកស្រាយ"
+    },
+    {
+      "name": "g_wait_0700",
+      "value": "គោលការណ៍ថ្ងៃនេះនឹងធ្វើបច្ចុប្បន្នភាពមុន 07:00 (ម្តងក្នុងមួយថ្ងៃ)"
+    },
+    {
+      "name": "g_already",
+      "value": "គោលការណ៍ថ្ងៃនេះត្រូវបានបង្កើតរួចហើយ; នឹងធ្វើបច្ចុប្បន្នភាពព្រឹកស្អែក"
+    },
+    {
+      "name": "g_generating",
+      "value": "កំពុងបង្កើតគោលការណ៍ថ្ងៃនេះ (ម្តងក្នុងមួយថ្ងៃ)…"
+    },
+    {
+      "name": "g_failed_daily",
+      "value": "បង្កើតគោលការណ៍ថ្ងៃនេះបរាជ័យ; នឹងព្យាយាមម្តងទៀតព្រឹកស្អែក"
+    },
+    {
+      "name": "m_quota_exceeded",
+      "value": "កូតា AI ឆ្នាំនេះអស់ហើយ។ សូមដំឡើងកម្រិត ឬព្យាយាមម្តងទៀតឆ្នាំក្រោយ។"
+    },
+    {
+      "name": "m_quota_line_short",
+      "value": "ប្រើ {0} / នៅសល់ {1}"
+    },
+    {
+      "name": "m_family_bonus_title",
+      "value": "អត្ថប្រយោជន៍គ្រួសារ៖ សមាជិកម្នាក់ៗទទួលបានចំនួនសន្ទនា AI បន្ថែម 30 ដង/ឆ្នាំ"
+    },
+    {
+      "name": "m_family_bonus_line",
+      "value": "គម្រោងគ្រួសារ៖ សមាជិកម្នាក់ៗ {0} ដងសន្ទនា AI/ឆ្នាំ (គម្រោងបុគ្គលកម្រិតដូចគ្នា {1} + {2})"
+    },
+    {
+      "name": "m_family_seats_note",
+      "value": "កូតាគ្រួសារពង្រីកតាមចំនួនកៅអី៖ កូតាសរុប = កូតាក្នុងម្នាក់ × ចំនួនសមាជិកគ្រួសារ"
+    },
+    {
+      "name": "arc_title",
+      "value": "បណ្ណសារសុខភាពប្រវត្តិ"
+    },
+    {
+      "name": "arc_entry",
+      "value": "បណ្ណសារសុខភាពប្រវត្តិ"
+    },
+    {
+      "name": "arc_subtitle",
+      "value": "ពិន្ទុ និងសេចក្តីសង្ខេបប្រចាំថ្ងៃ / សប្តាហ៍ / ខែ / ឆ្នាំ"
+    },
+    {
+      "name": "arc_period_day",
+      "value": "ថ្ងៃ"
+    },
+    {
+      "name": "arc_period_week",
+      "value": "សប្តាហ៍"
+    },
+    {
+      "name": "arc_period_month",
+      "value": "ខែ"
+    },
+    {
+      "name": "arc_period_year",
+      "value": "ឆ្នាំ"
+    },
+    {
+      "name": "arc_score",
+      "value": "ពិន្ទុរួម"
+    },
+    {
+      "name": "arc_score_note",
+      "value": "ពិន្ទុត្រូវបានគណនាបែបអាស្រ័យលើកំណត់ត្រាចុងក្រោយ"
+    },
+    {
+      "name": "arc_summary_title",
+      "value": "ទិដ្ឋភាពរួមនៃរយៈពេល"
+    },
+    {
+      "name": "arc_focus_title",
+      "value": "ចំណុចដែលត្រូវយកចិត្តទុកដាក់"
+    },
+    {
+      "name": "arc_counts_title",
+      "value": "ស្ថិតិកំណត់ត្រា"
+    },
+    {
+      "name": "arc_metrics_title",
+      "value": "សូចនាករសុខភាព"
+    },
+    {
+      "name": "arc_count_events",
+      "value": "ព្រឹត្តិការណ៍សុខភាព {0}"
+    },
+    {
+      "name": "arc_count_checkups",
+      "value": "របាយការណ៍ពិនិត្យសុខភាព {0}"
+    },
+    {
+      "name": "arc_count_abnormal",
+      "value": "របាយការណ៍ហានិភ័យមធ្យម/ខ្ពស់ {0}"
+    },
+    {
+      "name": "arc_count_documents",
+      "value": "ឯកសារសុខភាព {0}"
+    },
+    {
+      "name": "arc_metric_sleep",
+      "value": "ការគេងជាមធ្យម {0} ម៉ោង"
+    },
+    {
+      "name": "arc_metric_steps",
+      "value": "ជំហាន {0}"
+    },
+    {
+      "name": "arc_metric_hr",
+      "value": "ចង្វាក់បេះដូង {0} bpm"
+    },
+    {
+      "name": "arc_metric_bp",
+      "value": "សម្ពាធឈាម {0} mmHg"
+    },
+    {
+      "name": "arc_metric_none",
+      "value": "គ្មាន"
+    },
+    {
+      "name": "arc_updated",
+      "value": "ធ្វើបច្ចុប្បន្នភាព {0}"
+    },
+    {
+      "name": "arc_cached",
+      "value": "ឃ្លាំងសម្ងាត់ក្នុងឧបករណ៍ 10 នាទី; ទំព័រធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិរៀងរាល់ 10 នាទី"
+    },
+    {
+      "name": "arc_loading",
+      "value": "កំពុងបង្កើតបណ្ណសារសុខភាព…"
+    },
+    {
+      "name": "arc_empty",
+      "value": "រយៈពេលនេះមានកំណត់ត្រាតិច; សូមបន្ថែមទិន្នន័យគេង សកម្មភាព និងពិនិត្យសុខភាព"
+    },
+    {
+      "name": "arc_error",
+      "value": "ផ្ទុកបណ្ណសារបរាជ័យ សូមព្យាយាមម្តងទៀត"
+    },
+    {
+      "name": "arc_no_member",
+      "value": "សូមបំពេញព័ត៌មានសុខភាពជាមុន"
+    },
+    {
+      "name": "fa_title",
+      "value": "ការជូនដំណឹងសុខភាពគ្រួសារ"
+    },
+    {
+      "name": "fa_entry",
+      "value": "ការជូនដំណឹងសុខភាពគ្រួសារ"
+    },
+    {
+      "name": "fa_subtitle",
+      "value": "ការជូនដំណឹងភាពមិនប្រក្រតីសុខភាពរបស់សមាជិកគ្រួសារទាំងអស់ (រួមទាំងអ្នក)"
+    },
+    {
+      "name": "fa_loading",
+      "value": "កំពុងផ្ទុកការជូនដំណឹង…"
+    },
+    {
+      "name": "fa_empty",
+      "value": "មិនមានការជូនដំណឹងសុខភាពគ្រួសារ"
+    },
+    {
+      "name": "fa_error",
+      "value": "ផ្ទុកការជូនដំណឹងបរាជ័យ សូមព្យាយាមម្តងទៀត"
+    },
+    {
+      "name": "fa_no_family",
+      "value": "អ្នកមិនទាន់ចូលរួមគ្រួសារទេ ដូច្នេះមិនមានការជូនដំណឹងគ្រួសារ"
+    },
+    {
+      "name": "fa_severity_high",
+      "value": "ហានិភ័យខ្ពស់"
+    },
+    {
+      "name": "fa_severity_medium",
+      "value": "ហានិភ័យមធ្យម"
+    },
+    {
+      "name": "fa_severity_low",
+      "value": "ហានិភ័យទាប"
+    },
+    {
+      "name": "fa_severity_info",
+      "value": "ការរំលឹក"
+    },
+    {
+      "name": "fa_member",
+      "value": "សមាជិក"
+    },
+    {
+      "name": "fa_all_members",
+      "value": "រួមទាំងអ្នក និងសមាជិកគ្រួសារទាំងអស់"
+    },
+    {
+      "name": "fa_notify_on",
+      "value": "ការជូនដំណឹងក្នុងឧបករណ៍បានបើក; ការជូនដំណឹងថ្មីនឹងជូនភ្លាមៗ"
+    },
+    {
+      "name": "fa_notify_off",
+      "value": "ការជូនដំណឹងបានបិទ; អាចនឹងមិនទទួលបានការជូនដំណឹងពេលវេលាពិត"
+    },
+    {
+      "name": "fa_notify_enable",
+      "value": "បើកការជូនដំណឹង"
+    },
+    {
+      "name": "fa_new",
+      "value": "ថ្មី"
+    },
+    {
+      "name": "fa_count",
+      "value": "សរុប {0} ធាតុ"
+    },
+    {
+      "name": "fa_polling",
+      "value": "ធ្វើបច្ចុប្បន្នភាពស្វ័យប្រវត្តិរៀងរាល់ {0} វិនាទី"
+    },
+    {
+      "name": "fa_notify_title",
+      "value": "ការជូនដំណឹងសុខភាពគ្រួសារ"
+    },
+    {
+      "name": "fa_alert_body",
+      "value": "{0}: {1}"
+    },
+    {
+      "name": "tg_title",
+      "value": "ការសង្កេតអណ្តាត"
+    },
+    {
+      "name": "tg_camera",
+      "value": "ថតរូបវិភាគ"
+    },
+    {
+      "name": "tg_album",
+      "value": "ជ្រើសរើសពីអាល់ប៊ុម"
+    },
+    {
+      "name": "tg_pick_hint",
+      "value": "ថតរូបផ្ទៃអណ្តាតផ្នែកខាងមុខក្នុងពន្លឺគ្រប់គ្រាន់"
+    },
+    {
+      "name": "tg_analyzing",
+      "value": "កំពុងវិភាគ {0}%"
+    },
+    {
+      "name": "tg_processing",
+      "value": "កំពុងដំណើរការរូបភាព…"
+    },
+    {
+      "name": "tg_result_title",
+      "value": "លទ្ធផលវិភាគ"
+    },
+    {
+      "name": "tg_history_title",
+      "value": "ប្រវត្តិ"
+    },
+    {
+      "name": "tg_history_loading",
+      "value": "កំពុងផ្ទុកប្រវត្តិ…"
+    },
+    {
+      "name": "tg_history_empty",
+      "value": "មិនមានប្រវត្តិសង្កេតអណ្តាត"
+    },
+    {
+      "name": "tg_history_more",
+      "value": "ផ្ទុកបន្ថែម"
+    },
+    {
+      "name": "tg_history_total",
+      "value": "សរុប {0} ធាតុ"
+    },
+    {
+      "name": "tg_camera_failed",
+      "value": "ថតរូបបរាជ័យ: {0}"
+    },
+    {
+      "name": "tg_pick_failed",
+      "value": "ជ្រើសរើសរូបភាពបរាជ័យ: {0}"
+    },
+    {
+      "name": "tg_compress_failed",
+      "value": "បង្ហាប់រូបភាពបរាជ័យ នឹងប្រើរូបភាពដើម"
+    },
+    {
+      "name": "tg_analyze_failed",
+      "value": "វិភាគអណ្តាតបរាជ័យ: {0}"
+    },
+    {
+      "name": "tg_empty_result",
+      "value": "សេវាវិភាគអណ្តាតមិនទាន់ផ្តល់លទ្ធផល"
+    },
+    {
+      "name": "tg_tongue_color",
+      "value": "ពណ៌អណ្តាត"
+    },
+    {
+      "name": "tg_tongue_shape",
+      "value": "រូបរាងអណ្តាត"
+    },
+    {
+      "name": "tg_coating_color",
+      "value": "ពណ៌ស្រោមអណ្តាត"
+    },
+    {
+      "name": "tg_coating_texture",
+      "value": "វាយនភាពស្រោមអណ្តាត"
+    },
+    {
+      "name": "tg_syndrome",
+      "value": "ការណែនាំរោគសញ្ញា"
+    },
+    {
+      "name": "tg_disclaimer",
+      "value": "ការសង្កេតអណ្តាតសម្រាប់តែឯកសារយោងថែទាំប្រចាំថ្ងៃ មិនអាចជំនួសការធ្វើរោគវិនិច្ឆ័យរបស់វេជ្ជបណ្ឌិត"
+    },
+    {
+      "name": "m_family_total_line",
+      "value": "កូតាសរុបគ្រួសារ៖ {0} ដង/ឆ្នាំ ({1} សមាជិក × {2} ដង/នាក់)"
+    },
+    {
+      "name": "sc_label_high_risk",
+      "value": "ហានិភ័យខ្ពស់ ត្រូវដោះស្រាយមុន"
+    },
+    {
+      "name": "sc_label_insufficient",
+      "value": "ទិន្នន័យមិនគ្រប់គ្រាន់ ត្រូវបំពេញបន្ថែម"
+    },
+    {
+      "name": "sc_label_partial_day",
+      "value": "ទិន្នន័យថ្ងៃនេះមិនពេញលេញ"
+    },
+    {
+      "name": "sc_label_attention",
+      "value": "ត្រូវយកចិត្តទុកដាក់"
+    },
+    {
+      "name": "sc_label_excellent",
+      "value": "ល្អប្រសើរ"
+    },
+    {
+      "name": "sc_label_good",
+      "value": "ល្អ"
+    },
+    {
+      "name": "sc_label_risk_high",
+      "value": "ហានិភ័យខ្ពស់បន្តិច"
+    },
+    {
+      "name": "sc_note",
+      "value": "ការពន្យល់ពិន្ទុ"
+    },
+    {
+      "name": "sc_basis",
+      "value": "មូលដ្ឋាន"
+    },
+    {
+      "name": "sc_risk_cap",
+      "value": "ដែនកំណត់ហានិភ័យ"
+    },
+    {
+      "name": "sc_hint",
+      "value": "ចំណាំ"
+    },
+    {
+      "name": "rp_key_items",
+      "value": "ធាតុហានិភ័យសំខាន់"
+    },
+    {
+      "name": "rp_unverified",
+      "value": "រង់ចាំផ្ទៀងផ្ទាត់"
+    },
+    {
+      "name": "rp_reference",
+      "value": "ជួរយោង"
+    },
+    {
+      "name": "rp_meaning",
+      "value": "អត្ថន័យវេជ្ជសាស្ត្រ"
+    },
+    {
+      "name": "rp_advice",
+      "value": "ដំបូន្មាន"
+    },
+    {
+      "name": "wl_recent_record",
+      "value": "កំណត់ត្រាចុងក្រោយ · {0}"
+    },
+    {
+      "name": "wl_partial_hint",
+      "value": "សូចនាករខ្លះជាកំណត់ត្រាចុងក្រោយ មិនមែនតម្លៃពេលវេលាពិត"
+    },
+    {
+      "name": "fr_creator",
+      "value": "អ្នកបង្កើត"
+    },
+    {
+      "name": "fr_member",
+      "value": "សមាជិកគ្រួសារ"
+    },
+    {
+      "name": "tg_group_today",
+      "value": "ថ្ងៃនេះ"
+    },
+    {
+      "name": "tg_group_yesterday",
+      "value": "ម្សិលមិញ"
+    },
+    {
+      "name": "tg_expand_hint",
+      "value": "ប៉ះលើកំណត់ត្រាដើម្បីមើលការវិភាគពេញលេញ។"
+    },
+    {
+      "name": "tg_analysis_title",
+      "value": "ការវិភាគ"
+    },
+    {
+      "name": "tg_hints_title",
+      "value": "ការណែនាំថែទាំ"
+    },
+    {
+      "name": "tg_suggestions_title",
+      "value": "ដំបូន្មានថែទាំ"
+    },
+    {
+      "name": "tg_record_time",
+      "value": "ពេលវេលាកត់ត្រា"
+    },
+    {
+      "name": "tg_fields_missing",
+      "value": "កំណត់ត្រានេះរក្សាទុកតែសេចក្តីសង្ខេប ទិន្នន័យពេញលេញមិនទាន់បានផ្តល់មកវិញ (អាចរក្សាទុកដោយកំណែចាស់)។"
+    },
+    {
+      "name": "tg_not_saved",
+      "value": "ពេលនេះមិនបានរក្សាទុក"
+    },
+    {
+      "name": "tg_retry_analysis",
+      "value": "វិភាគម្តងទៀត"
+    },
+    {
+      "name": "tg_not_saved_hint",
+      "value": "ការវិភាគបរាជ័យ ហើយមិនបានរក្សាទុក។ រូបភាពនៅរក្សាទុក អាចព្យាយាមម្តងទៀត។"
+    },
+    {
+      "name": "tg_too_large",
+      "value": "រូបភាពធំពេក សូមជ្រើសរើសម្តងទៀត (សូមណែនាំតិចជាង 6 MB)"
+    },
+    {
+      "name": "an_percent",
+      "value": "កំពុងវិភាគ… {0}%"
+    },
+    {
+      "name": "an_health_status",
+      "value": "កំពុងវិភាគប្រវត្តិ និងសូចនាករ… {0}%"
+    },
+    {
+      "name": "an_ai_overview",
+      "value": "AI កំពុងបញ្ចូលប្រវត្តិ ការពិនិត្យសុខភាព និងទិន្នន័យឧបករណ៍… {0}%"
+    },
+    {
+      "name": "an_ecg_ai",
+      "value": "AI កំពុងបកស្រាយ… {0}%"
+    },
+    {
+      "name": "an_guidance",
+      "value": "កំពុងបង្កើតគោលការណ៍ថ្ងៃនេះ… {0}%"
+    },
+    {
+      "name": "an_records_parsing",
+      "value": "កំពុងវិភាគរបាយការណ៍ដើម្បីកំណត់កាលបរិច្ឆេទ គ្រឹះស្ថាន និងសូចនាករពិត… {0}%"
+    },
+    {
+      "name": "an_persona",
+      "value": "AI កំពុងបង្កើតប្រវត្តិថែទាំ… {0}%"
+    },
+    {
+      "name": "an_chat_thinking",
+      "value": "AI កំពុងគិត… {0}%"
+    },
+    {
+      "name": "c_cohort_compare",
+      "value": "ការប្រៀបធៀបករណីស្រដៀង"
+    },
+    {
+      "name": "c_cohort_trend",
+      "value": "ឯកសារយោងនិន្នាការ"
+    },
+    {
+      "name": "c_cohort_control",
+      "value": "វិធីគ្រប់គ្រង"
+    },
+    {
+      "name": "c_cohort_note",
+      "value": "ចំណាំឯកសារយោង"
+    },
+    {
+      "name": "an_loading",
+      "value": "កំពុងផ្ទុក… {0}%"
+    },
+    {
+      "name": "an_archive",
+      "value": "កំពុងសង្ខេបបណ្ណសារសុខភាព… {0}%"
+    },
+    {
+      "name": "an_thinking_label",
+      "value": "កំពុងគិត"
+    },
+    {
+      "name": "lk_empty",
+      "value": "មិនមានកំណត់ត្រា"
+    },
+    {
+      "name": "upd_found_title",
+      "value": "មានកំណែថ្មី {0}"
+    },
+    {
+      "name": "upd_found_body",
+      "value": "HarmonyOS មិនអនុញ្ញាតឱ្យដំឡើង HAP ដោយចុចក្នុងកម្មវិធីរុករក ឬកម្មវិធីគ្រប់គ្រងឯកសារទេ។ សូមដំឡើងតាម hdc លើកុំព្យូទ័រ / DevEco Studio ឬពី HUAWEI AppGallery បន្ទាប់ពីចេញផ្សាយ។"
+    },
+    {
+      "name": "upd_view_help",
+      "value": "មើលវិធីដំឡើង"
+    },
+    {
+      "name": "upd_later",
+      "value": "ពេលក្រោយ"
+    },
+    {
+      "name": "upd_entry",
+      "value": "ធ្វើបច្ចុប្បន្នភាព / ជំនួយដំឡើង"
+    },
+    {
+      "name": "upd_check",
+      "value": "ពិនិត្យបច្ចុប្បន្នភាព"
+    },
+    {
+      "name": "upd_current",
+      "value": "កំណែបច្ចុប្បន្ន៖ {0}"
+    },
+    {
+      "name": "upd_up_to_date",
+      "value": "អ្នកកំពុងប្រើកំណែចុងក្រោយហើយ"
+    },
+    {
+      "name": "upd_check_failed",
+      "value": "ពិនិត្យបច្ចុប្បន្នភាពមិនបានជោគជ័យ។ សូមពិនិត្យបណ្តាញ ហើយព្យាយាមម្តងទៀត"
+    },
+    {
+      "name": "ih_title",
+      "value": "វិធីដំឡើងកម្មវិធី HarmonyOS"
+    },
+    {
+      "name": "ih_intro",
+      "value": "កម្មវិធី HarmonyOS NEXT គឺជាឯកសារ .hap; កម្មវិធីរុករក/គ្រប់គ្រងឯកសារមិនអាចដំឡើងដោយចុចបានទេ។ សម្រាប់ HarmonyOS 4.x និងចាស់ជាងនេះ សូមដំឡើង APK Android។"
+    },
+    {
+      "name": "ih_next_title",
+      "value": "HarmonyOS NEXT / 5.x / 6.x / 7.x (ដំឡើង HAP)"
+    },
+    {
+      "name": "ih_step1",
+      "value": "① ទូរស័ព្ទ៖ ការកំណត់ → អំពីទូរស័ព្ទ → ចុច \"កំណែកម្មវិធី\" 7 ដង ដើម្បីបើករបៀបអ្នកអភិវឌ្ឍន៍"
+    },
+    {
+      "name": "ih_step2",
+      "value": "② ការកំណត់ → ប្រព័ន្ធ → ជម្រើសអ្នកអភិវឌ្ឍន៍ → បើក \"USB debugging\" ភ្ជាប់កុំព្យូទ័រដោយខ្សែ USB ហើយអនុញ្ញាត"
+    },
+    {
+      "name": "ih_step3",
+      "value": "③ ដំឡើង hdc លើកុំព្យូទ័រ (មកជាមួយ DevEco Studio) ហើយដំណើរការពាក្យបញ្ជាខាងក្រោម"
+    },
+    {
+      "name": "ih_cmd",
+      "value": "hdc install -r lingdong-kangyang-harmonyos-{0}.hap"
+    },
+    {
+      "name": "ih_copy_cmd",
+      "value": "ចម្លងពាក្យបញ្ជាដំឡើង"
+    },
+    {
+      "name": "ih_market",
+      "value": "④ ការចេញផ្សាយផ្លូវការ៖ ស្វែងរក \"Lingdong Kangyang Cloud\" ក្នុង HUAWEI AppGallery (បន្ទាប់ពីអនុម័ត)"
+    },
+    {
+      "name": "ih_old_title",
+      "value": "HarmonyOS 4.x និងចាស់ជាង / Android (ដំឡើង APK)"
+    },
+    {
+      "name": "ih_old_body",
+      "value": "សូមទាញយក និងដំឡើង APK Android; HAP មិនអាចដំណើរការលើប្រព័ន្ធចាស់បានទេ។"
+    },
+    {
+      "name": "ih_help_url",
+      "value": "ទំព័រណែនាំដំឡើង៖ {0}"
+    },
+    {
+      "name": "ih_copy_url",
+      "value": "ចម្លងតំណណែនាំ"
+    },
+    {
+      "name": "ih_note",
+      "value": "សូមកុំ root ឬឆ្លងកាត់គោលនយោបាយសុវត្ថិភាពប្រព័ន្ធ។ ប្រសិនបើដំឡើងបរាជ័យ សូមទាក់ទងផ្នែកគាំទ្រ។"
+    },
+    {
+      "name": "ih_copied",
+      "value": "បានចម្លង"
+    },
+    {
+      "name": "upd_dev_tip",
+      "value": "អ្នកអភិវឌ្ឍន៍៖ បើកគម្រោងក្នុង DevEco Studio ចូលគណនី HUAWEI ធីក \"បង្កើតហត្ថលេខាដោយស្វ័យប្រវត្តិ\" ក្នុង Project Structure → Signing Configs ហើយដំណើរការ"
+    },
+    {
+      "name": "dr_entry_title",
+      "value": "របាយការណ៍ថ្ងៃនេះ"
+    },
+    {
+      "name": "dr_entry_sub",
+      "value": "អ្នកបានញ៉ាំអ្វី ធ្វើចលនាប៉ុណ្ណា មានអាការៈមិនស្រួលទេ"
+    },
+    {
+      "name": "dr_go",
+      "value": "រាយការណ៍ឥឡូវ"
+    },
+    {
+      "name": "dr_voice",
+      "value": "រាយការណ៍ដោយសំឡេង"
+    },
+    {
+      "name": "dr_continue",
+      "value": "បន្ថែមទៀត"
+    },
+    {
+      "name": "dr_meals",
+      "value": "អាហារ"
+    },
+    {
+      "name": "dr_breakfast",
+      "value": "អាហារពេលព្រឹក"
+    },
+    {
+      "name": "dr_lunch",
+      "value": "អាហារពេលថ្ងៃត្រង់"
+    },
+    {
+      "name": "dr_dinner",
+      "value": "អាហារពេលល្ងាច"
+    },
+    {
+      "name": "dr_snacks",
+      "value": "អាហារសម្រន់"
+    },
+    {
+      "name": "dr_meal_tags",
+      "value": "ស្រាល|មានតុល្យភាព|ញ៉ាំក្រៅផ្ទះ|ប្រេងតិច|មិនបានញ៉ាំ"
+    },
+    {
+      "name": "dr_activity",
+      "value": "ចលនា និងលំហាត់សុខភាព"
+    },
+    {
+      "name": "dr_activity_tags",
+      "value": "ដើរ|ដើរលឿន|រត់ស្រាល|តៃជី|បាដួនជីន|រាំការ៉េ|ការងារផ្ទះ|ជិះកង់|ការលាតសន្ធឹង"
+    },
+    {
+      "name": "dr_duration",
+      "value": "រយៈពេល (នាទី)"
+    },
+    {
+      "name": "dr_symptoms",
+      "value": "អារម្មណ៍រាងកាយ"
+    },
+    {
+      "name": "dr_symptom_tags",
+      "value": "អស់កម្លាំង|វិលមុខ|ដំណេកមិនល្អ|ឈឺសន្លាក់|ហើមពោះ|ក្អក|ចង្វាក់ចិត្តលឿន|អារម្មណ៍ទាប|ផ្សេងទៀត"
+    },
+    {
+      "name": "dr_severity",
+      "value": "កម្រិត"
+    },
+    {
+      "name": "dr_severity_tags",
+      "value": "ស្រាល|មធ្យម|ធ្ងន់"
+    },
+    {
+      "name": "dr_mood",
+      "value": "អារម្មណ៍ផ្លូវចិត្ត"
+    },
+    {
+      "name": "dr_mood_tags",
+      "value": "ល្អ|ធម្មតា|ទាប"
+    },
+    {
+      "name": "dr_sleep_feel",
+      "value": "អារម្មណ៍នៃការគេង"
+    },
+    {
+      "name": "dr_sleep_tags",
+      "value": "ល្អ|ធម្មតា|អាក្រក់"
+    },
+    {
+      "name": "dr_notes",
+      "value": "កំណត់សម្គាល់"
+    },
+    {
+      "name": "dr_notes_placeholder",
+      "value": "កត់ត្រាអាហារ ចលនា ឬអារម្មណ៍ថ្ងៃនេះ…"
+    },
+    {
+      "name": "dr_voice_input",
+      "value": "បញ្ចូលដោយសំឡេង"
+    },
+    {
+      "name": "dr_voice_tip",
+      "value": "ប៉ះមីក្រូហ្វូន ហើយនិយាយ ឬប្រើគ្រាប់ចុចសំឡេងលើក្តារចុច"
+    },
+    {
+      "name": "dr_voice_unavailable",
+      "value": "ការបញ្ចូលដោយសំឡេងមិនអាចប្រើបាន; សូមប្រើគ្រាប់ចុចសំឡេង ឬវាយអក្សរ"
+    },
+    {
+      "name": "dr_save",
+      "value": "រក្សាទុករបាយការណ៍ថ្ងៃនេះ"
+    },
+    {
+      "name": "dr_saved",
+      "value": "រក្សាទុករបាយការណ៍ថ្ងៃនេះរួចហើយ"
+    },
+    {
+      "name": "dr_save_failed",
+      "value": "រក្សាទុកបរាជ័យ។ បានរក្សាសេចក្តីព្រាង; សូមព្យាយាមម្តងទៀតពេលមានអ៊ីនធឺណិត"
+    },
+    {
+      "name": "dr_summary_none",
+      "value": "ថ្ងៃនេះមិនទាន់រាយការណ៍"
+    },
+    {
+      "name": "rem_title",
+      "value": "ការរំលឹកថ្ងៃនេះ"
+    },
+    {
+      "name": "rem_sedentary",
+      "value": "អ្នកអង្គុយបន្តបន្ទាប់ {0} នាទីហើយ។ សូមក្រោកឈរ ហើយធ្វើចលនា 2 នាទី"
+    },
+    {
+      "name": "rem_moved",
+      "value": "ក្រោករួចហើយ"
+    },
+    {
+      "name": "rem_snooze",
+      "value": "រំលឹកពេលក្រោយ"
+    },
+    {
+      "name": "rem_report",
+      "value": "រាយការណ៍"
+    },
+    {
+      "name": "rem_none",
+      "value": "គ្មានការរំលឹក"
+    },
+    {
+      "name": "rem_load_failed",
+      "value": "ផ្ទុកការរំលឹកបរាជ័យ"
+    },
+    {
+      "name": "rem_background_note",
+      "value": "ការរំលឹកដំណើរការពេលកម្មវិធីនៅពីមុខ; ដែនកំណត់ផ្ទៃខាងក្រោយអាចធ្វើឱ្យអ្នកមិនទទួលបានការជូនដំណឹងបន្ទាប់ពីបិទកម្មវិធី"
+    },
+    {
+      "name": "rem_more",
+      "value": "បង្ហាញទាំងអស់"
+    },
+    {
+      "name": "rem_less",
+      "value": "បង្រួម"
+    },
+    {
+      "name": "dr_chip_meals",
+      "value": "អាហារ {0} ពេល"
+    },
+    {
+      "name": "dr_chip_activity",
+      "value": "ចលនា {0} នាទី"
+    },
+    {
+      "name": "dr_chip_nosymptom",
+      "value": "គ្មានអាការៈ"
+    },
+    {
+      "name": "dr_chip_symptom",
+      "value": "អាការៈ {0} ចំណុច"
+    },
+    {
+      "name": "lp_brand",
+      "value": "លីងដុង ពពកថែទាំ"
+    },
+    {
+      "name": "lp_brand_en",
+      "value": "ពពកថែទាំ"
+    },
+    {
+      "name": "lp_title",
+      "value": "ចំណាយពេលរបស់អ្នក។\nតើអ្នកចង់និយាយអំពីអ្វីនៅថ្ងៃនេះ?"
+    },
+    {
+      "name": "lp_sub",
+      "value": "កន្លែងជាដៃគូសម្រាប់ការថែទាំរបស់អ្នក។ កត់ត្រារាងកាយ ការគេង និងអារម្មណ៍ និងថ្ងៃដែលអ្នកត្រូវបានថែទាំ។"
+    },
+    {
+      "name": "lp_role_user",
+      "value": "អ្នកប្រើប្រាស់"
+    },
+    {
+      "name": "lp_role_coach",
+      "value": "គ្រូបង្វឹក"
+    },
+    {
+      "name": "lp_welcome_back",
+      "value": "ស្វាគមន៍ការត្រឡប់មកវិញ"
+    },
+    {
+      "name": "lp_card_title",
+      "value": "ត្រឡប់ទៅកាន់ទម្លាប់ថែទាំរបស់អ្នក"
+    },
+    {
+      "name": "lp_account_hint",
+      "value": "ទូរស័ព្ទ / អ៊ីមែល"
+    },
+    {
+      "name": "lp_password_hint",
+      "value": "ពាក្យសម្ងាត់"
+    },
+    {
+      "name": "lp_action",
+      "value": "ចូលកន្លែងថែទាំរបស់ខ្ញុំ"
+    },
+    {
+      "name": "lp_first_time",
+      "value": "មកទីនេះលើកដំបូងមែនទេ?"
+    },
+    {
+      "name": "lp_register",
+      "value": "បង្កើតគណនី"
+    },
+    {
+      "name": "lp_connection",
+      "value": "ការកំណត់ការតភ្ជាប់"
+    },
+    {
+      "name": "lp_disclaimer",
+      "value": "ព័ត៌មានរបស់អ្នកត្រូវបានប្រើសម្រាប់ការសន្ទនាការថែទាំប្រចាំថ្ងៃតែប៉ុណ្ណោះ។\nមិនមែនជាការជំនួសសម្រាប់ការណែនាំពីអ្នកជំនាញទេ។ ស្វែងរកជំនួយប្រសិនបើអ្នកមានអារម្មណ៍មិនស្រួល។"
+    },
+    {
+      "name": "lp_language",
+      "value": "ភាសា"
+    },
+    {
+      "name": "lp_server_hint",
+      "value": "អាសយដ្ឋានម៉ាស៊ីនមេ"
+    },
+    {
+      "name": "lp_action_loading",
+      "value": "កំពុងចូល…"
+    },
+    {
+      "name": "lp_register_coach",
+      "value": "ចុះឈ្មោះជាគ្រូបង្វឹក"
+    },
+    {
+      "name": "lp_coach_hint",
+      "value": "អ៊ីមែលគ្រូបង្វឹក"
+    },
+    {
+      "name": "lp_error_account_required",
+      "value": "បញ្ចូលលេខទូរស័ព្ទ ឬអ៊ីមែល"
+    },
+    {
+      "name": "lp_error_password_short",
+      "value": "ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច 6 តួ"
+    },
+    {
+      "name": "lp_coach_unavailable",
+      "value": "ការចូលគ្រូបង្វឹកមិនទាន់មាននៅក្នុងកម្មវិធី HarmonyOS ទេ។ សូមប្រើកម្មវិធី Android ឬព្យាយាមម្ដងទៀត។"
+    },
+    {
+      "name": "hp_avatar_desc",
+      "value": "រូបថតប្រវត្តិរូប"
+    },
+    {
+      "name": "hp_brand",
+      "value": "លីងដុង ពពកថែទាំ"
+    },
+    {
+      "name": "hp_wearable_title",
+      "value": "ឧបករណ៍ពាក់យូចេង"
+    },
+    {
+      "name": "hp_greeting_morning",
+      "value": "អរុណសួស្តី"
+    },
+    {
+      "name": "hp_greet_sub",
+      "value": "ថ្ងៃនេះចូរកុំប្រញាប់ប្រញាល់ ហើយថែរក្សាខ្លួនឯងជាមុនសិន។"
+    },
+    {
+      "name": "hp_daily_care",
+      "value": "សុខភាពប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "hp_hero_title",
+      "value": "តើថ្ងៃនេះអ្នកចង់\\nថែទាំអ្វី?"
+    },
+    {
+      "name": "hp_hero_body",
+      "value": "ការគេង អាហារ អារម្មណ៍ ឬភាពមិនស្រួលតូចៗ គ្រាន់តែនិយាយរឿងមួយ យើងនឹងធ្វើមួយជំហានម្តងៗតាមចង្វាក់ថែទាំ។"
+    },
+    {
+      "name": "hp_start_inquiry",
+      "value": "ចាប់ផ្តើមពិគ្រោះថែទាំថ្ងៃនេះ"
+    },
+    {
+      "name": "hp_action_voice",
+      "value": "ការពិគ្រោះយោបល់ជាសំឡេង"
+    },
+    {
+      "name": "hp_action_records",
+      "value": "ទម្រង់សុខភាព"
+    },
+    {
+      "name": "hp_action_reminder",
+      "value": "ការរំលឹកថ្ងៃនេះ"
+    },
+    {
+      "name": "hp_action_family",
+      "value": "គ្រួសារ"
+    },
+    {
+      "name": "hp_services",
+      "value": "សេវាកម្មទាំងអស់"
+    },
+    {
+      "name": "hp_reminder",
+      "value": "ការរំលឹក"
+    },
+    {
+      "name": "hp_me_title",
+      "value": "ខ្ញុំ"
+    },
+    {
+      "name": "hp_tag_trial",
+      "value": "ការសាកល្បងពិគ្រោះយោបល់រយៈពេល 7 ថ្ងៃកំពុងដំណើរការ"
+    },
+    {
+      "name": "hp_edit_profile",
+      "value": "កែសម្រួលប្រវត្តិរូប"
+    },
+    {
+      "name": "hp_family_title",
+      "value": "គ្រួសាររបស់ខ្ញុំ"
+    },
+    {
+      "name": "hp_family_sub",
+      "value": "កន្លែងគ្រួសារ"
+    },
+    {
+      "name": "hp_section_services",
+      "value": "សេវាកម្មសុខភាព"
+    },
+    {
+      "name": "hp_membership",
+      "value": "បញ្ចូលទឹកប្រាក់សមាជិកភាព"
+    },
+    {
+      "name": "hp_archive_entry",
+      "value": "កំណត់ត្រាសុខភាពរបស់ខ្ញុំ"
+    },
+    {
+      "name": "hp_consent",
+      "value": "ការយល់ព្រមដោយចំណេះដឹង និងសុវត្ថិភាព"
+    },
+    {
+      "name": "hp_devices",
+      "value": "ឧបករណ៍ និងសមកាលទិន្នន័យ"
+    },
+    {
+      "name": "hp_connected",
+      "value": "បានភ្ជាប់"
+    },
+    {
+      "name": "hp_section_other",
+      "value": "ផ្សេងទៀត"
+    },
+    {
+      "name": "hp_language",
+      "value": "ភាសា / ភាសា"
+    },
+    {
+      "name": "hp_about",
+      "value": "អំពី Lingdong Health Cloud"
+    },
+    {
+      "name": "hp_logout",
+      "value": "ចាកចេញ"
+    },
+    {
+      "name": "hp_footer_profile",
+      "value": "Lingdong Health Cloud · កុំប្រញាប់ នោះក៏ល្អដែរ\nខ្លឹមសារគឺសម្រាប់ជាឯកសារយោងសុខភាពប្រចាំថ្ងៃប៉ុណ្ណោះ មិនមែនជាការជំនួសការវិនិច្ឆ័យដោយអ្នកជំនាញនោះទេ។"
+    },
+    {
+      "name": "hp_footer_home",
+      "value": "ខ្លឹមសារនេះគឺសម្រាប់តែឯកសារយោងសុខភាពប្រចាំថ្ងៃប៉ុណ្ណោះ មិនមែនជាការជំនួសការវិនិច្ឆ័យរបស់អ្នកជំនាញនោះទេ។\nប្រសិនបើអ្នកមានអារម្មណ៍មិនស្រួលជាបន្ទាន់ សូមទាក់ទងសេវាសង្គ្រោះបន្ទាន់ ឬអ្នកដែលអ្នកទុកចិត្តនៅក្បែរនោះជាបន្ទាន់។"
+    },
+    {
+      "name": "hp_default_name",
+      "value": "អ្នកប្រើប្រាស់សុខភាព Lingdong"
+    },
+    {
+      "name": "hp_phone_unbound",
+      "value": "គ្មានលេខទូរសព្ទភ្ជាប់"
+    },
+    {
+      "name": "hp_avatar_letter",
+      "value": "Ling"
+    },
+    {
+      "name": "hp_home_metrics_hint",
+      "value": "ទិន្នន័យនឹងបង្ហាញដោយស្វ័យប្រវត្តិបន្ទាប់ពីធ្វើសមកាលកម្ម និងធ្វើបច្ចុប្បន្នភាពរៀងរាល់ 15 វិនាទី។ ពាក់ខ្សែដៃ/ឧបករណ៍ពាក់ដើម្បីមើលសូចនាករសុខភាពទាំងអស់។"
+    },
+    {
+      "name": "hp_home_battery_label",
+      "value": "ថាមពល {0}%%"
+    },
+    {
+      "name": "hp_home_battery_none",
+      "value": "ថាមពល --"
+    },
+    {
+      "name": "hp_home_waiting_sync",
+      "value": "រង់ចាំសមកាលកម្ម"
+    },
+    {
+      "name": "hp_fb_partial_recent_hint",
+      "value": "សូចនាករខ្លះជាកំណត់ត្រាចុងក្រោយ មិនមែនតម្លៃពេលវេលាពិត"
+    },
+    {
+      "name": "hp_dr_home_title",
+      "value": "របាយការណ៍ថ្ងៃនេះ"
+    },
+    {
+      "name": "hp_dr_home_subtitle",
+      "value": "ញ៉ាំអ្វី ធ្វើចលនាប៉ុន្មាន មានអាការៈឬអត់"
+    },
+    {
+      "name": "hp_dr_home_go",
+      "value": "រាយការណ៍ឥឡូវ"
+    },
+    {
+      "name": "hp_dr_home_continue",
+      "value": "បន្ថែម"
+    },
+    {
+      "name": "hp_dr_home_reported",
+      "value": "បានរាយការណ៍ថ្ងៃនេះ"
+    },
+    {
+      "name": "hp_care_user",
+      "value": "អ្នកប្រើការថែទាំ"
+    },
+    {
+      "name": "hp_gd_ai_tag",
+      "value": "AI · ការណែនាំតាមពេលវេលា"
+    },
+    {
+      "name": "hp_lk_cached_at",
+      "value": "បង្ហាញកំណត់ត្រាចុងក្រោយ · {0}"
+    },
+    {
+      "name": "hp_care_device_disconnected",
+      "value": "មិនមានឧបករណ៍ភ្ជាប់ · ប៉ះដើម្បីបន្ថែម"
+    },
+    {
+      "name": "hp_wearable_connected_generic",
+      "value": "ឧបករណ៍ពាក់បានភ្ជាប់"
+    },
+    {
+      "name": "hp_wearable_low_battery",
+      "value": "ថ្ម {0} នៅតែ {1}%% សូមសាកថ្ម"
+    },
+    {
+      "name": "hp_wearable_connected_battery",
+      "value": "{0} បានភ្ជាប់ · ថ្ម {1}%%"
+    },
+    {
+      "name": "hp_wearable_connected_battery_unknown",
+      "value": "{0} បានភ្ជាប់ · មិនដឹងថ្ម"
+    },
+    {
+      "name": "hp_wearable_offline_battery",
+      "value": "{0} មិននៅក្បែរ · ភ្ជាប់ចុងក្រោយ {1} · មិនដឹងថ្ម"
+    },
+    {
+      "name": "hp_health_ai_detail",
+      "value": "មើលពិន្ទុសុខភាព និងការវិភាគ AI (លម្អិត)"
+    },
+    {
+      "name": "hp_guidance_title",
+      "value": "គោលការណ៍ថែទាំថ្ងៃនេះ"
+    },
+    {
+      "name": "hp_view_full_guidance",
+      "value": "មើលគោលការណ៍ពេញលេញ"
+    },
+    {
+      "name": "hp_health_data",
+      "value": "ទិន្នន័យសុខភាព"
+    },
+    {
+      "name": "hp_companion_title",
+      "value": "ដៃគូថ្ងៃនេះ"
+    },
+    {
+      "name": "hp_companion_hint",
+      "value": "ចុចបាននៅក្នុងការរំលឹក"
+    },
+    {
+      "name": "hp_more_metrics",
+      "value": "រង្វាស់សុខភាពបន្ថែម"
+    },
+    {
+      "name": "hp_more",
+      "value": "បន្ថែម"
+    },
+    {
+      "name": "hp_updated_prefix",
+      "value": "បានធ្វើបច្ចុប្បន្នភាព {0}"
+    },
+    {
+      "name": "hp_wearable_caveat",
+      "value": "ទិន្នន័យឧបករណ៍ពាក់គឺជាការប៉ាន់ស្មានដោយពន្លឺ។ សម្ពាធឈាម SpO2 និង HRV គ្រាន់តែជាឯកសារយោងនិន្នាការ ការវាស់វែងគ្លីនិកសំខាន់ជាង។"
+    },
+    {
+      "name": "hp_morning_voice_on",
+      "value": "សំឡេងបើក"
+    },
+    {
+      "name": "hp_morning_voice_off",
+      "value": "សំឡេងបិទ"
+    },
+    {
+      "name": "hp_morning_entry",
+      "value": "ការស្វាគមន៍ប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "hp_referral_title",
+      "value": "រង្វាន់ណែនាំ"
+    },
+    {
+      "name": "hp_referral_sub",
+      "value": "ចែករំលែកដើម្បីទទួលពិន្ទុ"
+    },
+    {
+      "name": "hp_membership_sub",
+      "value": "មើលកូតាប្រចាំឆ្នាំបន្ទាប់ពីធ្វើសកម្មភាព"
+    },
+    {
+      "name": "hp_home_date_suffix",
+      "value": " · ការថែទាំប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "hp_greeting_night",
+      "value": "ពេលយប់ជ្រៅ"
+    },
+    {
+      "name": "hp_greeting_noon",
+      "value": "សួស្តីរសៀល"
+    },
+    {
+      "name": "hp_greeting_afternoon",
+      "value": "សួស្តីរសៀល"
+    },
+    {
+      "name": "hp_greeting_evening",
+      "value": "សួស្តីល្ងាច"
+    },
+    {
+      "name": "hp_companion_morning",
+      "value": "ការស្វាគមន៍ពេលព្រឹក"
+    },
+    {
+      "name": "hp_companion_nap",
+      "value": "ដេកពេលថ្ងៃ"
+    },
+    {
+      "name": "hp_companion_dinner",
+      "value": "អាហារល្ងាច"
+    },
+    {
+      "name": "hp_companion_sleep",
+      "value": "ការគេង"
+    },
+    {
+      "name": "hp_companion_done",
+      "value": "បានកត់ត្រា"
+    },
+    {
+      "name": "hp_companion_todo",
+      "value": "ត្រូវកត់ត្រា"
+    },
+    {
+      "name": "hp_companion_greeted",
+      "value": "បានស្វាគមន៍"
+    },
+    {
+      "name": "hp_companion_pending_greet",
+      "value": "ត្រូវស្វាគមន៍"
+    },
+    {
+      "name": "hp_chat_title",
+      "value": "ការពិគ្រោះយោបល់សុខភាព"
+    },
+    {
+      "name": "hp_chat_sub",
+      "value": "ចាប់ផ្តើមការពិគ្រោះយោបល់សុខភាពជាមួយទម្រង់របស់អ្នក។"
+    },
+    {
+      "name": "hp_chat_welcome",
+      "value": "សួស្តី, {0}.\nតើរាងកាយ និងអារម្មណ៍របស់អ្នកថ្ងៃនេះយ៉ាងម៉េចខ្លះ? សូមពណ៌នាតាមល្បឿនផ្ទាល់ខ្លួនរបស់អ្នក ឬកត់ត្រានូវអ្វីដែលអ្នកចង់ដឹង។"
+    },
+    {
+      "name": "hp_chat_hint",
+      "value": "ចែករំលែកពីអារម្មណ៍របស់អ្នកឥឡូវនេះ ឬសួរសំណួរមួយ…"
+    },
+    {
+      "name": "hp_chat_quick_daily",
+      "value": "ថ្ងៃនេះស្ថានភាពរាងកាយខ្ញុំយាងណា?"
+    },
+    {
+      "name": "hp_chat_quick_sleep",
+      "value": "ថ្មីៗនេះខ្ញុំគេងមិនសូវបានល្អ"
+    },
+    {
+      "name": "hp_chat_quick_throat",
+      "value": "បំពង់ករបស់ខ្ញុំមានអារម្មណ៍មិនស្រួលបន្តិច"
+    },
+    {
+      "name": "hp_chat_quick_today",
+      "value": "តើខ្ញុំគួរធ្វើអ្វីនៅថ្ងៃនេះ?"
+    },
+    {
+      "name": "hp_chat_history",
+      "value": "ប្រវត្តិការពិគ្រោះ"
+    },
+    {
+      "name": "hp_chat_archive",
+      "value": "កំណត់ត្រា"
+    },
+    {
+      "name": "hp_chat_attach",
+      "value": "ឯកសារភ្ជាប់"
+    },
+    {
+      "name": "hp_chat_voice",
+      "value": "សំឡេង"
+    },
+    {
+      "name": "hp_chat_send",
+      "value": "ផ្ញើ"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_title",
+      "value": "សំឡេងមិនអាចប្រើបាន"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_msg",
+      "value": "ឧបករណ៍នេះមិនមានសេវាស្គាល់សំឡេងទេ។ សូមដំឡើង ឬបើកក្នុងការកំណត់ប្រព័ន្ធ ឬប្រើការវាយអត្ថបទជំនួស។"
+    },
+    {
+      "name": "hp_chat_use_text",
+      "value": "ប្រើអត្ថបទជំនួស"
+    },
+    {
+      "name": "hp_chat_voice_error",
+      "value": "ការស្គាល់សំឡេងបរាជ័យ។ អ្នកអាចប្រើអត្ថបទ។"
+    },
+    {
+      "name": "hp_chat_default_title",
+      "value": "ការពិគ្រោះយោបល់ថែទាំ"
+    },
+    {
+      "name": "hp_care_title",
+      "value": "ទម្រង់សុខភាព"
+    },
+    {
+      "name": "hp_care_edit",
+      "value": "កែសម្រួលទម្រង់"
+    },
+    {
+      "name": "hp_care_name",
+      "value": "ទម្រង់សុខភាពរបស់ខ្ញុំ"
+    },
+    {
+      "name": "hp_care_meta",
+      "value": "ខ្លួនឯង · អាយុមិនស្គាល់ · ស្ថានភាពរាងកាយមិនត្រូវបានវាយតម្លៃ"
+    },
+    {
+      "name": "hp_care_overview_title",
+      "value": "ទិដ្ឋភាពទូទៅសុខភាព"
+    },
+    {
+      "name": "hp_care_overview_loading",
+      "value": "កំពុងបង្កើតទិដ្ឋភាពទូទៅពីកំណត់ត្រា ការពិនិត្យសុខភាព ឯកសារ និងកំណត់ត្រាប្រចាំថ្ងៃ…"
+    },
+    {
+      "name": "hp_care_overview_voice",
+      "value": "ស្តាប់ការបកស្រាយ"
+    },
+    {
+      "name": "hp_care_overview_refresh",
+      "value": "វិភាគឡើងវិញ"
+    },
+    {
+      "name": "hp_care_tab_archive",
+      "value": "កំណត់ត្រា"
+    },
+    {
+      "name": "hp_care_tab_checkup",
+      "value": "ពិនិត្យសុខភាព"
+    },
+    {
+      "name": "hp_care_tab_family",
+      "value": "គ្រួសារ"
+    },
+    {
+      "name": "hp_care_tab_device",
+      "value": "ឧបករណ៍"
+    },
+    {
+      "name": "hp_care_bp",
+      "value": "សម្ពាធឈាម"
+    },
+    {
+      "name": "hp_care_sleep",
+      "value": "ដំណេក"
+    },
+    {
+      "name": "hp_care_steps",
+      "value": "ជំហាន"
+    },
+    {
+      "name": "hp_care_recent_checkup",
+      "value": "ការពិនិត្យថ្មីៗ"
+    },
+    {
+      "name": "hp_care_add",
+      "value": "+ បន្ថែម"
+    },
+    {
+      "name": "hp_care_upload_doc",
+      "value": "ផ្ទុកឡើងឯកសារសុខភាព"
+    },
+    {
+      "name": "hp_care_no_checkup",
+      "value": "មិនទាន់មានកំណត់ត្រាពិនិត្យនៅឡើយទេ"
+    },
+    {
+      "name": "hp_care_checkup_hint",
+      "value": "ត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិបន្ទាប់ពីផ្ទុករបាយការណ៍ពិនិត្យ"
+    },
+    {
+      "name": "hp_care_pending",
+      "value": "នឹងត្រូវបន្ថែម"
+    },
+    {
+      "name": "hp_care_family",
+      "value": "កន្លែងគ្រួសារ"
+    },
+    {
+      "name": "hp_care_family_sub",
+      "value": "គ្រួសារ ៥នាក់ · ចូលរួម ២នាក់"
+    },
+    {
+      "name": "hp_care_manage_family",
+      "value": "គ្រប់គ្រងទម្រង់គ្រួសារ"
+    },
+    {
+      "name": "hp_care_device",
+      "value": "ខ្សែដៃសុខភាព"
+    },
+    {
+      "name": "hp_care_device_none",
+      "value": "គ្មានឧបករណ៍ភ្ជាប់ · ប៉ះដើម្បីបន្ថែម"
+    },
+    {
+      "name": "hp_care_manage",
+      "value": "គ្រប់គ្រង"
+    },
+    {
+      "name": "hp_care_wearable_updated",
+      "value": "ទិន្នន័យឧបករណ៍ពាក់ · រង់ចាំសមកាលកម្ម"
+    },
+    {
+      "name": "hp_care_more",
+      "value": "មុខងារបណ្ណសារបន្ថែម"
+    },
+    {
+      "name": "hp_care_family_placeholder",
+      "value": "គ្រួសាររបស់ខ្ញុំ"
+    },
+    {
+      "name": "hp_care_eyebrow",
+      "value": "MY CARE ARCHIVE"
+    },
+    {
+      "name": "hp_tk_title",
+      "value": "TOKEN top-up"
+    },
+    {
+      "name": "hp_tk_balance",
+      "value": "TOKEN balance"
+    },
+    {
+      "name": "hp_tk_balance_line",
+      "value": "Current balance: {0} points"
+    },
+    {
+      "name": "hp_tk_total_bought",
+      "value": "Purchased {0} points"
+    },
+    {
+      "name": "hp_tk_total_used",
+      "value": "Used {0} points"
+    },
+    {
+      "name": "hp_tk_expiring",
+      "value": "{0} points expire on {1}"
+    },
+    {
+      "name": "hp_tk_products",
+      "value": "Buy TOKEN"
+    },
+    {
+      "name": "hp_tk_tokens",
+      "value": "{0} points"
+    },
+    {
+      "name": "hp_tk_valid_single",
+      "value": "{0} days valid · ¥{1}/point"
+    },
+    {
+      "name": "hp_tk_fold",
+      "value": "≈ {0} chats · {1} report parses · {2} health analyses"
+    },
+    {
+      "name": "hp_tk_buy",
+      "value": "Buy now"
+    },
+    {
+      "name": "hp_tk_buying",
+      "value": "Buying…"
+    },
+    {
+      "name": "hp_tk_daily_limit",
+      "value": "Daily limit {0} points"
+    },
+    {
+      "name": "hp_tk_usage",
+      "value": "Usage & purchase history"
+    },
+    {
+      "name": "hp_tk_orders",
+      "value": "Order history"
+    },
+    {
+      "name": "hp_tk_empty",
+      "value": "No records yet"
+    },
+    {
+      "name": "hp_tk_mock_note",
+      "value": "Development mock payment only; no real charge is made."
+    },
+    {
+      "name": "hp_tk_refund",
+      "value": "ការបញ្ជាទិញមិនទាន់បង់ប្រាក់អាចបោះបង់បាន; ការសងប្រាក់វិញផ្អែកលើពិន្ទុដែលមិនទាន់ប្រើ; ពិន្ទុដែលប្រើហើយមិនអាចសងវិញបានទេ។"
+    },
+    {
+      "name": "hp_tk_req_title",
+      "value": "កូតាអស់ហើយ"
+    },
+    {
+      "name": "hp_tk_req_body",
+      "value": "កូតារបស់អ្នកអស់ហើយ។ សូមទិញ TOKEN pack ដើម្បីបន្ត។ ពិន្ទុប្រើសម្រាប់ AI chat ការវិភាគរបាយការណ៍ និងការវិភាគសុខភាពតែប៉ុណ្ណោះ។"
+    },
+    {
+      "name": "hp_tk_buy_retry",
+      "value": "Buy and continue"
+    },
+    {
+      "name": "hp_tk_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "hp_tk_plan_title",
+      "value": "Current membership plan"
+    },
+    {
+      "name": "hp_tk_plan_line",
+      "value": "Used {0} / limit {1}"
+    },
+    {
+      "name": "hp_tk_feature_chat",
+      "value": "AI health chat"
+    },
+    {
+      "name": "hp_tk_feature_analysis",
+      "value": "Health analysis"
+    },
+    {
+      "name": "hp_tk_feature_report",
+      "value": "Report parsing"
+    },
+    {
+      "name": "hp_tk_retry_hint",
+      "value": "Purchased. Retrying your request…"
+    },
+    {
+      "name": "hp_tk_ledger_purchase",
+      "value": "TOKEN purchase"
+    },
+    {
+      "name": "hp_tk_ledger_consume",
+      "value": "Consumption"
+    },
+    {
+      "name": "hp_tk_entry_link",
+      "value": "Out of quota? Buy a TOKEN pack"
+    },
+    {
+      "name": "hp_tk_bought",
+      "value": "Purchase successful; balance updated"
+    },
+    {
+      "name": "m_plan_quota_title",
+      "value": "កូតាប្រចាំឆ្នាំនៃគម្រោងនេះ"
+    },
+    {
+      "name": "m_plan_quota_line",
+      "value": "{0} ដង/ឆ្នាំ"
+    },
+    {
+      "name": "hp_tk_quota_title",
+      "value": "កូតាគម្រោងប្រចាំឆ្នាំ (ប្រើ / នៅសល់)"
+    },
+    {
+      "name": "hp_tk_feature_line",
+      "value": "{0}៖ ប្រើ {1} / នៅសល់ {2}"
+    },
+    {
+      "name": "hp_tk_daily_used",
+      "value": "ប្រើថ្ងៃនេះ {0} ពិន្ទុ"
+    },
+    {
+      "name": "hp_tk_pack_validity",
+      "value": "មានសុពលភាព {0} ថ្ងៃ · ប្រហែល ¥{1} ក្នុងមួយពិន្ទុ"
+    },
+    {
+      "name": "hp_benefits_title",
+      "value": "Current benefits"
+    },
+    {
+      "name": "hp_benefit_days",
+      "value": "Days left"
+    },
+    {
+      "name": "hp_benefit_expiry",
+      "value": "Valid until"
+    },
+    {
+      "name": "hp_benefit_seats",
+      "value": "Family seats"
+    },
+    {
+      "name": "hp_benefit_quota",
+      "value": "Annual quota (used / left / total)"
+    },
+    {
+      "name": "hp_benefit_no_quota",
+      "value": "View annual quota after activation"
+    },
+    {
+      "name": "hp_benefit_trial",
+      "value": "In trial"
+    },
+    {
+      "name": "hp_plan_quota_line",
+      "value": "AI chat {0}/yr · Report parsing {1} · Health analysis {2}"
+    },
+    {
+      "name": "hp_plan_family_bonus",
+      "value": "Family +{0} AI chats per seat"
+    },
+    {
+      "name": "hp_voice_page_title",
+      "value": "Voice inquiry"
+    },
+    {
+      "name": "hp_voice_tap",
+      "value": "Tap the mic and say your question"
+    },
+    {
+      "name": "hp_voice_listening",
+      "value": "Listening…"
+    },
+    {
+      "name": "hp_voice_text",
+      "value": "Ask in text"
+    },
+    {
+      "name": "hp_voice_send",
+      "value": "Send"
+    },
+    {
+      "name": "hp_alert_title",
+      "value": "Health alerts"
+    },
+    {
+      "name": "hp_alert_empty",
+      "value": "No alerts; all steady"
+    },
+    {
+      "name": "hp_alert_ack",
+      "value": "Got it"
+    },
+    {
+      "name": "hp_caps_title",
+      "value": "Device capabilities"
+    },
+    {
+      "name": "hp_caps_conn",
+      "value": "Connection"
+    },
+    {
+      "name": "hp_caps_supp",
+      "value": "Supported"
+    },
+    {
+      "name": "hp_caps_unsupp",
+      "value": "Not supported"
+    },
+    {
+      "name": "hp_caps_hint",
+      "value": "Capabilities come from the paired wearable; for wellness reference only."
+    },
+    {
+      "name": "hp_cap_hr",
+      "value": "Heart rate"
+    },
+    {
+      "name": "hp_cap_spo2",
+      "value": "SpO2"
+    },
+    {
+      "name": "hp_cap_sleep_steps",
+      "value": "Sleep / steps"
+    },
+    {
+      "name": "hp_cap_ecg",
+      "value": "ECG"
+    },
+    {
+      "name": "hp_cap_women",
+      "value": "Women's health"
+    },
+    {
+      "name": "hp_cap_temp",
+      "value": "Body temperature"
+    },
+    {
+      "name": "hp_elder_title",
+      "value": "Elderly mode"
+    },
+    {
+      "name": "hp_elder_on",
+      "value": "Elderly mode on"
+    },
+    {
+      "name": "hp_elder_off",
+      "value": "Elderly mode off"
+    },
+    {
+      "name": "hp_elder_today",
+      "value": "Today"
+    },
+    {
+      "name": "hp_elder_body",
+      "value": "Take it slow"
+    },
+    {
+      "name": "hp_voice_hold",
+      "value": "Hold to talk"
+    },
+    {
+      "name": "hp_voice_release",
+      "value": "Release to finish"
+    },
+    {
+      "name": "hp_voice_parsing",
+      "value": "Parsing…"
+    },
+    {
+      "name": "hp_voice_archive_ok",
+      "value": "Record saved and archived. Rest assured."
+    },
+    {
+      "name": "hp_voice_undo",
+      "value": "Undo"
+    },
+    {
+      "name": "hp_voice_modify",
+      "value": "Modify"
+    },
+    {
+      "name": "hp_voice_time",
+      "value": "Time"
+    },
+    {
+      "name": "hp_voice_meal",
+      "value": "Meal"
+    },
+    {
+      "name": "hp_voice_items",
+      "value": "Items"
+    },
+    {
+      "name": "hp_voice_symptoms",
+      "value": "Symptoms"
+    },
+    {
+      "name": "hp_voice_not_ready",
+      "value": "Voice command service not ready; send to chat instead"
+    },
+    {
+      "name": "hp_voice_mock_title",
+      "value": "Demo record (not saved)"
+    },
+    {
+      "name": "hp_voice_mock_note",
+      "value": "Demo mode: not written to your archive; sample only."
+    },
+    {
+      "name": "hp_voice_undo_mock",
+      "value": "Demo record cannot be undone"
+    },
+    {
+      "name": "hp_voice_failed",
+      "value": "Voice processing failed; please retry"
+    },
+    {
+      "name": "hp_reg_submit",
+      "value": "Register and sign in"
+    },
+    {
+      "name": "hp_reg_submitting",
+      "value": "Registering…"
+    },
+    {
+      "name": "hp_onb_submit",
+      "value": "Finish and go to Home"
+    },
+    {
+      "name": "hp_onb_submitting",
+      "value": "Saving…"
+    },
+    {
+      "name": "hp_consent_title",
+      "value": "Consent & privacy"
+    },
+    {
+      "name": "hp_consent_status",
+      "value": "Current status"
+    },
+    {
+      "name": "hp_consent_version",
+      "value": "Consent version"
+    },
+    {
+      "name": "hp_consent_history",
+      "value": "Consent history"
+    },
+    {
+      "name": "hp_consent_history_pending",
+      "value": "History will show real records once the API is ready"
+    },
+    {
+      "name": "hp_consent_active",
+      "value": "Accepted"
+    },
+    {
+      "name": "hp_consent_revoked",
+      "value": "Revoked"
+    },
+    {
+      "name": "hp_consent_accept",
+      "value": "Accept"
+    },
+    {
+      "name": "hp_consent_revoke",
+      "value": "Revoke"
+    },
+    {
+      "name": "hp_avatar_title",
+      "value": "Avatar & crop"
+    },
+    {
+      "name": "hp_avatar_pick",
+      "value": "Choose photo"
+    },
+    {
+      "name": "hp_avatar_empty",
+      "value": "No photo selected yet"
+    },
+    {
+      "name": "hp_avatar_rotate",
+      "value": "Rotate 90°"
+    },
+    {
+      "name": "hp_avatar_zoom_in",
+      "value": "Zoom in"
+    },
+    {
+      "name": "hp_avatar_zoom_out",
+      "value": "Zoom out"
+    },
+    {
+      "name": "hp_avatar_save",
+      "value": "Save"
+    },
+    {
+      "name": "hp_avatar_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "hp_avatar_pending",
+      "value": "Avatar upload API is pending; saving is disabled for now"
+    },
+    {
+      "name": "hp_clinical_tools_title",
+      "value": "Clinical tools"
+    },
+    {
+      "name": "hp_servicehub_title",
+      "value": "All services"
+    },
+    {
+      "name": "hp_escalation_title",
+      "value": "Escalations"
+    },
+    {
+      "name": "hp_coach_reg_title",
+      "value": "Coach registration"
+    },
+    {
+      "name": "hp_pending_online",
+      "value": "Integration in progress; list is empty until the API is ready"
+    },
+    {
+      "name": "hp_consent_versions",
+      "value": "Consent versions"
+    },
+    {
+      "name": "hp_consent_empty_history",
+      "value": "No consent records yet"
+    },
+    {
+      "name": "hp_consent_effective",
+      "value": "Effective"
+    },
+    {
+      "name": "hp_consent_revoked_at",
+      "value": "Revoked at"
+    },
+    {
+      "name": "hp_consent_recorded_at",
+      "value": "Recorded at"
+    },
+    {
+      "name": "hp_uc_title",
+      "value": "Coach workspace"
+    },
+    {
+      "name": "hp_uc_welcome",
+      "value": "Welcome back"
+    },
+    {
+      "name": "hp_uc_sub",
+      "value": "Coach · here for every need"
+    },
+    {
+      "name": "hp_uc_work",
+      "value": "My work"
+    },
+    {
+      "name": "hp_uc_consult",
+      "value": "Consultations"
+    },
+    {
+      "name": "hp_uc_escalation",
+      "value": "Escalations"
+    },
+    {
+      "name": "hp_uc_profile",
+      "value": "Coach profile"
+    },
+    {
+      "name": "hp_uc_logout",
+      "value": "Sign out of coach account"
+    },
+    {
+      "name": "hp_uc_save",
+      "value": "Save profile"
+    },
+    {
+      "name": "hp_uc_submit",
+      "value": "Submit for verification"
+    },
+    {
+      "name": "hp_uc_empty",
+      "value": "No data yet"
+    },
+    {
+      "name": "hp_uu_title",
+      "value": "Care services"
+    },
+    {
+      "name": "hp_uu_dashboard",
+      "value": "CARE SERVICES"
+    },
+    {
+      "name": "hp_avatar_saved",
+      "value": "Avatar updated"
+    },
+    {
+      "name": "hp_avatar_failed",
+      "value": "Avatar upload failed"
+    },
+    {
+      "name": "hp_avatar_note",
+      "value": "Rotation and zoom are applied to the saved avatar (center crop)"
+    },
+    {
+      "name": "hp_prof_name",
+      "value": "Display name"
+    },
+    {
+      "name": "hp_prof_title",
+      "value": "Title"
+    },
+    {
+      "name": "hp_prof_specialties",
+      "value": "Specialties (comma separated)"
+    },
+    {
+      "name": "hp_prof_intro",
+      "value": "Introduction"
+    },
+    {
+      "name": "hp_prof_price",
+      "value": "Price (CNY)"
+    },
+    {
+      "name": "hp_prof_status",
+      "value": "Verification status"
+    },
+    {
+      "name": "hp_esc_note",
+      "value": "Note"
+    },
+    {
+      "name": "hp_esc_add_note",
+      "value": "Add note"
+    },
+    {
+      "name": "hp_esc_close",
+      "value": "Close ticket"
+    },
+    {
+      "name": "hp_esc_level",
+      "value": "Level"
+    },
+    {
+      "name": "hp_esc_status",
+      "value": "Status"
+    },
+    {
+      "name": "hp_esc_empty",
+      "value": "No tickets yet"
+    },
+    {
+      "name": "hp_prof_saved",
+      "value": "Profile saved"
+    },
+    {
+      "name": "hp_prof_submitted",
+      "value": "Submitted for verification"
+    },
+    {
+      "name": "hp_chart_1d",
+      "value": "Today"
+    },
+    {
+      "name": "hp_metric_stats_title",
+      "value": "Statistics"
+    },
+    {
+      "name": "hp_metric_advice_title",
+      "value": "Insights & advice"
+    },
+    {
+      "name": "hp_metric_advice_empty",
+      "value": "No in-depth analysis yet"
+    },
+    {
+      "name": "pf_all",
+      "value": "ទាំងអស់"
+    },
+    {
+      "name": "pf_retry",
+      "value": "ព្យាយាមម្តងទៀត"
+    },
+    {
+      "name": "pf_merged",
+      "value": "បានបញ្ចូលកំណត់ត្រាស្រដៀង {0}"
+    },
+    {
+      "name": "pf_empty_filter",
+      "value": "គ្មានកំណត់ត្រាក្នុងតម្រងនេះ"
+    },
+    {
+      "name": "arc_version",
+      "value": "កំណែឯកសារ {0}"
+    },
+    {
+      "name": "sc_title",
+      "value": "ចែករំលែកការរីកចម្រើន"
+    },
+    {
+      "name": "sc_entry_sub",
+      "value": "បង្កើតកាតប្រចាំថ្ងៃ/សប្តាហ៍ ដើម្បីចែករំលែកជាមួយគ្រួសារ"
+    },
+    {
+      "name": "sc_brand_note",
+      "value": "Lingdong Care Cloud · ការថែទាំប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "sc_daily",
+      "value": "កាតប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "sc_weekly",
+      "value": "កាតប្រចាំសប្តាហ៍"
+    },
+    {
+      "name": "sc_today_title",
+      "value": "ការរីកចម្រើនថ្ងៃនេះ"
+    },
+    {
+      "name": "sc_week_title",
+      "value": "ការរីកចម្រើនសប្តាហ៍នេះ"
+    },
+    {
+      "name": "sc_invite",
+      "value": "លេខកូដអញ្ជើញ៖ {0}"
+    },
+    {
+      "name": "sc_disclaimer",
+      "value": "សម្រាប់យោងសុខភាពប្រចាំថ្ងៃតែប៉ុណ្ណោះ មិនមែនការធ្វើរោគវិនិច្ឆ័យ ឬវេជ្ជបញ្ជាទេ។"
+    },
+    {
+      "name": "sc_privacy_name",
+      "value": "លាក់ឈ្មោះ"
+    },
+    {
+      "name": "sc_privacy_metrics",
+      "value": "លាក់សូចនាករ"
+    },
+    {
+      "name": "sc_save_action",
+      "value": "រក្សាទុករូបភាព"
+    },
+    {
+      "name": "sc_share_action",
+      "value": "ចែករំលែក"
+    },
+    {
+      "name": "sc_saved",
+      "value": "បានរក្សាទុករូបភាព"
+    },
+    {
+      "name": "sc_save_fail",
+      "value": "រក្សាទុកបរាជ័យ"
+    },
+    {
+      "name": "sc_share_fail",
+      "value": "ចែករំលែកបរាជ័យ"
+    },
+    {
+      "name": "care_title",
+      "value": "ការថែទាំសុខភាព"
+    },
+    {
+      "name": "care_week",
+      "value": "សង្ខេបប្រចាំសប្តាហ៍"
+    },
+    {
+      "name": "care_checkin",
+      "value": "រាយការណ៍សុវត្ថិភាព"
+    },
+    {
+      "name": "care_checkin_hint",
+      "value": "ចុចម្តង គ្រួសារនឹងទទួលសារ មិនចាំបាច់ទូរស័ព្ទទេ។"
+    },
+    {
+      "name": "care_wake",
+      "value": "ខ្ញុំក្រោកហើយ"
+    },
+    {
+      "name": "care_leave",
+      "value": "ខ្ញុំចេញទៅហើយ"
+    },
+    {
+      "name": "care_return",
+      "value": "ខ្ញុំត្រឡប់មកវិញហើយ"
+    },
+    {
+      "name": "care_safe",
+      "value": "រាយការណ៍សុវត្ថិភាព"
+    },
+    {
+      "name": "care_messages",
+      "value": "សារគ្រួសារ"
+    },
+    {
+      "name": "care_no_messages",
+      "value": "មិនទាន់មានសារទេ សូមផ្ញើសារមួយទៅក្រុមគ្រួសារមុន។"
+    },
+    {
+      "name": "care_festivals",
+      "value": "ពិធីបុណ្យ និងថ្ងៃកំណើត"
+    },
+    {
+      "name": "care_none_upcoming",
+      "value": "គ្មានពិធីបុណ្យ ឬថ្ងៃកំណើតក្នុងរយៈពេល ៤៥ ថ្ងៃ។"
+    },
+    {
+      "name": "care_sos",
+      "value": "សុំជំនួយបន្ទាន់"
+    },
+    {
+      "name": "care_sos_hint",
+      "value": "ជូនដំណឹងដល់គ្រួសារ និងចែករំលែកទីតាំងបច្ចុប្បន្ន; នឹងមិនហៅ 120 ដោយស្វ័យប្រវត្តិទេ។"
+    },
+    {
+      "name": "care_sos_confirm",
+      "value": "បញ្ជាក់ការជូនដំណឹងដល់គ្រួសារ? គ្រួសារនឹងទទួលការជូនដំណឹងបន្ទាន់។ នឹងមិនហៅ 120 ដោយស្វ័យប្រវត្តិទេ។"
+    },
+    {
+      "name": "care_dialect",
+      "value": "សំឡេង និងគ្រាមភាសា"
+    },
+    {
+      "name": "care_dialect_hint",
+      "value": "បន្ទាប់ពីជ្រើសរើស ចម្លើយនឹងប្រើសំនៀងដែលត្រូវគ្នា។"
+    },
+    {
+      "name": "care_privacy",
+      "value": "ឯកជនភាព និងការអនុញ្ញាត"
+    },
+    {
+      "name": "care_privacy_hint",
+      "value": "គ្រប់គ្រងសិទ្ធិមីក្រូហ្វូន និងអាល់ប៊ុមនៅក្នុងការកំណត់ប្រព័ន្ធ។"
+    },
+    {
+      "name": "care_location",
+      "value": "ទីតាំងពេលចេញក្រៅ"
+    },
+    {
+      "name": "care_on",
+      "value": "បានបើក"
+    },
+    {
+      "name": "care_off",
+      "value": "បានបិទ"
+    },
+    {
+      "name": "care_withdraw",
+      "value": "ដកវិញ"
+    },
+    {
+      "name": "care_regrant",
+      "value": "បើកឡើងវិញ"
+    },
+    {
+      "name": "care_burnout",
+      "value": "ការវាយតម្លៃភាពអស់កម្លាំងអ្នកថែទាំ"
+    },
+    {
+      "name": "care_burnout_hint",
+      "value": "៦ សំណួរ មើលថាហត់ប៉ុណ្ណា (មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ)"
+    },
+    {
+      "name": "care_submit",
+      "value": "ដាក់ស្នើ"
+    },
+    {
+      "name": "care_referral",
+      "value": "លិខិតបញ្ជូនទៅពេទ្យ"
+    },
+    {
+      "name": "care_first_check",
+      "value": "ពិនិត្យដំបូងថ្ងៃនេះ"
+    },
+    {
+      "name": "care_first_check_hint",
+      "value": "ថតរូបមុខមុន រួចថតរូបអណ្តាត; ការវិភាគគ្រាន់តែជាឯកសារយោងសម្រាប់សុខភាពប្រចាំថ្ងៃ មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ។"
+    },
+    {
+      "name": "care_take_face",
+      "value": "ថតរូបមុខ"
+    },
+    {
+      "name": "care_take_tongue",
+      "value": "ថតរូបអណ្តាត"
+    },
+    {
+      "name": "care_submit_analysis",
+      "value": "ដាក់ស្នើការវិភាគ"
+    },
+    {
+      "name": "care_history",
+      "value": "ការពិនិត្យដំបូងក្នុងប្រវត្តិ"
+    },
+    {
+      "name": "care_saved",
+      "value": "បានរក្សាទុក"
+    },
+    {
+      "name": "care_save_failed",
+      "value": "ការរក្សាទុកបរាជ័យ សូមព្យាយាមម្តងទៀត"
+    },
+    {
+      "name": "care_notify",
+      "value": "ជូនដំណឹងដល់គ្រួសារ"
+    },
+    {
+      "name": "care_dialect_mandarin",
+      "value": "ភាសាចិនកុកងឺ"
+    },
+    {
+      "name": "care_dialect_yue",
+      "value": "ភាសាកាតាំង"
+    },
+    {
+      "name": "care_dialect_sichuan",
+      "value": "ភាសាស៊ីឈួន"
+    },
+    {
+      "name": "care_analyzing",
+      "value": "正在分析…"
+    }
+  ]
+}

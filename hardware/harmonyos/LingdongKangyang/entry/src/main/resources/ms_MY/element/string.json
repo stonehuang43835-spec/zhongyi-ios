@@ -1,0 +1,5564 @@
+{
+  "string": [
+    {
+      "name": "nav_home",
+      "value": "Hari ini"
+    },
+    {
+      "name": "nav_chat",
+      "value": "Tanya"
+    },
+    {
+      "name": "nav_records",
+      "value": "Rekod"
+    },
+    {
+      "name": "nav_me",
+      "value": "Saya"
+    },
+    {
+      "name": "settings_title",
+      "value": "Tetapan"
+    },
+    {
+      "name": "language_label",
+      "value": "Bahasa"
+    },
+    {
+      "name": "settings_account",
+      "value": "Akaun & peranti"
+    },
+    {
+      "name": "settings_privacy",
+      "value": "Privasi & keselamatan"
+    },
+    {
+      "name": "settings_about",
+      "value": "Perihal & privasi"
+    },
+    {
+      "name": "logout",
+      "value": "Log keluar"
+    },
+    {
+      "name": "health_records",
+      "value": "Rekod kesihatan"
+    },
+    {
+      "name": "profile_completeness",
+      "value": "Kelengkapan profil"
+    },
+    {
+      "name": "recent_checkups",
+      "value": "Pemeriksaan terkini"
+    },
+    {
+      "name": "family_space",
+      "value": "Ruang keluarga"
+    },
+    {
+      "name": "devices_data",
+      "value": "Peranti & data"
+    },
+    {
+      "name": "health_tools",
+      "value": "Alat kesihatan"
+    },
+    {
+      "name": "view_records",
+      "value": "Lihat rekod"
+    },
+    {
+      "name": "coach",
+      "value": "Jurulatih"
+    },
+    {
+      "name": "my_consultations",
+      "value": "Perundingan saya"
+    },
+    {
+      "name": "no_coach",
+      "value": "Belum ada jurulatih"
+    },
+    {
+      "name": "me_title",
+      "value": "Saya"
+    },
+    {
+      "name": "harmony_edition",
+      "value": "Lingdong Care Cloud · HarmonyOS"
+    },
+    {
+      "name": "membership_center",
+      "value": "Keahlian"
+    },
+    {
+      "name": "models",
+      "value": "Model"
+    },
+    {
+      "name": "disclaimer",
+      "value": "Aplikasi ini hanya untuk rekod penjagaan harian dan rujukan perundingan; bukan pengganti penilaian perubatan profesional."
+    },
+    {
+      "name": "opening_space",
+      "value": "Membuka ruang penjagaan…"
+    },
+    {
+      "name": "hui_396c4b7ade31",
+      "value": "Awan Kesihatan Dinamik"
+    },
+    {
+      "name": "hui_87e041809d75",
+      "value": "Perlahan-lahan, apa yang ingin dibincangkan hari ini?"
+    },
+    {
+      "name": "hui_8d358c910482",
+      "value": "Ruang kesihatan yang menemani anda. Catatkan tubuh, tidur, dan emosi, serta setiap hari yang dijaga."
+    },
+    {
+      "name": "hui_c66d12e54f57",
+      "value": "Kali pertama? Daftar akaun baharu"
+    },
+    {
+      "name": "hui_2825e7a293c7",
+      "value": "Log masuk bermaksud bersetuju bahawa rekod kesihatan hanya digunakan untuk rujukan harian kesihatan"
+    },
+    {
+      "name": "hui_c9f3520d54a1",
+      "value": "Hari ini juga perlahan-lahan, jaga diri dahulu"
+    },
+    {
+      "name": "hui_a6d080b7501f",
+      "value": "Hari ini, apa yang ingin anda ketahui?"
+    },
+    {
+      "name": "hui_9664aaf61bc4",
+      "value": "Terangkan satu perkara yang paling anda ambil berat sekarang, selebihnya kita lakukan langkah demi langkah"
+    },
+    {
+      "name": "hui_cef5eb3a227f",
+      "value": "Mulakan konsultasi kesihatan"
+    },
+    {
+      "name": "hui_d2a51079092f",
+      "value": "Alat Kesihatan"
+    },
+    {
+      "name": "hui_eab1a5686a7f",
+      "value": "Profil telah lengkap, teruskan."
+    },
+    {
+      "name": "hui_b571eca2de21",
+      "value": "Semua ›"
+    },
+    {
+      "name": "hui_3c219c6065a3",
+      "value": "Tiada rekod pemeriksaan kesihatan, muat naik laporan untuk dianalisis dan diarkibkan secara automatik"
+    },
+    {
+      "name": "hui_e8b80b5f0998",
+      "value": "Urus ›"
+    },
+    {
+      "name": "hui_851b69dafd55",
+      "value": "Sambungan Bluetooth Standard ›"
+    },
+    {
+      "name": "hui_c3b56768ac20",
+      "value": "Pertanyaan Kesihatan"
+    },
+    {
+      "name": "hui_98fd0cbd9c31",
+      "value": "Model"
+    },
+    {
+      "name": "hui_28ff5ffe95bb",
+      "value": "Kesihatan"
+    },
+    {
+      "name": "hui_c1ee9f019045",
+      "value": "Ahli"
+    },
+    {
+      "name": "hui_be78b2058534",
+      "value": "Sejarah"
+    },
+    {
+      "name": "hui_2e8e70958c4a",
+      "value": "Naik Taraf"
+    },
+    {
+      "name": "hui_6c14bd7f6f9e",
+      "value": "Tutup"
+    },
+    {
+      "name": "hui_8adb086c297e",
+      "value": "Pertanyaan Baru"
+    },
+    {
+      "name": "hui_659beec76707",
+      "value": "Tiada Sejarah Pertanyaan"
+    },
+    {
+      "name": "hui_65fc81e16119",
+      "value": "Buka"
+    },
+    {
+      "name": "hui_3755f56f2f83",
+      "value": "Padam"
+    },
+    {
+      "name": "hui_df3f35d450f2",
+      "value": "Persetujuan Termaklum Perundingan Kesihatan"
+    },
+    {
+      "name": "hui_7243f790257e",
+      "value": "Perundingan akan menggunakan rekod kesihatan anda untuk memberikan rujukan penjagaan, dan tidak menggantikan diagnosis doktor. Sila sahkan bahawa anda telah memahami dan bersetuju."
+    },
+    {
+      "name": "hui_4edd1d00875d",
+      "value": "Salin"
+    },
+    {
+      "name": "hui_2e19057052a3",
+      "value": "Jana Semula"
+    },
+    {
+      "name": "hui_01e687206f11",
+      "value": "Hubungi Pakar Kesihatan"
+    },
+    {
+      "name": "hui_0df16289bb4f",
+      "value": "Sedang menyusun berdasarkan rekod kesihatan..."
+    },
+    {
+      "name": "hui_2f752c005ec5",
+      "value": "Alih Keluar"
+    },
+    {
+      "name": "hui_be8da62ea113",
+      "value": "Imej"
+    },
+    {
+      "name": "hui_49deaf7da20d",
+      "value": "Fail"
+    },
+    {
+      "name": "hui_1214d633a448",
+      "value": "Hantar"
+    },
+    {
+      "name": "hui_c33ca2dc8099",
+      "value": "Naik Taraf Kepada Ejen"
+    },
+    {
+      "name": "hui_e70e291bad60",
+      "value": "Serahkan apabila kecemasan atau perlu tindakan susulan daripada jururawat kesihatan; untuk kecemasan akut, sila hubungi 120."
+    },
+    {
+      "name": "hui_38108eaa1d32",
+      "value": "Muat semula"
+    },
+    {
+      "name": "hui_b35a5530d746",
+      "value": "Lihat laporan penuh"
+    },
+    {
+      "name": "hui_87026265e0ff",
+      "value": "Tiada rekod pemeriksaan kesihatan"
+    },
+    {
+      "name": "hui_2ae44c6d203e",
+      "value": "Rekod kesihatan penuh"
+    },
+    {
+      "name": "hui_8c59a69b6752",
+      "value": "Sunting rekod"
+    },
+    {
+      "name": "hui_b7388a34a241",
+      "value": "Senarai pemeriksaan kesihatan"
+    },
+    {
+      "name": "hui_ddb961b9ec41",
+      "value": "Dokumen kesihatan"
+    },
+    {
+      "name": "hui_19e0e3f3df89",
+      "value": "Rekod sejarah"
+    },
+    {
+      "name": "hui_fbbed0446f84",
+      "value": "Matlamat dan tugasan"
+    },
+    {
+      "name": "hui_4f8ef92599cf",
+      "value": "Garis masa"
+    },
+    {
+      "name": "hui_376df657e6c7",
+      "value": "Trend"
+    },
+    {
+      "name": "hui_01f2c16cda65",
+      "value": "Peranti"
+    },
+    {
+      "name": "hui_d9db02d07adb",
+      "value": "Kemas kini"
+    },
+    {
+      "name": "hui_6fc6088e9255",
+      "value": "Ahli Keluarga"
+    },
+    {
+      "name": "hui_bf9511e6d5f2",
+      "value": "Profil Individu"
+    },
+    {
+      "name": "hui_379cb9ddb27b",
+      "value": "Maklumat asas dan ciri fizikal boleh disunting; pemeriksaan kesihatan, dokumen, dan PC menggunakan data backend yang sama."
+    },
+    {
+      "name": "hui_196fa681393b",
+      "value": "Pendaftaran Jemputan"
+    },
+    {
+      "name": "hui_2cf315a79620",
+      "value": "Masukkan kod jemputan untuk menyertai ruang rekod kesihatan keluarga."
+    },
+    {
+      "name": "hui_acd2ba9ba8c6",
+      "value": "Kod jemputan sah"
+    },
+    {
+      "name": "hui_68b5096eb02d",
+      "value": "Daftar dan Sertai"
+    },
+    {
+      "name": "hui_354c82629e59",
+      "value": "Daftar Akaun Baharu"
+    },
+    {
+      "name": "hui_141d8c4dfcfe",
+      "value": "Saya telah membaca dan bersetuju"
+    },
+    {
+      "name": "hui_2ffef09c5ce1",
+      "value": "Perjanjian Pengguna dan Dasar Privasi"
+    },
+    {
+      "name": "hui_60430a48e8c8",
+      "value": "Selepas pendaftaran, masuki panduan pertama untuk melengkapkan profil"
+    },
+    {
+      "name": "hui_e79d2b9aabc7",
+      "value": "Selesaikan dahulu profil kesihatan anda"
+    },
+    {
+      "name": "hui_687b5b9eda52",
+      "value": "Maklumat ini akan menjadi asas untuk pertanyaan dan profil, dan boleh ditambah kemudian dalam profil"
+    },
+    {
+      "name": "hui_77cf867de771",
+      "value": "Tiada rekod sejarah"
+    },
+    {
+      "name": "hui_28a5a04e3393",
+      "value": "Rekod pemeriksaan kesihatan"
+    },
+    {
+      "name": "hui_2cd9e6ce817d",
+      "value": "Tambah"
+    },
+    {
+      "name": "hui_a977650db1ae",
+      "value": "Muat naik"
+    },
+    {
+      "name": "hui_913e27627526",
+      "value": "Tiada dokumen kesihatan"
+    },
+    {
+      "name": "hui_3ef22197ed7c",
+      "value": "Setiap baris di bawah adalah satu item, ditambah pada profil apabila disimpan"
+    },
+    {
+      "name": "hui_b1b430342c2b",
+      "value": "Gaya hidup"
+    },
+    {
+      "name": "hui_83b4580159f0",
+      "value": "Butiran pemeriksaan kesihatan"
+    },
+    {
+      "name": "hui_6b2add2649dd",
+      "value": "Butiran laporan"
+    },
+    {
+      "name": "hui_af57b02c34e8",
+      "value": "Analisis"
+    },
+    {
+      "name": "hui_ea1e9e81fcb8",
+      "value": "Jana mengikut profil"
+    },
+    {
+      "name": "hui_dd6083e39e2c",
+      "value": "Laporan mingguan"
+    },
+    {
+      "name": "hui_5adb4f79d1c8",
+      "value": "Laporan mingguan ini"
+    },
+    {
+      "name": "hui_5444202bfd22",
+      "value": "Tambah matlamat"
+    },
+    {
+      "name": "hui_88aadc3fdd27",
+      "value": "Simpan kemajuan"
+    },
+    {
+      "name": "hui_3b6ea0c5b129",
+      "value": "Matlamat kesihatan"
+    },
+    {
+      "name": "hui_8476f0e11ec2",
+      "value": "Tiada matlamat"
+    },
+    {
+      "name": "hui_57043c0a0eb5",
+      "value": "Rekod kemajuan"
+    },
+    {
+      "name": "hui_2de2818c5b9f",
+      "value": "Tambah tugasan"
+    },
+    {
+      "name": "hui_3172b317f9fc",
+      "value": "Tugasan"
+    },
+    {
+      "name": "hui_15652e6de74c",
+      "value": "Tiada tugasan"
+    },
+    {
+      "name": "hui_33246f6a5e5b",
+      "value": "Selesai"
+    },
+    {
+      "name": "hui_31a98593f16d",
+      "value": "Langkau"
+    },
+    {
+      "name": "hui_4d0b4688c787",
+      "value": "Batal"
+    },
+    {
+      "name": "hui_97dad377a986",
+      "value": "Garis masa kesihatan"
+    },
+    {
+      "name": "hui_4562024ddec7",
+      "value": "Aplikasi"
+    },
+    {
+      "name": "hui_1fac91cd5440",
+      "value": "Tiada peristiwa garis masa"
+    },
+    {
+      "name": "hui_56686fff04d6",
+      "value": "Trend Pemeriksaan Kesihatan"
+    },
+    {
+      "name": "hui_c26b7c3462c0",
+      "value": "Imbasan Bluetooth Standard"
+    },
+    {
+      "name": "hui_f000094b4fcd",
+      "value": "Ketik peranti untuk menyambung; ciri kesihatan standard dibaca secara automatik."
+    },
+    {
+      "name": "hui_ec3c7af0ccf1",
+      "value": "Tiada peranti berdaftar buat masa ini"
+    },
+    {
+      "name": "hui_e44d78b62909",
+      "value": "Imbas dan cuba sambungkan peranti kesihatan BLE standard; ciri kesihatan standard akan dilanggan selepas bersambung."
+    },
+    {
+      "name": "hui_a821c2342f2f",
+      "value": "Skala Psikologi"
+    },
+    {
+      "name": "hui_b4b7603f32a3",
+      "value": "Sila pilih kekerapan masalah berikut mengganggu anda dalam tempoh dua minggu yang lalu."
+    },
+    {
+      "name": "hui_e8365dd4f051",
+      "value": "Temubual Berstruktur"
+    },
+    {
+      "name": "hui_6cc83276d3f6",
+      "value": "Analisis Gejala"
+    },
+    {
+      "name": "hui_90f9f722b9ca",
+      "value": "Analisis Lidah"
+    },
+    {
+      "name": "hui_83a7d9ceab95",
+      "value": "Rekod konsultasi berstruktur (SOAP)"
+    },
+    {
+      "name": "hui_e70f7a88d16c",
+      "value": "Skala psikologi (PHQ-9 / GAD-7)"
+    },
+    {
+      "name": "hui_595532224e21",
+      "value": "Keselamatan ubat"
+    },
+    {
+      "name": "hui_ed58a95ba831",
+      "value": "Semak ubat"
+    },
+    {
+      "name": "hui_81ffc26ce4c1",
+      "value": "Penjagaan pencegahan"
+    },
+    {
+      "name": "hui_953229c1f70b",
+      "value": "Dapatkan nasihat pencegahan"
+    },
+    {
+      "name": "hui_183414408d44",
+      "value": "Pengurusan model"
+    },
+    {
+      "name": "hui_d5474e1393f7",
+      "value": "Boleh konfigurasikan Kunci API, alamat perkhidmatan, sahkan sambungan, dan tambah model/pembekal tersuai; biarkan kosong untuk menggunakan model lalai sistem."
+    },
+    {
+      "name": "hui_7f06ec27ae46",
+      "value": "Pilihan semasa"
+    },
+    {
+      "name": "hui_96861813fa96",
+      "value": "Tambah pembekal baharu"
+    },
+    {
+      "name": "hui_a6cc75c182f1",
+      "value": "Tambah pembekal tersuai"
+    },
+    {
+      "name": "hui_5d5815647c76",
+      "value": "Runtuhkan"
+    },
+    {
+      "name": "hui_a5ddc0524d43",
+      "value": "Tambah model tersuai"
+    },
+    {
+      "name": "hui_d7d7ce790b9a",
+      "value": "Konfigurasi"
+    },
+    {
+      "name": "hui_a7f814c0a40d",
+      "value": "Edit"
+    },
+    {
+      "name": "hui_f24ddc2bef8f",
+      "value": "Dipilih"
+    },
+    {
+      "name": "hui_70b208202ce5",
+      "value": "Pilih"
+    },
+    {
+      "name": "hui_eecf139e11d5",
+      "value": "Pembekal tersuai"
+    },
+    {
+      "name": "hui_f9301cbf146e",
+      "value": "Kunci API disimpan disulitkan oleh backend; pengesahan dan model tersuai menggunakan antara muka yang sama dengan PC."
+    },
+    {
+      "name": "hui_1ded56371d1a",
+      "value": "Tentang dan Privasi"
+    },
+    {
+      "name": "hui_b9ab95b1a7be",
+      "value": "HarmonyOS Versi Asli 1.0.0"
+    },
+    {
+      "name": "hui_4e970631b4a1",
+      "value": "Alat catatan dan pertanyaan penjagaan kesihatan berasaskan perubatan, tidak menyediakan diagnosis, preskripsi, atau rawatan."
+    },
+    {
+      "name": "hui_4ca624a6d275",
+      "value": "Nota Privasi"
+    },
+    {
+      "name": "hui_a682ed7a7195",
+      "value": "1. Rekod kesihatan hanya digunakan untuk catatan penjagaan anda, konteks pertanyaan, dan analisis laporan."
+    },
+    {
+      "name": "hui_f47e01715d79",
+      "value": "2. Data disimpan dalam akaun anda, tidak dijual kepada pihak ketiga yang tidak berkaitan."
+    },
+    {
+      "name": "hui_d0b0950e9f9c",
+      "value": "3. Laporan yang dimuat naik hanya digunakan untuk analisis dan penyimpanan, dan boleh diuruskan dalam rekod pada bila-bila masa."
+    },
+    {
+      "name": "hui_89e2190d802d",
+      "value": "4. Kandungan konsultasi akan digabungkan dengan rekod untuk menjana cadangan rujukan, dan tidak menggantikan pertimbangan doktor."
+    },
+    {
+      "name": "hui_e82379264531",
+      "value": "5. Jika perlu membatalkan akaun atau memadam data, sila hubungi pentadbir melalui maklum balas dalam aplikasi."
+    },
+    {
+      "name": "hui_e961612a3539",
+      "value": "6. Konsultasi dijana oleh AI, mungkin mengandungi kesilapan; tidak membentuk diagnosis, preskripsi, atau nasihat rawatan."
+    },
+    {
+      "name": "hui_1025a260cb9b",
+      "value": "7. Imej lidah/gambar hanya digunakan untuk analisis dan rekod kali ini, tidak akan digunakan untuk melatih model pihak ketiga."
+    },
+    {
+      "name": "hui_826abe03b659",
+      "value": "8. Kecemasan atau krisis psikologi sila hubungi 120 / 12356 dengan segera, jangan hanya bergantung pada balasan dalam talian."
+    },
+    {
+      "name": "hui_86e118291ed4",
+      "value": "Alamat perkhidmatan"
+    },
+    {
+      "name": "hui_6954c60cb8f5",
+      "value": "Butiran perundingan"
+    },
+    {
+      "name": "hui_188896795f1d",
+      "value": "Eksport"
+    },
+    {
+      "name": "hui_7c107cebfcc3",
+      "value": "Eksport Markdown"
+    },
+    {
+      "name": "hui_74b9e25cb5ac",
+      "value": "Set data awam imej lidah"
+    },
+    {
+      "name": "hui_aef6cb305a57",
+      "value": "Penilaian garis dasar model"
+    },
+    {
+      "name": "hui_019cb5b8b5b4",
+      "value": "Pratonton sampel"
+    },
+    {
+      "name": "hui_b41561d80765",
+      "value": "Halaman sebelumnya"
+    },
+    {
+      "name": "hui_67a246a344ae",
+      "value": "Halaman seterusnya"
+    },
+    {
+      "name": "hui_4d7707edde19",
+      "value": "Rekod perundingan"
+    },
+    {
+      "name": "hui_6e029eb2f7ab",
+      "value": "Sejarah perundingan"
+    },
+    {
+      "name": "hui_b12ffe6600fe",
+      "value": "Lihat butiran / Eksport ›"
+    },
+    {
+      "name": "hui_ad2a7710a6ff",
+      "value": "Butiran perunding kesihatan"
+    },
+    {
+      "name": "hui_da76744b0d4a",
+      "value": "Mulakan perundingan"
+    },
+    {
+      "name": "hui_3507dd0bd43a",
+      "value": "Perundingan kesihatan saya"
+    },
+    {
+      "name": "hui_53a7f806c951",
+      "value": "Tiada rekod perundingan"
+    },
+    {
+      "name": "hui_f9f59759615c",
+      "value": "Analisis imej lidah hanya untuk rujukan kesihatan, tidak menggantikan diagnosis doktor."
+    },
+    {
+      "name": "hui_432b3447b1fb",
+      "value": "Kemas kini menunggu pengesahan"
+    },
+    {
+      "name": "hui_7db287d173d4",
+      "value": "Tiada kemas kini yang menunggu pengesahan"
+    },
+    {
+      "name": "hui_d84129b8beb2",
+      "value": "Abaikan"
+    },
+    {
+      "name": "hui_f05cd1f881c7",
+      "value": "Bina Semula"
+    },
+    {
+      "name": "hui_ec38b8e8b562",
+      "value": "Ringkasan Profil"
+    },
+    {
+      "name": "hui_6327f51285d1",
+      "value": "Literasi Kesihatan"
+    },
+    {
+      "name": "hui_fadf24dbc5a9",
+      "value": "Simpan"
+    },
+    {
+      "name": "hui_b728dae549d7",
+      "value": "Tiada profil persona buat masa ini, klik untuk bina semula."
+    },
+    {
+      "name": "hui_9146d466ac8c",
+      "value": "Jana Profil Persona"
+    },
+    {
+      "name": "hui_ea277bcf2114",
+      "value": "Label Risiko"
+    },
+    {
+      "name": "hui_c2b13591678b",
+      "value": "Tumpuan Terkini"
+    },
+    {
+      "name": "hui_90b874836baf",
+      "value": "Matlamat Profil"
+    },
+    {
+      "name": "hui_dde5b0f72f75",
+      "value": "Sunting Profil"
+    },
+    {
+      "name": "hui_9a92fb3f8583",
+      "value": "Profil Keluarga"
+    },
+    {
+      "name": "hui_3d96750f4657",
+      "value": "Jemputan"
+    },
+    {
+      "name": "hui_0cda8d1c7182",
+      "value": "Baru"
+    },
+    {
+      "name": "hui_e605800c96c1",
+      "value": "Kod Jemputan Keluarga"
+    },
+    {
+      "name": "hui_cbdbc9e57bb5",
+      "value": "Selepas ahli keluarga log masuk, masukkan kod jemputan di 'Profil Keluarga' untuk menyertai"
+    },
+    {
+      "name": "hui_bd09d526e374",
+      "value": "Tambah Ahli"
+    },
+    {
+      "name": "hui_3968f1b3aa89",
+      "value": "Padam Keluarga"
+    },
+    {
+      "name": "hui_ea5fba905162",
+      "value": "Simpan Ahli"
+    },
+    {
+      "name": "hui_25e74dceac64",
+      "value": "Semasa"
+    },
+    {
+      "name": "hui_e14cce449318",
+      "value": "Tukar kepada Ahli Ini"
+    },
+    {
+      "name": "hui_d5ec81af291b",
+      "value": "Data kesihatan hanya digunakan untuk profil, pertanyaan, dan analisis laporan anda; tidak dimuat naik kepada pihak ketiga yang tidak berkaitan."
+    },
+    {
+      "name": "hui_2edefd2d6b77",
+      "value": "Kebenaran Bluetooth hanya digunakan apabila anda mengklik untuk mengimbas/menyambung peranti; boleh dimatikan pada bila-bila masa dalam tetapan sistem."
+    },
+    {
+      "name": "hui_60f5c19aea2b",
+      "value": "Untuk kecemasan/krisis psikologi, sila hubungi 120 atau 12356."
+    },
+    {
+      "name": "hui_fd99384600ee",
+      "value": "Tarik balik persetujuan termaklum"
+    },
+    {
+      "name": "hui_2efda4632a73",
+      "value": "Pusat Keahlian"
+    },
+    {
+      "name": "hui_adee6d0d59e3",
+      "value": "Bilangan ahli pakej keluarga"
+    },
+    {
+      "name": "hui_4912771a4216",
+      "value": "orang"
+    },
+    {
+      "name": "hui_46e3dbac42ff",
+      "value": "Pembayaran semasa tempoh pembangunan adalah pembayaran simulasi, tiada potongan sebenar; pakej keluarga dicaj mengikut bilangan orang."
+    },
+    {
+      "name": "hmsg_d2e621643d22",
+      "value": "Bahasa telah disimpan"
+    },
+    {
+      "name": "hmsg_0c8a5dcdd48b",
+      "value": "Persetujuan telah ditarik balik"
+    },
+    {
+      "name": "hmsg_c29032031db5",
+      "value": "Persetujuan termaklum perundingan kesihatan telah disetujui"
+    },
+    {
+      "name": "hmsg_9ab47e3824cc",
+      "value": "Matlamat telah diarkibkan"
+    },
+    {
+      "name": "hmsg_462dc8bcfe23",
+      "value": "Kemas kini profil telah digunakan"
+    },
+    {
+      "name": "hmsg_c44f306a10b2",
+      "value": "Keahlian telah diaktifkan"
+    },
+    {
+      "name": "hmsg_14bd8135122a",
+      "value": "Kemajuan matlamat telah dikemas kini"
+    },
+    {
+      "name": "hmsg_adbd70ad912a",
+      "value": "Perundingan telah dihantar, menunggu jawapan jurulatih kesihatan"
+    },
+    {
+      "name": "hmsg_85752ec40caa",
+      "value": "Penghuraian telah dicetuskan"
+    },
+    {
+      "name": "hmsg_299eaf8e797e",
+      "value": "Nama keluarga tidak boleh kosong"
+    },
+    {
+      "name": "hmsg_58e5ee1c84d7",
+      "value": "Maklumat keluarga telah dikemas kini"
+    },
+    {
+      "name": "hmsg_072c94a0318a",
+      "value": "Sila isi nama keluarga"
+    },
+    {
+      "name": "hmsg_b08423d86650",
+      "value": "Keluarga telah dicipta"
+    },
+    {
+      "name": "hmsg_65e9636d7b79",
+      "value": "Sila pilih keluarga dahulu"
+    },
+    {
+      "name": "hmsg_ea19f8eecc88",
+      "value": "Sila isi nama ahli"
+    },
+    {
+      "name": "hmsg_63a87380d452",
+      "value": "Ahli keluarga telah ditambah"
+    },
+    {
+      "name": "hmsg_8db82a330b77",
+      "value": "Kod jemputan telah dijana"
+    },
+    {
+      "name": "hmsg_b03c4a661ec9",
+      "value": "Keluarga telah dipadam"
+    },
+    {
+      "name": "hmsg_94edf469ed65",
+      "value": "Sila isi ringkasan pemeriksaan kesihatan atau sekurang-kurangnya satu penunjuk"
+    },
+    {
+      "name": "hmsg_03007f529597",
+      "value": "Rekod pemeriksaan kesihatan telah ditambah"
+    },
+    {
+      "name": "hmsg_d41e8d2e5bd6",
+      "value": "Laporan telah dimuat naik, sistem sedang memproses secara automatik"
+    },
+    {
+      "name": "hmsg_2a96e01672c0",
+      "value": "Analisis telah dicetuskan, sila muat semula sebentar lagi"
+    },
+    {
+      "name": "hmsg_f60c1c741c30",
+      "value": "Fail telah disimpan"
+    },
+    {
+      "name": "hmsg_5b71afbd9259",
+      "value": "Markdown telah dijana, boleh disalin"
+    },
+    {
+      "name": "hmsg_f40a93705786",
+      "value": "Sila benarkan kebenaran mikrofon untuk menggunakan input suara"
+    },
+    {
+      "name": "hmsg_e381a5763d5f",
+      "value": "Telah disalin"
+    },
+    {
+      "name": "hmsg_376b5a4ac3b9",
+      "value": "Kepatuhan mestilah antara 0-100"
+    },
+    {
+      "name": "hmsg_78afcd9f3f0f",
+      "value": "Ringkasan profil tidak boleh kosong"
+    },
+    {
+      "name": "hmsg_c61f90f657bf",
+      "value": "Profil individu telah disimpan"
+    },
+    {
+      "name": "hmsg_2c7a2823ac26",
+      "value": "Sila isi pembekal dan ID model"
+    },
+    {
+      "name": "hmsg_488b763fbf1e",
+      "value": "Model telah dikemas kini"
+    },
+    {
+      "name": "hmsg_b0f838c3dee9",
+      "value": "Model tersuai telah ditambah"
+    },
+    {
+      "name": "hmsg_3e50704d1db0",
+      "value": "Pembekal telah dipadam"
+    },
+    {
+      "name": "hmsg_b16386c8a910",
+      "value": "Model telah dipadam"
+    },
+    {
+      "name": "hmsg_ad1e48b46c6e",
+      "value": "Sila isi nama pembekal dan alamat perkhidmatan"
+    },
+    {
+      "name": "hmsg_6bb2f5e96403",
+      "value": "Pembekal tersuai telah ditambah"
+    },
+    {
+      "name": "hmsg_cc3c9b7eab3f",
+      "value": "Model telah dipilih"
+    },
+    {
+      "name": "hmsg_ff99ad181cf7",
+      "value": "Sila isi sebab bantuan manusia diperlukan"
+    },
+    {
+      "name": "hmsg_a76a174a6d77",
+      "value": "Permintaan bantuan manusia telah dihantar, pakar kesihatan akan mengendalikan secepat mungkin"
+    },
+    {
+      "name": "hmsg_a80f75eb65e9",
+      "value": "Sila masukkan kod jemputan"
+    },
+    {
+      "name": "hmsg_5a9cc5e89148",
+      "value": "Nombor telefon"
+    },
+    {
+      "name": "hmsg_c839a8ff1788",
+      "value": "Kata laluan"
+    },
+    {
+      "name": "hmsg_cb5cf8f77464",
+      "value": "Cari sejarah pertanyaan"
+    },
+    {
+      "name": "hmsg_b8cfb5e3f909",
+      "value": "Ceritakan perasaan anda sekarang, atau satu perkara yang ingin ditanya…"
+    },
+    {
+      "name": "hmsg_a7104a7239dc",
+      "value": "Sebab memerlukan bantuan"
+    },
+    {
+      "name": "hmsg_0e9ddc7863da",
+      "value": "Cara hubungan (pilihan)"
+    },
+    {
+      "name": "hmsg_271a3d8ecdf7",
+      "value": "Contoh: ABC12345"
+    },
+    {
+      "name": "hmsg_cb9f5ebac6da",
+      "value": "Nama pengguna (sekurang-kurangnya 2 aksara)"
+    },
+    {
+      "name": "hmsg_699ec2aa3910",
+      "value": "Kata laluan (sekurang-kurangnya 6 aksara)"
+    },
+    {
+      "name": "hmsg_be4c2616b177",
+      "value": "Nama penuh"
+    },
+    {
+      "name": "hmsg_ded1020a7cac",
+      "value": "Jantina (Lelaki/Perempuan)"
+    },
+    {
+      "name": "hmsg_13831fe825ea",
+      "value": "Tarikh lahir YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_338681292ca1",
+      "value": "Tinggi cm"
+    },
+    {
+      "name": "hmsg_1b1ba27447b3",
+      "value": "Berat kg"
+    },
+    {
+      "name": "hmsg_d665968de1c9",
+      "value": "Bandar kediaman"
+    },
+    {
+      "name": "hmsg_49933f51d427",
+      "value": "Tarikh pemeriksaan kesihatan YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_36948e4dea0b",
+      "value": "Institusi pemeriksaan kesihatan"
+    },
+    {
+      "name": "hmsg_6c7015a7397e",
+      "value": "Ringkasan pemeriksaan kesihatan"
+    },
+    {
+      "name": "hmsg_5dc84200e9b1",
+      "value": "Nama penunjuk"
+    },
+    {
+      "name": "hmsg_321b9558401a",
+      "value": "Nilai"
+    },
+    {
+      "name": "hmsg_8ec8c8c712be",
+      "value": "Unit"
+    },
+    {
+      "name": "hmsg_79bc23adfdc9",
+      "value": "Tempat tinggal tetap"
+    },
+    {
+      "name": "hmsg_cfd2d7c195e3",
+      "value": "Pekerjaan"
+    },
+    {
+      "name": "hmsg_001b59dcefb9",
+      "value": "Status perkahwinan"
+    },
+    {
+      "name": "hmsg_480ab1cb3b07",
+      "value": "Kontak kecemasan"
+    },
+    {
+      "name": "hmsg_26c2bc3e354d",
+      "value": "Nombor telefon kecemasan"
+    },
+    {
+      "name": "hmsg_bc35c750a1ed",
+      "value": "Jenis badan (cth: kekurangan Yang)"
+    },
+    {
+      "name": "hmsg_3c7c00796233",
+      "value": "Sejarah alahan (setiap baris satu item)"
+    },
+    {
+      "name": "hmsg_68b7a08d5742",
+      "value": "Penggunaan ubat (setiap baris satu item)"
+    },
+    {
+      "name": "hmsg_47f6b0142d62",
+      "value": "Sejarah penyakit lepas (setiap baris satu item)"
+    },
+    {
+      "name": "hmsg_e13f9142a68f",
+      "value": "Sejarah penyakit keluarga (setiap baris satu item)"
+    },
+    {
+      "name": "hmsg_10504f06c5ee",
+      "value": "Sejarah pembedahan (satu setiap baris)"
+    },
+    {
+      "name": "hmsg_060e62993f10",
+      "value": "Sejarah vaksinasi (satu setiap baris)"
+    },
+    {
+      "name": "hmsg_8a912812a24d",
+      "value": "Suplemen (satu setiap baris)"
+    },
+    {
+      "name": "hmsg_9aee95f4c594",
+      "value": "Tidur: contoh 23:00-7:00, kira-kira 7 jam"
+    },
+    {
+      "name": "hmsg_4b2a7fdf0617",
+      "value": "Diet: contoh ringan, kurang minyak dan garam"
+    },
+    {
+      "name": "hmsg_205ea4deae78",
+      "value": "Senaman: contoh berjalan laju 3 kali seminggu"
+    },
+    {
+      "name": "hmsg_9e14acbd7b68",
+      "value": "Merokok: tidak merokok / 5 batang sehari"
+    },
+    {
+      "name": "hmsg_068f644c531e",
+      "value": "Minum alkohol: tidak minum / kadang-kadang"
+    },
+    {
+      "name": "hmsg_16d7447b755a",
+      "value": "Emosi: contoh tekanan kerja yang tinggi"
+    },
+    {
+      "name": "hmsg_db6ddb242302",
+      "value": "Catatan rekod"
+    },
+    {
+      "name": "hmsg_188505f544b3",
+      "value": "Label (dipisahkan dengan koma), contohnya hipertensi, vegetarian"
+    },
+    {
+      "name": "hmsg_86ed31cae6db",
+      "value": "Tajuk matlamat baharu"
+    },
+    {
+      "name": "hmsg_ba60a36336b6",
+      "value": "Nilai sasaran"
+    },
+    {
+      "name": "hmsg_8b0db6787147",
+      "value": "Nilai semasa"
+    },
+    {
+      "name": "hmsg_0b6b8694b87d",
+      "value": "Tajuk tugasan baharu"
+    },
+    {
+      "name": "hmsg_7a1377b1bb31",
+      "value": "Huraikan gejala atau masalah semasa…"
+    },
+    {
+      "name": "hmsg_5cd55b45d25f",
+      "value": "Nama ubat, dipisahkan dengan koma"
+    },
+    {
+      "name": "hmsg_28c02ea68433",
+      "value": "Umur"
+    },
+    {
+      "name": "hmsg_fe8aa4ef93bd",
+      "value": "Jantina"
+    },
+    {
+      "name": "hmsg_bfe3206090f1",
+      "value": "Pengecam pembekal (dalam bahasa Inggeris, contohnya my-gateway)"
+    },
+    {
+      "name": "hmsg_75ae6a8a7dd1",
+      "value": "Nama paparan"
+    },
+    {
+      "name": "hmsg_6c14e3750d21",
+      "value": "Alamat perkhidmatan Base URL"
+    },
+    {
+      "name": "hmsg_3bf58a94057f",
+      "value": "Base URL (pilihan)"
+    },
+    {
+      "name": "hmsg_0bcc310d05f0",
+      "value": "ID Model (sepadan dengan konsol)"
+    },
+    {
+      "name": "hmsg_8e759b9280c5",
+      "value": "Nama paparan (pilihan)"
+    },
+    {
+      "name": "hmsg_bbeec9b14698",
+      "value": "Aduan utama (wajib)"
+    },
+    {
+      "name": "hmsg_4263dbc90c5e",
+      "value": "Riwayat penyakit semasa"
+    },
+    {
+      "name": "hmsg_2b2923ac6680",
+      "value": "Sejarah perubatan lepas"
+    },
+    {
+      "name": "hmsg_35fef159378f",
+      "value": "Sejarah keluarga"
+    },
+    {
+      "name": "hmsg_e5b9866ff71d",
+      "value": "Huraikan soalan yang ingin anda tanya…"
+    },
+    {
+      "name": "hmsg_bfa073ae7d4c",
+      "value": "Nota tambahan..."
+    },
+    {
+      "name": "hmsg_2db39cf01d82",
+      "value": "Kepatuhan 0-100"
+    },
+    {
+      "name": "hmsg_4bce75232e6c",
+      "value": "Matlamat kesihatan (satu setiap baris)"
+    },
+    {
+      "name": "hmsg_1017bc3c8069",
+      "value": "Label risiko (dipisahkan koma)"
+    },
+    {
+      "name": "hmsg_adca3e6fd27b",
+      "value": "Nama keluarga, contoh: Keluarga saya"
+    },
+    {
+      "name": "hmsg_dde95eb32fff",
+      "value": "Catatan (pilihan)"
+    },
+    {
+      "name": "hmsg_3ce41dfa2231",
+      "value": "Nama Keluarga"
+    },
+    {
+      "name": "hmsg_e0361480e3a5",
+      "value": "Catatan"
+    },
+    {
+      "name": "hmsg_7dcc5ec1ee0c",
+      "value": "Nama/nama panggilan ahli"
+    },
+    {
+      "name": "ring_title",
+      "value": "Sambungan cincin"
+    },
+    {
+      "name": "ring_scan",
+      "value": "Imbas cincin"
+    },
+    {
+      "name": "ring_scanning",
+      "value": "Mengimbas…"
+    },
+    {
+      "name": "ring_disconnect",
+      "value": "Putuskan"
+    },
+    {
+      "name": "ring_no_device",
+      "value": "Peranti tidak ditemui"
+    },
+    {
+      "name": "ring_tap_scan",
+      "value": "Ketik untuk mengimbas cincin"
+    },
+    {
+      "name": "ring_failed",
+      "value": "Sambungan gagal. Pastikan cincin aktif dan berdekatan."
+    },
+    {
+      "name": "ring_connected",
+      "value": "Disambungkan"
+    },
+    {
+      "name": "ring_scanning_status",
+      "value": "Mengimbas cincin…"
+    },
+    {
+      "name": "ring_no_found",
+      "value": "Tiada cincin yang boleh disambung"
+    },
+    {
+      "name": "ring_select",
+      "value": "Pilih peranti"
+    },
+    {
+      "name": "ring_hint",
+      "value": "Nota: IZ18 mesti serasi Veepoo (iklan 0xF8F8) dan dibenarkan oleh vendor."
+    },
+    {
+      "name": "ring_unnamed",
+      "value": "Tanpa nama"
+    },
+    {
+      "name": "ring_disconnected",
+      "value": "Diputuskan"
+    },
+    {
+      "name": "ring_connecting",
+      "value": "Menyambung"
+    },
+    {
+      "name": "module_desc",
+      "value": "Keterangan modul"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Rekod kesihatan Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "voice_reason",
+      "value": "Digunakan untuk input suara kandungan rundingan kesihatan"
+    },
+    {
+      "name": "bluetooth_reason",
+      "value": "Digunakan untuk mengimbas dan menyambung peranti kesihatan Bluetooth standard"
+    },
+    {
+      "name": "location_reason",
+      "value": "Digunakan untuk mengimbas dan menyambung peranti kesihatan Bluetooth"
+    },
+    {
+      "name": "location_background_reason",
+      "value": "Digunakan untuk mendapatkan lokasi warga emas di latar belakang mengikut selang yang ditetapkan dan memberitahu keluarga apabila keluar atau meninggalkan kawasan selamat."
+    },
+    {
+      "name": "h2_health_data",
+      "value": "Data kesihatan"
+    },
+    {
+      "name": "h2_wait_ring_sync",
+      "value": "Menunggu penyegerakan cincin"
+    },
+    {
+      "name": "h2_health_status_link",
+      "value": "Status kesihatan ›"
+    },
+    {
+      "name": "h2_reading_wearable",
+      "value": "Membaca data peranti boleh pakai…"
+    },
+    {
+      "name": "h2_abnormal",
+      "value": "Tidak normal"
+    },
+    {
+      "name": "h2_more_metrics",
+      "value": "Metrik kesihatan lain"
+    },
+    {
+      "name": "h2_collapse",
+      "value": "Kuncupkan"
+    },
+    {
+      "name": "h2_more",
+      "value": "Lagi"
+    },
+    {
+      "name": "h2_sync_now",
+      "value": "Segerakkan sekarang"
+    },
+    {
+      "name": "h2_syncing",
+      "value": "Menyegerakkan"
+    },
+    {
+      "name": "h2_go_connect",
+      "value": "Sambung ›"
+    },
+    {
+      "name": "h2_comprehensive_score",
+      "value": "Skor kesihatan keseluruhan"
+    },
+    {
+      "name": "h2_calculating",
+      "value": "Mengira…"
+    },
+    {
+      "name": "h2_focus_risks",
+      "value": "Perlu perhatian"
+    },
+    {
+      "name": "h2_no_abnormal",
+      "value": "Tiada metrik tidak normal. Terus merekod."
+    },
+    {
+      "name": "h2_dimensions",
+      "value": "Skor dimensi"
+    },
+    {
+      "name": "h2_no_dimensions",
+      "value": "Tiada data dimensi"
+    },
+    {
+      "name": "h2_ai_analysis",
+      "value": "Analisis mendalam AI"
+    },
+    {
+      "name": "h2_weaknesses",
+      "value": "Kekurangan rekod kesihatan"
+    },
+    {
+      "name": "h2_weakness_none",
+      "value": "Rekod kesihatan agak lengkap."
+    },
+    {
+      "name": "h2_priority_suggestions",
+      "value": "Lakukan dahulu"
+    },
+    {
+      "name": "h2_brief_button",
+      "value": "Ringkasan ringkas (kesimpulan / bukti / tindakan)"
+    },
+    {
+      "name": "h2_metrics_overview",
+      "value": "Gambaran metrik"
+    },
+    {
+      "name": "h2_brief_title",
+      "value": "Ringkasan ringkas"
+    },
+    {
+      "name": "h2_brief_subtitle",
+      "value": "Tiga ayat: kesimpulan, bukti dan tindakan seterusnya."
+    },
+    {
+      "name": "h2_conclusion",
+      "value": "Kesimpulan"
+    },
+    {
+      "name": "h2_basis",
+      "value": "Bukti"
+    },
+    {
+      "name": "h2_action",
+      "value": "Tindakan"
+    },
+    {
+      "name": "h2_got_it",
+      "value": "Faham"
+    },
+    {
+      "name": "h2_close",
+      "value": "Tutup"
+    },
+    {
+      "name": "h2_ecg_title",
+      "value": "Pengukuran ECG"
+    },
+    {
+      "name": "h2_ecg_connected",
+      "value": "Cincin disambung, sedia ECG satu plumbum"
+    },
+    {
+      "name": "h2_ecg_not_connected",
+      "value": "Cincin belum disambung: sambung IZ18 dahulu"
+    },
+    {
+      "name": "h2_start_measure",
+      "value": "Mula ukur"
+    },
+    {
+      "name": "h2_measuring",
+      "value": "Mengukur…"
+    },
+    {
+      "name": "h2_stop",
+      "value": "Berhenti"
+    },
+    {
+      "name": "h2_live_waveform",
+      "value": "Gelombang langsung"
+    },
+    {
+      "name": "h2_result",
+      "value": "Keputusan kali ini"
+    },
+    {
+      "name": "h2_ai_interpret",
+      "value": "Tafsiran khas AI"
+    },
+    {
+      "name": "h2_ai_working",
+      "value": "AI menganalisis…"
+    },
+    {
+      "name": "h2_archive",
+      "value": "Arkib ke garis masa"
+    },
+    {
+      "name": "h2_ai_interpretation",
+      "value": "Tafsiran AI"
+    },
+    {
+      "name": "h2_metric_detail",
+      "value": "Butiran metrik"
+    },
+    {
+      "name": "h2_ai_followup",
+      "value": "Tanya AI tentang metrik ini"
+    },
+    {
+      "name": "h2_women_title",
+      "value": "Kitaran haid"
+    },
+    {
+      "name": "h2_refresh",
+      "value": "Muat semula"
+    },
+    {
+      "name": "h2_women_ai",
+      "value": "Tanya AI: penjagaan kitaran haid"
+    },
+    {
+      "name": "h2_sync_card_title",
+      "value": "Segerakkan data ke rekod kesihatan"
+    },
+    {
+      "name": "h2_connected",
+      "value": "Disambung"
+    },
+    {
+      "name": "h2_disconnected",
+      "value": "Belum disambung"
+    },
+    {
+      "name": "h2_bp_title",
+      "value": "Ukur tekanan darah rehat sekali"
+    },
+    {
+      "name": "h2_temp_title",
+      "value": "Ukur suhu badan sekali"
+    },
+    {
+      "name": "h2_monitor_entry",
+      "value": "Amaran tidak normal & pemantauan latar"
+    },
+    {
+      "name": "h2_notifications",
+      "value": "Amaran kesihatan"
+    },
+    {
+      "name": "h2_enable_notify",
+      "value": "Dayakan kebenaran pemberitahuan"
+    },
+    {
+      "name": "h2_recheck_notify",
+      "value": "Semak semula kebenaran pemberitahuan"
+    },
+    {
+      "name": "h2_check_once",
+      "value": "Semak & maklumkan sekarang"
+    },
+    {
+      "name": "h2_bg_monitor",
+      "value": "Pemantauan latar belakang"
+    },
+    {
+      "name": "h2_start_bg",
+      "value": "Mulakan pemantauan latar"
+    },
+    {
+      "name": "h2_stop_bg",
+      "value": "Hentikan pemantauan latar"
+    },
+    {
+      "name": "h2_sync_ring_title",
+      "value": "Segerakkan data ke rekod kesihatan"
+    },
+    {
+      "name": "h2_voice_hint",
+      "value": "Entri suara: sebut \"Status kesihatan\", \"Ringkasan\", \"Metrik lain\", \"Ukur ECG\" atau \"Ukur tekanan darah\" untuk terus melompat."
+    },
+    {
+      "name": "h2_monitor_settings_btn",
+      "value": "Amaran & tetapan pemantauan latar"
+    },
+    {
+      "name": "h2_bp_note",
+      "value": "Nilai yang diukur disimpan ke rekod kesihatan; tekanan darah peranti ialah anggaran berkala, hanya rujukan trend, ukuran klinikal diutamakan."
+    },
+    {
+      "name": "h2_temp_note",
+      "value": "Jika IZ18 tidak menyokong suhu, aplikasi menyatakan dengan jelas dan tidak mencipta nilai palsu; peranti yang menyokong akan menulis ke rekod kesihatan."
+    },
+    {
+      "name": "h2_metrics_caveat",
+      "value": "Anggaran optik; tekanan darah/SpO2/HRV hanya rujukan trend, ukuran klinikal diutamakan."
+    },
+    {
+      "name": "h2_health_status_title",
+      "value": "Status kesihatan"
+    },
+    {
+      "name": "h2_ai_analyzing",
+      "value": "AI sedang menggabungkan rekod, pemeriksaan dan data peranti boleh pakai…"
+    },
+    {
+      "name": "h2_health_disclaimer",
+      "value": "Halaman ini dijana automatik daripada rekod, pemeriksaan dan data peranti boleh pakai. Hanya rujukan kesihatan harian, bukan diagnosis perubatan, dan tidak menggantikan doktor."
+    },
+    {
+      "name": "h2_brief_note",
+      "value": "Ringkasan ini dijana AI daripada data dan metrik yang direkod. Hanya rujukan kesihatan, bukan diagnosis perubatan."
+    },
+    {
+      "name": "h2_ecg_disclaimer",
+      "value": "Nota: ECG memerlukan sokongan ECG pada cincin; keputusan dan tafsiran AI hanya rujukan kesihatan, bukan diagnosis perubatan. Dapatkan rawatan segera jika sakit dada, pengsan atau berdebar berterusan."
+    },
+    {
+      "name": "h2_metric_source_note",
+      "value": "Data daripada rekod backend peranti boleh pakai (30 hari terakhir); anggaran optik hanya rujukan trend, ukuran klinikal diutamakan."
+    },
+    {
+      "name": "h2_women_note",
+      "value": "Nota: versi HarmonyOS kini hanya membaca tetapan kitaran daripada peranti (panjang kitaran/jarak/kitaran terakhir). Menulis tetapan kitaran dan ramalan memerlukan keupayaan peranti dan kebenaran vendor, jadi belum dibuka untuk mengelak penulisan data peranti yang salah."
+    },
+    {
+      "name": "h2_monitor_alert_rules",
+      "value": "Ambang sama seperti aplikasi Android: kadar denyutan <50 atau >110 bpm, SpO2 ≤93%, suhu ≥37.3 atau <36 ℃, tidur <5 jam, HRV <15 ms, tekanan darah ≥140/90 atau <90/60, stres >80. Pemberitahuan setempat dihantar apabila dicetuskan."
+    },
+    {
+      "name": "h2_monitor_bg_desc",
+      "value": "Apabila dihidupkan, aplikasi meminta continuous task HarmonyOS (dataTransfer): semasa aplikasi aktif, ringkasan peranti boleh pakai diambil setiap 5 minit dan anomali diperiksa; data dikemas kini selepas penyegerakan cincin. Sistem mungkin menolak kerana dasar kuasa, sebabnya dipaparkan jika gagal."
+    },
+    {
+      "name": "h2_monitor_bg_note",
+      "value": "Nota: HarmonyOS tiada padanan foreground service Android. Continuous task memerlukan kebenaran sistem dan memaparkan pemberitahuan berterusan; penyegerakan BLE berjadual di latar dihadkan dasar Bluetooth sistem. Versi ini mengambil ringkasan backend semasa aplikasi aktif dan menghantar pemberitahuan setempat; pengumpulan BLE latar sebenar masih memerlukan kebenaran sistem dan sokongan SDK vendor."
+    },
+    {
+      "name": "h2_bp_saved",
+      "value": "Tekanan darah yang diukur disimpan ke rekod kesihatan"
+    },
+    {
+      "name": "h2_temp_saved",
+      "value": "Suhu yang diukur disimpan ke rekod kesihatan"
+    },
+    {
+      "name": "h2_ai_generating",
+      "value": "AI masih menjana analisis, sila tunggu…"
+    },
+    {
+      "name": "h2_archived",
+      "value": "Diarkibkan ke garis masa rekod kesihatan"
+    },
+    {
+      "name": "h2_exit_title",
+      "value": "Keluar daripada Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "h2_exit_message",
+      "value": "Pasti mahu keluar?"
+    },
+    {
+      "name": "h2_exit_ok",
+      "value": "Keluar"
+    },
+    {
+      "name": "h2_sync_failed_prefix",
+      "value": "Penyegerakan gagal: "
+    },
+    {
+      "name": "h2_upload_failed_prefix",
+      "value": "Muat naik gagal: "
+    },
+    {
+      "name": "h2_no_new_metrics",
+      "value": "Tiada metrik baharu untuk dimuat naik"
+    },
+    {
+      "name": "h2_upload_rejected_prefix",
+      "value": "Muat naik diterima sebahagian: "
+    },
+    {
+      "name": "h2_upload_ok_prefix",
+      "value": "Berjaya dimuat naik: tambah "
+    },
+    {
+      "name": "h2_no_member",
+      "value": "Belum log masuk atau belum pilih ahli"
+    },
+    {
+      "name": "h2_sync_no_ring",
+      "value": "Cincin belum disambung: imbas dan sambung IZ18 dahulu"
+    },
+    {
+      "name": "h2_reading_ring_data",
+      "value": "Membaca data cincin…"
+    },
+    {
+      "name": "h2_uploading_health",
+      "value": "Memuat naik ke rekod kesihatan…"
+    },
+    {
+      "name": "h2_no_ring_data",
+      "value": "Data cincin tidak terbaca: pastikan cincin dipakai kemas dan disambung"
+    },
+    {
+      "name": "h2_notify_on",
+      "value": "Pemberitahuan dihidupkan: amaran setempat apabila ambang abnormal dicapai"
+    },
+    {
+      "name": "h2_notify_off",
+      "value": "Pemberitahuan dimatikan: benarkan pemberitahuan Lingdong Kangyang Cloud dalam tetapan sistem"
+    },
+    {
+      "name": "h2_bg_on",
+      "value": "Pemantauan latar dihidupkan: mengambil ringkasan peranti boleh pakai setiap 5 minit dan memeriksa anomali"
+    },
+    {
+      "name": "h2_bg_off",
+      "value": "Pemantauan latar dimatikan"
+    },
+    {
+      "name": "h2_bg_failed_prefix",
+      "value": "Gagal memulakan pemantauan latar: "
+    },
+    {
+      "name": "h2_bg_failed_suffix",
+      "value": ". HarmonyOS mengehadkan continuous task; pengguna perlu membenarkan berjalan di latar dalam tetapan sistem; versi ini turun kepada pemeriksaan semasa aplikasi aktif + pemberitahuan setempat."
+    },
+    {
+      "name": "h2_measure_failed_prefix",
+      "value": "Pengukuran gagal: "
+    },
+    {
+      "name": "h2_unknown_reason",
+      "value": "sebab tidak diketahui"
+    },
+    {
+      "name": "h2_bp_no_capability",
+      "value": "Cincin tidak melaporkan keupayaan ukur tekanan darah (bloodPressure=0), tidak dapat mengukur"
+    },
+    {
+      "name": "h2_temp_no_capability",
+      "value": "IZ18 tidak melaporkan keupayaan suhu (bit keupayaan=0), peranti tidak menyokong ukur suhu"
+    },
+    {
+      "name": "h2_bp_start_failed",
+      "value": "Gagal memulakan ukur tekanan darah: pastikan cincin dipakai kemas dan cuba lagi"
+    },
+    {
+      "name": "h2_temp_start_failed",
+      "value": "Gagal memulakan ukur suhu: pastikan cincin dipakai kemas dan cuba lagi"
+    },
+    {
+      "name": "h2_no_ring_measure",
+      "value": "Cincin belum disambung: imbas dan sambung IZ18 di bawah"
+    },
+    {
+      "name": "h2_ring_status_pending",
+      "value": "Disambung, menunggu penyegerakan"
+    },
+    {
+      "name": "h2_ring_status_offline",
+      "value": "Cincin belum disambung"
+    },
+    {
+      "name": "h2_ring_syncing_hint",
+      "value": "Menyegerakkan data cincin…"
+    },
+    {
+      "name": "h2_home_ring_connected",
+      "value": "Cincin disambung, sedia disegerakkan"
+    },
+    {
+      "name": "h2_home_ring_not_connected",
+      "value": "Cincin belum disambung: buka halaman cincin untuk sambung dan muat naik automatik"
+    },
+    {
+      "name": "h2_chart_7d",
+      "value": "7 hari terakhir"
+    },
+    {
+      "name": "h2_chart_30d",
+      "value": "30 hari terakhir"
+    },
+    {
+      "name": "h2_chart_avg",
+      "value": "Purata"
+    },
+    {
+      "name": "h2_chart_max",
+      "value": "Tertinggi"
+    },
+    {
+      "name": "h2_chart_min",
+      "value": "Terendah"
+    },
+    {
+      "name": "h2_data_days",
+      "value": "Bilangan hari berdata"
+    },
+    {
+      "name": "h2_chart_empty",
+      "value": "Tiada data trend, segerakkan cincin dahulu"
+    },
+    {
+      "name": "h2_chart_loading",
+      "value": "Memuatkan trend…"
+    },
+    {
+      "name": "h2_bp_calib_title",
+      "value": "Kalibrasi tekanan darah peribadi"
+    },
+    {
+      "name": "h2_bp_calib_desc",
+      "value": "Kalibrasi anggaran cincin dengan bacaan tekanan darah klinik/rumah; hanya mempengaruhi paparan aplikasi dan tafsiran AI, tidak menimpa nilai mentah backend dan tidak menulis ke peranti."
+    },
+    {
+      "name": "h2_bp_calib_ref_sys",
+      "value": "Sistolik rujukan mmHg"
+    },
+    {
+      "name": "h2_bp_calib_ref_dia",
+      "value": "Diastolik rujukan mmHg"
+    },
+    {
+      "name": "h2_bp_calib_apply",
+      "value": "Kalibrasi"
+    },
+    {
+      "name": "h2_bp_calib_clear",
+      "value": "Hapus kalibrasi"
+    },
+    {
+      "name": "h2_bp_calib_estimate",
+      "value": "Anggaran selepas kalibrasi"
+    },
+    {
+      "name": "h2_bp_confidence",
+      "value": "Keyakinan"
+    },
+    {
+      "name": "h2_bp_original",
+      "value": "Nilai mentah cincin"
+    },
+    {
+      "name": "h2_bp_calib_saved",
+      "value": "Kalibrasi disimpan"
+    },
+    {
+      "name": "h2_bp_calib_cleared",
+      "value": "Kalibrasi dihapus"
+    },
+    {
+      "name": "h2_bp_calib_invalid",
+      "value": "Masukkan nilai rujukan yang sah (sistolik 60–260 / diastolik 30–160, sistolik lebih tinggi daripada diastolik)"
+    },
+    {
+      "name": "h2_bp_calib_no_raw",
+      "value": "Tiada nilai tekanan darah mentah daripada cincin, segerakkan dahulu"
+    },
+    {
+      "name": "h2_temp_result_suffix",
+      "value": " (suhu permukaan/pergelangan, bukan suhu klinikal)"
+    },
+    {
+      "name": "h3_join_title",
+      "value": "Sertai keluarga"
+    },
+    {
+      "name": "h3_join_subtitle",
+      "value": "Masukkan kod jemputan yang dikongsi ahli keluarga dan hantar permintaan. Anda boleh menyertai selepas pencipta keluarga meluluskan."
+    },
+    {
+      "name": "h3_invite_code",
+      "value": "Kod jemputan (cth. ABC12345)"
+    },
+    {
+      "name": "h3_submit_join",
+      "value": "Hantar permintaan sertai"
+    },
+    {
+      "name": "h3_join_submitting",
+      "value": "Menghantar…"
+    },
+    {
+      "name": "h3_join_pending",
+      "value": "Dihantar. Menunggu pencipta keluarga menyemak."
+    },
+    {
+      "name": "h3_join_approved",
+      "value": "Diluluskan. Anda telah menyertai keluarga."
+    },
+    {
+      "name": "h3_join_rejected",
+      "value": "Permintaan anda ditolak."
+    },
+    {
+      "name": "h3_join_none",
+      "value": "Tiada permintaan sertai lagi"
+    },
+    {
+      "name": "h3_my_requests",
+      "value": "Permintaan sertai saya"
+    },
+    {
+      "name": "h3_status_pending",
+      "value": "Menunggu semakan"
+    },
+    {
+      "name": "h3_status_approved",
+      "value": "Diluluskan"
+    },
+    {
+      "name": "h3_status_rejected",
+      "value": "Ditolak"
+    },
+    {
+      "name": "h3_status_unknown",
+      "value": "Status tidak diketahui"
+    },
+    {
+      "name": "h3_code_required",
+      "value": "Masukkan kod jemputan"
+    },
+    {
+      "name": "h3_join_failed_prefix",
+      "value": "Gagal menghantar: "
+    },
+    {
+      "name": "h3_review_title",
+      "value": "Semak permintaan sertai"
+    },
+    {
+      "name": "h3_review_pending_count",
+      "value": "Menunggu semakan:"
+    },
+    {
+      "name": "h3_review_empty",
+      "value": "Tiada permintaan sertai yang menunggu"
+    },
+    {
+      "name": "h3_review_refresh",
+      "value": "Muat semula"
+    },
+    {
+      "name": "h3_review_load_failed",
+      "value": "Gagal memuatkan permintaan sertai: "
+    },
+    {
+      "name": "h3_review_loading",
+      "value": "Memuatkan…"
+    },
+    {
+      "name": "h3_approve",
+      "value": "Luluskan"
+    },
+    {
+      "name": "h3_reject",
+      "value": "Tolak"
+    },
+    {
+      "name": "h3_review_approved_toast",
+      "value": "Permintaan diluluskan"
+    },
+    {
+      "name": "h3_review_rejected_toast",
+      "value": "Permintaan ditolak"
+    },
+    {
+      "name": "h3_review_failed_prefix",
+      "value": "Tindakan semakan gagal: "
+    },
+    {
+      "name": "h3_relation",
+      "value": "Hubungan"
+    },
+    {
+      "name": "h3_gender",
+      "value": "Jantina"
+    },
+    {
+      "name": "h3_phone",
+      "value": "Nombor telefon"
+    },
+    {
+      "name": "h3_applied_at",
+      "value": "Masa permohonan"
+    },
+    {
+      "name": "h3_join_entry",
+      "value": "Sertai dengan kod"
+    },
+    {
+      "name": "h3_review_entry",
+      "value": "Semak permintaan"
+    },
+    {
+      "name": "h3_notify_creator_title",
+      "value": "Peringatan permintaan sertai keluarga"
+    },
+    {
+      "name": "h3_notify_creator_body",
+      "value": "Ada permintaan sertai yang menunggu. Ketik untuk proses: "
+    },
+    {
+      "name": "h3_notify_applicant_title",
+      "value": "Keputusan permintaan sertai keluarga"
+    },
+    {
+      "name": "h3_notify_applicant_approved",
+      "value": "Permintaan sertai anda diluluskan"
+    },
+    {
+      "name": "h3_notify_applicant_rejected",
+      "value": "Permintaan sertai anda ditolak"
+    },
+    {
+      "name": "h3_notify_applicant_family",
+      "value": "Keluarga: "
+    },
+    {
+      "name": "h3_code_hint",
+      "value": "Pautan jemputan: https://tend.ldityun.com/downloads/join.html?code=XXXX atau lingdongkangyang://join?code=XXXX"
+    },
+    {
+      "name": "h3_register_pending_hint",
+      "value": "Selepas pendaftaran, permintaan sertai akan dihantar untuk disemak pencipta keluarga."
+    },
+    {
+      "name": "h3_go_review",
+      "value": "Lihat permintaan menunggu"
+    },
+    {
+      "name": "h6_close",
+      "value": "Tutup"
+    },
+    {
+      "name": "h6_status_title",
+      "value": "Tidur malam tadi dan status hari ini"
+    },
+    {
+      "name": "h6_advice_title",
+      "value": "Saran penjagaan hari ini"
+    },
+    {
+      "name": "h6_voice_toggle",
+      "value": "Suara sapaan hari ini"
+    },
+    {
+      "name": "h6_voice_hint",
+      "value": "Sapaan dibacakan secara lalai; matikan jika tidak mahu, tetapan akan diingati."
+    },
+    {
+      "name": "h6_daily_care_entry",
+      "value": "Pendampingan penjagaan harian"
+    },
+    {
+      "name": "h6_got_it",
+      "value": "Faham"
+    },
+    {
+      "name": "h6_refresh",
+      "value": "Muat semula"
+    },
+    {
+      "name": "h6_sleep_state",
+      "value": "Status tidur"
+    },
+    {
+      "name": "h6_sleep_on_short",
+      "value": "Telah masuk mod tidur malam ini (peringatan lain dimatikan)"
+    },
+    {
+      "name": "h6_sleep_off_short",
+      "value": "Belum masuk mod tidur"
+    },
+    {
+      "name": "h6_nap_state",
+      "value": "Pengesanan tidur siang"
+    },
+    {
+      "name": "h6_nap_detected_short",
+      "value": "Dikesan dan direkod"
+    },
+    {
+      "name": "h6_nap_none",
+      "value": "Belum dikesan"
+    },
+    {
+      "name": "h6_reminders",
+      "value": "Peringatan hari ini"
+    },
+    {
+      "name": "h6_no_reminders",
+      "value": "Tiada peringatan hari ini"
+    },
+    {
+      "name": "h6_done",
+      "value": "Selesai"
+    },
+    {
+      "name": "h6_snooze",
+      "value": "Tunda 15 minit"
+    },
+    {
+      "name": "h6_sleep_toggle",
+      "value": "Tukar status tidur"
+    },
+    {
+      "name": "h6_reminder_note",
+      "value": "Peringatan dicetuskan secara setempat mengikut jadual backend; aplikasi perlu berjalan atau pemantauan latar didayakan."
+    },
+    {
+      "name": "h6_reminder_notify_title",
+      "value": "Peringatan penjagaan"
+    },
+    {
+      "name": "h6_checkin_done",
+      "value": "Direkod selesai"
+    },
+    {
+      "name": "h6_sleep_on",
+      "value": "Mod tidur aktif; peringatan baki malam ini dimatikan"
+    },
+    {
+      "name": "h6_snooze_set",
+      "value": "Peringatan ditunda 15 minit"
+    },
+    {
+      "name": "h6_nap_detected",
+      "value": "Tidur siang dikesan dan direkod automatik"
+    },
+    {
+      "name": "h6_morning_settings",
+      "value": "Sapaan harian"
+    },
+    {
+      "name": "h6_morning_settings_desc",
+      "value": "Menunjukkan sapaan apabila aplikasi dibuka kali pertama antara 05:00–11:00; suara boleh dimatikan."
+    },
+    {
+      "name": "h6_preview",
+      "value": "Pratonton sapaan"
+    },
+    {
+      "name": "h6_previewing",
+      "value": "Menjana…"
+    },
+    {
+      "name": "h6_preview_popup",
+      "value": "Pratonton pop timbul sapaan pagi"
+    },
+    {
+      "name": "h6_referral_title",
+      "value": "Rujuk & ganjaran"
+    },
+    {
+      "name": "h6_referral_desc",
+      "value": "Kongsi aplikasi kepada rakan. Apabila mereka mendaftar dengan kod anda, anda mendapat mata (1 mata ≈ ¥1)."
+    },
+    {
+      "name": "h6_referral_code",
+      "value": "Kod rujukan saya"
+    },
+    {
+      "name": "h6_referral_link",
+      "value": "Pautan pendaftaran"
+    },
+    {
+      "name": "h6_copy_referral",
+      "value": "Salin kod/pautan"
+    },
+    {
+      "name": "h6_referral_copied",
+      "value": "Kod dan pautan disalin"
+    },
+    {
+      "name": "h6_invited",
+      "value": "Dijemput (orang)"
+    },
+    {
+      "name": "h6_points",
+      "value": "Jumlah mata (≈ ¥)"
+    },
+    {
+      "name": "h6_invitees",
+      "value": "Rakan yang saya jemput"
+    },
+    {
+      "name": "h6_no_invitees",
+      "value": "Tiada jemputan lagi. Ketik \"Salin kod/pautan\" di atas untuk berkongsi."
+    },
+    {
+      "name": "h6_referral_rules",
+      "value": "Mata dan tempoh percubaan mengikut peraturan platform."
+    },
+    {
+      "name": "h6_pending_title",
+      "value": "Permintaan sertai menunggu semakan"
+    },
+    {
+      "name": "h6_pending_family",
+      "value": "Keluarga yang diminta"
+    },
+    {
+      "name": "h6_pending_desc",
+      "value": "Permintaan sertai telah dihantar dan menunggu pencipta keluarga menyemak; rekod dimuatkan automatik selepas diluluskan."
+    },
+    {
+      "name": "h6_pending_refresh",
+      "value": "Muat semula status semakan"
+    },
+    {
+      "name": "h6_pending_reapply",
+      "value": "Masukkan semula kod jemputan"
+    },
+    {
+      "name": "h6_readonly_banner",
+      "value": "Baca sahaja: anda melihat rekod kesihatan ahli keluarga dan tidak boleh mengedit."
+    },
+    {
+      "name": "h6_readonly_toast",
+      "value": "Mod baca sahaja: rekod ahli keluarga tidak boleh diedit"
+    },
+    {
+      "name": "h6_date_select",
+      "value": "Pilih tarikh"
+    },
+    {
+      "name": "h6_date_picker_title",
+      "value": "Pilih tahun/bulan/hari"
+    },
+    {
+      "name": "h6_cancel",
+      "value": "Batal"
+    },
+    {
+      "name": "h6_confirm",
+      "value": "Sahkan"
+    },
+    {
+      "name": "h6_register_referral",
+      "value": "Kod rujukan (pilihan)"
+    },
+    {
+      "name": "h6_ignore",
+      "value": "Abaikan"
+    },
+    {
+      "name": "g_title",
+      "value": "Panduan penjagaan hari ini"
+    },
+    {
+      "name": "g_headline",
+      "value": "Fokus hari ini"
+    },
+    {
+      "name": "g_basis",
+      "value": "Asas"
+    },
+    {
+      "name": "g_exercise",
+      "value": "Cadangan senaman"
+    },
+    {
+      "name": "g_meals",
+      "value": "Cadangan hidangan"
+    },
+    {
+      "name": "g_breakfast",
+      "value": "Sarapan"
+    },
+    {
+      "name": "g_lunch",
+      "value": "Makan tengah hari"
+    },
+    {
+      "name": "g_dinner",
+      "value": "Makan malam"
+    },
+    {
+      "name": "g_energy",
+      "value": "Tambah tenaga"
+    },
+    {
+      "name": "g_avoid",
+      "value": "Paling tidak sesuai"
+    },
+    {
+      "name": "g_taboo",
+      "value": "Pantang / taboo"
+    },
+    {
+      "name": "g_watch",
+      "value": "Perlu perhatian"
+    },
+    {
+      "name": "g_disclaimer",
+      "value": "Panduan ini dijana AI daripada rekod dan data 3 hari lepas; hanya rujukan penjagaan, bukan diagnosis perubatan."
+    },
+    {
+      "name": "g_refresh",
+      "value": "Muat semula"
+    },
+    {
+      "name": "g_loading",
+      "value": "Menjana panduan hari ini…"
+    },
+    {
+      "name": "g_failed",
+      "value": "Gagal menjana"
+    },
+    {
+      "name": "g_open",
+      "value": "Lihat panduan penuh"
+    },
+    {
+      "name": "g_home",
+      "value": "Kembali"
+    },
+    {
+      "name": "f_qr",
+      "value": "Kod QR rujukan saya"
+    },
+    {
+      "name": "f_share",
+      "value": "Kongsi dengan rakan"
+    },
+    {
+      "name": "f_share_fail",
+      "value": "Panel kongsi tidak tersedia, pautan disalin"
+    },
+    {
+      "name": "f_share_text",
+      "value": "Cuba Lingdong Kangyang Cloud. Daftar dengan kod rujukan: "
+    },
+    {
+      "name": "s_system_on",
+      "value": "Peringatan kalendar sistem dicipta (berfungsi walaupun aplikasi ditutup)"
+    },
+    {
+      "name": "s_system_off",
+      "value": "Peringatan sistem tidak tersedia, beralih kepada peringatan dalam aplikasi"
+    },
+    {
+      "name": "s_system_note",
+      "value": "Peringatan sistem tidak disegerakkan dengan tindakan dalam aplikasi; sila check-in dalam aplikasi"
+    },
+    {
+      "name": "t_fallback",
+      "value": "Tiada suara sistem untuk bahasa ini, beralih kepada suara Cina"
+    },
+    {
+      "name": "t_lang_note",
+      "value": "Suara menggunakan bahasa sistem jika ada, jika tiada beralih kepada Cina."
+    },
+    {
+      "name": "r_guidance_entry",
+      "value": "Panduan penjagaan penuh"
+    },
+    {
+      "name": "w_kangyang_user",
+      "value": "Pengguna penjagaan"
+    },
+    {
+      "name": "w_unknown",
+      "value": "Tidak diketahui"
+    },
+    {
+      "name": "w_none",
+      "value": "Tiada"
+    },
+    {
+      "name": "w_record",
+      "value": "Rekod"
+    },
+    {
+      "name": "w_date_unfilled",
+      "value": "Tarikh kosong"
+    },
+    {
+      "name": "w_org_unfilled",
+      "value": "Institusi kosong"
+    },
+    {
+      "name": "w_family_invite",
+      "value": "Jemputan keluarga"
+    },
+    {
+      "name": "w_user_invite",
+      "value": "Jemputan pengguna"
+    },
+    {
+      "name": "w_not_graded",
+      "value": "Belum digred"
+    },
+    {
+      "name": "w_dataset",
+      "value": "Set data"
+    },
+    {
+      "name": "w_unlabeled",
+      "value": "Belum berlabel"
+    },
+    {
+      "name": "w_online",
+      "value": "Dalam talian"
+    },
+    {
+      "name": "w_offline",
+      "value": "Luar talian"
+    },
+    {
+      "name": "w_age_unfilled",
+      "value": "Umur kosong"
+    },
+    {
+      "name": "w_unassessed",
+      "value": "Belum dinilai"
+    },
+    {
+      "name": "w_rule_fallback",
+      "value": "(sandaran peraturan)"
+    },
+    {
+      "name": "w_unnamed",
+      "value": "Tanpa nama"
+    },
+    {
+      "name": "w_list_sep",
+      "value": ", "
+    },
+    {
+      "name": "tpl_greeting",
+      "value": "Selamat pagi, {0}"
+    },
+    {
+      "name": "tpl_missing_items",
+      "value": "Masih kurang {0} item: {1}"
+    },
+    {
+      "name": "tpl_pair",
+      "value": "{0} · {1}"
+    },
+    {
+      "name": "tpl_completeness",
+      "value": "Kelengkapan rekod {0}%"
+    },
+    {
+      "name": "tpl_missing_prefix",
+      "value": "Perlu dilengkapkan: {0}"
+    },
+    {
+      "name": "tpl_recent_checkup",
+      "value": "Pemeriksaan terakhir: {0} · Dokumen {1}"
+    },
+    {
+      "name": "tpl_message_count",
+      "value": "{0} mesej"
+    },
+    {
+      "name": "tpl_attachment",
+      "value": "Gambar dipilih: {0}"
+    },
+    {
+      "name": "tpl_escalations",
+      "value": "Sudah ada {0} rekod"
+    },
+    {
+      "name": "tpl_invite_type",
+      "value": "Jenis jemputan: {0}"
+    },
+    {
+      "name": "tpl_invite_family",
+      "value": "Keluarga dijemput: {0}"
+    },
+    {
+      "name": "tpl_checkup_metrics",
+      "value": "Jumlah {0} metrik"
+    },
+    {
+      "name": "tpl_status",
+      "value": "Status: {0}"
+    },
+    {
+      "name": "tpl_selected_metrics",
+      "value": "{0} metrik"
+    },
+    {
+      "name": "tpl_weekly_goal",
+      "value": "Lewat {0} · Sasaran dicapai {1}"
+    },
+    {
+      "name": "tpl_goal_progress",
+      "value": "Semasa {0} / Sasaran {1} {2}"
+    },
+    {
+      "name": "tpl_profile_updates",
+      "value": "{0} kemas kini menunggu pengesahan"
+    },
+    {
+      "name": "tpl_abnormal_metrics",
+      "value": "{0} metrik tidak normal"
+    },
+    {
+      "name": "tpl_trend_point",
+      "value": "{0} titik data · {1}"
+    },
+    {
+      "name": "tpl_heart_rate",
+      "value": "Kadar jantung masa nyata: {0} ({1})"
+    },
+    {
+      "name": "tpl_bp",
+      "value": "Tekanan darah: {0}"
+    },
+    {
+      "name": "tpl_spo2",
+      "value": "Oksigen darah: {0}"
+    },
+    {
+      "name": "tpl_weight",
+      "value": "Berat: {0}"
+    },
+    {
+      "name": "tpl_temperature",
+      "value": "Suhu: {0}"
+    },
+    {
+      "name": "tpl_glucose",
+      "value": "Gula darah: {0}"
+    },
+    {
+      "name": "tpl_device_status",
+      "value": "Status: {0} · Segerak terakhir: {1}"
+    },
+    {
+      "name": "tpl_score",
+      "value": "Skor: {0}"
+    },
+    {
+      "name": "tpl_triage",
+      "value": "Triaj: {0}"
+    },
+    {
+      "name": "tpl_risk",
+      "value": "Risiko: {0}"
+    },
+    {
+      "name": "tpl_supplier",
+      "value": "Pembekal: {0}"
+    },
+    {
+      "name": "tpl_config",
+      "value": "Konfigurasi: {0}"
+    },
+    {
+      "name": "tpl_version",
+      "value": "Versi: {0} · ArkUI asli penuh"
+    },
+    {
+      "name": "tpl_tongue_datasets",
+      "value": "{0} set data"
+    },
+    {
+      "name": "tpl_tongue_samples_total",
+      "value": "Jumlah {0} metadata sampel"
+    },
+    {
+      "name": "tpl_tongue_count",
+      "value": "{0} item"
+    },
+    {
+      "name": "tpl_tongue_benchmark",
+      "value": "{0} · {1} sampel"
+    },
+    {
+      "name": "tpl_tongue_sample",
+      "value": "{0} · {1} · {2}"
+    },
+    {
+      "name": "tpl_tongue_total_offset",
+      "value": "Jumlah {0}, offset semasa {1}"
+    },
+    {
+      "name": "tpl_coach_meta",
+      "value": "{0} · {1} tahun pengalaman · {2}"
+    },
+    {
+      "name": "tpl_coach_rating",
+      "value": "Penilaian {0} · {1} konsultasi"
+    },
+    {
+      "name": "tpl_coach_specialties",
+      "value": "Kepakaran: {0}"
+    },
+    {
+      "name": "tpl_coach_advice",
+      "value": "Nasihat jurulatih: {0}"
+    },
+    {
+      "name": "tpl_persona",
+      "value": "Literasi kesihatan: {0} · Kepatuhan: {1}%"
+    },
+    {
+      "name": "tpl_member_meta",
+      "value": "{0} · {1} tahun · {2}"
+    },
+    {
+      "name": "tpl_current_member",
+      "value": "Ahli semasa: {0} ({1})"
+    },
+    {
+      "name": "tpl_server_url",
+      "value": "Pelayan: https://tend.ldityun.com"
+    },
+    {
+      "name": "tpl_membership_status",
+      "value": "Status semasa: {0}"
+    },
+    {
+      "name": "tpl_membership_plan",
+      "value": "Pelan: {0} · Baki {1} hari"
+    },
+    {
+      "name": "tpl_membership_expire",
+      "value": "Tamat tempoh: {0}"
+    },
+    {
+      "name": "tpl_coach_meta_short",
+      "value": "{0} · {1} tahun pengalaman"
+    },
+    {
+      "name": "tpl_coach_online_rating",
+      "value": "{0} · Penilaian {1}"
+    },
+    {
+      "name": "tpl_membership_line",
+      "value": "Status keahlian: {0} · {1} · Baki {2} hari"
+    },
+    {
+      "name": "tpl_ai_model",
+      "value": "Model analisis: {0}{1}"
+    },
+    {
+      "name": "tpl_weekly_progress",
+      "value": "Selesai {0}/{1} · Kadar penyelesaian {2}%"
+    },
+    {
+      "name": "tpl_mental_severity",
+      "value": "Tahap: {0}{1}"
+    },
+    {
+      "name": "tpl_mental_score",
+      "value": "({0}/{1})"
+    },
+    {
+      "name": "tpl_concern_mention",
+      "value": "(disebut {0} kali)"
+    },
+    {
+      "name": "tpl_wearable_note",
+      "value": "Data peranti boleh pakai {0} · Anggaran fotoelektrik; tekanan darah/SpO2/HRV rujukan trend sahaja"
+    },
+    {
+      "name": "tpl_ecg_progress",
+      "value": "Kemajuan {0}% · Sampel {1} titik · Letakkan tangan lain pada elektrod luar cincin"
+    },
+    {
+      "name": "w_unsynced",
+      "value": "Belum disegerakkan"
+    },
+    {
+      "name": "tpl_persona_created",
+      "value": "Sasaran dijana daripada profil, {0} sasaran baharu"
+    },
+    {
+      "name": "tpl_persona_rebuilt",
+      "value": "Profil dibina semula (versi {0})"
+    },
+    {
+      "name": "w_invite_invalid",
+      "value": "Kod jemputan tidak sah atau tamat tempoh"
+    },
+    {
+      "name": "tpl_msg_000",
+      "value": "Kadar jantung: {0} bpm"
+    },
+    {
+      "name": "tpl_msg_001",
+      "value": "Tekanan darah: {0} mmHg"
+    },
+    {
+      "name": "tpl_msg_002",
+      "value": "Oksigen darah: {0}%"
+    },
+    {
+      "name": "tpl_msg_003",
+      "value": "Menemui {0} peranti"
+    },
+    {
+      "name": "tpl_err_004",
+      "value": "Gagal menyimpan bahasa: {0}"
+    },
+    {
+      "name": "tpl_err_005",
+      "value": "Gagal memuatkan rekod: {0}"
+    },
+    {
+      "name": "tpl_err_006",
+      "value": "Pendaftaran gagal: {0}"
+    },
+    {
+      "name": "tpl_err_007",
+      "value": "Gagal melengkapkan orientasi: {0}"
+    },
+    {
+      "name": "tpl_err_008",
+      "value": "Gagal memuatkan trend: {0}"
+    },
+    {
+      "name": "tpl_err_009",
+      "value": "Imbasan gagal: {0}"
+    },
+    {
+      "name": "tpl_msg_010",
+      "value": "{0} disegerakkan ke rekod"
+    },
+    {
+      "name": "tpl_err_011",
+      "value": "Data dibaca, segerak gagal: {0}"
+    },
+    {
+      "name": "tpl_msg_012",
+      "value": "Menyambung ke {0}…"
+    },
+    {
+      "name": "tpl_err_013",
+      "value": "Sambungan gagal: {0}"
+    },
+    {
+      "name": "tpl_err_014",
+      "value": "Gagal membaca perkhidmatan: {0}"
+    },
+    {
+      "name": "tpl_err_015",
+      "value": "Gagal memuatkan peranti: {0}"
+    },
+    {
+      "name": "tpl_err_016",
+      "value": "Gagal memuatkan garis masa: {0}"
+    },
+    {
+      "name": "tpl_err_017",
+      "value": "Gagal memuatkan sejarah konsultasi: {0}"
+    },
+    {
+      "name": "tpl_err_018",
+      "value": "Gagal mencipta konsultasi: {0}"
+    },
+    {
+      "name": "tpl_err_019",
+      "value": "Gagal menghantar soal selidik: {0}"
+    },
+    {
+      "name": "tpl_err_020",
+      "value": "Analisis gambar lidah gagal: {0}"
+    },
+    {
+      "name": "tpl_err_021",
+      "value": "Analisis gagal: {0}"
+    },
+    {
+      "name": "tpl_err_022",
+      "value": "Pemeriksaan ubat gagal: {0}"
+    },
+    {
+      "name": "tpl_err_023",
+      "value": "Gagal memuatkan nasihat pencegahan: {0}"
+    },
+    {
+      "name": "tpl_err_024",
+      "value": "Penarikan balik gagal: {0}"
+    },
+    {
+      "name": "tpl_err_025",
+      "value": "Kelulusan gagal: {0}"
+    },
+    {
+      "name": "tpl_err_026",
+      "value": "Gagal memadam sasaran: {0}"
+    },
+    {
+      "name": "tpl_err_027",
+      "value": "Gagal membatalkan tugasan: {0}"
+    },
+    {
+      "name": "tpl_err_028",
+      "value": "Gagal mengemas kini tugasan: {0}"
+    },
+    {
+      "name": "tpl_err_029",
+      "value": "Gagal menggunakan kemas kini: {0}"
+    },
+    {
+      "name": "tpl_err_030",
+      "value": "Gagal memuatkan jurulatih: {0}"
+    },
+    {
+      "name": "tpl_err_031",
+      "value": "Pengaktifan gagal: {0}"
+    },
+    {
+      "name": "tpl_err_032",
+      "value": "Gagal mengemas kini sasaran: {0}"
+    },
+    {
+      "name": "tpl_err_033",
+      "value": "Gagal mencipta sasaran: {0}"
+    },
+    {
+      "name": "tpl_err_034",
+      "value": "Gagal mencipta tugasan: {0}"
+    },
+    {
+      "name": "tpl_err_035",
+      "value": "Gagal memuatkan konsultasi: {0}"
+    },
+    {
+      "name": "tpl_err_036",
+      "value": "Gagal memuatkan butiran konsultasi: {0}"
+    },
+    {
+      "name": "tpl_err_037",
+      "value": "Penghantaran gagal: {0}"
+    },
+    {
+      "name": "tpl_err_038",
+      "value": "Gagal menghantar konsultasi: {0}"
+    },
+    {
+      "name": "tpl_err_039",
+      "value": "Gagal menjana sasaran daripada profil: {0}"
+    },
+    {
+      "name": "tpl_err_040",
+      "value": "Gagal memuatkan laporan mingguan: {0}"
+    },
+    {
+      "name": "tpl_err_041",
+      "value": "Gagal memuatkan sasaran: {0}"
+    },
+    {
+      "name": "tpl_err_042",
+      "value": "Gagal memuatkan sejarah: {0}"
+    },
+    {
+      "name": "tpl_err_043",
+      "value": "Gagal memuatkan laporan: {0}"
+    },
+    {
+      "name": "tpl_err_044",
+      "value": "Penghuraian gagal: {0}"
+    },
+    {
+      "name": "tpl_err_045",
+      "value": "Gagal memuatkan keluarga: {0}"
+    },
+    {
+      "name": "tpl_err_046",
+      "value": "Gagal mengemas kini keluarga: {0}"
+    },
+    {
+      "name": "tpl_err_047",
+      "value": "Gagal mencipta keluarga: {0}"
+    },
+    {
+      "name": "tpl_err_048",
+      "value": "Gagal menambah ahli: {0}"
+    },
+    {
+      "name": "tpl_err_049",
+      "value": "Gagal menjana jemputan: {0}"
+    },
+    {
+      "name": "tpl_err_050",
+      "value": "Gagal memadam keluarga: {0}"
+    },
+    {
+      "name": "tpl_err_051",
+      "value": "Gagal menukar ahli: {0}"
+    },
+    {
+      "name": "tpl_err_052",
+      "value": "Gagal menambah pemeriksaan: {0}"
+    },
+    {
+      "name": "tpl_err_053",
+      "value": "Gagal memuatkan pemeriksaan: {0}"
+    },
+    {
+      "name": "tpl_err_054",
+      "value": "Muat naik gagal: {0}"
+    },
+    {
+      "name": "tpl_err_055",
+      "value": "Gagal memuatkan dokumen: {0}"
+    },
+    {
+      "name": "tpl_err_056",
+      "value": "Penyimpanan gagal: {0}"
+    },
+    {
+      "name": "tpl_err_057",
+      "value": "Eksport gagal: {0}"
+    },
+    {
+      "name": "tpl_err_058",
+      "value": "Gagal memulakan input suara: {0}"
+    },
+    {
+      "name": "tpl_err_059",
+      "value": "Penyalinan gagal: {0}"
+    },
+    {
+      "name": "tpl_err_060",
+      "value": "Gagal memadam mesej: {0}"
+    },
+    {
+      "name": "tpl_err_061",
+      "value": "Gagal memuatkan set data lidah: {0}"
+    },
+    {
+      "name": "tpl_err_062",
+      "value": "Gagal memuatkan sampel: {0}"
+    },
+    {
+      "name": "tpl_err_063",
+      "value": "Gagal memuatkan kemas kini tertunggak: {0}"
+    },
+    {
+      "name": "tpl_err_064",
+      "value": "Gagal memuatkan persona: {0}"
+    },
+    {
+      "name": "tpl_err_065",
+      "value": "Pembinaan semula gagal: {0}"
+    },
+    {
+      "name": "tpl_err_066",
+      "value": "Gagal menyimpan persona: {0}"
+    },
+    {
+      "name": "tpl_err_067",
+      "value": "Gagal memuatkan senarai model: {0}"
+    },
+    {
+      "name": "tpl_msg_068",
+      "value": "Pengesahan lulus{0}"
+    },
+    {
+      "name": "tpl_err_069",
+      "value": "Pengesahan gagal{0}"
+    },
+    {
+      "name": "tpl_err_070",
+      "value": "Pengesahan gagal: {0}"
+    },
+    {
+      "name": "tpl_err_071",
+      "value": "Gagal menyimpan model: {0}"
+    },
+    {
+      "name": "tpl_err_072",
+      "value": "Gagal memadam pembekal: {0}"
+    },
+    {
+      "name": "tpl_err_073",
+      "value": "Gagal memadam model: {0}"
+    },
+    {
+      "name": "tpl_err_074",
+      "value": "Gagal menambah pembekal: {0}"
+    },
+    {
+      "name": "tpl_err_075",
+      "value": "Gagal memilih gambar: {0}"
+    },
+    {
+      "name": "tpl_err_076",
+      "value": "Gagal memilih fail: {0}"
+    },
+    {
+      "name": "tpl_msg_077",
+      "value": "Buat masa ini tidak dapat menjawab: {0}"
+    },
+    {
+      "name": "tpl_err_078",
+      "value": "Gagal memuatkan sejarah pertanyaan: {0}"
+    },
+    {
+      "name": "tpl_err_079",
+      "value": "Gagal memuatkan sesi: {0}"
+    },
+    {
+      "name": "tpl_err_080",
+      "value": "Gagal memadam sesi: {0}"
+    },
+    {
+      "name": "tpl_err_081",
+      "value": "Gagal menghantar peningkatan: {0}"
+    },
+    {
+      "name": "tpl_err_082",
+      "value": "Pengesahan kod jemputan gagal: {0}"
+    },
+    {
+      "name": "tpl_msg_083",
+      "value": "Umur {0}"
+    },
+    {
+      "name": "tpl_msg_084",
+      "value": "Hari ini {0}"
+    },
+    {
+      "name": "tpl_msg_085",
+      "value": "Semalam {0}"
+    },
+    {
+      "name": "tpl_msg_086",
+      "value": "Dikemas kini {0}"
+    },
+    {
+      "name": "tpl_err_087",
+      "value": "Data peranti boleh pakai tidak tersedia: {0}"
+    },
+    {
+      "name": "tpl_err_088",
+      "value": "Gambaran kesihatan tidak tersedia: {0}"
+    },
+    {
+      "name": "tpl_err_089",
+      "value": "Tafsiran AI tidak tersedia: {0}"
+    },
+    {
+      "name": "tpl_msg_090",
+      "value": "Keseluruhan: {0}\n"
+    },
+    {
+      "name": "tpl_msg_091",
+      "value": "Keadaan badan: {0}\n"
+    },
+    {
+      "name": "tpl_msg_092",
+      "value": "Keadaan semasa: {0}\n"
+    },
+    {
+      "name": "tpl_msg_093",
+      "value": "Nasihat: {0}\n"
+    },
+    {
+      "name": "tpl_msg_094",
+      "value": "Dijana {0}"
+    },
+    {
+      "name": "tpl_msg_095",
+      "value": "Skor kesihatan keseluruhan {0} ({1})"
+    },
+    {
+      "name": "tpl_msg_096",
+      "value": "30 hari lepas {0} rekod · Purata {1} {2}"
+    },
+    {
+      "name": "tpl_msg_097",
+      "value": " · Min {0} · Maks {1}"
+    },
+    {
+      "name": "tpl_err_098",
+      "value": "Gagal memuatkan butiran metrik: {0}"
+    },
+    {
+      "name": "tpl_msg_099",
+      "value": "Kadar jantung {0} bpm"
+    },
+    {
+      "name": "tpl_msg_100",
+      "value": "Pernafasan {0} /min"
+    },
+    {
+      "name": "tpl_msg_101",
+      "value": "Kod petunjuk kategori peranti {0}"
+    },
+    {
+      "name": "tpl_msg_102",
+      "value": "Indeks risiko {0}"
+    },
+    {
+      "name": "tpl_msg_103",
+      "value": "(sandaran peraturan) {0}"
+    },
+    {
+      "name": "tpl_err_104",
+      "value": "Perkhidmatan tafsiran AI tidak tersedia: {0}\nSila rujuk analisis peranti; dapatkan bantuan perubatan jika tidak sihat."
+    },
+    {
+      "name": "tpl_msg_105",
+      "value": "Status kitaran: {0}\n"
+    },
+    {
+      "name": "tpl_msg_106",
+      "value": "Tempoh haid: {0} hari\n"
+    },
+    {
+      "name": "tpl_msg_107",
+      "value": "Selang kitaran: {0} hari\n"
+    },
+    {
+      "name": "tpl_msg_108",
+      "value": "Haid terakhir: {0}-{1}-{2}\n"
+    },
+    {
+      "name": "tpl_msg_109",
+      "value": "Dikemas kini {0}"
+    },
+    {
+      "name": "tpl_msg_113",
+      "value": "Peranti boleh pakai {0}"
+    },
+    {
+      "name": "w_attention",
+      "value": "Perlu perhatian"
+    },
+    {
+      "name": "m_personal",
+      "value": "Ahli peribadi"
+    },
+    {
+      "name": "m_family",
+      "value": "Ahli keluarga"
+    },
+    {
+      "name": "m_tier_pick",
+      "value": "Pilih gred tahunan"
+    },
+    {
+      "name": "m_price_year",
+      "value": "¥{0} / tahun"
+    },
+    {
+      "name": "m_price_person",
+      "value": "¥{0} / orang / tahun"
+    },
+    {
+      "name": "m_quota_title",
+      "value": "Kuota AI tahun ini (digunakan / baki)"
+    },
+    {
+      "name": "m_quota_line",
+      "value": "Digunakan {0} / Baki {1} (jumlah {2})"
+    },
+    {
+      "name": "m_quota_note",
+      "value": "Kuota ditetapkan semula setiap tahun kalendar; pelan keluarga berkongsi satu kuota."
+    },
+    {
+      "name": "m_my_membership",
+      "value": "Keahlian: ¥{0}/tahun · AI baki {1} · Hurai laporan baki {2} · Analisis kesihatan baki {3}"
+    },
+    {
+      "name": "m_no_quota",
+      "value": "Tiada maklumat kuota"
+    },
+    {
+      "name": "m_buy",
+      "value": "Langgan sekarang"
+    },
+    {
+      "name": "m_renew",
+      "value": "Perbaharui"
+    },
+    {
+      "name": "m_busy",
+      "value": "Memproses"
+    },
+    {
+      "name": "m_family_hint",
+      "value": "Pelan keluarga dibilkan mengikut bilangan ahli semasa dan berkongsi kuota; kuota meningkat mengikut ahli."
+    },
+    {
+      "name": "m_price_only_hint",
+      "value": "Harga dipaparkan selepas memilih gred; kuota diperbaharui tahunan dan tidak dibawa ke hadapan."
+    },
+    {
+      "name": "m_feature_ai",
+      "value": "AI chat"
+    },
+    {
+      "name": "m_feature_report",
+      "value": "Hurai laporan"
+    },
+    {
+      "name": "m_feature_analysis",
+      "value": "Analisis kesihatan"
+    },
+    {
+      "name": "c_risk_pending",
+      "value": "Menunggu tafsiran"
+    },
+    {
+      "name": "c_risk_low",
+      "value": "Risiko rendah"
+    },
+    {
+      "name": "c_risk_medium",
+      "value": "Risiko sederhana"
+    },
+    {
+      "name": "c_risk_high",
+      "value": "Risiko tinggi"
+    },
+    {
+      "name": "c_analysis_btn",
+      "value": "Lihat tafsiran perubatan penuh dan nasihat"
+    },
+    {
+      "name": "c_analysis_title",
+      "value": "Tafsiran laporan pemeriksaan"
+    },
+    {
+      "name": "c_overall",
+      "value": "Penilaian keseluruhan: {0}"
+    },
+    {
+      "name": "c_item_analysis",
+      "value": "Tafsiran setiap penunjuk"
+    },
+    {
+      "name": "c_item_line",
+      "value": "{0}: {1} {2} · {3}"
+    },
+    {
+      "name": "c_reference",
+      "value": "Julat rujukan: {0}"
+    },
+    {
+      "name": "c_item_advice",
+      "value": "Nasihat: {0}"
+    },
+    {
+      "name": "c_care_section",
+      "value": "Nasihat penjagaan dan susulan"
+    },
+    {
+      "name": "c_notes",
+      "value": "Laporan turut menyebut: {0}"
+    },
+    {
+      "name": "c_close",
+      "value": "Tutup"
+    },
+    {
+      "name": "c_no_analysis",
+      "value": "Belum ada tafsiran"
+    },
+    {
+      "name": "g_wait_0700",
+      "value": "Panduan hari ini akan dikemas kini sebelum 07:00 (sekali sehari)"
+    },
+    {
+      "name": "g_already",
+      "value": "Panduan hari ini telah dijana; akan dikemas kini esok pagi"
+    },
+    {
+      "name": "g_generating",
+      "value": "Menjana panduan hari ini (sekali sehari)…"
+    },
+    {
+      "name": "g_failed_daily",
+      "value": "Gagal menjana panduan hari ini; akan dicuba lagi esok pagi"
+    },
+    {
+      "name": "m_quota_exceeded",
+      "value": "Kuota AI tahun ini telah habis. Sila naik taraf gred atau cuba tahun depan."
+    },
+    {
+      "name": "m_quota_line_short",
+      "value": "Digunakan {0} / Baki {1}"
+    },
+    {
+      "name": "m_family_bonus_title",
+      "value": "Faedah keluarga: setiap ahli mendapat +30 giliran sembang AI setahun"
+    },
+    {
+      "name": "m_family_bonus_line",
+      "value": "Pelan keluarga: setiap ahli {0} giliran sembang AI setahun (pelan peribadi setara {1} + {2})"
+    },
+    {
+      "name": "m_family_seats_note",
+      "value": "Kuota keluarga dikembangkan mengikut tempat duduk: jumlah kuota = kuota setiap ahli × bilangan ahli keluarga"
+    },
+    {
+      "name": "arc_title",
+      "value": "Arkib kesihatan sejarah"
+    },
+    {
+      "name": "arc_entry",
+      "value": "Arkib kesihatan sejarah"
+    },
+    {
+      "name": "arc_subtitle",
+      "value": "Skor dan ringkasan harian / mingguan / bulanan / tahunan"
+    },
+    {
+      "name": "arc_period_day",
+      "value": "Hari"
+    },
+    {
+      "name": "arc_period_week",
+      "value": "Minggu"
+    },
+    {
+      "name": "arc_period_month",
+      "value": "Bulan"
+    },
+    {
+      "name": "arc_period_year",
+      "value": "Tahun"
+    },
+    {
+      "name": "arc_score",
+      "value": "Skor komposit"
+    },
+    {
+      "name": "arc_score_note",
+      "value": "Skor dikira secara dinamik daripada rekod terkini"
+    },
+    {
+      "name": "arc_summary_title",
+      "value": "Gambaran keseluruhan tempoh"
+    },
+    {
+      "name": "arc_focus_title",
+      "value": "Fokus perhatian"
+    },
+    {
+      "name": "arc_counts_title",
+      "value": "Statistik rekod"
+    },
+    {
+      "name": "arc_metrics_title",
+      "value": "Penunjuk kesihatan"
+    },
+    {
+      "name": "arc_count_events",
+      "value": "Peristiwa kesihatan: {0}"
+    },
+    {
+      "name": "arc_count_checkups",
+      "value": "Laporan pemeriksaan: {0}"
+    },
+    {
+      "name": "arc_count_abnormal",
+      "value": "Laporan risiko sederhana/tinggi: {0}"
+    },
+    {
+      "name": "arc_count_documents",
+      "value": "Dokumen kesihatan: {0}"
+    },
+    {
+      "name": "arc_metric_sleep",
+      "value": "Purata tidur {0} jam"
+    },
+    {
+      "name": "arc_metric_steps",
+      "value": "Langkah {0}"
+    },
+    {
+      "name": "arc_metric_hr",
+      "value": "Kadar denyutan jantung {0} bpm"
+    },
+    {
+      "name": "arc_metric_bp",
+      "value": "Tekanan darah {0} mmHg"
+    },
+    {
+      "name": "arc_metric_none",
+      "value": "Tiada"
+    },
+    {
+      "name": "arc_updated",
+      "value": "Dikemas kini {0}"
+    },
+    {
+      "name": "arc_cached",
+      "value": "Cache tempatan 10 minit; halaman menyegarkan secara automatik setiap 10 minit semasa dibuka"
+    },
+    {
+      "name": "arc_loading",
+      "value": "Menjana arkib kesihatan…"
+    },
+    {
+      "name": "arc_empty",
+      "value": "Rekod tempoh ini sedikit; lengkapkan data tidur, aktiviti dan pemeriksaan"
+    },
+    {
+      "name": "arc_error",
+      "value": "Gagal memuatkan arkib, sila cuba lagi nanti"
+    },
+    {
+      "name": "arc_no_member",
+      "value": "Sila lengkapkan profil kesihatan dahulu"
+    },
+    {
+      "name": "fa_title",
+      "value": "Amaran kesihatan keluarga"
+    },
+    {
+      "name": "fa_entry",
+      "value": "Amaran kesihatan keluarga"
+    },
+    {
+      "name": "fa_subtitle",
+      "value": "Amaran ketidaknormalan kesihatan semua ahli keluarga (termasuk anda)"
+    },
+    {
+      "name": "fa_loading",
+      "value": "Memuatkan amaran…"
+    },
+    {
+      "name": "fa_empty",
+      "value": "Tiada amaran kesihatan keluarga"
+    },
+    {
+      "name": "fa_error",
+      "value": "Gagal memuatkan amaran, sila cuba lagi nanti"
+    },
+    {
+      "name": "fa_no_family",
+      "value": "Anda belum menyertai keluarga, jadi tiada amaran keluarga"
+    },
+    {
+      "name": "fa_severity_high",
+      "value": "Risiko tinggi"
+    },
+    {
+      "name": "fa_severity_medium",
+      "value": "Risiko sederhana"
+    },
+    {
+      "name": "fa_severity_low",
+      "value": "Risiko rendah"
+    },
+    {
+      "name": "fa_severity_info",
+      "value": "Pemberitahuan"
+    },
+    {
+      "name": "fa_member",
+      "value": "Ahli"
+    },
+    {
+      "name": "fa_all_members",
+      "value": "Termasuk anda dan semua ahli keluarga"
+    },
+    {
+      "name": "fa_notify_on",
+      "value": "Pemberitahuan setempat dihidupkan; amaran baharu akan dimaklumkan segera"
+    },
+    {
+      "name": "fa_notify_off",
+      "value": "Pemberitahuan dimatikan; amaran masa nyata mungkin terlepas"
+    },
+    {
+      "name": "fa_notify_enable",
+      "value": "Hidupkan pemberitahuan"
+    },
+    {
+      "name": "fa_new",
+      "value": "Baharu"
+    },
+    {
+      "name": "fa_count",
+      "value": "Jumlah {0} item"
+    },
+    {
+      "name": "fa_polling",
+      "value": "Segar semula automatik setiap {0} saat di latar hadapan"
+    },
+    {
+      "name": "fa_notify_title",
+      "value": "Amaran kesihatan keluarga"
+    },
+    {
+      "name": "fa_alert_body",
+      "value": "{0}: {1}"
+    },
+    {
+      "name": "tg_title",
+      "value": "Pemerhatian lidah"
+    },
+    {
+      "name": "tg_camera",
+      "value": "Ambil foto"
+    },
+    {
+      "name": "tg_album",
+      "value": "Pilih dari galeri"
+    },
+    {
+      "name": "tg_pick_hint",
+      "value": "Ambil foto permukaan lidah dalam cahaya yang cukup"
+    },
+    {
+      "name": "tg_analyzing",
+      "value": "Menganalisis {0}%"
+    },
+    {
+      "name": "tg_processing",
+      "value": "Memproses foto…"
+    },
+    {
+      "name": "tg_result_title",
+      "value": "Keputusan analisis"
+    },
+    {
+      "name": "tg_history_title",
+      "value": "Sejarah"
+    },
+    {
+      "name": "tg_history_loading",
+      "value": "Memuatkan sejarah…"
+    },
+    {
+      "name": "tg_history_empty",
+      "value": "Tiada sejarah pemerhatian lidah"
+    },
+    {
+      "name": "tg_history_more",
+      "value": "Muat lagi"
+    },
+    {
+      "name": "tg_history_total",
+      "value": "Jumlah {0} item"
+    },
+    {
+      "name": "tg_camera_failed",
+      "value": "Gagal mengambil foto: {0}"
+    },
+    {
+      "name": "tg_pick_failed",
+      "value": "Gagal memilih foto: {0}"
+    },
+    {
+      "name": "tg_compress_failed",
+      "value": "Gagal memampatkan foto; menggunakan imej asal"
+    },
+    {
+      "name": "tg_analyze_failed",
+      "value": "Analisis lidah gagal: {0}"
+    },
+    {
+      "name": "tg_empty_result",
+      "value": "Perkhidmatan analisis lidah belum mengembalikan hasil"
+    },
+    {
+      "name": "tg_tongue_color",
+      "value": "Warna lidah"
+    },
+    {
+      "name": "tg_tongue_shape",
+      "value": "Bentuk lidah"
+    },
+    {
+      "name": "tg_coating_color",
+      "value": "Warna selaput"
+    },
+    {
+      "name": "tg_coating_texture",
+      "value": "Tekstur selaput"
+    },
+    {
+      "name": "tg_syndrome",
+      "value": "Petunjuk sindrom"
+    },
+    {
+      "name": "tg_disclaimer",
+      "value": "Pemerhatian lidah hanya untuk rujukan penjagaan harian, tidak menggantikan diagnosis doktor"
+    },
+    {
+      "name": "m_family_total_line",
+      "value": "Jumlah kuota keluarga: {0} giliran/tahun ({1} ahli × {2} giliran setiap ahli)"
+    },
+    {
+      "name": "sc_label_high_risk",
+      "value": "Risiko tinggi, urus dahulu"
+    },
+    {
+      "name": "sc_label_insufficient",
+      "value": "Data tidak mencukupi, perlu dilengkapkan"
+    },
+    {
+      "name": "sc_label_partial_day",
+      "value": "Data hari ini belum lengkap"
+    },
+    {
+      "name": "sc_label_attention",
+      "value": "Perlu perhatian"
+    },
+    {
+      "name": "sc_label_excellent",
+      "value": "Cemerlang"
+    },
+    {
+      "name": "sc_label_good",
+      "value": "Baik"
+    },
+    {
+      "name": "sc_label_risk_high",
+      "value": "Risiko agak tinggi"
+    },
+    {
+      "name": "sc_note",
+      "value": "Penjelasan skor"
+    },
+    {
+      "name": "sc_basis",
+      "value": "Asas"
+    },
+    {
+      "name": "sc_risk_cap",
+      "value": "Had risiko"
+    },
+    {
+      "name": "sc_hint",
+      "value": "Nota"
+    },
+    {
+      "name": "rp_key_items",
+      "value": "Item risiko utama"
+    },
+    {
+      "name": "rp_unverified",
+      "value": "Menunggu pengesahan"
+    },
+    {
+      "name": "rp_reference",
+      "value": "Julat rujukan"
+    },
+    {
+      "name": "rp_meaning",
+      "value": "Makna perubatan"
+    },
+    {
+      "name": "rp_advice",
+      "value": "Nasihat"
+    },
+    {
+      "name": "wl_recent_record",
+      "value": "Rekod terkini · {0}"
+    },
+    {
+      "name": "wl_partial_hint",
+      "value": "Sebahagian penunjuk ialah rekod terkini, bukan nilai masa nyata"
+    },
+    {
+      "name": "fr_creator",
+      "value": "Pencipta"
+    },
+    {
+      "name": "fr_member",
+      "value": "Ahli keluarga"
+    },
+    {
+      "name": "tg_group_today",
+      "value": "Hari ini"
+    },
+    {
+      "name": "tg_group_yesterday",
+      "value": "Semalam"
+    },
+    {
+      "name": "tg_expand_hint",
+      "value": "Ketik rekod untuk melihat analisis penuh."
+    },
+    {
+      "name": "tg_analysis_title",
+      "value": "Analisis"
+    },
+    {
+      "name": "tg_hints_title",
+      "value": "Petunjuk penjagaan"
+    },
+    {
+      "name": "tg_suggestions_title",
+      "value": "Cadangan penjagaan"
+    },
+    {
+      "name": "tg_record_time",
+      "value": "Masa direkod"
+    },
+    {
+      "name": "tg_fields_missing",
+      "value": "Rekod ini hanya menyimpan ringkasan; medan penuh belum dikembalikan (mungkin disimpan oleh versi lama)."
+    },
+    {
+      "name": "tg_not_saved",
+      "value": "Belum disimpan kali ini"
+    },
+    {
+      "name": "tg_retry_analysis",
+      "value": "Analisis semula"
+    },
+    {
+      "name": "tg_not_saved_hint",
+      "value": "Analisis gagal dan belum disimpan. Foto masih disimpan; anda boleh cuba lagi."
+    },
+    {
+      "name": "tg_too_large",
+      "value": "Foto terlalu besar. Sila pilih foto lain (disyorkan bawah 6 MB)"
+    },
+    {
+      "name": "an_percent",
+      "value": "Menganalisis… {0}%"
+    },
+    {
+      "name": "an_health_status",
+      "value": "Menganalisis profil dan penunjuk… {0}%"
+    },
+    {
+      "name": "an_ai_overview",
+      "value": "AI sedang menggabungkan profil, pemeriksaan dan data peranti… {0}%"
+    },
+    {
+      "name": "an_ecg_ai",
+      "value": "AI sedang mentafsir… {0}%"
+    },
+    {
+      "name": "an_guidance",
+      "value": "Menjana panduan hari ini… {0}%"
+    },
+    {
+      "name": "an_records_parsing",
+      "value": "Menganalisis laporan untuk mengenal pasti tarikh pemeriksaan, institusi dan penunjuk sebenar… {0}%"
+    },
+    {
+      "name": "an_persona",
+      "value": "AI sedang menjana profil penjagaan… {0}%"
+    },
+    {
+      "name": "an_chat_thinking",
+      "value": "AI sedang berfikir… {0}%"
+    },
+    {
+      "name": "c_cohort_compare",
+      "value": "Perbandingan kes serupa"
+    },
+    {
+      "name": "c_cohort_trend",
+      "value": "Rujukan trend"
+    },
+    {
+      "name": "c_cohort_control",
+      "value": "Cara mengawal"
+    },
+    {
+      "name": "c_cohort_note",
+      "value": "Nota rujukan"
+    },
+    {
+      "name": "an_loading",
+      "value": "Memuatkan… {0}%"
+    },
+    {
+      "name": "an_archive",
+      "value": "Menyusun arkib kesihatan… {0}%"
+    },
+    {
+      "name": "an_thinking_label",
+      "value": "Sedang berfikir"
+    },
+    {
+      "name": "lk_empty",
+      "value": "Tiada rekod lagi"
+    },
+    {
+      "name": "upd_found_title",
+      "value": "Versi baharu tersedia {0}"
+    },
+    {
+      "name": "upd_found_body",
+      "value": "HarmonyOS tidak membenarkan pemasangan HAP dengan mengetik dalam pelayar atau pengurus fail. Pasang melalui hdc di PC / DevEco Studio, atau dari HUAWEI AppGallery selepas diterbitkan."
+    },
+    {
+      "name": "upd_view_help",
+      "value": "Lihat cara pasang"
+    },
+    {
+      "name": "upd_later",
+      "value": "Kemudian"
+    },
+    {
+      "name": "upd_entry",
+      "value": "Kemas kini / Bantuan pemasangan"
+    },
+    {
+      "name": "upd_check",
+      "value": "Semak kemas kini"
+    },
+    {
+      "name": "upd_current",
+      "value": "Versi semasa: {0}"
+    },
+    {
+      "name": "upd_up_to_date",
+      "value": "Anda sudah menggunakan versi terkini"
+    },
+    {
+      "name": "upd_check_failed",
+      "value": "Semakan kemas kini gagal. Sila semak rangkaian dan cuba lagi"
+    },
+    {
+      "name": "ih_title",
+      "value": "Cara memasang aplikasi HarmonyOS"
+    },
+    {
+      "name": "ih_intro",
+      "value": "Aplikasi HarmonyOS NEXT ialah fail .hap; pelayar/pengurus fail tidak boleh memasangnya dengan mengetik. Untuk HarmonyOS 4.x dan ke bawah, pasang APK Android."
+    },
+    {
+      "name": "ih_next_title",
+      "value": "HarmonyOS NEXT / 5.x / 6.x / 7.x (pasang HAP)"
+    },
+    {
+      "name": "ih_step1",
+      "value": "① Telefon: Tetapan → Perihal telefon → ketik \"Versi perisian\" 7 kali untuk mendayakan mod pembangun"
+    },
+    {
+      "name": "ih_step2",
+      "value": "② Tetapan → Sistem → Pilihan pembangun → hidupkan \"Nyahpepijat USB\", sambung ke PC dengan kabel USB dan benarkan"
+    },
+    {
+      "name": "ih_step3",
+      "value": "③ Pasang hdc di PC (disertakan dengan DevEco Studio) dan jalankan arahan di bawah"
+    },
+    {
+      "name": "ih_cmd",
+      "value": "hdc install -r lingdong-kangyang-harmonyos-{0}.hap"
+    },
+    {
+      "name": "ih_copy_cmd",
+      "value": "Salin arahan pemasangan"
+    },
+    {
+      "name": "ih_market",
+      "value": "④ Terbitan rasmi: cari \"Lingdong Kangyang Cloud\" dalam HUAWEI AppGallery (selepas diluluskan)"
+    },
+    {
+      "name": "ih_old_title",
+      "value": "HarmonyOS 4.x dan ke bawah / Android (pasang APK)"
+    },
+    {
+      "name": "ih_old_body",
+      "value": "Sila muat turun dan pasang APK Android; HAP tidak boleh berjalan pada sistem lama."
+    },
+    {
+      "name": "ih_help_url",
+      "value": "Halaman panduan pemasangan: {0}"
+    },
+    {
+      "name": "ih_copy_url",
+      "value": "Salin pautan panduan"
+    },
+    {
+      "name": "ih_note",
+      "value": "Jangan root atau memintas dasar keselamatan sistem. Hubungi sokongan jika pemasangan gagal."
+    },
+    {
+      "name": "ih_copied",
+      "value": "Disalin"
+    },
+    {
+      "name": "upd_dev_tip",
+      "value": "Pembangun: buka projek dalam DevEco Studio, log masuk akaun HUAWEI, tandakan \"Jana tandatangan automatik\" dalam Project Structure → Signing Configs kemudian jalankan."
+    },
+    {
+      "name": "dr_entry_title",
+      "value": "Laporan hari ini"
+    },
+    {
+      "name": "dr_entry_sub",
+      "value": "Apa yang anda makan, berapa banyak bergerak, ada ketidakselesaan"
+    },
+    {
+      "name": "dr_go",
+      "value": "Lapor sekarang"
+    },
+    {
+      "name": "dr_voice",
+      "value": "Lapor dengan suara"
+    },
+    {
+      "name": "dr_continue",
+      "value": "Tambah lagi"
+    },
+    {
+      "name": "dr_meals",
+      "value": "Makanan"
+    },
+    {
+      "name": "dr_breakfast",
+      "value": "Sarapan"
+    },
+    {
+      "name": "dr_lunch",
+      "value": "Makan tengah hari"
+    },
+    {
+      "name": "dr_dinner",
+      "value": "Makan malam"
+    },
+    {
+      "name": "dr_snacks",
+      "value": "Snek"
+    },
+    {
+      "name": "dr_meal_tags",
+      "value": "Ringan|Seimbang|Makan di luar|Kurang minyak|Tidak makan"
+    },
+    {
+      "name": "dr_activity",
+      "value": "Aktiviti & senaman kesihatan"
+    },
+    {
+      "name": "dr_activity_tags",
+      "value": "Berjalan|Berjalan cepat|Joging|Tai Chi|Baduanjin|Tarian awam|Kerja rumah|Berbasikal|Regangan"
+    },
+    {
+      "name": "dr_duration",
+      "value": "Tempoh (minit)"
+    },
+    {
+      "name": "dr_symptoms",
+      "value": "Keadaan badan"
+    },
+    {
+      "name": "dr_symptom_tags",
+      "value": "Keletihan|Pening|Tidur tidak lena|Sakit sendi|Kembung|Batuk|Jantung berdebar|Mood rendah|Lain-lain"
+    },
+    {
+      "name": "dr_severity",
+      "value": "Tahap"
+    },
+    {
+      "name": "dr_severity_tags",
+      "value": "Ringan|Sederhana|Teruk"
+    },
+    {
+      "name": "dr_mood",
+      "value": "Mood"
+    },
+    {
+      "name": "dr_mood_tags",
+      "value": "Baik|Biasa|Rendah"
+    },
+    {
+      "name": "dr_sleep_feel",
+      "value": "Rasa tidur"
+    },
+    {
+      "name": "dr_sleep_tags",
+      "value": "Baik|Biasa|Teruk"
+    },
+    {
+      "name": "dr_notes",
+      "value": "Catatan"
+    },
+    {
+      "name": "dr_notes_placeholder",
+      "value": "Catat makanan, aktiviti atau perasaan anda hari ini…"
+    },
+    {
+      "name": "dr_voice_input",
+      "value": "Input suara"
+    },
+    {
+      "name": "dr_voice_tip",
+      "value": "Ketik mikrofon dan bercakap, atau guna kekunci suara papan kekunci"
+    },
+    {
+      "name": "dr_voice_unavailable",
+      "value": "Input suara tidak tersedia; sila guna kekunci suara papan kekunci atau taip"
+    },
+    {
+      "name": "dr_save",
+      "value": "Simpan laporan hari ini"
+    },
+    {
+      "name": "dr_saved",
+      "value": "Laporan hari ini disimpan"
+    },
+    {
+      "name": "dr_save_failed",
+      "value": "Gagal menyimpan. Draf disimpan; cuba semula apabila dalam talian"
+    },
+    {
+      "name": "dr_summary_none",
+      "value": "Belum lapor hari ini"
+    },
+    {
+      "name": "rem_title",
+      "value": "Peringatan hari ini"
+    },
+    {
+      "name": "rem_sedentary",
+      "value": "Anda duduk berterusan {0} minit. Bangun dan bergerak 2 minit"
+    },
+    {
+      "name": "rem_moved",
+      "value": "Sudah bangun"
+    },
+    {
+      "name": "rem_snooze",
+      "value": "Ingat kemudian"
+    },
+    {
+      "name": "rem_report",
+      "value": "Lapor"
+    },
+    {
+      "name": "rem_none",
+      "value": "Tiada peringatan"
+    },
+    {
+      "name": "rem_load_failed",
+      "value": "Gagal memuatkan peringatan"
+    },
+    {
+      "name": "rem_background_note",
+      "value": "Peringatan berfungsi apabila aplikasi di hadapan; had latar belakang mungkin menyebabkan notifikasi tidak diterima selepas aplikasi ditutup"
+    },
+    {
+      "name": "rem_more",
+      "value": "Tunjuk semua"
+    },
+    {
+      "name": "rem_less",
+      "value": "Kecilkan"
+    },
+    {
+      "name": "dr_chip_meals",
+      "value": "{0} hidangan"
+    },
+    {
+      "name": "dr_chip_activity",
+      "value": "Aktiviti {0} minit"
+    },
+    {
+      "name": "dr_chip_nosymptom",
+      "value": "Tiada masalah"
+    },
+    {
+      "name": "dr_chip_symptom",
+      "value": "{0} masalah"
+    },
+    {
+      "name": "lp_brand",
+      "value": "Lingdong Care Cloud"
+    },
+    {
+      "name": "lp_brand_en",
+      "value": "CARE CLOUD"
+    },
+    {
+      "name": "lp_title",
+      "value": "Perlahan-lahan.\nHari ini ingin bercakap tentang apa?"
+    },
+    {
+      "name": "lp_sub",
+      "value": "Ruang pendampingan penjagaan anda. Catat tubuh, tidur, emosi dan hari-hari anda dijaga."
+    },
+    {
+      "name": "lp_role_user",
+      "value": "Pengguna"
+    },
+    {
+      "name": "lp_role_coach",
+      "value": "Jurulatih"
+    },
+    {
+      "name": "lp_welcome_back",
+      "value": "WELCOME BACK"
+    },
+    {
+      "name": "lp_card_title",
+      "value": "Kembali ke rutin penjagaan anda"
+    },
+    {
+      "name": "lp_account_hint",
+      "value": "Nombor telefon / E-mel"
+    },
+    {
+      "name": "lp_password_hint",
+      "value": "Kata laluan"
+    },
+    {
+      "name": "lp_action",
+      "value": "Masuk ke ruang penjagaan saya"
+    },
+    {
+      "name": "lp_first_time",
+      "value": "Kali pertama di sini?"
+    },
+    {
+      "name": "lp_register",
+      "value": "Cipta akaun"
+    },
+    {
+      "name": "lp_connection",
+      "value": "Tetapan sambungan"
+    },
+    {
+      "name": "lp_disclaimer",
+      "value": "Data anda hanya digunakan untuk perbualan penjagaan harian.\nBukan pengganti nasihat profesional. Dapatkan bantuan jika tidak selesa."
+    },
+    {
+      "name": "lp_language",
+      "value": "Bahasa"
+    },
+    {
+      "name": "lp_server_hint",
+      "value": "Alamat pelayan"
+    },
+    {
+      "name": "lp_action_loading",
+      "value": "Sedang log masuk…"
+    },
+    {
+      "name": "lp_register_coach",
+      "value": "Daftar sebagai jurulatih"
+    },
+    {
+      "name": "lp_coach_hint",
+      "value": "E-mel jurulatih"
+    },
+    {
+      "name": "lp_error_account_required",
+      "value": "Masukkan nombor telefon atau e-mel"
+    },
+    {
+      "name": "lp_error_password_short",
+      "value": "Kata laluan sekurang-kurangnya 6 aksara"
+    },
+    {
+      "name": "lp_coach_unavailable",
+      "value": "Log masuk jurulatih belum tersedia dalam aplikasi HarmonyOS. Sila guna aplikasi Android atau cuba lagi nanti."
+    },
+    {
+      "name": "hp_avatar_desc",
+      "value": "Foto profil"
+    },
+    {
+      "name": "hp_brand",
+      "value": "Lingdong Care Cloud"
+    },
+    {
+      "name": "hp_wearable_title",
+      "value": "Peranti boleh pakai Yucheng"
+    },
+    {
+      "name": "hp_greeting_morning",
+      "value": "Selamat pagi"
+    },
+    {
+      "name": "hp_greet_sub",
+      "value": "Hari ini juga perlahan-lahan, jaga diri dahulu"
+    },
+    {
+      "name": "hp_daily_care",
+      "value": "Kesihatan harian"
+    },
+    {
+      "name": "hp_hero_title",
+      "value": "Hari ini, apa yang ingin\\nanda jaga?"
+    },
+    {
+      "name": "hp_hero_body",
+      "value": "Tidur, makanan, emosi atau ketidakselesaan kecil — kongsi satu perkara sahaja, kita lalui langkah demi langkah mengikut rentak penjagaan."
+    },
+    {
+      "name": "hp_start_inquiry",
+      "value": "Mulakan konsultasi penjagaan hari ini"
+    },
+    {
+      "name": "hp_action_voice",
+      "value": "Pertanyaan Suara"
+    },
+    {
+      "name": "hp_action_records",
+      "value": "Rekod kesihatan"
+    },
+    {
+      "name": "hp_action_reminder",
+      "value": "Peringatan hari ini"
+    },
+    {
+      "name": "hp_action_family",
+      "value": "Keluarga"
+    },
+    {
+      "name": "hp_services",
+      "value": "Semua perkhidmatan"
+    },
+    {
+      "name": "hp_reminder",
+      "value": "Peringatan"
+    },
+    {
+      "name": "hp_me_title",
+      "value": "Saya"
+    },
+    {
+      "name": "hp_tag_trial",
+      "value": "Dalam tempoh percubaan 7 hari"
+    },
+    {
+      "name": "hp_edit_profile",
+      "value": "Sunting Profil"
+    },
+    {
+      "name": "hp_family_title",
+      "value": "Keluarga Saya"
+    },
+    {
+      "name": "hp_family_sub",
+      "value": "Ruang keluarga"
+    },
+    {
+      "name": "hp_section_services",
+      "value": "Perkhidmatan Kesihatan"
+    },
+    {
+      "name": "hp_membership",
+      "value": "Tambah nilai keahlian"
+    },
+    {
+      "name": "hp_archive_entry",
+      "value": "Rekod Kesihatan Saya"
+    },
+    {
+      "name": "hp_consent",
+      "value": "Persetujuan Termaklum dan Keselamatan"
+    },
+    {
+      "name": "hp_devices",
+      "value": "Penyegerakan Peranti dan Data"
+    },
+    {
+      "name": "hp_connected",
+      "value": "Bersambung"
+    },
+    {
+      "name": "hp_section_other",
+      "value": "Lain-lain"
+    },
+    {
+      "name": "hp_language",
+      "value": "Bahasa / Language"
+    },
+    {
+      "name": "hp_about",
+      "value": "Mengenai Awan Kesihatan Dinamik"
+    },
+    {
+      "name": "hp_logout",
+      "value": "Log Keluar"
+    },
+    {
+      "name": "hp_footer_profile",
+      "value": "Awan Kesihatan Dinamik · Perlahan-lahan pun baik\nKandungan untuk rujukan kesihatan harian, tidak menggantikan penilaian profesional."
+    },
+    {
+      "name": "hp_footer_home",
+      "value": "Kandungan untuk rujukan kesihatan harian, tidak menggantikan penilaian profesional\nSekiranya anda berasa tidak sihat secara mengejut, sila hubungi talian kecemasan atau orang yang dipercayai di sekeliling anda."
+    },
+    {
+      "name": "hp_default_name",
+      "value": "Pengguna Kesihatan Dinamik"
+    },
+    {
+      "name": "hp_phone_unbound",
+      "value": "Nombor telefon belum dipautkan"
+    },
+    {
+      "name": "hp_avatar_letter",
+      "value": "Ling"
+    },
+    {
+      "name": "hp_home_metrics_hint",
+      "value": "Data akan dipaparkan secara automatik selepas penyegerakan dan dikemas kini setiap 15 saat. Pakai gelang/peranti boleh pakai untuk melihat semua metrik kesihatan."
+    },
+    {
+      "name": "hp_home_battery_label",
+      "value": "Bateri {0}%%"
+    },
+    {
+      "name": "hp_home_battery_none",
+      "value": "Bateri --"
+    },
+    {
+      "name": "hp_home_waiting_sync",
+      "value": "Menunggu penyegerakan"
+    },
+    {
+      "name": "hp_fb_partial_recent_hint",
+      "value": "Sebahagian metrik ialah rekod terkini, bukan nilai masa nyata"
+    },
+    {
+      "name": "hp_dr_home_title",
+      "value": "Laporan hari ini"
+    },
+    {
+      "name": "hp_dr_home_subtitle",
+      "value": "Apa yang dimakan, berapa aktif, ada masalah badan atau tidak"
+    },
+    {
+      "name": "hp_dr_home_go",
+      "value": "Lapor sekarang"
+    },
+    {
+      "name": "hp_dr_home_continue",
+      "value": "Tambah lagi"
+    },
+    {
+      "name": "hp_dr_home_reported",
+      "value": "Sudah dilapor hari ini"
+    },
+    {
+      "name": "hp_care_user",
+      "value": "Pengguna penjagaan"
+    },
+    {
+      "name": "hp_gd_ai_tag",
+      "value": "AI · nasihat mengikut masa"
+    },
+    {
+      "name": "hp_lk_cached_at",
+      "value": "Memaparkan rekod terkini · {0}"
+    },
+    {
+      "name": "hp_care_device_disconnected",
+      "value": "Peranti tidak disambungkan · Ketik di sini untuk menambah"
+    },
+    {
+      "name": "hp_wearable_connected_generic",
+      "value": "Peranti boleh pakai disambungkan"
+    },
+    {
+      "name": "hp_wearable_low_battery",
+      "value": "Bateri {0} hanya {1}%%, sila cas segera"
+    },
+    {
+      "name": "hp_wearable_connected_battery",
+      "value": "{0} disambungkan · Bateri {1}%%"
+    },
+    {
+      "name": "hp_wearable_connected_battery_unknown",
+      "value": "{0} disambungkan · Bateri tidak diketahui"
+    },
+    {
+      "name": "hp_wearable_offline_battery",
+      "value": "{0} tiada berdekatan · Kali terakhir disambung {1} · Bateri tidak diketahui"
+    },
+    {
+      "name": "hp_health_ai_detail",
+      "value": "Lihat skor kesihatan & analisis AI (terperinci)"
+    },
+    {
+      "name": "hp_guidance_title",
+      "value": "Panduan penjagaan hari ini"
+    },
+    {
+      "name": "hp_view_full_guidance",
+      "value": "Lihat panduan penuh"
+    },
+    {
+      "name": "hp_health_data",
+      "value": "Data kesihatan"
+    },
+    {
+      "name": "hp_companion_title",
+      "value": "Pendampingan hari ini"
+    },
+    {
+      "name": "hp_companion_hint",
+      "value": "Ketik selesai dalam peringatan"
+    },
+    {
+      "name": "hp_more_metrics",
+      "value": "Metrik kesihatan lain"
+    },
+    {
+      "name": "hp_more",
+      "value": "Lagi"
+    },
+    {
+      "name": "hp_updated_prefix",
+      "value": "Dikemas kini {0}"
+    },
+    {
+      "name": "hp_wearable_caveat",
+      "value": "Data peranti boleh pakai ialah anggaran fotopletismografi. Tekanan darah, SpO2 dan HRV hanya rujukan trend; ukuran klinikal diutamakan."
+    },
+    {
+      "name": "hp_morning_voice_on",
+      "value": "Suara aktif"
+    },
+    {
+      "name": "hp_morning_voice_off",
+      "value": "Suara nonaktif"
+    },
+    {
+      "name": "hp_morning_entry",
+      "value": "Ucapan harian"
+    },
+    {
+      "name": "hp_referral_title",
+      "value": "Ganjaran rujukan"
+    },
+    {
+      "name": "hp_referral_sub",
+      "value": "Kongsi untuk mata"
+    },
+    {
+      "name": "hp_membership_sub",
+      "value": "Lihat kuota tahunan selepas diaktifkan"
+    },
+    {
+      "name": "hp_home_date_suffix",
+      "value": " · Penjagaan harian"
+    },
+    {
+      "name": "hp_greeting_night",
+      "value": "Sudah malam"
+    },
+    {
+      "name": "hp_greeting_noon",
+      "value": "Selamat tengah hari"
+    },
+    {
+      "name": "hp_greeting_afternoon",
+      "value": "Selamat petang"
+    },
+    {
+      "name": "hp_greeting_evening",
+      "value": "Selamat malam"
+    },
+    {
+      "name": "hp_companion_morning",
+      "value": "Ucapan pagi"
+    },
+    {
+      "name": "hp_companion_nap",
+      "value": "Tidur tengah hari"
+    },
+    {
+      "name": "hp_companion_dinner",
+      "value": "Makan malam"
+    },
+    {
+      "name": "hp_companion_sleep",
+      "value": "Tidur"
+    },
+    {
+      "name": "hp_companion_done",
+      "value": "Direkod"
+    },
+    {
+      "name": "hp_companion_todo",
+      "value": "Belum direkod"
+    },
+    {
+      "name": "hp_companion_greeted",
+      "value": "Sudah disapa"
+    },
+    {
+      "name": "hp_companion_pending_greet",
+      "value": "Belum disapa"
+    },
+    {
+      "name": "hp_chat_title",
+      "value": "Pertanyaan Kesihatan"
+    },
+    {
+      "name": "hp_chat_sub",
+      "value": "Bawa profil anda, mulakan konsultasi kesihatan"
+    },
+    {
+      "name": "hp_chat_welcome",
+      "value": "Helo {0}.\nBagaimana badan dan emosi anda hari ini? Ceritakan mengikut rentak anda, atau tulis perkara yang ingin diketahui."
+    },
+    {
+      "name": "hp_chat_hint",
+      "value": "Ceritakan perasaan anda sekarang, atau tanya satu soalan…"
+    },
+    {
+      "name": "hp_chat_quick_daily",
+      "value": "Bagaimana keadaan badan saya hari ini?"
+    },
+    {
+      "name": "hp_chat_quick_sleep",
+      "value": "Kebelakangan ini tidur saya tidak lena"
+    },
+    {
+      "name": "hp_chat_quick_throat",
+      "value": "Tekak rasa tidak selesa sedikit"
+    },
+    {
+      "name": "hp_chat_quick_today",
+      "value": "Apa yang patut saya buat hari ini?"
+    },
+    {
+      "name": "hp_chat_history",
+      "value": "Sejarah konsultasi"
+    },
+    {
+      "name": "hp_chat_archive",
+      "value": "Profil"
+    },
+    {
+      "name": "hp_chat_attach",
+      "value": "Lampiran"
+    },
+    {
+      "name": "hp_chat_voice",
+      "value": "Suara"
+    },
+    {
+      "name": "hp_chat_send",
+      "value": "Hantar"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_title",
+      "value": "Suara tidak tersedia"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_msg",
+      "value": "Tiada perkhidmatan pengecaman suara pada peranti ini. Pasang atau dayakan dalam tetapan sistem, atau guna input teks."
+    },
+    {
+      "name": "hp_chat_use_text",
+      "value": "Guna teks"
+    },
+    {
+      "name": "hp_chat_voice_error",
+      "value": "Pengecaman suara gagal. Anda boleh guna input teks."
+    },
+    {
+      "name": "hp_chat_default_title",
+      "value": "Perundingan penjagaan"
+    },
+    {
+      "name": "hp_care_title",
+      "value": "Rekod kesihatan"
+    },
+    {
+      "name": "hp_care_edit",
+      "value": "Sunting rekod"
+    },
+    {
+      "name": "hp_care_name",
+      "value": "Rekod kesihatan saya"
+    },
+    {
+      "name": "hp_care_meta",
+      "value": "Diri sendiri · Umur tidak diketahui · Fizikal tidak dinilai"
+    },
+    {
+      "name": "hp_care_overview_title",
+      "value": "Gambaran Kesihatan Menyeluruh"
+    },
+    {
+      "name": "hp_care_overview_loading",
+      "value": "Sedang menjana gambaran berdasarkan rekod, pemeriksaan, dokumen dan catatan harian…"
+    },
+    {
+      "name": "hp_care_overview_voice",
+      "value": "Tafsiran Suara"
+    },
+    {
+      "name": "hp_care_overview_refresh",
+      "value": "Muat Semula Analisis"
+    },
+    {
+      "name": "hp_care_tab_archive",
+      "value": "Profil"
+    },
+    {
+      "name": "hp_care_tab_checkup",
+      "value": "Pemeriksaan kesihatan"
+    },
+    {
+      "name": "hp_care_tab_family",
+      "value": "Keluarga"
+    },
+    {
+      "name": "hp_care_tab_device",
+      "value": "Peranti"
+    },
+    {
+      "name": "hp_care_bp",
+      "value": "Tekanan darah"
+    },
+    {
+      "name": "hp_care_sleep",
+      "value": "Tidur"
+    },
+    {
+      "name": "hp_care_steps",
+      "value": "Langkah"
+    },
+    {
+      "name": "hp_care_recent_checkup",
+      "value": "Pemeriksaan kesihatan terakhir"
+    },
+    {
+      "name": "hp_care_add",
+      "value": "+ Tambah"
+    },
+    {
+      "name": "hp_care_upload_doc",
+      "value": "Muat naik dokumen kesihatan"
+    },
+    {
+      "name": "hp_care_no_checkup",
+      "value": "Tiada rekod pemeriksaan kesihatan"
+    },
+    {
+      "name": "hp_care_checkup_hint",
+      "value": "Difailkan secara automatik selepas memuat naik laporan pemeriksaan kesihatan"
+    },
+    {
+      "name": "hp_care_pending",
+      "value": "Menunggu ditambah"
+    },
+    {
+      "name": "hp_care_family",
+      "value": "Ruang keluarga"
+    },
+    {
+      "name": "hp_care_family_sub",
+      "value": "Keluarga 5 orang · 2 orang telah menyertai"
+    },
+    {
+      "name": "hp_care_manage_family",
+      "value": "Urus profil keluarga"
+    },
+    {
+      "name": "hp_care_device",
+      "value": "Gelang kesihatan"
+    },
+    {
+      "name": "hp_care_device_none",
+      "value": "Peranti tidak disambungkan · Klik untuk tambah"
+    },
+    {
+      "name": "hp_care_manage",
+      "value": "Urus"
+    },
+    {
+      "name": "hp_care_wearable_updated",
+      "value": "Data peranti boleh pakai · menunggu penyegerakan"
+    },
+    {
+      "name": "hp_care_more",
+      "value": "Ciri arkib lain"
+    },
+    {
+      "name": "hp_care_family_placeholder",
+      "value": "Keluarga saya"
+    },
+    {
+      "name": "hp_care_eyebrow",
+      "value": "MY CARE ARCHIVE"
+    },
+    {
+      "name": "hp_tk_title",
+      "value": "Tambah nilai TOKEN"
+    },
+    {
+      "name": "hp_tk_balance",
+      "value": "Baki TOKEN"
+    },
+    {
+      "name": "hp_tk_balance_line",
+      "value": "Baki semasa: {0} mata"
+    },
+    {
+      "name": "hp_tk_total_bought",
+      "value": "Jumlah dibeli {0} mata"
+    },
+    {
+      "name": "hp_tk_total_used",
+      "value": "Jumlah digunakan {0} mata"
+    },
+    {
+      "name": "hp_tk_expiring",
+      "value": "{0} mata luput pada {1}"
+    },
+    {
+      "name": "hp_tk_products",
+      "value": "Beli TOKEN"
+    },
+    {
+      "name": "hp_tk_tokens",
+      "value": "{0} mata"
+    },
+    {
+      "name": "hp_tk_valid_single",
+      "value": "{0} hari sah · ¥{1}/mata"
+    },
+    {
+      "name": "hp_tk_fold",
+      "value": "≈ {0} sembang · {1} hurai laporan · {2} analisis kesihatan"
+    },
+    {
+      "name": "hp_tk_buy",
+      "value": "Beli sekarang"
+    },
+    {
+      "name": "hp_tk_buying",
+      "value": "Membeli…"
+    },
+    {
+      "name": "hp_tk_daily_limit",
+      "value": "Had harian {0} mata"
+    },
+    {
+      "name": "hp_tk_usage",
+      "value": "Sejarah penggunaan & pembelian"
+    },
+    {
+      "name": "hp_tk_orders",
+      "value": "Sejarah pesanan"
+    },
+    {
+      "name": "hp_tk_empty",
+      "value": "Tiada rekod"
+    },
+    {
+      "name": "hp_tk_mock_note",
+      "value": "Pembayaran mock (pembangunan); tiada caj sebenar."
+    },
+    {
+      "name": "hp_tk_refund",
+      "value": "Pesanan belum dibayar boleh dibatalkan; bayaran balik berdasarkan mata yang belum digunakan; mata telah digunakan tidak boleh dikembalikan."
+    },
+    {
+      "name": "hp_tk_req_title",
+      "value": "Kuota habis"
+    },
+    {
+      "name": "hp_tk_req_body",
+      "value": "Kuota anda habis. Beli pek TOKEN untuk meneruskan. Mata hanya untuk AI chat, penghuraian laporan dan analisis kesihatan."
+    },
+    {
+      "name": "hp_tk_buy_retry",
+      "value": "Beli dan teruskan"
+    },
+    {
+      "name": "hp_tk_cancel",
+      "value": "Batal"
+    },
+    {
+      "name": "hp_tk_plan_title",
+      "value": "Pelan keahlian semasa"
+    },
+    {
+      "name": "hp_tk_plan_line",
+      "value": "Digunakan {0} / had {1}"
+    },
+    {
+      "name": "hp_tk_feature_chat",
+      "value": "Sembang kesihatan AI"
+    },
+    {
+      "name": "hp_tk_feature_analysis",
+      "value": "Analisis kesihatan"
+    },
+    {
+      "name": "hp_tk_feature_report",
+      "value": "Penghuraian laporan"
+    },
+    {
+      "name": "hp_tk_retry_hint",
+      "value": "Sudah dibeli. Cuba semula…"
+    },
+    {
+      "name": "hp_tk_ledger_purchase",
+      "value": "Pembelian TOKEN"
+    },
+    {
+      "name": "hp_tk_ledger_consume",
+      "value": "Penggunaan"
+    },
+    {
+      "name": "hp_tk_entry_link",
+      "value": "Kuota tidak cukup? Beli pek TOKEN"
+    },
+    {
+      "name": "hp_tk_bought",
+      "value": "Pembelian berjaya; baki dikemas kini"
+    },
+    {
+      "name": "m_plan_quota_title",
+      "value": "Kuota tahunan pakej ini"
+    },
+    {
+      "name": "m_plan_quota_line",
+      "value": "{0} kali/tahun"
+    },
+    {
+      "name": "hp_tk_quota_title",
+      "value": "Kuota pelan tahunan (digunakan / baki)"
+    },
+    {
+      "name": "hp_tk_feature_line",
+      "value": "{0}: digunakan {1} / baki {2}"
+    },
+    {
+      "name": "hp_tk_daily_used",
+      "value": "Digunakan hari ini {0} mata"
+    },
+    {
+      "name": "hp_tk_pack_validity",
+      "value": "Sah {0} hari · kira-kira ¥{1} setiap mata"
+    },
+    {
+      "name": "hp_benefits_title",
+      "value": "Manfaat semasa"
+    },
+    {
+      "name": "hp_benefit_days",
+      "value": "Baki hari"
+    },
+    {
+      "name": "hp_benefit_expiry",
+      "value": "Sah sehingga"
+    },
+    {
+      "name": "hp_benefit_seats",
+      "value": "Kerusi keluarga"
+    },
+    {
+      "name": "hp_benefit_quota",
+      "value": "Kuota tahunan (digunakan / baki / jumlah)"
+    },
+    {
+      "name": "hp_benefit_no_quota",
+      "value": "Lihat kuota tahunan selepas diaktifkan"
+    },
+    {
+      "name": "hp_benefit_trial",
+      "value": "Dalam percubaan"
+    },
+    {
+      "name": "hp_plan_quota_line",
+      "value": "AI chat {0}/thn · Hurai laporan {1} · Analisis kesihatan {2}"
+    },
+    {
+      "name": "hp_plan_family_bonus",
+      "value": "Keluarga +{0} AI chat setiap kerusi"
+    },
+    {
+      "name": "hp_voice_page_title",
+      "value": "Pertanyaan suara"
+    },
+    {
+      "name": "hp_voice_tap",
+      "value": "Ketik mic dan sebut soalan"
+    },
+    {
+      "name": "hp_voice_listening",
+      "value": "Mendengar…"
+    },
+    {
+      "name": "hp_voice_text",
+      "value": "Tanya melalui teks"
+    },
+    {
+      "name": "hp_voice_send",
+      "value": "Hantar"
+    },
+    {
+      "name": "hp_alert_title",
+      "value": "Amaran kesihatan"
+    },
+    {
+      "name": "hp_alert_empty",
+      "value": "Tiada amaran; stabil"
+    },
+    {
+      "name": "hp_alert_ack",
+      "value": "Faham"
+    },
+    {
+      "name": "hp_caps_title",
+      "value": "Keupayaan peranti"
+    },
+    {
+      "name": "hp_caps_conn",
+      "value": "Sambungan"
+    },
+    {
+      "name": "hp_caps_supp",
+      "value": "Disokong"
+    },
+    {
+      "name": "hp_caps_unsupp",
+      "value": "Tidak disokong"
+    },
+    {
+      "name": "hp_caps_hint",
+      "value": "Daripada peranti boleh pakai; rujukan kesihatan sahaja."
+    },
+    {
+      "name": "hp_cap_hr",
+      "value": "Kadar jantung"
+    },
+    {
+      "name": "hp_cap_spo2",
+      "value": "SpO2"
+    },
+    {
+      "name": "hp_cap_sleep_steps",
+      "value": "Tidur / langkah"
+    },
+    {
+      "name": "hp_cap_ecg",
+      "value": "ECG"
+    },
+    {
+      "name": "hp_cap_women",
+      "value": "Kesihatan wanita"
+    },
+    {
+      "name": "hp_cap_temp",
+      "value": "Suhu badan"
+    },
+    {
+      "name": "hp_elder_title",
+      "value": "Mod warga emas"
+    },
+    {
+      "name": "hp_elder_on",
+      "value": "Mod warga emas aktif"
+    },
+    {
+      "name": "hp_elder_off",
+      "value": "Mod warga emas dimatikan"
+    },
+    {
+      "name": "hp_elder_today",
+      "value": "Hari ini"
+    },
+    {
+      "name": "hp_elder_body",
+      "value": "Perlahan-lahan"
+    },
+    {
+      "name": "hp_voice_hold",
+      "value": "Tekan untuk bercakap"
+    },
+    {
+      "name": "hp_voice_release",
+      "value": "Lepas untuk tamat"
+    },
+    {
+      "name": "hp_voice_parsing",
+      "value": "Menghurai…"
+    },
+    {
+      "name": "hp_voice_archive_ok",
+      "value": "Rekod disimpan dan diarkibkan. Jangan risau."
+    },
+    {
+      "name": "hp_voice_undo",
+      "value": "Batal"
+    },
+    {
+      "name": "hp_voice_modify",
+      "value": "Ubah"
+    },
+    {
+      "name": "hp_voice_time",
+      "value": "Masa"
+    },
+    {
+      "name": "hp_voice_meal",
+      "value": "Hidangan"
+    },
+    {
+      "name": "hp_voice_items",
+      "value": "Item"
+    },
+    {
+      "name": "hp_voice_symptoms",
+      "value": "Simptom"
+    },
+    {
+      "name": "hp_voice_not_ready",
+      "value": "Perkhidmatan arahan suara belum sedia; hantar ke sembang"
+    },
+    {
+      "name": "hp_voice_mock_title",
+      "value": "Rekod demo (belum disimpan)"
+    },
+    {
+      "name": "hp_voice_mock_note",
+      "value": "Mod demo: tidak ditulis ke arkib; contoh sahaja."
+    },
+    {
+      "name": "hp_voice_undo_mock",
+      "value": "Rekod demo tidak boleh dibatalkan"
+    },
+    {
+      "name": "hp_voice_failed",
+      "value": "Pemprosesan suara gagal; cuba lagi"
+    },
+    {
+      "name": "hp_reg_submit",
+      "value": "Daftar dan masuk"
+    },
+    {
+      "name": "hp_reg_submitting",
+      "value": "Mendaftar…"
+    },
+    {
+      "name": "hp_onb_submit",
+      "value": "Selesai dan ke Laman Utama"
+    },
+    {
+      "name": "hp_onb_submitting",
+      "value": "Menyimpan…"
+    },
+    {
+      "name": "hp_consent_title",
+      "value": "Persetujuan & privasi"
+    },
+    {
+      "name": "hp_consent_status",
+      "value": "Status semasa"
+    },
+    {
+      "name": "hp_consent_version",
+      "value": "Versi persetujuan"
+    },
+    {
+      "name": "hp_consent_history",
+      "value": "Sejarah persetujuan"
+    },
+    {
+      "name": "hp_consent_history_pending",
+      "value": "Sejarah sebenar dipaparkan selepas API sedia"
+    },
+    {
+      "name": "hp_consent_active",
+      "value": "Diterima"
+    },
+    {
+      "name": "hp_consent_revoked",
+      "value": "Ditarik balik"
+    },
+    {
+      "name": "hp_consent_accept",
+      "value": "Terima"
+    },
+    {
+      "name": "hp_consent_revoke",
+      "value": "Tarik balik"
+    },
+    {
+      "name": "hp_avatar_title",
+      "value": "Avatar & potong"
+    },
+    {
+      "name": "hp_avatar_pick",
+      "value": "Pilih foto"
+    },
+    {
+      "name": "hp_avatar_empty",
+      "value": "Belum ada foto dipilih"
+    },
+    {
+      "name": "hp_avatar_rotate",
+      "value": "Putar 90°"
+    },
+    {
+      "name": "hp_avatar_zoom_in",
+      "value": "Besarkan"
+    },
+    {
+      "name": "hp_avatar_zoom_out",
+      "value": "Kecilkan"
+    },
+    {
+      "name": "hp_avatar_save",
+      "value": "Simpan"
+    },
+    {
+      "name": "hp_avatar_cancel",
+      "value": "Batal"
+    },
+    {
+      "name": "hp_avatar_pending",
+      "value": "API muat naik avatar belum sedia; simpan dimatikan"
+    },
+    {
+      "name": "hp_clinical_tools_title",
+      "value": "Alat klinikal"
+    },
+    {
+      "name": "hp_servicehub_title",
+      "value": "Semua perkhidmatan"
+    },
+    {
+      "name": "hp_escalation_title",
+      "value": "Eskalasi"
+    },
+    {
+      "name": "hp_coach_reg_title",
+      "value": "Pendaftaran jurulatih"
+    },
+    {
+      "name": "hp_pending_online",
+      "value": "Integrasi sedang berjalan; senarai kosong sehingga API sedia"
+    },
+    {
+      "name": "hp_consent_versions",
+      "value": "Versi persetujuan"
+    },
+    {
+      "name": "hp_consent_empty_history",
+      "value": "Tiada rekod"
+    },
+    {
+      "name": "hp_consent_effective",
+      "value": "Berkuat kuasa"
+    },
+    {
+      "name": "hp_consent_revoked_at",
+      "value": "Ditarik pada"
+    },
+    {
+      "name": "hp_consent_recorded_at",
+      "value": "Direkod pada"
+    },
+    {
+      "name": "hp_uc_title",
+      "value": "Ruang kerja jurulatih"
+    },
+    {
+      "name": "hp_uc_welcome",
+      "value": "Selamat kembali"
+    },
+    {
+      "name": "hp_uc_sub",
+      "value": "Jurulatih · untuk setiap keperluan"
+    },
+    {
+      "name": "hp_uc_work",
+      "value": "Kerja saya"
+    },
+    {
+      "name": "hp_uc_consult",
+      "value": "Konsultasi"
+    },
+    {
+      "name": "hp_uc_escalation",
+      "value": "Eskalasi"
+    },
+    {
+      "name": "hp_uc_profile",
+      "value": "Profil jurulatih"
+    },
+    {
+      "name": "hp_uc_logout",
+      "value": "Log keluar akaun jurulatih"
+    },
+    {
+      "name": "hp_uc_save",
+      "value": "Simpan profil"
+    },
+    {
+      "name": "hp_uc_submit",
+      "value": "Hantar untuk pengesahan"
+    },
+    {
+      "name": "hp_uc_empty",
+      "value": "Tiada data lagi"
+    },
+    {
+      "name": "hp_uu_title",
+      "value": "Perkhidmatan kesihatan"
+    },
+    {
+      "name": "hp_uu_dashboard",
+      "value": "CARE SERVICES"
+    },
+    {
+      "name": "hp_avatar_saved",
+      "value": "Avatar dikemas kini"
+    },
+    {
+      "name": "hp_avatar_failed",
+      "value": "Muat naik avatar gagal"
+    },
+    {
+      "name": "hp_avatar_note",
+      "value": "Putaran dan zum digunakan pada avatar yang disimpan"
+    },
+    {
+      "name": "hp_prof_name",
+      "value": "Nama paparan"
+    },
+    {
+      "name": "hp_prof_title",
+      "value": "Gelaran"
+    },
+    {
+      "name": "hp_prof_specialties",
+      "value": "Kepakaran (asingkan koma)"
+    },
+    {
+      "name": "hp_prof_intro",
+      "value": "Pengenalan"
+    },
+    {
+      "name": "hp_prof_price",
+      "value": "Harga (CNY)"
+    },
+    {
+      "name": "hp_prof_status",
+      "value": "Status pengesahan"
+    },
+    {
+      "name": "hp_esc_note",
+      "value": "Nota"
+    },
+    {
+      "name": "hp_esc_add_note",
+      "value": "Tambah nota"
+    },
+    {
+      "name": "hp_esc_close",
+      "value": "Tutup tiket"
+    },
+    {
+      "name": "hp_esc_level",
+      "value": "Tahap"
+    },
+    {
+      "name": "hp_esc_status",
+      "value": "Status"
+    },
+    {
+      "name": "hp_esc_empty",
+      "value": "Tiada tiket"
+    },
+    {
+      "name": "hp_prof_saved",
+      "value": "Profil disimpan"
+    },
+    {
+      "name": "hp_prof_submitted",
+      "value": "Dihantar untuk pengesahan"
+    },
+    {
+      "name": "hp_chart_1d",
+      "value": "Hari ini"
+    },
+    {
+      "name": "hp_metric_stats_title",
+      "value": "Statistik"
+    },
+    {
+      "name": "hp_metric_advice_title",
+      "value": "Wawasan & nasihat"
+    },
+    {
+      "name": "hp_metric_advice_empty",
+      "value": "Belum ada analisis mendalam"
+    },
+    {
+      "name": "pf_all",
+      "value": "Semua"
+    },
+    {
+      "name": "pf_retry",
+      "value": "Cuba semula"
+    },
+    {
+      "name": "pf_merged",
+      "value": "Menggabungkan {0} rekod serupa"
+    },
+    {
+      "name": "pf_empty_filter",
+      "value": "Tiada rekod dalam penapis ini"
+    },
+    {
+      "name": "arc_version",
+      "value": "Versi arkib {0}"
+    },
+    {
+      "name": "sc_title",
+      "value": "Kongsi kemajuan"
+    },
+    {
+      "name": "sc_entry_sub",
+      "value": "Jana kad harian/mingguan untuk dikongsi dengan keluarga"
+    },
+    {
+      "name": "sc_brand_note",
+      "value": "Lingdong Care Cloud · Penjagaan harian"
+    },
+    {
+      "name": "sc_daily",
+      "value": "Kad harian"
+    },
+    {
+      "name": "sc_weekly",
+      "value": "Kad mingguan"
+    },
+    {
+      "name": "sc_today_title",
+      "value": "Kemajuan hari ini"
+    },
+    {
+      "name": "sc_week_title",
+      "value": "Kemajuan minggu ini"
+    },
+    {
+      "name": "sc_invite",
+      "value": "Kod jemputan: {0}"
+    },
+    {
+      "name": "sc_disclaimer",
+      "value": "Untuk rujukan kesihatan harian sahaja, bukan diagnosis atau preskripsi."
+    },
+    {
+      "name": "sc_privacy_name",
+      "value": "Sembunyikan nama"
+    },
+    {
+      "name": "sc_privacy_metrics",
+      "value": "Sembunyikan metrik"
+    },
+    {
+      "name": "sc_save_action",
+      "value": "Simpan imej"
+    },
+    {
+      "name": "sc_share_action",
+      "value": "Kongsi"
+    },
+    {
+      "name": "sc_saved",
+      "value": "Imej disimpan"
+    },
+    {
+      "name": "sc_save_fail",
+      "value": "Gagal menyimpan imej"
+    },
+    {
+      "name": "sc_share_fail",
+      "value": "Gagal berkongsi"
+    },
+    {
+      "name": "care_title",
+      "value": "Penjagaan Kesihatan"
+    },
+    {
+      "name": "care_week",
+      "value": "Ringkasan Mingguan"
+    },
+    {
+      "name": "care_checkin",
+      "value": "Beritahu Selamat"
+    },
+    {
+      "name": "care_checkin_hint",
+      "value": "Sentuh sekali, keluarga akan terima mesej, tak perlu telefon."
+    },
+    {
+      "name": "care_wake",
+      "value": "Saya sudah bangun"
+    },
+    {
+      "name": "care_leave",
+      "value": "Saya keluar"
+    },
+    {
+      "name": "care_return",
+      "value": "Saya sudah balik"
+    },
+    {
+      "name": "care_safe",
+      "value": "Beritahu Selamat"
+    },
+    {
+      "name": "care_messages",
+      "value": "Mesej keluarga"
+    },
+    {
+      "name": "care_no_messages",
+      "value": "Belum ada mesej, hantar satu perkataan untuk keluarga dulu."
+    },
+    {
+      "name": "care_festivals",
+      "value": "Perayaan dan hari lahir"
+    },
+    {
+      "name": "care_none_upcoming",
+      "value": "Tiada perayaan atau hari lahir dalam 45 hari."
+    },
+    {
+      "name": "care_sos",
+      "value": "Bantuan kecemasan"
+    },
+    {
+      "name": "care_sos_hint",
+      "value": "Maklumkan keluarga dan kongsi lokasi semasa; tidak akan menghubungi 120 secara automatik."
+    },
+    {
+      "name": "care_sos_confirm",
+      "value": "Sahkan maklumkan keluarga? Keluarga akan menerima amaran kecemasan. Tidak akan menghubungi 120 secara automatik."
+    },
+    {
+      "name": "care_dialect",
+      "value": "Suara dan dialek"
+    },
+    {
+      "name": "care_dialect_hint",
+      "value": "Selepas dipilih, jawapan akan menggunakan nada yang sepadan."
+    },
+    {
+      "name": "care_privacy",
+      "value": "Privasi & Kebenaran"
+    },
+    {
+      "name": "care_privacy_hint",
+      "value": "Urus kebenaran mikrofon dan album dalam tetapan sistem."
+    },
+    {
+      "name": "care_location",
+      "value": "Lokasi semasa keluar"
+    },
+    {
+      "name": "care_on",
+      "value": "Dihidupkan"
+    },
+    {
+      "name": "care_off",
+      "value": "Ditutup"
+    },
+    {
+      "name": "care_withdraw",
+      "value": "Tarik balik"
+    },
+    {
+      "name": "care_regrant",
+      "value": "Buka semula"
+    },
+    {
+      "name": "care_burnout",
+      "value": "Penilaian keletihan penjaga"
+    },
+    {
+      "name": "care_burnout_hint",
+      "value": "6 soalan, lihat betapa penat anda (bukan diagnosis)."
+    },
+    {
+      "name": "care_submit",
+      "value": "Hantar"
+    },
+    {
+      "name": "care_referral",
+      "value": "Borang rujukan perubatan"
+    },
+    {
+      "name": "care_first_check",
+      "value": "Pemeriksaan pertama hari ini"
+    },
+    {
+      "name": "care_first_check_hint",
+      "value": "Ambil gambar depan dahulu, kemudian gambar lidah; analisis hanya untuk rujukan kesihatan harian, bukan diagnosis."
+    },
+    {
+      "name": "care_take_face",
+      "value": "Ambil gambar depan"
+    },
+    {
+      "name": "care_take_tongue",
+      "value": "Ambil gambar lidah"
+    },
+    {
+      "name": "care_submit_analysis",
+      "value": "Hantar analisis"
+    },
+    {
+      "name": "care_history",
+      "value": "Pemeriksaan pertama dalam sejarah"
+    },
+    {
+      "name": "care_saved",
+      "value": "Disimpan"
+    },
+    {
+      "name": "care_save_failed",
+      "value": "Gagal menyimpan, sila cuba lagi kemudian"
+    },
+    {
+      "name": "care_notify",
+      "value": "Maklumkan keluarga"
+    },
+    {
+      "name": "care_dialect_mandarin",
+      "value": "Mandarin"
+    },
+    {
+      "name": "care_dialect_yue",
+      "value": "Kantonis"
+    },
+    {
+      "name": "care_dialect_sichuan",
+      "value": "Sichuan"
+    },
+    {
+      "name": "care_analyzing",
+      "value": "正在分析…"
+    }
+  ]
+}

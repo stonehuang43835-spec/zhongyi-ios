@@ -1,0 +1,5584 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "灵动康养云康养档案"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "灵动康养云"
+    },
+    {
+      "name": "voice_reason",
+      "value": "用于语音输入康养问询内容。"
+    },
+    {
+      "name": "bluetooth_reason",
+      "value": "用于扫描并连接标准蓝牙健康设备，以同步健康数据。"
+    },
+    {
+      "name": "nav_home",
+      "value": "今日"
+    },
+    {
+      "name": "nav_chat",
+      "value": "问询"
+    },
+    {
+      "name": "nav_records",
+      "value": "档案"
+    },
+    {
+      "name": "nav_me",
+      "value": "我的"
+    },
+    {
+      "name": "settings_title",
+      "value": "设置"
+    },
+    {
+      "name": "language_label",
+      "value": "语言 / Language"
+    },
+    {
+      "name": "settings_account",
+      "value": "账号与设备"
+    },
+    {
+      "name": "settings_privacy",
+      "value": "隐私与安全"
+    },
+    {
+      "name": "settings_about",
+      "value": "查看关于与隐私"
+    },
+    {
+      "name": "logout",
+      "value": "退出登录"
+    },
+    {
+      "name": "health_records",
+      "value": "健康档案"
+    },
+    {
+      "name": "profile_completeness",
+      "value": "档案完整度"
+    },
+    {
+      "name": "recent_checkups",
+      "value": "最近体检"
+    },
+    {
+      "name": "family_space",
+      "value": "家庭空间"
+    },
+    {
+      "name": "devices_data",
+      "value": "设备与数据"
+    },
+    {
+      "name": "health_tools",
+      "value": "健康工具"
+    },
+    {
+      "name": "view_records",
+      "value": "查看档案"
+    },
+    {
+      "name": "coach",
+      "value": "康养师"
+    },
+    {
+      "name": "my_consultations",
+      "value": "我的咨询"
+    },
+    {
+      "name": "no_coach",
+      "value": "暂无康养师"
+    },
+    {
+      "name": "me_title",
+      "value": "我的"
+    },
+    {
+      "name": "harmony_edition",
+      "value": "灵动康养云 · 鸿蒙原生版"
+    },
+    {
+      "name": "membership_center",
+      "value": "会员中心"
+    },
+    {
+      "name": "models",
+      "value": "模型"
+    },
+    {
+      "name": "disclaimer",
+      "value": "本应用仅用于日常康养记录与问询参考，不替代专业医疗判断。"
+    },
+    {
+      "name": "opening_space",
+      "value": "正在打开康养空间…"
+    },
+    {
+      "name": "hui_396c4b7ade31",
+      "value": "灵动康养云"
+    },
+    {
+      "name": "hui_87e041809d75",
+      "value": "慢慢来，今天想聊什么？"
+    },
+    {
+      "name": "hui_8d358c910482",
+      "value": "你的康养陪伴空间。记录身体、睡眠与心情，也记录被照顾的每一天。"
+    },
+    {
+      "name": "hui_c66d12e54f57",
+      "value": "第一次来？注册新账号"
+    },
+    {
+      "name": "hui_2825e7a293c7",
+      "value": "登录即表示同意健康档案仅用于日常康养参考"
+    },
+    {
+      "name": "hui_c9f3520d54a1",
+      "value": "今天也慢慢来，先照顾自己"
+    },
+    {
+      "name": "hui_a6d080b7501f",
+      "value": "今天，想了解什么？"
+    },
+    {
+      "name": "hui_9664aaf61bc4",
+      "value": "把此刻最在意的一件事说清楚，剩下的我们一步步来。"
+    },
+    {
+      "name": "hui_cef5eb3a227f",
+      "value": "开启康养问询"
+    },
+    {
+      "name": "hui_d2a51079092f",
+      "value": "健康工具"
+    },
+    {
+      "name": "hui_eab1a5686a7f",
+      "value": "档案已完善，继续保持。"
+    },
+    {
+      "name": "hui_b571eca2de21",
+      "value": "全部 ›"
+    },
+    {
+      "name": "hui_3c219c6065a3",
+      "value": "暂无体检记录，上传报告后自动解析归档"
+    },
+    {
+      "name": "hui_e8b80b5f0998",
+      "value": "管理 ›"
+    },
+    {
+      "name": "hui_851b69dafd55",
+      "value": "标准蓝牙连接 ›"
+    },
+    {
+      "name": "hui_c3b56768ac20",
+      "value": "康养问询"
+    },
+    {
+      "name": "hui_98fd0cbd9c31",
+      "value": "模型"
+    },
+    {
+      "name": "hui_28ff5ffe95bb",
+      "value": "健康"
+    },
+    {
+      "name": "hui_c1ee9f019045",
+      "value": "成员"
+    },
+    {
+      "name": "hui_be78b2058534",
+      "value": "历史"
+    },
+    {
+      "name": "hui_2e8e70958c4a",
+      "value": "升级"
+    },
+    {
+      "name": "hui_6c14bd7f6f9e",
+      "value": "关闭"
+    },
+    {
+      "name": "hui_8adb086c297e",
+      "value": "新问询"
+    },
+    {
+      "name": "hui_659beec76707",
+      "value": "暂无历史问询"
+    },
+    {
+      "name": "hui_65fc81e16119",
+      "value": "打开"
+    },
+    {
+      "name": "hui_3755f56f2f83",
+      "value": "删除"
+    },
+    {
+      "name": "hui_df3f35d450f2",
+      "value": "健康咨询知情同意"
+    },
+    {
+      "name": "hui_7243f790257e",
+      "value": "问询会结合你的健康档案提供康养参考，不替代医生诊断。请确认你已了解并同意。"
+    },
+    {
+      "name": "hui_4edd1d00875d",
+      "value": "复制"
+    },
+    {
+      "name": "hui_2e19057052a3",
+      "value": "重新生成"
+    },
+    {
+      "name": "hui_01e687206f11",
+      "value": "联系康养师"
+    },
+    {
+      "name": "hui_0df16289bb4f",
+      "value": "正在结合健康档案整理…"
+    },
+    {
+      "name": "hui_2f752c005ec5",
+      "value": "移除"
+    },
+    {
+      "name": "hui_be8da62ea113",
+      "value": "图片"
+    },
+    {
+      "name": "hui_49deaf7da20d",
+      "value": "文件"
+    },
+    {
+      "name": "hui_1214d633a448",
+      "value": "发送"
+    },
+    {
+      "name": "hui_c33ca2dc8099",
+      "value": "人工升级"
+    },
+    {
+      "name": "hui_e70e291bad60",
+      "value": "紧急或需要康养师跟进时提交；急症请直接拨打 120。"
+    },
+    {
+      "name": "hui_38108eaa1d32",
+      "value": "刷新"
+    },
+    {
+      "name": "hui_b35a5530d746",
+      "value": "查看完整报告"
+    },
+    {
+      "name": "hui_87026265e0ff",
+      "value": "暂无体检记录"
+    },
+    {
+      "name": "hui_2ae44c6d203e",
+      "value": "完整健康档案"
+    },
+    {
+      "name": "hui_8c59a69b6752",
+      "value": "编辑档案"
+    },
+    {
+      "name": "hui_b7388a34a241",
+      "value": "体检列表"
+    },
+    {
+      "name": "hui_ddb961b9ec41",
+      "value": "健康文档"
+    },
+    {
+      "name": "hui_19e0e3f3df89",
+      "value": "历史记录"
+    },
+    {
+      "name": "hui_fbbed0446f84",
+      "value": "目标与任务"
+    },
+    {
+      "name": "hui_4f8ef92599cf",
+      "value": "时间线"
+    },
+    {
+      "name": "hui_376df657e6c7",
+      "value": "趋势"
+    },
+    {
+      "name": "hui_01f2c16cda65",
+      "value": "设备"
+    },
+    {
+      "name": "hui_d9db02d07adb",
+      "value": "更新"
+    },
+    {
+      "name": "hui_6fc6088e9255",
+      "value": "家庭成员"
+    },
+    {
+      "name": "hui_bf9511e6d5f2",
+      "value": "人物画像"
+    },
+    {
+      "name": "hui_379cb9ddb27b",
+      "value": "基本资料和体质可编辑；体检、文档与 PC 使用同一后端数据。"
+    },
+    {
+      "name": "hui_196fa681393b",
+      "value": "受邀注册"
+    },
+    {
+      "name": "hui_2cf315a79620",
+      "value": "输入邀请码，加入家人的健康档案空间。"
+    },
+    {
+      "name": "hui_acd2ba9ba8c6",
+      "value": "邀请码有效"
+    },
+    {
+      "name": "hui_68b5096eb02d",
+      "value": "注册并加入"
+    },
+    {
+      "name": "hui_354c82629e59",
+      "value": "注册新账号"
+    },
+    {
+      "name": "hui_141d8c4dfcfe",
+      "value": "我已阅读并同意"
+    },
+    {
+      "name": "hui_2ffef09c5ce1",
+      "value": "《用户协议与隐私政策》"
+    },
+    {
+      "name": "hui_60430a48e8c8",
+      "value": "注册后进入首次引导，完善档案"
+    },
+    {
+      "name": "hui_e79d2b9aabc7",
+      "value": "先完善你的康养档案"
+    },
+    {
+      "name": "hui_687b5b9eda52",
+      "value": "这些信息会作为问询和档案的基础，可随后在档案里继续补充。"
+    },
+    {
+      "name": "hui_77cf867de771",
+      "value": "暂无历史记录"
+    },
+    {
+      "name": "hui_28a5a04e3393",
+      "value": "体检记录"
+    },
+    {
+      "name": "hui_2cd9e6ce817d",
+      "value": "新增"
+    },
+    {
+      "name": "hui_a977650db1ae",
+      "value": "上传"
+    },
+    {
+      "name": "hui_913e27627526",
+      "value": "暂无健康文档"
+    },
+    {
+      "name": "hui_3ef22197ed7c",
+      "value": "以下每行一项，保存时追加到档案："
+    },
+    {
+      "name": "hui_b1b430342c2b",
+      "value": "生活方式"
+    },
+    {
+      "name": "hui_83b4580159f0",
+      "value": "体检详情"
+    },
+    {
+      "name": "hui_6b2add2649dd",
+      "value": "报告详情"
+    },
+    {
+      "name": "hui_af57b02c34e8",
+      "value": "解析"
+    },
+    {
+      "name": "hui_ea1e9e81fcb8",
+      "value": "按画像生成"
+    },
+    {
+      "name": "hui_dd6083e39e2c",
+      "value": "周报"
+    },
+    {
+      "name": "hui_5adb4f79d1c8",
+      "value": "本周周报"
+    },
+    {
+      "name": "hui_5444202bfd22",
+      "value": "添加目标"
+    },
+    {
+      "name": "hui_88aadc3fdd27",
+      "value": "保存进度"
+    },
+    {
+      "name": "hui_3b6ea0c5b129",
+      "value": "健康目标"
+    },
+    {
+      "name": "hui_8476f0e11ec2",
+      "value": "暂无目标"
+    },
+    {
+      "name": "hui_57043c0a0eb5",
+      "value": "记录进度"
+    },
+    {
+      "name": "hui_2de2818c5b9f",
+      "value": "添加任务"
+    },
+    {
+      "name": "hui_3172b317f9fc",
+      "value": "任务"
+    },
+    {
+      "name": "hui_15652e6de74c",
+      "value": "暂无任务"
+    },
+    {
+      "name": "hui_33246f6a5e5b",
+      "value": "完成"
+    },
+    {
+      "name": "hui_31a98593f16d",
+      "value": "跳过"
+    },
+    {
+      "name": "hui_4d0b4688c787",
+      "value": "取消"
+    },
+    {
+      "name": "hui_97dad377a986",
+      "value": "健康时间线"
+    },
+    {
+      "name": "hui_4562024ddec7",
+      "value": "应用"
+    },
+    {
+      "name": "hui_1fac91cd5440",
+      "value": "暂无时间线事件"
+    },
+    {
+      "name": "hui_56686fff04d6",
+      "value": "体检趋势"
+    },
+    {
+      "name": "hui_c26b7c3462c0",
+      "value": "标准蓝牙扫描"
+    },
+    {
+      "name": "hui_f000094b4fcd",
+      "value": "点击设备可连接；连接后自动读取标准健康特征。"
+    },
+    {
+      "name": "hui_ec3c7af0ccf1",
+      "value": "暂无已登记设备"
+    },
+    {
+      "name": "hui_e44d78b62909",
+      "value": "可扫描并尝试连接标准 BLE 健康设备；连接成功后订阅标准健康特征。"
+    },
+    {
+      "name": "hui_a821c2342f2f",
+      "value": "心理量表"
+    },
+    {
+      "name": "hui_b4b7603f32a3",
+      "value": "请选择最近两周内，以下问题困扰你的频率。"
+    },
+    {
+      "name": "hui_e8365dd4f051",
+      "value": "结构化问询"
+    },
+    {
+      "name": "hui_6cc83276d3f6",
+      "value": "分析症状"
+    },
+    {
+      "name": "hui_90f9f722b9ca",
+      "value": "舌象分析"
+    },
+    {
+      "name": "hui_83a7d9ceab95",
+      "value": "结构化咨询记录（SOAP）"
+    },
+    {
+      "name": "hui_e70f7a88d16c",
+      "value": "心理量表（PHQ-9 / GAD-7）"
+    },
+    {
+      "name": "hui_595532224e21",
+      "value": "用药安全"
+    },
+    {
+      "name": "hui_ed58a95ba831",
+      "value": "检查用药"
+    },
+    {
+      "name": "hui_81ffc26ce4c1",
+      "value": "预防保健"
+    },
+    {
+      "name": "hui_953229c1f70b",
+      "value": "获取预防建议"
+    },
+    {
+      "name": "hui_183414408d44",
+      "value": "模型管理"
+    },
+    {
+      "name": "hui_d5474e1393f7",
+      "value": "可配置 API Key、服务地址，验证连通性，并添加自定义模型/供应商；留空使用系统默认模型。"
+    },
+    {
+      "name": "hui_7f06ec27ae46",
+      "value": "当前选择"
+    },
+    {
+      "name": "hui_96861813fa96",
+      "value": "新增供应商"
+    },
+    {
+      "name": "hui_a6cc75c182f1",
+      "value": "新增自定义供应商"
+    },
+    {
+      "name": "hui_5d5815647c76",
+      "value": "收起"
+    },
+    {
+      "name": "hui_a5ddc0524d43",
+      "value": "添加自定义模型"
+    },
+    {
+      "name": "hui_d7d7ce790b9a",
+      "value": "配置"
+    },
+    {
+      "name": "hui_a7f814c0a40d",
+      "value": "编辑"
+    },
+    {
+      "name": "hui_f24ddc2bef8f",
+      "value": "已选"
+    },
+    {
+      "name": "hui_70b208202ce5",
+      "value": "选择"
+    },
+    {
+      "name": "hui_eecf139e11d5",
+      "value": "自定义供应商"
+    },
+    {
+      "name": "hui_f9301cbf146e",
+      "value": "API Key 由后端加密保存；验证与自定义模型均走 PC 相同接口。"
+    },
+    {
+      "name": "hui_1ded56371d1a",
+      "value": "关于"
+    },
+    {
+      "name": "hui_b9ab95b1a7be",
+      "value": "HarmonyOS 原生版 1.0.0"
+    },
+    {
+      "name": "hui_4e970631b4a1",
+      "value": "医学基础上的康养护理记录与问询工具，不提供诊断、处方或治疗。"
+    },
+    {
+      "name": "hui_4ca624a6d275",
+      "value": "隐私说明"
+    },
+    {
+      "name": "hui_a682ed7a7195",
+      "value": "1. 健康档案仅用于你的康养记录、问询上下文与报告解析。"
+    },
+    {
+      "name": "hui_f47e01715d79",
+      "value": "2. 数据保存在你的账号下，不向无关第三方出售。"
+    },
+    {
+      "name": "hui_d0b0950e9f9c",
+      "value": "3. 上传的报告仅用于解析和归档，可随时在档案中管理。"
+    },
+    {
+      "name": "hui_89e2190d802d",
+      "value": "4. 问询内容会结合档案生成参考建议，不替代医生判断。"
+    },
+    {
+      "name": "hui_e82379264531",
+      "value": "5. 如需注销或删除数据，请通过应用内反馈联系管理员。"
+    },
+    {
+      "name": "hui_e961612a3539",
+      "value": "6. 问询由 AI 生成，可能存在错误；不构成诊断、处方或治疗建议。"
+    },
+    {
+      "name": "hui_1025a260cb9b",
+      "value": "7. 舌象/图片仅用于本次分析与档案记录，不会用于训练第三方模型。"
+    },
+    {
+      "name": "hui_826abe03b659",
+      "value": "8. 急症或心理危机请立即拨打 120 / 12356，不要仅依赖在线回复。"
+    },
+    {
+      "name": "hui_86e118291ed4",
+      "value": "服务地址"
+    },
+    {
+      "name": "hui_6954c60cb8f5",
+      "value": "咨询详情"
+    },
+    {
+      "name": "hui_188896795f1d",
+      "value": "导出"
+    },
+    {
+      "name": "hui_7c107cebfcc3",
+      "value": "Markdown 导出"
+    },
+    {
+      "name": "hui_74b9e25cb5ac",
+      "value": "舌象公开数据集"
+    },
+    {
+      "name": "hui_aef6cb305a57",
+      "value": "模型基线评测"
+    },
+    {
+      "name": "hui_019cb5b8b5b4",
+      "value": "样本预览"
+    },
+    {
+      "name": "hui_b41561d80765",
+      "value": "上一页"
+    },
+    {
+      "name": "hui_67a246a344ae",
+      "value": "下一页"
+    },
+    {
+      "name": "hui_4d7707edde19",
+      "value": "咨询记录"
+    },
+    {
+      "name": "hui_6e029eb2f7ab",
+      "value": "历史咨询记录"
+    },
+    {
+      "name": "hui_b12ffe6600fe",
+      "value": "查看详情 / 导出 ›"
+    },
+    {
+      "name": "hui_ad2a7710a6ff",
+      "value": "康养师详情"
+    },
+    {
+      "name": "hui_da76744b0d4a",
+      "value": "发起咨询"
+    },
+    {
+      "name": "hui_3507dd0bd43a",
+      "value": "我的康养咨询"
+    },
+    {
+      "name": "hui_53a7f806c951",
+      "value": "暂无咨询记录"
+    },
+    {
+      "name": "hui_f9f59759615c",
+      "value": "舌象分析仅用于康养参考，不替代医生诊断。"
+    },
+    {
+      "name": "hui_432b3447b1fb",
+      "value": "待确认更新"
+    },
+    {
+      "name": "hui_7db287d173d4",
+      "value": "暂无待确认更新"
+    },
+    {
+      "name": "hui_d84129b8beb2",
+      "value": "忽略"
+    },
+    {
+      "name": "hui_f05cd1f881c7",
+      "value": "重建"
+    },
+    {
+      "name": "hui_ec38b8e8b562",
+      "value": "画像摘要"
+    },
+    {
+      "name": "hui_6327f51285d1",
+      "value": "健康素养"
+    },
+    {
+      "name": "hui_fadf24dbc5a9",
+      "value": "保存"
+    },
+    {
+      "name": "hui_b728dae549d7",
+      "value": "暂无人物画像，可点击重建生成。"
+    },
+    {
+      "name": "hui_9146d466ac8c",
+      "value": "生成人物画像"
+    },
+    {
+      "name": "hui_ea277bcf2114",
+      "value": "风险标签"
+    },
+    {
+      "name": "hui_c2b13591678b",
+      "value": "近期关注"
+    },
+    {
+      "name": "hui_90b874836baf",
+      "value": "画像目标"
+    },
+    {
+      "name": "hui_dde5b0f72f75",
+      "value": "编辑画像"
+    },
+    {
+      "name": "hui_9a92fb3f8583",
+      "value": "家庭档案"
+    },
+    {
+      "name": "hui_3d96750f4657",
+      "value": "邀请"
+    },
+    {
+      "name": "hui_0cda8d1c7182",
+      "value": "新建"
+    },
+    {
+      "name": "hui_e605800c96c1",
+      "value": "家庭邀请码"
+    },
+    {
+      "name": "hui_cbdbc9e57bb5",
+      "value": "家人登录后在「我的-家庭档案」输入邀请码即可加入"
+    },
+    {
+      "name": "hui_bd09d526e374",
+      "value": "添加成员"
+    },
+    {
+      "name": "hui_3968f1b3aa89",
+      "value": "删除家庭"
+    },
+    {
+      "name": "hui_ea5fba905162",
+      "value": "保存成员"
+    },
+    {
+      "name": "hui_25e74dceac64",
+      "value": "当前"
+    },
+    {
+      "name": "hui_e14cce449318",
+      "value": "切换到此成员"
+    },
+    {
+      "name": "hui_d5ec81af291b",
+      "value": "健康数据仅用于你的档案、问询上下文与报告解析；不上传无关第三方。"
+    },
+    {
+      "name": "hui_2edefd2d6b77",
+      "value": "蓝牙权限仅在你点击扫描/连接设备时使用；可随时在系统设置关闭。"
+    },
+    {
+      "name": "hui_60f5c19aea2b",
+      "value": "急症/心理危机请拨打 120 或 12356。"
+    },
+    {
+      "name": "hui_fd99384600ee",
+      "value": "撤回知情同意"
+    },
+    {
+      "name": "hui_2efda4632a73",
+      "value": "会员中心"
+    },
+    {
+      "name": "hui_adee6d0d59e3",
+      "value": "家庭套餐人数"
+    },
+    {
+      "name": "hui_4912771a4216",
+      "value": "人"
+    },
+    {
+      "name": "hui_46e3dbac42ff",
+      "value": "开发期支付为模拟支付，不会真实扣款；家庭套餐按人数计费。"
+    },
+    {
+      "name": "hmsg_d2e621643d22",
+      "value": "语言已保存 / Language saved"
+    },
+    {
+      "name": "hmsg_0c8a5dcdd48b",
+      "value": "已撤回知情同意"
+    },
+    {
+      "name": "hmsg_c29032031db5",
+      "value": "已同意健康咨询知情同意"
+    },
+    {
+      "name": "hmsg_9ab47e3824cc",
+      "value": "目标已归档"
+    },
+    {
+      "name": "hmsg_462dc8bcfe23",
+      "value": "档案更新已应用"
+    },
+    {
+      "name": "hmsg_c44f306a10b2",
+      "value": "会员已开通"
+    },
+    {
+      "name": "hmsg_14bd8135122a",
+      "value": "目标进度已更新"
+    },
+    {
+      "name": "hmsg_adbd70ad912a",
+      "value": "咨询已提交，等待康养师回复"
+    },
+    {
+      "name": "hmsg_85752ec40caa",
+      "value": "已触发解析"
+    },
+    {
+      "name": "hmsg_299eaf8e797e",
+      "value": "家庭名称不能为空"
+    },
+    {
+      "name": "hmsg_58e5ee1c84d7",
+      "value": "家庭信息已更新"
+    },
+    {
+      "name": "hmsg_072c94a0318a",
+      "value": "请填写家庭名称"
+    },
+    {
+      "name": "hmsg_b08423d86650",
+      "value": "家庭已创建"
+    },
+    {
+      "name": "hmsg_65e9636d7b79",
+      "value": "请先选择家庭"
+    },
+    {
+      "name": "hmsg_ea19f8eecc88",
+      "value": "请填写成员姓名"
+    },
+    {
+      "name": "hmsg_63a87380d452",
+      "value": "家庭成员已添加"
+    },
+    {
+      "name": "hmsg_8db82a330b77",
+      "value": "邀请码已生成"
+    },
+    {
+      "name": "hmsg_b03c4a661ec9",
+      "value": "家庭已删除"
+    },
+    {
+      "name": "hmsg_94edf469ed65",
+      "value": "请填写体检摘要或至少一项指标"
+    },
+    {
+      "name": "hmsg_03007f529597",
+      "value": "体检记录已新增"
+    },
+    {
+      "name": "hmsg_d41e8d2e5bd6",
+      "value": "报告已上传，后端自动解析中"
+    },
+    {
+      "name": "hmsg_2a96e01672c0",
+      "value": "已触发解析，请稍后刷新"
+    },
+    {
+      "name": "hmsg_f60c1c741c30",
+      "value": "档案已保存"
+    },
+    {
+      "name": "hmsg_5b71afbd9259",
+      "value": "Markdown 已生成，可复制"
+    },
+    {
+      "name": "hmsg_f40a93705786",
+      "value": "请允许麦克风权限后使用语音输入"
+    },
+    {
+      "name": "hmsg_e381a5763d5f",
+      "value": "已复制"
+    },
+    {
+      "name": "hmsg_376b5a4ac3b9",
+      "value": "依从性需为 0-100"
+    },
+    {
+      "name": "hmsg_78afcd9f3f0f",
+      "value": "画像摘要不能为空"
+    },
+    {
+      "name": "hmsg_c61f90f657bf",
+      "value": "人物画像已保存"
+    },
+    {
+      "name": "hmsg_2c7a2823ac26",
+      "value": "请填写供应商和模型 ID"
+    },
+    {
+      "name": "hmsg_488b763fbf1e",
+      "value": "模型已更新"
+    },
+    {
+      "name": "hmsg_b0f838c3dee9",
+      "value": "自定义模型已添加"
+    },
+    {
+      "name": "hmsg_3e50704d1db0",
+      "value": "供应商已删除"
+    },
+    {
+      "name": "hmsg_b16386c8a910",
+      "value": "模型已删除"
+    },
+    {
+      "name": "hmsg_ad1e48b46c6e",
+      "value": "请填写供应商名称和服务地址"
+    },
+    {
+      "name": "hmsg_6bb2f5e96403",
+      "value": "自定义供应商已添加"
+    },
+    {
+      "name": "hmsg_cc3c9b7eab3f",
+      "value": "已选择模型"
+    },
+    {
+      "name": "hmsg_ff99ad181cf7",
+      "value": "请填写需要人工协助的原因"
+    },
+    {
+      "name": "hmsg_a76a174a6d77",
+      "value": "已提交人工升级，康养师会尽快处理"
+    },
+    {
+      "name": "hmsg_a80f75eb65e9",
+      "value": "请输入邀请码"
+    },
+    {
+      "name": "hmsg_5a9cc5e89148",
+      "value": "手机号"
+    },
+    {
+      "name": "hmsg_c839a8ff1788",
+      "value": "密码"
+    },
+    {
+      "name": "hmsg_cb5cf8f77464",
+      "value": "搜索问询历史"
+    },
+    {
+      "name": "hmsg_b8cfb5e3f909",
+      "value": "说说此刻的感受，或想问的一件事…"
+    },
+    {
+      "name": "hmsg_a7104a7239dc",
+      "value": "需要协助的原因"
+    },
+    {
+      "name": "hmsg_0e9ddc7863da",
+      "value": "联系方式（选填）"
+    },
+    {
+      "name": "hmsg_271a3d8ecdf7",
+      "value": "例如 ABC12345"
+    },
+    {
+      "name": "hmsg_cb9f5ebac6da",
+      "value": "用户名（至少 2 位）"
+    },
+    {
+      "name": "hmsg_699ec2aa3910",
+      "value": "密码（至少 6 位）"
+    },
+    {
+      "name": "hmsg_be4c2616b177",
+      "value": "姓名"
+    },
+    {
+      "name": "hmsg_ded1020a7cac",
+      "value": "性别（男/女）"
+    },
+    {
+      "name": "hmsg_13831fe825ea",
+      "value": "出生日期 YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_338681292ca1",
+      "value": "身高 cm"
+    },
+    {
+      "name": "hmsg_1b1ba27447b3",
+      "value": "体重 kg"
+    },
+    {
+      "name": "hmsg_d665968de1c9",
+      "value": "常住城市"
+    },
+    {
+      "name": "hmsg_49933f51d427",
+      "value": "体检日期 YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_36948e4dea0b",
+      "value": "体检机构"
+    },
+    {
+      "name": "hmsg_6c7015a7397e",
+      "value": "体检摘要"
+    },
+    {
+      "name": "hmsg_5dc84200e9b1",
+      "value": "指标名"
+    },
+    {
+      "name": "hmsg_321b9558401a",
+      "value": "值"
+    },
+    {
+      "name": "hmsg_8ec8c8c712be",
+      "value": "单位"
+    },
+    {
+      "name": "hmsg_79bc23adfdc9",
+      "value": "常住地"
+    },
+    {
+      "name": "hmsg_cfd2d7c195e3",
+      "value": "职业"
+    },
+    {
+      "name": "hmsg_001b59dcefb9",
+      "value": "婚姻状况"
+    },
+    {
+      "name": "hmsg_480ab1cb3b07",
+      "value": "紧急联系人"
+    },
+    {
+      "name": "hmsg_26c2bc3e354d",
+      "value": "紧急联系电话"
+    },
+    {
+      "name": "hmsg_bc35c750a1ed",
+      "value": "康养体质（如 阳虚质）"
+    },
+    {
+      "name": "hmsg_3c7c00796233",
+      "value": "过敏史（每行一项）"
+    },
+    {
+      "name": "hmsg_68b7a08d5742",
+      "value": "用药情况（每行一项）"
+    },
+    {
+      "name": "hmsg_47f6b0142d62",
+      "value": "既往史（每行一项）"
+    },
+    {
+      "name": "hmsg_e13f9142a68f",
+      "value": "家族史（每行一项）"
+    },
+    {
+      "name": "hmsg_10504f06c5ee",
+      "value": "手术史（每行一项）"
+    },
+    {
+      "name": "hmsg_060e62993f10",
+      "value": "疫苗接种（每行一项）"
+    },
+    {
+      "name": "hmsg_8a912812a24d",
+      "value": "补充剂（每行一项）"
+    },
+    {
+      "name": "hmsg_9aee95f4c594",
+      "value": "睡眠：如 23:00-7:00，约 7 小时"
+    },
+    {
+      "name": "hmsg_4b2a7fdf0617",
+      "value": "饮食：如清淡、少油少盐"
+    },
+    {
+      "name": "hmsg_205ea4deae78",
+      "value": "运动：如每周 3 次快走"
+    },
+    {
+      "name": "hmsg_9e14acbd7b68",
+      "value": "吸烟：不吸/每日 5 支"
+    },
+    {
+      "name": "hmsg_068f644c531e",
+      "value": "饮酒：不饮/偶尔"
+    },
+    {
+      "name": "hmsg_16d7447b755a",
+      "value": "情志：如工作压力较大"
+    },
+    {
+      "name": "hmsg_db6ddb242302",
+      "value": "档案备注"
+    },
+    {
+      "name": "hmsg_188505f544b3",
+      "value": "标签（逗号/顿号分隔），如高血压、素食"
+    },
+    {
+      "name": "hmsg_86ed31cae6db",
+      "value": "新目标标题"
+    },
+    {
+      "name": "hmsg_ba60a36336b6",
+      "value": "目标值"
+    },
+    {
+      "name": "hmsg_8b0db6787147",
+      "value": "当前值"
+    },
+    {
+      "name": "hmsg_0b6b8694b87d",
+      "value": "新任务标题"
+    },
+    {
+      "name": "hmsg_7a1377b1bb31",
+      "value": "描述当前症状或困扰…"
+    },
+    {
+      "name": "hmsg_5cd55b45d25f",
+      "value": "药品名，用逗号分隔"
+    },
+    {
+      "name": "hmsg_28c02ea68433",
+      "value": "年龄"
+    },
+    {
+      "name": "hmsg_fe8aa4ef93bd",
+      "value": "性别"
+    },
+    {
+      "name": "hmsg_bfe3206090f1",
+      "value": "供应商标识（英文，如 my-gateway）"
+    },
+    {
+      "name": "hmsg_75ae6a8a7dd1",
+      "value": "显示名称"
+    },
+    {
+      "name": "hmsg_6c14e3750d21",
+      "value": "服务地址 Base URL"
+    },
+    {
+      "name": "hmsg_3bf58a94057f",
+      "value": "Base URL（可选）"
+    },
+    {
+      "name": "hmsg_0bcc310d05f0",
+      "value": "模型 ID（与控制台一致）"
+    },
+    {
+      "name": "hmsg_8e759b9280c5",
+      "value": "显示名称（可选）"
+    },
+    {
+      "name": "hmsg_bbeec9b14698",
+      "value": "主诉（必填）"
+    },
+    {
+      "name": "hmsg_4263dbc90c5e",
+      "value": "现病史"
+    },
+    {
+      "name": "hmsg_2b2923ac6680",
+      "value": "既往史"
+    },
+    {
+      "name": "hmsg_35fef159378f",
+      "value": "家族史"
+    },
+    {
+      "name": "hmsg_e5b9866ff71d",
+      "value": "描述想咨询的问题…"
+    },
+    {
+      "name": "hmsg_bfa073ae7d4c",
+      "value": "补充说明…"
+    },
+    {
+      "name": "hmsg_2db39cf01d82",
+      "value": "依从性 0-100"
+    },
+    {
+      "name": "hmsg_4bce75232e6c",
+      "value": "健康目标（每行一项）"
+    },
+    {
+      "name": "hmsg_1017bc3c8069",
+      "value": "风险标签（逗号分隔）"
+    },
+    {
+      "name": "hmsg_adca3e6fd27b",
+      "value": "家庭名称，如：我的家庭"
+    },
+    {
+      "name": "hmsg_dde95eb32fff",
+      "value": "备注（可选）"
+    },
+    {
+      "name": "hmsg_3ce41dfa2231",
+      "value": "家庭名称"
+    },
+    {
+      "name": "hmsg_e0361480e3a5",
+      "value": "备注"
+    },
+    {
+      "name": "hmsg_7dcc5ec1ee0c",
+      "value": "成员姓名/昵称"
+    },
+    {
+      "name": "location_reason",
+      "value": "用于扫描并连接附近蓝牙健康设备，以同步健康数据。"
+    },
+    {
+      "name": "location_background_reason",
+      "value": "用于在后台按设定间隔获取老人位置，在外出或离开安全区域时通知家人。"
+    },
+    {
+      "name": "ring_title",
+      "value": "戒指连接"
+    },
+    {
+      "name": "ring_scan",
+      "value": "扫描戒指"
+    },
+    {
+      "name": "ring_scanning",
+      "value": "正在扫描…"
+    },
+    {
+      "name": "ring_disconnect",
+      "value": "断开"
+    },
+    {
+      "name": "ring_no_device",
+      "value": "未发现设备"
+    },
+    {
+      "name": "ring_tap_scan",
+      "value": "点击开始扫描戒指"
+    },
+    {
+      "name": "ring_failed",
+      "value": "连接失败，请确认戒指已唤醒并在附近"
+    },
+    {
+      "name": "ring_connected",
+      "value": "已连接"
+    },
+    {
+      "name": "ring_scanning_status",
+      "value": "正在扫描戒指…"
+    },
+    {
+      "name": "ring_no_found",
+      "value": "没有发现可连接的戒指"
+    },
+    {
+      "name": "ring_select",
+      "value": "请选择设备"
+    },
+    {
+      "name": "ring_hint",
+      "value": "注意：需要 IZ18 为 Veepoo 兼容设备（广播 0xF8F8）并完成厂商授权。"
+    },
+    {
+      "name": "ring_unnamed",
+      "value": "未命名"
+    },
+    {
+      "name": "ring_disconnected",
+      "value": "已断开"
+    },
+    {
+      "name": "ring_connecting",
+      "value": "正在连接"
+    },
+    {
+      "name": "h2_health_data",
+      "value": "健康数据"
+    },
+    {
+      "name": "h2_wait_ring_sync",
+      "value": "等待戒指同步"
+    },
+    {
+      "name": "h2_health_status_link",
+      "value": "健康状态 ›"
+    },
+    {
+      "name": "h2_reading_wearable",
+      "value": "正在读取可穿戴数据…"
+    },
+    {
+      "name": "h2_abnormal",
+      "value": "异常"
+    },
+    {
+      "name": "h2_more_metrics",
+      "value": "更多健康指标数据"
+    },
+    {
+      "name": "h2_collapse",
+      "value": "收起"
+    },
+    {
+      "name": "h2_more",
+      "value": "更多"
+    },
+    {
+      "name": "h2_sync_now",
+      "value": "立即同步"
+    },
+    {
+      "name": "h2_syncing",
+      "value": "同步中"
+    },
+    {
+      "name": "h2_go_connect",
+      "value": "去连接 ›"
+    },
+    {
+      "name": "h2_comprehensive_score",
+      "value": "综合健康分"
+    },
+    {
+      "name": "h2_calculating",
+      "value": "正在计算…"
+    },
+    {
+      "name": "h2_focus_risks",
+      "value": "需要重点关注"
+    },
+    {
+      "name": "h2_no_abnormal",
+      "value": "暂无异常指标，继续保持日常记录。"
+    },
+    {
+      "name": "h2_dimensions",
+      "value": "维度评分"
+    },
+    {
+      "name": "h2_no_dimensions",
+      "value": "暂无维度数据"
+    },
+    {
+      "name": "h2_ai_analysis",
+      "value": "AI 深度解析"
+    },
+    {
+      "name": "h2_weaknesses",
+      "value": "档案短板与补全"
+    },
+    {
+      "name": "h2_weakness_none",
+      "value": "档案较完整，暂无短板提示。"
+    },
+    {
+      "name": "h2_priority_suggestions",
+      "value": "建议优先做"
+    },
+    {
+      "name": "h2_brief_button",
+      "value": "精简读要（结论 / 依据 / 行动）"
+    },
+    {
+      "name": "h2_metrics_overview",
+      "value": "指标速览"
+    },
+    {
+      "name": "h2_brief_title",
+      "value": "精简读要"
+    },
+    {
+      "name": "h2_brief_subtitle",
+      "value": "三句话看完：结论、依据、下一步行动。"
+    },
+    {
+      "name": "h2_conclusion",
+      "value": "结论"
+    },
+    {
+      "name": "h2_basis",
+      "value": "依据"
+    },
+    {
+      "name": "h2_action",
+      "value": "行动"
+    },
+    {
+      "name": "h2_got_it",
+      "value": "知道了"
+    },
+    {
+      "name": "h2_close",
+      "value": "关闭"
+    },
+    {
+      "name": "h2_ecg_title",
+      "value": "心电图测量"
+    },
+    {
+      "name": "h2_ecg_connected",
+      "value": "戒指已连接，可开始单导联节律测量"
+    },
+    {
+      "name": "h2_ecg_not_connected",
+      "value": "戒指未连接：请先连接 IZ18 再测量"
+    },
+    {
+      "name": "h2_start_measure",
+      "value": "开始测量"
+    },
+    {
+      "name": "h2_measuring",
+      "value": "测量中…"
+    },
+    {
+      "name": "h2_stop",
+      "value": "停止"
+    },
+    {
+      "name": "h2_live_waveform",
+      "value": "实时波形"
+    },
+    {
+      "name": "h2_result",
+      "value": "本次结果"
+    },
+    {
+      "name": "h2_ai_interpret",
+      "value": "AI 专用解读"
+    },
+    {
+      "name": "h2_ai_working",
+      "value": "AI 解读中…"
+    },
+    {
+      "name": "h2_archive",
+      "value": "归档到时间线"
+    },
+    {
+      "name": "h2_ai_interpretation",
+      "value": "AI 解读"
+    },
+    {
+      "name": "h2_metric_detail",
+      "value": "指标详情"
+    },
+    {
+      "name": "h2_ai_followup",
+      "value": "AI 追问这个指标"
+    },
+    {
+      "name": "h2_women_title",
+      "value": "生理期"
+    },
+    {
+      "name": "h2_refresh",
+      "value": "重新读取"
+    },
+    {
+      "name": "h2_women_ai",
+      "value": "去问康养 AI：生理期日常调理"
+    },
+    {
+      "name": "h2_sync_card_title",
+      "value": "同步数据到健康档案"
+    },
+    {
+      "name": "h2_connected",
+      "value": "已连接"
+    },
+    {
+      "name": "h2_disconnected",
+      "value": "未连接"
+    },
+    {
+      "name": "h2_bp_title",
+      "value": "静息测一次血压"
+    },
+    {
+      "name": "h2_temp_title",
+      "value": "测一次体温"
+    },
+    {
+      "name": "h2_monitor_entry",
+      "value": "异常提醒与后台监测"
+    },
+    {
+      "name": "h2_notifications",
+      "value": "异常通知"
+    },
+    {
+      "name": "h2_enable_notify",
+      "value": "开启通知权限"
+    },
+    {
+      "name": "h2_recheck_notify",
+      "value": "重新检查通知权限"
+    },
+    {
+      "name": "h2_check_once",
+      "value": "立即检查一次异常并通知"
+    },
+    {
+      "name": "h2_bg_monitor",
+      "value": "后台监测"
+    },
+    {
+      "name": "h2_start_bg",
+      "value": "开启后台监测"
+    },
+    {
+      "name": "h2_stop_bg",
+      "value": "关闭后台监测"
+    },
+    {
+      "name": "h2_sync_ring_title",
+      "value": "同步数据到健康档案"
+    },
+    {
+      "name": "h2_voice_hint",
+      "value": "语音入口：说「健康状态」「精简读要」「更多指标」「测心电图」「测血压」可直接跳转。"
+    },
+    {
+      "name": "h2_monitor_settings_btn",
+      "value": "异常提醒与后台监测设置"
+    },
+    {
+      "name": "h2_bp_note",
+      "value": "实测值写入健康档案；设备 origin 血压为周期估算，仅作趋势参考，临床测量优先。"
+    },
+    {
+      "name": "h2_temp_note",
+      "value": "IZ18 能力位不支持体温时会明确提示，不会伪造数值；设备支持时写入健康档案。"
+    },
+    {
+      "name": "h2_metrics_caveat",
+      "value": "光电估算；血压/血氧/HRV 仅作趋势参考，临床测量优先。"
+    },
+    {
+      "name": "h2_health_status_title",
+      "value": "健康状态"
+    },
+    {
+      "name": "h2_ai_analyzing",
+      "value": "AI 正在综合档案、体检与可穿戴数据…"
+    },
+    {
+      "name": "h2_health_disclaimer",
+      "value": "本页由档案、体检记录与可穿戴数据自动分析生成，仅用于日常康养参考，不构成医疗诊断，不替代医生判断。"
+    },
+    {
+      "name": "h2_brief_note",
+      "value": "本读要由 AI 基于已记录档案与指标生成，仅作康养参考，不构成医疗诊断。"
+    },
+    {
+      "name": "h2_ecg_disclaimer",
+      "value": "说明：心电测量需戒指支持 ECG 能力；测量结果与 AI 解读仅作康养参考，不构成医疗诊断。如出现胸痛、晕厥、持续心悸，请立即就医。"
+    },
+    {
+      "name": "h2_metric_source_note",
+      "value": "数据来自可穿戴设备后端记录（近 30 天）；光电估算仅作趋势参考，临床测量优先。"
+    },
+    {
+      "name": "h2_women_note",
+      "value": "说明：鸿蒙版当前只读取设备侧周期设置（经期长度/间隔/上次经期）；写入周期与预测需要设备端能力与厂商授权，暂未开放，避免误写设备数据。"
+    },
+    {
+      "name": "h2_monitor_alert_rules",
+      "value": "阈值与 Android 端一致：心率 <50 或 >110 bpm、血氧 ≤93%、体温 ≥37.3 或 <36 ℃、睡眠 <5 h、HRV <15 ms、血压 ≥140/90 或 <90/60、压力 >80。命中时本地发通知提醒。"
+    },
+    {
+      "name": "h2_monitor_bg_desc",
+      "value": "开启后申请 HarmonyOS 长时任务（dataTransfer）：App 存活期间每 5 分钟拉取一次可穿戴汇总并检查异常；数据由戒指同步上报后更新。系统可能因功耗策略拒绝长时任务，失败时会显示具体原因。"
+    },
+    {
+      "name": "h2_monitor_bg_note",
+      "value": "说明：HarmonyOS 没有 Android 前台服务的等价物；连续任务需系统允许并显示常驻通知，后台 BLE 定时同步受系统蓝牙后台限制。本版本采用「前台/长时任务存活期间拉取后端汇总 + 本地通知」的可行方案；真正的后台 BLE 采集仍需系统授权与厂商 SDK 支持。"
+    },
+    {
+      "name": "h2_bp_saved",
+      "value": "实测血压已写入健康档案"
+    },
+    {
+      "name": "h2_temp_saved",
+      "value": "实测体温已写入健康档案"
+    },
+    {
+      "name": "h2_ai_generating",
+      "value": "AI 解析还在生成，请稍候…"
+    },
+    {
+      "name": "h2_archived",
+      "value": "已归档到健康档案时间线"
+    },
+    {
+      "name": "h2_exit_title",
+      "value": "退出灵动康养云"
+    },
+    {
+      "name": "h2_exit_message",
+      "value": "确定要退出吗？"
+    },
+    {
+      "name": "h2_exit_ok",
+      "value": "确定退出"
+    },
+    {
+      "name": "h2_sync_failed_prefix",
+      "value": "同步失败："
+    },
+    {
+      "name": "h2_upload_failed_prefix",
+      "value": "上报失败："
+    },
+    {
+      "name": "h2_no_new_metrics",
+      "value": "没有新的可上报指标"
+    },
+    {
+      "name": "h2_upload_rejected_prefix",
+      "value": "上报未完全接受："
+    },
+    {
+      "name": "h2_upload_ok_prefix",
+      "value": "上报成功：新增"
+    },
+    {
+      "name": "h2_no_member",
+      "value": "未登录或未选择成员"
+    },
+    {
+      "name": "h2_sync_no_ring",
+      "value": "戒指未连接：请先扫描并连接 IZ18"
+    },
+    {
+      "name": "h2_reading_ring_data",
+      "value": "正在读取戒指数据…"
+    },
+    {
+      "name": "h2_uploading_health",
+      "value": "正在上报到健康档案…"
+    },
+    {
+      "name": "h2_no_ring_data",
+      "value": "未读到戒指数据：请确认佩戴贴合并已连接"
+    },
+    {
+      "name": "h2_notify_on",
+      "value": "通知已开启：命中异常阈值会本地提醒"
+    },
+    {
+      "name": "h2_notify_off",
+      "value": "通知未开启：请在系统设置中允许「灵动康养云」发送通知"
+    },
+    {
+      "name": "h2_bg_on",
+      "value": "后台监测已开启：每 5 分钟拉取一次可穿戴汇总并检查异常"
+    },
+    {
+      "name": "h2_bg_off",
+      "value": "后台监测已关闭"
+    },
+    {
+      "name": "h2_bg_failed_prefix",
+      "value": "后台监测启动失败："
+    },
+    {
+      "name": "h2_bg_failed_suffix",
+      "value": "。HarmonyOS 连续任务受系统限制，需要用户在系统设置允许后台运行；本版本已降级为「前台定期检查 + 本地通知」。"
+    },
+    {
+      "name": "h2_measure_failed_prefix",
+      "value": "测量失败："
+    },
+    {
+      "name": "h2_unknown_reason",
+      "value": "未知原因"
+    },
+    {
+      "name": "h2_bp_no_capability",
+      "value": "当前戒指未上报血压测量能力（能力位 bloodPressure=0），无法实测"
+    },
+    {
+      "name": "h2_temp_no_capability",
+      "value": "IZ18 未上报体温能力（厂商能力位=0），设备不支持体温实测"
+    },
+    {
+      "name": "h2_bp_start_failed",
+      "value": "启动血压测量失败：请确认戒指佩戴贴合后重试"
+    },
+    {
+      "name": "h2_temp_start_failed",
+      "value": "启动体温测量失败：请确认戒指佩戴贴合后重试"
+    },
+    {
+      "name": "h2_no_ring_measure",
+      "value": "戒指未连接：请先在下方扫描并连接 IZ18"
+    },
+    {
+      "name": "h2_ring_status_pending",
+      "value": "已连接，待同步"
+    },
+    {
+      "name": "h2_ring_status_offline",
+      "value": "未连接戒指"
+    },
+    {
+      "name": "h2_ring_syncing_hint",
+      "value": "正在同步戒指数据…"
+    },
+    {
+      "name": "h2_home_ring_connected",
+      "value": "戒指已连接，可同步数据"
+    },
+    {
+      "name": "h2_home_ring_not_connected",
+      "value": "未连接戒指：打开戒指页连接后自动上报"
+    },
+    {
+      "name": "h2_chart_7d",
+      "value": "近 7 天"
+    },
+    {
+      "name": "h2_chart_30d",
+      "value": "近 30 天"
+    },
+    {
+      "name": "h2_chart_avg",
+      "value": "平均"
+    },
+    {
+      "name": "h2_chart_max",
+      "value": "最高"
+    },
+    {
+      "name": "h2_chart_min",
+      "value": "最低"
+    },
+    {
+      "name": "h2_data_days",
+      "value": "数据天数"
+    },
+    {
+      "name": "h2_chart_empty",
+      "value": "暂无趋势数据，请先同步戒指"
+    },
+    {
+      "name": "h2_chart_loading",
+      "value": "正在加载趋势…"
+    },
+    {
+      "name": "h2_bp_calib_title",
+      "value": "血压个人校准"
+    },
+    {
+      "name": "h2_bp_calib_desc",
+      "value": "用诊室/家用血压计读数校准戒指估算；只影响 App 展示与 AI 解读，不改写后端原始值，也不写设备。"
+    },
+    {
+      "name": "h2_bp_calib_ref_sys",
+      "value": "参考收缩压 mmHg"
+    },
+    {
+      "name": "h2_bp_calib_ref_dia",
+      "value": "参考舒张压 mmHg"
+    },
+    {
+      "name": "h2_bp_calib_apply",
+      "value": "校准"
+    },
+    {
+      "name": "h2_bp_calib_clear",
+      "value": "清除校准"
+    },
+    {
+      "name": "h2_bp_calib_estimate",
+      "value": "校准后估算"
+    },
+    {
+      "name": "h2_bp_confidence",
+      "value": "置信度"
+    },
+    {
+      "name": "h2_bp_original",
+      "value": "原始戒指值"
+    },
+    {
+      "name": "h2_bp_calib_saved",
+      "value": "校准已保存"
+    },
+    {
+      "name": "h2_bp_calib_cleared",
+      "value": "校准已清除"
+    },
+    {
+      "name": "h2_bp_calib_invalid",
+      "value": "请输入有效参考值（收缩压 60–260 / 舒张压 30–160，且收缩压高于舒张压）"
+    },
+    {
+      "name": "h2_bp_calib_no_raw",
+      "value": "暂无戒指血压原始值，请先同步"
+    },
+    {
+      "name": "h2_temp_result_suffix",
+      "value": "（体表/腕温，非临床体温）"
+    },
+    {
+      "name": "h3_join_title",
+      "value": "加入家庭"
+    },
+    {
+      "name": "h3_join_subtitle",
+      "value": "输入家人分享的邀请码提交申请，家庭创建者审核通过后即可加入。"
+    },
+    {
+      "name": "h3_invite_code",
+      "value": "邀请码（如 ABC12345）"
+    },
+    {
+      "name": "h3_submit_join",
+      "value": "提交加入申请"
+    },
+    {
+      "name": "h3_join_submitting",
+      "value": "正在提交…"
+    },
+    {
+      "name": "h3_join_pending",
+      "value": "已提交，等待家庭创建者审核"
+    },
+    {
+      "name": "h3_join_approved",
+      "value": "审核已通过，已加入家庭"
+    },
+    {
+      "name": "h3_join_rejected",
+      "value": "申请已被拒绝"
+    },
+    {
+      "name": "h3_join_none",
+      "value": "暂无加入申请"
+    },
+    {
+      "name": "h3_my_requests",
+      "value": "我的加入申请"
+    },
+    {
+      "name": "h3_status_pending",
+      "value": "待审核"
+    },
+    {
+      "name": "h3_status_approved",
+      "value": "已通过"
+    },
+    {
+      "name": "h3_status_rejected",
+      "value": "已拒绝"
+    },
+    {
+      "name": "h3_status_unknown",
+      "value": "未知状态"
+    },
+    {
+      "name": "h3_code_required",
+      "value": "请输入邀请码"
+    },
+    {
+      "name": "h3_join_failed_prefix",
+      "value": "提交失败："
+    },
+    {
+      "name": "h3_review_title",
+      "value": "加入申请审核"
+    },
+    {
+      "name": "h3_review_pending_count",
+      "value": "待审核："
+    },
+    {
+      "name": "h3_review_empty",
+      "value": "暂无待审核的加入申请"
+    },
+    {
+      "name": "h3_review_refresh",
+      "value": "刷新"
+    },
+    {
+      "name": "h3_review_load_failed",
+      "value": "加载待审申请失败："
+    },
+    {
+      "name": "h3_review_loading",
+      "value": "正在加载…"
+    },
+    {
+      "name": "h3_approve",
+      "value": "同意"
+    },
+    {
+      "name": "h3_reject",
+      "value": "拒绝"
+    },
+    {
+      "name": "h3_review_approved_toast",
+      "value": "已同意该申请"
+    },
+    {
+      "name": "h3_review_rejected_toast",
+      "value": "已拒绝该申请"
+    },
+    {
+      "name": "h3_review_failed_prefix",
+      "value": "审核操作失败："
+    },
+    {
+      "name": "h3_relation",
+      "value": "关系"
+    },
+    {
+      "name": "h3_gender",
+      "value": "性别"
+    },
+    {
+      "name": "h3_phone",
+      "value": "手机号"
+    },
+    {
+      "name": "h3_applied_at",
+      "value": "申请时间"
+    },
+    {
+      "name": "h3_join_entry",
+      "value": "邀请码加入"
+    },
+    {
+      "name": "h3_review_entry",
+      "value": "申请审核"
+    },
+    {
+      "name": "h3_notify_creator_title",
+      "value": "家庭加入申请提醒"
+    },
+    {
+      "name": "h3_notify_creator_body",
+      "value": "有待审核的加入申请，点击处理："
+    },
+    {
+      "name": "h3_notify_applicant_title",
+      "value": "家庭申请结果"
+    },
+    {
+      "name": "h3_notify_applicant_approved",
+      "value": "你的加入申请已通过"
+    },
+    {
+      "name": "h3_notify_applicant_rejected",
+      "value": "你的加入申请已被拒绝"
+    },
+    {
+      "name": "h3_notify_applicant_family",
+      "value": "家庭："
+    },
+    {
+      "name": "h3_code_hint",
+      "value": "邀请链接：https://tend.ldityun.com/downloads/join.html?code=XXXX 或 lingdongkangyang://join?code=XXXX"
+    },
+    {
+      "name": "h3_register_pending_hint",
+      "value": "注册后将提交加入申请，需家庭创建者审核"
+    },
+    {
+      "name": "h3_go_review",
+      "value": "查看待审核申请"
+    },
+    {
+      "name": "h6_close",
+      "value": "关闭"
+    },
+    {
+      "name": "h6_status_title",
+      "value": "昨夜睡眠与今日状态"
+    },
+    {
+      "name": "h6_advice_title",
+      "value": "今日康养建议"
+    },
+    {
+      "name": "h6_voice_toggle",
+      "value": "语音播报今日问候"
+    },
+    {
+      "name": "h6_voice_hint",
+      "value": "默认会语音播报今日问候；如不想听，可关闭此开关，设置会被记住。"
+    },
+    {
+      "name": "h6_daily_care_entry",
+      "value": "今日康养陪伴"
+    },
+    {
+      "name": "h6_got_it",
+      "value": "知道了"
+    },
+    {
+      "name": "h6_refresh",
+      "value": "刷新"
+    },
+    {
+      "name": "h6_sleep_state",
+      "value": "睡眠状态"
+    },
+    {
+      "name": "h6_sleep_on_short",
+      "value": "今晚已进入睡眠（后续提醒关闭）"
+    },
+    {
+      "name": "h6_sleep_off_short",
+      "value": "未进入睡眠"
+    },
+    {
+      "name": "h6_nap_state",
+      "value": "午睡检测"
+    },
+    {
+      "name": "h6_nap_detected_short",
+      "value": "已检测到并记录"
+    },
+    {
+      "name": "h6_nap_none",
+      "value": "暂未检测到"
+    },
+    {
+      "name": "h6_reminders",
+      "value": "今日提醒"
+    },
+    {
+      "name": "h6_no_reminders",
+      "value": "今日暂无提醒"
+    },
+    {
+      "name": "h6_done",
+      "value": "已完成"
+    },
+    {
+      "name": "h6_snooze",
+      "value": "稍后15分钟"
+    },
+    {
+      "name": "h6_sleep_toggle",
+      "value": "切换睡眠状态"
+    },
+    {
+      "name": "h6_reminder_note",
+      "value": "提醒按后端计划在本地通知；App 需在运行或后台监测开启时才能按时提醒。"
+    },
+    {
+      "name": "h6_reminder_notify_title",
+      "value": "康养提醒"
+    },
+    {
+      "name": "h6_checkin_done",
+      "value": "已记录完成"
+    },
+    {
+      "name": "h6_sleep_on",
+      "value": "已进入睡眠状态，今晚后续提醒已关闭"
+    },
+    {
+      "name": "h6_snooze_set",
+      "value": "已推迟 15 分钟提醒"
+    },
+    {
+      "name": "h6_nap_detected",
+      "value": "检测到午睡，已自动记录"
+    },
+    {
+      "name": "h6_morning_settings",
+      "value": "每日问候语"
+    },
+    {
+      "name": "h6_morning_settings_desc",
+      "value": "每天 05:00–11:00 首次打开 App 时展示晨起问候，可控制语音播报。"
+    },
+    {
+      "name": "h6_preview",
+      "value": "预览问候语"
+    },
+    {
+      "name": "h6_previewing",
+      "value": "正在生成…"
+    },
+    {
+      "name": "h6_preview_popup",
+      "value": "预览晨起问候弹窗"
+    },
+    {
+      "name": "h6_referral_title",
+      "value": "推荐有礼"
+    },
+    {
+      "name": "h6_referral_desc",
+      "value": "分享 App 给好友，好友用推荐码注册成功，你获得积分（1 积分≈1 元）。"
+    },
+    {
+      "name": "h6_referral_code",
+      "value": "我的推荐码"
+    },
+    {
+      "name": "h6_referral_link",
+      "value": "注册链接"
+    },
+    {
+      "name": "h6_copy_referral",
+      "value": "复制推荐码/链接"
+    },
+    {
+      "name": "h6_referral_copied",
+      "value": "已复制推荐码和链接"
+    },
+    {
+      "name": "h6_invited",
+      "value": "已邀请（人）"
+    },
+    {
+      "name": "h6_points",
+      "value": "累计积分（≈元）"
+    },
+    {
+      "name": "h6_invitees",
+      "value": "我邀请的好友"
+    },
+    {
+      "name": "h6_no_invitees",
+      "value": "还没有邀请记录，点上方「复制推荐码/链接」分享给好友吧。"
+    },
+    {
+      "name": "h6_referral_rules",
+      "value": "积分与试用由平台规则提供，最终解释权归平台所有。"
+    },
+    {
+      "name": "h6_pending_title",
+      "value": "加入申请待审核"
+    },
+    {
+      "name": "h6_pending_family",
+      "value": "申请加入的家庭"
+    },
+    {
+      "name": "h6_pending_desc",
+      "value": "你的加入申请已提交，等待家庭创建者审核；通过后会自动加载健康档案。"
+    },
+    {
+      "name": "h6_pending_refresh",
+      "value": "刷新审核状态"
+    },
+    {
+      "name": "h6_pending_reapply",
+      "value": "重新输入邀请码"
+    },
+    {
+      "name": "h6_readonly_banner",
+      "value": "只读查看：你正在查看家庭成员的健康档案，不能编辑。"
+    },
+    {
+      "name": "h6_readonly_toast",
+      "value": "只读模式：家庭成员档案不可编辑"
+    },
+    {
+      "name": "h6_date_select",
+      "value": "选择日期"
+    },
+    {
+      "name": "h6_date_picker_title",
+      "value": "选择年/月/日"
+    },
+    {
+      "name": "h6_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "h6_confirm",
+      "value": "确定"
+    },
+    {
+      "name": "h6_register_referral",
+      "value": "推荐码（选填）"
+    },
+    {
+      "name": "h6_ignore",
+      "value": "忽略"
+    },
+    {
+      "name": "g_title",
+      "value": "今日康养准则"
+    },
+    {
+      "name": "g_headline",
+      "value": "今日重点"
+    },
+    {
+      "name": "g_basis",
+      "value": "依据"
+    },
+    {
+      "name": "g_exercise",
+      "value": "运动建议"
+    },
+    {
+      "name": "g_meals",
+      "value": "三餐建议"
+    },
+    {
+      "name": "g_breakfast",
+      "value": "早餐"
+    },
+    {
+      "name": "g_lunch",
+      "value": "午餐"
+    },
+    {
+      "name": "g_dinner",
+      "value": "晚餐"
+    },
+    {
+      "name": "g_energy",
+      "value": "补充能量"
+    },
+    {
+      "name": "g_avoid",
+      "value": "最不适宜做的"
+    },
+    {
+      "name": "g_taboo",
+      "value": "禁忌 / 忌口"
+    },
+    {
+      "name": "g_watch",
+      "value": "需要关注"
+    },
+    {
+      "name": "g_disclaimer",
+      "value": "本准则由 AI 结合档案与近 3 日数据生成，仅作康养参考，不构成医疗诊断。"
+    },
+    {
+      "name": "g_refresh",
+      "value": "刷新"
+    },
+    {
+      "name": "g_loading",
+      "value": "正在生成今日准则…"
+    },
+    {
+      "name": "g_failed",
+      "value": "生成失败"
+    },
+    {
+      "name": "g_open",
+      "value": "查看完整准则"
+    },
+    {
+      "name": "g_home",
+      "value": "返回"
+    },
+    {
+      "name": "f_qr",
+      "value": "我的推荐二维码"
+    },
+    {
+      "name": "f_share",
+      "value": "分享给好友"
+    },
+    {
+      "name": "f_share_fail",
+      "value": "分享面板不可用，已复制链接"
+    },
+    {
+      "name": "f_share_text",
+      "value": "推荐你使用灵动康养云，注册填写推荐码"
+    },
+    {
+      "name": "s_system_on",
+      "value": "已创建系统日程提醒（关闭 App 也会提醒）"
+    },
+    {
+      "name": "s_system_off",
+      "value": "系统日程提醒不可用，已降级为 App 内提醒"
+    },
+    {
+      "name": "s_system_note",
+      "value": "系统提醒与 App 内操作不同步，请在 App 内完成打卡"
+    },
+    {
+      "name": "t_fallback",
+      "value": "当前语言无系统音色，已回退中文语音"
+    },
+    {
+      "name": "t_lang_note",
+      "value": "语音会尽量使用系统当前语言音色，不可用时回退中文。"
+    },
+    {
+      "name": "r_guidance_entry",
+      "value": "完整康养准则"
+    },
+    {
+      "name": "w_kangyang_user",
+      "value": "康养用户"
+    },
+    {
+      "name": "w_unknown",
+      "value": "未知"
+    },
+    {
+      "name": "w_none",
+      "value": "暂无"
+    },
+    {
+      "name": "w_record",
+      "value": "记录"
+    },
+    {
+      "name": "w_date_unfilled",
+      "value": "日期未填"
+    },
+    {
+      "name": "w_org_unfilled",
+      "value": "机构未填"
+    },
+    {
+      "name": "w_family_invite",
+      "value": "家庭邀请"
+    },
+    {
+      "name": "w_user_invite",
+      "value": "用户邀请"
+    },
+    {
+      "name": "w_not_graded",
+      "value": "未分级"
+    },
+    {
+      "name": "w_dataset",
+      "value": "数据集"
+    },
+    {
+      "name": "w_unlabeled",
+      "value": "未标注"
+    },
+    {
+      "name": "w_online",
+      "value": "在线"
+    },
+    {
+      "name": "w_offline",
+      "value": "离线"
+    },
+    {
+      "name": "w_age_unfilled",
+      "value": "年龄未填"
+    },
+    {
+      "name": "w_unassessed",
+      "value": "未评估"
+    },
+    {
+      "name": "w_rule_fallback",
+      "value": "（规则兜底）"
+    },
+    {
+      "name": "w_unnamed",
+      "value": "未命名"
+    },
+    {
+      "name": "w_list_sep",
+      "value": "、"
+    },
+    {
+      "name": "tpl_greeting",
+      "value": "早上好，{0}"
+    },
+    {
+      "name": "tpl_missing_items",
+      "value": "还差 {0} 项：{1}"
+    },
+    {
+      "name": "tpl_pair",
+      "value": "{0} · {1}"
+    },
+    {
+      "name": "tpl_completeness",
+      "value": "档案完整度 {0}%"
+    },
+    {
+      "name": "tpl_missing_prefix",
+      "value": "待补：{0}"
+    },
+    {
+      "name": "tpl_recent_checkup",
+      "value": "最近体检：{0} · 文档 {1} 份"
+    },
+    {
+      "name": "tpl_message_count",
+      "value": "{0} 条消息"
+    },
+    {
+      "name": "tpl_attachment",
+      "value": "已选图片：{0}"
+    },
+    {
+      "name": "tpl_escalations",
+      "value": "已有 {0} 条记录"
+    },
+    {
+      "name": "tpl_invite_type",
+      "value": "邀请类型：{0}"
+    },
+    {
+      "name": "tpl_invite_family",
+      "value": "邀请家庭：{0}"
+    },
+    {
+      "name": "tpl_checkup_metrics",
+      "value": "共 {0} 项指标"
+    },
+    {
+      "name": "tpl_status",
+      "value": "状态：{0}"
+    },
+    {
+      "name": "tpl_selected_metrics",
+      "value": "指标 {0} 项"
+    },
+    {
+      "name": "tpl_weekly_goal",
+      "value": "逾期 {0} · 已达成目标 {1}"
+    },
+    {
+      "name": "tpl_goal_progress",
+      "value": "当前 {0} / 目标 {1} {2}"
+    },
+    {
+      "name": "tpl_profile_updates",
+      "value": "待确认更新 {0} 条"
+    },
+    {
+      "name": "tpl_abnormal_metrics",
+      "value": "异常指标 {0} 项"
+    },
+    {
+      "name": "tpl_trend_point",
+      "value": "{0} 个数据点 · {1}"
+    },
+    {
+      "name": "tpl_heart_rate",
+      "value": "实时心率：{0}（{1}）"
+    },
+    {
+      "name": "tpl_bp",
+      "value": "血压：{0}"
+    },
+    {
+      "name": "tpl_spo2",
+      "value": "血氧：{0}"
+    },
+    {
+      "name": "tpl_weight",
+      "value": "体重：{0}"
+    },
+    {
+      "name": "tpl_temperature",
+      "value": "体温：{0}"
+    },
+    {
+      "name": "tpl_glucose",
+      "value": "血糖：{0}"
+    },
+    {
+      "name": "tpl_device_status",
+      "value": "状态：{0} · 最近同步：{1}"
+    },
+    {
+      "name": "tpl_score",
+      "value": "得分：{0}"
+    },
+    {
+      "name": "tpl_triage",
+      "value": "分级：{0}"
+    },
+    {
+      "name": "tpl_risk",
+      "value": "风险：{0}"
+    },
+    {
+      "name": "tpl_supplier",
+      "value": "供应商：{0}"
+    },
+    {
+      "name": "tpl_config",
+      "value": "配置：{0}"
+    },
+    {
+      "name": "tpl_version",
+      "value": "版本：{0} · 全原生 ArkUI"
+    },
+    {
+      "name": "tpl_tongue_datasets",
+      "value": "{0} 个数据集"
+    },
+    {
+      "name": "tpl_tongue_samples_total",
+      "value": "共 {0} 条样本元数据"
+    },
+    {
+      "name": "tpl_tongue_count",
+      "value": "{0} 条"
+    },
+    {
+      "name": "tpl_tongue_benchmark",
+      "value": "{0} · {1} 样本"
+    },
+    {
+      "name": "tpl_tongue_sample",
+      "value": "{0} · {1} · {2}"
+    },
+    {
+      "name": "tpl_tongue_total_offset",
+      "value": "共 {0} 条，当前偏移 {1}"
+    },
+    {
+      "name": "tpl_coach_meta",
+      "value": "{0} · {1} 年经验 · {2}"
+    },
+    {
+      "name": "tpl_coach_rating",
+      "value": "评分 {0} · 咨询 {1} 次"
+    },
+    {
+      "name": "tpl_coach_specialties",
+      "value": "擅长：{0}"
+    },
+    {
+      "name": "tpl_coach_advice",
+      "value": "康养师建议：{0}"
+    },
+    {
+      "name": "tpl_persona",
+      "value": "健康素养：{0} · 依从性：{1}%"
+    },
+    {
+      "name": "tpl_member_meta",
+      "value": "{0} · {1} 岁 · {2}"
+    },
+    {
+      "name": "tpl_current_member",
+      "value": "当前成员：{0}（{1}）"
+    },
+    {
+      "name": "tpl_server_url",
+      "value": "服务地址：https://tend.ldityun.com"
+    },
+    {
+      "name": "tpl_membership_status",
+      "value": "当前状态：{0}"
+    },
+    {
+      "name": "tpl_membership_plan",
+      "value": "套餐：{0} · 剩余 {1} 天"
+    },
+    {
+      "name": "tpl_membership_expire",
+      "value": "到期：{0}"
+    },
+    {
+      "name": "tpl_coach_meta_short",
+      "value": "{0} · {1} 年经验"
+    },
+    {
+      "name": "tpl_coach_online_rating",
+      "value": "{0} · 评分 {1}"
+    },
+    {
+      "name": "tpl_membership_line",
+      "value": "会员状态：{0} · {1} · 剩余 {2} 天"
+    },
+    {
+      "name": "tpl_ai_model",
+      "value": "解析模型：{0}{1}"
+    },
+    {
+      "name": "tpl_weekly_progress",
+      "value": "完成 {0}/{1} · 完成率 {2}%"
+    },
+    {
+      "name": "tpl_mental_severity",
+      "value": "程度：{0}{1}"
+    },
+    {
+      "name": "tpl_mental_score",
+      "value": "（{0}/{1}）"
+    },
+    {
+      "name": "tpl_concern_mention",
+      "value": "（提及 {0} 次）"
+    },
+    {
+      "name": "tpl_wearable_note",
+      "value": "可穿戴数据 {0} · 光电估算，血压/血氧/HRV 仅作趋势参考"
+    },
+    {
+      "name": "tpl_ecg_progress",
+      "value": "进度 {0}% · 采样 {1} 点 · 请另一只手轻触戒指外侧电极保持稳定"
+    },
+    {
+      "name": "w_unsynced",
+      "value": "未同步"
+    },
+    {
+      "name": "tpl_persona_created",
+      "value": "按画像生成完成，新增 {0} 个目标"
+    },
+    {
+      "name": "tpl_persona_rebuilt",
+      "value": "人物画像已重建（version {0}）"
+    },
+    {
+      "name": "w_invite_invalid",
+      "value": "邀请码无效或已过期"
+    },
+    {
+      "name": "tpl_msg_000",
+      "value": "心率数据：{0} bpm"
+    },
+    {
+      "name": "tpl_msg_001",
+      "value": "血压数据：{0} mmHg"
+    },
+    {
+      "name": "tpl_msg_002",
+      "value": "血氧数据：{0}%"
+    },
+    {
+      "name": "tpl_msg_003",
+      "value": "已发现 {0} 台设备"
+    },
+    {
+      "name": "tpl_err_004",
+      "value": "语言保存失败：{0}"
+    },
+    {
+      "name": "tpl_err_005",
+      "value": "读取档案失败：{0}"
+    },
+    {
+      "name": "tpl_err_006",
+      "value": "注册失败：{0}"
+    },
+    {
+      "name": "tpl_err_007",
+      "value": "完成引导失败：{0}"
+    },
+    {
+      "name": "tpl_err_008",
+      "value": "读取趋势失败：{0}"
+    },
+    {
+      "name": "tpl_err_009",
+      "value": "扫描失败：{0}"
+    },
+    {
+      "name": "tpl_msg_010",
+      "value": "{0} 已同步到健康档案"
+    },
+    {
+      "name": "tpl_err_011",
+      "value": "数据已读取，同步失败：{0}"
+    },
+    {
+      "name": "tpl_msg_012",
+      "value": "正在连接 {0}…"
+    },
+    {
+      "name": "tpl_err_013",
+      "value": "连接失败：{0}"
+    },
+    {
+      "name": "tpl_err_014",
+      "value": "读取服务失败：{0}"
+    },
+    {
+      "name": "tpl_err_015",
+      "value": "读取设备失败：{0}"
+    },
+    {
+      "name": "tpl_err_016",
+      "value": "读取时间线失败：{0}"
+    },
+    {
+      "name": "tpl_err_017",
+      "value": "读取咨询记录失败：{0}"
+    },
+    {
+      "name": "tpl_err_018",
+      "value": "生成咨询记录失败：{0}"
+    },
+    {
+      "name": "tpl_err_019",
+      "value": "量表提交失败：{0}"
+    },
+    {
+      "name": "tpl_err_020",
+      "value": "舌象分析失败：{0}"
+    },
+    {
+      "name": "tpl_err_021",
+      "value": "分析失败：{0}"
+    },
+    {
+      "name": "tpl_err_022",
+      "value": "用药检查失败：{0}"
+    },
+    {
+      "name": "tpl_err_023",
+      "value": "读取预防建议失败：{0}"
+    },
+    {
+      "name": "tpl_err_024",
+      "value": "撤回失败：{0}"
+    },
+    {
+      "name": "tpl_err_025",
+      "value": "同意失败：{0}"
+    },
+    {
+      "name": "tpl_err_026",
+      "value": "删除目标失败：{0}"
+    },
+    {
+      "name": "tpl_err_027",
+      "value": "取消任务失败：{0}"
+    },
+    {
+      "name": "tpl_err_028",
+      "value": "更新任务失败：{0}"
+    },
+    {
+      "name": "tpl_err_029",
+      "value": "应用更新失败：{0}"
+    },
+    {
+      "name": "tpl_err_030",
+      "value": "读取康养师失败：{0}"
+    },
+    {
+      "name": "tpl_err_031",
+      "value": "开通失败：{0}"
+    },
+    {
+      "name": "tpl_err_032",
+      "value": "更新目标失败：{0}"
+    },
+    {
+      "name": "tpl_err_033",
+      "value": "新建目标失败：{0}"
+    },
+    {
+      "name": "tpl_err_034",
+      "value": "新建任务失败：{0}"
+    },
+    {
+      "name": "tpl_err_035",
+      "value": "读取咨询失败：{0}"
+    },
+    {
+      "name": "tpl_err_036",
+      "value": "读取咨询详情失败：{0}"
+    },
+    {
+      "name": "tpl_err_037",
+      "value": "发送失败：{0}"
+    },
+    {
+      "name": "tpl_err_038",
+      "value": "提交咨询失败：{0}"
+    },
+    {
+      "name": "tpl_err_039",
+      "value": "按画像生成目标失败：{0}"
+    },
+    {
+      "name": "tpl_err_040",
+      "value": "读取周报失败：{0}"
+    },
+    {
+      "name": "tpl_err_041",
+      "value": "读取目标失败：{0}"
+    },
+    {
+      "name": "tpl_err_042",
+      "value": "读取历史失败：{0}"
+    },
+    {
+      "name": "tpl_err_043",
+      "value": "读取报告失败：{0}"
+    },
+    {
+      "name": "tpl_err_044",
+      "value": "解析失败：{0}"
+    },
+    {
+      "name": "tpl_err_045",
+      "value": "读取家庭失败：{0}"
+    },
+    {
+      "name": "tpl_err_046",
+      "value": "更新家庭失败：{0}"
+    },
+    {
+      "name": "tpl_err_047",
+      "value": "创建家庭失败：{0}"
+    },
+    {
+      "name": "tpl_err_048",
+      "value": "添加成员失败：{0}"
+    },
+    {
+      "name": "tpl_err_049",
+      "value": "生成邀请失败：{0}"
+    },
+    {
+      "name": "tpl_err_050",
+      "value": "删除家庭失败：{0}"
+    },
+    {
+      "name": "tpl_err_051",
+      "value": "切换成员失败：{0}"
+    },
+    {
+      "name": "tpl_err_052",
+      "value": "新增体检失败：{0}"
+    },
+    {
+      "name": "tpl_err_053",
+      "value": "读取体检失败：{0}"
+    },
+    {
+      "name": "tpl_err_054",
+      "value": "上传失败：{0}"
+    },
+    {
+      "name": "tpl_err_055",
+      "value": "读取文档失败：{0}"
+    },
+    {
+      "name": "tpl_err_056",
+      "value": "保存失败：{0}"
+    },
+    {
+      "name": "tpl_err_057",
+      "value": "导出失败：{0}"
+    },
+    {
+      "name": "tpl_err_058",
+      "value": "语音输入启动失败：{0}"
+    },
+    {
+      "name": "tpl_err_059",
+      "value": "复制失败：{0}"
+    },
+    {
+      "name": "tpl_err_060",
+      "value": "删除消息失败：{0}"
+    },
+    {
+      "name": "tpl_err_061",
+      "value": "读取舌象数据集失败：{0}"
+    },
+    {
+      "name": "tpl_err_062",
+      "value": "读取样本失败：{0}"
+    },
+    {
+      "name": "tpl_err_063",
+      "value": "读取待确认更新失败：{0}"
+    },
+    {
+      "name": "tpl_err_064",
+      "value": "读取人物画像失败：{0}"
+    },
+    {
+      "name": "tpl_err_065",
+      "value": "重建失败：{0}"
+    },
+    {
+      "name": "tpl_err_066",
+      "value": "保存人物画像失败：{0}"
+    },
+    {
+      "name": "tpl_err_067",
+      "value": "读取模型列表失败：{0}"
+    },
+    {
+      "name": "tpl_msg_068",
+      "value": "验证通过{0}"
+    },
+    {
+      "name": "tpl_err_069",
+      "value": "验证失败{0}"
+    },
+    {
+      "name": "tpl_err_070",
+      "value": "验证失败：{0}"
+    },
+    {
+      "name": "tpl_err_071",
+      "value": "保存模型失败：{0}"
+    },
+    {
+      "name": "tpl_err_072",
+      "value": "删除供应商失败：{0}"
+    },
+    {
+      "name": "tpl_err_073",
+      "value": "删除模型失败：{0}"
+    },
+    {
+      "name": "tpl_err_074",
+      "value": "添加供应商失败：{0}"
+    },
+    {
+      "name": "tpl_err_075",
+      "value": "选择图片失败：{0}"
+    },
+    {
+      "name": "tpl_err_076",
+      "value": "选择文件失败：{0}"
+    },
+    {
+      "name": "tpl_msg_077",
+      "value": "暂时无法回答：{0}"
+    },
+    {
+      "name": "tpl_err_078",
+      "value": "读取问询历史失败：{0}"
+    },
+    {
+      "name": "tpl_err_079",
+      "value": "读取会话失败：{0}"
+    },
+    {
+      "name": "tpl_err_080",
+      "value": "删除会话失败：{0}"
+    },
+    {
+      "name": "tpl_err_081",
+      "value": "提交升级失败：{0}"
+    },
+    {
+      "name": "tpl_err_082",
+      "value": "邀请码校验失败：{0}"
+    },
+    {
+      "name": "tpl_msg_083",
+      "value": "{0} 岁"
+    },
+    {
+      "name": "tpl_msg_084",
+      "value": "今天 {0}"
+    },
+    {
+      "name": "tpl_msg_085",
+      "value": "昨天 {0}"
+    },
+    {
+      "name": "tpl_msg_086",
+      "value": "更新于 {0}"
+    },
+    {
+      "name": "tpl_err_087",
+      "value": "可穿戴数据暂不可用：{0}"
+    },
+    {
+      "name": "tpl_err_088",
+      "value": "健康概览暂不可用：{0}"
+    },
+    {
+      "name": "tpl_err_089",
+      "value": "AI 综合解读暂不可用：{0}"
+    },
+    {
+      "name": "tpl_msg_090",
+      "value": "总体评价：{0}\n"
+    },
+    {
+      "name": "tpl_msg_091",
+      "value": "身体状态：{0}\n"
+    },
+    {
+      "name": "tpl_msg_092",
+      "value": "目前情况：{0}\n"
+    },
+    {
+      "name": "tpl_msg_093",
+      "value": "建议：{0}\n"
+    },
+    {
+      "name": "tpl_msg_094",
+      "value": "生成于 {0}"
+    },
+    {
+      "name": "tpl_msg_095",
+      "value": "综合健康分 {0}（{1}）。"
+    },
+    {
+      "name": "tpl_msg_096",
+      "value": "近 30 天 {0} 条 · 平均 {1} {2}"
+    },
+    {
+      "name": "tpl_msg_097",
+      "value": " · 最低 {0} · 最高 {1}"
+    },
+    {
+      "name": "tpl_err_098",
+      "value": "读取指标明细失败：{0}"
+    },
+    {
+      "name": "tpl_msg_099",
+      "value": "心率 {0} bpm"
+    },
+    {
+      "name": "tpl_msg_100",
+      "value": "呼吸 {0} 次/分"
+    },
+    {
+      "name": "tpl_msg_101",
+      "value": "设备分类提示码 {0}"
+    },
+    {
+      "name": "tpl_msg_102",
+      "value": "风险指数 {0}"
+    },
+    {
+      "name": "tpl_msg_103",
+      "value": "（规则兜底）{0}"
+    },
+    {
+      "name": "tpl_err_104",
+      "value": "AI 解读服务暂不可用：{0}\n请以设备分析为参考；如有不适及时就医。"
+    },
+    {
+      "name": "tpl_msg_105",
+      "value": "周期状态：{0}\n"
+    },
+    {
+      "name": "tpl_msg_106",
+      "value": "经期长度：{0} 天\n"
+    },
+    {
+      "name": "tpl_msg_107",
+      "value": "周期间隔：{0} 天\n"
+    },
+    {
+      "name": "tpl_msg_108",
+      "value": "上次经期：{0}-{1}-{2}\n"
+    },
+    {
+      "name": "tpl_msg_109",
+      "value": "更新于 {0}"
+    },
+    {
+      "name": "tpl_msg_113",
+      "value": "可穿戴 {0}"
+    },
+    {
+      "name": "w_attention",
+      "value": "需关注"
+    },
+    {
+      "name": "m_personal",
+      "value": "个人会员"
+    },
+    {
+      "name": "m_family",
+      "value": "家庭会员"
+    },
+    {
+      "name": "m_tier_pick",
+      "value": "选择年费档位"
+    },
+    {
+      "name": "m_price_year",
+      "value": "¥{0} / 年"
+    },
+    {
+      "name": "m_price_person",
+      "value": "¥{0} / 人 / 年"
+    },
+    {
+      "name": "m_quota_title",
+      "value": "本年度 AI 额度（已用 / 剩余）"
+    },
+    {
+      "name": "m_quota_line",
+      "value": "已用 {0} 次 / 剩余 {1} 次（共 {2} 次）"
+    },
+    {
+      "name": "m_quota_note",
+      "value": "额度按自然年重置；家庭套餐由家庭共享同一额度池。"
+    },
+    {
+      "name": "m_my_membership",
+      "value": "会员：{0} 元/年 · AI问答剩余 {1} · 报告解析剩余 {2} · 健康分析剩余 {3}"
+    },
+    {
+      "name": "m_no_quota",
+      "value": "暂无额度信息"
+    },
+    {
+      "name": "m_buy",
+      "value": "立即开通"
+    },
+    {
+      "name": "m_renew",
+      "value": "续费"
+    },
+    {
+      "name": "m_busy",
+      "value": "处理中"
+    },
+    {
+      "name": "m_family_hint",
+      "value": "家庭套餐按当前家庭成员人数计费，额度家庭共享；实际额度随人数等比例增加。"
+    },
+    {
+      "name": "m_price_only_hint",
+      "value": "价格只在选中档位后显示；额度按年刷新，当年未用完不结转。"
+    },
+    {
+      "name": "m_feature_ai",
+      "value": "AI 问答"
+    },
+    {
+      "name": "m_feature_report",
+      "value": "报告解析"
+    },
+    {
+      "name": "m_feature_analysis",
+      "value": "健康分析"
+    },
+    {
+      "name": "c_risk_pending",
+      "value": "待解读"
+    },
+    {
+      "name": "c_risk_low",
+      "value": "低风险"
+    },
+    {
+      "name": "c_risk_medium",
+      "value": "中风险"
+    },
+    {
+      "name": "c_risk_high",
+      "value": "高风险"
+    },
+    {
+      "name": "c_analysis_btn",
+      "value": "查看完整医学解读与康养建议"
+    },
+    {
+      "name": "c_analysis_title",
+      "value": "检查报告医学解读"
+    },
+    {
+      "name": "c_overall",
+      "value": "整体评估：{0}"
+    },
+    {
+      "name": "c_item_analysis",
+      "value": "各项指标解读"
+    },
+    {
+      "name": "c_item_line",
+      "value": "{0}：{1} {2} · {3}"
+    },
+    {
+      "name": "c_reference",
+      "value": "参考范围：{0}"
+    },
+    {
+      "name": "c_item_advice",
+      "value": "建议：{0}"
+    },
+    {
+      "name": "c_care_section",
+      "value": "康养与复查建议"
+    },
+    {
+      "name": "c_notes",
+      "value": "报告结论还提及：{0}"
+    },
+    {
+      "name": "c_close",
+      "value": "关闭"
+    },
+    {
+      "name": "c_no_analysis",
+      "value": "暂无解读"
+    },
+    {
+      "name": "g_wait_0700",
+      "value": "今日准则将在 7:00 前更新（每日仅更新一次）"
+    },
+    {
+      "name": "g_already",
+      "value": "今日准则已生成过，明天早上自动更新"
+    },
+    {
+      "name": "g_generating",
+      "value": "正在生成今日准则（每日仅更新一次）…"
+    },
+    {
+      "name": "g_failed_daily",
+      "value": "今日准则生成失败，明天早上再自动更新"
+    },
+    {
+      "name": "m_quota_exceeded",
+      "value": "本年度 AI 额度已用完，请升级档位或明年再试。"
+    },
+    {
+      "name": "m_quota_line_short",
+      "value": "已用 {0} 次 / 剩余 {1} 次"
+    },
+    {
+      "name": "m_family_bonus_title",
+      "value": "家庭优惠：每位成员 AI 对话额度 +30 次/年"
+    },
+    {
+      "name": "m_family_bonus_line",
+      "value": "家庭档每位成员 AI 对话 {0} 次/年（同档个人 {1} 次 + {2} 次）"
+    },
+    {
+      "name": "m_family_seats_note",
+      "value": "家庭额度按座位数展开：家庭总额度 = 每位成员额度 × 家庭成员人数"
+    },
+    {
+      "name": "arc_title",
+      "value": "历史健康档案"
+    },
+    {
+      "name": "arc_entry",
+      "value": "历史健康档案"
+    },
+    {
+      "name": "arc_subtitle",
+      "value": "日 / 周 / 月 / 年综合评分与汇总"
+    },
+    {
+      "name": "arc_period_day",
+      "value": "日"
+    },
+    {
+      "name": "arc_period_week",
+      "value": "周"
+    },
+    {
+      "name": "arc_period_month",
+      "value": "月"
+    },
+    {
+      "name": "arc_period_year",
+      "value": "年"
+    },
+    {
+      "name": "arc_score",
+      "value": "综合评分"
+    },
+    {
+      "name": "arc_score_note",
+      "value": "评分随最近记录动态计算"
+    },
+    {
+      "name": "arc_summary_title",
+      "value": "本周期概览"
+    },
+    {
+      "name": "arc_focus_title",
+      "value": "重点关注"
+    },
+    {
+      "name": "arc_counts_title",
+      "value": "记录统计"
+    },
+    {
+      "name": "arc_metrics_title",
+      "value": "健康指标"
+    },
+    {
+      "name": "arc_count_events",
+      "value": "健康事件 {0} 条"
+    },
+    {
+      "name": "arc_count_checkups",
+      "value": "检查报告 {0} 份"
+    },
+    {
+      "name": "arc_count_abnormal",
+      "value": "中/高风险报告 {0} 份"
+    },
+    {
+      "name": "arc_count_documents",
+      "value": "健康文档 {0} 份"
+    },
+    {
+      "name": "arc_metric_sleep",
+      "value": "平均睡眠 {0} 小时"
+    },
+    {
+      "name": "arc_metric_steps",
+      "value": "步数 {0} 步"
+    },
+    {
+      "name": "arc_metric_hr",
+      "value": "心率 {0} bpm"
+    },
+    {
+      "name": "arc_metric_bp",
+      "value": "血压 {0} mmHg"
+    },
+    {
+      "name": "arc_metric_none",
+      "value": "暂无"
+    },
+    {
+      "name": "arc_updated",
+      "value": "更新时间 {0}"
+    },
+    {
+      "name": "arc_cached",
+      "value": "本地缓存 10 分钟，页面停留时每 10 分钟自动刷新"
+    },
+    {
+      "name": "arc_loading",
+      "value": "正在生成历史档案…"
+    },
+    {
+      "name": "arc_empty",
+      "value": "本周期档案记录较少，建议补齐睡眠、活动和体检数据"
+    },
+    {
+      "name": "arc_error",
+      "value": "历史档案加载失败，请稍后重试"
+    },
+    {
+      "name": "arc_no_member",
+      "value": "请先完成健康档案建档"
+    },
+    {
+      "name": "fa_title",
+      "value": "家庭健康预警"
+    },
+    {
+      "name": "fa_entry",
+      "value": "家庭健康预警"
+    },
+    {
+      "name": "fa_subtitle",
+      "value": "家庭成员（含本人）健康异常提醒"
+    },
+    {
+      "name": "fa_loading",
+      "value": "正在加载预警…"
+    },
+    {
+      "name": "fa_empty",
+      "value": "暂无家庭健康预警"
+    },
+    {
+      "name": "fa_error",
+      "value": "预警加载失败，请稍后重试"
+    },
+    {
+      "name": "fa_no_family",
+      "value": "尚未加入家庭，暂无家庭预警"
+    },
+    {
+      "name": "fa_severity_high",
+      "value": "高风险"
+    },
+    {
+      "name": "fa_severity_medium",
+      "value": "中风险"
+    },
+    {
+      "name": "fa_severity_low",
+      "value": "低风险"
+    },
+    {
+      "name": "fa_severity_info",
+      "value": "提醒"
+    },
+    {
+      "name": "fa_member",
+      "value": "成员"
+    },
+    {
+      "name": "fa_all_members",
+      "value": "含本人及全部家庭成员"
+    },
+    {
+      "name": "fa_notify_on",
+      "value": "已开启本地通知，新预警会即时提醒"
+    },
+    {
+      "name": "fa_notify_off",
+      "value": "通知未开启，可能收不到实时预警"
+    },
+    {
+      "name": "fa_notify_enable",
+      "value": "开启通知"
+    },
+    {
+      "name": "fa_new",
+      "value": "新"
+    },
+    {
+      "name": "fa_count",
+      "value": "共 {0} 条"
+    },
+    {
+      "name": "fa_polling",
+      "value": "前台每 {0} 秒自动刷新"
+    },
+    {
+      "name": "fa_notify_title",
+      "value": "家庭健康预警"
+    },
+    {
+      "name": "fa_alert_body",
+      "value": "{0}：{1}"
+    },
+    {
+      "name": "tg_title",
+      "value": "舌象观察"
+    },
+    {
+      "name": "tg_camera",
+      "value": "拍照分析"
+    },
+    {
+      "name": "tg_album",
+      "value": "相册选图"
+    },
+    {
+      "name": "tg_pick_hint",
+      "value": "在光线充足处拍摄正面舌面照片"
+    },
+    {
+      "name": "tg_analyzing",
+      "value": "正在分析 {0}%"
+    },
+    {
+      "name": "tg_processing",
+      "value": "正在处理照片…"
+    },
+    {
+      "name": "tg_result_title",
+      "value": "分析结果"
+    },
+    {
+      "name": "tg_history_title",
+      "value": "历史记录"
+    },
+    {
+      "name": "tg_history_loading",
+      "value": "正在加载历史…"
+    },
+    {
+      "name": "tg_history_empty",
+      "value": "暂无舌象历史"
+    },
+    {
+      "name": "tg_history_more",
+      "value": "加载更多"
+    },
+    {
+      "name": "tg_history_total",
+      "value": "共 {0} 条"
+    },
+    {
+      "name": "tg_camera_failed",
+      "value": "拍照失败：{0}"
+    },
+    {
+      "name": "tg_pick_failed",
+      "value": "选图失败：{0}"
+    },
+    {
+      "name": "tg_compress_failed",
+      "value": "照片压缩失败，将使用原图"
+    },
+    {
+      "name": "tg_analyze_failed",
+      "value": "舌象分析失败：{0}"
+    },
+    {
+      "name": "tg_empty_result",
+      "value": "舌象服务暂时没有返回结果"
+    },
+    {
+      "name": "tg_tongue_color",
+      "value": "舌色"
+    },
+    {
+      "name": "tg_tongue_shape",
+      "value": "舌形"
+    },
+    {
+      "name": "tg_coating_color",
+      "value": "苔色"
+    },
+    {
+      "name": "tg_coating_texture",
+      "value": "苔质"
+    },
+    {
+      "name": "tg_syndrome",
+      "value": "证候提示"
+    },
+    {
+      "name": "tg_disclaimer",
+      "value": "舌象只作日常康养参考，不能替代医生诊断"
+    },
+    {
+      "name": "m_family_total_line",
+      "value": "家庭总额度：{0} 次/年（{1} 位成员 × 每位 {2} 次）"
+    },
+    {
+      "name": "sc_label_high_risk",
+      "value": "高风险优先处理"
+    },
+    {
+      "name": "sc_label_insufficient",
+      "value": "数据不足，待完善"
+    },
+    {
+      "name": "sc_label_partial_day",
+      "value": "今日数据未完整"
+    },
+    {
+      "name": "sc_label_attention",
+      "value": "需关注"
+    },
+    {
+      "name": "sc_label_excellent",
+      "value": "优秀"
+    },
+    {
+      "name": "sc_label_good",
+      "value": "良好"
+    },
+    {
+      "name": "sc_label_risk_high",
+      "value": "风险较高"
+    },
+    {
+      "name": "sc_note",
+      "value": "评分说明"
+    },
+    {
+      "name": "sc_basis",
+      "value": "依据"
+    },
+    {
+      "name": "sc_risk_cap",
+      "value": "风险封顶"
+    },
+    {
+      "name": "sc_hint",
+      "value": "提示"
+    },
+    {
+      "name": "rp_key_items",
+      "value": "关键风险项"
+    },
+    {
+      "name": "rp_unverified",
+      "value": "待核对"
+    },
+    {
+      "name": "rp_reference",
+      "value": "参考范围"
+    },
+    {
+      "name": "rp_meaning",
+      "value": "医学含义"
+    },
+    {
+      "name": "rp_advice",
+      "value": "建议"
+    },
+    {
+      "name": "wl_recent_record",
+      "value": "最近记录 · {0}"
+    },
+    {
+      "name": "wl_partial_hint",
+      "value": "部分指标为最近记录，非实时值"
+    },
+    {
+      "name": "fr_creator",
+      "value": "创建者"
+    },
+    {
+      "name": "fr_member",
+      "value": "家庭成员"
+    },
+    {
+      "name": "tg_group_today",
+      "value": "今天"
+    },
+    {
+      "name": "tg_group_yesterday",
+      "value": "昨天"
+    },
+    {
+      "name": "tg_expand_hint",
+      "value": "点按一条记录可展开完整分析。"
+    },
+    {
+      "name": "tg_analysis_title",
+      "value": "分析"
+    },
+    {
+      "name": "tg_hints_title",
+      "value": "调养提示"
+    },
+    {
+      "name": "tg_suggestions_title",
+      "value": "调养建议"
+    },
+    {
+      "name": "tg_record_time",
+      "value": "记录时间"
+    },
+    {
+      "name": "tg_fields_missing",
+      "value": "该记录仅保存了摘要，完整字段暂未返回（可能由旧版本保存）。"
+    },
+    {
+      "name": "tg_not_saved",
+      "value": "本次未保存"
+    },
+    {
+      "name": "tg_retry_analysis",
+      "value": "重试分析"
+    },
+    {
+      "name": "tg_not_saved_hint",
+      "value": "分析失败，本次未保存。照片已保留，可重试。"
+    },
+    {
+      "name": "tg_too_large",
+      "value": "照片过大，请重新选择（建议小于 6MB）"
+    },
+    {
+      "name": "an_percent",
+      "value": "正在分析… {0}%"
+    },
+    {
+      "name": "an_health_status",
+      "value": "正在分析档案与指标… {0}%"
+    },
+    {
+      "name": "an_ai_overview",
+      "value": "AI 正在综合档案、体检与可穿戴数据… {0}%"
+    },
+    {
+      "name": "an_ecg_ai",
+      "value": "AI 正在解读… {0}%"
+    },
+    {
+      "name": "an_guidance",
+      "value": "正在生成今日准则… {0}%"
+    },
+    {
+      "name": "an_records_parsing",
+      "value": "正在解析体检报告，自动识别真实体检日期、机构和指标… {0}%"
+    },
+    {
+      "name": "an_persona",
+      "value": "AI 正在生成康养画像… {0}%"
+    },
+    {
+      "name": "an_chat_thinking",
+      "value": "AI 正在思考… {0}%"
+    },
+    {
+      "name": "c_cohort_compare",
+      "value": "同类案例对比"
+    },
+    {
+      "name": "c_cohort_trend",
+      "value": "趋势参考"
+    },
+    {
+      "name": "c_cohort_control",
+      "value": "如何控制"
+    },
+    {
+      "name": "c_cohort_note",
+      "value": "参考声明"
+    },
+    {
+      "name": "an_loading",
+      "value": "正在加载… {0}%"
+    },
+    {
+      "name": "an_archive",
+      "value": "正在汇总历史档案… {0}%"
+    },
+    {
+      "name": "an_thinking_label",
+      "value": "正在思考"
+    },
+    {
+      "name": "lk_empty",
+      "value": "暂无记录"
+    },
+    {
+      "name": "upd_found_title",
+      "value": "发现新版本 {0}"
+    },
+    {
+      "name": "upd_found_body",
+      "value": "鸿蒙系统不允许在浏览器或文件管理器中直接点击安装 HAP。请通过电脑 hdc / DevEco Studio 安装，或上架后从华为应用市场安装。"
+    },
+    {
+      "name": "upd_view_help",
+      "value": "查看安装方法"
+    },
+    {
+      "name": "upd_later",
+      "value": "稍后"
+    },
+    {
+      "name": "upd_entry",
+      "value": "版本更新 / 安装帮助"
+    },
+    {
+      "name": "upd_check",
+      "value": "检查更新"
+    },
+    {
+      "name": "upd_current",
+      "value": "当前版本：{0}"
+    },
+    {
+      "name": "upd_up_to_date",
+      "value": "已是最新版本"
+    },
+    {
+      "name": "upd_check_failed",
+      "value": "检查更新失败，请检查网络后重试"
+    },
+    {
+      "name": "ih_title",
+      "value": "鸿蒙版安装方法"
+    },
+    {
+      "name": "ih_intro",
+      "value": "HarmonyOS NEXT 的鸿蒙版是 .hap 文件，浏览器/文件管理器不能直接点击安装；HarmonyOS 4.x 及以下请安装 Android APK。"
+    },
+    {
+      "name": "ih_next_title",
+      "value": "HarmonyOS NEXT / 5.x / 6.x / 7.x（安装 HAP）"
+    },
+    {
+      "name": "ih_step1",
+      "value": "① 手机：设置 → 关于手机 → 连续点击「软件版本号」7 次，开启开发者模式"
+    },
+    {
+      "name": "ih_step2",
+      "value": "② 设置 → 系统 → 开发者选项 → 打开「USB 调试」，用数据线连接电脑并允许调试"
+    },
+    {
+      "name": "ih_step3",
+      "value": "③ 电脑安装 hdc（随 DevEco Studio 提供），执行下方命令安装"
+    },
+    {
+      "name": "ih_cmd",
+      "value": "hdc install -r lingdong-kangyang-harmonyos-{0}.hap"
+    },
+    {
+      "name": "ih_copy_cmd",
+      "value": "复制安装命令"
+    },
+    {
+      "name": "ih_market",
+      "value": "④ 正式分发：华为应用市场搜索「灵动康养云」安装（上架审核通过后）"
+    },
+    {
+      "name": "ih_old_title",
+      "value": "HarmonyOS 4.x 及以下 / Android（安装 APK）"
+    },
+    {
+      "name": "ih_old_body",
+      "value": "请下载 Android 版 APK 安装；HAP 无法在旧系统运行。"
+    },
+    {
+      "name": "ih_help_url",
+      "value": "安装说明页：{0}"
+    },
+    {
+      "name": "ih_copy_url",
+      "value": "复制说明页链接"
+    },
+    {
+      "name": "ih_note",
+      "value": "请勿尝试 root 或绕过系统安全策略；如有安装问题请联系客服。"
+    },
+    {
+      "name": "ih_copied",
+      "value": "已复制"
+    },
+    {
+      "name": "upd_dev_tip",
+      "value": "开发者：用 DevEco Studio 打开工程并登录华为账号，在 Project Structure → Signing Configs 勾选「自动生成签名」后可直接运行安装。"
+    },
+    {
+      "name": "dr_entry_title",
+      "value": "今日情况上报"
+    },
+    {
+      "name": "dr_entry_sub",
+      "value": "吃了什么、活动了多少、身体有没有不舒服"
+    },
+    {
+      "name": "dr_go",
+      "value": "去上报"
+    },
+    {
+      "name": "dr_voice",
+      "value": "语音上报"
+    },
+    {
+      "name": "dr_continue",
+      "value": "继续补充"
+    },
+    {
+      "name": "dr_meals",
+      "value": "饮食"
+    },
+    {
+      "name": "dr_breakfast",
+      "value": "早餐"
+    },
+    {
+      "name": "dr_lunch",
+      "value": "午餐"
+    },
+    {
+      "name": "dr_dinner",
+      "value": "晚餐"
+    },
+    {
+      "name": "dr_snacks",
+      "value": "加餐"
+    },
+    {
+      "name": "dr_meal_tags",
+      "value": "清淡|荤素搭配|外食|少油|没吃"
+    },
+    {
+      "name": "dr_activity",
+      "value": "活动与康养运动"
+    },
+    {
+      "name": "dr_activity_tags",
+      "value": "散步|快走|慢跑|太极|八段锦|广场舞|家务|骑行|拉伸"
+    },
+    {
+      "name": "dr_duration",
+      "value": "时长（分钟）"
+    },
+    {
+      "name": "dr_symptoms",
+      "value": "身体感觉"
+    },
+    {
+      "name": "dr_symptom_tags",
+      "value": "乏力|头晕|睡眠差|关节痛|腹胀|咳嗽|心悸|情绪低|其他"
+    },
+    {
+      "name": "dr_severity",
+      "value": "程度"
+    },
+    {
+      "name": "dr_severity_tags",
+      "value": "轻|中|重"
+    },
+    {
+      "name": "dr_mood",
+      "value": "心情"
+    },
+    {
+      "name": "dr_mood_tags",
+      "value": "好|一般|低落"
+    },
+    {
+      "name": "dr_sleep_feel",
+      "value": "睡眠感受"
+    },
+    {
+      "name": "dr_sleep_tags",
+      "value": "好|一般|差"
+    },
+    {
+      "name": "dr_notes",
+      "value": "备注"
+    },
+    {
+      "name": "dr_notes_placeholder",
+      "value": "记录今天的饮食、活动或身体感受…"
+    },
+    {
+      "name": "dr_voice_input",
+      "value": "语音输入"
+    },
+    {
+      "name": "dr_voice_tip",
+      "value": "点击麦克风说话，也可以使用键盘语音键"
+    },
+    {
+      "name": "dr_voice_unavailable",
+      "value": "语音输入不可用，请使用键盘语音键或文本输入"
+    },
+    {
+      "name": "dr_save",
+      "value": "保存今日上报"
+    },
+    {
+      "name": "dr_saved",
+      "value": "今日上报已保存"
+    },
+    {
+      "name": "dr_save_failed",
+      "value": "保存失败，已保留草稿，联网后可重试"
+    },
+    {
+      "name": "dr_summary_none",
+      "value": "今日还未上报"
+    },
+    {
+      "name": "rem_title",
+      "value": "今日提醒"
+    },
+    {
+      "name": "rem_sedentary",
+      "value": "已连续坐 {0} 分钟，起来活动 2 分钟吧"
+    },
+    {
+      "name": "rem_moved",
+      "value": "已起身"
+    },
+    {
+      "name": "rem_snooze",
+      "value": "稍后提醒"
+    },
+    {
+      "name": "rem_report",
+      "value": "去上报"
+    },
+    {
+      "name": "rem_none",
+      "value": "暂无提醒"
+    },
+    {
+      "name": "rem_load_failed",
+      "value": "提醒加载失败"
+    },
+    {
+      "name": "rem_background_note",
+      "value": "应用前台时提供久坐与每日提醒；系统限制后台长驻，关闭应用后可能收不到提醒"
+    },
+    {
+      "name": "rem_more",
+      "value": "展开全部"
+    },
+    {
+      "name": "rem_less",
+      "value": "收起"
+    },
+    {
+      "name": "dr_chip_meals",
+      "value": "{0} 餐"
+    },
+    {
+      "name": "dr_chip_activity",
+      "value": "{0} 分钟活动"
+    },
+    {
+      "name": "dr_chip_nosymptom",
+      "value": "无不适"
+    },
+    {
+      "name": "dr_chip_symptom",
+      "value": "{0} 项不适"
+    },
+    {
+      "name": "lp_brand",
+      "value": "灵动康养云"
+    },
+    {
+      "name": "lp_brand_en",
+      "value": "CARE CLOUD"
+    },
+    {
+      "name": "lp_title",
+      "value": "慢慢来，\n今天想聊什么？"
+    },
+    {
+      "name": "lp_sub",
+      "value": "你的康养陪伴空间。记录身体、睡眠与心情，也记录被照顾的每一天。"
+    },
+    {
+      "name": "lp_role_user",
+      "value": "用户端"
+    },
+    {
+      "name": "lp_role_coach",
+      "value": "康养师端"
+    },
+    {
+      "name": "lp_welcome_back",
+      "value": "WELCOME BACK"
+    },
+    {
+      "name": "lp_card_title",
+      "value": "回到你的康养日常"
+    },
+    {
+      "name": "lp_account_hint",
+      "value": "手机号 / 邮箱"
+    },
+    {
+      "name": "lp_password_hint",
+      "value": "密码"
+    },
+    {
+      "name": "lp_action",
+      "value": "进入我的康养空间"
+    },
+    {
+      "name": "lp_first_time",
+      "value": "第一次来？"
+    },
+    {
+      "name": "lp_register",
+      "value": "注册新账号"
+    },
+    {
+      "name": "lp_connection",
+      "value": "连接设置"
+    },
+    {
+      "name": "lp_disclaimer",
+      "value": "你的数据只用于日常康养问询\n不替代专业判断 · 如有紧急不适请及时求助"
+    },
+    {
+      "name": "lp_language",
+      "value": "语言 / Language"
+    },
+    {
+      "name": "lp_server_hint",
+      "value": "服务地址"
+    },
+    {
+      "name": "lp_action_loading",
+      "value": "正在进入…"
+    },
+    {
+      "name": "lp_register_coach",
+      "value": "注册康养师"
+    },
+    {
+      "name": "lp_coach_hint",
+      "value": "康养师邮箱"
+    },
+    {
+      "name": "lp_error_account_required",
+      "value": "请输入手机号或邮箱"
+    },
+    {
+      "name": "lp_error_password_short",
+      "value": "密码至少 6 位"
+    },
+    {
+      "name": "lp_coach_unavailable",
+      "value": "鸿蒙版暂未开放康养师端登录，请使用 Android 版或稍后再试"
+    },
+    {
+      "name": "hp_avatar_desc",
+      "value": "个人照片"
+    },
+    {
+      "name": "hp_brand",
+      "value": "灵动康养云"
+    },
+    {
+      "name": "hp_wearable_title",
+      "value": "智能穿戴设备"
+    },
+    {
+      "name": "hp_greeting_morning",
+      "value": "早上好"
+    },
+    {
+      "name": "hp_greet_sub",
+      "value": "今天也慢慢来，先照顾自己"
+    },
+    {
+      "name": "hp_daily_care",
+      "value": "每日康养"
+    },
+    {
+      "name": "hp_hero_title",
+      "value": "今天，想调养\\n哪里？"
+    },
+    {
+      "name": "hp_hero_body",
+      "value": "睡眠、饮食、情绪或身体的小不适，说一件就好，我们按康养节奏一步步来。"
+    },
+    {
+      "name": "hp_start_inquiry",
+      "value": "开始今日康养问询"
+    },
+    {
+      "name": "hp_action_voice",
+      "value": "语音问询"
+    },
+    {
+      "name": "hp_action_records",
+      "value": "健康档案"
+    },
+    {
+      "name": "hp_action_reminder",
+      "value": "今日提醒"
+    },
+    {
+      "name": "hp_action_family",
+      "value": "家庭"
+    },
+    {
+      "name": "hp_services",
+      "value": "全部服务"
+    },
+    {
+      "name": "hp_reminder",
+      "value": "提醒"
+    },
+    {
+      "name": "hp_me_title",
+      "value": "我的"
+    },
+    {
+      "name": "hp_tag_trial",
+      "value": "7 天问询体验中"
+    },
+    {
+      "name": "hp_edit_profile",
+      "value": "编辑资料"
+    },
+    {
+      "name": "hp_family_title",
+      "value": "我的家庭"
+    },
+    {
+      "name": "hp_family_sub",
+      "value": "家庭空间"
+    },
+    {
+      "name": "hp_section_services",
+      "value": "康养服务"
+    },
+    {
+      "name": "hp_membership",
+      "value": "会员充值"
+    },
+    {
+      "name": "hp_archive_entry",
+      "value": "我的健康档案"
+    },
+    {
+      "name": "hp_consent",
+      "value": "知情同意与安全"
+    },
+    {
+      "name": "hp_devices",
+      "value": "设备与数据同步"
+    },
+    {
+      "name": "hp_connected",
+      "value": "已连接"
+    },
+    {
+      "name": "hp_section_other",
+      "value": "其他"
+    },
+    {
+      "name": "hp_language",
+      "value": "语言 / Language"
+    },
+    {
+      "name": "hp_about",
+      "value": "关于"
+    },
+    {
+      "name": "hp_logout",
+      "value": "退出登录"
+    },
+    {
+      "name": "hp_footer_profile",
+      "value": "灵动康养云 · 慢慢来，也很好\n内容用于日常康养参考，不替代专业判断"
+    },
+    {
+      "name": "hp_footer_home",
+      "value": "内容用于日常康养参考，不替代专业判断\n如有紧急不适，请立即联系急救或身边可信任的人"
+    },
+    {
+      "name": "hp_default_name",
+      "value": "灵动康养用户"
+    },
+    {
+      "name": "hp_phone_unbound",
+      "value": "未绑定手机号"
+    },
+    {
+      "name": "hp_avatar_letter",
+      "value": "灵"
+    },
+    {
+      "name": "hp_home_metrics_hint",
+      "value": "数据会在同步后自动展示，每 15 秒自动刷新；戴上智能穿戴设备即可看到全部常规指标。"
+    },
+    {
+      "name": "hp_home_battery_label",
+      "value": "电量 {0}%%"
+    },
+    {
+      "name": "hp_home_battery_none",
+      "value": "电量 --"
+    },
+    {
+      "name": "hp_home_waiting_sync",
+      "value": "等待同步"
+    },
+    {
+      "name": "hp_fb_partial_recent_hint",
+      "value": "部分指标为最近记录，非实时值"
+    },
+    {
+      "name": "hp_dr_home_title",
+      "value": "今日情况上报"
+    },
+    {
+      "name": "hp_dr_home_subtitle",
+      "value": "吃了什么、活动了多少、身体有没有不舒服"
+    },
+    {
+      "name": "hp_dr_home_go",
+      "value": "去上报"
+    },
+    {
+      "name": "hp_dr_home_continue",
+      "value": "继续补充"
+    },
+    {
+      "name": "hp_dr_home_reported",
+      "value": "今日已上报"
+    },
+    {
+      "name": "hp_care_user",
+      "value": "康养用户"
+    },
+    {
+      "name": "hp_gd_ai_tag",
+      "value": "AI · 时段康养建议"
+    },
+    {
+      "name": "hp_lk_cached_at",
+      "value": "显示最近记录 · {0}"
+    },
+    {
+      "name": "hp_care_device_disconnected",
+      "value": "未连接设备 · 点此添加"
+    },
+    {
+      "name": "hp_wearable_connected_generic",
+      "value": "智能穿戴设备已连接"
+    },
+    {
+      "name": "hp_wearable_low_battery",
+      "value": "{0} 电量仅 {1}%%，请及时充电"
+    },
+    {
+      "name": "hp_wearable_connected_battery",
+      "value": "{0} 已连接 · 电量 {1}%%"
+    },
+    {
+      "name": "hp_wearable_connected_battery_unknown",
+      "value": "{0} 已连接 · 电量未知"
+    },
+    {
+      "name": "hp_wearable_offline_battery",
+      "value": "{0} 不在身边 · 上次连接 {1} · 电量未知"
+    },
+    {
+      "name": "hp_health_ai_detail",
+      "value": "查看健康分与 AI 解读（详细版）"
+    },
+    {
+      "name": "hp_guidance_title",
+      "value": "今日康养准则"
+    },
+    {
+      "name": "hp_view_full_guidance",
+      "value": "查看完整准则"
+    },
+    {
+      "name": "hp_health_data",
+      "value": "健康数据"
+    },
+    {
+      "name": "hp_companion_title",
+      "value": "今日陪伴"
+    },
+    {
+      "name": "hp_companion_hint",
+      "value": "提醒通知可一键打卡"
+    },
+    {
+      "name": "hp_more_metrics",
+      "value": "更多健康指标数据"
+    },
+    {
+      "name": "hp_more",
+      "value": "更多"
+    },
+    {
+      "name": "hp_updated_prefix",
+      "value": "更新于 {0}"
+    },
+    {
+      "name": "hp_wearable_caveat",
+      "value": "智能穿戴设备/手环为光电估算，血压、血氧、HRV 仅作趋势参考，临床测量优先。"
+    },
+    {
+      "name": "hp_morning_voice_on",
+      "value": "语音开"
+    },
+    {
+      "name": "hp_morning_voice_off",
+      "value": "语音关"
+    },
+    {
+      "name": "hp_morning_entry",
+      "value": "每日问候语"
+    },
+    {
+      "name": "hp_referral_title",
+      "value": "推荐有礼"
+    },
+    {
+      "name": "hp_referral_sub",
+      "value": "分享得积分"
+    },
+    {
+      "name": "hp_membership_sub",
+      "value": "开通后查看年度额度"
+    },
+    {
+      "name": "hp_home_date_suffix",
+      "value": " · 每日康养"
+    },
+    {
+      "name": "hp_greeting_night",
+      "value": "夜深了"
+    },
+    {
+      "name": "hp_greeting_noon",
+      "value": "中午好"
+    },
+    {
+      "name": "hp_greeting_afternoon",
+      "value": "下午好"
+    },
+    {
+      "name": "hp_greeting_evening",
+      "value": "晚上好"
+    },
+    {
+      "name": "hp_companion_morning",
+      "value": "晨起问候"
+    },
+    {
+      "name": "hp_companion_nap",
+      "value": "午睡"
+    },
+    {
+      "name": "hp_companion_dinner",
+      "value": "晚餐"
+    },
+    {
+      "name": "hp_companion_sleep",
+      "value": "睡眠"
+    },
+    {
+      "name": "hp_companion_done",
+      "value": "已记录"
+    },
+    {
+      "name": "hp_companion_todo",
+      "value": "待记录"
+    },
+    {
+      "name": "hp_companion_greeted",
+      "value": "已问候"
+    },
+    {
+      "name": "hp_companion_pending_greet",
+      "value": "待问候"
+    },
+    {
+      "name": "hp_chat_title",
+      "value": "康养问询"
+    },
+    {
+      "name": "hp_chat_sub",
+      "value": "带着你的档案，开始一次康养问询"
+    },
+    {
+      "name": "hp_chat_welcome",
+      "value": "你好，{0}。\n今天身体和心情怎么样？可以按自己的节奏描述，也可以直接写下想了解的问题。"
+    },
+    {
+      "name": "hp_chat_hint",
+      "value": "说说此刻的感受，或想问的一件事…"
+    },
+    {
+      "name": "hp_chat_quick_daily",
+      "value": "今日我身体状态如何？"
+    },
+    {
+      "name": "hp_chat_quick_sleep",
+      "value": "最近总是睡不踏实"
+    },
+    {
+      "name": "hp_chat_quick_throat",
+      "value": "喉咙有点不舒服，想了解怎么照顾"
+    },
+    {
+      "name": "hp_chat_quick_today",
+      "value": "今天适合做点什么"
+    },
+    {
+      "name": "hp_chat_history",
+      "value": "历史问询"
+    },
+    {
+      "name": "hp_chat_archive",
+      "value": "档案"
+    },
+    {
+      "name": "hp_chat_attach",
+      "value": "附件"
+    },
+    {
+      "name": "hp_chat_voice",
+      "value": "语音"
+    },
+    {
+      "name": "hp_chat_send",
+      "value": "发送"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_title",
+      "value": "语音暂不可用"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_msg",
+      "value": "当前设备没有可用的语音识别服务。可在系统设置中安装或启用语音服务，也可以改用文字提问。"
+    },
+    {
+      "name": "hp_chat_use_text",
+      "value": "改用文字提问"
+    },
+    {
+      "name": "hp_chat_voice_error",
+      "value": "语音识别失败，可改用文字提问。"
+    },
+    {
+      "name": "hp_chat_default_title",
+      "value": "康养问询"
+    },
+    {
+      "name": "hp_care_title",
+      "value": "健康档案"
+    },
+    {
+      "name": "hp_care_edit",
+      "value": "编辑档案"
+    },
+    {
+      "name": "hp_care_name",
+      "value": "我的康养档案"
+    },
+    {
+      "name": "hp_care_meta",
+      "value": "本人 · 年龄未知 · 体质未评估"
+    },
+    {
+      "name": "hp_care_overview_title",
+      "value": "健康综合概览"
+    },
+    {
+      "name": "hp_care_overview_loading",
+      "value": "正在根据档案、体检、文档和日常记录生成概览…"
+    },
+    {
+      "name": "hp_care_overview_voice",
+      "value": "语音解读"
+    },
+    {
+      "name": "hp_care_overview_refresh",
+      "value": "刷新分析"
+    },
+    {
+      "name": "hp_care_tab_archive",
+      "value": "档案"
+    },
+    {
+      "name": "hp_care_tab_checkup",
+      "value": "体检"
+    },
+    {
+      "name": "hp_care_tab_family",
+      "value": "家人"
+    },
+    {
+      "name": "hp_care_tab_device",
+      "value": "设备"
+    },
+    {
+      "name": "hp_care_bp",
+      "value": "血压"
+    },
+    {
+      "name": "hp_care_sleep",
+      "value": "睡眠"
+    },
+    {
+      "name": "hp_care_steps",
+      "value": "步数"
+    },
+    {
+      "name": "hp_care_recent_checkup",
+      "value": "最近体检"
+    },
+    {
+      "name": "hp_care_add",
+      "value": "+ 添加"
+    },
+    {
+      "name": "hp_care_upload_doc",
+      "value": "上传康养文档"
+    },
+    {
+      "name": "hp_care_no_checkup",
+      "value": "暂无体检记录"
+    },
+    {
+      "name": "hp_care_checkup_hint",
+      "value": "上传体检报告后自动归档"
+    },
+    {
+      "name": "hp_care_pending",
+      "value": "待添加"
+    },
+    {
+      "name": "hp_care_family",
+      "value": "家庭空间"
+    },
+    {
+      "name": "hp_care_family_sub",
+      "value": "5 人家庭 · 已加入 2 人"
+    },
+    {
+      "name": "hp_care_manage_family",
+      "value": "管理家人档案"
+    },
+    {
+      "name": "hp_care_device",
+      "value": "康养手环"
+    },
+    {
+      "name": "hp_care_device_none",
+      "value": "未连接设备 · 点此添加"
+    },
+    {
+      "name": "hp_care_manage",
+      "value": "管理"
+    },
+    {
+      "name": "hp_care_wearable_updated",
+      "value": "可穿戴数据 等待同步"
+    },
+    {
+      "name": "hp_care_more",
+      "value": "更多档案功能"
+    },
+    {
+      "name": "hp_care_family_placeholder",
+      "value": "我的家庭"
+    },
+    {
+      "name": "hp_care_eyebrow",
+      "value": "MY CARE ARCHIVE"
+    },
+    {
+      "name": "hp_tk_title",
+      "value": "TOKEN 加油包"
+    },
+    {
+      "name": "hp_tk_balance",
+      "value": "TOKEN 余额"
+    },
+    {
+      "name": "hp_tk_balance_line",
+      "value": "当前余额 {0} 点"
+    },
+    {
+      "name": "hp_tk_total_bought",
+      "value": "累计购买 {0} 点"
+    },
+    {
+      "name": "hp_tk_total_used",
+      "value": "累计消耗 {0} 点"
+    },
+    {
+      "name": "hp_tk_expiring",
+      "value": "{0} 点将于 {1} 到期"
+    },
+    {
+      "name": "hp_tk_products",
+      "value": "购买 TOKEN"
+    },
+    {
+      "name": "hp_tk_tokens",
+      "value": "{0} 点"
+    },
+    {
+      "name": "hp_tk_valid_single",
+      "value": "{0} 天有效 · 单点 ¥{1}"
+    },
+    {
+      "name": "hp_tk_fold",
+      "value": "折合 {0} 次对话 · {1} 次报告解析 · {2} 次健康分析"
+    },
+    {
+      "name": "hp_tk_buy",
+      "value": "立即购买"
+    },
+    {
+      "name": "hp_tk_buying",
+      "value": "购买中…"
+    },
+    {
+      "name": "hp_tk_daily_limit",
+      "value": "每日上限 {0} 点"
+    },
+    {
+      "name": "hp_tk_usage",
+      "value": "消耗与购买流水"
+    },
+    {
+      "name": "hp_tk_orders",
+      "value": "订单记录"
+    },
+    {
+      "name": "hp_tk_empty",
+      "value": "暂无记录"
+    },
+    {
+      "name": "hp_tk_mock_note",
+      "value": "当前为开发期模拟支付，不会产生真实扣款。"
+    },
+    {
+      "name": "hp_tk_refund",
+      "value": "未支付订单可取消；已支付退款按剩余未使用点数处理，已消耗点数不支持退款。"
+    },
+    {
+      "name": "hp_tk_req_title",
+      "value": "额度已用完"
+    },
+    {
+      "name": "hp_tk_req_body",
+      "value": "本次额度已用完，可购买 TOKEN 加油包继续使用；点数仅用于 AI 对话、报告解析与健康分析。"
+    },
+    {
+      "name": "hp_tk_buy_retry",
+      "value": "购买并继续"
+    },
+    {
+      "name": "hp_tk_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "hp_tk_plan_title",
+      "value": "当前会员套餐"
+    },
+    {
+      "name": "hp_tk_plan_line",
+      "value": "已用 {0} / 上限 {1}"
+    },
+    {
+      "name": "hp_tk_feature_chat",
+      "value": "AI 健康对话"
+    },
+    {
+      "name": "hp_tk_feature_analysis",
+      "value": "健康分析解读"
+    },
+    {
+      "name": "hp_tk_feature_report",
+      "value": "报告/档案解析"
+    },
+    {
+      "name": "hp_tk_retry_hint",
+      "value": "已购买，正在为你重试…"
+    },
+    {
+      "name": "hp_tk_ledger_purchase",
+      "value": "购买 TOKEN"
+    },
+    {
+      "name": "hp_tk_ledger_consume",
+      "value": "消费"
+    },
+    {
+      "name": "hp_tk_entry_link",
+      "value": "额度不够？购买 TOKEN 包"
+    },
+    {
+      "name": "hp_tk_bought",
+      "value": "购买成功，余额已更新"
+    },
+    {
+      "name": "m_plan_quota_title",
+      "value": "本套餐年度额度"
+    },
+    {
+      "name": "m_plan_quota_line",
+      "value": "{0} 次/年"
+    },
+    {
+      "name": "hp_tk_quota_title",
+      "value": "本年度套餐额度（已用 / 剩余）"
+    },
+    {
+      "name": "hp_tk_feature_line",
+      "value": "{0}：已用 {1} / 剩余 {2}"
+    },
+    {
+      "name": "hp_tk_daily_used",
+      "value": "今日已用 {0} 点"
+    },
+    {
+      "name": "hp_tk_pack_validity",
+      "value": "有效期 {0} 天 · 单点约 ¥{1}"
+    },
+    {
+      "name": "hp_benefits_title",
+      "value": "当前权益"
+    },
+    {
+      "name": "hp_benefit_days",
+      "value": "剩余天数"
+    },
+    {
+      "name": "hp_benefit_expiry",
+      "value": "有效期至"
+    },
+    {
+      "name": "hp_benefit_seats",
+      "value": "家庭席位"
+    },
+    {
+      "name": "hp_benefit_quota",
+      "value": "本年度额度（已用 / 剩余 / 共）"
+    },
+    {
+      "name": "hp_benefit_no_quota",
+      "value": "开通后查看年度额度"
+    },
+    {
+      "name": "hp_benefit_trial",
+      "value": "试用中"
+    },
+    {
+      "name": "hp_plan_quota_line",
+      "value": "AI 对话 {0} 次/年 · 报告解析 {1} 次 · 健康分析 {2} 次"
+    },
+    {
+      "name": "hp_plan_family_bonus",
+      "value": "家庭每席位 +{0} 次 AI 对话"
+    },
+    {
+      "name": "hp_voice_page_title",
+      "value": "语音问询"
+    },
+    {
+      "name": "hp_voice_tap",
+      "value": "点击麦克风，说出你的问题"
+    },
+    {
+      "name": "hp_voice_listening",
+      "value": "正在聆听…"
+    },
+    {
+      "name": "hp_voice_text",
+      "value": "改用文字提问"
+    },
+    {
+      "name": "hp_voice_send",
+      "value": "发送"
+    },
+    {
+      "name": "hp_alert_title",
+      "value": "健康预警"
+    },
+    {
+      "name": "hp_alert_empty",
+      "value": "暂无预警，一切平稳"
+    },
+    {
+      "name": "hp_alert_ack",
+      "value": "我知道了"
+    },
+    {
+      "name": "hp_caps_title",
+      "value": "设备能力"
+    },
+    {
+      "name": "hp_caps_conn",
+      "value": "连接状态"
+    },
+    {
+      "name": "hp_caps_supp",
+      "value": "支持"
+    },
+    {
+      "name": "hp_caps_unsupp",
+      "value": "不支持"
+    },
+    {
+      "name": "hp_caps_hint",
+      "value": "以下能力由当前智能穿戴设备提供，仅作康养参考。"
+    },
+    {
+      "name": "hp_cap_hr",
+      "value": "心率"
+    },
+    {
+      "name": "hp_cap_spo2",
+      "value": "血氧"
+    },
+    {
+      "name": "hp_cap_sleep_steps",
+      "value": "睡眠 / 步数"
+    },
+    {
+      "name": "hp_cap_ecg",
+      "value": "ECG"
+    },
+    {
+      "name": "hp_cap_women",
+      "value": "女性健康"
+    },
+    {
+      "name": "hp_cap_temp",
+      "value": "体温"
+    },
+    {
+      "name": "hp_elder_title",
+      "value": "长辈模式"
+    },
+    {
+      "name": "hp_elder_on",
+      "value": "长辈模式已开启"
+    },
+    {
+      "name": "hp_elder_off",
+      "value": "长辈模式已关闭"
+    },
+    {
+      "name": "hp_elder_today",
+      "value": "今天"
+    },
+    {
+      "name": "hp_elder_body",
+      "value": "慢慢来，先照顾好自己"
+    },
+    {
+      "name": "hp_voice_hold",
+      "value": "按住说话"
+    },
+    {
+      "name": "hp_voice_release",
+      "value": "松开结束"
+    },
+    {
+      "name": "hp_voice_parsing",
+      "value": "正在解析…"
+    },
+    {
+      "name": "hp_voice_archive_ok",
+      "value": "已存档记录，请主人放心"
+    },
+    {
+      "name": "hp_voice_undo",
+      "value": "撤销"
+    },
+    {
+      "name": "hp_voice_modify",
+      "value": "修改"
+    },
+    {
+      "name": "hp_voice_time",
+      "value": "时间"
+    },
+    {
+      "name": "hp_voice_meal",
+      "value": "餐次"
+    },
+    {
+      "name": "hp_voice_items",
+      "value": "食物/内容"
+    },
+    {
+      "name": "hp_voice_symptoms",
+      "value": "症状"
+    },
+    {
+      "name": "hp_voice_not_ready",
+      "value": "语音指令服务未就绪，可先发送到问询"
+    },
+    {
+      "name": "hp_voice_mock_title",
+      "value": "演示记录，未存档"
+    },
+    {
+      "name": "hp_voice_mock_note",
+      "value": "演示模式：未写入档案，仅展示解析样例。"
+    },
+    {
+      "name": "hp_voice_undo_mock",
+      "value": "演示记录不可撤销"
+    },
+    {
+      "name": "hp_voice_failed",
+      "value": "语音处理失败，请重试"
+    },
+    {
+      "name": "hp_reg_submit",
+      "value": "注册并登录"
+    },
+    {
+      "name": "hp_reg_submitting",
+      "value": "注册中…"
+    },
+    {
+      "name": "hp_onb_submit",
+      "value": "完成引导，进入首页"
+    },
+    {
+      "name": "hp_onb_submitting",
+      "value": "保存中…"
+    },
+    {
+      "name": "hp_consent_title",
+      "value": "知情同意与隐私"
+    },
+    {
+      "name": "hp_consent_status",
+      "value": "当前状态"
+    },
+    {
+      "name": "hp_consent_version",
+      "value": "同意版本"
+    },
+    {
+      "name": "hp_consent_history",
+      "value": "同意历史"
+    },
+    {
+      "name": "hp_consent_history_pending",
+      "value": "历史接口就绪后展示真实记录（不本地伪造）"
+    },
+    {
+      "name": "hp_consent_active",
+      "value": "已同意"
+    },
+    {
+      "name": "hp_consent_revoked",
+      "value": "已撤销"
+    },
+    {
+      "name": "hp_consent_accept",
+      "value": "同意"
+    },
+    {
+      "name": "hp_consent_revoke",
+      "value": "撤销同意"
+    },
+    {
+      "name": "hp_avatar_title",
+      "value": "头像与裁剪"
+    },
+    {
+      "name": "hp_avatar_pick",
+      "value": "选择照片"
+    },
+    {
+      "name": "hp_avatar_empty",
+      "value": "还没有选择照片"
+    },
+    {
+      "name": "hp_avatar_rotate",
+      "value": "旋转 90°"
+    },
+    {
+      "name": "hp_avatar_zoom_in",
+      "value": "放大"
+    },
+    {
+      "name": "hp_avatar_zoom_out",
+      "value": "缩小"
+    },
+    {
+      "name": "hp_avatar_save",
+      "value": "保存"
+    },
+    {
+      "name": "hp_avatar_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "hp_avatar_pending",
+      "value": "头像上传接口待联调，接口就绪后启用保存（当前不会保存）"
+    },
+    {
+      "name": "hp_clinical_tools_title",
+      "value": "临床工具"
+    },
+    {
+      "name": "hp_servicehub_title",
+      "value": "全部服务"
+    },
+    {
+      "name": "hp_escalation_title",
+      "value": "升级工单"
+    },
+    {
+      "name": "hp_coach_reg_title",
+      "value": "康养师注册"
+    },
+    {
+      "name": "hp_pending_online",
+      "value": "接口联调中，暂为空列表；就绪后显示真实数据"
+    },
+    {
+      "name": "hp_consent_versions",
+      "value": "同意版本"
+    },
+    {
+      "name": "hp_consent_empty_history",
+      "value": "暂无同意记录"
+    },
+    {
+      "name": "hp_consent_effective",
+      "value": "生效时间"
+    },
+    {
+      "name": "hp_consent_revoked_at",
+      "value": "撤销时间"
+    },
+    {
+      "name": "hp_consent_recorded_at",
+      "value": "记录时间"
+    },
+    {
+      "name": "hp_uc_title",
+      "value": "康养师工作台"
+    },
+    {
+      "name": "hp_uc_welcome",
+      "value": "欢迎回来"
+    },
+    {
+      "name": "hp_uc_sub",
+      "value": "康养师 · 在线接住每一份需要"
+    },
+    {
+      "name": "hp_uc_work",
+      "value": "我的工作"
+    },
+    {
+      "name": "hp_uc_consult",
+      "value": "咨询列表"
+    },
+    {
+      "name": "hp_uc_escalation",
+      "value": "升级工单"
+    },
+    {
+      "name": "hp_uc_profile",
+      "value": "康养师资料"
+    },
+    {
+      "name": "hp_uc_logout",
+      "value": "退出康养师账号"
+    },
+    {
+      "name": "hp_uc_save",
+      "value": "保存资料"
+    },
+    {
+      "name": "hp_uc_submit",
+      "value": "提交认证审核"
+    },
+    {
+      "name": "hp_uc_empty",
+      "value": "暂无数据（接口联调后显示真实列表）"
+    },
+    {
+      "name": "hp_uu_title",
+      "value": "我的康养服务"
+    },
+    {
+      "name": "hp_uu_dashboard",
+      "value": "CARE SERVICES"
+    },
+    {
+      "name": "hp_avatar_saved",
+      "value": "头像已更新"
+    },
+    {
+      "name": "hp_avatar_failed",
+      "value": "头像上传失败"
+    },
+    {
+      "name": "hp_avatar_note",
+      "value": "旋转与缩放会应用到保存后的头像（自动居中裁剪）"
+    },
+    {
+      "name": "hp_prof_name",
+      "value": "实名/姓名"
+    },
+    {
+      "name": "hp_prof_title",
+      "value": "职称/头衔"
+    },
+    {
+      "name": "hp_prof_specialties",
+      "value": "擅长方向（逗号分隔）"
+    },
+    {
+      "name": "hp_prof_intro",
+      "value": "简介"
+    },
+    {
+      "name": "hp_prof_price",
+      "value": "咨询价格（元）"
+    },
+    {
+      "name": "hp_prof_status",
+      "value": "认证状态"
+    },
+    {
+      "name": "hp_esc_note",
+      "value": "备注内容"
+    },
+    {
+      "name": "hp_esc_add_note",
+      "value": "添加备注"
+    },
+    {
+      "name": "hp_esc_close",
+      "value": "关闭工单"
+    },
+    {
+      "name": "hp_esc_level",
+      "value": "级别"
+    },
+    {
+      "name": "hp_esc_status",
+      "value": "状态"
+    },
+    {
+      "name": "hp_esc_empty",
+      "value": "暂无工单"
+    },
+    {
+      "name": "hp_prof_saved",
+      "value": "资料已保存"
+    },
+    {
+      "name": "hp_prof_submitted",
+      "value": "已提交认证审核"
+    },
+    {
+      "name": "hp_chart_1d",
+      "value": "今日"
+    },
+    {
+      "name": "hp_metric_stats_title",
+      "value": "统计"
+    },
+    {
+      "name": "hp_metric_advice_title",
+      "value": "解读与建议"
+    },
+    {
+      "name": "hp_metric_advice_empty",
+      "value": "暂无深度解读数据（指标分析接口就绪后展示，不编造内容）"
+    },
+    {
+      "name": "pf_all",
+      "value": "全部"
+    },
+    {
+      "name": "pf_retry",
+      "value": "重试"
+    },
+    {
+      "name": "pf_merged",
+      "value": "已合并 {0} 条同类记录"
+    },
+    {
+      "name": "pf_empty_filter",
+      "value": "该筛选下暂无记录"
+    },
+    {
+      "name": "arc_version",
+      "value": "档案版本 {0}"
+    },
+    {
+      "name": "sc_title",
+      "value": "分享健康成果"
+    },
+    {
+      "name": "sc_entry_sub",
+      "value": "生成每日/每周健康成果卡，分享给家人"
+    },
+    {
+      "name": "sc_brand_note",
+      "value": "灵动康养云 · 每日康养"
+    },
+    {
+      "name": "sc_daily",
+      "value": "每日卡"
+    },
+    {
+      "name": "sc_weekly",
+      "value": "每周卡"
+    },
+    {
+      "name": "sc_today_title",
+      "value": "今日健康成果"
+    },
+    {
+      "name": "sc_week_title",
+      "value": "本周健康成果"
+    },
+    {
+      "name": "sc_invite",
+      "value": "邀请码：{0}"
+    },
+    {
+      "name": "sc_disclaimer",
+      "value": "本内容仅作日常康养参考，不构成诊断或处方。"
+    },
+    {
+      "name": "sc_privacy_name",
+      "value": "隐藏姓名"
+    },
+    {
+      "name": "sc_privacy_metrics",
+      "value": "隐藏具体指标"
+    },
+    {
+      "name": "sc_save_action",
+      "value": "保存图片"
+    },
+    {
+      "name": "sc_share_action",
+      "value": "分享"
+    },
+    {
+      "name": "sc_saved",
+      "value": "已保存图片"
+    },
+    {
+      "name": "sc_save_fail",
+      "value": "保存图片失败"
+    },
+    {
+      "name": "sc_share_fail",
+      "value": "分享失败"
+    },
+    {
+      "name": "hp_my_care_title",
+      "value": "我的康养"
+    },
+    {
+      "name": "hp_my_care_sub",
+      "value": "AI 康养师 · 今日行动与方案"
+    },
+    {
+      "name": "network_reason",
+      "value": "用于访问灵动康养云服务。"
+    },
+    {
+      "name": "background_reason",
+      "value": "用于后台同步健康数据。"
+    },
+    {
+      "name": "reminder_reason",
+      "value": "用于发布健康提醒。"
+    },
+    {
+      "name": "care_title",
+      "value": "康养关怀"
+    },
+    {
+      "name": "care_week",
+      "value": "本周小结"
+    },
+    {
+      "name": "care_checkin",
+      "value": "报个平安"
+    },
+    {
+      "name": "care_checkin_hint",
+      "value": "点一下，家人就会收到消息，不用打电话。"
+    },
+    {
+      "name": "care_wake",
+      "value": "我起床了"
+    },
+    {
+      "name": "care_leave",
+      "value": "我出门了"
+    },
+    {
+      "name": "care_return",
+      "value": "我回来了"
+    },
+    {
+      "name": "care_safe",
+      "value": "报个平安"
+    },
+    {
+      "name": "care_messages",
+      "value": "家人留言"
+    },
+    {
+      "name": "care_no_messages",
+      "value": "还没有留言，先给家人说一句吧。"
+    },
+    {
+      "name": "care_festivals",
+      "value": "节日与生日"
+    },
+    {
+      "name": "care_none_upcoming",
+      "value": "45 天内没有节日或生日。"
+    },
+    {
+      "name": "care_sos",
+      "value": "紧急求助"
+    },
+    {
+      "name": "care_sos_hint",
+      "value": "通知家人并共享当前位置；不会自动拨打 120。"
+    },
+    {
+      "name": "care_sos_confirm",
+      "value": "确认通知家人？家人会收到紧急提醒。不会自动拨打 120。"
+    },
+    {
+      "name": "care_dialect",
+      "value": "语音与方言"
+    },
+    {
+      "name": "care_dialect_hint",
+      "value": "选择后，回答会用对应口吻。"
+    },
+    {
+      "name": "care_privacy",
+      "value": "隐私与授权"
+    },
+    {
+      "name": "care_privacy_hint",
+      "value": "麦克风、相册权限在系统设置里管理。"
+    },
+    {
+      "name": "care_location",
+      "value": "外出定位"
+    },
+    {
+      "name": "care_on",
+      "value": "已开启"
+    },
+    {
+      "name": "care_off",
+      "value": "已关闭"
+    },
+    {
+      "name": "care_withdraw",
+      "value": "撤回"
+    },
+    {
+      "name": "care_regrant",
+      "value": "重新开启"
+    },
+    {
+      "name": "care_burnout",
+      "value": "照护者倦怠自评"
+    },
+    {
+      "name": "care_burnout_hint",
+      "value": "6 道题，看看自己累到什么程度（不是诊断）。"
+    },
+    {
+      "name": "care_submit",
+      "value": "提交"
+    },
+    {
+      "name": "care_referral",
+      "value": "就医转介单"
+    },
+    {
+      "name": "care_first_check",
+      "value": "今日首检"
+    },
+    {
+      "name": "care_first_check_hint",
+      "value": "先拍正面照，再拍舌照；分析只作日常康养参考，不作诊断。"
+    },
+    {
+      "name": "care_take_face",
+      "value": "拍正面照"
+    },
+    {
+      "name": "care_take_tongue",
+      "value": "拍舌照"
+    },
+    {
+      "name": "care_submit_analysis",
+      "value": "提交分析"
+    },
+    {
+      "name": "care_history",
+      "value": "历史首检"
+    },
+    {
+      "name": "care_saved",
+      "value": "已保存"
+    },
+    {
+      "name": "care_save_failed",
+      "value": "保存失败，请稍后再试"
+    },
+    {
+      "name": "care_notify",
+      "value": "通知家人"
+    },
+    {
+      "name": "care_dialect_mandarin",
+      "value": "普通话"
+    },
+    {
+      "name": "care_dialect_yue",
+      "value": "粤语"
+    },
+    {
+      "name": "care_dialect_sichuan",
+      "value": "四川话"
+    },
+    {
+      "name": "care_analyzing",
+      "value": "正在分析…"
+    }
+  ]
+}

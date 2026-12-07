@@ -1,0 +1,5564 @@
+{
+  "string": [
+    {
+      "name": "nav_home",
+      "value": "Hôm nay"
+    },
+    {
+      "name": "nav_chat",
+      "value": "Hỏi"
+    },
+    {
+      "name": "nav_records",
+      "value": "Hồ sơ"
+    },
+    {
+      "name": "nav_me",
+      "value": "Tôi"
+    },
+    {
+      "name": "settings_title",
+      "value": "Cài đặt"
+    },
+    {
+      "name": "language_label",
+      "value": "Ngôn ngữ"
+    },
+    {
+      "name": "settings_account",
+      "value": "Tài khoản & thiết bị"
+    },
+    {
+      "name": "settings_privacy",
+      "value": "Quyền riêng tư & an toàn"
+    },
+    {
+      "name": "settings_about",
+      "value": "Giới thiệu & quyền riêng tư"
+    },
+    {
+      "name": "logout",
+      "value": "Đăng xuất"
+    },
+    {
+      "name": "health_records",
+      "value": "Hồ sơ sức khỏe"
+    },
+    {
+      "name": "profile_completeness",
+      "value": "Độ hoàn thiện hồ sơ"
+    },
+    {
+      "name": "recent_checkups",
+      "value": "Kiểm tra sức khỏe gần đây"
+    },
+    {
+      "name": "family_space",
+      "value": "Không gian gia đình"
+    },
+    {
+      "name": "devices_data",
+      "value": "Thiết bị & dữ liệu"
+    },
+    {
+      "name": "health_tools",
+      "value": "Công cụ sức khỏe"
+    },
+    {
+      "name": "view_records",
+      "value": "Xem hồ sơ"
+    },
+    {
+      "name": "coach",
+      "value": "Huấn luyện viên"
+    },
+    {
+      "name": "my_consultations",
+      "value": "Tư vấn của tôi"
+    },
+    {
+      "name": "no_coach",
+      "value": "Chưa có huấn luyện viên"
+    },
+    {
+      "name": "me_title",
+      "value": "Tôi"
+    },
+    {
+      "name": "harmony_edition",
+      "value": "Lingdong Care Cloud · HarmonyOS"
+    },
+    {
+      "name": "membership_center",
+      "value": "Thành viên"
+    },
+    {
+      "name": "models",
+      "value": "Mô hình"
+    },
+    {
+      "name": "disclaimer",
+      "value": "Ứng dụng chỉ dùng để ghi chép chăm sóc hằng ngày và tham khảo tư vấn, không thay thế đánh giá y tế chuyên môn."
+    },
+    {
+      "name": "opening_space",
+      "value": "Đang mở không gian chăm sóc…"
+    },
+    {
+      "name": "hui_396c4b7ade31",
+      "value": "Cloud Chăm sóc Sức khỏe Linh Động"
+    },
+    {
+      "name": "hui_87e041809d75",
+      "value": "Từ từ thôi, hôm nay muốn trò chuyện gì?"
+    },
+    {
+      "name": "hui_8d358c910482",
+      "value": "Không gian đồng hành chăm sóc sức khỏe của bạn. Ghi lại cơ thể, giấc ngủ và tâm trạng, cũng ghi lại từng ngày được chăm sóc."
+    },
+    {
+      "name": "hui_c66d12e54f57",
+      "value": "Lần đầu đến? Đăng ký tài khoản mới."
+    },
+    {
+      "name": "hui_2825e7a293c7",
+      "value": "Đăng nhập nghĩa là bạn đồng ý rằng hồ sơ sức khỏe chỉ được dùng cho mục đích tham khảo chăm sóc sức khỏe hằng ngày."
+    },
+    {
+      "name": "hui_c9f3520d54a1",
+      "value": "Hôm nay hãy cứ từ từ, chăm sóc bản thân trước đã"
+    },
+    {
+      "name": "hui_a6d080b7501f",
+      "value": "Hôm nay, bạn muốn tìm hiểu gì?"
+    },
+    {
+      "name": "hui_9664aaf61bc4",
+      "value": "Hãy nói rõ một điều bạn quan tâm nhất lúc này, phần còn lại chúng ta sẽ làm từng bước."
+    },
+    {
+      "name": "hui_cef5eb3a227f",
+      "value": "Bắt đầu tư vấn chăm sóc sức khỏe"
+    },
+    {
+      "name": "hui_d2a51079092f",
+      "value": "Công cụ sức khỏe"
+    },
+    {
+      "name": "hui_eab1a5686a7f",
+      "value": "Hồ sơ đã hoàn thiện, hãy tiếp tục duy trì."
+    },
+    {
+      "name": "hui_b571eca2de21",
+      "value": "Tất cả ›"
+    },
+    {
+      "name": "hui_3c219c6065a3",
+      "value": "Chưa có hồ sơ khám sức khỏe, sau khi tải lên báo cáo sẽ tự động phân tích và lưu trữ."
+    },
+    {
+      "name": "hui_e8b80b5f0998",
+      "value": "Quản lý ›"
+    },
+    {
+      "name": "hui_851b69dafd55",
+      "value": "Kết nối Bluetooth tiêu chuẩn ›"
+    },
+    {
+      "name": "hui_c3b56768ac20",
+      "value": "Hỏi đáp chăm sóc sức khỏe"
+    },
+    {
+      "name": "hui_98fd0cbd9c31",
+      "value": "Mô hình"
+    },
+    {
+      "name": "hui_28ff5ffe95bb",
+      "value": "Sức khỏe"
+    },
+    {
+      "name": "hui_c1ee9f019045",
+      "value": "Thành viên"
+    },
+    {
+      "name": "hui_be78b2058534",
+      "value": "Lịch sử"
+    },
+    {
+      "name": "hui_2e8e70958c4a",
+      "value": "Nâng cấp"
+    },
+    {
+      "name": "hui_6c14bd7f6f9e",
+      "value": "Đóng"
+    },
+    {
+      "name": "hui_8adb086c297e",
+      "value": "Thắc mắc mới"
+    },
+    {
+      "name": "hui_659beec76707",
+      "value": "Chưa có lịch sử thắc mắc"
+    },
+    {
+      "name": "hui_65fc81e16119",
+      "value": "Mở"
+    },
+    {
+      "name": "hui_3755f56f2f83",
+      "value": "Xóa"
+    },
+    {
+      "name": "hui_df3f35d450f2",
+      "value": "Đồng thuận tư vấn sức khỏe"
+    },
+    {
+      "name": "hui_7243f790257e",
+      "value": "Buổi hỏi đáp sẽ kết hợp với hồ sơ sức khỏe của bạn để cung cấp tham khảo chăm sóc sức khỏe, không thay thế chẩn đoán của bác sĩ. Vui lòng xác nhận bạn đã hiểu và đồng ý."
+    },
+    {
+      "name": "hui_4edd1d00875d",
+      "value": "Sao chép"
+    },
+    {
+      "name": "hui_2e19057052a3",
+      "value": "Tạo lại"
+    },
+    {
+      "name": "hui_01e687206f11",
+      "value": "Liên hệ chuyên gia chăm sóc sức khỏe"
+    },
+    {
+      "name": "hui_0df16289bb4f",
+      "value": "Đang tổng hợp dựa trên hồ sơ sức khỏe..."
+    },
+    {
+      "name": "hui_2f752c005ec5",
+      "value": "Xóa"
+    },
+    {
+      "name": "hui_be8da62ea113",
+      "value": "Hình ảnh"
+    },
+    {
+      "name": "hui_49deaf7da20d",
+      "value": "Tệp tin"
+    },
+    {
+      "name": "hui_1214d633a448",
+      "value": "Gửi"
+    },
+    {
+      "name": "hui_c33ca2dc8099",
+      "value": "Nâng cấp lên nhân viên hỗ trợ"
+    },
+    {
+      "name": "hui_e70e291bad60",
+      "value": "Gửi khi khẩn cấp hoặc cần chuyên gia chăm sóc sức khỏe theo dõi; trường hợp cấp cứu hãy gọi trực tiếp 120."
+    },
+    {
+      "name": "hui_38108eaa1d32",
+      "value": "Làm mới"
+    },
+    {
+      "name": "hui_b35a5530d746",
+      "value": "Xem báo cáo đầy đủ"
+    },
+    {
+      "name": "hui_87026265e0ff",
+      "value": "Chưa có hồ sơ khám sức khỏe"
+    },
+    {
+      "name": "hui_2ae44c6d203e",
+      "value": "Hồ sơ sức khỏe đầy đủ"
+    },
+    {
+      "name": "hui_8c59a69b6752",
+      "value": "Chỉnh sửa hồ sơ"
+    },
+    {
+      "name": "hui_b7388a34a241",
+      "value": "Danh sách khám sức khỏe"
+    },
+    {
+      "name": "hui_ddb961b9ec41",
+      "value": "Tài liệu sức khỏe"
+    },
+    {
+      "name": "hui_19e0e3f3df89",
+      "value": "Lịch sử"
+    },
+    {
+      "name": "hui_fbbed0446f84",
+      "value": "Mục tiêu và nhiệm vụ"
+    },
+    {
+      "name": "hui_4f8ef92599cf",
+      "value": "Dòng thời gian"
+    },
+    {
+      "name": "hui_376df657e6c7",
+      "value": "Xu hướng"
+    },
+    {
+      "name": "hui_01f2c16cda65",
+      "value": "Thiết bị"
+    },
+    {
+      "name": "hui_d9db02d07adb",
+      "value": "Cập nhật"
+    },
+    {
+      "name": "hui_6fc6088e9255",
+      "value": "Thành viên gia đình"
+    },
+    {
+      "name": "hui_bf9511e6d5f2",
+      "value": "Hồ sơ cá nhân"
+    },
+    {
+      "name": "hui_379cb9ddb27b",
+      "value": "Thông tin cơ bản và thể trạng có thể chỉnh sửa; khám sức khỏe, tài liệu dùng chung dữ liệu backend với PC."
+    },
+    {
+      "name": "hui_196fa681393b",
+      "value": "Đăng ký theo lời mời"
+    },
+    {
+      "name": "hui_2cf315a79620",
+      "value": "Nhập mã mời, tham gia không gian hồ sơ sức khỏe của gia đình."
+    },
+    {
+      "name": "hui_acd2ba9ba8c6",
+      "value": "Mã mời hợp lệ"
+    },
+    {
+      "name": "hui_68b5096eb02d",
+      "value": "Đăng ký và tham gia"
+    },
+    {
+      "name": "hui_354c82629e59",
+      "value": "Đăng ký tài khoản mới"
+    },
+    {
+      "name": "hui_141d8c4dfcfe",
+      "value": "Tôi đã đọc và đồng ý"
+    },
+    {
+      "name": "hui_2ffef09c5ce1",
+      "value": "《Thỏa thuận người dùng và Chính sách quyền riêng tư》"
+    },
+    {
+      "name": "hui_60430a48e8c8",
+      "value": "Sau khi đăng ký sẽ vào hướng dẫn lần đầu, hoàn thiện hồ sơ"
+    },
+    {
+      "name": "hui_e79d2b9aabc7",
+      "value": "Trước tiên hãy hoàn thiện hồ sơ chăm sóc sức khỏe của bạn"
+    },
+    {
+      "name": "hui_687b5b9eda52",
+      "value": "Thông tin này sẽ là cơ sở cho việc tư vấn và hồ sơ, bạn có thể bổ sung thêm trong hồ sơ sau đó."
+    },
+    {
+      "name": "hui_77cf867de771",
+      "value": "Chưa có lịch sử"
+    },
+    {
+      "name": "hui_28a5a04e3393",
+      "value": "Hồ sơ khám sức khỏe"
+    },
+    {
+      "name": "hui_2cd9e6ce817d",
+      "value": "Thêm mới"
+    },
+    {
+      "name": "hui_a977650db1ae",
+      "value": "Tải lên"
+    },
+    {
+      "name": "hui_913e27627526",
+      "value": "Chưa có tài liệu sức khỏe"
+    },
+    {
+      "name": "hui_3ef22197ed7c",
+      "value": "Mỗi dòng dưới đây là một mục, khi lưu sẽ được thêm vào hồ sơ:"
+    },
+    {
+      "name": "hui_b1b430342c2b",
+      "value": "Lối sống"
+    },
+    {
+      "name": "hui_83b4580159f0",
+      "value": "Chi tiết kiểm tra sức khỏe"
+    },
+    {
+      "name": "hui_6b2add2649dd",
+      "value": "Chi tiết báo cáo"
+    },
+    {
+      "name": "hui_af57b02c34e8",
+      "value": "Phân tích"
+    },
+    {
+      "name": "hui_ea1e9e81fcb8",
+      "value": "Tạo theo hồ sơ"
+    },
+    {
+      "name": "hui_dd6083e39e2c",
+      "value": "Báo cáo tuần"
+    },
+    {
+      "name": "hui_5adb4f79d1c8",
+      "value": "Báo cáo tuần này"
+    },
+    {
+      "name": "hui_5444202bfd22",
+      "value": "Thêm mục tiêu"
+    },
+    {
+      "name": "hui_88aadc3fdd27",
+      "value": "Lưu tiến độ"
+    },
+    {
+      "name": "hui_3b6ea0c5b129",
+      "value": "Mục tiêu sức khỏe"
+    },
+    {
+      "name": "hui_8476f0e11ec2",
+      "value": "Chưa có mục tiêu"
+    },
+    {
+      "name": "hui_57043c0a0eb5",
+      "value": "Ghi lại tiến trình"
+    },
+    {
+      "name": "hui_2de2818c5b9f",
+      "value": "Thêm nhiệm vụ"
+    },
+    {
+      "name": "hui_3172b317f9fc",
+      "value": "Nhiệm vụ"
+    },
+    {
+      "name": "hui_15652e6de74c",
+      "value": "Chưa có nhiệm vụ"
+    },
+    {
+      "name": "hui_33246f6a5e5b",
+      "value": "Hoàn thành"
+    },
+    {
+      "name": "hui_31a98593f16d",
+      "value": "Bỏ qua"
+    },
+    {
+      "name": "hui_4d0b4688c787",
+      "value": "Hủy"
+    },
+    {
+      "name": "hui_97dad377a986",
+      "value": "Dòng thời gian sức khỏe"
+    },
+    {
+      "name": "hui_4562024ddec7",
+      "value": "Ứng dụng"
+    },
+    {
+      "name": "hui_1fac91cd5440",
+      "value": "Chưa có sự kiện nào trên dòng thời gian"
+    },
+    {
+      "name": "hui_56686fff04d6",
+      "value": "Xu hướng kiểm tra sức khỏe"
+    },
+    {
+      "name": "hui_c26b7c3462c0",
+      "value": "Quét Bluetooth tiêu chuẩn"
+    },
+    {
+      "name": "hui_f000094b4fcd",
+      "value": "Chạm thiết bị để kết nối; hệ thống tự động đọc đặc tính sức khỏe tiêu chuẩn."
+    },
+    {
+      "name": "hui_ec3c7af0ccf1",
+      "value": "Hiện chưa có thiết bị đã đăng ký"
+    },
+    {
+      "name": "hui_e44d78b62909",
+      "value": "Quét và thử kết nối thiết bị sức khỏe BLE tiêu chuẩn; sau khi kết nối sẽ đăng ký đặc tính sức khỏe tiêu chuẩn."
+    },
+    {
+      "name": "hui_a821c2342f2f",
+      "value": "Thang đo tâm lý"
+    },
+    {
+      "name": "hui_b4b7603f32a3",
+      "value": "Vui lòng chọn tần suất các vấn đề sau đây gây phiền toái cho bạn trong hai tuần gần đây."
+    },
+    {
+      "name": "hui_e8365dd4f051",
+      "value": "Phỏng vấn có cấu trúc"
+    },
+    {
+      "name": "hui_6cc83276d3f6",
+      "value": "Phân tích triệu chứng"
+    },
+    {
+      "name": "hui_90f9f722b9ca",
+      "value": "Phân tích lưỡi"
+    },
+    {
+      "name": "hui_83a7d9ceab95",
+      "value": "Hồ sơ tư vấn có cấu trúc (SOAP)"
+    },
+    {
+      "name": "hui_e70f7a88d16c",
+      "value": "Thang đo tâm lý (PHQ-9 / GAD-7)"
+    },
+    {
+      "name": "hui_595532224e21",
+      "value": "An toàn sử dụng thuốc"
+    },
+    {
+      "name": "hui_ed58a95ba831",
+      "value": "Kiểm tra thuốc"
+    },
+    {
+      "name": "hui_81ffc26ce4c1",
+      "value": "Chăm sóc sức khỏe dự phòng"
+    },
+    {
+      "name": "hui_953229c1f70b",
+      "value": "Nhận lời khuyên phòng ngừa"
+    },
+    {
+      "name": "hui_183414408d44",
+      "value": "Quản lý mô hình"
+    },
+    {
+      "name": "hui_d5474e1393f7",
+      "value": "Có thể cấu hình API Key, địa chỉ dịch vụ, kiểm tra kết nối, và thêm mô hình/nhà cung cấp tùy chỉnh; để trống để sử dụng mô hình mặc định của hệ thống."
+    },
+    {
+      "name": "hui_7f06ec27ae46",
+      "value": "Lựa chọn hiện tại"
+    },
+    {
+      "name": "hui_96861813fa96",
+      "value": "Thêm nhà cung cấp mới"
+    },
+    {
+      "name": "hui_a6cc75c182f1",
+      "value": "Thêm nhà cung cấp tùy chỉnh"
+    },
+    {
+      "name": "hui_5d5815647c76",
+      "value": "Thu gọn"
+    },
+    {
+      "name": "hui_a5ddc0524d43",
+      "value": "Thêm mô hình tùy chỉnh"
+    },
+    {
+      "name": "hui_d7d7ce790b9a",
+      "value": "Cấu hình"
+    },
+    {
+      "name": "hui_a7f814c0a40d",
+      "value": "Chỉnh sửa"
+    },
+    {
+      "name": "hui_f24ddc2bef8f",
+      "value": "Đã chọn"
+    },
+    {
+      "name": "hui_70b208202ce5",
+      "value": "Chọn"
+    },
+    {
+      "name": "hui_eecf139e11d5",
+      "value": "Nhà cung cấp tùy chỉnh"
+    },
+    {
+      "name": "hui_f9301cbf146e",
+      "value": "API Key được mã hóa lưu trữ ở backend; xác thực và mô hình tùy chỉnh đều dùng chung giao diện với PC."
+    },
+    {
+      "name": "hui_1ded56371d1a",
+      "value": "Giới thiệu và quyền riêng tư"
+    },
+    {
+      "name": "hui_b9ab95b1a7be",
+      "value": "Phiên bản HarmonyOS gốc 1.0.0"
+    },
+    {
+      "name": "hui_4e970631b4a1",
+      "value": "Công cụ ghi chép chăm sóc sức khỏe và tư vấn dựa trên nền tảng y học, không cung cấp chẩn đoán, đơn thuốc hoặc điều trị."
+    },
+    {
+      "name": "hui_4ca624a6d275",
+      "value": "Thông báo quyền riêng tư"
+    },
+    {
+      "name": "hui_a682ed7a7195",
+      "value": "1. Hồ sơ sức khỏe chỉ được sử dụng để ghi chép chăm sóc sức khỏe, ngữ cảnh tư vấn và phân tích báo cáo của bạn."
+    },
+    {
+      "name": "hui_f47e01715d79",
+      "value": "2. Dữ liệu được lưu trong tài khoản của bạn, không bán cho bên thứ ba không liên quan."
+    },
+    {
+      "name": "hui_d0b0950e9f9c",
+      "value": "3. Báo cáo tải lên chỉ được dùng để phân tích và lưu trữ, bạn có thể quản lý bất cứ lúc nào trong hồ sơ."
+    },
+    {
+      "name": "hui_89e2190d802d",
+      "value": "4. Nội dung tư vấn sẽ kết hợp với hồ sơ để tạo đề xuất tham khảo, không thay thế đánh giá của bác sĩ."
+    },
+    {
+      "name": "hui_e82379264531",
+      "value": "5. Nếu cần hủy đăng ký hoặc xóa dữ liệu, vui lòng liên hệ quản trị viên qua phản hồi trong ứng dụng."
+    },
+    {
+      "name": "hui_e961612a3539",
+      "value": "6. Nội dung tư vấn do AI tạo ra, có thể có sai sót; không cấu thành chẩn đoán, đơn thuốc hoặc khuyến nghị điều trị."
+    },
+    {
+      "name": "hui_1025a260cb9b",
+      "value": "7. Hình ảnh lưỡi/hình ảnh chỉ dùng để phân tích lần này và ghi chép hồ sơ, không dùng để huấn luyện mô hình bên thứ ba."
+    },
+    {
+      "name": "hui_826abe03b659",
+      "value": "8. Trong trường hợp cấp cứu hoặc khủng hoảng tâm lý, vui lòng gọi ngay 120 / 12356, đừng chỉ dựa vào phản hồi trực tuyến."
+    },
+    {
+      "name": "hui_86e118291ed4",
+      "value": "Địa chỉ dịch vụ"
+    },
+    {
+      "name": "hui_6954c60cb8f5",
+      "value": "Chi tiết tư vấn"
+    },
+    {
+      "name": "hui_188896795f1d",
+      "value": "Xuất"
+    },
+    {
+      "name": "hui_7c107cebfcc3",
+      "value": "Xuất Markdown"
+    },
+    {
+      "name": "hui_74b9e25cb5ac",
+      "value": "Bộ dữ liệu mở về ảnh lưỡi"
+    },
+    {
+      "name": "hui_aef6cb305a57",
+      "value": "Đánh giá baseline mô hình"
+    },
+    {
+      "name": "hui_019cb5b8b5b4",
+      "value": "Xem trước mẫu"
+    },
+    {
+      "name": "hui_b41561d80765",
+      "value": "Trang trước"
+    },
+    {
+      "name": "hui_67a246a344ae",
+      "value": "Trang tiếp theo"
+    },
+    {
+      "name": "hui_4d7707edde19",
+      "value": "Hồ sơ tư vấn"
+    },
+    {
+      "name": "hui_6e029eb2f7ab",
+      "value": "Lịch sử tư vấn"
+    },
+    {
+      "name": "hui_b12ffe6600fe",
+      "value": "Xem chi tiết / Xuất ›"
+    },
+    {
+      "name": "hui_ad2a7710a6ff",
+      "value": "Chi tiết chuyên gia dưỡng sinh"
+    },
+    {
+      "name": "hui_da76744b0d4a",
+      "value": "Bắt đầu tư vấn"
+    },
+    {
+      "name": "hui_3507dd0bd43a",
+      "value": "Tư vấn dưỡng sinh của tôi"
+    },
+    {
+      "name": "hui_53a7f806c951",
+      "value": "Chưa có hồ sơ tư vấn"
+    },
+    {
+      "name": "hui_f9f59759615c",
+      "value": "Phân tích lưỡi chỉ dùng để tham khảo dưỡng sinh, không thay thế chẩn đoán của bác sĩ."
+    },
+    {
+      "name": "hui_432b3447b1fb",
+      "value": "Cập nhật chờ xác nhận"
+    },
+    {
+      "name": "hui_7db287d173d4",
+      "value": "Chưa có cập nhật chờ xác nhận"
+    },
+    {
+      "name": "hui_d84129b8beb2",
+      "value": "Bỏ qua"
+    },
+    {
+      "name": "hui_f05cd1f881c7",
+      "value": "Tạo lại"
+    },
+    {
+      "name": "hui_ec38b8e8b562",
+      "value": "Tóm tắt hồ sơ"
+    },
+    {
+      "name": "hui_6327f51285d1",
+      "value": "Kiến thức sức khỏe"
+    },
+    {
+      "name": "hui_fadf24dbc5a9",
+      "value": "Lưu"
+    },
+    {
+      "name": "hui_b728dae549d7",
+      "value": "Chưa có hồ sơ, nhấn để tạo lại."
+    },
+    {
+      "name": "hui_9146d466ac8c",
+      "value": "Tạo hồ sơ"
+    },
+    {
+      "name": "hui_ea277bcf2114",
+      "value": "Nhãn rủi ro"
+    },
+    {
+      "name": "hui_c2b13591678b",
+      "value": "Quan tâm gần đây"
+    },
+    {
+      "name": "hui_90b874836baf",
+      "value": "Mục tiêu hồ sơ"
+    },
+    {
+      "name": "hui_dde5b0f72f75",
+      "value": "Chỉnh sửa hồ sơ"
+    },
+    {
+      "name": "hui_9a92fb3f8583",
+      "value": "Hồ sơ gia đình"
+    },
+    {
+      "name": "hui_3d96750f4657",
+      "value": "Mời"
+    },
+    {
+      "name": "hui_0cda8d1c7182",
+      "value": "Tạo mới"
+    },
+    {
+      "name": "hui_e605800c96c1",
+      "value": "Mã mời gia đình"
+    },
+    {
+      "name": "hui_cbdbc9e57bb5",
+      "value": "Thành viên gia đình sau khi đăng nhập, nhập mã mời tại 'Của tôi - Hồ sơ gia đình' để tham gia"
+    },
+    {
+      "name": "hui_bd09d526e374",
+      "value": "Thêm thành viên"
+    },
+    {
+      "name": "hui_3968f1b3aa89",
+      "value": "Xóa gia đình"
+    },
+    {
+      "name": "hui_ea5fba905162",
+      "value": "Lưu thành viên"
+    },
+    {
+      "name": "hui_25e74dceac64",
+      "value": "Hiện tại"
+    },
+    {
+      "name": "hui_e14cce449318",
+      "value": "Chuyển sang thành viên này"
+    },
+    {
+      "name": "hui_d5ec81af291b",
+      "value": "Dữ liệu sức khỏe chỉ được sử dụng cho hồ sơ, tư vấn và phân tích báo cáo của bạn; không tải lên cho bên thứ ba không liên quan."
+    },
+    {
+      "name": "hui_2edefd2d6b77",
+      "value": "Quyền Bluetooth chỉ được sử dụng khi bạn nhấn quét/kết nối thiết bị; có thể tắt bất cứ lúc nào trong cài đặt hệ thống."
+    },
+    {
+      "name": "hui_60f5c19aea2b",
+      "value": "Trường hợp khẩn cấp/khủng hoảng tâm lý, vui lòng gọi 120 hoặc 12356."
+    },
+    {
+      "name": "hui_fd99384600ee",
+      "value": "Thu hồi đồng thuận"
+    },
+    {
+      "name": "hui_2efda4632a73",
+      "value": "Trung tâm thành viên"
+    },
+    {
+      "name": "hui_adee6d0d59e3",
+      "value": "Số thành viên gói gia đình"
+    },
+    {
+      "name": "hui_4912771a4216",
+      "value": "người"
+    },
+    {
+      "name": "hui_46e3dbac42ff",
+      "value": "Thanh toán trong giai đoạn phát triển là thanh toán mô phỏng, sẽ không trừ tiền thật; gói gia đình tính phí theo số người."
+    },
+    {
+      "name": "hmsg_d2e621643d22",
+      "value": "Đã lưu ngôn ngữ"
+    },
+    {
+      "name": "hmsg_0c8a5dcdd48b",
+      "value": "Đã rút lại sự đồng ý có thông tin"
+    },
+    {
+      "name": "hmsg_c29032031db5",
+      "value": "Đã đồng ý với chấp thuận có thông tin về tư vấn sức khỏe"
+    },
+    {
+      "name": "hmsg_9ab47e3824cc",
+      "value": "Mục tiêu đã được lưu trữ"
+    },
+    {
+      "name": "hmsg_462dc8bcfe23",
+      "value": "Đã áp dụng cập nhật hồ sơ"
+    },
+    {
+      "name": "hmsg_c44f306a10b2",
+      "value": "Đã kích hoạt tư cách thành viên"
+    },
+    {
+      "name": "hmsg_14bd8135122a",
+      "value": "Đã cập nhật tiến độ mục tiêu"
+    },
+    {
+      "name": "hmsg_adbd70ad912a",
+      "value": "Đã gửi yêu cầu tư vấn, đang chờ phản hồi từ chuyên gia sức khỏe"
+    },
+    {
+      "name": "hmsg_85752ec40caa",
+      "value": "Đã kích hoạt phân tích"
+    },
+    {
+      "name": "hmsg_299eaf8e797e",
+      "value": "Tên gia đình không được để trống"
+    },
+    {
+      "name": "hmsg_58e5ee1c84d7",
+      "value": "Thông tin gia đình đã được cập nhật"
+    },
+    {
+      "name": "hmsg_072c94a0318a",
+      "value": "Vui lòng nhập tên gia đình"
+    },
+    {
+      "name": "hmsg_b08423d86650",
+      "value": "Gia đình đã được tạo"
+    },
+    {
+      "name": "hmsg_65e9636d7b79",
+      "value": "Vui lòng chọn gia đình trước"
+    },
+    {
+      "name": "hmsg_ea19f8eecc88",
+      "value": "Vui lòng nhập tên thành viên"
+    },
+    {
+      "name": "hmsg_63a87380d452",
+      "value": "Thành viên gia đình đã được thêm"
+    },
+    {
+      "name": "hmsg_8db82a330b77",
+      "value": "Mã mời đã được tạo"
+    },
+    {
+      "name": "hmsg_b03c4a661ec9",
+      "value": "Gia đình đã bị xóa"
+    },
+    {
+      "name": "hmsg_94edf469ed65",
+      "value": "Vui lòng nhập tóm tắt khám sức khỏe hoặc ít nhất một chỉ số"
+    },
+    {
+      "name": "hmsg_03007f529597",
+      "value": "Hồ sơ khám sức khỏe đã được thêm mới"
+    },
+    {
+      "name": "hmsg_d41e8d2e5bd6",
+      "value": "Báo cáo đã tải lên, hệ thống đang tự động phân tích"
+    },
+    {
+      "name": "hmsg_2a96e01672c0",
+      "value": "Đã kích hoạt phân tích, vui lòng làm mới sau"
+    },
+    {
+      "name": "hmsg_f60c1c741c30",
+      "value": "Hồ sơ đã được lưu"
+    },
+    {
+      "name": "hmsg_5b71afbd9259",
+      "value": "Markdown đã được tạo, có thể sao chép"
+    },
+    {
+      "name": "hmsg_f40a93705786",
+      "value": "Vui lòng cấp quyền sử dụng micrô để nhập bằng giọng nói"
+    },
+    {
+      "name": "hmsg_e381a5763d5f",
+      "value": "Đã sao chép"
+    },
+    {
+      "name": "hmsg_376b5a4ac3b9",
+      "value": "Độ tuân thủ phải từ 0 đến 100"
+    },
+    {
+      "name": "hmsg_78afcd9f3f0f",
+      "value": "Tóm tắt hồ sơ bệnh nhân không được để trống"
+    },
+    {
+      "name": "hmsg_c61f90f657bf",
+      "value": "Hồ sơ bệnh nhân đã được lưu"
+    },
+    {
+      "name": "hmsg_2c7a2823ac26",
+      "value": "Vui lòng điền nhà cung cấp và ID mô hình"
+    },
+    {
+      "name": "hmsg_488b763fbf1e",
+      "value": "Mô hình đã được cập nhật"
+    },
+    {
+      "name": "hmsg_b0f838c3dee9",
+      "value": "Mô hình tùy chỉnh đã được thêm"
+    },
+    {
+      "name": "hmsg_3e50704d1db0",
+      "value": "Nhà cung cấp đã được xóa"
+    },
+    {
+      "name": "hmsg_b16386c8a910",
+      "value": "Mô hình đã được xóa"
+    },
+    {
+      "name": "hmsg_ad1e48b46c6e",
+      "value": "Vui lòng nhập tên nhà cung cấp và địa chỉ dịch vụ"
+    },
+    {
+      "name": "hmsg_6bb2f5e96403",
+      "value": "Nhà cung cấp tùy chỉnh đã được thêm"
+    },
+    {
+      "name": "hmsg_cc3c9b7eab3f",
+      "value": "Đã chọn mô hình"
+    },
+    {
+      "name": "hmsg_ff99ad181cf7",
+      "value": "Vui lòng nhập lý do cần trợ giúp của nhân viên"
+    },
+    {
+      "name": "hmsg_a76a174a6d77",
+      "value": "Đã gửi yêu cầu hỗ trợ nhân viên, chuyên viên chăm sóc sức khỏe sẽ xử lý sớm nhất"
+    },
+    {
+      "name": "hmsg_a80f75eb65e9",
+      "value": "Vui lòng nhập mã mời"
+    },
+    {
+      "name": "hmsg_5a9cc5e89148",
+      "value": "Số điện thoại"
+    },
+    {
+      "name": "hmsg_c839a8ff1788",
+      "value": "Mật khẩu"
+    },
+    {
+      "name": "hmsg_cb5cf8f77464",
+      "value": "Tìm kiếm lịch sử hỏi đáp"
+    },
+    {
+      "name": "hmsg_b8cfb5e3f909",
+      "value": "Chia sẻ cảm nhận hiện tại, hoặc một điều bạn muốn hỏi…"
+    },
+    {
+      "name": "hmsg_a7104a7239dc",
+      "value": "Lý do cần hỗ trợ"
+    },
+    {
+      "name": "hmsg_0e9ddc7863da",
+      "value": "Thông tin liên hệ (không bắt buộc)"
+    },
+    {
+      "name": "hmsg_271a3d8ecdf7",
+      "value": "Ví dụ: ABC12345"
+    },
+    {
+      "name": "hmsg_cb9f5ebac6da",
+      "value": "Tên người dùng (ít nhất 2 ký tự)"
+    },
+    {
+      "name": "hmsg_699ec2aa3910",
+      "value": "Mật khẩu (ít nhất 6 ký tự)"
+    },
+    {
+      "name": "hmsg_be4c2616b177",
+      "value": "Họ và tên"
+    },
+    {
+      "name": "hmsg_ded1020a7cac",
+      "value": "Giới tính (Nam/Nữ)"
+    },
+    {
+      "name": "hmsg_13831fe825ea",
+      "value": "Ngày sinh YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_338681292ca1",
+      "value": "Chiều cao cm"
+    },
+    {
+      "name": "hmsg_1b1ba27447b3",
+      "value": "Cân nặng kg"
+    },
+    {
+      "name": "hmsg_d665968de1c9",
+      "value": "Thành phố thường trú"
+    },
+    {
+      "name": "hmsg_49933f51d427",
+      "value": "Ngày khám sức khỏe YYYY-MM-DD"
+    },
+    {
+      "name": "hmsg_36948e4dea0b",
+      "value": "Cơ sở khám sức khỏe"
+    },
+    {
+      "name": "hmsg_6c7015a7397e",
+      "value": "Tóm tắt kết quả khám sức khỏe"
+    },
+    {
+      "name": "hmsg_5dc84200e9b1",
+      "value": "Tên chỉ số"
+    },
+    {
+      "name": "hmsg_321b9558401a",
+      "value": "Giá trị"
+    },
+    {
+      "name": "hmsg_8ec8c8c712be",
+      "value": "Đơn vị"
+    },
+    {
+      "name": "hmsg_79bc23adfdc9",
+      "value": "Nơi thường trú"
+    },
+    {
+      "name": "hmsg_cfd2d7c195e3",
+      "value": "Nghề nghiệp"
+    },
+    {
+      "name": "hmsg_001b59dcefb9",
+      "value": "Tình trạng hôn nhân"
+    },
+    {
+      "name": "hmsg_480ab1cb3b07",
+      "value": "Người liên hệ khẩn cấp"
+    },
+    {
+      "name": "hmsg_26c2bc3e354d",
+      "value": "Số điện thoại liên hệ khẩn cấp"
+    },
+    {
+      "name": "hmsg_bc35c750a1ed",
+      "value": "Thể chất (ví dụ: thể dương hư)"
+    },
+    {
+      "name": "hmsg_3c7c00796233",
+      "value": "Tiền sử dị ứng (mỗi dòng một mục)"
+    },
+    {
+      "name": "hmsg_68b7a08d5742",
+      "value": "Tình trạng dùng thuốc (mỗi dòng một mục)"
+    },
+    {
+      "name": "hmsg_47f6b0142d62",
+      "value": "Tiền sử bệnh (mỗi dòng một mục)"
+    },
+    {
+      "name": "hmsg_e13f9142a68f",
+      "value": "Tiền sử gia đình (mỗi dòng một mục)"
+    },
+    {
+      "name": "hmsg_10504f06c5ee",
+      "value": "Tiền sử phẫu thuật (mỗi dòng một mục)"
+    },
+    {
+      "name": "hmsg_060e62993f10",
+      "value": "Tiền sử tiêm chủng (mỗi dòng một mục)"
+    },
+    {
+      "name": "hmsg_8a912812a24d",
+      "value": "Thực phẩm bổ sung (mỗi dòng một mục)"
+    },
+    {
+      "name": "hmsg_9aee95f4c594",
+      "value": "Giấc ngủ: ví dụ 23:00-7:00, khoảng 7 tiếng"
+    },
+    {
+      "name": "hmsg_4b2a7fdf0617",
+      "value": "Chế độ ăn: ví dụ thanh đạm, ít dầu ít muối"
+    },
+    {
+      "name": "hmsg_205ea4deae78",
+      "value": "Vận động: ví dụ đi bộ nhanh 3 lần mỗi tuần"
+    },
+    {
+      "name": "hmsg_9e14acbd7b68",
+      "value": "Hút thuốc: không hút / 5 điếu mỗi ngày"
+    },
+    {
+      "name": "hmsg_068f644c531e",
+      "value": "Uống rượu bia: không uống / thỉnh thoảng"
+    },
+    {
+      "name": "hmsg_16d7447b755a",
+      "value": "Cảm xúc: ví dụ áp lực công việc lớn"
+    },
+    {
+      "name": "hmsg_db6ddb242302",
+      "value": "Ghi chú hồ sơ"
+    },
+    {
+      "name": "hmsg_188505f544b3",
+      "value": "Nhãn (phân tách bằng dấu phẩy hoặc dấu chấm phẩy), v.d. tăng huyết áp, ăn chay"
+    },
+    {
+      "name": "hmsg_86ed31cae6db",
+      "value": "Tiêu đề mục tiêu mới"
+    },
+    {
+      "name": "hmsg_ba60a36336b6",
+      "value": "Giá trị mục tiêu"
+    },
+    {
+      "name": "hmsg_8b0db6787147",
+      "value": "Giá trị hiện tại"
+    },
+    {
+      "name": "hmsg_0b6b8694b87d",
+      "value": "Tiêu đề nhiệm vụ mới"
+    },
+    {
+      "name": "hmsg_7a1377b1bb31",
+      "value": "Mô tả triệu chứng hoặc vấn đề hiện tại…"
+    },
+    {
+      "name": "hmsg_5cd55b45d25f",
+      "value": "Tên thuốc, phân tách bằng dấu phẩy"
+    },
+    {
+      "name": "hmsg_28c02ea68433",
+      "value": "Tuổi"
+    },
+    {
+      "name": "hmsg_fe8aa4ef93bd",
+      "value": "Giới tính"
+    },
+    {
+      "name": "hmsg_bfe3206090f1",
+      "value": "Mã nhà cung cấp (bằng tiếng Anh, v.d. my-gateway)"
+    },
+    {
+      "name": "hmsg_75ae6a8a7dd1",
+      "value": "Tên hiển thị"
+    },
+    {
+      "name": "hmsg_6c14e3750d21",
+      "value": "Địa chỉ dịch vụ (Base URL)"
+    },
+    {
+      "name": "hmsg_3bf58a94057f",
+      "value": "Base URL (tùy chọn)"
+    },
+    {
+      "name": "hmsg_0bcc310d05f0",
+      "value": "ID mô hình (khớp với console)"
+    },
+    {
+      "name": "hmsg_8e759b9280c5",
+      "value": "Tên hiển thị (tùy chọn)"
+    },
+    {
+      "name": "hmsg_bbeec9b14698",
+      "value": "Lý do tư vấn (bắt buộc)"
+    },
+    {
+      "name": "hmsg_4263dbc90c5e",
+      "value": "Bệnh sử hiện tại"
+    },
+    {
+      "name": "hmsg_2b2923ac6680",
+      "value": "Tiền sử"
+    },
+    {
+      "name": "hmsg_35fef159378f",
+      "value": "Tiền sử gia đình"
+    },
+    {
+      "name": "hmsg_e5b9866ff71d",
+      "value": "Mô tả vấn đề bạn muốn tư vấn…"
+    },
+    {
+      "name": "hmsg_bfa073ae7d4c",
+      "value": "Giải thích bổ sung…"
+    },
+    {
+      "name": "hmsg_2db39cf01d82",
+      "value": "Mức độ tuân thủ 0-100"
+    },
+    {
+      "name": "hmsg_4bce75232e6c",
+      "value": "Mục tiêu sức khỏe (mỗi dòng một mục)"
+    },
+    {
+      "name": "hmsg_1017bc3c8069",
+      "value": "Nhãn rủi ro (phân cách bằng dấu phẩy)"
+    },
+    {
+      "name": "hmsg_adca3e6fd27b",
+      "value": "Tên gia đình, ví dụ: Gia đình tôi"
+    },
+    {
+      "name": "hmsg_dde95eb32fff",
+      "value": "Ghi chú (tùy chọn)"
+    },
+    {
+      "name": "hmsg_3ce41dfa2231",
+      "value": "Tên gia đình"
+    },
+    {
+      "name": "hmsg_e0361480e3a5",
+      "value": "Ghi chú"
+    },
+    {
+      "name": "hmsg_7dcc5ec1ee0c",
+      "value": "Tên/biệt danh thành viên"
+    },
+    {
+      "name": "ring_title",
+      "value": "Kết nối nhẫn"
+    },
+    {
+      "name": "ring_scan",
+      "value": "Quét nhẫn"
+    },
+    {
+      "name": "ring_scanning",
+      "value": "Đang quét…"
+    },
+    {
+      "name": "ring_disconnect",
+      "value": "Ngắt kết nối"
+    },
+    {
+      "name": "ring_no_device",
+      "value": "Không tìm thấy thiết bị"
+    },
+    {
+      "name": "ring_tap_scan",
+      "value": "Nhấn để quét nhẫn"
+    },
+    {
+      "name": "ring_failed",
+      "value": "Kết nối thất bại. Đảm bảo nhẫn đã bật và ở gần."
+    },
+    {
+      "name": "ring_connected",
+      "value": "Đã kết nối"
+    },
+    {
+      "name": "ring_scanning_status",
+      "value": "Đang quét nhẫn…"
+    },
+    {
+      "name": "ring_no_found",
+      "value": "Không tìm thấy nhẫn có thể kết nối"
+    },
+    {
+      "name": "ring_select",
+      "value": "Chọn thiết bị"
+    },
+    {
+      "name": "ring_hint",
+      "value": "Lưu ý: IZ18 phải tương thích Veepoo (quảng bá 0xF8F8) và được nhà sản xuất cấp quyền."
+    },
+    {
+      "name": "ring_unnamed",
+      "value": "Chưa đặt tên"
+    },
+    {
+      "name": "ring_disconnected",
+      "value": "Đã ngắt kết nối"
+    },
+    {
+      "name": "ring_connecting",
+      "value": "Đang kết nối"
+    },
+    {
+      "name": "module_desc",
+      "value": "Mô tả mô-đun"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Hồ sơ sức khỏe Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Linh Đông Khang Dưỡng"
+    },
+    {
+      "name": "voice_reason",
+      "value": "Dùng cho nhập giọng nói nội dung tư vấn sức khỏe"
+    },
+    {
+      "name": "bluetooth_reason",
+      "value": "Dùng để quét và kết nối thiết bị sức khỏe Bluetooth tiêu chuẩn"
+    },
+    {
+      "name": "location_reason",
+      "value": "Dùng để quét và kết nối thiết bị sức khỏe Bluetooth"
+    },
+    {
+      "name": "location_background_reason",
+      "value": "Dùng để lấy vị trí của người cao tuổi ở chế độ nền theo khoảng thời gian đã đặt và thông báo cho gia đình khi ra ngoài hoặc rời khỏi vùng an toàn."
+    },
+    {
+      "name": "h2_health_data",
+      "value": "Dữ liệu sức khỏe"
+    },
+    {
+      "name": "h2_wait_ring_sync",
+      "value": "Đang chờ đồng bộ nhẫn"
+    },
+    {
+      "name": "h2_health_status_link",
+      "value": "Trạng thái sức khỏe ›"
+    },
+    {
+      "name": "h2_reading_wearable",
+      "value": "Đang đọc dữ liệu thiết bị đeo…"
+    },
+    {
+      "name": "h2_abnormal",
+      "value": "Bất thường"
+    },
+    {
+      "name": "h2_more_metrics",
+      "value": "Chỉ số sức khỏe khác"
+    },
+    {
+      "name": "h2_collapse",
+      "value": "Thu gọn"
+    },
+    {
+      "name": "h2_more",
+      "value": "Thêm"
+    },
+    {
+      "name": "h2_sync_now",
+      "value": "Đồng bộ ngay"
+    },
+    {
+      "name": "h2_syncing",
+      "value": "Đang đồng bộ"
+    },
+    {
+      "name": "h2_go_connect",
+      "value": "Kết nối ›"
+    },
+    {
+      "name": "h2_comprehensive_score",
+      "value": "Điểm sức khỏe tổng hợp"
+    },
+    {
+      "name": "h2_calculating",
+      "value": "Đang tính…"
+    },
+    {
+      "name": "h2_focus_risks",
+      "value": "Cần chú ý"
+    },
+    {
+      "name": "h2_no_abnormal",
+      "value": "Không có chỉ số bất thường. Hãy tiếp tục ghi nhật ký."
+    },
+    {
+      "name": "h2_dimensions",
+      "value": "Điểm theo khía cạnh"
+    },
+    {
+      "name": "h2_no_dimensions",
+      "value": "Chưa có dữ liệu khía cạnh"
+    },
+    {
+      "name": "h2_ai_analysis",
+      "value": "Phân tích chuyên sâu bằng AI"
+    },
+    {
+      "name": "h2_weaknesses",
+      "value": "Khoảng trống hồ sơ"
+    },
+    {
+      "name": "h2_weakness_none",
+      "value": "Hồ sơ khá đầy đủ."
+    },
+    {
+      "name": "h2_priority_suggestions",
+      "value": "Nên làm trước"
+    },
+    {
+      "name": "h2_brief_button",
+      "value": "Tóm tắt ngắn (kết luận / căn cứ / hành động)"
+    },
+    {
+      "name": "h2_metrics_overview",
+      "value": "Tổng quan chỉ số"
+    },
+    {
+      "name": "h2_brief_title",
+      "value": "Tóm tắt ngắn"
+    },
+    {
+      "name": "h2_brief_subtitle",
+      "value": "Ba câu: kết luận, căn cứ và hành động tiếp theo."
+    },
+    {
+      "name": "h2_conclusion",
+      "value": "Kết luận"
+    },
+    {
+      "name": "h2_basis",
+      "value": "Căn cứ"
+    },
+    {
+      "name": "h2_action",
+      "value": "Hành động"
+    },
+    {
+      "name": "h2_got_it",
+      "value": "Đã hiểu"
+    },
+    {
+      "name": "h2_close",
+      "value": "Đóng"
+    },
+    {
+      "name": "h2_ecg_title",
+      "value": "Đo điện tâm đồ"
+    },
+    {
+      "name": "h2_ecg_connected",
+      "value": "Đã kết nối nhẫn, có thể đo điện tâm đồ một đạo trình"
+    },
+    {
+      "name": "h2_ecg_not_connected",
+      "value": "Chưa kết nối nhẫn: vui lòng kết nối IZ18 trước khi đo"
+    },
+    {
+      "name": "h2_start_measure",
+      "value": "Bắt đầu đo"
+    },
+    {
+      "name": "h2_measuring",
+      "value": "Đang đo…"
+    },
+    {
+      "name": "h2_stop",
+      "value": "Dừng"
+    },
+    {
+      "name": "h2_live_waveform",
+      "value": "Dạng sóng trực tiếp"
+    },
+    {
+      "name": "h2_result",
+      "value": "Kết quả lần này"
+    },
+    {
+      "name": "h2_ai_interpret",
+      "value": "AI diễn giải chuyên dụng"
+    },
+    {
+      "name": "h2_ai_working",
+      "value": "AI đang phân tích…"
+    },
+    {
+      "name": "h2_archive",
+      "value": "Lưu vào dòng thời gian"
+    },
+    {
+      "name": "h2_ai_interpretation",
+      "value": "AI diễn giải"
+    },
+    {
+      "name": "h2_metric_detail",
+      "value": "Chi tiết chỉ số"
+    },
+    {
+      "name": "h2_ai_followup",
+      "value": "Hỏi AI về chỉ số này"
+    },
+    {
+      "name": "h2_women_title",
+      "value": "Chu kỳ kinh nguyệt"
+    },
+    {
+      "name": "h2_refresh",
+      "value": "Đọc lại"
+    },
+    {
+      "name": "h2_women_ai",
+      "value": "Hỏi AI: chăm sóc chu kỳ kinh nguyệt"
+    },
+    {
+      "name": "h2_sync_card_title",
+      "value": "Đồng bộ dữ liệu vào hồ sơ sức khỏe"
+    },
+    {
+      "name": "h2_connected",
+      "value": "Đã kết nối"
+    },
+    {
+      "name": "h2_disconnected",
+      "value": "Chưa kết nối"
+    },
+    {
+      "name": "h2_bp_title",
+      "value": "Đo huyết áp lúc nghỉ một lần"
+    },
+    {
+      "name": "h2_temp_title",
+      "value": "Đo nhiệt độ cơ thể một lần"
+    },
+    {
+      "name": "h2_monitor_entry",
+      "value": "Cảnh báo bất thường và giám sát nền"
+    },
+    {
+      "name": "h2_notifications",
+      "value": "Cảnh báo sức khỏe"
+    },
+    {
+      "name": "h2_enable_notify",
+      "value": "Bật quyền thông báo"
+    },
+    {
+      "name": "h2_recheck_notify",
+      "value": "Kiểm tra lại quyền thông báo"
+    },
+    {
+      "name": "h2_check_once",
+      "value": "Kiểm tra và cảnh báo ngay"
+    },
+    {
+      "name": "h2_bg_monitor",
+      "value": "Giám sát nền"
+    },
+    {
+      "name": "h2_start_bg",
+      "value": "Bật giám sát nền"
+    },
+    {
+      "name": "h2_stop_bg",
+      "value": "Tắt giám sát nền"
+    },
+    {
+      "name": "h2_sync_ring_title",
+      "value": "Đồng bộ dữ liệu vào hồ sơ sức khỏe"
+    },
+    {
+      "name": "h2_voice_hint",
+      "value": "Nhập bằng giọng nói: nói \"Trạng thái sức khỏe\", \"Tóm tắt\", \"Chỉ số khác\", \"Đo ECG\" hoặc \"Đo huyết áp\" để chuyển nhanh."
+    },
+    {
+      "name": "h2_monitor_settings_btn",
+      "value": "Cảnh báo & cài đặt giám sát nền"
+    },
+    {
+      "name": "h2_bp_note",
+      "value": "Giá trị đo được ghi vào hồ sơ sức khỏe; huyết áp từ thiết bị là ước tính theo chu kỳ, chỉ để tham khảo xu hướng, đo lâm sàng được ưu tiên."
+    },
+    {
+      "name": "h2_temp_note",
+      "value": "Nếu IZ18 không hỗ trợ đo nhiệt độ, ứng dụng sẽ báo rõ và không tạo giá trị giả; thiết bị hỗ trợ sẽ ghi vào hồ sơ sức khỏe."
+    },
+    {
+      "name": "h2_metrics_caveat",
+      "value": "Ước tính quang học; huyết áp/SpO2/HRV chỉ để tham khảo xu hướng, đo lâm sàng được ưu tiên."
+    },
+    {
+      "name": "h2_health_status_title",
+      "value": "Trạng thái sức khỏe"
+    },
+    {
+      "name": "h2_ai_analyzing",
+      "value": "AI đang tổng hợp hồ sơ, kết quả khám và dữ liệu thiết bị đeo…"
+    },
+    {
+      "name": "h2_health_disclaimer",
+      "value": "Trang này được tạo tự động từ hồ sơ, kết quả khám và dữ liệu thiết bị đeo. Chỉ dùng để tham khảo sức khỏe hằng ngày, không phải chẩn đoán y tế và không thay thế bác sĩ."
+    },
+    {
+      "name": "h2_brief_note",
+      "value": "Bản tóm tắt này do AI tạo từ dữ liệu và chỉ số đã ghi. Chỉ dùng để tham khảo sức khỏe, không phải chẩn đoán y tế."
+    },
+    {
+      "name": "h2_ecg_disclaimer",
+      "value": "Lưu ý: đo ECG cần nhẫn hỗ trợ ECG; kết quả và diễn giải AI chỉ để tham khảo sức khỏe, không phải chẩn đoán y tế. Nếu đau ngực, ngất hoặc hồi hộp kéo dài, hãy đi khám ngay."
+    },
+    {
+      "name": "h2_metric_source_note",
+      "value": "Dữ liệu lấy từ bản ghi thiết bị đeo phía máy chủ (30 ngày gần nhất); ước tính quang học chỉ để tham khảo xu hướng, đo lâm sàng được ưu tiên."
+    },
+    {
+      "name": "h2_women_note",
+      "value": "Lưu ý: bản HarmonyOS hiện chỉ đọc cài đặt chu kỳ từ thiết bị (độ dài chu kỳ/khoảng cách/kỳ gần nhất). Ghi cài đặt chu kỳ và dự đoán cần năng lực thiết bị và ủy quyền của nhà sản xuất nên chưa mở, tránh ghi nhầm dữ liệu thiết bị."
+    },
+    {
+      "name": "h2_monitor_alert_rules",
+      "value": "Ngưỡng giống ứng dụng Android: nhịp tim <50 hoặc >110 bpm, SpO2 ≤93%, nhiệt độ ≥37.3 hoặc <36 ℃, giấc ngủ <5 giờ, HRV <15 ms, huyết áp ≥140/90 hoặc <90/60, stress >80. Khi vượt ngưỡng sẽ có thông báo trên máy."
+    },
+    {
+      "name": "h2_monitor_bg_desc",
+      "value": "Khi bật sẽ yêu cầu tác vụ liên tục (dataTransfer) của HarmonyOS: trong lúc ứng dụng hoạt động sẽ lấy dữ liệu thiết bị đeo mỗi 5 phút và kiểm tra bất thường; dữ liệu cập nhật sau khi đồng bộ nhẫn. Hệ thống có thể từ chối theo chính sách tiết kiệm pin, lý do sẽ được hiển thị khi thất bại."
+    },
+    {
+      "name": "h2_monitor_bg_note",
+      "value": "Lưu ý: HarmonyOS không có dịch vụ tương đương foreground service của Android. Tác vụ liên tục cần hệ thống cho phép và hiển thị thông báo thường trực; đồng bộ BLE nền bị giới hạn bởi chính sách Bluetooth hệ thống. Bản này lấy dữ liệu tổng hợp phía máy chủ khi ứng dụng hoạt động và gửi thông báo trong máy; thu thập BLE nền thực sự vẫn cần quyền hệ thống và SDK nhà sản xuất."
+    },
+    {
+      "name": "h2_bp_saved",
+      "value": "Huyết áp đo được đã ghi vào hồ sơ sức khỏe"
+    },
+    {
+      "name": "h2_temp_saved",
+      "value": "Nhiệt độ đo được đã ghi vào hồ sơ sức khỏe"
+    },
+    {
+      "name": "h2_ai_generating",
+      "value": "AI đang tạo phân tích, vui lòng đợi…"
+    },
+    {
+      "name": "h2_archived",
+      "value": "Đã lưu vào dòng thời gian hồ sơ sức khỏe"
+    },
+    {
+      "name": "h2_exit_title",
+      "value": "Thoát Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "h2_exit_message",
+      "value": "Bạn chắc chắn muốn thoát?"
+    },
+    {
+      "name": "h2_exit_ok",
+      "value": "Thoát"
+    },
+    {
+      "name": "h2_sync_failed_prefix",
+      "value": "Đồng bộ thất bại: "
+    },
+    {
+      "name": "h2_upload_failed_prefix",
+      "value": "Gửi thất bại: "
+    },
+    {
+      "name": "h2_no_new_metrics",
+      "value": "Không có chỉ số mới để gửi"
+    },
+    {
+      "name": "h2_upload_rejected_prefix",
+      "value": "Gửi được chấp nhận một phần: "
+    },
+    {
+      "name": "h2_upload_ok_prefix",
+      "value": "Gửi thành công: thêm "
+    },
+    {
+      "name": "h2_no_member",
+      "value": "Chưa đăng nhập hoặc chưa chọn thành viên"
+    },
+    {
+      "name": "h2_sync_no_ring",
+      "value": "Nhẫn chưa kết nối: hãy quét và kết nối IZ18 trước"
+    },
+    {
+      "name": "h2_reading_ring_data",
+      "value": "Đang đọc dữ liệu nhẫn…"
+    },
+    {
+      "name": "h2_uploading_health",
+      "value": "Đang gửi vào hồ sơ sức khỏe…"
+    },
+    {
+      "name": "h2_no_ring_data",
+      "value": "Không đọc được dữ liệu nhẫn: kiểm tra đeo khít và kết nối"
+    },
+    {
+      "name": "h2_notify_on",
+      "value": "Đã bật thông báo: sẽ nhắc trên máy khi vượt ngưỡng bất thường"
+    },
+    {
+      "name": "h2_notify_off",
+      "value": "Chưa bật thông báo: hãy cho phép thông báo của Lingdong Kangyang Cloud trong cài đặt hệ thống"
+    },
+    {
+      "name": "h2_bg_on",
+      "value": "Đã bật giám sát nền: lấy dữ liệu thiết bị đeo mỗi 5 phút và kiểm tra bất thường"
+    },
+    {
+      "name": "h2_bg_off",
+      "value": "Đã tắt giám sát nền"
+    },
+    {
+      "name": "h2_bg_failed_prefix",
+      "value": "Khởi động giám sát nền thất bại: "
+    },
+    {
+      "name": "h2_bg_failed_suffix",
+      "value": ". HarmonyOS giới hạn tác vụ liên tục; người dùng cần cho phép chạy nền trong cài đặt hệ thống; bản này hạ cấp thành kiểm tra khi ứng dụng hoạt động + thông báo trên máy."
+    },
+    {
+      "name": "h2_measure_failed_prefix",
+      "value": "Đo thất bại: "
+    },
+    {
+      "name": "h2_unknown_reason",
+      "value": "không rõ nguyên nhân"
+    },
+    {
+      "name": "h2_bp_no_capability",
+      "value": "Nhẫn không báo khả năng đo huyết áp (bloodPressure=0), không thể đo"
+    },
+    {
+      "name": "h2_temp_no_capability",
+      "value": "IZ18 không báo khả năng đo nhiệt độ (bit năng lực=0), thiết bị không hỗ trợ đo nhiệt độ"
+    },
+    {
+      "name": "h2_bp_start_failed",
+      "value": "Khởi động đo huyết áp thất bại: kiểm tra đeo nhẫn rồi thử lại"
+    },
+    {
+      "name": "h2_temp_start_failed",
+      "value": "Khởi động đo nhiệt độ thất bại: kiểm tra đeo nhẫn rồi thử lại"
+    },
+    {
+      "name": "h2_no_ring_measure",
+      "value": "Nhẫn chưa kết nối: hãy quét và kết nối IZ18 bên dưới"
+    },
+    {
+      "name": "h2_ring_status_pending",
+      "value": "Đã kết nối, chờ đồng bộ"
+    },
+    {
+      "name": "h2_ring_status_offline",
+      "value": "Chưa kết nối nhẫn"
+    },
+    {
+      "name": "h2_ring_syncing_hint",
+      "value": "Đang đồng bộ dữ liệu nhẫn…"
+    },
+    {
+      "name": "h2_home_ring_connected",
+      "value": "Nhẫn đã kết nối, sẵn sàng đồng bộ"
+    },
+    {
+      "name": "h2_home_ring_not_connected",
+      "value": "Chưa kết nối nhẫn: mở trang nhẫn để kết nối và tự động gửi"
+    },
+    {
+      "name": "h2_chart_7d",
+      "value": "7 ngày gần nhất"
+    },
+    {
+      "name": "h2_chart_30d",
+      "value": "30 ngày gần nhất"
+    },
+    {
+      "name": "h2_chart_avg",
+      "value": "Trung bình"
+    },
+    {
+      "name": "h2_chart_max",
+      "value": "Cao nhất"
+    },
+    {
+      "name": "h2_chart_min",
+      "value": "Thấp nhất"
+    },
+    {
+      "name": "h2_data_days",
+      "value": "Số ngày có dữ liệu"
+    },
+    {
+      "name": "h2_chart_empty",
+      "value": "Chưa có dữ liệu xu hướng, hãy đồng bộ nhẫn trước"
+    },
+    {
+      "name": "h2_chart_loading",
+      "value": "Đang tải xu hướng…"
+    },
+    {
+      "name": "h2_bp_calib_title",
+      "value": "Hiệu chuẩn huyết áp cá nhân"
+    },
+    {
+      "name": "h2_bp_calib_desc",
+      "value": "Hiệu chuẩn ước tính của nhẫn bằng số đo huyết áp tại phòng khám/nhà; chỉ ảnh hưởng hiển thị và diễn giải AI, không ghi đè giá trị gốc phía máy chủ và không ghi vào thiết bị."
+    },
+    {
+      "name": "h2_bp_calib_ref_sys",
+      "value": "Huyết áp tâm thu tham chiếu mmHg"
+    },
+    {
+      "name": "h2_bp_calib_ref_dia",
+      "value": "Huyết áp tâm trương tham chiếu mmHg"
+    },
+    {
+      "name": "h2_bp_calib_apply",
+      "value": "Hiệu chuẩn"
+    },
+    {
+      "name": "h2_bp_calib_clear",
+      "value": "Xóa hiệu chuẩn"
+    },
+    {
+      "name": "h2_bp_calib_estimate",
+      "value": "Ước tính sau hiệu chuẩn"
+    },
+    {
+      "name": "h2_bp_confidence",
+      "value": "Độ tin cậy"
+    },
+    {
+      "name": "h2_bp_original",
+      "value": "Giá trị gốc từ nhẫn"
+    },
+    {
+      "name": "h2_bp_calib_saved",
+      "value": "Đã lưu hiệu chuẩn"
+    },
+    {
+      "name": "h2_bp_calib_cleared",
+      "value": "Đã xóa hiệu chuẩn"
+    },
+    {
+      "name": "h2_bp_calib_invalid",
+      "value": "Hãy nhập giá trị tham chiếu hợp lệ (tâm thu 60–260 / tâm trương 30–160, tâm thu cao hơn tâm trương)"
+    },
+    {
+      "name": "h2_bp_calib_no_raw",
+      "value": "Chưa có giá trị huyết áp gốc từ nhẫn, hãy đồng bộ trước"
+    },
+    {
+      "name": "h2_temp_result_suffix",
+      "value": " (nhiệt độ bề mặt/cổ tay, không phải nhiệt độ lâm sàng)"
+    },
+    {
+      "name": "h3_join_title",
+      "value": "Tham gia gia đình"
+    },
+    {
+      "name": "h3_join_subtitle",
+      "value": "Nhập mã mời do người thân chia sẻ và gửi yêu cầu. Bạn có thể tham gia sau khi người tạo gia đình phê duyệt."
+    },
+    {
+      "name": "h3_invite_code",
+      "value": "Mã mời (ví dụ ABC12345)"
+    },
+    {
+      "name": "h3_submit_join",
+      "value": "Gửi yêu cầu tham gia"
+    },
+    {
+      "name": "h3_join_submitting",
+      "value": "Đang gửi…"
+    },
+    {
+      "name": "h3_join_pending",
+      "value": "Đã gửi. Đang chờ người tạo gia đình xem xét."
+    },
+    {
+      "name": "h3_join_approved",
+      "value": "Đã được duyệt. Bạn đã tham gia gia đình."
+    },
+    {
+      "name": "h3_join_rejected",
+      "value": "Yêu cầu của bạn đã bị từ chối."
+    },
+    {
+      "name": "h3_join_none",
+      "value": "Chưa có yêu cầu tham gia"
+    },
+    {
+      "name": "h3_my_requests",
+      "value": "Yêu cầu tham gia của tôi"
+    },
+    {
+      "name": "h3_status_pending",
+      "value": "Chờ duyệt"
+    },
+    {
+      "name": "h3_status_approved",
+      "value": "Đã duyệt"
+    },
+    {
+      "name": "h3_status_rejected",
+      "value": "Bị từ chối"
+    },
+    {
+      "name": "h3_status_unknown",
+      "value": "Không rõ trạng thái"
+    },
+    {
+      "name": "h3_code_required",
+      "value": "Vui lòng nhập mã mời"
+    },
+    {
+      "name": "h3_join_failed_prefix",
+      "value": "Gửi thất bại: "
+    },
+    {
+      "name": "h3_review_title",
+      "value": "Xem xét yêu cầu tham gia"
+    },
+    {
+      "name": "h3_review_pending_count",
+      "value": "Chờ duyệt:"
+    },
+    {
+      "name": "h3_review_empty",
+      "value": "Không có yêu cầu tham gia nào chờ duyệt"
+    },
+    {
+      "name": "h3_review_refresh",
+      "value": "Làm mới"
+    },
+    {
+      "name": "h3_review_load_failed",
+      "value": "Tải yêu cầu tham gia thất bại: "
+    },
+    {
+      "name": "h3_review_loading",
+      "value": "Đang tải…"
+    },
+    {
+      "name": "h3_approve",
+      "value": "Đồng ý"
+    },
+    {
+      "name": "h3_reject",
+      "value": "Từ chối"
+    },
+    {
+      "name": "h3_review_approved_toast",
+      "value": "Đã đồng ý yêu cầu"
+    },
+    {
+      "name": "h3_review_rejected_toast",
+      "value": "Đã từ chối yêu cầu"
+    },
+    {
+      "name": "h3_review_failed_prefix",
+      "value": "Thao tác duyệt thất bại: "
+    },
+    {
+      "name": "h3_relation",
+      "value": "Quan hệ"
+    },
+    {
+      "name": "h3_gender",
+      "value": "Giới tính"
+    },
+    {
+      "name": "h3_phone",
+      "value": "Số điện thoại"
+    },
+    {
+      "name": "h3_applied_at",
+      "value": "Thời gian gửi"
+    },
+    {
+      "name": "h3_join_entry",
+      "value": "Tham gia bằng mã"
+    },
+    {
+      "name": "h3_review_entry",
+      "value": "Duyệt yêu cầu"
+    },
+    {
+      "name": "h3_notify_creator_title",
+      "value": "Nhắc yêu cầu tham gia gia đình"
+    },
+    {
+      "name": "h3_notify_creator_body",
+      "value": "Có yêu cầu tham gia đang chờ duyệt. Nhấn để xử lý: "
+    },
+    {
+      "name": "h3_notify_applicant_title",
+      "value": "Kết quả yêu cầu tham gia gia đình"
+    },
+    {
+      "name": "h3_notify_applicant_approved",
+      "value": "Yêu cầu tham gia của bạn đã được duyệt"
+    },
+    {
+      "name": "h3_notify_applicant_rejected",
+      "value": "Yêu cầu tham gia của bạn đã bị từ chối"
+    },
+    {
+      "name": "h3_notify_applicant_family",
+      "value": "Gia đình: "
+    },
+    {
+      "name": "h3_code_hint",
+      "value": "Liên kết mời: https://tend.ldityun.com/downloads/join.html?code=XXXX hoặc lingdongkangyang://join?code=XXXX"
+    },
+    {
+      "name": "h3_register_pending_hint",
+      "value": "Sau khi đăng ký, yêu cầu tham gia sẽ được gửi để người tạo gia đình duyệt."
+    },
+    {
+      "name": "h3_go_review",
+      "value": "Xem yêu cầu chờ duyệt"
+    },
+    {
+      "name": "h6_close",
+      "value": "Đóng"
+    },
+    {
+      "name": "h6_status_title",
+      "value": "Giấc ngủ đêm qua và trạng thái hôm nay"
+    },
+    {
+      "name": "h6_advice_title",
+      "value": "Gợi ý chăm sóc hôm nay"
+    },
+    {
+      "name": "h6_voice_toggle",
+      "value": "Đọc lời chào hôm nay"
+    },
+    {
+      "name": "h6_voice_hint",
+      "value": "Mặc định đọc lời chào bằng giọng nói; nếu không muốn nghe hãy tắt công tắc này, cài đặt sẽ được ghi nhớ."
+    },
+    {
+      "name": "h6_daily_care_entry",
+      "value": "Đồng hành chăm sóc hằng ngày"
+    },
+    {
+      "name": "h6_got_it",
+      "value": "Đã hiểu"
+    },
+    {
+      "name": "h6_refresh",
+      "value": "Làm mới"
+    },
+    {
+      "name": "h6_sleep_state",
+      "value": "Trạng thái giấc ngủ"
+    },
+    {
+      "name": "h6_sleep_on_short",
+      "value": "Đã vào chế độ ngủ tối nay (tắt nhắc nhở còn lại)"
+    },
+    {
+      "name": "h6_sleep_off_short",
+      "value": "Chưa vào chế độ ngủ"
+    },
+    {
+      "name": "h6_nap_state",
+      "value": "Phát hiện giấc ngủ trưa"
+    },
+    {
+      "name": "h6_nap_detected_short",
+      "value": "Đã phát hiện và ghi nhận"
+    },
+    {
+      "name": "h6_nap_none",
+      "value": "Chưa phát hiện"
+    },
+    {
+      "name": "h6_reminders",
+      "value": "Nhắc nhở hôm nay"
+    },
+    {
+      "name": "h6_no_reminders",
+      "value": "Hôm nay không có nhắc nhở"
+    },
+    {
+      "name": "h6_done",
+      "value": "Hoàn thành"
+    },
+    {
+      "name": "h6_snooze",
+      "value": "Hoãn 15 phút"
+    },
+    {
+      "name": "h6_sleep_toggle",
+      "value": "Chuyển trạng thái ngủ"
+    },
+    {
+      "name": "h6_reminder_note",
+      "value": "Nhắc nhở chạy cục bộ theo lịch máy chủ; ứng dụng cần đang chạy hoặc đã bật giám sát nền."
+    },
+    {
+      "name": "h6_reminder_notify_title",
+      "value": "Nhắc nhở chăm sóc"
+    },
+    {
+      "name": "h6_checkin_done",
+      "value": "Đã ghi nhận hoàn thành"
+    },
+    {
+      "name": "h6_sleep_on",
+      "value": "Đã vào chế độ ngủ, đã tắt nhắc nhở còn lại tối nay"
+    },
+    {
+      "name": "h6_snooze_set",
+      "value": "Đã hoãn nhắc nhở 15 phút"
+    },
+    {
+      "name": "h6_nap_detected",
+      "value": "Đã phát hiện giấc ngủ trưa và ghi nhận tự động"
+    },
+    {
+      "name": "h6_morning_settings",
+      "value": "Lời chào hằng ngày"
+    },
+    {
+      "name": "h6_morning_settings_desc",
+      "value": "Hiển thị lời chào khi mở ứng dụng lần đầu từ 05:00–11:00; có thể tắt giọng nói."
+    },
+    {
+      "name": "h6_preview",
+      "value": "Nghe thử lời chào"
+    },
+    {
+      "name": "h6_previewing",
+      "value": "Đang tạo…"
+    },
+    {
+      "name": "h6_preview_popup",
+      "value": "Xem trước popup lời chào buổi sáng"
+    },
+    {
+      "name": "h6_referral_title",
+      "value": "Giới thiệu nhận quà"
+    },
+    {
+      "name": "h6_referral_desc",
+      "value": "Chia sẻ ứng dụng cho bạn bè; khi họ đăng ký bằng mã của bạn, bạn nhận điểm (1 điểm ≈ 1 tệ)."
+    },
+    {
+      "name": "h6_referral_code",
+      "value": "Mã giới thiệu của tôi"
+    },
+    {
+      "name": "h6_referral_link",
+      "value": "Liên kết đăng ký"
+    },
+    {
+      "name": "h6_copy_referral",
+      "value": "Sao chép mã/liên kết"
+    },
+    {
+      "name": "h6_referral_copied",
+      "value": "Đã sao chép mã và liên kết"
+    },
+    {
+      "name": "h6_invited",
+      "value": "Đã mời (người)"
+    },
+    {
+      "name": "h6_points",
+      "value": "Điểm tích lũy (≈ tệ)"
+    },
+    {
+      "name": "h6_invitees",
+      "value": "Bạn bè tôi đã mời"
+    },
+    {
+      "name": "h6_no_invitees",
+      "value": "Chưa có lời mời nào. Nhấn \"Sao chép mã/liên kết\" ở trên để chia sẻ với bạn bè."
+    },
+    {
+      "name": "h6_referral_rules",
+      "value": "Điểm và thời gian dùng thử theo quy định nền tảng."
+    },
+    {
+      "name": "h6_pending_title",
+      "value": "Yêu cầu tham gia đang chờ duyệt"
+    },
+    {
+      "name": "h6_pending_family",
+      "value": "Gia đình đã yêu cầu"
+    },
+    {
+      "name": "h6_pending_desc",
+      "value": "Yêu cầu tham gia đã được gửi và đang chờ người tạo gia đình duyệt; hồ sơ sẽ tự động tải sau khi được duyệt."
+    },
+    {
+      "name": "h6_pending_refresh",
+      "value": "Làm mới trạng thái duyệt"
+    },
+    {
+      "name": "h6_pending_reapply",
+      "value": "Nhập lại mã mời"
+    },
+    {
+      "name": "h6_readonly_banner",
+      "value": "Chỉ đọc: bạn đang xem hồ sơ sức khỏe của thành viên gia đình, không thể chỉnh sửa."
+    },
+    {
+      "name": "h6_readonly_toast",
+      "value": "Chế độ chỉ đọc: không thể chỉnh sửa hồ sơ thành viên gia đình"
+    },
+    {
+      "name": "h6_date_select",
+      "value": "Chọn ngày"
+    },
+    {
+      "name": "h6_date_picker_title",
+      "value": "Chọn năm/tháng/ngày"
+    },
+    {
+      "name": "h6_cancel",
+      "value": "Hủy"
+    },
+    {
+      "name": "h6_confirm",
+      "value": "Xác nhận"
+    },
+    {
+      "name": "h6_register_referral",
+      "value": "Mã giới thiệu (không bắt buộc)"
+    },
+    {
+      "name": "h6_ignore",
+      "value": "Bỏ qua"
+    },
+    {
+      "name": "g_title",
+      "value": "Hướng dẫn chăm sóc hôm nay"
+    },
+    {
+      "name": "g_headline",
+      "value": "Trọng tâm hôm nay"
+    },
+    {
+      "name": "g_basis",
+      "value": "Căn cứ"
+    },
+    {
+      "name": "g_exercise",
+      "value": "Gợi ý vận động"
+    },
+    {
+      "name": "g_meals",
+      "value": "Gợi ý bữa ăn"
+    },
+    {
+      "name": "g_breakfast",
+      "value": "Sáng"
+    },
+    {
+      "name": "g_lunch",
+      "value": "Trưa"
+    },
+    {
+      "name": "g_dinner",
+      "value": "Tối"
+    },
+    {
+      "name": "g_energy",
+      "value": "Bổ sung năng lượng"
+    },
+    {
+      "name": "g_avoid",
+      "value": "Việc nên tránh nhất"
+    },
+    {
+      "name": "g_taboo",
+      "value": "Kiêng cữ"
+    },
+    {
+      "name": "g_watch",
+      "value": "Cần chú ý"
+    },
+    {
+      "name": "g_disclaimer",
+      "value": "Hướng dẫn này do AI tạo từ hồ sơ và dữ liệu 3 ngày gần đây; chỉ để tham khảo sức khỏe, không phải chẩn đoán y tế."
+    },
+    {
+      "name": "g_refresh",
+      "value": "Làm mới"
+    },
+    {
+      "name": "g_loading",
+      "value": "Đang tạo hướng dẫn hôm nay…"
+    },
+    {
+      "name": "g_failed",
+      "value": "Tạo thất bại"
+    },
+    {
+      "name": "g_open",
+      "value": "Xem hướng dẫn đầy đủ"
+    },
+    {
+      "name": "g_home",
+      "value": "Quay lại"
+    },
+    {
+      "name": "f_qr",
+      "value": "Mã QR giới thiệu của tôi"
+    },
+    {
+      "name": "f_share",
+      "value": "Chia sẻ với bạn bè"
+    },
+    {
+      "name": "f_share_fail",
+      "value": "Bảng chia sẻ không khả dụng, đã sao chép liên kết"
+    },
+    {
+      "name": "f_share_text",
+      "value": "Thử Lingdong Kangyang Cloud. Đăng ký với mã giới thiệu: "
+    },
+    {
+      "name": "s_system_on",
+      "value": "Đã tạo nhắc nhở lịch hệ thống (vẫn nhắc khi đóng ứng dụng)"
+    },
+    {
+      "name": "s_system_off",
+      "value": "Nhắc nhở hệ thống không khả dụng, đã chuyển sang nhắc nhở trong ứng dụng"
+    },
+    {
+      "name": "s_system_note",
+      "value": "Nhắc nhở hệ thống không đồng bộ với thao tác trong ứng dụng; vui lòng điểm danh trong ứng dụng"
+    },
+    {
+      "name": "t_fallback",
+      "value": "Không có giọng hệ thống cho ngôn ngữ hiện tại, dùng giọng tiếng Trung"
+    },
+    {
+      "name": "t_lang_note",
+      "value": "Giọng nói dùng ngôn ngữ hệ thống khi có, nếu không sẽ dùng tiếng Trung."
+    },
+    {
+      "name": "r_guidance_entry",
+      "value": "Hướng dẫn chăm sóc đầy đủ"
+    },
+    {
+      "name": "w_kangyang_user",
+      "value": "Người dùng chăm sóc"
+    },
+    {
+      "name": "w_unknown",
+      "value": "Không rõ"
+    },
+    {
+      "name": "w_none",
+      "value": "Chưa có"
+    },
+    {
+      "name": "w_record",
+      "value": "Bản ghi"
+    },
+    {
+      "name": "w_date_unfilled",
+      "value": "Chưa nhập ngày"
+    },
+    {
+      "name": "w_org_unfilled",
+      "value": "Chưa nhập cơ sở"
+    },
+    {
+      "name": "w_family_invite",
+      "value": "Lời mời gia đình"
+    },
+    {
+      "name": "w_user_invite",
+      "value": "Lời mời người dùng"
+    },
+    {
+      "name": "w_not_graded",
+      "value": "Chưa phân cấp"
+    },
+    {
+      "name": "w_dataset",
+      "value": "Bộ dữ liệu"
+    },
+    {
+      "name": "w_unlabeled",
+      "value": "Chưa gán nhãn"
+    },
+    {
+      "name": "w_online",
+      "value": "Trực tuyến"
+    },
+    {
+      "name": "w_offline",
+      "value": "Ngoại tuyến"
+    },
+    {
+      "name": "w_age_unfilled",
+      "value": "Chưa nhập tuổi"
+    },
+    {
+      "name": "w_unassessed",
+      "value": "Chưa đánh giá"
+    },
+    {
+      "name": "w_rule_fallback",
+      "value": "(dự phòng quy tắc)"
+    },
+    {
+      "name": "w_unnamed",
+      "value": "Chưa đặt tên"
+    },
+    {
+      "name": "w_list_sep",
+      "value": ", "
+    },
+    {
+      "name": "tpl_greeting",
+      "value": "Chào buổi sáng, {0}"
+    },
+    {
+      "name": "tpl_missing_items",
+      "value": "Còn thiếu {0} mục: {1}"
+    },
+    {
+      "name": "tpl_pair",
+      "value": "{0} · {1}"
+    },
+    {
+      "name": "tpl_completeness",
+      "value": "Độ đầy đủ hồ sơ {0}%"
+    },
+    {
+      "name": "tpl_missing_prefix",
+      "value": "Cần bổ sung: {0}"
+    },
+    {
+      "name": "tpl_recent_checkup",
+      "value": "Khám gần nhất: {0} · Tài liệu {1}"
+    },
+    {
+      "name": "tpl_message_count",
+      "value": "{0} tin nhắn"
+    },
+    {
+      "name": "tpl_attachment",
+      "value": "Ảnh đã chọn: {0}"
+    },
+    {
+      "name": "tpl_escalations",
+      "value": "Đã có {0} bản ghi"
+    },
+    {
+      "name": "tpl_invite_type",
+      "value": "Loại lời mời: {0}"
+    },
+    {
+      "name": "tpl_invite_family",
+      "value": "Gia đình được mời: {0}"
+    },
+    {
+      "name": "tpl_checkup_metrics",
+      "value": "Tổng {0} chỉ số"
+    },
+    {
+      "name": "tpl_status",
+      "value": "Trạng thái: {0}"
+    },
+    {
+      "name": "tpl_selected_metrics",
+      "value": "{0} chỉ số"
+    },
+    {
+      "name": "tpl_weekly_goal",
+      "value": "Quá hạn {0} · Mục tiêu đạt {1}"
+    },
+    {
+      "name": "tpl_goal_progress",
+      "value": "Hiện tại {0} / Mục tiêu {1} {2}"
+    },
+    {
+      "name": "tpl_profile_updates",
+      "value": "{0} cập nhật chờ xác nhận"
+    },
+    {
+      "name": "tpl_abnormal_metrics",
+      "value": "{0} chỉ số bất thường"
+    },
+    {
+      "name": "tpl_trend_point",
+      "value": "{0} điểm dữ liệu · {1}"
+    },
+    {
+      "name": "tpl_heart_rate",
+      "value": "Nhịp tim trực tiếp: {0} ({1})"
+    },
+    {
+      "name": "tpl_bp",
+      "value": "Huyết áp: {0}"
+    },
+    {
+      "name": "tpl_spo2",
+      "value": "Nồng độ oxy: {0}"
+    },
+    {
+      "name": "tpl_weight",
+      "value": "Cân nặng: {0}"
+    },
+    {
+      "name": "tpl_temperature",
+      "value": "Nhiệt độ: {0}"
+    },
+    {
+      "name": "tpl_glucose",
+      "value": "Đường huyết: {0}"
+    },
+    {
+      "name": "tpl_device_status",
+      "value": "Trạng thái: {0} · Đồng bộ gần nhất: {1}"
+    },
+    {
+      "name": "tpl_score",
+      "value": "Điểm: {0}"
+    },
+    {
+      "name": "tpl_triage",
+      "value": "Phân cấp: {0}"
+    },
+    {
+      "name": "tpl_risk",
+      "value": "Rủi ro: {0}"
+    },
+    {
+      "name": "tpl_supplier",
+      "value": "Nhà cung cấp: {0}"
+    },
+    {
+      "name": "tpl_config",
+      "value": "Cấu hình: {0}"
+    },
+    {
+      "name": "tpl_version",
+      "value": "Phiên bản: {0} · ArkUI gốc hoàn toàn"
+    },
+    {
+      "name": "tpl_tongue_datasets",
+      "value": "{0} bộ dữ liệu"
+    },
+    {
+      "name": "tpl_tongue_samples_total",
+      "value": "Tổng {0} siêu dữ liệu mẫu"
+    },
+    {
+      "name": "tpl_tongue_count",
+      "value": "{0} mục"
+    },
+    {
+      "name": "tpl_tongue_benchmark",
+      "value": "{0} · {1} mẫu"
+    },
+    {
+      "name": "tpl_tongue_sample",
+      "value": "{0} · {1} · {2}"
+    },
+    {
+      "name": "tpl_tongue_total_offset",
+      "value": "Tổng {0} mục, độ lệch hiện tại {1}"
+    },
+    {
+      "name": "tpl_coach_meta",
+      "value": "{0} · {1} năm kinh nghiệm · {2}"
+    },
+    {
+      "name": "tpl_coach_rating",
+      "value": "Đánh giá {0} · {1} lần tư vấn"
+    },
+    {
+      "name": "tpl_coach_specialties",
+      "value": "Chuyên môn: {0}"
+    },
+    {
+      "name": "tpl_coach_advice",
+      "value": "Lời khuyên của chuyên gia: {0}"
+    },
+    {
+      "name": "tpl_persona",
+      "value": "Hiểu biết sức khỏe: {0} · Tuân thủ: {1}%"
+    },
+    {
+      "name": "tpl_member_meta",
+      "value": "{0} · {1} tuổi · {2}"
+    },
+    {
+      "name": "tpl_current_member",
+      "value": "Thành viên hiện tại: {0} ({1})"
+    },
+    {
+      "name": "tpl_server_url",
+      "value": "Máy chủ: https://tend.ldityun.com"
+    },
+    {
+      "name": "tpl_membership_status",
+      "value": "Trạng thái hiện tại: {0}"
+    },
+    {
+      "name": "tpl_membership_plan",
+      "value": "Gói: {0} · Còn {1} ngày"
+    },
+    {
+      "name": "tpl_membership_expire",
+      "value": "Hết hạn: {0}"
+    },
+    {
+      "name": "tpl_coach_meta_short",
+      "value": "{0} · {1} năm kinh nghiệm"
+    },
+    {
+      "name": "tpl_coach_online_rating",
+      "value": "{0} · Đánh giá {1}"
+    },
+    {
+      "name": "tpl_membership_line",
+      "value": "Trạng thái thành viên: {0} · {1} · Còn {2} ngày"
+    },
+    {
+      "name": "tpl_ai_model",
+      "value": "Mô hình phân tích: {0}{1}"
+    },
+    {
+      "name": "tpl_weekly_progress",
+      "value": "Hoàn thành {0}/{1} · Tỷ lệ hoàn thành {2}%"
+    },
+    {
+      "name": "tpl_mental_severity",
+      "value": "Mức độ: {0}{1}"
+    },
+    {
+      "name": "tpl_mental_score",
+      "value": "({0}/{1})"
+    },
+    {
+      "name": "tpl_concern_mention",
+      "value": "(được nhắc {0} lần)"
+    },
+    {
+      "name": "tpl_wearable_note",
+      "value": "Dữ liệu thiết bị đeo {0} · Ước tính quang điện; huyết áp/SpO2/HRV chỉ mang tính xu hướng"
+    },
+    {
+      "name": "tpl_ecg_progress",
+      "value": "Tiến độ {0}% · Mẫu {1} điểm · Giữ tay còn lại trên điện cực ngoài của nhẫn"
+    },
+    {
+      "name": "w_unsynced",
+      "value": "Chưa đồng bộ"
+    },
+    {
+      "name": "tpl_persona_created",
+      "value": "Đã tạo mục tiêu từ hồ sơ, thêm {0} mục tiêu"
+    },
+    {
+      "name": "tpl_persona_rebuilt",
+      "value": "Đã xây dựng lại hồ sơ (phiên bản {0})"
+    },
+    {
+      "name": "w_invite_invalid",
+      "value": "Mã mời không hợp lệ hoặc đã hết hạn"
+    },
+    {
+      "name": "tpl_msg_000",
+      "value": "Nhịp tim: {0} bpm"
+    },
+    {
+      "name": "tpl_msg_001",
+      "value": "Huyết áp: {0} mmHg"
+    },
+    {
+      "name": "tpl_msg_002",
+      "value": "Oxy trong máu: {0}%"
+    },
+    {
+      "name": "tpl_msg_003",
+      "value": "Đã tìm thấy {0} thiết bị"
+    },
+    {
+      "name": "tpl_err_004",
+      "value": "Lưu ngôn ngữ thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_005",
+      "value": "Tải hồ sơ thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_006",
+      "value": "Đăng ký thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_007",
+      "value": "Hoàn tất khởi tạo thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_008",
+      "value": "Tải xu hướng thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_009",
+      "value": "Quét thất bại: {0}"
+    },
+    {
+      "name": "tpl_msg_010",
+      "value": "{0} đã đồng bộ vào hồ sơ"
+    },
+    {
+      "name": "tpl_err_011",
+      "value": "Đã đọc dữ liệu, đồng bộ thất bại: {0}"
+    },
+    {
+      "name": "tpl_msg_012",
+      "value": "Đang kết nối {0}…"
+    },
+    {
+      "name": "tpl_err_013",
+      "value": "Kết nối thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_014",
+      "value": "Đọc dịch vụ thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_015",
+      "value": "Tải thiết bị thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_016",
+      "value": "Tải dòng thời gian thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_017",
+      "value": "Tải lịch sử tư vấn thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_018",
+      "value": "Tạo bản ghi tư vấn thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_019",
+      "value": "Gửi bảng hỏi thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_020",
+      "value": "Phân tích ảnh lưỡi thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_021",
+      "value": "Phân tích thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_022",
+      "value": "Kiểm tra thuốc thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_023",
+      "value": "Tải khuyến nghị phòng ngừa thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_024",
+      "value": "Thu hồi thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_025",
+      "value": "Phê duyệt thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_026",
+      "value": "Xóa mục tiêu thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_027",
+      "value": "Hủy nhiệm vụ thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_028",
+      "value": "Cập nhật nhiệm vụ thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_029",
+      "value": "Áp dụng cập nhật thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_030",
+      "value": "Tải chuyên gia thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_031",
+      "value": "Kích hoạt thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_032",
+      "value": "Cập nhật mục tiêu thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_033",
+      "value": "Tạo mục tiêu thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_034",
+      "value": "Tạo nhiệm vụ thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_035",
+      "value": "Tải tư vấn thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_036",
+      "value": "Tải chi tiết tư vấn thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_037",
+      "value": "Gửi thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_038",
+      "value": "Gửi tư vấn thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_039",
+      "value": "Tạo mục tiêu từ hồ sơ thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_040",
+      "value": "Tải báo cáo tuần thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_041",
+      "value": "Tải mục tiêu thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_042",
+      "value": "Tải lịch sử thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_043",
+      "value": "Tải báo cáo thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_044",
+      "value": "Phân tích cú pháp thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_045",
+      "value": "Tải gia đình thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_046",
+      "value": "Cập nhật gia đình thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_047",
+      "value": "Tạo gia đình thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_048",
+      "value": "Thêm thành viên thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_049",
+      "value": "Tạo lời mời thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_050",
+      "value": "Xóa gia đình thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_051",
+      "value": "Chuyển thành viên thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_052",
+      "value": "Thêm đợt khám thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_053",
+      "value": "Tải đợt khám thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_054",
+      "value": "Tải lên thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_055",
+      "value": "Tải tài liệu thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_056",
+      "value": "Lưu thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_057",
+      "value": "Xuất thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_058",
+      "value": "Khởi động nhập giọng nói thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_059",
+      "value": "Sao chép thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_060",
+      "value": "Xóa tin nhắn thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_061",
+      "value": "Tải bộ dữ liệu lưỡi thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_062",
+      "value": "Tải mẫu thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_063",
+      "value": "Tải cập nhật chờ xử lý thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_064",
+      "value": "Tải hồ sơ cá nhân thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_065",
+      "value": "Xây dựng lại thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_066",
+      "value": "Lưu hồ sơ cá nhân thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_067",
+      "value": "Tải danh sách mô hình thất bại: {0}"
+    },
+    {
+      "name": "tpl_msg_068",
+      "value": "Xác minh thành công{0}"
+    },
+    {
+      "name": "tpl_err_069",
+      "value": "Xác minh thất bại{0}"
+    },
+    {
+      "name": "tpl_err_070",
+      "value": "Xác minh thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_071",
+      "value": "Lưu mô hình thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_072",
+      "value": "Xóa nhà cung cấp thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_073",
+      "value": "Xóa mô hình thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_074",
+      "value": "Thêm nhà cung cấp thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_075",
+      "value": "Chọn ảnh thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_076",
+      "value": "Chọn tệp thất bại: {0}"
+    },
+    {
+      "name": "tpl_msg_077",
+      "value": "Tạm thời không thể trả lời: {0}"
+    },
+    {
+      "name": "tpl_err_078",
+      "value": "Tải lịch sử hỏi đáp thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_079",
+      "value": "Tải phiên trò chuyện thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_080",
+      "value": "Xóa phiên thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_081",
+      "value": "Gửi nâng cấp thất bại: {0}"
+    },
+    {
+      "name": "tpl_err_082",
+      "value": "Xác minh mã mời thất bại: {0}"
+    },
+    {
+      "name": "tpl_msg_083",
+      "value": "{0} tuổi"
+    },
+    {
+      "name": "tpl_msg_084",
+      "value": "Hôm nay {0}"
+    },
+    {
+      "name": "tpl_msg_085",
+      "value": "Hôm qua {0}"
+    },
+    {
+      "name": "tpl_msg_086",
+      "value": "Cập nhật {0}"
+    },
+    {
+      "name": "tpl_err_087",
+      "value": "Dữ liệu thiết bị đeo không khả dụng: {0}"
+    },
+    {
+      "name": "tpl_err_088",
+      "value": "Tổng quan sức khỏe không khả dụng: {0}"
+    },
+    {
+      "name": "tpl_err_089",
+      "value": "Diễn giải AI tổng hợp không khả dụng: {0}"
+    },
+    {
+      "name": "tpl_msg_090",
+      "value": "Tổng thể: {0}\n"
+    },
+    {
+      "name": "tpl_msg_091",
+      "value": "Trạng thái cơ thể: {0}\n"
+    },
+    {
+      "name": "tpl_msg_092",
+      "value": "Tình trạng hiện tại: {0}\n"
+    },
+    {
+      "name": "tpl_msg_093",
+      "value": "Lời khuyên: {0}\n"
+    },
+    {
+      "name": "tpl_msg_094",
+      "value": "Tạo lúc {0}"
+    },
+    {
+      "name": "tpl_msg_095",
+      "value": "Điểm sức khỏe tổng {0} ({1})"
+    },
+    {
+      "name": "tpl_msg_096",
+      "value": "30 ngày gần đây {0} bản ghi · TB {1} {2}"
+    },
+    {
+      "name": "tpl_msg_097",
+      "value": " · Thấp nhất {0} · Cao nhất {1}"
+    },
+    {
+      "name": "tpl_err_098",
+      "value": "Tải chi tiết chỉ số thất bại: {0}"
+    },
+    {
+      "name": "tpl_msg_099",
+      "value": "Nhịp tim {0} bpm"
+    },
+    {
+      "name": "tpl_msg_100",
+      "value": "Hô hấp {0} lần/phút"
+    },
+    {
+      "name": "tpl_msg_101",
+      "value": "Mã gợi ý nhóm thiết bị {0}"
+    },
+    {
+      "name": "tpl_msg_102",
+      "value": "Chỉ số rủi ro {0}"
+    },
+    {
+      "name": "tpl_msg_103",
+      "value": "(dự phòng quy tắc) {0}"
+    },
+    {
+      "name": "tpl_err_104",
+      "value": "Dịch vụ diễn giải AI không khả dụng: {0}\nVui lòng tham khảo phân tích thiết bị; nếu khó chịu hãy đi khám."
+    },
+    {
+      "name": "tpl_msg_105",
+      "value": "Trạng thái chu kỳ: {0}\n"
+    },
+    {
+      "name": "tpl_msg_106",
+      "value": "Độ dài kỳ kinh: {0} ngày\n"
+    },
+    {
+      "name": "tpl_msg_107",
+      "value": "Khoảng cách chu kỳ: {0} ngày\n"
+    },
+    {
+      "name": "tpl_msg_108",
+      "value": "Kỳ kinh gần nhất: {0}-{1}-{2}\n"
+    },
+    {
+      "name": "tpl_msg_109",
+      "value": "Cập nhật {0}"
+    },
+    {
+      "name": "tpl_msg_113",
+      "value": "Thiết bị đeo {0}"
+    },
+    {
+      "name": "w_attention",
+      "value": "Cần chú ý"
+    },
+    {
+      "name": "m_personal",
+      "value": "Thành viên cá nhân"
+    },
+    {
+      "name": "m_family",
+      "value": "Thành viên gia đình"
+    },
+    {
+      "name": "m_tier_pick",
+      "value": "Chọn gói theo năm"
+    },
+    {
+      "name": "m_price_year",
+      "value": "¥{0} / năm"
+    },
+    {
+      "name": "m_price_person",
+      "value": "¥{0} / người / năm"
+    },
+    {
+      "name": "m_quota_title",
+      "value": "Hạn mức AI năm nay (đã dùng / còn lại)"
+    },
+    {
+      "name": "m_quota_line",
+      "value": "Đã dùng {0} / Còn lại {1} (tổng {2})"
+    },
+    {
+      "name": "m_quota_note",
+      "value": "Hạn mức đặt lại theo năm dương lịch; gói gia đình dùng chung một hạn mức."
+    },
+    {
+      "name": "m_my_membership",
+      "value": "Hội viên: ¥{0}/năm · AI còn {1} · Phân tích báo cáo còn {2} · Phân tích sức khỏe còn {3}"
+    },
+    {
+      "name": "m_no_quota",
+      "value": "Chưa có thông tin hạn mức"
+    },
+    {
+      "name": "m_buy",
+      "value": "Đăng ký ngay"
+    },
+    {
+      "name": "m_renew",
+      "value": "Gia hạn"
+    },
+    {
+      "name": "m_busy",
+      "value": "Đang xử lý"
+    },
+    {
+      "name": "m_family_hint",
+      "value": "Gói gia đình tính theo số thành viên hiện tại và dùng chung hạn mức; hạn mức tăng theo số thành viên."
+    },
+    {
+      "name": "m_price_only_hint",
+      "value": "Giá chỉ hiển thị sau khi chọn gói; hạn mức làm mới hằng năm, không chuyển tiếp."
+    },
+    {
+      "name": "m_feature_ai",
+      "value": "AI chat"
+    },
+    {
+      "name": "m_feature_report",
+      "value": "Phân tích báo cáo"
+    },
+    {
+      "name": "m_feature_analysis",
+      "value": "Phân tích sức khỏe"
+    },
+    {
+      "name": "c_risk_pending",
+      "value": "Chờ phân tích"
+    },
+    {
+      "name": "c_risk_low",
+      "value": "Nguy cơ thấp"
+    },
+    {
+      "name": "c_risk_medium",
+      "value": "Nguy cơ trung bình"
+    },
+    {
+      "name": "c_risk_high",
+      "value": "Nguy cơ cao"
+    },
+    {
+      "name": "c_analysis_btn",
+      "value": "Xem đầy đủ diễn giải y tế và lời khuyên"
+    },
+    {
+      "name": "c_analysis_title",
+      "value": "Diễn giải báo cáo khám"
+    },
+    {
+      "name": "c_overall",
+      "value": "Đánh giá tổng thể: {0}"
+    },
+    {
+      "name": "c_item_analysis",
+      "value": "Diễn giải từng chỉ số"
+    },
+    {
+      "name": "c_item_line",
+      "value": "{0}: {1} {2} · {3}"
+    },
+    {
+      "name": "c_reference",
+      "value": "Khoảng tham chiếu: {0}"
+    },
+    {
+      "name": "c_item_advice",
+      "value": "Lời khuyên: {0}"
+    },
+    {
+      "name": "c_care_section",
+      "value": "Lời khuyên chăm sóc và tái khám"
+    },
+    {
+      "name": "c_notes",
+      "value": "Báo cáo còn đề cập: {0}"
+    },
+    {
+      "name": "c_close",
+      "value": "Đóng"
+    },
+    {
+      "name": "c_no_analysis",
+      "value": "Chưa có diễn giải"
+    },
+    {
+      "name": "g_wait_0700",
+      "value": "Hướng dẫn hôm nay sẽ cập nhật trước 07:00 (mỗi ngày một lần)"
+    },
+    {
+      "name": "g_already",
+      "value": "Hướng dẫn hôm nay đã được tạo; sẽ cập nhật vào sáng mai"
+    },
+    {
+      "name": "g_generating",
+      "value": "Đang tạo hướng dẫn hôm nay (mỗi ngày một lần)…"
+    },
+    {
+      "name": "g_failed_daily",
+      "value": "Tạo hướng dẫn hôm nay thất bại; sẽ thử lại vào sáng mai"
+    },
+    {
+      "name": "m_quota_exceeded",
+      "value": "Hạn mức AI năm nay đã hết. Vui lòng nâng cấp gói hoặc thử lại năm sau."
+    },
+    {
+      "name": "m_quota_line_short",
+      "value": "Đã dùng {0} / Còn lại {1}"
+    },
+    {
+      "name": "m_family_bonus_title",
+      "value": "Ưu đãi gia đình: mỗi thành viên được +30 lượt trò chuyện AI mỗi năm"
+    },
+    {
+      "name": "m_family_bonus_line",
+      "value": "Gói gia đình: mỗi thành viên {0} lượt trò chuyện AI/năm (gói cá nhân cùng mức {1} + {2})"
+    },
+    {
+      "name": "m_family_seats_note",
+      "value": "Hạn mức gia đình mở rộng theo số ghế: tổng hạn mức = hạn mức mỗi thành viên × số thành viên"
+    },
+    {
+      "name": "arc_title",
+      "value": "Hồ sơ sức khỏe lịch sử"
+    },
+    {
+      "name": "arc_entry",
+      "value": "Hồ sơ sức khỏe lịch sử"
+    },
+    {
+      "name": "arc_subtitle",
+      "value": "Điểm và tổng hợp theo ngày / tuần / tháng / năm"
+    },
+    {
+      "name": "arc_period_day",
+      "value": "Ngày"
+    },
+    {
+      "name": "arc_period_week",
+      "value": "Tuần"
+    },
+    {
+      "name": "arc_period_month",
+      "value": "Tháng"
+    },
+    {
+      "name": "arc_period_year",
+      "value": "Năm"
+    },
+    {
+      "name": "arc_score",
+      "value": "Điểm tổng hợp"
+    },
+    {
+      "name": "arc_score_note",
+      "value": "Điểm được tính linh hoạt theo hồ sơ gần nhất"
+    },
+    {
+      "name": "arc_summary_title",
+      "value": "Tổng quan kỳ"
+    },
+    {
+      "name": "arc_focus_title",
+      "value": "Điểm cần chú ý"
+    },
+    {
+      "name": "arc_counts_title",
+      "value": "Thống kê hồ sơ"
+    },
+    {
+      "name": "arc_metrics_title",
+      "value": "Chỉ số sức khỏe"
+    },
+    {
+      "name": "arc_count_events",
+      "value": "Sự kiện sức khỏe: {0}"
+    },
+    {
+      "name": "arc_count_checkups",
+      "value": "Báo cáo khám: {0}"
+    },
+    {
+      "name": "arc_count_abnormal",
+      "value": "Báo cáo nguy cơ trung bình/cao: {0}"
+    },
+    {
+      "name": "arc_count_documents",
+      "value": "Tài liệu sức khỏe: {0}"
+    },
+    {
+      "name": "arc_metric_sleep",
+      "value": "Giấc ngủ trung bình {0} giờ"
+    },
+    {
+      "name": "arc_metric_steps",
+      "value": "Số bước {0}"
+    },
+    {
+      "name": "arc_metric_hr",
+      "value": "Nhịp tim {0} bpm"
+    },
+    {
+      "name": "arc_metric_bp",
+      "value": "Huyết áp {0} mmHg"
+    },
+    {
+      "name": "arc_metric_none",
+      "value": "Không có"
+    },
+    {
+      "name": "arc_updated",
+      "value": "Cập nhật lúc {0}"
+    },
+    {
+      "name": "arc_cached",
+      "value": "Lưu đệm 10 phút; trang tự làm mới mỗi 10 phút khi đang mở"
+    },
+    {
+      "name": "arc_loading",
+      "value": "Đang tạo hồ sơ sức khỏe…"
+    },
+    {
+      "name": "arc_empty",
+      "value": "Kỳ này ít bản ghi; nên bổ sung dữ liệu giấc ngủ, vận động và khám sức khỏe"
+    },
+    {
+      "name": "arc_error",
+      "value": "Tải hồ sơ thất bại, vui lòng thử lại sau"
+    },
+    {
+      "name": "arc_no_member",
+      "value": "Vui lòng hoàn tất hồ sơ sức khỏe trước"
+    },
+    {
+      "name": "fa_title",
+      "value": "Cảnh báo sức khỏe gia đình"
+    },
+    {
+      "name": "fa_entry",
+      "value": "Cảnh báo sức khỏe gia đình"
+    },
+    {
+      "name": "fa_subtitle",
+      "value": "Cảnh báo bất thường sức khỏe của mọi thành viên gia đình (bao gồm bạn)"
+    },
+    {
+      "name": "fa_loading",
+      "value": "Đang tải cảnh báo…"
+    },
+    {
+      "name": "fa_empty",
+      "value": "Chưa có cảnh báo sức khỏe gia đình"
+    },
+    {
+      "name": "fa_error",
+      "value": "Tải cảnh báo thất bại, vui lòng thử lại sau"
+    },
+    {
+      "name": "fa_no_family",
+      "value": "Bạn chưa tham gia gia đình nên chưa có cảnh báo gia đình"
+    },
+    {
+      "name": "fa_severity_high",
+      "value": "Nguy cơ cao"
+    },
+    {
+      "name": "fa_severity_medium",
+      "value": "Nguy cơ trung bình"
+    },
+    {
+      "name": "fa_severity_low",
+      "value": "Nguy cơ thấp"
+    },
+    {
+      "name": "fa_severity_info",
+      "value": "Nhắc nhở"
+    },
+    {
+      "name": "fa_member",
+      "value": "Thành viên"
+    },
+    {
+      "name": "fa_all_members",
+      "value": "Bao gồm bạn và mọi thành viên gia đình"
+    },
+    {
+      "name": "fa_notify_on",
+      "value": "Đã bật thông báo cục bộ; cảnh báo mới sẽ được nhắc ngay"
+    },
+    {
+      "name": "fa_notify_off",
+      "value": "Thông báo đang tắt; có thể bỏ lỡ cảnh báo thời gian thực"
+    },
+    {
+      "name": "fa_notify_enable",
+      "value": "Bật thông báo"
+    },
+    {
+      "name": "fa_new",
+      "value": "Mới"
+    },
+    {
+      "name": "fa_count",
+      "value": "Tổng {0} mục"
+    },
+    {
+      "name": "fa_polling",
+      "value": "Tự làm mới mỗi {0} giây khi ứng dụng ở tiền cảnh"
+    },
+    {
+      "name": "fa_notify_title",
+      "value": "Cảnh báo sức khỏe gia đình"
+    },
+    {
+      "name": "fa_alert_body",
+      "value": "{0}: {1}"
+    },
+    {
+      "name": "tg_title",
+      "value": "Quan sát lưỡi"
+    },
+    {
+      "name": "tg_camera",
+      "value": "Chụp ảnh phân tích"
+    },
+    {
+      "name": "tg_album",
+      "value": "Chọn từ thư viện"
+    },
+    {
+      "name": "tg_pick_hint",
+      "value": "Chụp ảnh mặt lưỡi trong điều kiện đủ sáng"
+    },
+    {
+      "name": "tg_analyzing",
+      "value": "Đang phân tích {0}%"
+    },
+    {
+      "name": "tg_processing",
+      "value": "Đang xử lý ảnh…"
+    },
+    {
+      "name": "tg_result_title",
+      "value": "Kết quả phân tích"
+    },
+    {
+      "name": "tg_history_title",
+      "value": "Lịch sử"
+    },
+    {
+      "name": "tg_history_loading",
+      "value": "Đang tải lịch sử…"
+    },
+    {
+      "name": "tg_history_empty",
+      "value": "Chưa có lịch sử quan sát lưỡi"
+    },
+    {
+      "name": "tg_history_more",
+      "value": "Tải thêm"
+    },
+    {
+      "name": "tg_history_total",
+      "value": "Tổng {0} mục"
+    },
+    {
+      "name": "tg_camera_failed",
+      "value": "Chụp ảnh thất bại: {0}"
+    },
+    {
+      "name": "tg_pick_failed",
+      "value": "Chọn ảnh thất bại: {0}"
+    },
+    {
+      "name": "tg_compress_failed",
+      "value": "Nén ảnh thất bại, sẽ dùng ảnh gốc"
+    },
+    {
+      "name": "tg_analyze_failed",
+      "value": "Phân tích lưỡi thất bại: {0}"
+    },
+    {
+      "name": "tg_empty_result",
+      "value": "Dịch vụ phân tích lưỡi chưa trả kết quả"
+    },
+    {
+      "name": "tg_tongue_color",
+      "value": "Màu lưỡi"
+    },
+    {
+      "name": "tg_tongue_shape",
+      "value": "Hình dạng lưỡi"
+    },
+    {
+      "name": "tg_coating_color",
+      "value": "Màu rêu lưỡi"
+    },
+    {
+      "name": "tg_coating_texture",
+      "value": "Chất rêu lưỡi"
+    },
+    {
+      "name": "tg_syndrome",
+      "value": "Gợi ý chứng trạng"
+    },
+    {
+      "name": "tg_disclaimer",
+      "value": "Quan sát lưỡi chỉ để tham khảo chăm sóc hằng ngày, không thay thế chẩn đoán của bác sĩ"
+    },
+    {
+      "name": "m_family_total_line",
+      "value": "Tổng hạn mức gia đình: {0} lượt/năm ({1} thành viên × {2} lượt mỗi người)"
+    },
+    {
+      "name": "sc_label_high_risk",
+      "value": "Nguy cơ cao, xử lý trước"
+    },
+    {
+      "name": "sc_label_insufficient",
+      "value": "Dữ liệu chưa đủ, cần bổ sung"
+    },
+    {
+      "name": "sc_label_partial_day",
+      "value": "Dữ liệu hôm nay chưa đầy đủ"
+    },
+    {
+      "name": "sc_label_attention",
+      "value": "Cần chú ý"
+    },
+    {
+      "name": "sc_label_excellent",
+      "value": "Xuất sắc"
+    },
+    {
+      "name": "sc_label_good",
+      "value": "Tốt"
+    },
+    {
+      "name": "sc_label_risk_high",
+      "value": "Nguy cơ khá cao"
+    },
+    {
+      "name": "sc_note",
+      "value": "Giải thích điểm"
+    },
+    {
+      "name": "sc_basis",
+      "value": "Căn cứ"
+    },
+    {
+      "name": "sc_risk_cap",
+      "value": "Giới hạn rủi ro"
+    },
+    {
+      "name": "sc_hint",
+      "value": "Lưu ý"
+    },
+    {
+      "name": "rp_key_items",
+      "value": "Các mục nguy cơ chính"
+    },
+    {
+      "name": "rp_unverified",
+      "value": "Chờ xác minh"
+    },
+    {
+      "name": "rp_reference",
+      "value": "Khoảng tham chiếu"
+    },
+    {
+      "name": "rp_meaning",
+      "value": "Ý nghĩa y học"
+    },
+    {
+      "name": "rp_advice",
+      "value": "Lời khuyên"
+    },
+    {
+      "name": "wl_recent_record",
+      "value": "Bản ghi gần nhất · {0}"
+    },
+    {
+      "name": "wl_partial_hint",
+      "value": "Một số chỉ số là bản ghi gần nhất, không phải giá trị thời gian thực"
+    },
+    {
+      "name": "fr_creator",
+      "value": "Người tạo"
+    },
+    {
+      "name": "fr_member",
+      "value": "Thành viên gia đình"
+    },
+    {
+      "name": "tg_group_today",
+      "value": "Hôm nay"
+    },
+    {
+      "name": "tg_group_yesterday",
+      "value": "Hôm qua"
+    },
+    {
+      "name": "tg_expand_hint",
+      "value": "Chạm vào bản ghi để xem phân tích đầy đủ."
+    },
+    {
+      "name": "tg_analysis_title",
+      "value": "Phân tích"
+    },
+    {
+      "name": "tg_hints_title",
+      "value": "Gợi ý chăm sóc"
+    },
+    {
+      "name": "tg_suggestions_title",
+      "value": "Lời khuyên chăm sóc"
+    },
+    {
+      "name": "tg_record_time",
+      "value": "Thời gian ghi"
+    },
+    {
+      "name": "tg_fields_missing",
+      "value": "Bản ghi này chỉ lưu bản tóm tắt, các trường đầy đủ chưa được trả về (có thể do phiên bản cũ lưu)."
+    },
+    {
+      "name": "tg_not_saved",
+      "value": "Lần này chưa được lưu"
+    },
+    {
+      "name": "tg_retry_analysis",
+      "value": "Phân tích lại"
+    },
+    {
+      "name": "tg_not_saved_hint",
+      "value": "Phân tích thất bại và chưa được lưu. Ảnh vẫn được giữ, có thể thử lại."
+    },
+    {
+      "name": "tg_too_large",
+      "value": "Ảnh quá lớn, vui lòng chọn ảnh khác (khuyến nghị dưới 6 MB)"
+    },
+    {
+      "name": "an_percent",
+      "value": "Đang phân tích… {0}%"
+    },
+    {
+      "name": "an_health_status",
+      "value": "Đang phân tích hồ sơ và chỉ số… {0}%"
+    },
+    {
+      "name": "an_ai_overview",
+      "value": "AI đang tổng hợp hồ sơ, báo cáo khám và dữ liệu thiết bị… {0}%"
+    },
+    {
+      "name": "an_ecg_ai",
+      "value": "AI đang diễn giải… {0}%"
+    },
+    {
+      "name": "an_guidance",
+      "value": "Đang tạo hướng dẫn hôm nay… {0}%"
+    },
+    {
+      "name": "an_records_parsing",
+      "value": "Đang phân tích báo cáo để nhận diện ngày khám, cơ sở và chỉ số thực tế… {0}%"
+    },
+    {
+      "name": "an_persona",
+      "value": "AI đang tạo chân dung chăm sóc… {0}%"
+    },
+    {
+      "name": "an_chat_thinking",
+      "value": "AI đang suy nghĩ… {0}%"
+    },
+    {
+      "name": "c_cohort_compare",
+      "value": "So sánh ca tương tự"
+    },
+    {
+      "name": "c_cohort_trend",
+      "value": "Tham khảo xu hướng"
+    },
+    {
+      "name": "c_cohort_control",
+      "value": "Cách kiểm soát"
+    },
+    {
+      "name": "c_cohort_note",
+      "value": "Ghi chú tham khảo"
+    },
+    {
+      "name": "an_loading",
+      "value": "Đang tải… {0}%"
+    },
+    {
+      "name": "an_archive",
+      "value": "Đang tổng hợp hồ sơ sức khỏe… {0}%"
+    },
+    {
+      "name": "an_thinking_label",
+      "value": "Đang suy nghĩ"
+    },
+    {
+      "name": "lk_empty",
+      "value": "Chưa có bản ghi"
+    },
+    {
+      "name": "upd_found_title",
+      "value": "Có phiên bản mới {0}"
+    },
+    {
+      "name": "upd_found_body",
+      "value": "HarmonyOS không cho phép cài HAP bằng cách nhấn trong trình duyệt hoặc trình quản lý tệp. Vui lòng cài bằng hdc trên máy tính / DevEco Studio, hoặc từ HUAWEI AppGallery khi đã phát hành."
+    },
+    {
+      "name": "upd_view_help",
+      "value": "Xem cách cài đặt"
+    },
+    {
+      "name": "upd_later",
+      "value": "Để sau"
+    },
+    {
+      "name": "upd_entry",
+      "value": "Cập nhật / Trợ giúp cài đặt"
+    },
+    {
+      "name": "upd_check",
+      "value": "Kiểm tra cập nhật"
+    },
+    {
+      "name": "upd_current",
+      "value": "Phiên bản hiện tại: {0}"
+    },
+    {
+      "name": "upd_up_to_date",
+      "value": "Bạn đang dùng phiên bản mới nhất"
+    },
+    {
+      "name": "upd_check_failed",
+      "value": "Kiểm tra cập nhật thất bại. Vui lòng kiểm tra mạng và thử lại"
+    },
+    {
+      "name": "ih_title",
+      "value": "Cách cài ứng dụng HarmonyOS"
+    },
+    {
+      "name": "ih_intro",
+      "value": "Ứng dụng HarmonyOS NEXT là tệp .hap; trình duyệt/quản lý tệp không thể cài bằng cách nhấn. Với HarmonyOS 4.x trở xuống, vui lòng cài APK Android."
+    },
+    {
+      "name": "ih_next_title",
+      "value": "HarmonyOS NEXT / 5.x / 6.x / 7.x (cài HAP)"
+    },
+    {
+      "name": "ih_step1",
+      "value": "① Điện thoại: Cài đặt → Giới thiệu điện thoại → nhấn \"Phiên bản phần mềm\" 7 lần để bật chế độ nhà phát triển"
+    },
+    {
+      "name": "ih_step2",
+      "value": "② Cài đặt → Hệ thống → Tùy chọn nhà phát triển → bật \"Gỡ lỗi USB\", kết nối máy tính bằng cáp USB và cho phép"
+    },
+    {
+      "name": "ih_step3",
+      "value": "③ Cài hdc trên máy tính (đi kèm DevEco Studio) và chạy lệnh bên dưới"
+    },
+    {
+      "name": "ih_cmd",
+      "value": "hdc install -r lingdong-kangyang-harmonyos-{0}.hap"
+    },
+    {
+      "name": "ih_copy_cmd",
+      "value": "Sao chép lệnh cài đặt"
+    },
+    {
+      "name": "ih_market",
+      "value": "④ Phát hành chính thức: tìm \"Lingdong Kangyang Cloud\" trên HUAWEI AppGallery (sau khi được duyệt)"
+    },
+    {
+      "name": "ih_old_title",
+      "value": "HarmonyOS 4.x trở xuống / Android (cài APK)"
+    },
+    {
+      "name": "ih_old_body",
+      "value": "Vui lòng tải và cài APK Android; HAP không chạy được trên hệ điều hành cũ."
+    },
+    {
+      "name": "ih_help_url",
+      "value": "Trang hướng dẫn cài đặt: {0}"
+    },
+    {
+      "name": "ih_copy_url",
+      "value": "Sao chép liên kết hướng dẫn"
+    },
+    {
+      "name": "ih_note",
+      "value": "Không root hoặc vượt qua chính sách bảo mật của hệ thống. Nếu không cài được, vui lòng liên hệ hỗ trợ."
+    },
+    {
+      "name": "ih_copied",
+      "value": "Đã sao chép"
+    },
+    {
+      "name": "upd_dev_tip",
+      "value": "Nhà phát triển: mở dự án trong DevEco Studio, đăng nhập tài khoản HUAWEI, tích \"Tự động tạo chữ ký\" trong Project Structure → Signing Configs rồi chạy."
+    },
+    {
+      "name": "dr_entry_title",
+      "value": "Báo cáo hôm nay"
+    },
+    {
+      "name": "dr_entry_sub",
+      "value": "Bạn đã ăn gì, vận động bao nhiêu, có khó chịu không"
+    },
+    {
+      "name": "dr_go",
+      "value": "Báo cáo ngay"
+    },
+    {
+      "name": "dr_voice",
+      "value": "Báo cáo bằng giọng nói"
+    },
+    {
+      "name": "dr_continue",
+      "value": "Bổ sung thêm"
+    },
+    {
+      "name": "dr_meals",
+      "value": "Bữa ăn"
+    },
+    {
+      "name": "dr_breakfast",
+      "value": "Bữa sáng"
+    },
+    {
+      "name": "dr_lunch",
+      "value": "Bữa trưa"
+    },
+    {
+      "name": "dr_dinner",
+      "value": "Bữa tối"
+    },
+    {
+      "name": "dr_snacks",
+      "value": "Bữa phụ"
+    },
+    {
+      "name": "dr_meal_tags",
+      "value": "Thanh đạm|Cân bằng|Ăn ngoài|Ít dầu|Nhịn ăn"
+    },
+    {
+      "name": "dr_activity",
+      "value": "Vận động & bài tập dưỡng sinh"
+    },
+    {
+      "name": "dr_activity_tags",
+      "value": "Đi bộ|Đi nhanh|Chạy bộ nhẹ|Thái Cực|Bát Đoạn Cẩm|Nhảy quảng trường|Việc nhà|Đạp xe|Giãn cơ"
+    },
+    {
+      "name": "dr_duration",
+      "value": "Thời lượng (phút)"
+    },
+    {
+      "name": "dr_symptoms",
+      "value": "Cảm giác cơ thể"
+    },
+    {
+      "name": "dr_symptom_tags",
+      "value": "Mệt mỏi|Chóng mặt|Ngủ kém|Đau khớp|Đầy bụng|Ho|Tim đập nhanh|Tâm trạng thấp|Khác"
+    },
+    {
+      "name": "dr_severity",
+      "value": "Mức độ"
+    },
+    {
+      "name": "dr_severity_tags",
+      "value": "Nhẹ|Trung bình|Nặng"
+    },
+    {
+      "name": "dr_mood",
+      "value": "Tâm trạng"
+    },
+    {
+      "name": "dr_mood_tags",
+      "value": "Tốt|Bình thường|Thấp"
+    },
+    {
+      "name": "dr_sleep_feel",
+      "value": "Cảm giác giấc ngủ"
+    },
+    {
+      "name": "dr_sleep_tags",
+      "value": "Tốt|Bình thường|Kém"
+    },
+    {
+      "name": "dr_notes",
+      "value": "Ghi chú"
+    },
+    {
+      "name": "dr_notes_placeholder",
+      "value": "Ghi lại bữa ăn, vận động hoặc cảm giác hôm nay…"
+    },
+    {
+      "name": "dr_voice_input",
+      "value": "Nhập bằng giọng nói"
+    },
+    {
+      "name": "dr_voice_tip",
+      "value": "Chạm micrô và nói, hoặc dùng phím giọng nói trên bàn phím"
+    },
+    {
+      "name": "dr_voice_unavailable",
+      "value": "Nhập giọng nói không khả dụng; vui lòng dùng phím giọng nói hoặc gõ chữ"
+    },
+    {
+      "name": "dr_save",
+      "value": "Lưu báo cáo hôm nay"
+    },
+    {
+      "name": "dr_saved",
+      "value": "Đã lưu báo cáo hôm nay"
+    },
+    {
+      "name": "dr_save_failed",
+      "value": "Lưu thất bại. Đã giữ bản nháp, vui lòng thử lại khi có mạng"
+    },
+    {
+      "name": "dr_summary_none",
+      "value": "Hôm nay chưa báo cáo"
+    },
+    {
+      "name": "rem_title",
+      "value": "Nhắc nhở hôm nay"
+    },
+    {
+      "name": "rem_sedentary",
+      "value": "Bạn đã ngồi liên tục {0} phút. Hãy đứng dậy vận động 2 phút"
+    },
+    {
+      "name": "rem_moved",
+      "value": "Đã đứng dậy"
+    },
+    {
+      "name": "rem_snooze",
+      "value": "Nhắc sau"
+    },
+    {
+      "name": "rem_report",
+      "value": "Báo cáo"
+    },
+    {
+      "name": "rem_none",
+      "value": "Không có nhắc nhở"
+    },
+    {
+      "name": "rem_load_failed",
+      "value": "Tải nhắc nhở thất bại"
+    },
+    {
+      "name": "rem_background_note",
+      "value": "Nhắc nhở hoạt động khi ứng dụng ở tiền cảnh; giới hạn nền có thể khiến bạn không nhận được thông báo sau khi đóng ứng dụng"
+    },
+    {
+      "name": "rem_more",
+      "value": "Xem tất cả"
+    },
+    {
+      "name": "rem_less",
+      "value": "Thu gọn"
+    },
+    {
+      "name": "dr_chip_meals",
+      "value": "{0} bữa"
+    },
+    {
+      "name": "dr_chip_activity",
+      "value": "Vận động {0} phút"
+    },
+    {
+      "name": "dr_chip_nosymptom",
+      "value": "Không khó chịu"
+    },
+    {
+      "name": "dr_chip_symptom",
+      "value": "{0} mục khó chịu"
+    },
+    {
+      "name": "lp_brand",
+      "value": "Lingdong Care Cloud"
+    },
+    {
+      "name": "lp_brand_en",
+      "value": "CARE CLOUD"
+    },
+    {
+      "name": "lp_title",
+      "value": "Từ từ thôi.\nHôm nay bạn muốn trò chuyện điều gì?"
+    },
+    {
+      "name": "lp_sub",
+      "value": "Không gian đồng hành chăm sóc của bạn. Ghi lại cơ thể, giấc ngủ, cảm xúc và những ngày được quan tâm."
+    },
+    {
+      "name": "lp_role_user",
+      "value": "Người dùng"
+    },
+    {
+      "name": "lp_role_coach",
+      "value": "Huấn luyện viên"
+    },
+    {
+      "name": "lp_welcome_back",
+      "value": "WELCOME BACK"
+    },
+    {
+      "name": "lp_card_title",
+      "value": "Trở lại nhịp sống chăm sóc"
+    },
+    {
+      "name": "lp_account_hint",
+      "value": "Số điện thoại / Email"
+    },
+    {
+      "name": "lp_password_hint",
+      "value": "Mật khẩu"
+    },
+    {
+      "name": "lp_action",
+      "value": "Vào không gian chăm sóc của tôi"
+    },
+    {
+      "name": "lp_first_time",
+      "value": "Lần đầu đến?"
+    },
+    {
+      "name": "lp_register",
+      "value": "Tạo tài khoản"
+    },
+    {
+      "name": "lp_connection",
+      "value": "Cài đặt kết nối"
+    },
+    {
+      "name": "lp_disclaimer",
+      "value": "Dữ liệu chỉ dùng cho trò chuyện chăm sóc hằng ngày.\nKhông thay thế tư vấn chuyên môn. Hãy tìm trợ giúp khi thấy khó chịu."
+    },
+    {
+      "name": "lp_language",
+      "value": "Ngôn ngữ"
+    },
+    {
+      "name": "lp_server_hint",
+      "value": "Địa chỉ máy chủ"
+    },
+    {
+      "name": "lp_action_loading",
+      "value": "Đang đăng nhập…"
+    },
+    {
+      "name": "lp_register_coach",
+      "value": "Đăng ký huấn luyện viên"
+    },
+    {
+      "name": "lp_coach_hint",
+      "value": "Email huấn luyện viên"
+    },
+    {
+      "name": "lp_error_account_required",
+      "value": "Nhập số điện thoại hoặc email"
+    },
+    {
+      "name": "lp_error_password_short",
+      "value": "Mật khẩu phải có ít nhất 6 ký tự"
+    },
+    {
+      "name": "lp_coach_unavailable",
+      "value": "Ứng dụng HarmonyOS chưa hỗ trợ đăng nhập huấn luyện viên. Vui lòng dùng ứng dụng Android hoặc thử lại sau."
+    },
+    {
+      "name": "hp_avatar_desc",
+      "value": "Ảnh hồ sơ"
+    },
+    {
+      "name": "hp_brand",
+      "value": "Lingdong Care Cloud"
+    },
+    {
+      "name": "hp_wearable_title",
+      "value": "Thiết bị đeo Yucheng"
+    },
+    {
+      "name": "hp_greeting_morning",
+      "value": "Chào buổi sáng"
+    },
+    {
+      "name": "hp_greet_sub",
+      "value": "Hôm nay hãy cứ từ từ, chăm sóc bản thân trước đã"
+    },
+    {
+      "name": "hp_daily_care",
+      "value": "Chăm sóc sức khỏe hằng ngày"
+    },
+    {
+      "name": "hp_hero_title",
+      "value": "Hôm nay, bạn muốn\\nchăm sóc điều gì?"
+    },
+    {
+      "name": "hp_hero_body",
+      "value": "Giấc ngủ, ăn uống, cảm xúc hay một chút khó chịu — chỉ cần kể một điều, chúng ta sẽ từng bước chăm sóc theo nhịp riêng."
+    },
+    {
+      "name": "hp_start_inquiry",
+      "value": "Bắt đầu tư vấn chăm sóc hôm nay"
+    },
+    {
+      "name": "hp_action_voice",
+      "value": "Hỏi đáp bằng giọng nói"
+    },
+    {
+      "name": "hp_action_records",
+      "value": "Hồ sơ sức khỏe"
+    },
+    {
+      "name": "hp_action_reminder",
+      "value": "Nhắc nhở hôm nay"
+    },
+    {
+      "name": "hp_action_family",
+      "value": "Gia đình"
+    },
+    {
+      "name": "hp_services",
+      "value": "Tất cả dịch vụ"
+    },
+    {
+      "name": "hp_reminder",
+      "value": "Nhắc nhở"
+    },
+    {
+      "name": "hp_me_title",
+      "value": "Của tôi"
+    },
+    {
+      "name": "hp_tag_trial",
+      "value": "Đang trải nghiệm tư vấn 7 ngày"
+    },
+    {
+      "name": "hp_edit_profile",
+      "value": "Chỉnh sửa hồ sơ"
+    },
+    {
+      "name": "hp_family_title",
+      "value": "Gia đình của tôi"
+    },
+    {
+      "name": "hp_family_sub",
+      "value": "Không gian gia đình"
+    },
+    {
+      "name": "hp_section_services",
+      "value": "Dịch vụ khang dưỡng"
+    },
+    {
+      "name": "hp_membership",
+      "value": "Nạp tiền hội viên"
+    },
+    {
+      "name": "hp_archive_entry",
+      "value": "Hồ sơ sức khỏe của tôi"
+    },
+    {
+      "name": "hp_consent",
+      "value": "Đồng thuận và an toàn"
+    },
+    {
+      "name": "hp_devices",
+      "value": "Thiết bị và đồng bộ dữ liệu"
+    },
+    {
+      "name": "hp_connected",
+      "value": "Đã kết nối"
+    },
+    {
+      "name": "hp_section_other",
+      "value": "Khác"
+    },
+    {
+      "name": "hp_language",
+      "value": "Ngôn ngữ / Language"
+    },
+    {
+      "name": "hp_about",
+      "value": "Về Linh Động Khang Dưỡng Vân"
+    },
+    {
+      "name": "hp_logout",
+      "value": "Đăng xuất"
+    },
+    {
+      "name": "hp_footer_profile",
+      "value": "Linh Động Khang Dưỡng Vân · Cứ từ từ, cũng rất tốt\nNội dung dùng để tham khảo chăm sóc sức khỏe hàng ngày, không thay thế đánh giá chuyên môn"
+    },
+    {
+      "name": "hp_footer_home",
+      "value": "Nội dung dùng để tham khảo chăm sóc sức khỏe hàng ngày, không thay thế đánh giá chuyên môn\nNếu có triệu chứng khẩn cấp, hãy liên hệ ngay với cấp cứu hoặc người đáng tin cậy bên cạnh"
+    },
+    {
+      "name": "hp_default_name",
+      "value": "Người dùng Linh Động Khang Dưỡng"
+    },
+    {
+      "name": "hp_phone_unbound",
+      "value": "Chưa liên kết số điện thoại"
+    },
+    {
+      "name": "hp_avatar_letter",
+      "value": "Linh"
+    },
+    {
+      "name": "hp_home_metrics_hint",
+      "value": "Dữ liệu sẽ tự hiển thị sau khi đồng bộ và làm mới mỗi 15 giây. Đeo vòng/tay để xem tất cả chỉ số sức khỏe."
+    },
+    {
+      "name": "hp_home_battery_label",
+      "value": "Pin {0}%%"
+    },
+    {
+      "name": "hp_home_battery_none",
+      "value": "Pin --"
+    },
+    {
+      "name": "hp_home_waiting_sync",
+      "value": "Đang chờ đồng bộ"
+    },
+    {
+      "name": "hp_fb_partial_recent_hint",
+      "value": "Một số chỉ số là bản ghi gần nhất, không phải giá trị thời gian thực"
+    },
+    {
+      "name": "hp_dr_home_title",
+      "value": "Báo cáo hôm nay"
+    },
+    {
+      "name": "hp_dr_home_subtitle",
+      "value": "Đã ăn gì, vận động bao nhiêu, cơ thể có khó chịu không"
+    },
+    {
+      "name": "hp_dr_home_go",
+      "value": "Báo cáo ngay"
+    },
+    {
+      "name": "hp_dr_home_continue",
+      "value": "Bổ sung thêm"
+    },
+    {
+      "name": "hp_dr_home_reported",
+      "value": "Đã báo cáo hôm nay"
+    },
+    {
+      "name": "hp_care_user",
+      "value": "Người dùng chăm sóc"
+    },
+    {
+      "name": "hp_gd_ai_tag",
+      "value": "AI · lời khuyên theo khung giờ"
+    },
+    {
+      "name": "hp_lk_cached_at",
+      "value": "Đang hiển thị bản ghi mới nhất · {0}"
+    },
+    {
+      "name": "hp_care_device_disconnected",
+      "value": "Chưa kết nối thiết bị · Nhấn để thêm"
+    },
+    {
+      "name": "hp_wearable_connected_generic",
+      "value": "Đã kết nối thiết bị đeo"
+    },
+    {
+      "name": "hp_wearable_low_battery",
+      "value": "Pin {0} chỉ còn {1}%%, vui lòng sạc"
+    },
+    {
+      "name": "hp_wearable_connected_battery",
+      "value": "{0} đã kết nối · Pin {1}%%"
+    },
+    {
+      "name": "hp_wearable_connected_battery_unknown",
+      "value": "{0} đã kết nối · Chưa rõ pin"
+    },
+    {
+      "name": "hp_wearable_offline_battery",
+      "value": "{0} không ở gần · Kết nối lần cuối {1} · Chưa rõ pin"
+    },
+    {
+      "name": "hp_health_ai_detail",
+      "value": "Xem điểm sức khỏe & phân tích AI (chi tiết)"
+    },
+    {
+      "name": "hp_guidance_title",
+      "value": "Hướng dẫn chăm sóc hôm nay"
+    },
+    {
+      "name": "hp_view_full_guidance",
+      "value": "Xem hướng dẫn đầy đủ"
+    },
+    {
+      "name": "hp_health_data",
+      "value": "Dữ liệu sức khỏe"
+    },
+    {
+      "name": "hp_companion_title",
+      "value": "Đồng hành hôm nay"
+    },
+    {
+      "name": "hp_companion_hint",
+      "value": "Nhấn hoàn thành trong nhắc nhở"
+    },
+    {
+      "name": "hp_more_metrics",
+      "value": "Chỉ số sức khỏe khác"
+    },
+    {
+      "name": "hp_more",
+      "value": "Thêm"
+    },
+    {
+      "name": "hp_updated_prefix",
+      "value": "Cập nhật {0}"
+    },
+    {
+      "name": "hp_wearable_caveat",
+      "value": "Dữ liệu thiết bị đeo là ước tính quang học. Huyết áp, SpO2 và HRV chỉ để tham khảo xu hướng; đo lâm sàng được ưu tiên."
+    },
+    {
+      "name": "hp_morning_voice_on",
+      "value": "Bật giọng nói"
+    },
+    {
+      "name": "hp_morning_voice_off",
+      "value": "Tắt giọng nói"
+    },
+    {
+      "name": "hp_morning_entry",
+      "value": "Lời chào hằng ngày"
+    },
+    {
+      "name": "hp_referral_title",
+      "value": "Phần thưởng giới thiệu"
+    },
+    {
+      "name": "hp_referral_sub",
+      "value": "Chia sẻ để nhận điểm"
+    },
+    {
+      "name": "hp_membership_sub",
+      "value": "Xem hạn mức năm sau khi kích hoạt"
+    },
+    {
+      "name": "hp_home_date_suffix",
+      "value": " · Chăm sóc hằng ngày"
+    },
+    {
+      "name": "hp_greeting_night",
+      "value": "Đã khuya"
+    },
+    {
+      "name": "hp_greeting_noon",
+      "value": "Chào buổi trưa"
+    },
+    {
+      "name": "hp_greeting_afternoon",
+      "value": "Chào buổi chiều"
+    },
+    {
+      "name": "hp_greeting_evening",
+      "value": "Chào buổi tối"
+    },
+    {
+      "name": "hp_companion_morning",
+      "value": "Lời chào buổi sáng"
+    },
+    {
+      "name": "hp_companion_nap",
+      "value": "Ngủ trưa"
+    },
+    {
+      "name": "hp_companion_dinner",
+      "value": "Bữa tối"
+    },
+    {
+      "name": "hp_companion_sleep",
+      "value": "Giấc ngủ"
+    },
+    {
+      "name": "hp_companion_done",
+      "value": "Đã ghi"
+    },
+    {
+      "name": "hp_companion_todo",
+      "value": "Chưa ghi"
+    },
+    {
+      "name": "hp_companion_greeted",
+      "value": "Đã chào"
+    },
+    {
+      "name": "hp_companion_pending_greet",
+      "value": "Chưa chào"
+    },
+    {
+      "name": "hp_chat_title",
+      "value": "Hỏi đáp chăm sóc sức khỏe"
+    },
+    {
+      "name": "hp_chat_sub",
+      "value": "Mang theo hồ sơ của bạn, bắt đầu một phiên tư vấn sức khỏe"
+    },
+    {
+      "name": "hp_chat_welcome",
+      "value": "Chào {0}.\nHôm nay cơ thể và tâm trạng của bạn thế nào? Hãy kể theo nhịp của bạn, hoặc viết điều bạn muốn biết."
+    },
+    {
+      "name": "hp_chat_hint",
+      "value": "Hãy chia sẻ cảm giác lúc này, hoặc hỏi một câu…"
+    },
+    {
+      "name": "hp_chat_quick_daily",
+      "value": "Hôm nay cơ thể tôi thế nào?"
+    },
+    {
+      "name": "hp_chat_quick_sleep",
+      "value": "Dạo này tôi ngủ không ngon"
+    },
+    {
+      "name": "hp_chat_quick_throat",
+      "value": "Cổ họng hơi khó chịu"
+    },
+    {
+      "name": "hp_chat_quick_today",
+      "value": "Hôm nay nên làm gì?"
+    },
+    {
+      "name": "hp_chat_history",
+      "value": "Lịch sử tư vấn"
+    },
+    {
+      "name": "hp_chat_archive",
+      "value": "Hồ sơ"
+    },
+    {
+      "name": "hp_chat_attach",
+      "value": "Tệp đính kèm"
+    },
+    {
+      "name": "hp_chat_voice",
+      "value": "Thoại"
+    },
+    {
+      "name": "hp_chat_send",
+      "value": "Gửi"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_title",
+      "value": "Giọng nói không khả dụng"
+    },
+    {
+      "name": "hp_chat_voice_unavailable_msg",
+      "value": "Thiết bị này không có dịch vụ nhận dạng giọng nói. Vui lòng cài đặt hoặc bật trong cài đặt hệ thống, hoặc chuyển sang nhập văn bản."
+    },
+    {
+      "name": "hp_chat_use_text",
+      "value": "Dùng văn bản"
+    },
+    {
+      "name": "hp_chat_voice_error",
+      "value": "Nhận dạng giọng nói thất bại. Bạn có thể dùng văn bản."
+    },
+    {
+      "name": "hp_chat_default_title",
+      "value": "Tư vấn chăm sóc"
+    },
+    {
+      "name": "hp_care_title",
+      "value": "Hồ sơ sức khỏe"
+    },
+    {
+      "name": "hp_care_edit",
+      "value": "Chỉnh sửa hồ sơ"
+    },
+    {
+      "name": "hp_care_name",
+      "value": "Hồ sơ chăm sóc sức khỏe của tôi"
+    },
+    {
+      "name": "hp_care_meta",
+      "value": "Bản thân · Tuổi chưa biết · Thể trạng chưa đánh giá"
+    },
+    {
+      "name": "hp_care_overview_title",
+      "value": "Tổng quan sức khỏe"
+    },
+    {
+      "name": "hp_care_overview_loading",
+      "value": "Đang tạo tổng quan dựa trên hồ sơ, khám sức khỏe, tài liệu và nhật ký hàng ngày…"
+    },
+    {
+      "name": "hp_care_overview_voice",
+      "value": "Diễn giải bằng giọng nói"
+    },
+    {
+      "name": "hp_care_overview_refresh",
+      "value": "Làm mới phân tích"
+    },
+    {
+      "name": "hp_care_tab_archive",
+      "value": "Hồ sơ"
+    },
+    {
+      "name": "hp_care_tab_checkup",
+      "value": "Khám sức khỏe"
+    },
+    {
+      "name": "hp_care_tab_family",
+      "value": "Gia đình"
+    },
+    {
+      "name": "hp_care_tab_device",
+      "value": "Thiết bị"
+    },
+    {
+      "name": "hp_care_bp",
+      "value": "Huyết áp"
+    },
+    {
+      "name": "hp_care_sleep",
+      "value": "Giấc ngủ"
+    },
+    {
+      "name": "hp_care_steps",
+      "value": "Số bước"
+    },
+    {
+      "name": "hp_care_recent_checkup",
+      "value": "Khám sức khỏe gần nhất"
+    },
+    {
+      "name": "hp_care_add",
+      "value": "+ Thêm"
+    },
+    {
+      "name": "hp_care_upload_doc",
+      "value": "Tải lên hồ sơ sức khỏe"
+    },
+    {
+      "name": "hp_care_no_checkup",
+      "value": "Chưa có hồ sơ khám sức khỏe"
+    },
+    {
+      "name": "hp_care_checkup_hint",
+      "value": "Tự động lưu trữ sau khi tải lên báo cáo khám sức khỏe"
+    },
+    {
+      "name": "hp_care_pending",
+      "value": "Chờ thêm"
+    },
+    {
+      "name": "hp_care_family",
+      "value": "Không gian gia đình"
+    },
+    {
+      "name": "hp_care_family_sub",
+      "value": "Gia đình 5 người · Đã tham gia 2 người"
+    },
+    {
+      "name": "hp_care_manage_family",
+      "value": "Quản lý hồ sơ gia đình"
+    },
+    {
+      "name": "hp_care_device",
+      "value": "Vòng đeo tay chăm sóc sức khỏe"
+    },
+    {
+      "name": "hp_care_device_none",
+      "value": "Chưa kết nối thiết bị · Nhấn để thêm"
+    },
+    {
+      "name": "hp_care_manage",
+      "value": "Quản lý"
+    },
+    {
+      "name": "hp_care_wearable_updated",
+      "value": "Dữ liệu thiết bị đeo · đang chờ đồng bộ"
+    },
+    {
+      "name": "hp_care_more",
+      "value": "Tính năng hồ sơ khác"
+    },
+    {
+      "name": "hp_care_family_placeholder",
+      "value": "Gia đình tôi"
+    },
+    {
+      "name": "hp_care_eyebrow",
+      "value": "MY CARE ARCHIVE"
+    },
+    {
+      "name": "hp_tk_title",
+      "value": "Nạp TOKEN"
+    },
+    {
+      "name": "hp_tk_balance",
+      "value": "Số dư TOKEN"
+    },
+    {
+      "name": "hp_tk_balance_line",
+      "value": "Số dư hiện tại: {0} điểm"
+    },
+    {
+      "name": "hp_tk_total_bought",
+      "value": "Đã mua {0} điểm"
+    },
+    {
+      "name": "hp_tk_total_used",
+      "value": "Đã dùng {0} điểm"
+    },
+    {
+      "name": "hp_tk_expiring",
+      "value": "{0} điểm hết hạn vào {1}"
+    },
+    {
+      "name": "hp_tk_products",
+      "value": "Mua TOKEN"
+    },
+    {
+      "name": "hp_tk_tokens",
+      "value": "{0} điểm"
+    },
+    {
+      "name": "hp_tk_valid_single",
+      "value": "Hiệu lực {0} ngày · ¥{1}/điểm"
+    },
+    {
+      "name": "hp_tk_fold",
+      "value": "≈ {0} trò chuyện · {1} phân tích báo cáo · {2} phân tích sức khỏe"
+    },
+    {
+      "name": "hp_tk_buy",
+      "value": "Mua ngay"
+    },
+    {
+      "name": "hp_tk_buying",
+      "value": "Đang mua…"
+    },
+    {
+      "name": "hp_tk_daily_limit",
+      "value": "Giới hạn/ngày {0} điểm"
+    },
+    {
+      "name": "hp_tk_usage",
+      "value": "Lịch sử dùng & mua"
+    },
+    {
+      "name": "hp_tk_orders",
+      "value": "Lịch sử đơn hàng"
+    },
+    {
+      "name": "hp_tk_empty",
+      "value": "Chưa có bản ghi"
+    },
+    {
+      "name": "hp_tk_mock_note",
+      "value": "Thanh toán mô phỏng khi phát triển; không trừ tiền thật."
+    },
+    {
+      "name": "hp_tk_refund",
+      "value": "Đơn chưa thanh toán có thể hủy; hoàn tiền dựa trên số điểm chưa dùng; điểm đã dùng không được hoàn."
+    },
+    {
+      "name": "hp_tk_req_title",
+      "value": "Đã hết hạn mức"
+    },
+    {
+      "name": "hp_tk_req_body",
+      "value": "Bạn đã dùng hết hạn mức. Mua TOKEN pack để tiếp tục. Điểm chỉ dùng cho AI chat, phân tích báo cáo và phân tích sức khỏe."
+    },
+    {
+      "name": "hp_tk_buy_retry",
+      "value": "Mua và tiếp tục"
+    },
+    {
+      "name": "hp_tk_cancel",
+      "value": "Hủy"
+    },
+    {
+      "name": "hp_tk_plan_title",
+      "value": "Gói thành viên hiện tại"
+    },
+    {
+      "name": "hp_tk_plan_line",
+      "value": "Đã dùng {0} / giới hạn {1}"
+    },
+    {
+      "name": "hp_tk_feature_chat",
+      "value": "Trò chuyện sức khỏe AI"
+    },
+    {
+      "name": "hp_tk_feature_analysis",
+      "value": "Phân tích sức khỏe"
+    },
+    {
+      "name": "hp_tk_feature_report",
+      "value": "Phân tích báo cáo"
+    },
+    {
+      "name": "hp_tk_retry_hint",
+      "value": "Đã mua. Đang thử lại…"
+    },
+    {
+      "name": "hp_tk_ledger_purchase",
+      "value": "Mua TOKEN"
+    },
+    {
+      "name": "hp_tk_ledger_consume",
+      "value": "Tiêu dùng"
+    },
+    {
+      "name": "hp_tk_entry_link",
+      "value": "Hết hạn mức? Mua gói TOKEN"
+    },
+    {
+      "name": "hp_tk_bought",
+      "value": "Mua thành công; số dư đã cập nhật"
+    },
+    {
+      "name": "m_plan_quota_title",
+      "value": "Hạn mức năm của gói này"
+    },
+    {
+      "name": "m_plan_quota_line",
+      "value": "{0} lần/năm"
+    },
+    {
+      "name": "hp_tk_quota_title",
+      "value": "Hạn mức gói năm (đã dùng / còn lại)"
+    },
+    {
+      "name": "hp_tk_feature_line",
+      "value": "{0}: đã dùng {1} / còn lại {2}"
+    },
+    {
+      "name": "hp_tk_daily_used",
+      "value": "Đã dùng hôm nay {0} điểm"
+    },
+    {
+      "name": "hp_tk_pack_validity",
+      "value": "Hiệu lực {0} ngày · khoảng ¥{1} mỗi điểm"
+    },
+    {
+      "name": "hp_benefits_title",
+      "value": "Quyền lợi hiện tại"
+    },
+    {
+      "name": "hp_benefit_days",
+      "value": "Số ngày còn lại"
+    },
+    {
+      "name": "hp_benefit_expiry",
+      "value": "Có hiệu lực đến"
+    },
+    {
+      "name": "hp_benefit_seats",
+      "value": "Số ghế gia đình"
+    },
+    {
+      "name": "hp_benefit_quota",
+      "value": "Hạn mức năm (đã dùng / còn lại / tổng)"
+    },
+    {
+      "name": "hp_benefit_no_quota",
+      "value": "Xem hạn mức năm sau khi kích hoạt"
+    },
+    {
+      "name": "hp_benefit_trial",
+      "value": "Đang dùng thử"
+    },
+    {
+      "name": "hp_plan_quota_line",
+      "value": "AI chat {0}/năm · Phân tích báo cáo {1} · Phân tích sức khỏe {2}"
+    },
+    {
+      "name": "hp_plan_family_bonus",
+      "value": "Gia đình +{0} AI chat mỗi ghế"
+    },
+    {
+      "name": "hp_voice_page_title",
+      "value": "Hỏi bằng giọng nói"
+    },
+    {
+      "name": "hp_voice_tap",
+      "value": "Nhấn mic và nói câu hỏi"
+    },
+    {
+      "name": "hp_voice_listening",
+      "value": "Đang nghe…"
+    },
+    {
+      "name": "hp_voice_text",
+      "value": "Hỏi bằng văn bản"
+    },
+    {
+      "name": "hp_voice_send",
+      "value": "Gửi"
+    },
+    {
+      "name": "hp_alert_title",
+      "value": "Cảnh báo sức khỏe"
+    },
+    {
+      "name": "hp_alert_empty",
+      "value": "Không có cảnh báo; ổn định"
+    },
+    {
+      "name": "hp_alert_ack",
+      "value": "Đã hiểu"
+    },
+    {
+      "name": "hp_caps_title",
+      "value": "Khả năng thiết bị"
+    },
+    {
+      "name": "hp_caps_conn",
+      "value": "Kết nối"
+    },
+    {
+      "name": "hp_caps_supp",
+      "value": "Hỗ trợ"
+    },
+    {
+      "name": "hp_caps_unsupp",
+      "value": "Không hỗ trợ"
+    },
+    {
+      "name": "hp_caps_hint",
+      "value": "Từ thiết bị đeo đã kết nối; chỉ để tham khảo sức khỏe."
+    },
+    {
+      "name": "hp_cap_hr",
+      "value": "Nhịp tim"
+    },
+    {
+      "name": "hp_cap_spo2",
+      "value": "SpO2"
+    },
+    {
+      "name": "hp_cap_sleep_steps",
+      "value": "Giấc ngủ / bước chân"
+    },
+    {
+      "name": "hp_cap_ecg",
+      "value": "ECG"
+    },
+    {
+      "name": "hp_cap_women",
+      "value": "Sức khỏe nữ giới"
+    },
+    {
+      "name": "hp_cap_temp",
+      "value": "Nhiệt độ cơ thể"
+    },
+    {
+      "name": "hp_elder_title",
+      "value": "Chế độ người cao tuổi"
+    },
+    {
+      "name": "hp_elder_on",
+      "value": "Đã bật chế độ người cao tuổi"
+    },
+    {
+      "name": "hp_elder_off",
+      "value": "Đã tắt chế độ người cao tuổi"
+    },
+    {
+      "name": "hp_elder_today",
+      "value": "Hôm nay"
+    },
+    {
+      "name": "hp_elder_body",
+      "value": "Từ từ thôi"
+    },
+    {
+      "name": "hp_voice_hold",
+      "value": "Giữ để nói"
+    },
+    {
+      "name": "hp_voice_release",
+      "value": "Thả để kết thúc"
+    },
+    {
+      "name": "hp_voice_parsing",
+      "value": "Đang phân tích…"
+    },
+    {
+      "name": "hp_voice_archive_ok",
+      "value": "Đã lưu và lưu trữ. Hãy yên tâm."
+    },
+    {
+      "name": "hp_voice_undo",
+      "value": "Hoàn tác"
+    },
+    {
+      "name": "hp_voice_modify",
+      "value": "Sửa"
+    },
+    {
+      "name": "hp_voice_time",
+      "value": "Thời gian"
+    },
+    {
+      "name": "hp_voice_meal",
+      "value": "Bữa ăn"
+    },
+    {
+      "name": "hp_voice_items",
+      "value": "Mục"
+    },
+    {
+      "name": "hp_voice_symptoms",
+      "value": "Triệu chứng"
+    },
+    {
+      "name": "hp_voice_not_ready",
+      "value": "Dịch vụ lệnh thoại chưa sẵn sàng; gửi tới trò chuyện"
+    },
+    {
+      "name": "hp_voice_mock_title",
+      "value": "Bản ghi demo (chưa lưu)"
+    },
+    {
+      "name": "hp_voice_mock_note",
+      "value": "Chế độ demo: không ghi vào hồ sơ; chỉ là mẫu."
+    },
+    {
+      "name": "hp_voice_undo_mock",
+      "value": "Bản ghi demo không thể hoàn tác"
+    },
+    {
+      "name": "hp_voice_failed",
+      "value": "Xử lý giọng nói thất bại; vui lòng thử lại"
+    },
+    {
+      "name": "hp_reg_submit",
+      "value": "Đăng ký và đăng nhập"
+    },
+    {
+      "name": "hp_reg_submitting",
+      "value": "Đang đăng ký…"
+    },
+    {
+      "name": "hp_onb_submit",
+      "value": "Hoàn tất và vào Trang chủ"
+    },
+    {
+      "name": "hp_onb_submitting",
+      "value": "Đang lưu…"
+    },
+    {
+      "name": "hp_consent_title",
+      "value": "Đồng ý & quyền riêng tư"
+    },
+    {
+      "name": "hp_consent_status",
+      "value": "Trạng thái hiện tại"
+    },
+    {
+      "name": "hp_consent_version",
+      "value": "Phiên bản đồng ý"
+    },
+    {
+      "name": "hp_consent_history",
+      "value": "Lịch sử đồng ý"
+    },
+    {
+      "name": "hp_consent_history_pending",
+      "value": "Lịch sử thật sẽ hiển thị khi API sẵn sàng"
+    },
+    {
+      "name": "hp_consent_active",
+      "value": "Đã đồng ý"
+    },
+    {
+      "name": "hp_consent_revoked",
+      "value": "Đã thu hồi"
+    },
+    {
+      "name": "hp_consent_accept",
+      "value": "Đồng ý"
+    },
+    {
+      "name": "hp_consent_revoke",
+      "value": "Thu hồi"
+    },
+    {
+      "name": "hp_avatar_title",
+      "value": "Ảnh đại diện & cắt"
+    },
+    {
+      "name": "hp_avatar_pick",
+      "value": "Chọn ảnh"
+    },
+    {
+      "name": "hp_avatar_empty",
+      "value": "Chưa chọn ảnh"
+    },
+    {
+      "name": "hp_avatar_rotate",
+      "value": "Xoay 90°"
+    },
+    {
+      "name": "hp_avatar_zoom_in",
+      "value": "Phóng to"
+    },
+    {
+      "name": "hp_avatar_zoom_out",
+      "value": "Thu nhỏ"
+    },
+    {
+      "name": "hp_avatar_save",
+      "value": "Lưu"
+    },
+    {
+      "name": "hp_avatar_cancel",
+      "value": "Hủy"
+    },
+    {
+      "name": "hp_avatar_pending",
+      "value": "API tải ảnh chưa sẵn sàng; tạm khóa lưu"
+    },
+    {
+      "name": "hp_clinical_tools_title",
+      "value": "Công cụ lâm sàng"
+    },
+    {
+      "name": "hp_servicehub_title",
+      "value": "Tất cả dịch vụ"
+    },
+    {
+      "name": "hp_escalation_title",
+      "value": "Chuyển cấp"
+    },
+    {
+      "name": "hp_coach_reg_title",
+      "value": "Đăng ký huấn luyện viên"
+    },
+    {
+      "name": "hp_pending_online",
+      "value": "Đang tích hợp; danh sách trống cho đến khi API sẵn sàng"
+    },
+    {
+      "name": "hp_consent_versions",
+      "value": "Phiên bản đồng ý"
+    },
+    {
+      "name": "hp_consent_empty_history",
+      "value": "Chưa có bản ghi"
+    },
+    {
+      "name": "hp_consent_effective",
+      "value": "Có hiệu lực"
+    },
+    {
+      "name": "hp_consent_revoked_at",
+      "value": "Thu hồi lúc"
+    },
+    {
+      "name": "hp_consent_recorded_at",
+      "value": "Ghi lúc"
+    },
+    {
+      "name": "hp_uc_title",
+      "value": "Không gian huấn luyện viên"
+    },
+    {
+      "name": "hp_uc_welcome",
+      "value": "Chào mừng trở lại"
+    },
+    {
+      "name": "hp_uc_sub",
+      "value": "Huấn luyện viên · luôn sẵn sàng"
+    },
+    {
+      "name": "hp_uc_work",
+      "value": "Công việc của tôi"
+    },
+    {
+      "name": "hp_uc_consult",
+      "value": "Tư vấn"
+    },
+    {
+      "name": "hp_uc_escalation",
+      "value": "Chuyển cấp"
+    },
+    {
+      "name": "hp_uc_profile",
+      "value": "Hồ sơ huấn luyện viên"
+    },
+    {
+      "name": "hp_uc_logout",
+      "value": "Đăng xuất tài khoản huấn luyện viên"
+    },
+    {
+      "name": "hp_uc_save",
+      "value": "Lưu hồ sơ"
+    },
+    {
+      "name": "hp_uc_submit",
+      "value": "Gửi để xác minh"
+    },
+    {
+      "name": "hp_uc_empty",
+      "value": "Chưa có dữ liệu"
+    },
+    {
+      "name": "hp_uu_title",
+      "value": "Dịch vụ chăm sóc"
+    },
+    {
+      "name": "hp_uu_dashboard",
+      "value": "CARE SERVICES"
+    },
+    {
+      "name": "hp_avatar_saved",
+      "value": "Đã cập nhật ảnh đại diện"
+    },
+    {
+      "name": "hp_avatar_failed",
+      "value": "Tải ảnh thất bại"
+    },
+    {
+      "name": "hp_avatar_note",
+      "value": "Xoay và thu phóng áp dụng cho ảnh đã lưu"
+    },
+    {
+      "name": "hp_prof_name",
+      "value": "Tên hiển thị"
+    },
+    {
+      "name": "hp_prof_title",
+      "value": "Chức danh"
+    },
+    {
+      "name": "hp_prof_specialties",
+      "value": "Chuyên môn (cách nhau bằng phẩy)"
+    },
+    {
+      "name": "hp_prof_intro",
+      "value": "Giới thiệu"
+    },
+    {
+      "name": "hp_prof_price",
+      "value": "Giá (CNY)"
+    },
+    {
+      "name": "hp_prof_status",
+      "value": "Trạng thái xác minh"
+    },
+    {
+      "name": "hp_esc_note",
+      "value": "Ghi chú"
+    },
+    {
+      "name": "hp_esc_add_note",
+      "value": "Thêm ghi chú"
+    },
+    {
+      "name": "hp_esc_close",
+      "value": "Đóng phiếu"
+    },
+    {
+      "name": "hp_esc_level",
+      "value": "Mức độ"
+    },
+    {
+      "name": "hp_esc_status",
+      "value": "Trạng thái"
+    },
+    {
+      "name": "hp_esc_empty",
+      "value": "Chưa có phiếu"
+    },
+    {
+      "name": "hp_prof_saved",
+      "value": "Đã lưu hồ sơ"
+    },
+    {
+      "name": "hp_prof_submitted",
+      "value": "Đã gửi xác minh"
+    },
+    {
+      "name": "hp_chart_1d",
+      "value": "Hôm nay"
+    },
+    {
+      "name": "hp_metric_stats_title",
+      "value": "Thống kê"
+    },
+    {
+      "name": "hp_metric_advice_title",
+      "value": "Diễn giải & khuyến nghị"
+    },
+    {
+      "name": "hp_metric_advice_empty",
+      "value": "Chưa có phân tích chuyên sâu"
+    },
+    {
+      "name": "pf_all",
+      "value": "Tất cả"
+    },
+    {
+      "name": "pf_retry",
+      "value": "Thử lại"
+    },
+    {
+      "name": "pf_merged",
+      "value": "Đã gộp {0} bản ghi tương tự"
+    },
+    {
+      "name": "pf_empty_filter",
+      "value": "Không có bản ghi trong bộ lọc này"
+    },
+    {
+      "name": "arc_version",
+      "value": "Phiên bản hồ sơ {0}"
+    },
+    {
+      "name": "sc_title",
+      "value": "Chia sẻ tiến bộ"
+    },
+    {
+      "name": "sc_entry_sub",
+      "value": "Tạo thẻ hằng ngày/tuần để chia sẻ với gia đình"
+    },
+    {
+      "name": "sc_brand_note",
+      "value": "Lingdong Care Cloud · Chăm sóc hằng ngày"
+    },
+    {
+      "name": "sc_daily",
+      "value": "Thẻ hằng ngày"
+    },
+    {
+      "name": "sc_weekly",
+      "value": "Thẻ hằng tuần"
+    },
+    {
+      "name": "sc_today_title",
+      "value": "Tiến bộ hôm nay"
+    },
+    {
+      "name": "sc_week_title",
+      "value": "Tiến bộ tuần này"
+    },
+    {
+      "name": "sc_invite",
+      "value": "Mã mời: {0}"
+    },
+    {
+      "name": "sc_disclaimer",
+      "value": "Chỉ để tham khảo sức khỏe hằng ngày, không phải chẩn đoán hay đơn thuốc."
+    },
+    {
+      "name": "sc_privacy_name",
+      "value": "Ẩn tên"
+    },
+    {
+      "name": "sc_privacy_metrics",
+      "value": "Ẩn chỉ số"
+    },
+    {
+      "name": "sc_save_action",
+      "value": "Lưu ảnh"
+    },
+    {
+      "name": "sc_share_action",
+      "value": "Chia sẻ"
+    },
+    {
+      "name": "sc_saved",
+      "value": "Đã lưu ảnh"
+    },
+    {
+      "name": "sc_save_fail",
+      "value": "Lưu ảnh thất bại"
+    },
+    {
+      "name": "sc_share_fail",
+      "value": "Chia sẻ thất bại"
+    },
+    {
+      "name": "care_title",
+      "value": "Chăm sóc sức khỏe"
+    },
+    {
+      "name": "care_week",
+      "value": "Tóm tắt tuần này"
+    },
+    {
+      "name": "care_checkin",
+      "value": "Báo bình an"
+    },
+    {
+      "name": "care_checkin_hint",
+      "value": "Chạm một cái, gia đình sẽ nhận được tin, không cần gọi điện."
+    },
+    {
+      "name": "care_wake",
+      "value": "Tôi dậy rồi"
+    },
+    {
+      "name": "care_leave",
+      "value": "Tôi ra ngoài rồi"
+    },
+    {
+      "name": "care_return",
+      "value": "Tôi về rồi"
+    },
+    {
+      "name": "care_safe",
+      "value": "Báo bình an"
+    },
+    {
+      "name": "care_messages",
+      "value": "Lời nhắn gia đình"
+    },
+    {
+      "name": "care_no_messages",
+      "value": "Chưa có lời nhắn nào, hãy nhắn cho gia đình một câu nhé."
+    },
+    {
+      "name": "care_festivals",
+      "value": "Lễ hội và sinh nhật"
+    },
+    {
+      "name": "care_none_upcoming",
+      "value": "Không có lễ hội hoặc sinh nhật trong 45 ngày."
+    },
+    {
+      "name": "care_sos",
+      "value": "Cứu khẩn cấp"
+    },
+    {
+      "name": "care_sos_hint",
+      "value": "Thông báo cho gia đình và chia sẻ vị trí hiện tại; sẽ không tự động gọi 120."
+    },
+    {
+      "name": "care_sos_confirm",
+      "value": "Xác nhận thông báo cho gia đình? Gia đình sẽ nhận cảnh báo khẩn cấp. Sẽ không tự động gọi 120."
+    },
+    {
+      "name": "care_dialect",
+      "value": "Giọng nói và phương ngữ"
+    },
+    {
+      "name": "care_dialect_hint",
+      "value": "Sau khi chọn, câu trả lời sẽ dùng giọng điệu tương ứng."
+    },
+    {
+      "name": "care_privacy",
+      "value": "Quyền riêng tư và ủy quyền"
+    },
+    {
+      "name": "care_privacy_hint",
+      "value": "Quản lý quyền mic và thư viện ảnh trong cài đặt hệ thống."
+    },
+    {
+      "name": "care_location",
+      "value": "Định vị khi ra ngoài"
+    },
+    {
+      "name": "care_on",
+      "value": "Đã bật"
+    },
+    {
+      "name": "care_off",
+      "value": "Đã đóng"
+    },
+    {
+      "name": "care_withdraw",
+      "value": "Rút lại"
+    },
+    {
+      "name": "care_regrant",
+      "value": "Mở lại"
+    },
+    {
+      "name": "care_burnout",
+      "value": "Tự đánh giá kiệt sức người chăm sóc"
+    },
+    {
+      "name": "care_burnout_hint",
+      "value": "6 câu hỏi, xem mình mệt đến mức nào (không phải chẩn đoán)."
+    },
+    {
+      "name": "care_submit",
+      "value": "Gửi"
+    },
+    {
+      "name": "care_referral",
+      "value": "Phiếu chuyển khám bệnh"
+    },
+    {
+      "name": "care_first_check",
+      "value": "Kiểm tra đầu tiên hôm nay"
+    },
+    {
+      "name": "care_first_check_hint",
+      "value": "Chụp ảnh mặt trước trước, rồi chụp lưỡi; phân tích chỉ để tham khảo chăm sóc sức khỏe hàng ngày, không phải chẩn đoán."
+    },
+    {
+      "name": "care_take_face",
+      "value": "Chụp ảnh mặt trước"
+    },
+    {
+      "name": "care_take_tongue",
+      "value": "Chụp ảnh lưỡi"
+    },
+    {
+      "name": "care_submit_analysis",
+      "value": "Gửi phân tích"
+    },
+    {
+      "name": "care_history",
+      "value": "Kiểm tra đầu tiên trong lịch sử"
+    },
+    {
+      "name": "care_saved",
+      "value": "Đã lưu"
+    },
+    {
+      "name": "care_save_failed",
+      "value": "Lưu thất bại, vui lòng thử lại sau"
+    },
+    {
+      "name": "care_notify",
+      "value": "Thông báo gia đình"
+    },
+    {
+      "name": "care_dialect_mandarin",
+      "value": "Tiếng Quan Thoại"
+    },
+    {
+      "name": "care_dialect_yue",
+      "value": "Tiếng Quảng Đông"
+    },
+    {
+      "name": "care_dialect_sichuan",
+      "value": "Tiếng Tứ Xuyên"
+    },
+    {
+      "name": "care_analyzing",
+      "value": "正在分析…"
+    }
+  ]
+}
