@@ -758,7 +758,7 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 - 后端：新增 `controller/clinical_privacy_controller.py`（导出/删除/留存策略/清理），挂到 `clinical_safety_router._DOMAIN_MODULES`；删除要求 `confirm_text="确认删除"`，清理默认 dry_run、仅管理员可执行。
 - iOS：`PrivacyView` 删除请求体改为 `{"confirm_text":"确认删除","reason":...}`，与后端校验一致。
 - 验证：后端 `py_compile` 通过；iOS 两段构建绿（commit `c45ae5e`）。
-- **未部署**：本机没有 `DEPLOY_PASS`，生产仍是 404；需执行
+- **未部署**：本机没有 `DEPLOY_PASS`，生产仍是 404（2026-12-07 用 `tools/verify_privacy_endpoints.ps1` 实测 export/retention/delete 均 404）；需执行
   `python _scratch/deploy_backend_fix.py --files app/src/controller/clinical_privacy_controller.py app/src/controller/clinical_safety_router.py`。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 

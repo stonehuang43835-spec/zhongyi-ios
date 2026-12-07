@@ -1,4 +1,4 @@
-# 验证临床隐私端点（部署后运行）
+﻿# 验证临床隐私端点（部署后运行）
 # 用法：powershell -File tools\verify_privacy_endpoints.ps1
 #       powershell -File tools\verify_privacy_endpoints.ps1 -SkipDelete
 param(
@@ -21,7 +21,8 @@ function Probe([string]$name, [scriptblock]$action) {
         Write-Host "[PASS] $name -> $result"
         return $true
     } catch {
-        $status = try { [int]$_.Exception.Response.StatusCode } catch { 0 }
+        $status = 0
+        try { $status = [int]$_.Exception.Response.StatusCode } catch { }
         Write-Host "[FAIL] $name -> HTTP $status $($_.Exception.Message)"
         return $false
     }
@@ -43,7 +44,8 @@ try {
     Write-Host '[FAIL] 错误 confirm_text 未返回 400'
     $ok = $false
 } catch {
-    $status = try { [int]$_.Exception.Response.StatusCode } catch { 0 }
+    $status = 0
+    try { $status = [int]$_.Exception.Response.StatusCode } catch { }
     if ($status -eq 400) { Write-Host '[PASS] 错误 confirm_text -> 400' }
     else { Write-Host "[FAIL] 错误 confirm_text -> HTTP $status"; $ok = $false }
 }
