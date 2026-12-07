@@ -718,6 +718,18 @@ L10n 累计 **93 key × 10 语言**；两段构建绿。
 | 构建 | ✅ 两段构建绿 |
 
 > 外部 TestFlight 链接当前审核对象是 build 5；build 6 已加入外部组，等 build 5 审核结束后再提交 build 6。
+## App Store 提交资料（第 36 批）
+
+| 项 | 状态 |
+|---|---|
+| 版本 1.0 关联构建 | ✅ build 6 |
+| 6.7 英寸截图 | ✅ 4 张（首页/问询/档案/我的）上传 COMPLETE，`tools/asc_upload_appstore_screenshots.py` |
+| 描述 / 关键词 / 支持 URL / 副标题 | ✅ 已填（zh-Hans） |
+| 隐私政策 URL | ⏳ 待补（App Store 必填） |
+| App 隐私标签 / 年龄分级 / 类别 / 审核联系人 | ⏳ 待网页填写 |
+| 账号注销 | ⏳ 后端无接口，待补 |
+
+截图管线修复：`simctl launch` 前已 `terminate`，CI 现在会在 `shots/launch.log`、`shots/app.log` 留启动证据；tab-0/1/2/3 哈希已不同，不再出现「四张截图同一张」。
 ## 覆盖矩阵（对照 docs/android-full-page-inventory.md）
 
 | P0 页面 | iOS 状态 |
