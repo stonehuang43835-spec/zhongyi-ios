@@ -1,7 +1,7 @@
 ﻿# iOS ↔ Android 页面/功能对照（逐页）
 
-对照源：`hardware/android/app/src/main/java` 下 65 个 Activity / 4 个 Fragment。
-iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个页面文件。
+对照源：`AndroidManifest.xml` 77 个 activity 条目（含 2 个接收器/服务，实际页面约 70 个）；
+iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 55 个 `*View.swift` 页面文件。
 
 状态说明：
 - ✅ 已有且已对齐（按钮/字段/交互）；
@@ -42,7 +42,7 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个�
 | YuchengRingActivity / YcCapabilityProbeActivity | `WearableNativeView` | 🟡 Veepoo 原生页可用，玉成/探针页未做 |
 | HealthConnectActivity | `DevicesView` 内的 Apple 健康卡 | ✅ |
 | EcgMeasureActivity | 无 | ❌ ECG 采集页缺失（依赖 BLE 真机） |
-| MembershipActivity | `MembershipView` | ✅（+ StoreKit 订阅卡） |
+| MembershipActivity | `MembershipView` | ✅（免费版：套餐/额度展示，无内购入口） |
 | TokenCenterActivity | `TokenCenterView` | ✅ 已补 |
 | ReferralActivity | `ReferralView` | ✅ |
 | ShareCardActivity | `ShareCardView` | ✅ |
@@ -81,10 +81,12 @@ iOS 端 `hardware/ios/LingdongKangyang/LingdongKangyang/Features` 现有 50 个�
 | WakePhraseActivity | `VoiceRobotView` 内唤醒词卡 | ✅ 已覆盖 |
 | XiaozhiBindActivity | `XiaozhiBindView` | ✅ 配对码页已补；RobotBind 双通道扫描未做 |
 
-## 五、本轮结论
+## 五、结论（2026-12-07）
 
-- 用户端主流程（登录→首页→问询→档案→我的→记录/指标/方案/目标/设备/会员/家庭/推荐/头像/教练/舌象/语音）**已全覆盖**；
-- 仍缺 10 个页面，分为两类：
-  1. **有明确业务价值、可独立补**：额度中心、语音历史、唤醒词设置、用药咨询、待审批页；
-  2. **依赖硬件或教练端**：ECG 采集、设备能力、玉成/探针、小智绑定、教练注册页。
-- 下一轮先补第 1 类（不依赖新硬件），第 2 类在真机/硬件到位后再补，并在清单保留 ❌ 标记，不谎称已对齐。
+- 用户端主流程（登录→首页→问询→档案→我的→记录/指标/方案/目标/设备/会员/家庭/推荐/头像/教练/舌象/语音/知识库/用药/语音记录/审批/能力页）**已全覆盖**；
+- 仍缺的页面只有两类：
+  1. **依赖硬件**：ECG 采集（Veepoo 原生测量）、玉成/能力探针、RobotBind 双通道扫描；
+  2. **教练角色端**：UnifiedCoach / CoachMain / CoachRegistration（用户端不需要）。
+- 依赖硬件的页面保留 ❌，等真机到位再补；不谎称已对齐。
+- 已知后端缺口：`/api/v1/clinical/privacy/*` 生产 404（导出/删除健康数据按钮不可用），修复已提交但**未部署**；
+  账号注销（Apple 5.1.1(v)）仍需后端接口 + 部署。
