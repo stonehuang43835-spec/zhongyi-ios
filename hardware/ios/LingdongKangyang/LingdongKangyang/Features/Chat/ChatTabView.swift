@@ -17,7 +17,6 @@ struct ChatTabView: View {
     @State private var input = ""
     @State private var streaming = false
     @State private var errorText: String?
-    @State private var conversationId: String?
     @State private var showVoice = false
     @State private var memberName = ""
 
@@ -65,7 +64,10 @@ struct ChatTabView: View {
                 session.pendingChatPrompt = nil
                 send(prompt)
             }
-            .task { await loadName() }
+            .task {
+                await loadName()
+                await restoreConversation()
+            }
         }
     }
 
@@ -89,6 +91,17 @@ struct ChatTabView: View {
                     .foregroundStyle(Tokens.sub)
             }
             Spacer()
+            Button { startNewChat() } label: {
+                Image(systemName: "square.and.pencil")
+                    .font(.system(size: 15))
+                    .foregroundStyle(Tokens.ink)
+                    .frame(width: 38, height: 38)
+                    .background(Tokens.card)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Tokens.border, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("新对话")
             NavigationLink { ConversationHistoryView() } label: {
                 Image(systemName: "clock.arrow.circlepath")
                     .font(.system(size: 15))
@@ -237,6 +250,48 @@ struct ChatTabView: View {
         }
     }
 
+    /// 从历史页「继续问询」回到问询页时，把该会话已有消息回填，避免只剩新气泡。
+    @MainActor
+    private func restoreConversation() async {
+        guard messages.isEmpty,
+              let cid = session.conversationId, !cid.isEmpty,
+              let token = session.token, !token.isEmpty else { return }
+        do {
+            let payload = try await APIClient.payload(
+                "/api/v1/conversations/messages",
+                method: "POST",
+                body: ["conversation_id": cid],
+                token: token,
+                language: session.language
+            )
+            let rows: [[String: Any]]
+            if let list = payload as? [Any] {
+                rows = list.compactMap { $0 as? [String: Any] }
+            } else if let dict = payload as? [String: Any] {
+                rows = dict.listOfDicts("items")
+            } else {
+                return
+            }
+            let restored = rows.compactMap { row -> ChatBubble? in
+                let role = (row.str("role") ?? "").lowercased()
+                let text = displayText(row.str("content") ?? row.str("text") ?? "")
+                guard !text.isEmpty else { return nil }
+                return ChatBubble(role: role == "user" ? .user : .assistant, text: text)
+            }
+            if !restored.isEmpty { messages = restored }
+        } catch {
+            // 历史回填失败不阻塞新消息；后端仍按 conversation_id 续上下文
+        }
+    }
+
+    @MainActor
+    private func startNewChat() {
+        session.conversationId = nil
+        messages.removeAll()
+        errorText = nil
+        input = ""
+    }
+
     @MainActor
     private func send(_ raw: String) {
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -254,29 +309,52 @@ struct ChatTabView: View {
         streaming = true
 
         Task {
-            do {
-                for try await event in ChatService.stream(
-                    text: text,
-                    memberId: memberId,
-                    conversationId: conversationId,
-                    token: token,
-                    language: session.language
-                ) {
-                    switch event {
-                    case .sentence(let sentence):
-                        messages[index].text += sentence
-                    case .done(let full, let cid):
-                        if messages[index].text.isEmpty, !full.isEmpty { messages[index].text = full }
-                        if let cid { conversationId = cid }
-                    }
-                }
-            } catch {
-                let message = error.localizedDescription
-                errorText = message.contains("402") ? "TOKEN 额度不足，请到会员中心购买后再试" : message
-                if messages[index].text.isEmpty { messages.remove(at: index) }
-            }
-            messages[index].streaming = false
-            streaming = false
+            await streamReply(text: text, memberId: memberId, token: token,
+                              index: index, attempt: 0)
         }
+    }
+
+    @MainActor
+    private func streamReply(text: String, memberId: String, token: String,
+                             index: Int, attempt: Int) async {
+        do {
+            for try await event in ChatService.stream(
+                text: text,
+                memberId: memberId,
+                conversationId: session.conversationId,
+                token: token,
+                language: session.language
+            ) {
+                switch event {
+                case .sentence(let sentence):
+                    if messages.indices.contains(index) { messages[index].text += sentence }
+                case .done(let full, let cid):
+                    if messages.indices.contains(index), messages[index].text.isEmpty, !full.isEmpty {
+                        messages[index].text = full
+                    }
+                    if let cid { session.conversationId = cid }
+                }
+            }
+        } catch {
+            let message = error.localizedDescription
+            // 首败自动重试一次；只有“会话不存在/404”才清空会话，普通网络错误保留上下文。
+            if attempt == 0 {
+                if message.contains("404") || (message.contains("会话") && message.contains("不存在")) {
+                    session.conversationId = nil
+                }
+                if messages.indices.contains(index) { messages[index].text = "" }
+                await streamReply(text: text, memberId: memberId, token: token,
+                                  index: index, attempt: 1)
+                return
+            }
+            errorText = message.contains("402") ? "TOKEN 额度不足，请到会员中心购买后再试" : message
+            if messages.indices.contains(index), messages[index].text.isEmpty {
+                messages.remove(at: index)
+            }
+        }
+        if messages.indices.contains(index) {
+            messages[index].streaming = false
+        }
+        streaming = false
     }
 }

@@ -1,4 +1,5 @@
-﻿import SwiftUI
+import Foundation
+import SwiftUI
 
 struct MetricPoint: Identifiable {
     let id = UUID()
@@ -55,24 +56,84 @@ struct MetricLineChart: View {
     }
 }
 
+struct MetricDualLineChart: View {
+    let systolic: [MetricPoint]
+    let diastolic: [MetricPoint]
+
+    var body: some View {
+        GeometryReader { geo in
+            let all = systolic.map { $0.value } + diastolic.map { $0.value }
+            let minValue = all.min() ?? 0
+            let maxValue = all.max() ?? 1
+            let span = max(maxValue - minValue, 0.0001)
+            ZStack {
+                Path { path in
+                    for step in [0.0, 0.5, 1.0] {
+                        let y = geo.size.height * CGFloat(step)
+                        path.move(to: CGPoint(x: 0, y: y))
+                        path.addLine(to: CGPoint(x: geo.size.width, y: y))
+                    }
+                }
+                .stroke(Tokens.border, lineWidth: 1)
+                line(systolic, color: Tokens.purple, geo: geo, minValue: minValue, span: span)
+                line(diastolic, color: Tokens.green, geo: geo, minValue: minValue, span: span)
+            }
+        }
+        .frame(height: 160)
+    }
+
+    private func line(_ points: [MetricPoint], color: Color, geo: GeometryProxy,
+                      minValue: Double, span: Double) -> some View {
+        Path { path in
+            guard !points.isEmpty else { return }
+            for (index, point) in points.enumerated() {
+                let x = points.count <= 1 ? 0 : geo.size.width * CGFloat(index) / CGFloat(points.count - 1)
+                let ratio = (point.value - minValue) / span
+                let y = geo.size.height * (1 - CGFloat(ratio))
+                if index == 0 {
+                    path.move(to: CGPoint(x: x, y: y))
+                } else {
+                    path.addLine(to: CGPoint(x: x, y: y))
+                }
+            }
+        }
+        .stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+    }
+}
+
 struct MetricDetailView: View {
     let metric: MetricKey
     @EnvironmentObject private var session: SessionStore
 
     @State private var days = DemoMode.isEnabled ? 7 : 1
     @State private var items: [[String: Any]] = []
+    @State private var dailyItems: [[String: Any]] = []
     @State private var loading = false
     @State private var errorText: String?
+    @State private var sleepKind: String?
+    @State private var sleepNightHours: Double?
+    @State private var sleepNapHours: Double?
+    @State private var profileContext: HealthProfileContext?
+    @State private var bpCalib: BpCalibrationData?
+    @State private var calibRefSys = ""
+    @State private var calibRefDia = ""
+    @State private var calibMessage: String?
 
     var body: some View {
         ZStack {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if let errorText {
+                        Banner(text: errorText, tone: Tokens.hermes)
+                    }
                     valueCard
                     rangePicker
                     chartCard
                     statsCard
+                    insightCard
+                    profileCard
+                    if metric == .bloodPressure { bpCalibrationCard }
                     if days > 1 { summaryCard }
                     if days > 1 && !dailyAverages.isEmpty { dailyStrip }
                     aiCard
@@ -91,11 +152,11 @@ struct MetricDetailView: View {
     private var valueCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 6) {
-                if loading && points.isEmpty {
+                if loading && displayPoints.isEmpty {
                     LoadingBar()
                 } else {
                     HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text(latestText)
+                        Text(heroText)
                             .font(.system(size: 34, weight: .bold))
                             .foregroundStyle(Tokens.ink)
                         Text(metric.unit)
@@ -106,7 +167,23 @@ struct MetricDetailView: View {
                             .font(.system(size: 12))
                             .foregroundStyle(Tokens.sub)
                     }
-                    Text(points.isEmpty ? "该时间段暂无数据" : "共 \(points.count) 个记录点")
+                    if let stages = sleepStages {
+                        Text(stages)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.sub)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if metric == .sleep {
+                        Text(sleepKindLabel)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Tokens.ink)
+                    }
+                    if metric == .bloodPressure {
+                        Text(bpClassText)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(bpTint)
+                    }
+                    Text(displayPoints.isEmpty ? "该时间段暂无数据" : "共 \(displayPoints.count) 个记录点")
                         .font(.system(size: 12))
                         .foregroundStyle(Tokens.sub)
                 }
@@ -127,12 +204,25 @@ struct MetricDetailView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: "趋势")
-                if loading && points.isEmpty {
+                if loading && displayPoints.isEmpty {
                     LoadingBar()
-                } else if points.isEmpty {
+                } else if displayPoints.isEmpty {
                     EmptyState(icon: "chart.line.uptrend.xyaxis", title: "暂无可用数据")
+                } else if metric == .bloodPressure {
+                    MetricDualLineChart(systolic: bpSysPoints, diastolic: bpDiaPoints)
+                    HStack(spacing: 12) {
+                        Label("收缩压", systemImage: "circle.fill")
+                            .font(.system(size: 10))
+                            .foregroundStyle(Tokens.purple)
+                        Label("舒张压", systemImage: "circle.fill")
+                            .font(.system(size: 10))
+                            .foregroundStyle(Tokens.green)
+                        Spacer()
+                        Text(firstLabel).font(.system(size: 11)).foregroundStyle(Tokens.sub)
+                        Text(lastLabel).font(.system(size: 11)).foregroundStyle(Tokens.sub)
+                    }
                 } else {
-                    MetricLineChart(points: points)
+                    MetricLineChart(points: displayPoints)
                     HStack {
                         Text(firstLabel).font(.system(size: 11)).foregroundStyle(Tokens.sub)
                         Spacer()
@@ -147,17 +237,182 @@ struct MetricDetailView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: "统计")
-                HStack(spacing: 12) {
-                    stat(L10n.t("metric.average", session.language), averageText)
-                    stat(L10n.t("metric.max", session.language), maxText)
-                    stat(L10n.t("metric.min", session.language), minText)
+                if metric == .bloodPressure {
+                    HStack(spacing: 12) {
+                        stat("平均", bpAverageText)
+                        stat("最高", bpMaxText)
+                        stat("最低", bpMinText)
+                    }
+                } else {
+                    HStack(spacing: 12) {
+                        stat(L10n.t("metric.average", session.language), averageText)
+                        stat(L10n.t("metric.max", session.language), maxText)
+                        stat(L10n.t("metric.min", session.language), minText)
+                    }
                 }
             }
         }
     }
 
-    private var summaryCard: some View {
+    private var insight: MetricInsight {
+        MetricInsightBuilder.build(
+            metric: metric,
+            items: items,
+            days: days,
+            sleepNightHours: sleepNightHours,
+            sleepNapHours: sleepNapHours,
+            sleepKind: sleepKind,
+            bpCalibration: bpCalib
+        )
+    }
+
+    private var insightCard: some View {
         HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: L10n.t("metric.insight.title", session.language))
+                ForEach(Array(insight.dims.enumerated()), id: \.offset) { _, dim in
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(dim.title)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.sub)
+                            .frame(width: 72, alignment: .leading)
+                        Text(dim.value)
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Tokens.ink)
+                        Spacer(minLength: 4)
+                        if !dim.status.isEmpty {
+                            Text(dim.status)
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(dim.status.contains("偏高") || dim.status.contains("低")
+                                                 || dim.status.contains("高血压") ? Tokens.hermes : Tokens.sub)
+                        }
+                    }
+                }
+                ForEach(insight.findings, id: \.self) { line in
+                    Text("• \(line)")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ForEach(insight.suggestions, id: \.self) { line in
+                    Text("建议：\(line)")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text(insight.reference)
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                ForEach(insight.notes, id: \.self) { line in
+                    Text(line)
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
+    private var profileTags: [String] { profileContext?.tags ?? [] }
+    private var profileLines: [String] { profileContext?.personalized(metric: metric) ?? [] }
+
+    @ViewBuilder
+    private var profileCard: some View {
+        if !profileTags.isEmpty || !profileLines.isEmpty {
+            HeroCard {
+                VStack(alignment: .leading, spacing: 10) {
+                    SectionTitle(title: L10n.t("metric.profile.title", session.language))
+                    if !profileTags.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 6) {
+                                ForEach(profileTags, id: \.self) { tag in
+                                    Chip(text: tag, tint: Tokens.purple)
+                                }
+                            }
+                        }
+                    }
+                    ForEach(profileLines, id: \.self) { line in
+                        Text("• \(line)")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var bpCalibrationCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "血压个人校准")
+                Text("原始戒指值 \(bpRawText) · 校准后 \(bpDisplayText)")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.ink)
+                Text("可信度：\(BpCalibrationStore.confidence(bpCalib))"
+                     + (bpCalib.map { " · 样本 \($0.samples) 次" } ?? ""))
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                HStack(spacing: 8) {
+                    TextField("参考收缩压", text: $calibRefSys)
+                        .keyboardType(.numberPad)
+                        .textFieldStyle(.roundedBorder)
+                    TextField("参考舒张压", text: $calibRefDia)
+                        .keyboardType(.numberPad)
+                        .textFieldStyle(.roundedBorder)
+                }
+                HStack(spacing: 8) {
+                    Button("校准") { applyBpCalibration() }
+                        .buttonStyle(.borderedProminent)
+                    Button("清除") { clearBpCalibration() }
+                        .buttonStyle(.bordered)
+                }
+                if let calibMessage {
+                    Text(calibMessage)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.hermes)
+                }
+                Text("校准只影响 App 展示/趋势/AI 提示，不改写后端原始血压。")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.muted)
+            }
+        }
+    }
+
+    private func applyBpCalibration() {
+        guard let raw = bpPairs.last else {
+            calibMessage = "暂无可校准的原始血压"
+            return
+        }
+        guard let refSys = Int(calibRefSys), let refDia = Int(calibRefDia),
+              refSys >= 60, refSys <= 260, refDia >= 30, refDia <= 160,
+              refSys > refDia else {
+            calibMessage = "请输入有效参考血压（收缩>舒张）"
+            return
+        }
+        let data = BpCalibrationData(
+            sysOffset: refSys - Int(raw.sys),
+            diaOffset: refDia - Int(raw.dia),
+            refSys: refSys, refDia: refDia,
+            samples: (bpCalib?.samples ?? 0) + 1,
+            at: Date().timeIntervalSince1970
+        )
+        BpCalibrationStore.save(data)
+        bpCalib = data
+        calibMessage = "已保存校准"
+    }
+
+    private func clearBpCalibration() {
+        BpCalibrationStore.clear()
+        bpCalib = nil
+        calibRefSys = ""
+        calibRefDia = ""
+        calibMessage = "已清除校准"
+    }
+
+    private var summaryCard: some View {        HeroCard {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: days == 7 ? "本周总结" : "本月总结")
                 statRow("平均", averageText)
@@ -210,7 +465,7 @@ struct MetricDetailView: View {
 
     private var dailyAverages: [DailyAverage] {
         var buckets: [String: [Double]] = [:]
-        for point in points {
+        for point in displayPoints {
             let day = String(point.label.prefix(5))
             buckets[day, default: []].append(point.value)
         }
@@ -225,7 +480,7 @@ struct MetricDetailView: View {
 
     private func peakDay(max isMax: Bool) -> String {
         guard let target = isMax ? values.max() : values.min() else { return "--" }
-        let filtered = points.filter { $0.value == target }
+        let filtered = displayPoints.filter { $0.value == target }
         return filtered.first.map { String($0.label.prefix(5)) } ?? "--"
     }
 
@@ -262,18 +517,42 @@ struct MetricDetailView: View {
 
     // MARK: - 数据
 
+    private var isCumulative: Bool {
+        metric == .steps || metric == .activeEnergy || metric == .distance
+    }
+
+    private var displayPoints: [MetricPoint] {
+        if isCumulative, days > 1, !dailyItems.isEmpty {
+            return dailyItems.compactMap { item in
+                guard let value = item.num("value") else { return nil }
+                let date = item.str("date") ?? ""
+                let label = date.count >= 10 ? String(date.suffix(5)) : date
+                return MetricPoint(value: value, label: label)
+            }
+            .sorted { $0.label < $1.label }
+        }
+        return points
+    }
+
     private var values: [Double] {
-        items.compactMap { item in
-            guard let type = item.str("metric_type") ?? item.str("type"), type == metric.rawValue else { return nil }
-            return item.num("value") ?? item.num("value_num")
+        if isCumulative, days > 1, !dailyItems.isEmpty {
+            return displayPoints.map { $0.value }
+        }
+        return metricItems.compactMap { item in
+            item.num("value") ?? item.num("value_num")
         }
     }
 
+    /// /wearables/metrics 按 start_at 倒序返回；iOS 必须先升序，否则“最新”取到最旧一条。
+    private var metricItems: [[String: Any]] {
+        items.filter { $0.wearableMetricType == metric.rawValue }
+            .sorted { ($0.wearableLatestAt ?? "") < ($1.wearableLatestAt ?? "") }
+    }
+
     private var points: [MetricPoint] {
-        let filtered = items.filter { ($0.str("metric_type") ?? $0.str("type")) == metric.rawValue }
-        return filtered.compactMap { item in
+        metricItems.compactMap { item in
             guard let value = item.num("value") ?? item.num("value_num") else { return nil }
-            let raw = item.str("measured_at") ?? item.str("at") ?? item.str("recorded_at") ?? ""
+            let raw = item.wearableLatestAt ?? ""
             let sliced = raw.count >= 16
                 ? String(raw[raw.index(raw.startIndex, offsetBy: 5)..<raw.index(raw.startIndex, offsetBy: 16)])
                 : raw
@@ -283,21 +562,140 @@ struct MetricDetailView: View {
     }
 
     private var latest: [String: Any]? {
-        items.last { ($0.str("metric_type") ?? $0.str("type")) == metric.rawValue }
+        metricItems.last
     }
 
     private var latestText: String {
-        guard let latest else { return "--" }
-        if let text = latest.str("value_text"), !text.isEmpty { return text }
-        if let value = latest.num("value") {
-            return value == value.rounded() ? String(Int(value)) : String(format: "%.1f", value)
+        if metric == .bloodPressure { return bpDisplayText }
+        if isCumulative, days > 1, let last = displayPoints.last {
+            return "\(format(last.value)) \(metric.unit)"
         }
-        return "--"
+        return latest?.wearableLatestText ?? "--"
     }
 
-    private var latestTime: String { points.last?.label ?? "" }
-    private var firstLabel: String { points.first?.label ?? "" }
-    private var lastLabel: String { points.last?.label ?? "" }
+    /// 睡眠大数字只显示小时数，深睡/浅睡/快速眼动放到下面一行；其他指标仍用 value_text。
+    private var heroText: String {
+        if isCumulative {
+            let total = days == 1 ? values.reduce(0, +) : (displayPoints.last?.value ?? 0)
+            if total > 0 { return format(total) }
+        }
+        if metric == .sleep {
+            if let night = sleepNightHours, night > 0 { return format(night) }
+            if let nap = sleepNapHours, nap > 0 { return format(nap) }
+            if let value = latest?.num("value") { return format(value) }
+        }
+        return latestText
+    }
+
+    private var sleepKindLabel: String {
+        if let night = sleepNightHours, night > 0 {
+            return L10n.t("sleep.night", session.language)
+        }
+        if sleepKind == "nap" {
+            return L10n.t("sleep.nap", session.language)
+        }
+        return L10n.t("sleep.none", session.language)
+    }
+
+    /// 后端 sleep.value_text（深睡 / 浅睡 / 快速眼动）用于睡眠结构副标题。
+    private var sleepStages: String? {
+        guard metric == .sleep else { return nil }
+        let text = (latest?.wearableLatestText ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty, text.contains("深睡") || text.contains("浅睡") else { return nil }
+        return text
+    }
+
+    private var latestTime: String { displayPoints.last?.label ?? "" }
+    private var linearPoints: [MetricPoint] { displayPoints }
+    private var firstLabel: String { linearPoints.first?.label ?? "" }
+    private var lastLabel: String { linearPoints.last?.label ?? "" }
+
+    // MARK: - 血压（中国高血压防治指南诊室标准）
+
+    private var bpPairs: [(sys: Double, dia: Double)] {
+        metricItems.compactMap { item in
+            let sys = item.num("systolic") ?? item.num("value") ?? 0
+            let dia = item.num("diastolic") ?? 0
+            guard sys > 0, dia > 0 else { return nil }
+            return (sys, dia)
+        }
+    }
+
+    private var bpRawText: String {
+        guard let pair = bpPairs.last else { return "--" }
+        return "\(Int(pair.sys))/\(Int(pair.dia))"
+    }
+
+    private var bpDisplayPair: (sys: Int, dia: Int)? {
+        guard let pair = bpPairs.last else { return nil }
+        return BpCalibrationStore.apply(sys: Int(pair.sys), dia: Int(pair.dia), calibration: bpCalib)
+    }
+
+    private var bpDisplayText: String {
+        guard let pair = bpDisplayPair else { return "--" }
+        return "\(pair.sys)/\(pair.dia)"
+    }
+
+    private var calibratedBpPairs: [(sys: Double, dia: Double)] {
+        bpPairs.map { pair in
+            let out = BpCalibrationStore.apply(sys: Int(pair.sys), dia: Int(pair.dia), calibration: bpCalib)
+            return (Double(out.sys), Double(out.dia))
+        }
+    }
+
+    private var bpSysPoints: [MetricPoint] {
+        bpChartPoints { $0.0 }
+    }
+
+    private var bpDiaPoints: [MetricPoint] {
+        bpChartPoints { $0.1 }
+    }
+
+    private func bpChartPoints(_ pick: ((Double, Double)) -> Double) -> [MetricPoint] {
+        metricItems.compactMap { item in
+            let sys = item.num("systolic") ?? item.num("value") ?? 0
+            let dia = item.num("diastolic") ?? 0
+            guard sys > 0, dia > 0 else { return nil }
+            let raw = item.wearableLatestAt ?? ""
+            let sliced = raw.count >= 16
+                ? String(raw[raw.index(raw.startIndex, offsetBy: 5)..<raw.index(raw.startIndex, offsetBy: 16)])
+                : raw
+            return MetricPoint(value: pick((sys, dia)), label: sliced.replacingOccurrences(of: "T", with: " "))
+        }
+    }
+
+    private var bpClassText: String {
+        guard let pair = calibratedBpPairs.last else { return "暂无血压读数" }
+        let sys = pair.sys, dia = pair.dia
+        if sys >= 180 || dia >= 110 { return "重度高血压范围，建议尽快就医" }
+        if sys >= 160 || dia >= 100 { return "中度高血压范围，建议心内科评估" }
+        if sys >= 140 || dia >= 90 { return "高血压范围，建议复测并就医评估" }
+        if sys >= 120 || dia >= 80 { return "正常高值，继续监测" }
+        if sys < 90 || dia < 60 { return "偏低，注意体位性头晕" }
+        return "正常范围"
+    }
+
+    private var bpTint: Color {
+        guard let pair = calibratedBpPairs.last else { return Tokens.sub }
+        return (pair.sys >= 140 || pair.dia >= 90) ? Tokens.hermes : Tokens.ink
+    }
+
+    private var bpAverageText: String {
+        guard !calibratedBpPairs.isEmpty else { return "--" }
+        let sys = calibratedBpPairs.map { $0.sys }.reduce(0, +) / Double(calibratedBpPairs.count)
+        let dia = calibratedBpPairs.map { $0.dia }.reduce(0, +) / Double(calibratedBpPairs.count)
+        return "\(Int(sys.rounded()))/\(Int(dia.rounded()))"
+    }
+
+    private var bpMaxText: String {
+        guard let pair = calibratedBpPairs.max(by: { $0.sys < $1.sys }) else { return "--" }
+        return "\(Int(pair.sys.rounded()))/\(Int(pair.dia.rounded()))"
+    }
+
+    private var bpMinText: String {
+        guard let pair = calibratedBpPairs.min(by: { $0.sys < $1.sys }) else { return "--" }
+        return "\(Int(pair.sys.rounded()))/\(Int(pair.dia.rounded()))"
+    }
 
     private var averageText: String {
         guard !values.isEmpty else { return "--" }
@@ -312,6 +710,9 @@ struct MetricDetailView: View {
     }
 
     private var aiPrompt: String {
+        if metric == .bloodPressure {
+            return "帮我解读一下我的血压：最新 \(bpDisplayText) mmHg（原始戒指值 \(bpRawText)），平均 \(bpAverageText)，最高 \(bpMaxText)，最低 \(bpMinText)。结合我的健康档案，告诉我需要注意什么、要不要复查。"
+        }
         let stats = "最近\(days == 1 ? "一天" : days == 7 ? "一周" : "一个月")最新值 \(latestText)\(metric.unit)，平均 \(averageText)，最高 \(maxText)，最低 \(minText)。"
         return "帮我解读一下我的\(metric.title)：\(stats)结合我的健康档案，告诉我需要注意什么、要不要复查。"
     }
@@ -322,7 +723,30 @@ struct MetricDetailView: View {
         loading = true
         defer { loading = false }
         do {
-            items = try await session.api.wearableMetrics(memberId: memberId, days: days, limit: 500)
+            items = try await session.api.wearableMetrics(memberId: memberId, days: days,
+                                                          limit: 500, metricType: metric.rawValue)
+            dailyItems = []
+            if days > 1, isCumulative {
+                dailyItems = (try? await session.api.wearableDaily(
+                    memberId: memberId, metricType: metric.rawValue, days: days)) ?? []
+            }
+            if metric == .sleep {
+                let summary = try? await session.api.wearableSummary(memberId: memberId, days: 1)
+                let node = summary?.obj("types").obj("sleep")
+                sleepKind = node?.str("sleep_kind")
+                sleepNightHours = node?.num("sleep_night_hours")
+                sleepNapHours = node?.num("sleep_nap_hours")
+            }
+            if let dossier = try? await session.api.dossier(memberId: memberId) {
+                profileContext = HealthProfileContext.parse(dossier)
+            }
+            if metric == .bloodPressure {
+                bpCalib = BpCalibrationStore.load()
+                if let calib = bpCalib {
+                    calibRefSys = "\(calib.refSys)"
+                    calibRefDia = "\(calib.refDia)"
+                }
+            }
             errorText = nil
         } catch {
             errorText = error.localizedDescription

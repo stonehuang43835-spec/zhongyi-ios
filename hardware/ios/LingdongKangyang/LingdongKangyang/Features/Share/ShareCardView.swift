@@ -87,12 +87,7 @@ struct ShareCardView: View {
     }
 
     private func metricText(_ key: String) -> String {
-        let entry = summary.obj("types").obj(key)
-        if let text = entry.str("value_text"), !text.isEmpty { return text }
-        if let value = entry.num("value") {
-            return value == value.rounded() ? String(Int(value)) : String(format: "%.1f", value)
-        }
-        return "--"
+        summary.obj("types").obj(key).wearableLatestText ?? "--"
     }
 }
 

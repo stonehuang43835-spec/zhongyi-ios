@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 #if canImport(VeepooBleSDK)
 import VeepooBleSDK
@@ -18,17 +18,37 @@ private final class OnceFlag: @unchecked Sendable {
 
 /// Veepoo/HBand 官方 iOS SDK（`VeepooBleSDK` 2.2.X）的真机实现。
 ///
-/// - 直接 SDK 扫描（不做系统蓝牙配对）；
-/// - 连接后 SDK 自动下发默认密码 `0000`，以「密码校验成功」为就绪标志；
-/// - 只上报真实读到的值，读不到就是 `nil`，不伪造。
+/// 对齐 Android `RingReader` 的口径：
+/// - 直接 SDK 扫描（不做系统蓝牙配对），连接后 SDK 下发默认密码 0000；
+/// - 连接成功先校时，再读取电量 / 步数 / 睡眠 / 心率 / 血压 / 血氧 / HRV / 压力 / 体温；
+/// - 手环（C16 / Smart band）按 Android 口径跳过血压、HRV、压力；
+/// - 只上报真实读到的值，读不到就是 nil，不伪造。
 final class VeepooWearableService: WearableService {
     private var scanned: [String: VPPeripheralModel] = [:]
     private var connected = false
     private var connectedAddress = ""
+    private var connectedName = ""
+    private var connectedProfile = ""
     private var lastStateRaw = 0
-    private var lastBattery: Int?
-    private var lastHeartRate: Int?
     private let stateLock = NSLock()
+
+    private let isoDay: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        f.locale = Locale(identifier: "en_US_POSIX")
+        return f
+    }()
+
+    var isConnected: Bool {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return connected
+    }
+
+    private var isBand: Bool {
+        let lower = connectedName.lowercased()
+        return connectedProfile == "veepoo_c16" || lower.contains("c16") || lower.contains("smart band")
+    }
 
     // MARK: - 扫描
 
@@ -70,8 +90,6 @@ final class VeepooWearableService: WearableService {
         let ok: Bool = await withCheckedContinuation { continuation in
             manager.veepooSDKConnectDevice(model) { [weak self] state in
                 guard let self else { return }
-                // DeviceConnectState: 0 蓝牙未开 / 1 连接中 / 2 已连接 / 3 连接失败 /
-                //                     4 密码校验成功 / 5 密码失败 / 6 超时 / 7 确认超时
                 self.stateLock.lock()
                 self.lastStateRaw = state.rawValue
                 self.stateLock.unlock()
@@ -87,8 +105,26 @@ final class VeepooWearableService: WearableService {
         }
         guard ok else { throw WearableError.notConnected }
         connected = true
-        let address = model.deviceAddress as String
-        connectedAddress = address.isEmpty ? device.id : address
+        connectedAddress = model.deviceAddress as String
+        if connectedAddress.isEmpty { connectedAddress = device.id }
+        connectedName = device.name
+        connectedProfile = device.profileId
+        await syncDeviceTime()
+    }
+
+    /// 连接后把手机时间写入设备，避免设备日期落后一天把数据记到昨天。
+    private func syncDeviceTime() async {
+        guard let peripheral = VPPeripheralBaseManage.shareVPPeripheralManager() as? VPPeripheralBaseManage else { return }
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            let flag = OnceFlag()
+            peripheral.veepooSDKSettingTime { success in
+                _ = success
+                flag.fire { continuation.resume() }
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 3) {
+                flag.fire { continuation.resume() }
+            }
+        }
     }
 
     // MARK: - 读取
@@ -98,17 +134,113 @@ final class VeepooWearableService: WearableService {
         guard let peripheral = VPPeripheralBaseManage.shareVPPeripheralManager() as? VPPeripheralBaseManage else {
             throw WearableError.sdkUnavailable
         }
-        lastBattery = await readBattery(peripheral)
-        if let lastBattery { UserDefaults.standard.set(lastBattery, forKey: "wearable_battery_pct") }
-        lastHeartRate = await readHeartRate(peripheral)
-        let steps = await readSteps()
+        let now = Date()
+        let today = isoDay.string(from: now)
+        let yesterday = isoDay.string(from: now.addingTimeInterval(-86_400))
+        let beforeYesterday = isoDay.string(from: now.addingTimeInterval(-172_800))
+
+        var metrics: [WearableMetric] = []
+
+        let battery = await readBattery(peripheral)
+        if let battery { UserDefaults.standard.set(battery, forKey: "wearable_battery_pct") }
+
+        let original = Self.originalData(today, address: connectedAddress)
+        let sums = Self.sumOriginal(original)
+
+        var steps: Int? = sums.steps > 0 ? Int(sums.steps) : nil
+        if steps == nil {
+            steps = await readStepDict(peripheral, today: today)
+        }
+        var heartRate: Int? = Self.latestValue(original, keys: ["heartValue", "HeartValue", "HeartRate"]).map { Int($0) }
+        if heartRate == nil || heartRate == 0 {
+            heartRate = await testHeart(peripheral)
+        }
+
+        var bloodPressure: String?
+        if !isBand {
+            if let sys = Self.latestValue(original, keys: ["systolic", "Systolic"]),
+               let dia = Self.latestValue(original, keys: ["diastolic", "Diastolic"]),
+               sys > 60, dia > 30, sys > dia {
+                bloodPressure = "\(Int(sys))/\(Int(dia))"
+            } else {
+                bloodPressure = await testBloodPressure(peripheral)
+            }
+        }
+
+        var spo2: Int?
+        let oxygen = Self.arrayDicts(VPDataBaseOperation.veepooSDKGetDeviceOxygenData(withDate: today, andTableID: connectedAddress))
+        spo2 = Self.latestValue(in: oxygen, keys: ["OxygenValue", "oxygenValue"]).map { Int($0) }
+        if spo2 == nil {
+            spo2 = await testSpO2(peripheral)
+        }
+
+        var hrv: Double?
+        var stress: Int?
+        if !isBand {
+            let hrvRows = Self.arrayDicts(VPDataBaseOperation.veepooSDKGetDeviceHrvData(withDate: today, andTableID: connectedAddress))
+            hrv = Self.latestValue(in: hrvRows, keys: ["hrvValue", "HRVValue"])
+            stress = Self.latestValue(original, keys: ["stress", "Stress"]).map { Int($0) }
+            if stress == nil || stress == 0 {
+                stress = await testStress(peripheral)
+            }
+        }
+
+        var temperature: Double?
+        let tempRows = Self.arrayDicts(VPDataBaseOperation.veepooSDKGetDeviceTemperatureData(withDate: today, andTableID: connectedAddress))
+        temperature = Self.latestValue(in: tempRows, keys: ["value", "Value", "tempValue"])
+        if let t = temperature, t > 50 { temperature = t / 10.0 }
+        if temperature == nil, !isBand {
+            temperature = await testTemperature(peripheral)
+        }
+
+        var sleepHours: Double?
+        for day in [yesterday, beforeYesterday, today] {
+            if let hours = Self.sleepHours(date: day, address: connectedAddress), hours > 0 {
+                sleepHours = hours
+                break
+            }
+        }
+
+        let activeEnergy: Double? = sums.calories > 0 ? sums.calories : nil
+        let distance: Double? = sums.distance > 0 ? sums.distance : nil
+
+        if let steps, steps > 0 { metrics.append(WearableMetric(type: "steps", value: Double(steps), valueText: nil, unit: "steps", startAt: now)) }
+        if let heartRate, heartRate > 0 { metrics.append(WearableMetric(type: "heart_rate", value: Double(heartRate), valueText: nil, unit: "bpm", startAt: now)) }
+        if let bloodPressure, let sys = bloodPressure.split(separator: "/").first, let dia = bloodPressure.split(separator: "/").last {
+            metrics.append(WearableMetric(type: "blood_pressure", value: Double(sys), valueText: bloodPressure, unit: "mmHg", startAt: now))
+            _ = dia
+        }
+        if let spo2, spo2 > 0 { metrics.append(WearableMetric(type: "spo2", value: Double(spo2), valueText: nil, unit: "%", startAt: now)) }
+        if let hrv, hrv > 0 { metrics.append(WearableMetric(type: "hrv", value: hrv, valueText: nil, unit: "ms", startAt: now)) }
+        if let stress, stress > 0 { metrics.append(WearableMetric(type: "stress", value: Double(stress), valueText: nil, unit: "", startAt: now)) }
+        if let temperature, temperature > 30 { metrics.append(WearableMetric(type: "temperature", value: temperature, valueText: nil, unit: "C", startAt: now)) }
+        if let sleepHours, sleepHours > 0 { metrics.append(WearableMetric(type: "sleep", value: sleepHours, valueText: nil, unit: "h", startAt: now)) }
+        if let activeEnergy { metrics.append(WearableMetric(type: "active_energy", value: activeEnergy, valueText: nil, unit: "kcal", startAt: now)) }
+        if let distance { metrics.append(WearableMetric(type: "distance", value: distance, valueText: nil, unit: "km", startAt: now)) }
+
         return WearableSnapshot(
-            battery: lastBattery,
+            battery: battery,
             steps: steps,
-            heartRate: lastHeartRate,
-            measuredAt: Date()
+            heartRate: heartRate,
+            bloodPressure: bloodPressure,
+            spo2: spo2,
+            sleepHours: sleepHours,
+            hrv: hrv,
+            stress: stress,
+            temperature: temperature,
+            activeEnergy: activeEnergy,
+            distance: distance,
+            metrics: metrics,
+            measuredAt: now
         )
     }
+
+    func disconnect() async {
+        (VPBleCentralManage.sharedBleManager() as? VPBleCentralManage)?.veepooSDKDisconnectDevice()
+        connected = false
+    }
+
+    // MARK: - 单项读取
 
     private func readBattery(_ peripheral: VPPeripheralBaseManage) async -> Int? {
         let flag = OnceFlag()
@@ -125,12 +257,8 @@ final class VeepooWearableService: WearableService {
         }
     }
 
-    /// 读取当天步数（SDK 返回 Step/Dis/Cal 三个键，身高按设备默认 175 换算距离与卡路里）。
-    private func readSteps() async -> Int? {
+    private func readStepDict(_ peripheral: VPPeripheralBaseManage, today: String) async -> Int? {
         guard !connectedAddress.isEmpty else { return nil }
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        let today = formatter.string(from: Date())
         let flag = OnceFlag()
         return await withCheckedContinuation { continuation in
             VPDataBaseOperation.veepooSDKGetStepData(
@@ -139,7 +267,9 @@ final class VeepooWearableService: WearableService {
                 changeUserStature: 175
             ) { dict in
                 let info = dict ?? [:]
-                let step = (info["Step"] as? NSNumber)?.intValue ?? (info["Step"] as? Int)
+                let step = (info["StepValue"] as? NSNumber)?.intValue
+                    ?? (info["stepValue"] as? NSNumber)?.intValue
+                    ?? (info["Step"] as? NSNumber)?.intValue
                 flag.fire { continuation.resume(returning: step) }
             }
             DispatchQueue.global().asyncAfter(deadline: .now() + 6) {
@@ -148,11 +278,10 @@ final class VeepooWearableService: WearableService {
         }
     }
 
-    private func readHeartRate(_ peripheral: VPPeripheralBaseManage) async -> Int? {
+    private func testHeart(_ peripheral: VPPeripheralBaseManage) async -> Int? {
         let flag = OnceFlag()
-        return await withCheckedContinuation { continuation in
+        let result: Int? = await withCheckedContinuation { continuation in
             peripheral.veepooSDKTestHeartStart(true) { state, value in
-                // VPTestHeartState: 0 开始 / 1 检测中 / 2 未佩戴 / 3 设备忙 / 4 结束
                 if state.rawValue == 1 || state.rawValue == 4 {
                     if value > 0 {
                         flag.fire { continuation.resume(returning: Int(value)) }
@@ -166,11 +295,151 @@ final class VeepooWearableService: WearableService {
                 flag.fire { continuation.resume(returning: nil) }
             }
         }
+        return result
     }
 
-    func disconnect() async {
-        (VPBleCentralManage.sharedBleManager() as? VPBleCentralManage)?.veepooSDKDisconnectDevice()
-        connected = false
+    private func testSpO2(_ peripheral: VPPeripheralBaseManage) async -> Int? {
+        let flag = OnceFlag()
+        let result: Int? = await withCheckedContinuation { continuation in
+            peripheral.veepooSDKTestOxygenStart(true) { state, value in
+                switch state.rawValue {
+                case 1, 4:
+                    if value > 0 { flag.fire { continuation.resume(returning: Int(value)) } }
+                case 2, 3, 5, 8:
+                    flag.fire { continuation.resume(returning: nil) }
+                default:
+                    break
+                }
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 45) {
+                peripheral.veepooSDKTestOxygenStart(false) { _, _ in }
+                flag.fire { continuation.resume(returning: nil) }
+            }
+        }
+        return result
+    }
+
+    private func testBloodPressure(_ peripheral: VPPeripheralBaseManage) async -> String? {
+        let flag = OnceFlag()
+        let result: String? = await withCheckedContinuation { continuation in
+            peripheral.veepooSDKTestBloodStart(true, testMode: 0) { state, _, high, low in
+                if state.rawValue == 4, high > 0, low > 0 {
+                    flag.fire { continuation.resume(returning: "\(high)/\(low)") }
+                } else if state.rawValue == 1 || state.rawValue == 2 || state.rawValue == 3 || state.rawValue == 5 {
+                    flag.fire { continuation.resume(returning: nil) }
+                }
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 70) {
+                peripheral.veepooSDKTestBloodStart(false, testMode: 0) { _, _, _, _ in }
+                flag.fire { continuation.resume(returning: nil) }
+            }
+        }
+        return result
+    }
+
+    private func testStress(_ peripheral: VPPeripheralBaseManage) async -> Int? {
+        let flag = OnceFlag()
+        let result: Int? = await withCheckedContinuation { continuation in
+            peripheral.veepooSDK_stressTestStart(true) { state, _, stress in
+                if state.rawValue == 5, stress > 0 {
+                    flag.fire { continuation.resume(returning: stress) }
+                } else if state.rawValue == 0 || state.rawValue == 1 || state.rawValue == 2 || state.rawValue == 4 {
+                    flag.fire { continuation.resume(returning: nil) }
+                }
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 60) {
+                peripheral.veepooSDK_stressTestStart(false) { _, _, _ in }
+                flag.fire { continuation.resume(returning: nil) }
+            }
+        }
+        return result
+    }
+
+    private func testTemperature(_ peripheral: VPPeripheralBaseManage) async -> Double? {
+        let flag = OnceFlag()
+        let result: Double? = await withCheckedContinuation { continuation in
+            peripheral.veepooSDK_temperatureTestStart(true) { state, _, _, value, _ in
+                switch state.rawValue {
+                case 0, 9:
+                    flag.fire { continuation.resume(returning: nil) }
+                case 1, 2:
+                    if value > 0 {
+                        let celsius = Double(value) / 10.0
+                        if celsius > 30 && celsius < 45 {
+                            flag.fire { continuation.resume(returning: celsius) }
+                        }
+                    }
+                    if state.rawValue == 2 {
+                        flag.fire { continuation.resume(returning: nil) }
+                    }
+                default:
+                    break
+                }
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 40) {
+                peripheral.veepooSDK_temperatureTestStart(false) { _, _, _, _, _ in }
+                flag.fire { continuation.resume(returning: nil) }
+            }
+        }
+        return result
+    }
+
+    // MARK: - 数据解析
+
+    private static func originalData(_ date: String, address: String) -> [String: Any] {
+        guard !address.isEmpty else { return [:] }
+        return VPDataBaseOperation.veepooSDKGetOriginalData(withDate: date, andTableID: address) as? [String: Any] ?? [:]
+    }
+
+    private static func sumOriginal(_ original: [String: Any]) -> (steps: Double, calories: Double, distance: Double) {
+        var steps = 0.0, calories = 0.0, distance = 0.0
+        for (_, value) in original {
+            guard let row = value as? [String: Any] else { continue }
+            steps += number(row, keys: ["stepValue", "StepValue"]) ?? 0
+            calories += number(row, keys: ["calValue", "CalValue"]) ?? 0
+            distance += number(row, keys: ["disValue", "DisValue"]) ?? 0
+        }
+        return (steps, calories, distance)
+    }
+
+    private static func latestValue(_ original: [String: Any], keys: [String]) -> Double? {
+        let rows = original.keys.sorted().compactMap { original[$0] as? [String: Any] }
+        return latestValue(in: rows, keys: keys)
+    }
+
+    private static func latestValue(in rows: [[String: Any]], keys: [String]) -> Double? {
+        for row in rows.reversed() {
+            if let value = number(row, keys: keys), value > 0 { return value }
+        }
+        return nil
+    }
+
+    private static func arrayDicts(_ array: Any?) -> [[String: Any]] {
+        (array as? [Any])?.compactMap { $0 as? [String: Any] } ?? []
+    }
+
+    private static func number(_ dict: [String: Any], keys: [String]) -> Double? {
+        for key in keys {
+            if let value = finite(dict[key]) { return value }
+        }
+        return nil
+    }
+
+    private static func finite(_ value: Any?) -> Double? {
+        if let number = value as? NSNumber { return number.doubleValue }
+        if let text = value as? String, let number = Double(text) { return number }
+        return nil
+    }
+
+    private static func sleepHours(date: String, address: String) -> Double? {
+        guard !address.isEmpty else { return nil }
+        let models = VPDataBaseOperation.veepooSDKGetAccurateSleepData(withDate: date, andTableID: address)
+        let minutes: Double = models.reduce(0) { partial, model in
+            let value = Double(model.sleepDuration) ?? 0
+            return partial + value
+        }
+        guard minutes > 0 else { return nil }
+        return minutes / 60.0
     }
 
     var stateDescription: String {

@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// 10 语言本地化表（与 Android 的 11 个 values 目录、Harmony 的 10 语言 key 对齐）。
 /// 采用代码内字典而不是 .xcstrings，便于与 Android/Harmony 的 key 语义逐条比对；
@@ -201,6 +201,61 @@ enum L10n {
             "zh-CN": "语言", "en": "Language", "th": "ภาษา", "vi": "Ngôn ngữ", "id": "Bahasa",
             "ms": "Bahasa", "fil": "Wika", "km": "ភាសា", "lo": "ພາສາ", "my": "ဘာသာစကား"
         ],
+        "profile.search": [
+            "zh-CN": "搜索功能", "en": "Search", "th": "ค้นหา", "vi": "Tìm kiếm",
+            "id": "Cari", "ms": "Cari", "fil": "Maghanap", "km": "ស្វែងរក",
+            "lo": "ຄົ້ນຫາ", "my": "ရှာဖွေ"
+        ],
+        "profile.search.hint": [
+            "zh-CN": "功能 / 报告 / 设备 / 设置", "en": "Features / reports / devices / settings",
+            "th": "ฟังก์ชัน / รายงาน / อุปกรณ์ / การตั้งค่า", "vi": "Tính năng / báo cáo / thiết bị / cài đặt",
+            "id": "Fitur / laporan / perangkat / pengaturan", "ms": "Ciri / laporan / peranti / tetapan",
+            "fil": "Feature / reports / device / settings", "km": "មុខងារ / របាយការណ៍ / ឧបករណ៍ / ការកំណត់",
+            "lo": "ຟັງຊັນ / ລາຍງານ / ອຸປະກອນ / ການຕັ້ງຄ່າ", "my": "လုပ်ဆောင်ချက် / အစီရင်ခံစာ / စက် / ဆက်တင်"
+        ],
+        "profile.search.recent": [
+            "zh-CN": "最近使用", "en": "Recently used", "th": "ใช้ล่าสุด", "vi": "Dùng gần đây",
+            "id": "Terakhir digunakan", "ms": "Baru digunakan", "fil": "Huling ginamit",
+            "km": "ប្រើថ្មីៗ", "lo": "ໃຊ້ລ່າສຸດ", "my": "မကြာသေးမီ အသုံးပြု"
+        ],
+        "profile.search.empty": [
+            "zh-CN": "没有找到，换个关键词试试", "en": "No matches. Try another keyword.",
+            "th": "ไม่พบรายการ ลองคำอื่น", "vi": "Không tìm thấy. Thử từ khóa khác.",
+            "id": "Tidak ditemukan. Coba kata kunci lain.", "ms": "Tiada padanan. Cuba kata kunci lain.",
+            "fil": "Walang nahanap. Subukan ang ibang keyword.", "km": "រកមិនឃើញ។ សូមព្យាយាមពាក្យផ្សេង។",
+            "lo": "ບໍ່ພົບ. ລອງຄຳອື່ນ.", "my": "မတွေ့ပါ။ အခြားစကားလုံး စမ်းပါ။"
+        ],
+        "profile.group.account": [
+            "zh-CN": "账号与权益", "en": "Account & Benefits", "th": "บัญชีและสิทธิประโยชน์",
+            "vi": "Tài khoản & Quyền lợi", "id": "Akun & Manfaat", "ms": "Akaun & Faedah",
+            "fil": "Account at Benepisyo", "km": "គណនី និងអត្ថប្រយោជន៍",
+            "lo": "ບັນຊີ ແລະ ສິດທິປະໂຫຍດ", "my": "အကောင့်နှင့် အကျိုးခံစားခွင့်"
+        ],
+        "profile.group.health": [
+            "zh-CN": "健康档案与计划", "en": "Health Records & Plans", "th": "บันทึกสุขภาพและแผน",
+            "vi": "Hồ sơ sức khỏe & Kế hoạch", "id": "Rekam Kesehatan & Rencana",
+            "ms": "Rekod Kesihatan & Pelan", "fil": "Health Records at Mga Plano",
+            "km": "កំណត់ត្រាសុខភាព និងផែនការ", "lo": "ບັນທຶກສຸຂະພາບ ແລະ ແຜນ",
+            "my": "ကျန်းမာရေးမှတ်တမ်းနှင့် အစီအစဉ်"
+        ],
+        "profile.group.voice": [
+            "zh-CN": "语音与设备", "en": "Voice & Devices", "th": "เสียงและอุปกรณ์",
+            "vi": "Giọng nói & Thiết bị", "id": "Suara & Perangkat", "ms": "Suara & Peranti",
+            "fil": "Boses at Device", "km": "សំឡេង និងឧបករណ៍", "lo": "ສຽງ ແລະ ອຸປະກອນ",
+            "my": "အသံနှင့် စက်များ"
+        ],
+        "profile.group.family": [
+            "zh-CN": "家人与安全", "en": "Family & Safety", "th": "ครอบครัวและความปลอดภัย",
+            "vi": "Gia đình & An toàn", "id": "Keluarga & Keamanan", "ms": "Keluarga & Keselamatan",
+            "fil": "Pamilya at Kaligtasan", "km": "គ្រួសារ និងសុវត្ថិភាព",
+            "lo": "ຄອບຄົວ ແລະ ຄວາມປອດໄພ", "my": "မိသားစုနှင့် လုံခြုံရေး"
+        ],
+        "profile.group.settings": [
+            "zh-CN": "设置与帮助", "en": "Settings & Help", "th": "การตั้งค่าและช่วยเหลือ",
+            "vi": "Cài đặt & Trợ giúp", "id": "Pengaturan & Bantuan", "ms": "Tetapan & Bantuan",
+            "fil": "Settings at Tulong", "km": "ការកំណត់ និងជំនួយ", "lo": "ການຕັ້ງຄ່າ ແລະ ຊ່ວຍເຫຼືອ",
+            "my": "ဆက်တင်နှင့် အကူအညီ"
+        ],
         "profile.elder": [
             "zh-CN": "长辈模式", "en": "Elder mode", "th": "โหมดผู้สูงอายุ", "vi": "Chế độ người lớn tuổi",
             "id": "Mode lansia", "ms": "Mod warga emas", "fil": "Elder mode",
@@ -266,6 +321,60 @@ enum L10n {
         "metric.min": [
             "zh-CN": "最低", "en": "Lowest", "th": "ต่ำสุด", "vi": "Thấp nhất", "id": "Terendah",
             "ms": "Terendah", "fil": "Pinakamababa", "km": "ទាបបំផុត", "lo": "ຕ່ຳສຸດ", "my": "အနိမ့်ဆုံး"
+        ],
+        "metric.insight.title": [
+            "zh-CN": "解读与建议", "en": "Insights & advice", "th": "ข้อมูลเชิงลึกและคำแนะนำ",
+            "vi": "Nhận định & gợi ý", "id": "Wawasan & saran", "ms": "Pandangan & cadangan",
+            "fil": "Insight at payo", "km": "ការយល់ដឹង និងដំបូន្មាន",
+            "lo": "ຂໍ້ມູນເຊີງເລິກ ແລະ ຄຳແນະນຳ", "my": "ထိုးထွင်းသိမြင်မှုနှင့် အကြံပြုချက်"
+        ],
+        "metric.profile.title": [
+            "zh-CN": "结合你的健康档案", "en": "Based on your health profile",
+            "th": "ตามโปรไฟล์สุขภาพของคุณ", "vi": "Dựa trên hồ sơ sức khỏe của bạn",
+            "id": "Berdasarkan profil kesehatan Anda", "ms": "Berdasarkan profil kesihatan anda",
+            "fil": "Batay sa iyong health profile", "km": "ផ្អែកលើប្រវត្តិសុខភាពរបស់អ្នក",
+            "lo": "ອີງໃສ່ໂປຣໄຟລ໌ສຸຂະພາບຂອງທ່ານ", "my": "သင့်ကျန်းမာရေးမှတ်တမ်းအပေါ် အခြေခံ"
+        ],
+        "sleep.night": [
+            "zh-CN": "昨晚整夜", "en": "Last night", "th": "ทั้งคืนเมื่อคืน", "vi": "Cả đêm qua",
+            "id": "Semalam penuh", "ms": "Malam tadi", "fil": "Buong gabi kagabi",
+            "km": "ពេញមួយយប់ម្សិលមិញ", "lo": "ເຕັມຄືນມື້ວານ", "my": "မနေ့ည တစ်ညလုံး"
+        ],
+        "sleep.nap": [
+            "zh-CN": "今日午睡", "en": "Today's nap", "th": "งีบวันนี้", "vi": "Giấc trưa hôm nay",
+            "id": "Tidur siang hari ini", "ms": "Tidur siang hari ini", "fil": "Umaga ngayon",
+            "km": "ដេកថ្ងៃនេះ", "lo": "ນອນກາງເວັນມື້ນີ້", "my": "ဒီနေ့ နေ့လယ်အိပ်"
+        ],
+        "sleep.none": [
+            "zh-CN": "昨夜整夜还没有完整记录", "en": "No complete last-night sleep record yet",
+            "th": "ยังไม่มีบันทึกการนอนทั้งคืนเมื่อคืน", "vi": "Chưa có bản ghi giấc ngủ cả đêm qua",
+            "id": "Belum ada catatan tidur semalam yang lengkap",
+            "ms": "Tiada rekod tidur malam tadi yang lengkap",
+            "fil": "Wala pang kumpletong record ng buong gabing tulog",
+            "km": "មិនទាន់មានកំណត់ត្រាដេកពេញមួយយប់ម្សិលមិញ",
+            "lo": "ຍັງບໍ່ມີບັນທຶກການນອນເຕັມຄືນມື້ວານ",
+            "my": "မနေ့ည တစ်ညလုံး အိပ်စက်မှု မှတ်တမ်း မပြည့်စုံသေးပါ"
+        ],
+        "history.delete": [
+            "zh-CN": "删除对话", "en": "Delete conversation", "th": "ลบบทสนทนา",
+            "vi": "Xóa cuộc trò chuyện", "id": "Hapus percakapan", "ms": "Padam perbualan",
+            "fil": "Delete conversation", "km": "លុបការសន្ទនា", "lo": "ລຶບການສົນທະນາ",
+            "my": "စကားပြောခန်း ဖျက်ရန်"
+        ],
+        "history.delete.note": [
+            "zh-CN": "删除后不可恢复。", "en": "This cannot be undone.", "th": "ลบแล้วไม่สามารถกู้คืนได้",
+            "vi": "Không thể hoàn tác sau khi xóa.", "id": "Tidak dapat dibatalkan setelah dihapus.",
+            "ms": "Tidak boleh dibatalkan selepas dipadam.", "fil": "Hindi na maibabalik pagkatapos tanggalin.",
+            "km": "មិនអាចសង្គ្រោះវិញបានទេបន្ទាប់ពីលុប។", "lo": "ລຶບແລ້ວບໍ່ສາມາດກູ້ຄືນໄດ້.",
+            "my": "ဖျက်ပြီးနောက် ပြန်လည်မရယူနိုင်ပါ။"
+        ],
+        "common.delete": [
+            "zh-CN": "删除", "en": "Delete", "th": "ลบ", "vi": "Xóa", "id": "Hapus",
+            "ms": "Padam", "fil": "Delete", "km": "លុប", "lo": "ລຶບ", "my": "ဖျက်ရန်"
+        ],
+        "common.cancel": [
+            "zh-CN": "取消", "en": "Cancel", "th": "ยกเลิก", "vi": "Hủy", "id": "Batal",
+            "ms": "Batal", "fil": "Cancel", "km": "បោះបង់", "lo": "ຍົກເລີກ", "my": "ပယ်ဖျက်"
         ],
         "records.exams": [
             "zh-CN": "体检记录", "en": "Checkups", "th": "บันทึกตรวจสุขภาพ", "vi": "Hồ sơ khám",

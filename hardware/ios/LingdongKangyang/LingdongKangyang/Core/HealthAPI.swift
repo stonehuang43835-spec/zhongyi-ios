@@ -92,8 +92,14 @@ struct HealthAPI {
     func wearableSummary(memberId: String, days: Int = 1) async throws -> [String: Any] {
         APIClient.dict(try await get("/api/v1/members/\(memberId)/wearables/summary?days=\(days)"))
     }
-    func wearableMetrics(memberId: String, days: Int = 1, limit: Int = 300) async throws -> [[String: Any]] {
-        try await items("/api/v1/members/\(memberId)/wearables/metrics?days=\(days)&limit=\(limit)")
+    func wearableMetrics(memberId: String, days: Int = 1, limit: Int = 300,
+                         metricType: String? = nil) async throws -> [[String: Any]] {
+        var path = "/api/v1/members/\(memberId)/wearables/metrics?days=\(days)&limit=\(limit)"
+        if let metricType, !metricType.isEmpty,
+           let encoded = metricType.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
+            path += "&metric_type=\(encoded)"
+        }
+        return try await items(path)
     }
     func wearableDaily(memberId: String, metricType: String, days: Int = 1) async throws -> [[String: Any]] {
         try await items("/api/v1/members/\(memberId)/wearables/daily?metric_type=\(metricType)&days=\(days)")

@@ -35,6 +35,15 @@ struct AlertsView: View {
     }
 
     private func alertCard(_ alert: [String: Any]) -> some View {
+        NavigationLink {
+            destination(for: alert)
+        } label: {
+            cardBody(alert)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func cardBody(_ alert: [String: Any]) -> some View {
         let level = (alert.str("level") ?? alert.str("severity") ?? "").lowercased()
         let tone: Color = level.contains("high") ? Tokens.hermes : level.contains("medium") ? Tokens.purple : Tokens.sub
         return HeroCard {
@@ -57,6 +66,35 @@ struct AlertsView: View {
                 }
             }
         }
+    }
+
+    /// 预警点击路由：与 Android NotificationRouter 对齐，禁止只打开列表/首页。
+    @ViewBuilder
+    private func destination(for alert: [String: Any]) -> some View {
+        let type = (alert.str("alert_type") ?? "").lowercased()
+        let source = (alert.str("source_id") ?? "").lowercased()
+        if type == "first_check" {
+            FirstCheckView()
+        } else if type == "location" || type == "geofence" {
+            ElderLocationRecordsView()
+        } else if type == "sos" {
+            SosView()
+        } else if type == "report" {
+            RecordsCenterView()
+        } else if let metric = metricKey(source) {
+            MetricDetailView(metric: metric)
+        } else if type.contains("wearable") || type.contains("health") || type.contains("anomaly") {
+            HealthStatusLoaderView()
+        } else if type == "inactivity" || type == "device_off" || type == "check_in" || type == "good_news" {
+            FamilyView()
+        } else {
+            FamilyView()
+        }
+    }
+
+    private func metricKey(_ source: String) -> MetricKey? {
+        let value = source.split(separator: ":").first.map(String.init) ?? source
+        return MetricKey(rawValue: value.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
     private func levelLabel(_ level: String) -> String {

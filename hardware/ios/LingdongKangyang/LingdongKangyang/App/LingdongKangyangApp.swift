@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct LingdongKangyangApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var session = SessionStore.shared
 
     var body: some Scene {
@@ -13,6 +14,7 @@ struct LingdongKangyangApp: App {
     }
 }
 
+@MainActor
 struct RootView: View {
     @EnvironmentObject private var session: SessionStore
 
@@ -27,14 +29,17 @@ struct RootView: View {
         .onAppear {
             if session.isLoggedIn {
                 if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
+                WearableAutoSync.shared.start()
                 Task { await restoreElderLocation() }
             }
         }
         .onChange(of: session.isLoggedIn) { loggedIn in
             if loggedIn {
                 if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
+                WearableAutoSync.shared.start()
                 Task { await restoreElderLocation() }
             } else {
+                WearableAutoSync.shared.stop()
                 WakeWordService.shared.stop()
                 ElderLocationService.shared.stop()
             }
