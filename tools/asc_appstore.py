@@ -1,4 +1,4 @@
-"""App Store 版本操作：关联构建 / 校验 / 提交审核（在 CI 中用仓库内 ASC 密钥）。
+﻿"""App Store 版本操作：关联构建 / 校验 / 提交审核（在 CI 中用仓库内 ASC 密钥）。
 
 环境变量：ASC_KEY_PATH / ASC_KEY_ID / ASC_ISSUER_ID
   TARGET_BUILD   CFBundleVersion（如 19）
@@ -32,10 +32,13 @@ def call(method, path, body=None):
 
 
 def find_build():
-    _, resp = call("GET", f"/v1/builds?filter[app]={APP}&limit=20&sort=-uploadedDate")
-    for build in resp.get("data") or []:
-        if build["attributes"].get("version") == TARGET and build["attributes"].get("processingState") == "VALID":
-            return build
+    for attempt in range(40):
+        _, resp = call("GET", f"/v1/builds?filter[app]={APP}&limit=20&sort=-uploadedDate")
+        for build in resp.get("data") or []:
+            if build["attributes"].get("version") == TARGET and build["attributes"].get("processingState") == "VALID":
+                return build
+        print(f"waiting build {TARGET} VALID ({attempt})", flush=True)
+        time.sleep(30)
     raise SystemExit(f"build {TARGET} not VALID/found")
 
 
