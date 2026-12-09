@@ -156,13 +156,18 @@ jobs:
           echo "=== dynamic dependencies ==="
           otool -L "$APP/LingdongKangyang" | sed -n '1,80p' || true
           echo "=== framework presence gate ==="
+          MISSING=0
           for NAME in BluetoothLibrary ABParTool DFUnits GRDFUSDK JLDialUnit JL_BLEKit SwiftCBOR ZIPFoundation ZipZap iOSMcuManagerLibrary; do
             if [ ! -d "$APP/Frameworks/$NAME.framework" ]; then
               echo "MISSING $NAME.framework (device build would crash at launch: dyld)"
-              exit 1
+              MISSING=1
+            else
+              echo "embedded $NAME.framework"
             fi
-            echo "embedded $NAME.framework"
           done
+          if [ "$MISSING" -ne 0 ]; then
+            exit 1
+          fi
 
       - name: Upload to App Store Connect (TestFlight)
         run: |
