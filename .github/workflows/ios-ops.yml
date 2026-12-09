@@ -1,4 +1,4 @@
-﻿# 把已上传的 TestFlight 构建加入测试组并提交 Beta 审核。
+# 把已上传的 TestFlight 构建加入测试组并提交 Beta 审核。
 # 触发：push tag ios-ops-b<build>（例如 ios-ops-b18）
 name: ios-ops
 on:
@@ -39,7 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           TARGET="${GITHUB_REF_NAME#ios-ops-b}"
-          echo "TARGET_BUILD=$TARGET" >> "$GITHUB_ENV"
+          export TARGET_BUILD="$TARGET"
+          echo "target build: $TARGET_BUILD"
           "$ASC_PY" tools/asc_finalize_build.py 2>&1 | tee "$RUNNER_TEMP/finalize.log"
       - name: Publish finalize log (always)
         if: always()
