@@ -38,10 +38,14 @@ jobs:
       - name: Finalize build
         run: |
           set -euo pipefail
-          TARGET="${GITHUB_REF_NAME#ios-ops-b}"
-          export TARGET_BUILD="$TARGET"
-          echo "target build: $TARGET_BUILD"
-          "$ASC_PY" tools/asc_finalize_build.py 2>&1 | tee "$RUNNER_TEMP/finalize.log"
+          SUFFIX="${GITHUB_REF_NAME#ios-ops-}"
+          if [ "$SUFFIX" = "check" ]; then
+            "$ASC_PY" tools/asc_status.py 2>&1 | tee "$RUNNER_TEMP/finalize.log"
+          else
+            export TARGET_BUILD="${SUFFIX#b}"
+            echo "target build: $TARGET_BUILD"
+            "$ASC_PY" tools/asc_finalize_build.py 2>&1 | tee "$RUNNER_TEMP/finalize.log"
+          fi
       - name: Publish finalize log (always)
         if: always()
         env:
