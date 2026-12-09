@@ -1,4 +1,4 @@
-﻿name: LingdongKangyang
+name: LingdongKangyang
 options:
   bundleIdPrefix: com.lingdong.kangyang
   deploymentTarget:
@@ -70,9 +70,10 @@ targets:
             for NAME in BluetoothLibrary ABParTool DFUnits GRDFUSDK JLDialUnit JL_BLEKit SwiftCBOR ZIPFoundation ZipZap iOSMcuManagerLibrary; do
               SRC="$SRCROOT/Vendor/$NAME.framework"
               if [ ! -d "$SRC" ]; then SRC="$SRCROOT/Vendor/ThirdParty/$NAME.framework"; fi
+              if [ ! -d "$SRC" ]; then SRC="$SRCROOT/Vendor/CoolWear/$NAME.framework"; fi
               if [ ! -d "$SRC" ]; then
-                echo "warning: $NAME.framework not found"
-                continue
+                echo "error: $NAME.framework not found in Vendor/{,ThirdParty/,CoolWear/}"
+                exit 1
               fi
               rsync -a "$SRC" "$DEST/"
               if [ -n "$EXPANDED_CODE_SIGN_IDENTITY" ]; then
