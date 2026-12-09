@@ -1,4 +1,4 @@
-﻿# iOS 签名 + 上传 TestFlight（手动签名，CI 内创建分发证书与 App Store 描述文件）
+# iOS 签名 + 上传 TestFlight（手动签名，CI 内创建分发证书与 App Store 描述文件）
 #
 # 需要仓库 Secrets：
 #   APPSTORE_KEY_ID / APPSTORE_ISSUER_ID / APPSTORE_PRIVATE_KEY_B64 / APPLE_TEAM_ID
@@ -144,12 +144,25 @@ jobs:
           IPA=$(find "$RUNNER_TEMP/export" -name '*.ipa' | head -1)
           rm -rf "$RUNNER_TEMP/ipa" && mkdir -p "$RUNNER_TEMP/ipa"
           unzip -q "$IPA" -d "$RUNNER_TEMP/ipa"
-          INFO="$RUNNER_TEMP/ipa/Payload/LingdongKangyang.app/Info.plist"
+          APP="$RUNNER_TEMP/ipa/Payload/LingdongKangyang.app"
+          INFO="$APP/Info.plist"
           echo "bundle_id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$INFO")"
           echo "short_version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$INFO")"
           echo "build=$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$INFO")"
           echo "bundle_name=$(/usr/libexec/PlistBuddy -c 'Print CFBundleName' "$INFO")"
-          ls -la "$RUNNER_TEMP/ipa/Payload/LingdongKangyang.app" | head -10
+          ls -la "$APP" | head -10
+          echo "=== embedded frameworks ==="
+          ls -1 "$APP/Frameworks" 2>/dev/null || echo "NO Frameworks dir"
+          echo "=== dynamic dependencies ==="
+          otool -L "$APP/LingdongKangyang" | sed -n '1,80p' || true
+          echo "=== framework presence gate ==="
+          for NAME in BluetoothLibrary ABParTool DFUnits GRDFUSDK JLDialUnit JL_BLEKit SwiftCBOR ZIPFoundation ZipZap iOSMcuManagerLibrary; do
+            if [ ! -d "$APP/Frameworks/$NAME.framework" ]; then
+              echo "MISSING $NAME.framework (device build would crash at launch: dyld)"
+              exit 1
+            fi
+            echo "embedded $NAME.framework"
+          done
 
       - name: Upload to App Store Connect (TestFlight)
         run: |
