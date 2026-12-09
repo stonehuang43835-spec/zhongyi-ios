@@ -97,6 +97,11 @@ jobs:
         working-directory: hardware/ios/LingdongKangyang
         run: xcodegen generate
 
+      - name: Sanitize vendor frameworks (bitcode / Info.plist)
+        working-directory: hardware/ios/LingdongKangyang
+        run: |
+          bash scripts/sanitize_vendor_frameworks.sh
+
       - name: Archive (manual distribution signing)
         working-directory: hardware/ios/LingdongKangyang
         run: |
@@ -157,7 +162,7 @@ jobs:
           otool -L "$APP/LingdongKangyang" | sed -n '1,80p' || true
           echo "=== framework presence gate ==="
           MISSING=0
-          for NAME in BluetoothLibrary ABParTool DFUnits GRDFUSDK JLDialUnit JL_BLEKit SwiftCBOR ZIPFoundation ZipZap iOSMcuManagerLibrary; do
+          for NAME in BluetoothLibrary ABParTool GRDFUSDK JLDialUnit SwiftCBOR ZIPFoundation ZipZap iOSMcuManagerLibrary; do
             if [ ! -d "$APP/Frameworks/$NAME.framework" ]; then
               echo "MISSING $NAME.framework (device build would crash at launch: dyld)"
               MISSING=1

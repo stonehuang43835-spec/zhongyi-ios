@@ -67,7 +67,7 @@ targets:
           if [[ "$SDK_NAME" == iphoneos* ]]; then
             DEST="$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH"
             mkdir -p "$DEST"
-            for NAME in BluetoothLibrary ABParTool DFUnits GRDFUSDK JLDialUnit JL_BLEKit SwiftCBOR ZIPFoundation ZipZap iOSMcuManagerLibrary; do
+            for NAME in BluetoothLibrary ABParTool GRDFUSDK JLDialUnit SwiftCBOR ZIPFoundation ZipZap iOSMcuManagerLibrary; do
               SRC="$SRCROOT/Vendor/$NAME.framework"
               if [ ! -d "$SRC" ]; then SRC="$SRCROOT/Vendor/ThirdParty/$NAME.framework"; fi
               if [ ! -d "$SRC" ]; then SRC="$SRCROOT/Vendor/CoolWear/$NAME.framework"; fi
