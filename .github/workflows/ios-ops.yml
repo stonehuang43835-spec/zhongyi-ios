@@ -1,0 +1,57 @@
+# 把已上传的 TestFlight 构建加入测试组并提交 Beta 审核。
+# 触发：push tag ios-ops-b<build>（例如 ios-ops-b18）
+name: ios-ops
+on:
+  push:
+    tags:
+      - "ios-ops-*"
+permissions:
+  contents: write
+jobs:
+  finalize:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+      ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write API key
+        env:
+          SECRET_B64: ${{ secrets.APPSTORE_PRIVATE_KEY_B64 }}
+        run: |
+          set -euo pipefail
+          KEY="$RUNNER_TEMP/AuthKey_${KEY_ID}.p8"
+          export KEY
+          python3 - <<'PY'
+          import base64, os
+          raw = base64.b64decode(os.environ["SECRET_B64"].strip(), validate=False)
+          open(os.environ["KEY"], "wb").write(raw)
+          PY
+          chmod 600 "$KEY"
+          python3 -m venv "$RUNNER_TEMP/ascvenv"
+          "$RUNNER_TEMP/ascvenv/bin/pip" install --quiet --upgrade pip cryptography
+          echo "ASC_PY=$RUNNER_TEMP/ascvenv/bin/python" >> "$GITHUB_ENV"
+          echo "ASC_KEY_PATH=$KEY" >> "$GITHUB_ENV"
+          echo "ASC_KEY_ID=$KEY_ID" >> "$GITHUB_ENV"
+          echo "ASC_ISSUER_ID=$ISSUER_ID" >> "$GITHUB_ENV"
+      - name: Finalize build
+        run: |
+          set -euo pipefail
+          TARGET="${GITHUB_REF_NAME#ios-ops-b}"
+          echo "TARGET_BUILD=$TARGET" >> "$GITHUB_ENV"
+          "$ASC_PY" tools/asc_finalize_build.py 2>&1 | tee "$RUNNER_TEMP/finalize.log"
+      - name: Publish finalize log (always)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          rm -rf ops-log && git init -q ops-log && cd ops-log
+          git checkout -q -b ios-ops-log
+          cp "$RUNNER_TEMP/finalize.log" finalize.log 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -q -m "ios-ops ${GITHUB_REF_NAME}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ios-ops-log
