@@ -1,9 +1,10 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// iOS 原生穿戴页：对齐 Android「我的 → 智能穿戴设备」的扫描/连接/断开/读取。
 /// 注意：当前 Windows 环境无 Xcode，本文件按现有 `WearableService` 协议编写，未编译验证。
+@MainActor
 struct WearableNativeView: View {
-    @State private var service: WearableService = WearableFactory.make()
+    @State private var service: WearableService = WearableAutoSync.shared.service
     @State private var devices: [WearableDevice] = []
     @State private var connected: WearableDevice?
     @State private var status = "扫描以连接附近设备"
@@ -26,7 +27,7 @@ struct WearableNativeView: View {
                 if let errorText {
                     Banner(text: errorText)
                 }
-                Text("iOS 的 Veepoo/HBand SDK 需真机链接；当前 Windows 环境未编译，本页代码对齐 Android 结构但不宣称已验证。")
+                Text("读取顺序与 Android 一致：先校时，再读电量/步数/睡眠/心率/血压/血氧/HRV/压力/体温，读到的指标直接同步到健康档案。")
                     .font(.system(size: 11))
                     .foregroundStyle(Tokens.sub)
                     .fixedSize(horizontal: false, vertical: true)
@@ -109,6 +110,21 @@ struct WearableNativeView: View {
                         .buttonStyle(.plain)
                     }
                 }
+                if connected != nil {
+                    Button {
+                        Task { await readAndSync() }
+                    } label: {
+                        Text(busy ? "读取中…" : "读取并同步到健康档案")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 44)
+                            .background(Tokens.lavender)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(busy)
+                }
                 if busy {
                     LoadingBar()
                 }
@@ -149,12 +165,23 @@ struct WearableNativeView: View {
 
     private func snapshotCard(_ value: WearableSnapshot) -> some View {
         HeroCard {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: "本次读取")
-                HStack(spacing: 16) {
+                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                     metric("电量", value.battery.map { "\($0)%" } ?? "--")
                     metric("步数", value.steps.map(String.init) ?? "--")
                     metric("心率", value.heartRate.map { "\($0) bpm" } ?? "--")
+                    metric("血压", value.bloodPressure ?? "--")
+                    metric("血氧", value.spo2.map { "\($0)%" } ?? "--")
+                    metric("睡眠", value.sleepHours.map { String(format: "%.1f h", $0) } ?? "--")
+                    metric("HRV", value.hrv.map { String(format: "%.0f ms", $0) } ?? "--")
+                    metric("压力", value.stress.map { "\($0)" } ?? "--")
+                    metric("体温", value.temperature.map { String(format: "%.1f ℃", $0) } ?? "--")
+                }
+                if let last = WearableSyncService.shared.lastSyncAt {
+                    Text("最近同步：\(last.formatted(date: .omitted, time: .shortened))")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
                 }
             }
         }
@@ -189,8 +216,29 @@ struct WearableNativeView: View {
         do {
             try await service.connect(device)
             connected = device
+            WearableAutoSync.shared.noteConnected(device)
             status = "已连接 \(device.name)"
             snapshot = try? await service.readSnapshot()
+            if let snapshot {
+                let count = (try? await WearableSyncService.shared.upload(snapshot: snapshot, device: device)) ?? 0
+                status = count > 0 ? "已连接并同步 \(count) 项到健康档案" : "已连接，未读到可同步数据"
+            }
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func readAndSync() async {
+        guard let device = connected else { return }
+        busy = true
+        errorText = nil
+        defer { busy = false }
+        do {
+            let snapshot = try await service.readSnapshot()
+            self.snapshot = snapshot
+            let count = try await WearableSyncService.shared.upload(snapshot: snapshot, device: device)
+            status = count > 0 ? "已同步 \(count) 项到健康档案" : "未读到可同步数据"
         } catch {
             errorText = error.localizedDescription
         }
@@ -199,6 +247,7 @@ struct WearableNativeView: View {
     @MainActor
     private func disconnect() async {
         await service.disconnect()
+        WearableAutoSync.shared.noteDisconnected()
         connected = nil
         snapshot = nil
         status = "已断开"

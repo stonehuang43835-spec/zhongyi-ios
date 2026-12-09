@@ -28,13 +28,13 @@ struct ArchiveTabView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         header
                         profileCard
-                        segmentRow
-                        switch section {
-                        case .archive: archiveSection
-                        case .checkups: checkupsSection
-                        case .family: familySection
-                        case .devices: devicesSection
-                        }
+                        archiveSection
+                        SectionTitle(title: "体检记录").padding(.top, 6)
+                        checkupsSection
+                        familySection
+                        SectionTitle(title: "设备").padding(.top, 6)
+                        devicesSection
+                        archiveMoreCard
                         if let errorText { Banner(text: errorText) }
                         Text("档案数据与安卓、鸿蒙共用同一份；AI 解读仅作康养参考，不替代医生诊断。")
                             .font(.system(size: 11))
@@ -137,17 +137,23 @@ struct ArchiveTabView: View {
         VStack(alignment: .leading, spacing: 14) {
             overviewCard
             metricTiles
-            latestCheckupCard
-            familyCard
-            deviceCard
         }
     }
 
     private var metricTiles: some View {
         HStack(spacing: 10) {
-            metricTile("血压", bloodPressureText, "mmHg", "heart.text.square.fill")
-            metricTile("睡眠", sleepText, "h", "moon.zzz.fill")
-            metricTile("步数", stepsText, "步", "figure.walk")
+            NavigationLink { MetricDetailView(metric: .bloodPressure) } label: {
+                metricTile("血压", bloodPressureText, "mmHg", "heart.text.square.fill")
+            }
+            .buttonStyle(.plain)
+            NavigationLink { MetricDetailView(metric: .sleep) } label: {
+                metricTile("睡眠", sleepText, "h", "moon.zzz.fill")
+            }
+            .buttonStyle(.plain)
+            NavigationLink { MetricDetailView(metric: .steps) } label: {
+                metricTile("步数", stepsText, "步", "figure.walk")
+            }
+            .buttonStyle(.plain)
         }
     }
 
@@ -315,7 +321,7 @@ struct ArchiveTabView: View {
                 HStack {
                     SectionTitle(title: "最近体检")
                     Spacer()
-                    NavigationLink { RecordsCenterView() } label: {
+                    NavigationLink { FamilyRecordsView() } label: {
                         Text("+ 添加")
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(Tokens.purple)
@@ -399,20 +405,25 @@ struct ArchiveTabView: View {
                 HeroCard { EmptyState(icon: "list.bullet.rectangle", title: "还没有体检记录", message: "在记录中心上传报告后会出现在这里。") }
             } else {
                 ForEach(Array(checkups.enumerated()), id: \.offset) { _, item in
-                    HeroCard {
-                        HStack {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(item.str("title") ?? "体检记录")
-                                    .font(.system(size: 15, weight: .medium))
-                                    .foregroundStyle(Tokens.ink)
-                                Text(item.str("date")?.prefix(10).description ?? "")
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(Tokens.sub)
+                    NavigationLink {
+                        CheckupDetailView(checkup: item)
+                    } label: {
+                        HeroCard {
+                            HStack {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.str("title") ?? "体检记录")
+                                        .font(.system(size: 15, weight: .medium))
+                                        .foregroundStyle(Tokens.ink)
+                                    Text(item.str("date")?.prefix(10).description ?? "")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.sub)
+                                }
+                                Spacer()
+                                Chip(text: item.str("doc_type") == "report" ? "检查报告" : "体检", tint: Tokens.purple)
                             }
-                            Spacer()
-                            Chip(text: item.str("doc_type") == "report" ? "检查报告" : "体检", tint: Tokens.purple)
                         }
                     }
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -466,6 +477,42 @@ struct ArchiveTabView: View {
         }
     }
 
+    private var archiveMoreCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "更多档案视图")
+                HStack(spacing: 10) {
+                    NavigationLink { HealthArchiveView() } label: {
+                        archiveMoreLink(icon: "clock.arrow.circlepath", title: "历史记录", subtitle: "每日 / 时间线")
+                    }
+                    .buttonStyle(.plain)
+                    NavigationLink { FollowUpPlanView() } label: {
+                        archiveMoreLink(icon: "chart.line.uptrend.xyaxis", title: "趋势与复查", subtitle: "指标变化 / 下次复查")
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func archiveMoreLink(icon: String, title: String, subtitle: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: icon)
+                .font(.system(size: 14))
+                .foregroundStyle(Tokens.purple)
+            Text(title)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(Tokens.ink)
+            Text(subtitle)
+                .font(.system(size: 10))
+                .foregroundStyle(Tokens.sub)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(Tokens.lavender)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
     // MARK: - 取值
 
     private var memberName: String {
@@ -497,11 +544,15 @@ struct ArchiveTabView: View {
     }
 
     private var bloodPressureText: String {
-        summary.obj("types").obj("blood_pressure").str("value_text") ?? "--"
+        summary.obj("types").obj("blood_pressure").wearableLatestText ?? "--"
     }
 
     private var sleepText: String {
-        valueText(summary.obj("types").obj("sleep"))
+        let node = summary.obj("types").obj("sleep")
+        if let night = node.num("sleep_night_hours"), night > 0 {
+            return night == night.rounded() ? String(Int(night)) : String(format: "%.1f", night)
+        }
+        return valueText(node)
     }
 
     private var stepsText: String {
@@ -509,11 +560,7 @@ struct ArchiveTabView: View {
     }
 
     private func valueText(_ node: [String: Any]) -> String {
-        if let text = node.str("value_text"), !text.isEmpty { return text }
-        if let number = node.num("value") {
-            return number == number.rounded() ? String(Int(number)) : String(format: "%.1f", number)
-        }
-        return "--"
+        node.wearableLatestText ?? "--"
     }
 
     private var deviceStatusText: String {

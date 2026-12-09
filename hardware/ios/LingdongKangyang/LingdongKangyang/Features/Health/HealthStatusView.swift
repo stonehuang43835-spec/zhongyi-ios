@@ -4,6 +4,7 @@ import SwiftUI
 struct HealthStatusLoaderView: View {
     @EnvironmentObject private var session: SessionStore
     @State private var overview: [String: Any] = [:]
+    @State private var wearable: [String: Any] = [:]
     @State private var loading = false
     @State private var errorText: String?
 
@@ -18,7 +19,7 @@ struct HealthStatusLoaderView: View {
                 }
                 .padding(16)
             } else {
-                HealthStatusView(overview: overview)
+                HealthStatusView(overview: overview, wearable: wearable)
             }
         }
         .task { if overview.isEmpty { await load() } }
@@ -31,6 +32,7 @@ struct HealthStatusLoaderView: View {
         defer { loading = false }
         do {
             overview = try await session.api.healthOverview(memberId: memberId)
+            wearable = (try? await session.api.wearableSummary(memberId: memberId, days: 1)) ?? [:]
             errorText = nil
         } catch {
             errorText = error.localizedDescription
@@ -41,6 +43,7 @@ struct HealthStatusLoaderView: View {
 struct HealthStatusView: View {
     @EnvironmentObject private var session: SessionStore
     let overview: [String: Any]
+    var wearable: [String: Any] = [:]
 
     @State private var aiText: String = ""
     @State private var aiLoading = false
@@ -226,16 +229,13 @@ struct HealthStatusView: View {
             "sleep": ("睡眠", "h"), "steps": ("步数", "步"), "active_energy": ("卡路里", "kcal"),
             "distance": ("距离", "km")
         ]
-        let types = overview.obj("types")
+        let types = wearable.obj("types").isEmpty ? overview.obj("types") : wearable.obj("types")
         var list: [QuickMetric] = []
         for (key, title) in meta {
             guard let node = types[key] as? [String: Any] else { continue }
-            var value = node.str("value_text") ?? ""
-            if value.isEmpty, let number = node.num("value") {
-                value = number == number.rounded() ? String(Int(number)) : String(format: "%.1f", number)
-            }
+            var value = node.wearableLatestText ?? ""
             guard !value.isEmpty else { continue }
-            list.append(QuickMetric(title: title.0, value: value, unit: title.1, at: shortTime(node.str("latest_at"))))
+            list.append(QuickMetric(title: title.0, value: value, unit: title.1, at: shortTime(node.wearableLatestAt)))
         }
         return list
     }

@@ -7,7 +7,6 @@ struct ProfileTabView: View {
     @State private var loading = false
     @State private var errorText: String?
     @State private var showLanguage = false
-    @State private var elderMode = false
     @State private var showSafety = false
     @State private var showLogout = false
     @AppStorage("greeting_voice_enabled") private var greetingVoice = true
@@ -152,29 +151,72 @@ struct ProfileTabView: View {
     private var menuCard: some View {
         HeroCard {
             VStack(spacing: 0) {
+                NavigationLink { ProfileSearchView() } label: {
+                    rowContent(L10n.t("profile.search", session.language), "magnifyingglass",
+                               L10n.t("profile.search.hint", session.language))
+                }
+                .buttonStyle(.plain)
+                sectionLabel(L10n.t("profile.group.account", session.language))
                 navRow("会员充值", "crown", membershipSubtitle, MembershipView())
-            navRow("额度中心", "gauge.with.dots.needle.50percent", "AI 对话 / 解析 / 解读", TokenCenterView())
                 Divider().background(Tokens.border)
-                navRow("历史健康档案", "doc.text.fill", "概览 / 趋势 / 记录", HealthArchiveView())
+                navRow("额度中心", "gauge.with.dots.needle.50percent", "AI 对话 / 解析 / 解读", TokenCenterView())
+                Divider().background(Tokens.border)
+                navRow(L10n.t("profile.referral", session.language), "gift.fill", "分享得积分", ReferralView(), trailingTint: Tokens.hermes)
+
+                sectionLabel(L10n.t("profile.group.health", session.language)).padding(.top, 14)
+                Divider().background(Tokens.border)
+                navRow("健康档案", "doc.text.fill", "概览 / 趋势 / 记录", HealthArchiveView())
+                Divider().background(Tokens.border)
+                navRow("记录中心", "folder.fill", "报告 / 文档 / 时间线", RecordsCenterView())
                 Divider().background(Tokens.border)
                 navRow("我的慢病策略", "heart.text.square.fill", "指标 / 复查 / 红旗", DiseaseStrategyView())
                 Divider().background(Tokens.border)
                 navRow("复检计划", "calendar.badge.clock", "复查建议与时间", FollowUpPlanView())
                 Divider().background(Tokens.border)
-                navRow("我的健康档案", "folder.fill", "记录 / 时间线", RecordsCenterView())
+                navRow("用药咨询", "pills.fill", "药名 / 剂量 / 相互作用", MedicineConsultView())
+                Divider().background(Tokens.border)
+                navRow("我的知识库", "tray.full.fill", "私库资料 / 提问", PrivateKbView())
+                Divider().background(Tokens.border)
+                navRow("本周小结", "chart.bar.doc.horizontal.fill", "本周身体与睡眠回顾", WeeklyStoryView())
+
+                sectionLabel(L10n.t("profile.group.voice", session.language)).padding(.top, 14)
                 Divider().background(Tokens.border)
                 NavigationLink { MorningGreetingSettingsView() } label: {
                     rowContent(L10n.t("profile.greeting", session.language), "sparkles", greetingVoice ? "语音开" : "语音关", tint: Tokens.sub)
                 }
                 .buttonStyle(.plain)
                 Divider().background(Tokens.border)
-            navRow("语音机器人", "waveform.circle.fill", "音色 / 离线包 / 唤醒词", VoiceRobotView())
-            navRow("语音记录", "waveform", "识别结果 / 转成提醒", VoiceHistoryView())
-            navRow("我的知识库", "tray.full.fill", "私库资料 / 提问", PrivateKbView())
+                navRow("语音机器人", "waveform.circle.fill", "音色 / 离线包 / 唤醒词", VoiceRobotView())
+                Divider().background(Tokens.border)
+                navRow("语音记录", "waveform", "识别结果 / 转成提醒", VoiceHistoryView())
+                Divider().background(Tokens.border)
+                navRow("语音与方言", "globe.asia.australia.fill", "选择更熟悉的说话方式", DialectView())
+                Divider().background(Tokens.border)
+                navRow(L10n.t("profile.devices", session.language), "externaldrive.fill", "绑定 / 同步 / 能力", DevicesView())
+                Divider().background(Tokens.border)
+                navRow("语音设备绑定", "dot.radiowaves.left.and.right", "小智设备配对码", XiaozhiBindView())
+                Divider().background(Tokens.border)
+                navRow("灵动机器人", "hifispeaker.fill", "已绑定设备 / 配对扫描", RobotBindView())
+
+                sectionLabel(L10n.t("profile.group.family", session.language)).padding(.top, 14)
+                Divider().background(Tokens.border)
+                navRow("紧急求助", "exclamationmark.triangle.fill", "通知家人并拨 120", SosView(), trailingTint: Tokens.hermes)
+                Divider().background(Tokens.border)
+                navRow("报个平安", "hand.thumbsup.fill", "起床 / 出门 / 回来 / 平安", CheckInView())
                 Divider().background(Tokens.border)
                 navRow("老人外出定位", "location.fill", "65+ / 每 30 分钟 / 家庭提醒", ElderLocationSettingsView())
                 Divider().background(Tokens.border)
-                navRow(L10n.t("profile.referral", session.language), "gift.fill", "分享得积分", ReferralView(), trailingTint: Tokens.hermes)
+                navRow("外出记录", "map.fill", "最近 7 天位置与查询", ElderLocationRecordsView())
+                Divider().background(Tokens.border)
+                navRow("电子围栏", "circle.dashed", "安全区域与进出提醒", GeofenceView())
+                Divider().background(Tokens.border)
+                navRow("家人位置", "location.fill", "最近位置 / 实时请求", LiveLocationView())
+                Divider().background(Tokens.border)
+                navRow("照护者状态", "figure.stand", "几道题看看自己累不累", BurnoutView())
+                Divider().background(Tokens.border)
+                navRow("照护话术卡", "text.bubble.fill", "可以这样说 / 别这样说", CaregiverScriptsView())
+
+                sectionLabel(L10n.t("profile.group.settings", session.language)).padding(.top, 14)
                 Divider().background(Tokens.border)
                 Button { showSafety = true } label: {
                     rowContent("安全边界与能力说明", "checkmark.shield.fill", "能力边界")
@@ -182,30 +224,10 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow(L10n.t("profile.consent", session.language), "checkmark.shield.fill", "健康咨询授权", ConsentView())
                 Divider().background(Tokens.border)
-                navRow(L10n.t("profile.devices", session.language), "externaldrive.fill", "绑定 / 同步 / 能力", DevicesView())
-                Divider().background(Tokens.border)
-                navRow("用药咨询", "pills.fill", "药名 / 剂量 / 相互作用", MedicineConsultView())
-            navRow("语音设备绑定", "dot.radiowaves.left.and.right", "小智设备配对码", XiaozhiBindView())
-            navRow("灵动机器人", "hifispeaker.fill", "已绑定设备 / 配对扫描", RobotBindView())
-            navRow("本周小结", "chart.bar.doc.horizontal.fill", "本周身体与睡眠回顾", WeeklyStoryView())
-            navRow("照护话术卡", "text.bubble.fill", "可以这样说 / 别这样说", CaregiverScriptsView())
-            navRow("语音与方言", "globe.asia.australia.fill", "选择更熟悉的说话方式", DialectView())
-            navRow("紧急求助", "exclamationmark.triangle.fill", "通知家人并拨 120", SosView(), trailingTint: Tokens.hermes)
-            navRow("报个平安", "hand.thumbsup.fill", "起床 / 出门 / 回来 / 平安", CheckInView())
-            navRow("照护者状态", "figure.stand", "几道题看看自己累不累", BurnoutView())
-            navRow("外出记录", "map.fill", "最近 7 天位置与查询", ElderLocationRecordsView())
-            navRow("电子围栏", "circle.dashed", "安全区域与进出提醒", GeofenceView())
-            navRow("家人位置", "location.fill", "最近位置 / 实时请求", LiveLocationView())
-            navRow("全部服务", "square.grid.2x2.fill", "工具与入口", ServiceHubView())
-                Divider().background(Tokens.border)
-                navRow("玲珑戒指", "circle.hexagongrid.fill", "未连接", DevicesView())
+                navRow("全部服务", "square.grid.2x2.fill", "工具与入口", ServiceHubView())
                 Divider().background(Tokens.border)
                 Button { showLanguage = true } label: {
                     rowContent(L10n.t("profile.language", session.language), "globe", currentLanguageName)
-                }
-                Divider().background(Tokens.border)
-                Button { elderMode.toggle() } label: {
-                    rowContent(L10n.t("profile.elder", session.language), "textformat.size.larger", elderMode ? "已开启" : "关闭")
                 }
                 Divider().background(Tokens.border)
                 navRow(L10n.t("profile.about", session.language), "info.circle.fill", "版本与政策", AboutView())

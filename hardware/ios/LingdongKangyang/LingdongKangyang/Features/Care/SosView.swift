@@ -5,7 +5,7 @@ struct SosView: View {
     @EnvironmentObject private var session: SessionStore
 
     @State private var countdown = 5
-    @State private var running = true
+    @State private var running = false
     @State private var contacts: [[String: Any]] = []
     @State private var sent = false
     @State private var errorText: String?
@@ -18,11 +18,13 @@ struct SosView: View {
                 Text("紧急求助")
                     .font(.system(size: 20, weight: .bold))
                     .foregroundStyle(.white)
-                Text(sent ? "已通知家人" : "\(countdown)")
-                    .font(.system(size: 72, weight: .bold, design: .rounded))
+                Text(sent ? "已通知家人" : (running ? "\(countdown)" : "紧急求助"))
+                    .font(.system(size: CGFloat(sent || running ? 72 : 28), weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
                     .monospacedDigit()
-                Text(sent ? "已把你的求助与位置发送给家人" : "倒计时结束后将通知家人；如情况紧急请直接拨打 120")
+                Text(sent ? "已把你的求助与位置发送给家人"
+                     : (running ? "倒计时结束后将通知家人；如情况紧急请直接拨打 120"
+                        : "请确认是否通知家人；急症请直接拨打 120。不会自动拨号。"))
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.9))
                     .multilineTextAlignment(.center)
@@ -59,19 +61,55 @@ struct SosView: View {
                     .padding(.horizontal, 20)
                 }
                 Spacer()
-                if running {
-                    Button {
-                        cancel()
-                    } label: {
-                        Text("取消")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(Color(hex: 0xE5484D))
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 48)
-                            .background(.white)
-                            .clipShape(Capsule())
+                if !running && !sent {
+                    VStack(spacing: 10) {
+                        Button {
+                            confirmStart()
+                        } label: {
+                            Text(errorText == nil ? "通知家人" : "重试通知家人")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundStyle(Color(hex: 0xE5484D))
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(.white)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        Link(destination: URL(string: "tel://120")!) {
+                            Text("拨打 120")
+                                .font(.system(size: 16, weight: .bold))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 50)
+                                .background(.black.opacity(0.28))
+                                .clipShape(Capsule())
+                        }
                     }
-                    .buttonStyle(.plain)
+                    .padding(.horizontal, 24)
+                } else if running {
+                    VStack(spacing: 10) {
+                        Button {
+                            cancel()
+                        } label: {
+                            Text("取消")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(Color(hex: 0xE5484D))
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 48)
+                                .background(.white)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        Link(destination: URL(string: "tel://120")!) {
+                            Text("立即拨打 120")
+                                .font(.system(size: 15, weight: .bold))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 48)
+                                .background(.black.opacity(0.28))
+                                .clipShape(Capsule())
+                        }
+                    }
                     .padding(.horizontal, 24)
                 } else if sent {
                     NavigationLink {
@@ -94,12 +132,18 @@ struct SosView: View {
         }
         .navigationTitle("紧急求助")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { start() }
         .onDisappear { timer?.invalidate() }
     }
 
+    private func confirmStart() {
+        errorText = nil
+        countdown = 5
+        running = true
+        start()
+    }
+
     private func start() {
-        guard timer == nil else { return }
+        guard running, timer == nil else { return }
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             Task { @MainActor in
                 if countdown > 1 {
@@ -118,6 +162,7 @@ struct SosView: View {
         timer?.invalidate()
         timer = nil
         running = false
+        countdown = 5
     }
 
     @MainActor

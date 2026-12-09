@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 设备能力 / 更多查看：对照 Android `DeviceCapabilitiesActivity`。
 /// SDK 能力位只有在真实连接设备后才可读取；未连接时展示产品能力矩阵与接入通道，不伪造“支持/不支持”。
@@ -12,7 +12,7 @@ struct DeviceCapabilitiesView: View {
     private let channels: [(String, String, String)] = [
         ("IZ18 智能戒指", "Veepoo / HBandSDK", "心率 · 血氧 · 血压 · HRV · 压力 · MET · 睡眠 · ECG"),
         ("C16 智能手环", "Veepoo / HBandSDK", "心率 · 血氧 · 睡眠 · 步数/卡路里/距离"),
-        ("CoolWear K6", "Coolwear BlueSDK", "扫描/连接验证阶段，暂不上报健康档案"),
+        ("CoolWear K6", "Coolwear BlueSDK", "iOS 已内置 SDK，扫描/连接读取待接入"),
         ("玉成 YC 系列", "Veepoo 兼容通道", "密码 0000 连接，读步数与睡眠")
     ]
 

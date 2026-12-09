@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -30,6 +30,7 @@ enum MetricKey: String, CaseIterable {
     var unit: String {
         switch self {
         case .heartRate: return "bpm"
+        case .bloodPressure: return "mmHg"
         case .spo2: return "%"
         case .hrv: return "ms"
         case .temperature: return "℃"
@@ -37,6 +38,7 @@ enum MetricKey: String, CaseIterable {
         case .steps: return "步"
         case .activeEnergy: return "kcal"
         case .distance: return "km"
+        case .stress: return "分"
         default: return ""
         }
     }
@@ -70,6 +72,7 @@ enum MetricKey: String, CaseIterable {
 struct MetricValue {
     let text: String
     let latestAt: String?
+    var kind: String? = nil
 }
 
 struct DemoRoute: Identifiable {
@@ -118,6 +121,9 @@ struct MainTabView: View {
         }
         .sheet(isPresented: $showVoice) { VoiceSheet() }
         .onReceive(NotificationCenter.default.publisher(for: WakeWordService.triggeredNotification)) { _ in
+            showVoice = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .dshOpenRealtimeVoice)) { _ in
             showVoice = true
         }
         .onChange(of: showVoice) { shown in
@@ -227,9 +233,11 @@ struct HomeTabView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         header
                         HomeWeatherCard(weather: weather, loading: loading)
+                        sleepSpotlight
                         homeHero
                         metricsCard
                         reportCard
+                        familyDeviceCard
                         if let failure { Banner(text: failure) }
                         Text("内容用于日常康养参考，不替代专业判断\n如有紧急不适，请立即联系急救或身边可信任的人")
                             .font(.system(size: 9))
@@ -335,9 +343,10 @@ struct HomeTabView: View {
             .buttonStyle(.plain)
             .padding(.top, 16)
             HStack(spacing: 16) {
-                Button("查看今日康养方案") {
-                    session.pendingChatPrompt = "查看今日康养方案"
-                    tab = 1
+                NavigationLink {
+                    DailyGuidanceView()
+                } label: {
+                    Text("查看今日康养方案")
                 }
                 Button("紧急情况，拨打 120") {
                     if let url = URL(string: "tel://120") { openURL(url) }
@@ -422,6 +431,92 @@ struct HomeTabView: View {
 
 
     // MARK: - 健康数据
+
+    @ViewBuilder
+    private var sleepSpotlight: some View {
+        if let sleep = metrics[.sleep] {
+            NavigationLink {
+                MetricDetailView(metric: .sleep)
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "moon.zzz.fill")
+                        .font(.system(size: 18))
+                        .foregroundStyle(Tokens.purple)
+                        .frame(width: 40, height: 40)
+                        .background(Tokens.lavender)
+                        .clipShape(Circle())
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(sleep.kind == "nap" ? L10n.t("sleep.nap", session.language)
+                             : (sleep.kind == "night" ? L10n.t("sleep.night", session.language)
+                                : L10n.t("sleep.none", session.language)))
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Tokens.ink)
+                        HStack(alignment: .firstTextBaseline, spacing: 4) {
+                            Text(sleep.text)
+                                .font(.system(size: 24, weight: .bold))
+                                .foregroundStyle(Tokens.ink)
+                            Text("h")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.sub)
+                            if let at = sleep.latestAt, !at.isEmpty {
+                                Text(Self.shortTime(at))
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.muted)
+                            }
+                        }
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.muted)
+                }
+                .padding(14)
+                .background(Tokens.card)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Tokens.border, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private var familyDeviceCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "家人与设备")
+                HStack(spacing: 10) {
+                    NavigationLink { FamilyView() } label: {
+                        statusLink(icon: "person.2.fill", title: "家庭空间", subtitle: "家人 / 邀请 / 位置")
+                    }
+                    .buttonStyle(.plain)
+                    NavigationLink { DevicesView() } label: {
+                        statusLink(icon: "externaldrive.fill", title: "设备与数据",
+                                   subtitle: batteryText == "--" ? "连接 / 同步 / 电量" : "电量 \(batteryText)")
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func statusLink(icon: String, title: String, subtitle: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Tokens.purple)
+                Text(title)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Tokens.ink)
+            }
+            Text(subtitle)
+                .font(.system(size: 10))
+                .foregroundStyle(Tokens.sub)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(Tokens.lavender)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
 
     private var metricsCard: some View {
         HeroCard {
@@ -508,6 +603,14 @@ struct HomeTabView: View {
                     .foregroundStyle(Tokens.muted)
             }
             .padding(.top, 8)
+            if key == .sleep, let kind = metrics[key]?.kind, !kind.isEmpty {
+                Text(kind == "nap" ? L10n.t("sleep.nap", session.language)
+                     : (kind == "night" ? L10n.t("sleep.night", session.language)
+                        : L10n.t("sleep.none", session.language)))
+                    .font(.system(size: 8))
+                    .foregroundStyle(Tokens.muted)
+                    .padding(.top, 2)
+            }
             if let time = metrics[key]?.latestAt, !time.isEmpty {
                 Text(Self.shortTime(time))
                     .font(.system(size: 8))
@@ -650,10 +753,16 @@ struct HomeTabView: View {
         for key in MetricKey.allCases {
             let entry = types.obj(key.rawValue)
             if entry.isEmpty { continue }
-            let text = entry.str("value_text") ?? format(entry.num("value"))
-            let at = entry.str("latest_at")
+            var text = entry.wearableLatestText
+            var kind = entry.str("sleep_kind")
+            // 睡眠：有“昨晚整夜”就用整夜小时数，不能被最新一条午睡顶替。
+            if key == .sleep, let night = entry.num("sleep_night_hours"), night > 0 {
+                text = format(night)
+                kind = "night"
+            }
+            let at = entry.wearableLatestAt
             if let text, text != "--" {
-                result[key] = MetricValue(text: text, latestAt: at)
+                result[key] = MetricValue(text: text, latestAt: at, kind: kind)
             }
         }
         return result

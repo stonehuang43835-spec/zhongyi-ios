@@ -1,4 +1,4 @@
-﻿import AVFoundation
+import AVFoundation
 import Foundation
 import Speech
 import UIKit
@@ -202,6 +202,7 @@ final class WakeWordService: NSObject, ObservableObject {
             content.title = "小安在叫你"
             content.body = "点此打开灵动康养云继续说话"
             content.sound = .default
+            content.userInfo = ["dshPage": "realtimeVoice"]
             let request = UNNotificationRequest(identifier: "ld.wakeword.\(UUID().uuidString)",
                                                 content: content, trigger: nil)
             center.add(request)

@@ -181,10 +181,7 @@ struct DevicesView: View {
         var list: [(String, String, String)] = []
         for (key, title) in meta {
             guard let node = types[key] as? [String: Any] else { continue }
-            var value = node.str("value_text") ?? ""
-            if value.isEmpty, let number = node.num("value") {
-                value = number == number.rounded() ? String(Int(number)) : String(format: "%.1f", number)
-            }
+            var value = node.wearableLatestText ?? ""
             guard !value.isEmpty else { continue }
             list.append((title.0, value, title.1))
         }

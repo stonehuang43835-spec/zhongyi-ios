@@ -10,6 +10,16 @@ final class SessionStore: ObservableObject {
     @Published var familyId: String?
     @Published var displayName: String = ""
     @Published var language: String = "zh-CN"
+    /// 当前问询会话 id：持久化，冷启动/视图重建后仍能带上下文。
+    @Published var conversationId: String? {
+        didSet {
+            if let conversationId, !conversationId.isEmpty {
+                defaults.set(conversationId, forKey: Keys.conversationId)
+            } else {
+                defaults.removeObject(forKey: Keys.conversationId)
+            }
+        }
+    }
     /// 跨页跳转：指标详情等页面把问题交给问询页。
     @Published var pendingChatPrompt: String?
 
@@ -22,12 +32,14 @@ final class SessionStore: ObservableObject {
         static let memberId = "session.member_id"
         static let familyId = "session.family_id"
         static let language = "session.language"
+        static let conversationId = "session.conversation_id"
     }
 
     private init() {
         token = defaults.string(forKey: Keys.token)
         memberId = defaults.string(forKey: Keys.memberId)
         familyId = defaults.string(forKey: Keys.familyId)
+        conversationId = defaults.string(forKey: Keys.conversationId)
         language = defaults.string(forKey: Keys.language) ?? "zh-CN"
         if DemoMode.isEnabled {
             token = "demo"
@@ -83,8 +95,10 @@ final class SessionStore: ObservableObject {
         token = nil
         memberId = nil
         familyId = nil
+        conversationId = nil
         defaults.removeObject(forKey: Keys.token)
         defaults.removeObject(forKey: Keys.memberId)
         defaults.removeObject(forKey: Keys.familyId)
+        defaults.removeObject(forKey: Keys.conversationId)
     }
 }

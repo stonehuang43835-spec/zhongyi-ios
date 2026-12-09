@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 对照 Android `RecordsCenterActivity`：
 /// 档案完整度卡（百分比 + 进度条 + 缺失项）→ 按 doc_type 分栏（体检记录 / 检查报告 / 健康文档 / 时间线）
@@ -43,7 +43,21 @@ struct RecordsCenterView: View {
                         if loading && currentItems.isEmpty {
                             LoadingBar()
                         } else if currentItems.isEmpty {
-                            HeroCard { EmptyState(icon: emptyIcon, title: "暂无\(tab.rawValue)") }
+                            VStack(spacing: 10) {
+                                HeroCard { EmptyState(icon: emptyIcon, title: "暂无\(tab.rawValue)") }
+                                if tab != .timeline {
+                                    NavigationLink { FamilyRecordsView() } label: {
+                                        Text("上传报告/文档")
+                                            .font(.system(size: 14, weight: .semibold))
+                                            .foregroundStyle(Tokens.purpleDeep)
+                                            .frame(maxWidth: .infinity)
+                                            .frame(height: 46)
+                                            .background(Tokens.lavender)
+                                            .clipShape(Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
                         } else {
                             ForEach(Array(currentItems.enumerated()), id: \.offset) { _, item in
                                 itemCard(item)
@@ -178,6 +192,39 @@ struct RecordsCenterView: View {
     }
 
     private func itemCard(_ item: [String: Any]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            cardBody(item)
+            if tab != .timeline {
+                NavigationLink {
+                    detailView(item)
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: tab == .documents ? "doc.text.magnifyingglass" : "list.bullet.rectangle")
+                        Text(tab == .documents ? "查看文档详情" : "查看报告详情")
+                    }
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(Tokens.purpleDeep)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 40)
+                    .background(Tokens.lavender)
+                    .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func detailView(_ item: [String: Any]) -> some View {
+        if tab == .documents {
+            DocumentDetailView(document: item)
+        } else {
+            CheckupDetailView(checkup: item)
+        }
+    }
+
+    @ViewBuilder
+    private func cardBody(_ item: [String: Any]) -> some View {
         let title = item.str("title") ?? item.str("name") ?? item.str("institution") ?? item.str("event_type") ?? "记录"
         let subtitle = item.str("summary") ?? item.str("content") ?? item.str("description") ?? ""
         let date = item.str("date") ?? item.str("created_at") ?? item.str("occurred_at") ?? ""
@@ -185,7 +232,7 @@ struct RecordsCenterView: View {
         let items = item.listOfDicts("item_analyses")
         let hasNumeric = item.integer("item_count").map { $0 > 0 } ?? !items.isEmpty
         let cohort = item.str("cohort_summary")
-        return HeroCard {
+        HeroCard {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top) {
                     Text(title)

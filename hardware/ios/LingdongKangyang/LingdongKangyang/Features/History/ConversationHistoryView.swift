@@ -9,6 +9,8 @@ struct ConversationHistoryView: View {
     @State private var selected: [String: Any]?
     @State private var messages: [[String: Any]] = []
     @State private var loadingMessages = false
+    @State private var deleteTarget: [String: Any]?
+    @State private var showDeleteConfirm = false
 
     var body: some View {
         ZStack {
@@ -27,6 +29,15 @@ struct ConversationHistoryView: View {
                                 conversationRow(item)
                             }
                             .buttonStyle(.plain)
+                            .contextMenu {
+                                Button(role: .destructive) {
+                                    deleteTarget = item
+                                    showDeleteConfirm = true
+                                } label: {
+                                    Label(L10n.t("history.delete", session.language),
+                                          systemImage: "trash")
+                                }
+                            }
                         }
                     }
                     if let errorText { Banner(text: errorText) }
@@ -43,6 +54,16 @@ struct ConversationHistoryView: View {
             set: { if $0 == nil { selected = nil } }
         )) { box in
             messagesSheet(box.value)
+        }
+        .confirmationDialog(L10n.t("history.delete", session.language),
+                            isPresented: $showDeleteConfirm,
+                            presenting: deleteTarget) { item in
+            Button(L10n.t("common.delete", session.language), role: .destructive) {
+                Task { await delete(item) }
+            }
+            Button(L10n.t("common.cancel", session.language), role: .cancel) {}
+        } message: { _ in
+            Text(L10n.t("history.delete.note", session.language))
         }
     }
 
@@ -96,6 +117,16 @@ struct ConversationHistoryView: View {
             }
             .navigationTitle(conversation.str("title") ?? "会话")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("继续问询") {
+                        if let id = conversation.str("id") ?? conversation.str("conversation_id") {
+                            session.conversationId = id
+                        }
+                        selected = nil
+                    }
+                }
+            }
         }
     }
 
@@ -114,6 +145,31 @@ struct ConversationHistoryView: View {
                 if conversations.isEmpty { conversations = dict.listOfDicts("conversations") }
             } else if let list = payload as? [Any] {
                 conversations = list.compactMap { $0 as? [String: Any] }
+            }
+            errorText = nil
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func delete(_ conversation: [String: Any]) async {
+        guard let id = conversation.str("id") ?? conversation.str("conversation_id"),
+              !id.isEmpty else { return }
+        do {
+            // 后端成功时 Data 为 null，payload() 会误判“未返回数据”，这里只校验 HTTP 状态。
+            _ = try await APIClient.raw(
+                "/api/v1/conversations/delete",
+                method: "POST",
+                body: ["conversation_id": id],
+                token: session.token,
+                language: session.language
+            )
+            conversations.removeAll {
+                ($0.str("id") ?? $0.str("conversation_id")) == id
+            }
+            if session.conversationId == id {
+                session.conversationId = nil
             }
             errorText = nil
         } catch {
