@@ -433,7 +433,7 @@ final class VeepooWearableService: WearableService {
 
     private static func sleepHours(date: String, address: String) -> Double? {
         guard !address.isEmpty else { return nil }
-        let models = VPDataBaseOperation.veepooSDKGetAccurateSleepData(withDate: date, andTableID: address)
+        let models = VPDataBaseOperation.veepooSDKGetAccurateSleepData(withDate: date, andTableID: address) ?? []
         let minutes: Double = models.reduce(0) { partial, model in
             let value = Double(model.sleepDuration) ?? 0
             return partial + value
