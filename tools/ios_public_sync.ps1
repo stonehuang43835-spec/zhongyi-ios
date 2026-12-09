@@ -42,6 +42,7 @@ try {
             'tools/asc_signing.py',
             'tools/asc_finalize_build.py',
             'tools/asc_status.py',
+            'tools/asc_appstore.py',
             'tools/submit_app_store.py'
         )
         git checkout master -- @syncPaths 2>$null
