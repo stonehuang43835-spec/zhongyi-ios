@@ -84,6 +84,9 @@ def validate(version):
     print("add item:", code)
     if code == 201:
         return sub, []
+    if code is None:
+        print("NOT_READY: reviewSubmissionItems request failed (see HTTP error above)")
+        raise SystemExit("NOT_READY request failed")
     errs = (payload.get("errors") or [{}])[0].get("meta", {}).get("associatedErrors", {})
     blockers = []
     for path, items in errs.items():

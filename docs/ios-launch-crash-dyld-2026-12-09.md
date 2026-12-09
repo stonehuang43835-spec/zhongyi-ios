@@ -1,4 +1,4 @@
-# iOS 真机启动崩溃（dyld）定位与修复（2026-12-09）
+﻿# iOS 真机启动崩溃（dyld）定位与修复（2026-12-09）
 
 ## 现象
 
@@ -32,5 +32,5 @@ Veepoo/第三方 BLE 框架中有一部分是**动态框架**，但工程只用 
 
 ## 遗留
 
-- App Store 版本 1.0 目前仍关联崩溃的 build 15；需在用户确认 18 可用后，改为 1.0.1 版本 + build 18，或上传 1.0 的新构建并重新关联。
+- App Store 版本 1.0 已改关联修复后的 **build 19**（1.0，2026-12-09 上传，含全部框架修复）。提交校验唯一阻塞仍是 App 隐私问卷（`STATE_ERROR.APP_DATA_USAGES_REQUIRED`，Apple 无 API）。
 - 崩溃上报（如果用户点了「共享」）可在 App Store Connect → TestFlight → 崩溃 查看。
