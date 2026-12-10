@@ -1,4 +1,4 @@
-# iOS 签名 + 上传 TestFlight（手动签名，CI 内创建分发证书与 App Store 描述文件）
+﻿# iOS 签名 + 上传 TestFlight（手动签名，CI 内创建分发证书与 App Store 描述文件）
 #
 # 需要仓库 Secrets：
 #   APPSTORE_KEY_ID / APPSTORE_ISSUER_ID / APPSTORE_PRIVATE_KEY_B64 / APPLE_TEAM_ID
@@ -22,7 +22,7 @@ jobs:
       KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
       ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      BUNDLE_ID: com.lingdong.kangyang
+      BUNDLE_ID: com.lingdongyun.lively
     steps:
       - uses: actions/checkout@v4
 
