@@ -1,4 +1,4 @@
-# 切换到新企业开发者账号发布（2026-12-10）
+﻿# 切换到新企业开发者账号发布（2026-12-10）
 
 ## 新账号信息
 
@@ -59,3 +59,10 @@ PowerShell 一条命令复制到剪贴板（不打印密钥）：
 - 旧 API Key 文件已不在本机；不再使用旧团队密钥；
 - 撤销旧 API Key：Apple Developer → Users and Access → Integrations → App Store Connect API → Keys，删除 `4Y997WU92X`；
 - 旧 App 记录/TestFlight 链接可后续在 App Store Connect 删除；旧证书会随密钥/团队停用失效。
+## 进展（2026-12-10 14:40）
+
+- 新团队签名构建 **1.0 (22)** 已上传成功（bundle `com.lingdongyun.lively`）；
+- 已关联到新 App 的 App Store 版本 1.0；
+- TestFlight 外部测试组已创建并开启公开链接：**https://testflight.apple.com/join/n1VPFv8q**；
+- build 22 已提交 Beta 审核（`WAITING_FOR_REVIEW`）；
+- 提交校验唯一阻塞：**App 隐私问卷**（`STATE_ERROR.APP_DATA_USAGES_REQUIRED`），需新 App 网页发布。
