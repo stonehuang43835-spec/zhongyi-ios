@@ -1,4 +1,4 @@
-"""打印 App Store 提交就绪状态（在 CI 里用仓库内 ASC 密钥运行）。"""
+﻿"""打印 App Store 提交就绪状态（在 CI 里用仓库内 ASC 密钥运行）。"""
 import json
 import os
 import sys
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asc_signing as asc  # noqa: E402
 
-APP = os.environ.get("APP_ID", "6843284382")
+APP = os.environ.get("APP_ID", "6845349573")
 
 
 def call(method, path, body=None):

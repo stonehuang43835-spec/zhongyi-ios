@@ -1,4 +1,4 @@
-"""提交 iOS 1.0 到 App Store 审核（App 隐私发布后运行）。
+﻿"""提交 iOS 1.0 到 App Store 审核（App 隐私发布后运行）。
 
 用法：
   python tools/submit_app_store.py --check     # 只做提交校验，不提交
@@ -16,7 +16,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asc_signing as asc  # noqa: E402
 
-APP = os.environ.get("APP_ID", "6843284382")
+APP = os.environ.get("APP_ID", "6845349573")
 VERSION = os.environ.get("APP_VERSION", "1.0")
 
 

@@ -1,4 +1,4 @@
-"""上传 App Store 6.7 英寸截图（APP_IPHONE_67）。
+﻿"""上传 App Store 6.7 英寸截图（APP_IPHONE_67）。
 用法：python tools/asc_upload_appstore_screenshots.py <目录> <locale>
 目录下按文件名顺序取 png。
 """
@@ -12,7 +12,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asc_signing as asc  # noqa: E402
 
-APP = os.environ.get("APP_ID", "6843284382")
+APP = os.environ.get("APP_ID", "6845349573")
 VERSION = os.environ.get("VERSION", "1.0")
 LOCALE = os.environ.get("LOCALE", "zh-Hans")
 DISPLAY_TYPE = os.environ.get("DISPLAY_TYPE", "APP_IPHONE_67")

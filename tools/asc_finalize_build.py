@@ -1,4 +1,4 @@
-"""把刚上传的 iOS 构建加入 TestFlight 组、写 What to Test、提交 Beta 审核。
+﻿"""把刚上传的 iOS 构建加入 TestFlight 组、写 What to Test、提交 Beta 审核。
 
 环境变量：
   ASC_KEY_PATH / ASC_KEY_ID / ASC_ISSUER_ID    App Store Connect API 私钥
@@ -15,10 +15,28 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asc_signing as asc  # noqa: E402
 
-APP = os.environ.get("APP_ID", "6843284382")
+APP = os.environ.get("APP_ID", "6845349573")
 TARGET = os.environ["TARGET_BUILD"]
-INTERNAL = "46e7c80e-4400-4564-b8c4-a5dbe759a1d7"
-EXTERNAL = "ec9396af-c2bb-42a3-a301-7e1dadc7bb51"
+def resolve_groups():
+    _, resp = call("GET", f"/v1/betaGroups?filter[app]={APP}&limit=20")
+    internal = None
+    external = None
+    for group in resp.get("data") or []:
+        if group["attributes"].get("isInternalGroup"):
+            internal = group["id"]
+        else:
+            external = group["id"]
+    if not external:
+        code, created = call("POST", "/v1/betaGroups",
+                             {"data": {"type": "betaGroups", "attributes": {"name": "外部测试"},
+                                       "relationships": {"app": {"data": {"type": "apps", "id": APP}}}}})
+        external = (created.get("data") or {}).get("id")
+        if external:
+            call("PATCH", f"/v1/betaGroups/{external}",
+                 {"data": {"type": "betaGroups", "id": external,
+                           "attributes": {"publicLinkEnabled": True, "publicLinkLimitEnabled": False}}})
+    print(f"groups: internal={internal} external={external}")
+    return internal, external
 WHATS = (
     "修复真机启动崩溃（动态框架未嵌入）。请确认 App 能正常进入登录/首页，"
     "再逐页试用：首页、问询、档案、我的、设备。测试账号见 Test Information。"
@@ -52,7 +70,10 @@ def main():
     build = find_build()
     bid = build["id"]
 
-    for gid, name in ((INTERNAL, "internal"), (EXTERNAL, "external")):
+    internal, external = resolve_groups()
+    for gid, name in ((internal, "internal"), (external, "external")):
+        if not gid:
+            continue
         code, _ = call("POST", f"/v1/betaGroups/{gid}/relationships/builds",
                        {"data": [{"type": "builds", "id": bid}]})
         print(f"group {name}: {code}")
