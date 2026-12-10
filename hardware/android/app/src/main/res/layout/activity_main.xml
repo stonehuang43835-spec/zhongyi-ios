@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/care_bg" android:orientation="vertical">
+
+    <FrameLayout android:id="@+id/fragmentContainer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="112dp">
+
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="70dp" android:layout_gravity="bottom" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginBottom="14dp" app:cardBackgroundColor="#FDFCFF" app:cardCornerRadius="28dp" app:cardElevation="10dp" app:strokeColor="@color/care_border" app:strokeWidth="1dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="6dp" android:paddingEnd="6dp">
+
+                <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+
+                    <ImageView android:id="@+id/iconHome" android:layout_width="23dp" android:layout_height="23dp" android:contentDescription="@string/ui_ff93ad0e4ec6" android:src="@drawable/ic_home" app:tint="@color/care_purple"/>
+
+                    <TextView android:id="@+id/labelHome" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/nav_home" android:textColor="@color/care_purple" android:textSize="9sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/navChat" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+
+                    <ImageView android:id="@+id/iconChat" android:layout_width="23dp" android:layout_height="23dp" android:contentDescription="@string/ui_bb3976ed2d78" android:src="@drawable/ic_chat" app:tint="@color/care_muted"/>
+
+                    <TextView android:id="@+id/labelChat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/nav_chat" android:textColor="@color/care_muted" android:textSize="9sp"/>
+                </LinearLayout>
+
+                <Space android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+
+                <LinearLayout android:id="@+id/navCare" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+
+                    <ImageView android:id="@+id/iconCare" android:layout_width="23dp" android:layout_height="23dp" android:contentDescription="@string/ui_3ca928cd4078" android:src="@drawable/ic_folder_heart" app:tint="@color/care_muted"/>
+
+                    <TextView android:id="@+id/labelCare" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/nav_care" android:textColor="@color/care_muted" android:textSize="9sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/navProfile" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+
+                    <ImageView android:id="@+id/iconProfile" android:layout_width="23dp" android:layout_height="23dp" android:contentDescription="@string/ui_a82c993d7388" android:src="@drawable/ic_user" app:tint="@color/care_muted"/>
+
+                    <TextView android:id="@+id/labelProfile" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/nav_profile" android:textColor="@color/care_muted" android:textSize="9sp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fabVoice" android:layout_width="60dp" android:layout_height="60dp" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="42dp" android:contentDescription="@string/ui_8d650b3bfbd7" android:src="@drawable/ic_mic" app:backgroundTint="@color/care_purple" app:elevation="10dp" app:fabSize="normal" app:tint="@color/care_white"/>
+    </FrameLayout>
+</LinearLayout>

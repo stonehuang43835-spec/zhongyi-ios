@@ -88,6 +88,8 @@ import {
   HealthDocument,
   HealthOverview,
   HealthOverviewAi,
+  CareModeState,
+  CareModeOption,
   HealthDimension,
   HealthAbnormalItem,
   WearablesSummary,
@@ -1003,7 +1005,10 @@ struct Index {
   @State chatMoreOpen: boolean = false;
   @State chatAttachOpen: boolean = false;
   @State chatActionIndex: number = -1;
-  @State hpCareTab: string = 'archive';
+  @State hpCareTab: string = 'checkup';
+  @State meQuery: string = '';
+  @State meRecent: string[] = [];
+  private meSearchEntries: Array<Array<string>> = [['会员充值','membership'],['推荐有礼','referral'],['健康档案','archive'],['记录中心','records'],['我的慢病策略','disease'],['复检计划','followup'],['每日问候语','morning'],['定义唤醒词','wake'],['语音机器人','voiceRobot'],['设备与数据','devices'],['智能穿戴','ring'],['老人外出定位','elderLocation'],['安全边界与能力说明','safety'],['知情同意','consent'],['语言','language'],['长辈模式','elderMode'],['关于','about'],['全部服务','serviceHub'],['退出登录','logout']];
   @State speechListening: boolean = false;
   // 长辈模式（简化首页/1.4x 字号/≥56dp 大按钮/高对比）
   @StorageLink('elderlyMode') elderlyMode: boolean = false;
@@ -1277,6 +1282,8 @@ struct Index {
   @State healthOverviewLoading: boolean = false;
   @State healthOverviewError: string = '';
   @State healthAi: HealthOverviewAi = {};
+  @State careMode: CareModeState = {};
+  @State careModeBusy: boolean = false;
   @State healthAiLoading: boolean = false;
   @State healthAiError: string = '';
   @State showBrief: boolean = false;
@@ -1306,6 +1313,9 @@ struct Index {
   @State extraMetricUnit: string = '';
   @State extraMetricRows: MetricPointRow[] = [];
   @State extraMetricStats: string = '';
+  @State extraMetricLatest: string = '';
+  @State extraMetricLatestAt: string = '';
+  @State extraMetricAdvice: string = '';
   @State extraMetricLoading: boolean = false;
   @State metricDetailBackPage: string = 'home';
   // 戒指数据上报 / 实测血压体温 / 异常通知 / 后台监测（1.2.0）
@@ -1327,7 +1337,13 @@ struct Index {
   @State chartDays: number = 7;
   @State chartRows: ChartDayRow[] = [];
   @State chartStats: string = '';
+  @State chartDelta: string = '';
+  @State chartDaily: number[] = [];
+  @State chartSys: number[] = [];
+  @State chartDia: number[] = [];
   @State chartLoading: boolean = false;
+  private chartCtx: CanvasRenderingContext2D =
+    new CanvasRenderingContext2D(new RenderingContextSettings(true));
   @State bpCalib: BpCalibrationData | null = null;
   @State calibRefSys: string = '';
   @State calibRefDia: string = '';
@@ -1424,6 +1440,7 @@ struct Index {
     this.restoreElderLocationTracking();
     this.restoreElderMode();
     this.restoreSession();
+    this.restoreConversationId();
     this.loadWeather();
     if (this.weatherTimer >= 0) clearInterval(this.weatherTimer);
     this.weatherTimer = setInterval(() => {
@@ -1570,7 +1587,12 @@ struct Index {
     this.loadWakePhrases();
     this.startSyncPolling();
     this.setupRingAutoSync();
+    const savedMac = AppStorage.get<string>('ring_last_mac');
+    if (this.ringCurrentMac.length === 0 && savedMac !== undefined && savedMac.length > 0) {
+      this.ringCurrentMac = savedMac;
+    }
     RingAutoSync.scheduleOnForeground(this.context(), this.memberId);
+    RingAutoSync.startPeriodic(this.context(), this.memberId);
     if (!this.loading && this.memberId.length > 0) {
       // 回到前台/重新进入页面时刷新计划并重建系统提醒；失败保留旧计划
       this.loadTodayReminders();
@@ -1593,6 +1615,7 @@ struct Index {
   }
 
   aboutToDisappear(): void {
+    RingAutoSync.stopPeriodic();
     if (this.weatherTimer >= 0) {
       clearInterval(this.weatherTimer);
       this.weatherTimer = -1;
@@ -5124,6 +5147,7 @@ struct Index {
         (this.chatTongueAnalysis.analysis ?? '').length > 0 ? this.chatTongueAnalysis : null,
         this.enableThinking);
       this.conversationId = data.conversation_id ?? this.conversationId;
+      if (this.conversationId.length > 0) await this.saveConversationId(this.conversationId);
       const reply = data.reply ?? '暂时没有返回内容';
       this.chatMessages = this.chatMessages.map((message: ChatMessage, index: number) => {
         if (index === aiIndex) {
@@ -5203,6 +5227,21 @@ struct Index {
       (item.title ?? '').toLowerCase().includes(keyword));
   }
 
+  private chatMonthOf(item: ConversationItem): string {
+    const raw = `${item.created_at ?? item.updated_at ?? ''}`;
+    if (raw.length >= 7) {
+      const month = Number(raw.substring(5, 7));
+      if (!Number.isNaN(month)) return `${raw.substring(0, 4)}年${month}月`;
+    }
+    return '更早';
+  }
+
+  private chatMonthChanged(index: number): boolean {
+    const list = this.visibleChatSessions();
+    if (index <= 0) return true;
+    return this.chatMonthOf(list[index]) !== this.chatMonthOf(list[index - 1]);
+  }
+
   private sessionId(item: ConversationItem): string {
     return `${item.conversation_id ?? item.id ?? ''}`;
   }
@@ -5229,6 +5268,7 @@ struct Index {
       });
       this.chatMessages = converted;
       this.conversationId = id;
+    await this.saveConversationId(id);
     } catch (e) {
       this.error = this.tpl($r('app.string.tpl_err_079'), [`${e}`]);
     } finally {
@@ -5243,6 +5283,46 @@ struct Index {
     this.attachmentName = '';
     this.input = '';
     this.showChatSessions = false;
+    this.saveConversationId('');
+  }
+
+  /** 冷启动/视图重建后恢复当前问询会话，避免追问被后端当成新会话。 */
+  private async restoreConversationId(): Promise<void> {
+    try {
+      const store = await preferences.getPreferences(this.context(), 'chat_session');
+      const saved = await store.get('conversation_id', '') as string;
+      if (saved.length > 0 && this.conversationId.length === 0) {
+        this.conversationId = saved;
+      }
+    } catch (e) {
+      console.warn(`[Chat] restore conversation failed: ${e}`);
+    }
+  }
+
+  private async saveConversationId(id: string): Promise<void> {
+    try {
+      const store = await preferences.getPreferences(this.context(), 'chat_session');
+      await store.put('conversation_id', id);
+      await store.flush();
+    } catch (e) {
+      console.warn(`[Chat] save conversation failed: ${e}`);
+    }
+  }
+
+  private confirmRemoveChatSession(item: ConversationItem): void {
+    AlertDialog.show({
+      title: this.textOf($r('app.string.h2_chat_delete_title')),
+      message: this.textOf($r('app.string.h2_chat_delete_message')),
+      primaryButton: {
+        value: this.textOf($r('app.string.h2_common_cancel')),
+        action: () => {}
+      },
+      secondaryButton: {
+        value: this.textOf($r('app.string.h2_common_delete')),
+        fontColor: '#D95F1A',
+        action: () => { this.removeChatSession(item); }
+      }
+    });
   }
 
   private async removeChatSession(item: ConversationItem): Promise<void> {
@@ -5448,13 +5528,39 @@ struct Index {
   private typeValue(type: string): number {
     const item = this.summaryType(type);
     if (item === undefined) return 0;
-    return item.value ?? item.latest ?? 0;
+    return item.latest ?? item.value ?? 0;
   }
 
   private typeTime(type: string): string {
     const item = this.summaryType(type);
     if (item === undefined) return '';
     return this.formatMetricTime(item.latest_at ?? '');
+  }
+
+  private typeValueText(type: string): string {
+    const item = this.summaryType(type);
+    if (item === undefined) return '';
+    return item.latest_text ?? item.value_text ?? '';
+  }
+
+  /** summary 睡眠口径：昨晚整夜小时数；没有整夜返回 0。 */
+  private typeSleepNight(type: string): number {
+    const item = this.summaryType(type);
+    if (item === undefined) return 0;
+    return item.sleep_night_hours ?? 0;
+  }
+
+  /** summary 睡眠口径：今日午睡小时数；没有午睡返回 0。 */
+  private typeSleepNap(type: string): number {
+    const item = this.summaryType(type);
+    if (item === undefined) return 0;
+    return item.sleep_nap_hours ?? 0;
+  }
+
+  private typeSleepKind(type: string): string {
+    const item = this.summaryType(type);
+    if (item === undefined) return '';
+    return item.sleep_kind ?? '';
   }
 
   private bpText(): string {
@@ -5623,16 +5729,34 @@ struct Index {
     cells.push(this.latestValueCell('temperature', '体温', 1, '℃'));
     cells.push(this.latestValueCell('stress', '压力', 0, '分'));
 
-    // 睡眠：summary「昨夜」优先；缺失回退最近一条（value_text 含深睡/浅睡结构）。
-    const sleepHours = this.typeValue('sleep');
+    // 睡眠：优先 summary「昨晚整夜」；有午睡但无整夜时明确标「今日午睡」，不能被午睡顶替整夜。
+    const sleepNight = this.typeSleepNight('sleep');
+    const sleepNap = this.typeSleepNap('sleep');
+    const sleepKind = this.typeSleepKind('sleep');
+    const sleepValueText = this.typeValueText('sleep');
+    const sleepStage = sleepValueText.includes('快速眼动') || sleepValueText.includes('深睡')
+      ? sleepValueText : '';
+    let sleepHours = this.typeValue('sleep');
+    let sleepExtra = sleepStage;
+    if (sleepNight > 0) {
+      sleepHours = sleepNight;
+      sleepExtra = this.textOf($r('app.string.h2_sleep_night')) +
+        (sleepStage.length > 0 ? ` · ${sleepStage}` : '');
+    } else if (sleepKind === 'nap' && sleepNap > 0) {
+      sleepHours = sleepNap;
+      sleepExtra = this.textOf($r('app.string.h2_sleep_nap')) +
+        (sleepStage.length > 0 ? ` · ${sleepStage}` : '');
+    } else if (sleepKind === 'none' || sleepHours <= 0) {
+      sleepExtra = this.textOf($r('app.string.h2_sleep_none'));
+    }
     const sleepRecent = this.recentOf('sleep');
     if (sleepHours > 0) {
-      cells.push(this.metricCell('sleep', '睡眠', sleepHours, 1, 'h', this.typeTime('sleep'), ''));
+      cells.push(this.metricCell('sleep', '睡眠', sleepHours, 1, 'h', this.typeTime('sleep'), sleepExtra));
     } else if (sleepRecent !== undefined) {
       cells.push(this.metricCell('sleep', '睡眠', sleepRecent.value ?? 0, 1, 'h',
         this.recentLabel(sleepRecent), sleepRecent.value_text ?? ''));
     } else {
-      cells.push(this.metricCell('sleep', '睡眠', 0, 1, 'h', '', ''));
+      cells.push(this.metricCell('sleep', '睡眠', 0, 1, 'h', '', sleepExtra));
     }
 
     // 累计指标：本地日明细 → summary total → 最近一条记录。
@@ -5877,7 +6001,20 @@ struct Index {
   private setupRingAutoSync(): void {
     RingAutoSync.handler = (): void => { this.onRingAutoSyncCompleted(); };
     const hooks: RingAutoSyncHooks = {
-      hasBinding: (): boolean => RingSdk.currentMac().length > 0,
+      hasBinding: (): boolean => this.ringCurrentMac.length > 0 || RingSdk.currentMac().length > 0,
+      isConnected: (): boolean => RingSdk.isConnected(),
+      reconnect: async (): Promise<boolean> => {
+        const mac = this.ringCurrentMac.length > 0 ? this.ringCurrentMac : RingSdk.currentMac();
+        if (mac.length === 0) return false;
+        const ok = await RingSdk.reconnect(mac);
+        if (ok) {
+          this.ringConnected = true;
+          this.ringCurrentMac = RingSdk.currentMac();
+          this.ringCurrentName = RingSdk.currentName();
+          AppStorage.setOrCreate('ring_last_mac', this.ringCurrentMac);
+        }
+        return ok;
+      },
       connectAndSync: async (): Promise<boolean> => {
         await this.syncRingData(false);
         return this.ringConnected;
@@ -5965,6 +6102,7 @@ struct Index {
       this.healthOverviewError = '未登录或未选择成员，无法生成健康状态';
       return;
     }
+    void this.loadCareMode();
     console.info(`[HealthOverview] trigger member=${this.memberId} force=${forceRefresh}`);
     // 缓存读取失败不能中断概览渲染（否则整页会一直停在“正在生成概览…”）
     try {
@@ -6030,6 +6168,29 @@ struct Index {
     if (this.pendingOpenBrief) {
       this.pendingOpenBrief = false;
       this.showBrief = true;
+    }
+  }
+
+  /** 康养陪伴方式：加载后端自动定位结果。 */
+  private async loadCareMode(): Promise<void> {
+    if (this.memberId.length === 0) return;
+    try {
+      this.careMode = await this.api.careMode(this.memberId, this.language);
+    } catch (e) {
+      console.info(`[CareMode] load_error=${`${e}`}`);
+    }
+  }
+
+  private async saveCareMode(mode: string): Promise<void> {
+    if (this.careModeBusy || mode.length === 0 || this.memberId.length === 0) return;
+    this.careModeBusy = true;
+    try {
+      this.careMode = await this.api.updateCareMode(this.memberId, mode, this.language);
+      promptAction.showToast({ message: this.textOf($r('app.string.hmsg_f60c1c741c30')) });
+    } catch (e) {
+      console.info(`[CareMode] save_error=${`${e}`}`);
+    } finally {
+      this.careModeBusy = false;
     }
   }
 
@@ -6210,9 +6371,15 @@ struct Index {
     this.extraMetricUnit = unit;
     this.extraMetricRows = [];
     this.extraMetricStats = '';
+    this.extraMetricLatest = '';
+    this.extraMetricLatestAt = '';
+    this.extraMetricAdvice = '';
     this.extraMetricLoading = true;
     this.chartRows = [];
     this.chartStats = '';
+    if (!this.dossier.member && this.memberId.length > 0) {
+      try { this.dossier = await this.api.dossier(this.memberId); } catch (e) { /* 档案失败不阻塞详情 */ }
+    }
     this.loadMetricChart(type, this.chartDays);
     if (type === 'blood_pressure') {
       this.loadBpCalibration();
@@ -6229,30 +6396,64 @@ struct Index {
       let count = 0;
       let max = 0;
       let min = 0;
+      let latestRaw = '';
+      let latestValue = 0;
+      let latestText = '';
       for (let i = items.length - 1; i >= 0; i--) {
         const item = items[i];
         if ((item.metric_type ?? '') !== type) continue;
         const value = item.value ?? 0;
-        if (value <= 0) continue;
-        if (count === 0) {
-          max = value;
-          min = value;
-        } else {
-          if (value > max) max = value;
-          if (value < min) min = value;
+        const text = item.value_text ?? '';
+        // 血压只有 value_text/systolic，没有 value；不能按 0 过滤，否则详情永远空。
+        if (value <= 0 && text.length === 0) continue;
+        const raw = item.start_at ?? item.measured_at ?? '';
+        if (raw >= latestRaw) {
+          latestRaw = raw;
+          latestValue = value;
+          latestText = text;
         }
-        total += value;
+        const numeric = value > 0 ? value : (item.systolic ?? 0);
+        if (count === 0) {
+          max = numeric;
+          min = numeric;
+        } else {
+          if (numeric > max) max = numeric;
+          if (numeric < min && numeric > 0) min = numeric;
+        }
+        total += numeric;
         count += 1;
         if (rows.length < 60) {
-          const raw = item.measured_at ?? item.start_at ?? '';
           const row: MetricPointRow = {
             time: this.formatMetricTime(raw),
-            value: `${this.fixed(value, type === 'distance' ? 2 : 0)} ${unit}`
+            value: text.length > 0 ? text : `${this.fixed(numeric, type === 'distance' ? 2 : 0)} ${unit}`
           };
           rows.push(row);
         }
       }
       this.extraMetricRows = rows;
+      this.extraMetricLatestAt = this.formatMetricTime(latestRaw);
+      if (latestValue > 0 || latestText.length > 0) {
+        this.extraMetricLatest = latestText.length > 0 ? latestText :
+          `${this.fixed(latestValue, type === 'distance' ? 2 : type === 'temperature' ? 1 : 0)} ${unit}`;
+        this.extraMetricAdvice = this.metricAdvice(type, latestValue, latestText);
+      } else {
+        this.extraMetricLatest = this.textOf($r('app.string.h2_chart_empty'));
+        this.extraMetricAdvice = this.textOf($r('app.string.hp_metric_advice_empty'));
+      }
+      if (type === 'sleep') {
+        const night = this.typeSleepNight('sleep');
+        const nap = this.typeSleepNap('sleep');
+        const stage = latestText;
+        if (night > 0) {
+          this.extraMetricLatest = `${this.fixed(night, 1)} h`;
+          this.extraMetricAdvice = this.textOf($r('app.string.h2_sleep_night_advice')) +
+            (stage.length > 0 ? ` 结构：${stage}` : '');
+        } else if (nap > 0) {
+          this.extraMetricLatest = `${this.fixed(nap, 1)} h`;
+          this.extraMetricAdvice = this.textOf($r('app.string.h2_sleep_nap_advice')) +
+            (stage.length > 0 ? ` 结构：${stage}` : '');
+        }
+      }
       if (count === 0) {
         this.extraMetricStats = this.textOf($r('app.string.h2_chart_empty'));
       } else {
@@ -6267,8 +6468,139 @@ struct Index {
     }
   }
 
-  // ===================== 心电图测量（Veepoo ecgService） =====================
+  /** 指标详情的一句话分级/建议（与 Android 阈值对齐，完整多维分析后续补）。 */
+  private metricAdvice(type: string, value: number, text: string): string {
+    if (type === 'blood_pressure') {
+      const parts = text.split('/');
+      const sys = parts.length === 2 ? Number(parts[0]) : value;
+      const dia = parts.length === 2 ? Number(parts[1]) : 0;
+      if (sys >= 180 || dia >= 110) return '重度高血压范围，建议尽快就医。';
+      if (sys >= 160 || dia >= 100) return '中度高血压范围，建议心内科评估。';
+      if (sys >= 140 || dia >= 90) return '高血压范围，建议复测并就医评估。';
+      if (sys >= 120 || dia >= 80) return '正常高值，继续监测。';
+      if (sys < 90 || dia < 60) return '偏低，注意体位性头晕。';
+      return '正常范围，继续保持。';
+    }
+    switch (type) {
+      case 'heart_rate':
+        if (value < 50) return '静息心率偏慢；若无症状可复测，伴头晕/乏力建议就医。';
+        if (value > 100) return '静息心率偏快；先静息复测，持续偏快建议评估。';
+        return '静息心率在常见范围（60–100 bpm）。';
+      case 'spo2':
+        if (value < 90) return '血氧偏低，建议立即复测并就医。';
+        if (value < 95) return '血氧偏低，先复测；持续低于 95% 建议就医。';
+        return '血氧在常见范围（≥95%）。';
+      case 'temperature':
+        if (value >= 37.3) return '体温偏高，先复测；持续偏高或伴症状建议就医。';
+        if (value > 0 && value < 36.0) return '体温偏低，注意保暖复测。';
+        return '体温在常见范围（36.0–37.2 ℃）。';
+      case 'sleep':
+        if (value > 0 && value < 6) return '睡眠偏短；今晚尽量提前入睡，连续偏短建议评估。';
+        if (value > 9) return '睡眠偏长；关注白天困倦、打鼾等情况。';
+        return '睡眠时长在常见范围（成人 7–9 小时）。';
+      case 'steps':
+        if (value < 3000) return '步数偏少，今天再安排 20–30 分钟轻中等活动。';
+        return '步数已达到日常活动量，继续保持。';
+      case 'stress':
+        if (value >= 80) return '压力偏高，先做 5 分钟腹式呼吸，持续偏高注意休息。';
+        if (value >= 60) return '压力偏高，安排短暂休息和放松。';
+        return '压力水平不高，保持规律作息。';
+      case 'hrv':
+        if (value > 0 && value < 20) return 'HRV 偏低，可能与疲劳/压力有关，结合睡眠一起看。';
+        return 'HRV 仅作趋势参考，单次值不用于诊断。';
+      case 'active_energy':
+        return '活动消耗不含基础代谢；重点看个人周/月趋势。';
+      case 'distance':
+        return '距离由步数和步幅估算，未佩戴时段不计入。';
+      default:
+        return '数据已同步；异常或持续不适请就医。';
+    }
+  }
 
+  /** 档案标签（与 Android HealthContext/iOS HealthProfileContext 同口径）。 */
+  private metricProfileTags(): string[] {
+    const member = this.dossier.member ?? {};
+    const profile = this.dossier.profile ?? {};
+    const basic = profile.basic_info ?? {};
+    const tags: string[] = [];
+    const age = member.age ?? 0;
+    if (age > 0) tags.push(`${age} 岁`);
+    const height = Number(basic.height_cm ?? 0);
+    const weight = Number(basic.weight_kg ?? 0);
+    let bmi = 0;
+    if (height > 0 && weight > 0) {
+      bmi = weight / Math.pow(height / 100, 2);
+      tags.push(`BMI ${bmi.toFixed(1)}${bmi >= 28 ? ' 肥胖' : bmi >= 24 ? ' 超重' : ''}`);
+    }
+    const conditions = (profile.past_history ?? []).map((item: ProfileItem) => item.name ?? '')
+      .filter((name: string) => name.length > 0);
+    const constitution = profile.constitution ?? '';
+    const all = conditions.join(' ') + ' ' + constitution;
+    if (all.includes('高血压')) tags.push('高血压');
+    if (all.includes('糖尿病')) tags.push('糖尿病');
+    if (all.includes('冠心病') || all.includes('心律失常') || all.includes('心衰')) tags.push('心脏疾病');
+    if (all.includes('甲减') || all.includes('甲状腺功能减退')) tags.push('甲状腺功能减退');
+    if (all.includes('高血脂') || all.includes('血脂')) tags.push('高血脂');
+    if (all.includes('胃炎') || all.includes('胃溃疡') || all.includes('胃肠')) tags.push('胃肠敏感');
+    if (all.includes('乙肝') || all.includes('肝功能')) tags.push('肝脏相关');
+    if (all.includes('失眠') || all.includes('睡眠差') || all.includes('多梦') || all.includes('易醒')) tags.push('睡眠不佳');
+    if (constitution.includes('脾虚') || constitution.includes('湿')) tags.push('脾虚湿困');
+    if (constitution.includes('肝郁')) tags.push('肝郁');
+    if (constitution.includes('阳虚') || constitution.includes('寒')) tags.push('阳虚/畏寒');
+    if ((profile.medications ?? []).length > 0) tags.push(`长期用药 ${(profile.medications ?? []).length} 种`);
+    if ((profile.allergies ?? []).length > 0) tags.push(`过敏 ${(profile.allergies ?? []).length} 项`);
+    return tags;
+  }
+
+  /** 按指标追加档案提示；没有命中返回空。 */
+  private metricProfileAdvice(type: string): string[] {
+    const profile = this.dossier.profile ?? {};
+    const conditions = (profile.past_history ?? []).map((item: ProfileItem) => item.name ?? '')
+      .join(' ');
+    const all = conditions + ' ' + (profile.constitution ?? '');
+    const meds = (profile.medications ?? []).map((item: ProfileItem) => item.name ?? '').join(' ');
+    const basic = profile.basic_info ?? {};
+    const height = Number(basic.height_cm ?? 0);
+    const weight = Number(basic.weight_kg ?? 0);
+    const bmi = height > 0 && weight > 0 ? weight / Math.pow(height / 100, 2) : 0;
+    const lines: string[] = [];
+    if (all.includes('高血压')) {
+      lines.push(type === 'blood_pressure'
+        ? '有高血压史：家庭血压目标通常 <135/85 mmHg，建议固定时间复测并记录。'
+        : '有高血压史：血压与心率/睡眠一起看，持续异常建议复诊。');
+    }
+    if (all.includes('糖尿病')) {
+      if (type === 'steps' || type === 'active_energy') {
+        lines.push('有糖尿病史：餐后轻中等活动有助血糖管理，避免空腹剧烈运动。');
+      } else if (type === 'blood_pressure') {
+        lines.push('有糖尿病史：血压管理目标通常更严格，按医生设定目标复测。');
+      }
+    }
+    if (all.includes('冠心病') || all.includes('心律失常') || all.includes('心衰')) {
+      if (type === 'heart_rate') lines.push('有心脏疾病史：静息心率持续偏快/偏慢或伴胸闷心悸，建议心内科评估。');
+      if (type === 'hrv') lines.push('有心脏疾病史：HRV 只作趋势参考，不能替代心电图/动态心电监测。');
+    }
+    if (all.includes('甲减') || all.includes('甲状腺功能减退')) {
+      if (type === 'heart_rate') lines.push('有甲减史：静息心率偏慢可能与甲状腺功能相关，结合复查结果看。');
+      if (type === 'temperature') lines.push('有甲减史：怕冷/体温偏低可与甲状腺功能相关，持续明显建议复查。');
+    }
+    if (meds.includes('洛尔') && type === 'heart_rate') {
+      lines.push('正在使用 β 受体阻滞剂：静息心率可能被药物压低，解读以医生目标为准。');
+    }
+    if (bmi >= 24) {
+      if (type === 'steps' || type === 'active_energy') lines.push('BMI 偏高：从每天多走 1000–2000 步开始，循序渐进。');
+      if (type === 'blood_pressure') lines.push('BMI 偏高：减重、限盐和规律运动有助血压管理。');
+    }
+    if ((all.includes('失眠') || all.includes('睡眠差')) && type === 'sleep') {
+      lines.push('档案有睡眠不佳：固定起床时间、睡前减少屏幕/咖啡因，连续两周仍差建议评估。');
+    }
+    if ((all.includes('脾虚') || all.includes('湿')) && (type === 'steps' || type === 'active_energy')) {
+      lines.push('体质偏脾虚湿：运动以微汗、次日不疲劳为度，避免突然大强度。');
+    }
+    return lines;
+  }
+
+  // ===================== 心电图测量（Veepoo ecgService） =====================
   private async openEcg(): Promise<void> {
     this.page = 'ecg';
     this.ringConnected = RingSdk.isConnected();
@@ -6975,6 +7307,8 @@ struct Index {
     this.chartLoading = true;
     this.chartRows = [];
     this.chartStats = '';
+    this.chartDelta = '';
+    this.chartDaily = [];
     if (this.memberId.length === 0) {
       this.chartLoading = false;
       return;
@@ -6984,6 +7318,10 @@ struct Index {
       const labels: string[] = [];
       const sums: number[] = [];
       const counts: number[] = [];
+      const bpSysSums: number[] = [];
+      const bpSysCounts: number[] = [];
+      const bpDiaSums: number[] = [];
+      const bpDiaCounts: number[] = [];
       for (const item of items) {
         if ((item.metric_type ?? '') !== type) continue;
         let value = item.value ?? 0;
@@ -7006,9 +7344,27 @@ struct Index {
           labels.push(label);
           sums.push(value);
           counts.push(1);
+          bpSysSums.push(0);
+          bpSysCounts.push(0);
+          bpDiaSums.push(0);
+          bpDiaCounts.push(0);
         } else {
           sums[index] += value;
           counts[index] += 1;
+        }
+        if (type === 'blood_pressure') {
+          const parts = (item.value_text ?? '').trim().split('/');
+          const sys = item.systolic ?? Number(parts[0] ?? 0);
+          const dia = item.diastolic ?? Number(parts[1] ?? 0);
+          if (sys > 0 && dia > 0) {
+            const pos = labels.indexOf(label);
+            if (pos >= 0) {
+              bpSysSums[pos] += sys;
+              bpSysCounts[pos] += 1;
+              bpDiaSums[pos] += dia;
+              bpDiaCounts[pos] += 1;
+            }
+          }
         }
       }
       // 周/月趋势兜底：原始点不足 2 个时改用后端日聚合，保证有数据的日期能画出来。
@@ -7034,7 +7390,7 @@ struct Index {
         }
       }
       const cumulative = type === 'steps' || type === 'active_energy' ||
-        type === 'distance' || type === 'sleep';
+        type === 'distance';
       const daily: number[] = [];
       for (let i = 0; i < labels.length; i++) {
         daily.push(cumulative ? sums[i] : sums[i] / counts[i]);
@@ -7062,6 +7418,18 @@ struct Index {
         rows.push({ label: labels[i], valueText: this.fixed(daily[i], decimals), percent: percent });
       }
       this.chartRows = rows;
+      this.chartDaily = daily;
+      this.chartSys = labels.map((_: string, i: number) =>
+        bpSysCounts[i] > 0 ? bpSysSums[i] / bpSysCounts[i] : 0);
+      this.chartDia = labels.map((_: string, i: number) =>
+        bpDiaCounts[i] > 0 ? bpDiaSums[i] / bpDiaCounts[i] : 0);
+      this.drawMetricChart();
+      this.chartDelta = '';
+      if (daily.length >= 2) {
+        const diff = daily[daily.length - 1] - daily[daily.length - 2];
+        this.chartDelta = Math.abs(diff) < 0.05 ? this.textOf($r('app.string.h2_flat')) :
+          `${diff > 0 ? '+' : ''}${this.fixed(diff, decimals)}`;
+      }
       if (rows.length === 0) {
         this.chartStats = this.textOf($r('app.string.h2_chart_empty'));
       } else {
@@ -7077,6 +7445,64 @@ struct Index {
       this.chartStats = `${e}`;
     } finally {
       this.chartLoading = false;
+    }
+  }
+
+  /** 详情折线图（对齐 Android MetricChartView / iOS MetricLineChart）；血压双线。 */
+  private drawMetricChart(): void {
+    const ctx = this.chartCtx;
+    const width = ctx.width;
+    const height = ctx.height;
+    if (width <= 0 || height <= 0) return;
+    ctx.clearRect(0, 0, width, height);
+    const isBp = this.extraMetricType === 'blood_pressure' &&
+      this.chartSys.length > 0 && this.chartDia.length > 0;
+    const primary = isBp ? this.chartSys : this.chartDaily;
+    const secondary = isBp ? this.chartDia : [];
+    if (primary.length === 0) return;
+    const all = primary.concat(secondary);
+    let min = all[0];
+    let max = all[0];
+    for (const value of all) {
+      if (value < min) min = value;
+      if (value > max) max = value;
+    }
+    const span = Math.max(max - min, 0.0001);
+    ctx.strokeStyle = '#E9E7F5';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 3; i++) {
+      const y = height * i / 3;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+    }
+    this.strokeMetricSeries(ctx, primary, COLOR_PURPLE, min, span, width, height);
+    if (secondary.length > 0) {
+      this.strokeMetricSeries(ctx, secondary, '#2E6B57', min, span, width, height);
+    }
+  }
+
+  private strokeMetricSeries(ctx: CanvasRenderingContext2D, values: number[], color: string,
+    min: number, span: number, width: number, height: number): void {
+    if (values.length === 0) return;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < values.length; i++) {
+      const x = values.length <= 1 ? width / 2 : width * i / (values.length - 1);
+      const y = height - ((values[i] - min) / span) * (height * 0.8) - height * 0.1;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = color;
+    for (let i = 0; i < values.length; i++) {
+      const x = values.length <= 1 ? width / 2 : width * i / (values.length - 1);
+      const y = height - ((values[i] - min) / span) * (height * 0.8) - height * 0.1;
+      ctx.beginPath();
+      ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 
@@ -7221,6 +7647,8 @@ struct Index {
         this.page = 'morningSettings';
       } else if (target === 'familyAlerts') {
         this.openFamilyAlerts();
+      } else if (target === 'elderLocation') {
+        this.openElderLocation();
       } else if (target === 'realtimeVoice') {
         // 后台唤醒：拉起 Ability 后直接进入实时语音，不再只切换空页面。
         this.startRealtimeVoice();
@@ -7229,7 +7657,8 @@ struct Index {
       } else if (target === 'monitor') {
         this.page = 'monitor';
       } else {
-        this.page = target;
+        // 未知通知目标：回预警列表，禁止进入空白页
+        this.openFamilyAlerts();
       }
     }
   }
@@ -7887,7 +8316,13 @@ struct Index {
           this.textOf($r('app.string.fa_notify_title'));
         const detail = (alert.body ?? '').length > 0 ? (alert.body ?? '') : title;
         const body = this.tpl($r('app.string.fa_alert_body'), [name, detail]);
-        await Notify.publishFamilyAlert(title, body, alert.id ?? `${name}-${i}`);
+        const type = (alert.alert_type ?? '').toLowerCase();
+        let page = 'familyAlerts';
+        if (type === 'first_check') page = 'dailyCare';
+        else if (type === 'location' || type === 'geofence') page = 'elderLocation';
+        else if (type === 'report') page = 'archive';
+        else if (type === 'wearable' || type === 'health' || type === 'anomaly') page = 'healthStatus';
+        await Notify.publishFamilyAlert(title, body, alert.id ?? `${name}-${i}`, page);
       }
     } catch (e) {
       // 通知失败不影响预警列表
@@ -8928,7 +9363,19 @@ struct Index {
     const body = bodyText.length > 0 ? bodyText : (item.title ?? '');
     await Notify.publishReminder(title, body, item.id ?? '', item.checkin ?? '', sleepLike,
       this.textOf($r('app.string.h6_done')), this.textOf($r('app.string.h6_snooze')),
-      this.textOf($r('app.string.h6_sleep_toggle')), this.textOf($r('app.string.h6_ignore')));
+      this.textOf($r('app.string.h6_sleep_toggle')), this.textOf($r('app.string.h6_ignore')),
+      this.reminderPage(item.kind ?? '', item.title ?? ''));
+  }
+
+  /** 通知与内容页对应：血压/心率/睡眠/血氧 → 健康状态；饮食/用药/自定义 → 今日方案。 */
+  private reminderPage(kind: string, title: string): string {
+    const key = `${kind} ${title}`.toLowerCase();
+    if (key.includes('bp') || key.includes('blood') || key.includes('血压')
+      || key.includes('heart') || key.includes('心率') || key.includes('sleep') || key.includes('睡眠')
+      || key.includes('spo2') || key.includes('血氧') || key.includes('step') || key.includes('步数')) {
+      return 'healthStatus';
+    }
+    return 'dailyCare';
   }
 
   private async fireReminderById(reminderId: string): Promise<void> {
@@ -9750,11 +10197,60 @@ struct Index {
   }
 
   @Builder
+  private homeSosBar(): void {
+    Row({ space: 10 }) {
+      Image($r('app.media.hp_heart_sos')).width(18).height(18)
+      Column() {
+        Text($r('app.string.care_sos')).fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_HERMES)
+        Text($r('app.string.care_sos_hint')).fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
+      }.alignItems(HorizontalAlign.Start).layoutWeight(1)
+      Text('›').fontSize(18).fontColor(COLOR_HERMES)
+    }
+    .width('100%').padding(14).backgroundColor('#FFF4EC').borderRadius(18)
+    .border({ width: 1, color: '#F7C9A9' }).margin({ top: 12 })
+    .onClick(() => { this.confirmSos(); })
+  }
+
+  @Builder
+  private homeQuickRow(): void {
+    Row({ space: 8 }) {
+      this.homeQuickItem($r('app.media.hp_folder_purple'), '检查报告', 'checkups', '')
+      this.homeQuickItem($r('app.media.hp_family_purple'), '家人', 'familyRecords', '')
+      this.homeQuickItem($r('app.media.hp_watch_purple'), '设备', 'ring', this.hpWearableStatus())
+      this.homeQuickItem($r('app.media.hp_bell_ink'), '今日提醒', 'dailyCare', '')
+    }
+    .width('100%').margin({ top: 12 })
+  }
+
+  @Builder
+  private homeQuickItem(icon: Resource, label: string, target: string, status: string): void {
+    Column({ space: 6 }) {
+      Stack() {
+        Image(icon).width(18).height(18)
+      }
+      .width(38).height(38).borderRadius(19).backgroundColor(COLOR_LAVENDER)
+      Text(label).fontSize(10).fontColor(COLOR_INK)
+      if (status.length > 0) {
+        Text(status).fontSize(8).fontColor(COLOR_MUTED).maxLines(1)
+      }
+    }
+    .layoutWeight(1).height(76).justifyContent(FlexAlign.Center)
+    .backgroundColor(COLOR_CARD).borderRadius(18)
+    .border({ width: 1, color: COLOR_BORDER })
+    .onClick(() => {
+      if (target === 'familyRecords') this.openFamilyRecords();
+      else this.page = target;
+    })
+  }
+
+  @Builder
   private homeView(): void {
     Scroll() {
       Column({ space: 0 }) {
         this.topBar()
+        this.homeSosBar()
         this.weatherCard()
+        this.homeQuickRow()
         this.myCareCard()
         this.homeHealthCard()
         this.dailyReportCard()
@@ -9953,9 +10449,14 @@ struct Index {
             Text($r('app.string.hui_659beec76707')).fontSize(10).fontColor(COLOR_SUB)
           } else if (this.visibleChatSessions().length > 0) {
             List({ space: 4 }) {
-              ForEach(this.visibleChatSessions(), (session: ConversationItem) => {
+              ForEach(this.visibleChatSessions(), (session: ConversationItem, index: number) => {
                 ListItem() {
-                  Row({ space: 6 }) {
+                  Column({ space: 4 }) {
+                    if (this.chatMonthChanged(index)) {
+                      Text(this.chatMonthOf(session)).fontSize(9).fontColor(COLOR_SUB)
+                        .fontWeight(FontWeight.Medium).width('100%').padding({ top: 4 })
+                    }
+                    Row({ space: 6 }) {
                     Column({ space: 2 }) {
                       Text(session.title ?? this.textOf($r('app.string.hp_chat_default_title')))
                         .fontSize(11).fontColor(COLOR_INK)
@@ -9966,8 +10467,9 @@ struct Index {
                     Text($r('app.string.hui_65fc81e16119')).fontSize(9).fontColor(COLOR_PURPLE)
                       .onClick(() => { this.openChatSession(session); this.showChatSessions = false; })
                     Text($r('app.string.hui_3755f56f2f83')).fontSize(9).fontColor('#D95F1A')
-                      .onClick(() => { this.removeChatSession(session); })
-                  }.padding(8).width('100%').backgroundColor('#F7F5FF').borderRadius(10)
+                      .onClick(() => { this.confirmRemoveChatSession(session); })
+                    }.padding(8).width('100%').backgroundColor('#F7F5FF').borderRadius(10)
+                  }.width('100%')
                 }
               }, (session: ConversationItem, index: number) => `${this.sessionId(session)}-${index}`)
             }.height(160).width('100%').scrollBar(BarState.Off)
@@ -10259,6 +10761,42 @@ struct Index {
   }
 
   @Builder
+  private careModeCard(): void {
+    if ((this.careMode.care_mode_label ?? '').length > 0) {
+      Column() {
+      Text($r('app.string.hp_care_title')).fontSize(14).fontWeight(FontWeight.Medium)
+        .fontColor(COLOR_INK)
+      Text(this.careMode.care_mode_label ?? '').fontSize(10).fontColor(COLOR_SUB)
+        .margin({ top: 5 })
+      ForEach(this.careMode.options ?? [], (option: CareModeOption) => {
+        Text(((this.careMode.mode ?? 'auto') === 'auto' ? 'auto' : (this.careMode.care_mode ?? '')) === option.mode
+          ? `✓ ${option.label}` : option.label)
+          .fontSize(11)
+          .fontColor(((this.careMode.mode ?? 'auto') === 'auto' ? 'auto'
+            : (this.careMode.care_mode ?? '')) === option.mode ? '#B65A1C' : COLOR_SUB)
+          .width('100%')
+          .padding({ left: 12, right: 12, top: 9, bottom: 9 })
+          .margin({ top: 6 })
+          .borderRadius(14)
+          .backgroundColor(((this.careMode.mode ?? 'auto') === 'auto' ? 'auto'
+            : (this.careMode.care_mode ?? '')) === option.mode ? '#FFF1E8' : COLOR_CARD)
+          .border({ width: 1, color: '#E6E3F4' })
+          .opacity(this.careModeBusy ? 0.6 : 1)
+          .onClick(() => { void this.saveCareMode(option.mode); })
+      }, (option: CareModeOption) => option.mode)
+      if ((this.careMode.focus ?? []).length > 0) {
+        Text(this.careMode.focus?.[0] ?? '').fontSize(9).fontColor(COLOR_MUTED)
+          .lineHeight(14).margin({ top: 7 })
+      }
+    }
+    .alignItems(HorizontalAlign.Start).width('100%')
+    .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+    .border({ width: 1, color: COLOR_BORDER })
+    .margin({ top: 14 })
+    }
+  }
+
+  @Builder
   private recordsView(): void {
     Scroll() {
       Column() {
@@ -10382,10 +10920,10 @@ struct Index {
         .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
         .border({ width: 1, color: COLOR_BORDER })
         .margin({ top: 14 })
+        this.careModeCard()
         // ===== Tab chips：档案 / 体检 / 家人 / 设备 =====
         Scroll() {
           Row({ space: 8 }) {
-            this.hpCareTabChip($r('app.string.hp_care_tab_archive'), 'archive')
             this.hpCareTabChip($r('app.string.hp_care_tab_checkup'), 'checkup')
             this.hpCareTabChip($r('app.string.hp_care_tab_family'), 'family')
             this.hpCareTabChip($r('app.string.hp_care_tab_device'), 'device')
@@ -10396,11 +10934,11 @@ struct Index {
         // ===== 三个指标小卡（血压/睡眠/步数） =====
         Row({ space: 8 }) {
           this.hpCareMiniMetric($r('app.media.hp_heart_sos'), this.hpCareMetricValue('blood_pressure'),
-            $r('app.string.hp_care_bp'), COLOR_RED)
+            $r('app.string.hp_care_bp'), COLOR_RED, 'blood_pressure')
           this.hpCareMiniMetric($r('app.media.hp_moon_purple'), this.hpCareMetricValue('sleep'),
-            $r('app.string.hp_care_sleep'), COLOR_PURPLE)
+            $r('app.string.hp_care_sleep'), COLOR_PURPLE, 'sleep')
           this.hpCareMiniMetric($r('app.media.hp_watch_green'), this.hpCareMetricValue('steps'),
-            $r('app.string.hp_care_steps'), COLOR_GREEN)
+            $r('app.string.hp_care_steps'), COLOR_GREEN, 'steps')
         }
         .width('100%').margin({ top: 16 })
         Text(this.hpUpdatedLabel()).fontSize(9).fontColor(COLOR_MUTED)
@@ -10514,6 +11052,7 @@ struct Index {
           .backgroundColor(COLOR_CARD).borderRadius(24)
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 14 })
+          .onClick(() => { this.page = 'ring'; })
         }
         // ===== 更多档案功能（保留原全部入口，功能不减） =====
         Text($r('app.string.hp_care_more')).fontSize(9).fontWeight(FontWeight.Medium)
@@ -10560,6 +11099,7 @@ struct Index {
     }
     .width('100%').height('100%')
     .backgroundColor(COLOR_BG).scrollBar(BarState.Off).edgeEffect(EdgeEffect.None)
+    .onAppear(() => { void this.loadCareMode(); })
   }
 
   private hpCareMetricValue(type: string): string {
@@ -10588,7 +11128,8 @@ struct Index {
   }
 
   @Builder
-  private hpCareMiniMetric(icon: Resource, value: string, label: ResourceStr, tint: string): void {
+  private hpCareMiniMetric(icon: Resource, value: string, label: Resource, tint: string,
+    type: string): void {
     Column() {
       Image(icon).width(19).height(19)
       Text(value).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
@@ -10598,6 +11139,10 @@ struct Index {
     .layoutWeight(1).padding({ top: 15, bottom: 15 }).justifyContent(FlexAlign.Center)
     .backgroundColor(COLOR_CARD).borderRadius(22)
     .border({ width: 1, color: COLOR_BORDER })
+    .onClick(() => {
+      const unit = type === 'sleep' ? 'h' : type === 'steps' ? '步' : 'mmHg';
+      this.openMetricDetail(type, this.textOf(label), unit);
+    })
   }
 
   @Builder
@@ -13014,7 +13559,7 @@ struct Index {
       Column({ space: 12 }) {
         Row() {
           Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
-            .onClick(() => { this.page = 'services'; })
+            .onClick(() => { this.page = 'me'; })
           Text($r('app.string.care_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').height(48).alignItems(VerticalAlign.Center)
@@ -13664,6 +14209,7 @@ struct Index {
     this.ringConnected = RingSdk.isConnected();
     this.ringCurrentMac = RingSdk.currentMac();
     this.ringCurrentName = RingSdk.currentName();
+    AppStorage.setOrCreate('ring_last_mac', this.ringCurrentMac);
     this.ringStatus = this.ringBattery >= 0
       ? getContext(this).resourceManager.getStringSync($r('app.string.ring_connected').id) + ' · ' + this.ringBattery + '%'
       : getContext(this).resourceManager.getStringSync($r('app.string.ring_connected').id);
@@ -14357,7 +14903,7 @@ struct Index {
           this.elderBigButton($r('app.media.hp_bell_ink'), $r('app.string.h6_reminders'), 'reminder')
         }.width('100%').margin({ top: 12 })
         Row({ space: 12 }) {
-          this.elderBigButton($r('app.media.hp_heart_sos'), $r('app.string.hp_health_data'), 'healthStatus')
+          this.elderBigButton($r('app.media.hp_heart_sos'), $r('app.string.care_sos'), 'sos')
           this.elderBigButton($r('app.media.hp_nav_me_on'), $r('app.string.nav_me'), 'me')
         }.width('100%').margin({ top: 12 })
         // 大字健康摘要
@@ -14397,6 +14943,7 @@ struct Index {
       if (target === 'records') this.page = 'records';
       else if (target === 'reminder') this.page = 'dailyCare';
       else if (target === 'healthStatus') this.page = 'healthStatus';
+      else if (target === 'sos') this.confirmSos();
       else this.page = 'me';
     })
   }
@@ -16621,6 +17168,185 @@ struct Index {
   }
 
   @Builder
+  private meSectionTitle(title: string): void {
+    Text(title).fontSize(9).fontWeight(FontWeight.Medium)
+      .letterSpacing(1.08).fontColor(COLOR_MUTED).margin({ top: 18, bottom: 6 })
+  }
+
+  @Builder
+  private meRow(icon: Resource, title: string, subtitle: string, target: string, trailing: string = ''): void {
+    Row() {
+      Image(icon).width(18).height(18)
+      Column() {
+        Text(title).fontSize(12).fontColor(COLOR_INK)
+        if (subtitle.length > 0) {
+          Text(subtitle).fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
+            .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+        }
+      }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
+      if (trailing.length > 0) {
+        Text(trailing).fontSize(9).fontColor(COLOR_MUTED).margin({ right: 6 }).maxLines(1)
+      }
+      Image($r('app.media.hp_chevron_muted')).width(14).height(14)
+    }
+    .width('100%').height(52).alignItems(VerticalAlign.Center)
+    .onClick(() => { this.handleMeTarget(target); })
+  }
+
+  private handleMeTarget(target: string): void {
+    const title = this.meTitleForTarget(target);
+    if (title.length > 0) {
+      const next: string[] = [title];
+      for (let i = 0; i < this.meRecent.length && next.length < 5; i++) {
+        if (this.meRecent[i] !== title) next.push(this.meRecent[i]);
+      }
+      this.meRecent = next;
+    }
+    switch (target) {
+      case 'meSearch': this.page = 'meSearch'; break;
+      case 'membership': this.page = 'membership'; break;
+      case 'archive': this.openHealthArchive(); break;
+      case 'disease': this.openDiseaseStrategy(); break;
+      case 'followup': this.openFollowUpPlan(); break;
+      case 'records': this.page = 'records'; break;
+      case 'morning': this.page = 'morningSettings'; break;
+      case 'wake': this.loadWakePhrases(); this.page = 'wakePhrase'; break;
+      case 'voiceRobot': this.openVoiceRobot(); break;
+      case 'devices': this.loadDevices(); this.page = 'devices'; break;
+      case 'ring': this.openDevices(); break;
+      case 'referral': this.openReferral(); break;
+      case 'safety': this.showSafetyBoundary(); break;
+      case 'consent': this.page = 'consentPrivacy'; this.consentRefreshStatus(); break;
+      case 'elderLocation': this.openElderLocation(); break;
+      case 'language': this.page = 'settings'; break;
+      case 'elderMode':
+        this.setElderMode(!this.elderlyMode);
+        promptAction.showToast({ message: this.elderlyMode ? '已开启长辈模式' : '已关闭长辈模式' });
+        break;
+      case 'about': this.page = 'about'; break;
+      case 'logout': this.logout(); break;
+      case 'serviceHub': this.page = 'serviceHub'; break;
+      default: break;
+    }
+  }
+
+  private filteredMeSearchEntries(): Array<Array<string>> {
+    const key = this.meQuery.trim().toLowerCase();
+    if (key.length === 0) return this.meSearchEntries;
+    return this.meSearchEntries.filter((item: string[]) =>
+      this.meEntryTitle(item[1]).toLowerCase().indexOf(key) >= 0
+        || item[0].toLowerCase().indexOf(key) >= 0);
+  }
+
+  private meTitleForTarget(target: string): string {
+    for (let i = 0; i < this.meSearchEntries.length; i++) {
+      if (this.meSearchEntries[i][1] === target) return this.meEntryTitle(target);
+    }
+    return '';
+  }
+
+  private meTargetForTitle(title: string): string {
+    for (let i = 0; i < this.meSearchEntries.length; i++) {
+      if (this.meSearchEntries[i][0] === title || this.meEntryTitle(this.meSearchEntries[i][1]) === title) {
+        return this.meSearchEntries[i][1];
+      }
+    }
+    return '';
+  }
+
+  private meEntryTitle(target: string): string {
+    switch (target) {
+      case 'membership': return this.textOf($r('app.string.hp_membership'));
+      case 'referral': return this.textOf($r('app.string.hp_referral_title'));
+      case 'archive': return this.textOf($r('app.string.hp_archive_entry'));
+      case 'records': return this.textOf($r('app.string.ia_records_center'));
+      case 'disease': return this.textOf($r('app.string.ia_entry_disease'));
+      case 'followup': return this.textOf($r('app.string.ia_entry_followup'));
+      case 'morning': return this.textOf($r('app.string.hp_morning_entry'));
+      case 'wake': return this.textOf($r('app.string.ia_wake_word'));
+      case 'voiceRobot': return this.textOf($r('app.string.ia_voice_robot'));
+      case 'devices': return this.textOf($r('app.string.ia_devices'));
+      case 'ring': return this.textOf($r('app.string.hp_wearable_title'));
+      case 'elderLocation': return this.textOf($r('app.string.ia_elder_location'));
+      case 'safety': return this.textOf($r('app.string.ia_safety_boundary'));
+      case 'consent': return this.textOf($r('app.string.hp_consent'));
+      case 'language': return this.textOf($r('app.string.hp_language'));
+      case 'elderMode': return this.textOf($r('app.string.ia_elder_mode'));
+      case 'about': return this.textOf($r('app.string.hp_about'));
+      case 'services': return this.textOf($r('app.string.hp_services'));
+      case 'logout': return this.textOf($r('app.string.hp_logout'));
+      default: return target;
+    }
+  }
+
+  @Builder
+  private meSearchView(): void {
+    Scroll() {
+      Column({ space: 10 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'me'; })
+          Text($r('app.string.ia_search')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Blank()
+        }.width('100%').height(48).alignItems(VerticalAlign.Center)
+        TextInput({ placeholder: $r('app.string.ia_search_hint'), text: this.meQuery })
+          .width('100%').height(44).fontSize(14)
+          .backgroundColor(COLOR_CARD).borderRadius(22)
+          .border({ width: 1, color: COLOR_BORDER })
+          .onChange((value: string) => { this.meQuery = value; })
+        if (this.meQuery.trim().length === 0 && this.meRecent.length > 0) {
+          Column() {
+            Text($r('app.string.ia_recent')).fontSize(11).fontColor(COLOR_MUTED)
+              .width('100%').padding({ left: 16, top: 10, bottom: 4 })
+            ForEach(this.meRecent, (title: string, index: number) => {
+              Row() {
+                Text(title).fontSize(13).fontColor(COLOR_INK).layoutWeight(1)
+                Image($r('app.media.hp_chevron_muted')).width(14).height(14)
+              }
+              .width('100%').height(46).padding({ left: 16, right: 16 })
+              .onClick(() => {
+                const target = this.meTargetForTitle(title);
+                if (target.length > 0) { this.page = 'me'; this.handleMeTarget(target); }
+              })
+              if (index < this.meRecent.length - 1) {
+                Divider().color(COLOR_BORDER).margin({ left: 16, right: 16 })
+              }
+            }, (title: string) => title)
+          }
+          .width('100%').backgroundColor(COLOR_CARD).borderRadius(24)
+          .border({ width: 1, color: COLOR_BORDER })
+        }
+        if (this.filteredMeSearchEntries().length === 0) {
+          Text($r('app.string.ia_no_result')).fontSize(12).fontColor(COLOR_MUTED)
+            .width('100%').textAlign(TextAlign.Center).margin({ top: 20 })
+        } else {
+          Column() {
+            ForEach(this.filteredMeSearchEntries(), (item: string[], index: number) => {
+              Row() {
+                Text(this.meEntryTitle(item[1])).fontSize(13).fontColor(COLOR_INK)
+                  .layoutWeight(1)
+                Image($r('app.media.hp_chevron_muted')).width(14).height(14)
+              }
+              .width('100%').height(48).alignItems(VerticalAlign.Center)
+              .onClick(() => { this.page = 'me'; this.handleMeTarget(item[1]); })
+              if (index < this.filteredMeSearchEntries().length - 1) {
+                Divider().color(COLOR_BORDER)
+              }
+            }, (item: string[]) => item[1])
+          }
+          .width('100%').padding({ left: 16, right: 16 })
+          .backgroundColor(COLOR_CARD).borderRadius(24)
+          .border({ width: 1, color: COLOR_BORDER })
+        }
+      }
+      .width('100%')
+      .padding({ left: 20, right: 20, top: 22, bottom: 24 })
+      .alignItems(HorizontalAlign.Start)
+    }
+    .width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  @Builder
   private meView(): void {
     Scroll() {
       Column() {
@@ -16628,6 +17354,16 @@ struct Index {
           .letterSpacing(1.44).fontColor(COLOR_PURPLE)
         Text($r('app.string.hp_me_title')).fontSize(24).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 4 })
+        Row({ space: 8 }) {
+          Image($r('app.media.hp_sparkle_purple')).width(16).height(16)
+          Text($r('app.string.ia_search')).fontSize(12).fontColor(COLOR_SUB)
+            .layoutWeight(1)
+          Text($r('app.string.ia_search_sub')).fontSize(9).fontColor(COLOR_MUTED)
+        }
+        .width('100%').height(40).padding({ left: 14, right: 14 }).margin({ top: 12 })
+        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .border({ width: 1, color: COLOR_BORDER })
+        .onClick(() => { this.page = 'meSearch'; })
         // ===== 账号 hero 卡 =====
         Stack({ alignContent: Alignment.TopStart }) {
           Column()
@@ -16681,278 +17417,88 @@ struct Index {
         .border({ width: 1, color: COLOR_BORDER })
         .margin({ top: 14 })
         .onClick(() => { this.openFamilyRecords(); })
-        // ===== 康养服务 =====
-        Text($r('app.string.hp_section_services')).fontSize(9).fontWeight(FontWeight.Medium)
-          .letterSpacing(1.08).fontColor(COLOR_MUTED).margin({ top: 20 })
+        this.meSectionTitle(this.textOf($r('app.string.ia_group_account')))
         Column() {
-          // 会员充值
-          Row() {
-            Image($r('app.media.hp_heart_purple')).width(18).height(18)
-            Column() {
-              Text($r('app.string.hp_membership')).fontSize(12).fontColor(COLOR_INK)
-              Text(this.hasAnyQuotaFeature() ? this.membershipSummaryLine()
-                : this.textOf($r('app.string.hp_membership_sub')))
-                .fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
-                .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-            }
-            .alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.page = 'membership'; })
+          this.meRow($r('app.media.hp_heart_purple'), this.textOf($r('app.string.hp_membership')),
+            this.hasAnyQuotaFeature() ? this.membershipSummaryLine() : this.textOf($r('app.string.hp_membership_sub')),
+            'membership')
           Divider().color(COLOR_BORDER)
-          // 历史健康档案
-          Row() {
-            Image($r('app.media.hp_folder_purple')).width(18).height(18)
-            Text(this.textOf($r('app.string.arc_entry'))).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.openHealthArchive(); })
-          Divider().color(COLOR_BORDER)
-          // 我的慢病策略
-          Row() {
-            Image($r('app.media.hp_heart_purple')).width(18).height(18)
-            Text('我的慢病策略').fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.openDiseaseStrategy(); })
-          Divider().color(COLOR_BORDER)
-          // 复检计划
-          Row() {
-            Image($r('app.media.hp_folder_purple')).width(18).height(18)
-            Text('复检计划').fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.openFollowUpPlan(); })
-          Divider().color(COLOR_BORDER)
-          // 我的健康档案
-          Row() {
-            Image($r('app.media.hp_folder_green')).width(18).height(18)
-            Text($r('app.string.hp_archive_entry')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.page = 'records'; })
-          Divider().color(COLOR_BORDER)
-          // 每日问候语
-          Row() {
-            Image($r('app.media.hp_sparkle_purple')).width(18).height(18)
-            Text($r('app.string.hp_morning_entry')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text(this.morningVoiceEnabled ? $r('app.string.hp_morning_voice_on')
-              : $r('app.string.hp_morning_voice_off'))
-              .fontSize(9).fontColor(COLOR_MUTED).margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.page = 'morningSettings'; })
-          Divider().color(COLOR_BORDER)
-          // 定义唤醒词
-          Row() {
-            Image($r('app.media.hp_sparkle_purple')).width(18).height(18)
-            Column() {
-              Text('定义唤醒词').fontSize(12).fontColor(COLOR_INK)
-              Text('自定义唤醒词和结束语').fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
-            }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.loadWakePhrases(); this.page = 'wakePhrase'; })
-          Divider().color(COLOR_BORDER)
-          // 推荐有礼
-          Row() {
-            Image($r('app.media.hp_sparkle_orange')).width(18).height(18)
-            Text($r('app.string.hp_referral_title')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text($r('app.string.hp_referral_sub')).fontSize(9).fontColor(COLOR_ORANGE)
-              .margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.openReferral(); })
-          Divider().color(COLOR_BORDER)
-          // 安全边界与能力说明
-          Row() {
-            Image($r('app.media.hp_shield_purple')).width(18).height(18)
-            Text('安全边界与能力说明').fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.showSafetyBoundary(); })
-          Divider().color(COLOR_BORDER)
-          // 知情同意与安全
-          Row() {
-            Image($r('app.media.hp_shield_purple')).width(18).height(18)
-            Text($r('app.string.hp_consent')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.page = 'consentPrivacy'; this.consentRefreshStatus(); })
-          Divider().color(COLOR_BORDER)
-          // 设备与数据
-          Row() {
-            Image($r('app.media.hp_watch_purple')).width(18).height(18)
-            Text('设备与数据').fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text(this.devices.length > 0 ? `${this.devices.length} 台` : '查看').fontSize(9)
-              .fontColor(COLOR_MUTED).margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.loadDevices(); this.page = 'devices'; })
-          Divider().color(COLOR_BORDER)
-          // 智能穿戴设备（统一入口，不再保留重复的“设备与数据同步”）
-          Row() {
-            Image($r('app.media.hp_watch_purple')).width(18).height(18)
-            Text($r('app.string.hp_wearable_title')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text(this.hpWearableStatus()).fontSize(9).fontColor(this.hpWearableStatusColor())
-              .margin({ right: 6 }).maxLines(1)
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.openDevices(); })
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.hp_referral_title')),
+            this.textOf($r('app.string.hp_referral_sub')), 'referral')
         }
         .width('100%').padding({ left: 16, right: 16 })
         .backgroundColor(COLOR_CARD).borderRadius(24)
         .border({ width: 1, color: COLOR_BORDER })
-        .margin({ top: 8 })
-        // ===== 全部服务 =====
-        Row() {
-          Image($r('app.media.hp_sparkle_purple')).width(18).height(18)
-          Text($r('app.string.hp_services')).fontSize(12).fontWeight(FontWeight.Medium)
-            .fontColor(COLOR_PURPLE_DEEP).layoutWeight(1).margin({ left: 12 })
-          Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-        }
-        .width('100%').height(52).padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_LAVENDER).borderRadius(22)
-        .margin({ top: 10 })
-        .onClick(() => { this.page = 'serviceHub'; })
-        // ===== 其他 =====
-        Text($r('app.string.hp_section_other')).fontSize(9).fontWeight(FontWeight.Medium)
-          .letterSpacing(1.08).fontColor(COLOR_MUTED).margin({ top: 20 })
+
+        this.meSectionTitle(this.textOf($r('app.string.ia_group_health')))
         Column() {
-          // 老人外出定位
-          Row() {
-            Image($r('app.media.hp_shield_purple')).width(18).height(18)
-            Column() {
-              Text('老人外出定位').fontSize(12).fontColor(COLOR_INK)
-              Text('年龄门槛可设 · 记录间隔可设 · 通知家人').fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
-            }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.openElderLocation(); })
+          this.meRow($r('app.media.hp_folder_purple'), this.textOf($r('app.string.arc_entry')),
+            '概览 / 趋势 / 记录', 'archive')
           Divider().color(COLOR_BORDER)
-          // 语音机器人
-          Row() {
-            Image($r('app.media.hp_sparkle_purple')).width(18).height(18)
-            Column() {
-              Text('语音机器人').fontSize(12).fontColor(COLOR_INK)
-              Text('云端音色、试听与离线语音包').fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
-            }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
-            Text(this.voiceRobot.voice_name ?? '').fontSize(9).fontColor(COLOR_MUTED).margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.openVoiceRobot(); })
+          this.meRow($r('app.media.hp_folder_green'), this.textOf($r('app.string.ia_records_center')),
+            '报告 / 文档 / 时间线', 'records')
           Divider().color(COLOR_BORDER)
-          // 安全边界与能力说明
-          Row() {
-            Image($r('app.media.hp_shield_purple')).width(18).height(18)
-            Text('安全边界与能力说明').fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.showSafetyBoundary(); })
+          this.meRow($r('app.media.hp_heart_purple'), '我的慢病策略',
+            '指标 / 复查 / 红旗', 'disease')
           Divider().color(COLOR_BORDER)
-          // 每日问候语
-          Row() {
-            Image($r('app.media.hp_sparkle_purple')).width(18).height(18)
-            Text($r('app.string.hp_morning_entry')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text(this.morningVoiceEnabled ? $r('app.string.hp_morning_voice_on')
-              : $r('app.string.hp_morning_voice_off'))
-              .fontSize(9).fontColor(COLOR_MUTED).margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.page = 'morningSettings'; })
+          this.meRow($r('app.media.hp_bell_ink'), '复检计划',
+            '复查建议与时间', 'followup')
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+        this.meSectionTitle(this.textOf($r('app.string.ia_group_voice')))
+        Column() {
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.hp_morning_entry')),
+            '', 'morning', this.morningVoiceEnabled ? this.textOf($r('app.string.hp_morning_voice_on'))
+              : this.textOf($r('app.string.hp_morning_voice_off')))
           Divider().color(COLOR_BORDER)
-          // 定义唤醒词
-          Row() {
-            Image($r('app.media.hp_sparkle_purple')).width(18).height(18)
-            Column() {
-              Text('定义唤醒词').fontSize(12).fontColor(COLOR_INK)
-              Text('自定义唤醒词和结束语').fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
-            }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.loadWakePhrases(); this.page = 'wakePhrase'; })
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_wake_word')),
+            '自定义唤醒词和结束语', 'wake')
           Divider().color(COLOR_BORDER)
-          // 推荐有礼
-          Row() {
-            Image($r('app.media.hp_sparkle_orange')).width(18).height(18)
-            Text($r('app.string.hp_referral_title')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text($r('app.string.hp_referral_sub')).fontSize(9).fontColor(COLOR_ORANGE)
-              .margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.openReferral(); })
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_voice_robot')),
+            '音色 / 试听 / 离线包', 'voiceRobot', this.voiceRobot.voice_name ?? '')
           Divider().color(COLOR_BORDER)
-          // 语言
-          Row() {
-            Image($r('app.media.hp_settings_purple')).width(18).height(18)
-            Text($r('app.string.hp_language')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text(this.languageLabels[Math.max(0, this.languageCodes.indexOf(this.language))])
-              .fontSize(9).fontColor(COLOR_MUTED).margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.page = 'settings'; })
+          this.meRow($r('app.media.hp_watch_purple'), this.textOf($r('app.string.ia_devices')),
+            '配对 / 能力 / 同步', 'devices', this.devices.length > 0 ? `${this.devices.length} 台` : '查看')
           Divider().color(COLOR_BORDER)
-          // 长辈模式
-          Row() {
-            Image($r('app.media.hp_sparkle_purple')).width(18).height(18)
-            Text('长辈模式').fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text(this.elderlyMode ? '已开启' : '关闭').fontSize(9).fontColor(COLOR_MUTED)
-              .margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => {
-            this.setElderMode(!this.elderlyMode);
-            promptAction.showToast({ message: this.elderlyMode ? '已开启长辈模式' : '已关闭长辈模式' });
-          })
+          this.meRow($r('app.media.hp_watch_purple'), this.textOf($r('app.string.hp_wearable_title')),
+            '连接 / 电量 / 同步', 'ring', this.hpWearableStatus())
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+        this.meSectionTitle(this.textOf($r('app.string.ia_group_family')))
+        Column() {
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.ia_elder_location')),
+            '设置 / 记录 / 提醒', 'elderLocation')
           Divider().color(COLOR_BORDER)
-          // 关于
-          Row() {
-            Image($r('app.media.hp_sparkle_orange')).width(18).height(18)
-            Text($r('app.string.hp_about')).fontSize(12).fontColor(COLOR_INK)
-              .layoutWeight(1).margin({ left: 12 })
-            Text(`v${this.appVersionName}`).fontSize(9).fontColor(COLOR_MUTED)
-              .margin({ right: 6 })
-            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
-          }
-          .width('100%').height(52).alignItems(VerticalAlign.Center)
-          .onClick(() => { this.page = 'about'; })
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.ia_safety_boundary')),
+            '能力边界', 'safety')
           Divider().color(COLOR_BORDER)
-          // 退出账号
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.hp_consent')),
+            '健康咨询授权', 'consent')
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+        this.meSectionTitle(this.textOf($r('app.string.ia_group_settings')))
+        Column() {
+          this.meRow($r('app.media.hp_settings_purple'), this.textOf($r('app.string.hp_language')),
+            '', 'language', this.languageLabels[Math.max(0, this.languageCodes.indexOf(this.language))])
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_elder_mode')),
+            '', 'elderMode', this.elderlyMode ? '已开启' : '关闭')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.hp_about')),
+            '', 'about', `v${this.appVersionName}`)
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.hp_services')),
+            '工具与入口', 'serviceHub')
+          Divider().color(COLOR_BORDER)
           Row() {
             Image($r('app.media.hp_logout_red')).width(18).height(18)
             Text(this.textOf($r('app.string.hp_logout'))).fontSize(12).fontColor(COLOR_RED)
@@ -16964,7 +17510,7 @@ struct Index {
         .width('100%').padding({ left: 16, right: 16 })
         .backgroundColor(COLOR_CARD).borderRadius(24)
         .border({ width: 1, color: COLOR_BORDER })
-        .margin({ top: 8 })
+
         Text($r('app.string.hp_footer_profile')).fontSize(9).fontColor(COLOR_MUTED)
           .width('100%').textAlign(TextAlign.Center).lineHeight(13)
           .margin({ top: 24 })
@@ -18172,6 +18718,16 @@ struct Index {
           .alignItems(HorizontalAlign.Start)
         }
         .width('100%').padding({ top: 14 })
+        Column({ space: 6 }) {
+          Text(this.extraMetricLatest).fontSize(30).fontWeight(FontWeight.Bold)
+            .fontColor(COLOR_INK)
+          if (this.extraMetricLatestAt.length > 0) {
+            Text(this.extraMetricLatestAt).fontSize(10).fontColor(COLOR_SUB)
+          }
+          Text(this.extraMetricAdvice).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        }
+        .alignItems(HorizontalAlign.Start)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 8 }) {
           AiProgressRow({ running: this.extraMetricLoading, template: this.textOf($r('app.string.an_loading')) })
           if (!this.extraMetricLoading) {
@@ -18206,40 +18762,62 @@ struct Index {
           .width('100%')
           AiProgressRow({ running: this.chartLoading, template: this.textOf($r('app.string.an_loading')) })
           if (!this.chartLoading) {
-            ForEach(this.chartRows, (row: ChartDayRow) => {
-              Row({ space: 8 }) {
-                Text(row.label).fontSize(9).fontColor(COLOR_SUB).width(44)
-                Row() {
-                  Row()
-                    .width(`${row.percent}%`).height(8).backgroundColor(COLOR_PURPLE).borderRadius(4)
+            Canvas(this.chartCtx)
+              .width('100%').height(140)
+              .onReady(() => { this.drawMetricChart(); })
+            if (this.chartRows.length > 0) {
+              Row({ space: 10 }) {
+                if (this.extraMetricType === 'blood_pressure') {
+                  Text('收缩压').fontSize(9).fontColor(COLOR_PURPLE)
+                  Text('舒张压').fontSize(9).fontColor('#2E6B57')
                 }
-                .layoutWeight(1).height(8).backgroundColor('#EDEBFA').borderRadius(4)
-                Text(row.valueText).fontSize(10).fontWeight(FontWeight.Bold)
-                  .fontColor(COLOR_INK).width(56)
+                Blank()
+                Text(this.chartRows[0].label).fontSize(9).fontColor(COLOR_SUB)
+                Text(this.chartRows[this.chartRows.length - 1].label).fontSize(9).fontColor(COLOR_SUB)
               }
               .width('100%')
-            }, (row: ChartDayRow, index: number) => `${row.label}-${index}`)
+            }
           }
         }
         .alignItems(HorizontalAlign.Start)
         .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 6 }) {
-          Text($r('app.string.hp_metric_stats_title')).fontSize(13).fontWeight(FontWeight.Bold)
+          Text(this.chartDays === 7 ? $r('app.string.h2_week_summary') :
+            this.chartDays === 30 ? $r('app.string.h2_month_summary') :
+            $r('app.string.hp_metric_stats_title')).fontSize(13).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
           Text(this.chartStats.length > 0 ? this.chartStats :
             this.textOf($r('app.string.h2_chart_empty')))
             .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+          if (this.chartDelta.length > 0) {
+            Text(`${this.textOf($r('app.string.h2_prev_day'))} ${this.chartDelta}`)
+              .fontSize(10).fontColor(COLOR_SUB)
+          }
         }
         .alignItems(HorizontalAlign.Start)
         .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 6 }) {
           Text($r('app.string.hp_metric_advice_title')).fontSize(13).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
-          Text($r('app.string.hp_metric_advice_empty')).fontSize(10).fontColor(COLOR_SUB)
+          Text(this.extraMetricAdvice.length > 0 ? this.extraMetricAdvice :
+            this.textOf($r('app.string.hp_metric_advice_empty'))).fontSize(10).fontColor(COLOR_SUB)
             .lineHeight(16)
         }
         .alignItems(HorizontalAlign.Start)
         .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        if (this.metricProfileTags().length > 0) {
+          Column({ space: 6 }) {
+            Text(this.textOf($r('app.string.h2_metric_profile_title'))).fontSize(13)
+              .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(this.metricProfileTags().join(' · ')).fontSize(10).fontColor(COLOR_PURPLE)
+              .lineHeight(16)
+            ForEach(this.metricProfileAdvice(this.extraMetricType), (line: string) => {
+              Text(`• ${line}`).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+            }, (line: string, index: number) => `${index}-${line}`)
+          }
+          .alignItems(HorizontalAlign.Start)
+          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        }
         if (this.extraMetricType === 'blood_pressure') {
           Column({ space: 8 }) {
             Text($r('app.string.h2_bp_calib_title')).fontSize(13).fontWeight(FontWeight.Bold)

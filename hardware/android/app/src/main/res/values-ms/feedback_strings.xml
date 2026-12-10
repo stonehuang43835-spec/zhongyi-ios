@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">Rekod terkini · %1$s</string>
+    <string name="fb_partial_recent_hint">Sebahagian metrik ialah rekod terkini, bukan nilai masa nyata</string>
+    <string name="fb_role_creator">Pencipta</string>
+    <string name="fb_role_member">Ahli keluarga</string>
+    <string name="fb_family_meta">Ahli %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">Ahli %1$d / %2$d · Pencipta %3$s</string>
+    <string name="fb_tongue_group_today">Hari ini</string>
+    <string name="fb_tongue_group_yesterday">Semalam</string>
+    <string name="fb_tongue_history_empty">Belum ada rekod lidah dibaca. Jika baru mengambil foto, lihat garis masa My Health Records; halaman ini menyegarkan secara automatik apabila dibuka semula.</string>
+    <string name="fb_tongue_refresh">Segarkan</string>
+    <string name="fb_tongue_hint">Ketik rekod untuk melihat analisis penuh.</string>
+    <string name="fb_tongue_color">Warna lidah</string>
+    <string name="fb_tongue_shape">Bentuk lidah</string>
+    <string name="fb_tongue_coating_color">Warna selaput</string>
+    <string name="fb_tongue_coating_texture">Tekstur selaput</string>
+    <string name="fb_tongue_analysis">Analisis</string>
+    <string name="fb_tongue_hints">Tip penjagaan</string>
+    <string name="fb_tongue_fields_missing">Rekod ini hanya menyimpan ringkasan; medan penuh tiada (mungkin daripada versi lama).</string>
+    <string name="fb_tongue_not_saved">Tidak disimpan kali ini</string>
+    <string name="fb_tongue_retry">Cuba analisis semula</string>
+    <string name="fb_tongue_too_large">Foto terlalu besar. Sila pilih gambar lain (disyorkan di bawah 6 MB).</string>
+    <string name="fb_tongue_network_failed">Masalah rangkaian. Foto disimpan; sila cuba lagi kemudian.</string>
+    <string name="fb_tongue_analysis_failed">Analisis gagal dan tidak disimpan. Foto disimpan; anda boleh cuba lagi.</string>
+</resources>

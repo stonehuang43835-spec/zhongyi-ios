@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-68：智能穿戴设备（含 C16 手环）状态/电量/设备名 -->
+    <string name="wearable_connected_name">เชื่อมต่อ %1$s แล้ว</string>
+    <string name="wearable_connected_generic">เชื่อมต่ออุปกรณ์สวมใส่แล้ว</string>
+    <string name="wearable_connected_battery">%1$s เชื่อมต่อแล้ว · แบตเตอรี่ %2$d%%</string>
+    <string name="wearable_connected_battery_unknown">%1$s เชื่อมต่อแล้ว · ไม่ทราบแบตเตอรี่</string>
+    <string name="wearable_offline">%1$s ไม่อยู่ใกล้ · เชื่อมต่อล่าสุด %2$s</string>
+    <string name="wearable_offline_battery">%1$s ไม่อยู่ใกล้ · เชื่อมต่อล่าสุด %2$s · ไม่ทราบแบตเตอรี่</string>
+    <string name="wearable_low_battery">แบตเตอรี่ %1$s เหลือเพียง %2$d%% โปรดชาร์จ</string>
+    <string name="wearable_last_sync">ซิงค์ล่าสุด %1$s</string>
+    <string name="wearable_reconnect">เชื่อมต่อใหม่</string>
+    <string name="wearable_title">อุปกรณ์สวมใส่ของฉัน</string>
+    <string name="wearable_connect_prompt_title">เชื่อมต่ออุปกรณ์สวมใส่</string>
+    <string name="wearable_connect_prompt_message">ยังไม่ได้ผูกอุปกรณ์สวมใส่ เชื่อมต่อเพื่อซิงค์อัตราการเต้นหัวใจ SpO2 การนอน ก้าว และความดัน</string>
+</resources>

@@ -1,0 +1,95 @@
+{
+  "keys": {
+    "可上传体检报告或检查单，稍后在档案中补充": "ujt_d21e2bf0b915",
+    "这个会话还没有消息": "ujt_7bcb94bebc42",
+    "还没有可恢复的历史问询": "ujt_5388e28443bc",
+    "历史读取失败：": "ujt_3dab07449161",
+    "登录已过期，请重新登录后查看历史": "ujt_6a721b060a53",
+    "今天有 1 个待办和 1 个温和提醒": "ujt_31fcfb85a471",
+    "14:00 · 午后补水提醒": "ujt_3c1312663589",
+    "请手动拨打 120": "ujt_9e116a9546da",
+    "当前设备没有可用的语音识别服务": "ujt_b6f7865dc16a",
+    "登录已过期，请重新登录": "ujt_0e37efff8dad",
+    "需要麦克风权限才能语音问询": "ujt_01781bf72cff"
+  },
+  "translations": {
+    "en": {
+      "可上传体检报告或检查单，稍后在档案中补充": "You can upload physical examination reports or test sheets and add them to your records later.",
+      "这个会话还没有消息": "This conversation has no messages yet.",
+      "还没有可恢复的历史问询": "No recoverable historical inquiries yet.",
+      "历史读取失败：": "Failed to read history:",
+      "登录已过期，请重新登录后查看历史": "Login expired. Please log in again to view history.",
+      "今天有 1 个待办和 1 个温和提醒": "Today there is 1 to-do and 1 gentle reminder.",
+      "14:00 · 午后补水提醒": "14:00 · Afternoon hydration reminder",
+      "请手动拨打 120": "Please dial 120 manually.",
+      "当前设备没有可用的语音识别服务": "No speech recognition service available on this device.",
+      "登录已过期，请重新登录": "Login expired. Please log in again.",
+      "需要麦克风权限才能语音问询": "Microphone permission is required for voice inquiries."
+    },
+    "th": {
+      "可上传体检报告或检查单，稍后在档案中补充": "สามารถอัปโหลดรายงานการตรวจสุขภาพหรือใบตรวจได้ และจะเพิ่มเติมในแฟ้มประวัติภายหลัง",
+      "这个会话还没有消息": "การสนทนานี้ยังไม่มีข้อความ",
+      "还没有可恢复的历史问询": "ยังไม่มีประวัติการสอบถามที่สามารถเรียกคืนได้",
+      "历史读取失败：": "การอ่านประวัติล้มเหลว:",
+      "登录已过期，请重新登录后查看历史": "การเข้าสู่ระบบหมดอายุแล้ว กรุณาเข้าสู่ระบบอีกครั้งเพื่อดูประวัติ",
+      "今天有 1 个待办和 1 个温和提醒": "วันนี้มีรายการที่ต้องทำ 1 รายการและการแจ้งเตือนแบบเบาๆ 1 รายการ",
+      "14:00 · 午后补水提醒": "14:00 · การแจ้งเตือนการดื่มน้ำในช่วงบ่าย",
+      "请手动拨打 120": "กรุณากดโทร 120 ด้วยตนเอง",
+      "当前设备没有可用的语音识别服务": "อุปกรณ์ปัจจุบันไม่มีบริการรู้จำเสียงที่ใช้งานได้",
+      "登录已过期，请重新登录": "การเข้าสู่ระบบหมดอายุแล้ว กรุณาเข้าสู่ระบบอีกครั้ง",
+      "需要麦克风权限才能语音问询": "จำเป็นต้องได้รับสิทธิ์ไมโครโฟนจึงจะสอบถามด้วยเสียงได้"
+    },
+    "vi": {
+      "可上传体检报告或检查单，稍后在档案中补充": "Có thể tải lên báo cáo kiểm tra sức khỏe hoặc phiếu xét nghiệm, bổ sung vào hồ sơ sau.",
+      "这个会话还没有消息": "Cuộc hội thoại này chưa có tin nhắn.",
+      "还没有可恢复的历史问询": "Chưa có lịch sử hỏi đáp nào để khôi phục.",
+      "历史读取失败：": "Đọc lịch sử thất bại:",
+      "登录已过期，请重新登录后查看历史": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại để xem lịch sử.",
+      "今天有 1 个待办和 1 个温和提醒": "Hôm nay có 1 việc cần làm và 1 nhắc nhở nhẹ nhàng.",
+      "14:00 · 午后补水提醒": "14:00 · Nhắc nhở bổ sung nước buổi chiều.",
+      "请手动拨打 120": "Vui lòng gọi thủ công 120.",
+      "当前设备没有可用的语音识别服务": "Thiết bị hiện tại không có dịch vụ nhận dạng giọng nói khả dụng.",
+      "登录已过期，请重新登录": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
+      "需要麦克风权限才能语音问询": "Cần quyền truy cập micrô để hỏi đáp bằng giọng nói."
+    },
+    "id": {
+      "可上传体检报告或检查单，稍后在档案中补充": "Anda dapat mengunggah laporan pemeriksaan kesehatan atau formulir pemeriksaan, nanti dilengkapi di arsip.",
+      "这个会话还没有消息": "Percakapan ini belum ada pesan.",
+      "还没有可恢复的历史问询": "Belum ada riwayat pertanyaan yang dapat dipulihkan.",
+      "历史读取失败：": "Gagal membaca riwayat:",
+      "登录已过期，请重新登录后查看历史": "Sesi login telah berakhir, silakan masuk kembali untuk melihat riwayat.",
+      "今天有 1 个待办和 1 个温和提醒": "Hari ini ada 1 tugas dan 1 pengingat lembut.",
+      "14:00 · 午后补水提醒": "14:00 · Pengingat minum air di sore hari.",
+      "请手动拨打 120": "Silakan hubungi 120 secara manual.",
+      "当前设备没有可用的语音识别服务": "Perangkat saat ini tidak memiliki layanan pengenalan suara yang tersedia.",
+      "登录已过期，请重新登录": "Sesi login telah berakhir, silakan masuk kembali.",
+      "需要麦克风权限才能语音问询": "Izin mikrofon diperlukan untuk bertanya dengan suara."
+    },
+    "ms": {
+      "可上传体检报告或检查单，稍后在档案中补充": "Boleh muat naik laporan pemeriksaan kesihatan atau borang ujian, tambah kemudian dalam rekod",
+      "这个会话还没有消息": "Perbualan ini belum ada mesej",
+      "还没有可恢复的历史问询": "Belum ada sejarah pertanyaan yang boleh dipulihkan",
+      "历史读取失败：": "Gagal membaca sejarah:",
+      "登录已过期，请重新登录后查看历史": "Sesi telah tamat, sila log masuk semula untuk melihat sejarah",
+      "今天有 1 个待办和 1 个温和提醒": "Hari ini terdapat 1 tugasan dan 1 peringatan lembut",
+      "14:00 · 午后补水提醒": "14:00 · Peringatan hidrasi petang",
+      "请手动拨打 120": "Sila dail 120 secara manual",
+      "当前设备没有可用的语音识别服务": "Peranti semasa tiada perkhidmatan pengecaman suara yang tersedia",
+      "登录已过期，请重新登录": "Sesi telah tamat, sila log masuk semula",
+      "需要麦克风权限才能语音问询": "Memerlukan kebenaran mikrofon untuk pertanyaan suara"
+    },
+    "fil": {
+      "可上传体检报告或检查单，稍后在档案中补充": "Maaaring i-upload ang medical report o test form, idadagdag sa talaan mamaya.",
+      "这个会话还没有消息": "Wala pang mensahe ang session na ito.",
+      "还没有可恢复的历史问询": "Wala pang naibalik na kasaysayan ng mga katanungan.",
+      "历史读取失败：": "Nabigo ang pagbasa ng kasaysayan:",
+      "登录已过期，请重新登录后查看历史": "Lumipas na ang login, mangyaring mag-login muli upang makita ang kasaysayan.",
+      "今天有 1 个待办和 1 个温和提醒": "May 1 na dapat gawin at 1 na banayad na paalala ngayon.",
+      "14:00 · 午后补水提醒": "14:00 · Paalala sa pag-inom ng tubig sa hapon",
+      "请手动拨打 120": "Mangyaring manu-manong tumawag sa 120",
+      "当前设备没有可用的语音识别服务": "Ang kasalukuyang device ay walang available na serbisyo sa pagkilala ng boses.",
+      "登录已过期，请重新登录": "Lumipas na ang login, mangyaring mag-login muli.",
+      "需要麦克风权限才能语音问询": "Kailangan ng pahintulot sa mikropono para makapagtanong gamit ang boses."
+    }
+  }
+}

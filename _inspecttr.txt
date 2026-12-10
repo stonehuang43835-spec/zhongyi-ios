@@ -1,0 +1,57 @@
+--- 首页
+en: Home
+th: หน้าแรก
+vi: Trang chủ
+id: Beranda
+ms: Utama
+fil: Tahanan
+--- 问询
+en: Consultation
+th: สอบถาม
+vi: Hỏi đáp
+id: Konsultasi
+ms: Pertanyaan
+fil: Tanong
+--- 档案
+en: Records
+th: ประวัติ
+vi: Hồ sơ
+id: Arsip
+ms: Profil
+fil: Profile
+--- 我的
+en: Me
+th: ของฉัน
+vi: Của tôi
+id: Saya
+ms: Saya
+fil: Ako
+--- 语音问询
+en: Voice Consultation
+th: สอบถามด้วยเสียง
+vi: Hỏi đáp bằng giọng nói
+id: Konsultasi Suara
+ms: Pertanyaan Suara
+fil: Tanong sa Boses
+--- 返回
+en: Back
+th: กลับ
+vi: Quay lại
+id: Kembali
+ms: Kembali
+fil: Bumalik
+--- 给自己，\n一个被记住的空间。
+en: For yourself,\na space to be remembered.
+th: ให้ตัวเอง\nพื้นที่ที่ถูกจดจำ
+vi: Dành cho chính mình,\nmột không gian được ghi nhớ.
+id: Untuk dirimu,\nsebuah ruang untuk dikenang.
+ms: Untuk diri sendiri,
+ruang untuk diingati.
+fil: Bigyan ang sarili,\nisang puwang upang maalala.
+--- 注册后完善资料，即可开启 7 天问询体验
+en: Complete your profile after registration to unlock a 7-day consultation experience.
+th: หลังจากลงทะเบียนและกรอกข้อมูลครบถ้วนแล้ว จะเริ่มใช้งานสอบถามได้ 7 วัน
+vi: Sau khi đăng ký, hoàn thiện hồ sơ để bắt đầu trải nghiệm hỏi đáp 7 ngày.
+id: Setelah registrasi, lengkapi data untuk membuka pengalaman konsultasi 7 hari.
+ms: Lengkapkan maklumat selepas pendaftaran untuk memulakan pengalaman pertanyaan 7 hari
+fil: Pagkatapos magrehistro at kumpletuhin ang impormasyon, maaari mong simulan ang 7-araw na karanasan sa pagtatanong.

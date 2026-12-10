@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_name">Lingdong Care Cloud</string><string name="brand">Lingdong Care Cloud</string><string name="brand_en">CARE CLOUD</string><string name="login_title">Perlahan-lahan.\nHari ini ingin bercakap tentang apa?</string><string name="login_sub">Ruang pendampingan penjagaan anda. Catat tubuh, tidur, emosi dan hari-hari anda dijaga.</string><string name="account_hint">Nombor telefon / E-mel</string><string name="password_hint">Kata laluan</string><string name="server_hint">Alamat pelayan</string><string name="login_action">Masuk ke ruang penjagaan saya</string><string name="home_greeting">Selamat pagi</string><string name="home_question">Hari ini ingin bermula dari mana?</string><string name="chat_hint">Ceritakan perasaan anda sekarang, atau tanya satu soalan…</string><string name="nav_home">Hari ini</string><string name="nav_chat">Tanya</string><string name="nav_care">Rekod</string><string name="nav_profile">Saya</string><string name="login_role_user">Pengguna</string><string name="login_role_coach">Jurulatih</string><string name="login_welcome_back">WELCOME BACK</string><string name="login_card_title">Kembali ke rutin penjagaan anda</string><string name="login_first_time">Kali pertama di sini?</string><string name="login_register">Cipta akaun</string><string name="login_connection">Tetapan sambungan</string><string name="login_disclaimer">Data anda hanya digunakan untuk perbualan penjagaan harian.\nBukan pengganti nasihat profesional. Dapatkan bantuan jika tidak selesa.</string><string name="chat_thinking">Sedang berfikir</string><string name="greeting_night">Sudah malam</string><string name="greeting_morning">Selamat pagi</string><string name="greeting_noon">Selamat tengah hari</string><string name="greeting_afternoon">Selamat petang</string><string name="greeting_evening">Selamat malam</string><string name="care_user">Pengguna penjagaan</string><string name="me">Saya</string><string name="member_record">Rekod %1$s</string><string name="family_space_count">Ruang keluarga · %1$d orang</string><string name="family_space">Ruang keluarga</string><string name="daily_care">Penjagaan harian</string><string name="chat_quick_sleep">Kebelakangan ini tidur saya tidak lena</string><string name="chat_quick_throat">Tekak rasa tidak selesa sedikit</string><string name="chat_quick_today">Apa yang patut saya buat hari ini?</string><string name="chat_quick_daily_status">Bagaimana keadaan badan saya hari ini?</string><string name="chat_welcome">Helo %1$s.\nBagaimana badan dan emosi anda hari ini? Ceritakan mengikut rentak anda, atau tulis perkara yang ingin diketahui.</string><string name="chat_default_title">Perundingan penjagaan</string><string name="chat_no_answer">Saya mendengar anda. Kali ini saya belum dapat menyusun jawapan yang sesuai. Boleh cuba cara lain?</string><string name="chat_connection_issue">Ada sedikit masalah sambungan. Tarik nafas; cuba lagi nanti, atau catat perasaan anda dalam Rekod.</string><string name="login_language">Bahasa</string><string name="avatar_reading">Memuatkan maklumat ahli, cuba lagi sebentar</string><string name="avatar_updated">Foto dikemas kini</string><string name="avatar_upload_failed">Muat naik gagal: </string><string name="avatar_desc">Foto profil</string><string name="yucheng_ring">Peranti boleh pakai Yucheng</string><string name="yc_scan_hint">Ketik untuk mengimbas peranti boleh pakai Yucheng berdekatan</string><string name="yc_scan">Imbas peranti boleh pakai Yucheng</string><string name="yc_scanning">Mengimbas…</string><string name="yc_disconnect">Putuskan</string><string name="yc_disconnected">Diputuskan</string><string name="yc_scan_failed">Gagal memulakan imbasan: </string><string name="yc_device_found">Peranti ditemui. Pilih untuk sambung.</string><string name="yc_connecting">Menyambung…</string><string name="yc_connected">Peranti boleh pakai Yucheng disambungkan</string><string name="yc_not_named">Tanpa nama</string><string name="upload_health_doc">Muat naik dokumen kesihatan</string><string name="yc_connect_failed">Sambungan gagal</string><string name="yc_standard_ble">BLE standard</string><string name="yc_scan_hint_mac">Pilih mengikut MAC peranti</string>    <string name="i18n_lay_01">Data boleh pakai menunggu penyegerakan</string>
+    <string name="i18n_lay_02">Pembantu kesihatan AI hanya untuk rujukan penjagaan kesihatan, bukan pengganti diagnosis doktor; untuk kecemasan hubungi 120 segera.</string>
+    <string name="i18n_lay_03">Faham laporan · Nilai keterukan · Beri cara di rumah · Dengar luahan anda</string>
+    <string name="i18n_lay_04">Saya tidak memberi ubat atau diagnosis; untuk kecemasan hubungi 120, keputusan penting ikut doktor.</string>
+    <string name="i18n_lay_05">Lihat pelan penjagaan hari ini</string>
+    <string name="i18n_lay_06">Kecemasan, hubungi 120</string>
+    <string name="i18n_lay_07">Tidak faham laporan</string>
+    <string name="i18n_lay_08">Rasa tidak sihat</string>
+    <string name="i18n_lay_09">Tidak boleh tidur</string>
+    <string name="i18n_lay_10">Mahu meluah perasaan</string>
+    <string name="i18n_lay_11">Uji jenis badan</string>
+    <string name="i18n_lay_12">Kecemasan · Hubungi 120</string>
+    <string name="i18n_lay_13">Bateri --</string>
+    <string name="i18n_lay_14">Analisis kesihatan</string>
+    <string name="i18n_lay_15">Menunggu penyegerakan</string>
+    <string name="i18n_lay_16">Selepas memakai gelang/cincin dan menyegerak, semua metrik kesihatan biasa akan dipaparkan di sini secara automatik</string>
+    <string name="i18n_lay_17">Lihat skor kesihatan dan tafsiran AI</string>
+    <string name="i18n_lay_18">Lihat pakej ahli dan baki kuota</string>
+    <string name="i18n_lay_19">Rekod kesihatan</string>
+    <string name="i18n_lay_20">Rekod komunikasi</string>
+    <string name="i18n_lay_21">Lihat suara/pertanyaan mengikut tarikh-masa, boleh dikongsi</string>
+    <string name="i18n_lay_22">Pelan pemeriksaan semula</string>
+    <string name="i18n_lay_23">Trend ujian · Pemeriksaan seterusnya · Peringatan sehari lebih awal</string>
+    <string name="i18n_lay_24">Rekod kesihatan keluarga</string>
+    <string name="i18n_lay_25">Ucapan harian</string>
+    <string name="i18n_lay_26">Suara hidup</string>
+    <string name="i18n_lay_27">Suara</string>
+    <string name="i18n_lay_28">Suara wanita lembut</string>
+    <string name="i18n_lay_29">Rujuk dapat hadiah</string>
+    <string name="i18n_lay_30">Kongsi dapat mata</string>
+    <string name="i18n_lay_31">Sempadan keselamatan dan penjelasan keupayaan</string>
+    <string name="i18n_lay_32">Tidak disambungkan</string>
+</resources>

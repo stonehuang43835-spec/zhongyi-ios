@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">แชร์ความก้าวหน้าสุขภาพ</string>
+    <string name="share_brand">Lingdong Care Cloud · การดูแลประจำวัน</string>
+    <string name="share_loading">กำลังสร้างการ์ดแชร์…</string>
+    <string name="share_no_data">ยังไม่มีข้อมูลให้แชร์ ทำภารกิจวันนี้ให้เสร็จแล้วกลับมาดูใหม่</string>
+    <string name="share_close">ปิด</string>
+    <string name="share_tab_daily">การ์ดรายวัน</string>
+    <string name="share_tab_weekly">การ์ดรายสัปดาห์</string>
+    <string name="share_card_daily_title">ความก้าวหน้าสุขภาพวันนี้</string>
+    <string name="share_card_weekly_title">ความก้าวหน้าสุขภาพสัปดาห์นี้</string>
+    <string name="share_date">วันที่: %1$s</string>
+    <string name="share_adherence">ปฏิบัติตามพฤติกรรม %1$d%% · ปฏิบัติตามยา %2$d%%</string>
+    <string name="share_streak">ต่อเนื่อง %1$d วัน</string>
+    <string name="share_risk_label">ระดับการแจ้งเตือน: %1$s</string>
+    <string name="share_risk_high">ต้องให้ความสนใจ</string>
+    <string name="share_risk_medium">ควรเฝ้าระวัง</string>
+    <string name="share_risk_low">คงที่</string>
+    <string name="share_basis">หลักฐาน: %1$s</string>
+    <string name="share_invite">รหัสเชิญ: %1$s</string>
+    <string name="share_privacy_name">ซ่อนชื่อ / เบอร์โทร</string>
+    <string name="share_privacy_metrics">ซ่อนตัวเลขสุขภาพโดยละเอียด</string>
+    <string name="share_privacy_note">ปิดข้อมูลส่วนตัวเป็นค่าเริ่มต้น ไม่มีเบอร์โทรหรือชื่อจริง การ์ดเพื่ออ้างอิงสุขภาพประจำวันเท่านั้น ไม่ใช่การวินิจฉัยหรือใบสั่งยา</string>
+    <string name="share_privacy_on">เปิดการปิดข้อมูลส่วนตัวแล้ว</string>
+    <string name="share_privacy_off">แสดงเฉพาะข้อมูลสรุป</string>
+    <string name="share_save">บันทึกรูป</string>
+    <string name="share_send">แชร์</string>
+    <string name="share_sent">เปิดระบบแชร์แล้ว</string>
+    <string name="share_saved">บันทึกรูปลงแกลเลอรีแล้ว</string>
+    <string name="share_failed">บันทึกหรือแชร์ไม่สำเร็จ โปรดลองใหม่</string>
+    <string name="share_system_chooser">แชร์ไปที่</string>
+    <string name="share_send_text">ฉันบันทึกสุขภาพและการดูแลประจำวันใน Lingdong Care Cloud มาร่วมดูแลครอบครัวด้วยกัน</string>
+    <string name="elder_mode_title">โหมดผู้สูงอายุ</string>
+    <string name="elder_mode_desc">ตัวอักษรใหญ่ขึ้น รบกวนน้อยลง เหมาะสำหรับผู้สูงอายุ</string>
+    <string name="elder_mode_on">เปิดโหมดผู้สูงอายุแล้ว</string>
+    <string name="elder_mode_off">ปิดโหมดผู้สูงอายุแล้ว</string>
+    <string name="elder_mode_toggle_hint">หน้าแรกจะเหลือเฉพาะภารกิจวันนี้ เสียง และติดต่อฉุกเฉิน พร้อมตัวอักษรใหญ่ขึ้น กลับมาโหมดปกติได้ทุกเมื่อ</string>
+    <string name="share_entry_title">แชร์การ์ดความก้าวหน้า</string>
+    <string name="share_entry_desc">สร้างการ์ดรายวัน/รายสัปดาห์เพื่อบันทึกหรือแชร์ให้ครอบครัว</string>
+    <string name="elder_mode_recommend_title">รูปแบบการแสดงผลที่เหมาะสำหรับผู้สูงอายุ</string>
+    <string name="elder_mode_recommend_desc">คุณอายุ %1$d ปี โหมดผู้สูงอายุจะมีตัวอักษรและปุ่มใหญ่ขึ้น หน้าแรกเรียบง่ายขึ้น</string>
+    <string name="elder_mode_enable">เปิดโหมดผู้สูงอายุ</string>
+    <string name="elder_mode_later">ยังไม่เปิด</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">အက်ပ် အပ်ဒိတ် ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <string name="update_downloading_started">ဒေါင်းလုဒ် စတင်ပြီးပါပြီ။ မျက်နှာပြင် လော့ခ်ချနိုင်သည် သို့မဟုတ် အက်ပ်ပြောင်းနိုင်သည်; ပြီးပါက ထည့်သွင်းရန် အသိပေးပါမည်။</string>
+    <string name="update_download_failed_title">အပ်ဒိတ် ဒေါင်းလုဒ် မအောင်မြင်ပါ</string>
+    <string name="update_download_failed_msg">ဒေါင်းလုဒ် မအောင်မြင်ခြင်း သို့မဟုတ် ပက်ကေ့ဂျ် စစ်ဆေးမှု မအောင်မြင်ခြင်း။ နောက်မှ ထပ်ကြိုးစားပါ။</string>
+    <string name="update_done_title">အပ်ဒိတ် ဒေါင်းလုဒ်ပြီးပါပြီ</string>
+    <string name="update_done_version">ဗားရှင်း: %1$s</string>
+    <string name="update_install_now">ယခု ထည့်သွင်းရန်</string>
+    <string name="update_later">နောက်မှ</string>
+    <string name="update_go_authorize">ထည့်သွင်းခွင့် ပြုရန်</string>
+    <string name="update_authorize_hint">မသိသော ရင်းမြစ်မှ အက်ပ် ထည့်သွင်းခွင့် ပြုပြီးနောက် ထပ်မံထည့်သွင်းပါ။</string>
+    <string name="update_channel_name">အက်ပ် အပ်ဒိတ်များ</string>
+    <string name="update_channel_desc">ဒေါင်းလုဒ်ပြီးစီးမှုနှင့် ထည့်သွင်းရန် အသိပေးချက်။</string>
+    <string name="update_notification_title">အပ်ဒိတ် ဒေါင်းလုဒ်ပြီးပါပြီ။ ထည့်သွင်းရန် နှိပ်ပါ</string>
+    <string name="update_install_unavailable">စနစ် ထည့်သွင်းကိရိယာကို ဖွင့်၍မရပါ။ ထည့်သွင်းခွင့် စစ်ဆေးပါ။</string>
+</resources>

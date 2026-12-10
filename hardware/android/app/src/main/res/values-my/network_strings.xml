@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_error_retry">ကွန်ရက်ချိတ်ဆက်မှု မအောင်မြင်ပါ။ ကွန်ရက်ကို စစ်ဆေးပြီး ထပ်စမ်းပါ။</string>
+</resources>

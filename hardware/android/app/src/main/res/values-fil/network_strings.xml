@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_error_retry">Nabigo ang koneksyon sa network. Suriin ang koneksyon at subukang muli.</string>
+</resources>

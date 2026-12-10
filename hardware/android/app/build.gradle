@@ -25,8 +25,8 @@ android {
         applicationId "com.lingdong.kangyang.voice"
         minSdk 26
         targetSdk 34
-        versionCode 460
-        versionName "1.5.426"
+        versionCode 497
+        versionName "1.5.464"
     }
     buildTypes {
         release { minifyEnabled false }
@@ -54,20 +54,21 @@ dependencies {
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'io.livekit:livekit-android:2.16.0'
     implementation 'com.google.zxing:core:3.5.3'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
     implementation 'org.greenrobot:eventbus:3.3.1'
     implementation 'no.nordicsemi.android.support.v18:scanner:1.4.2'
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
 }
 
-// 玉成 YC SDK 锁定校验：升级/替换 ycbtsdk-release.aar 必须同步更新哈希和验收文档，
-// 否则构建直接失败，避免未经真机核查的 SDK 悄悄进入安装包。
+// 鐜夋垚 YC SDK 閿佸畾鏍￠獙锛氬崌绾?鏇挎崲 ycbtsdk-release.aar 蹇呴』鍚屾鏇存柊鍝堝笇鍜岄獙鏀舵枃妗ｏ紝
+// 鍚﹀垯鏋勫缓鐩存帴澶辫触锛岄伩鍏嶆湭缁忕湡鏈烘牳鏌ョ殑 SDK 鎮勬倓杩涘叆瀹夎鍖呫€?
 def ycSdkAar = file('libs/ycbtsdk-release.aar')
 def ycSdkExpectedSha = '34FE7E0922CECD60C50B9E5FF51301E074F296F754BD832E2CA7E400E0DE1C2D'
 tasks.register('verifyYcSdk') {
     inputs.file(ycSdkAar)
     doLast {
         if (!ycSdkAar.exists()) {
-            throw new GradleException("缺少玉成 SDK: ${ycSdkAar}")
+            throw new GradleException("缂哄皯鐜夋垚 SDK: ${ycSdkAar}")
         }
         def digest = java.security.MessageDigest.getInstance('SHA-256')
         ycSdkAar.withInputStream { input ->
@@ -77,7 +78,7 @@ tasks.register('verifyYcSdk') {
         }
         def actual = digest.digest().collect { String.format('%02X', it) }.join('')
         if (!actual.equalsIgnoreCase(ycSdkExpectedSha)) {
-            throw new GradleException("玉成 SDK 哈希不匹配，需重新做真机指标核查并更新 docs/yc-metric-audit-2026-12-01.md: expected=${ycSdkExpectedSha} actual=${actual}")
+            throw new GradleException("鐜夋垚 SDK 鍝堝笇涓嶅尮閰嶏紝闇€閲嶆柊鍋氱湡鏈烘寚鏍囨牳鏌ュ苟鏇存柊 docs/yc-metric-audit-2026-12-01.md: expected=${ycSdkExpectedSha} actual=${actual}")
         }
     }
 }
@@ -85,14 +86,14 @@ tasks.whenTaskAdded { task ->
     if (task.name == 'preBuild') task.dependsOn('verifyYcSdk', 'verifyK6Sdk')
 }
 
-// CoolWear K6 手环 SDK（2026-09-10，1.4.0）锁定校验：替换 AAR 必须同步更新哈希和验收记录。
+// CoolWear K6 鎵嬬幆 SDK锛?026-12-04锛?.4.3锛夐攣瀹氭牎楠岋細鏇挎崲 AAR 蹇呴』鍚屾鏇存柊鍝堝笇鍜岄獙鏀惰褰曘€?
 def k6SdkAar = file('libs/coolwear_bluesdk-release.aar')
-def k6SdkExpectedSha = 'AD482D5D69B99941D906038794165C1D479E5E038713954D9CA22059083D0F5F'
+def k6SdkExpectedSha = '242D4F677860C304DDD5461ABFAB5E3E16442942464E9FBD3F7CAAE70866D998'
 tasks.register('verifyK6Sdk') {
     inputs.file(k6SdkAar)
     doLast {
         if (!k6SdkAar.exists()) {
-            throw new GradleException("缺少 CoolWear K6 SDK: ${k6SdkAar}")
+            throw new GradleException("缂哄皯 CoolWear K6 SDK: ${k6SdkAar}")
         }
         def digest = java.security.MessageDigest.getInstance('SHA-256')
         k6SdkAar.withInputStream { input ->
@@ -102,13 +103,13 @@ tasks.register('verifyK6Sdk') {
         }
         def actual = digest.digest().collect { String.format('%02X', it) }.join('')
         if (!actual.equalsIgnoreCase(k6SdkExpectedSha)) {
-            throw new GradleException("CoolWear K6 SDK 哈希不匹配: expected=${k6SdkExpectedSha} actual=${actual}")
+            throw new GradleException("CoolWear K6 SDK 鍝堝笇涓嶅尮閰? expected=${k6SdkExpectedSha} actual=${actual}")
         }
     }
 }
 
-// 两个 SDK 的校验都在 preBuild 前执行；whenTaskAdded 在老工程里可能早于 verifyK6Sdk 注册，
-// 这里再显式绑定一次，避免哈希门禁被静默跳过。
+// 涓や釜 SDK 鐨勬牎楠岄兘鍦?preBuild 鍓嶆墽琛岋紱whenTaskAdded 鍦ㄨ€佸伐绋嬮噷鍙兘鏃╀簬 verifyK6Sdk 娉ㄥ唽锛?
+// 杩欓噷鍐嶆樉寮忕粦瀹氫竴娆★紝閬垮厤鍝堝笇闂ㄧ琚潤榛樿烦杩囥€?
 tasks.matching { it.name == 'preBuild' }.configureEach {
     dependsOn('verifyYcSdk', 'verifyK6Sdk')
 }

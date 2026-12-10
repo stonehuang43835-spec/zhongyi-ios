@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">Latest record · %1$s</string>
+    <string name="fb_partial_recent_hint">Some metrics are latest records, not real-time values</string>
+    <string name="fb_role_creator">Creator</string>
+    <string name="fb_role_member">Family member</string>
+    <string name="fb_family_meta">Members %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">Members %1$d / %2$d · Creator %3$s</string>
+    <string name="fb_tongue_group_today">Today</string>
+    <string name="fb_tongue_group_yesterday">Yesterday</string>
+    <string name="fb_tongue_history_empty">No tongue records available yet. If you took a photo recently, check the My Health Records timeline; reopening this page refreshes automatically.</string>
+    <string name="fb_tongue_refresh">Refresh</string>
+    <string name="fb_tongue_hint">Tap a record to expand the full analysis.</string>
+    <string name="fb_tongue_color">Tongue color</string>
+    <string name="fb_tongue_shape">Tongue shape</string>
+    <string name="fb_tongue_coating_color">Coating color</string>
+    <string name="fb_tongue_coating_texture">Coating texture</string>
+    <string name="fb_tongue_analysis">Analysis</string>
+    <string name="fb_tongue_hints">Care tips</string>
+    <string name="fb_tongue_fields_missing">This record only saved a summary; full fields are not available (possibly saved by an older version).</string>
+    <string name="fb_tongue_not_saved">Not saved this time</string>
+    <string name="fb_tongue_retry">Retry analysis</string>
+    <string name="fb_tongue_too_large">Photo is too large. Please choose another image (under 6 MB recommended).</string>
+    <string name="fb_tongue_network_failed">Network issue. Your photo is kept; please try again later.</string>
+    <string name="fb_tongue_analysis_failed">Analysis failed and was not saved. Your photo is kept; you can retry.</string>
+</resources>

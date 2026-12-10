@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-40：首页康养准则按时段（2 小时）动态刷新 -->
+    <string name="gd_slot_0">晨间养护</string>
+    <string name="gd_slot_1">午间养护</string>
+    <string name="gd_slot_2">午后养护</string>
+    <string name="gd_slot_3">晚间养护</string>
+    <string name="gd_slot_4">上午</string>
+    <string name="gd_slot_5">午前</string>
+    <string name="gd_slot_6">午间</string>
+    <string name="gd_slot_7">下午</string>
+    <string name="gd_slot_8">傍晚</string>
+    <string name="gd_slot_9">晚间</string>
+    <string name="gd_slot_10">夜间放松</string>
+    <string name="gd_slot_11">睡前</string>
+    <string name="gd_slot_range">%1$s %2$s–%3$s</string>
+    <string name="gd_updated_at">最近更新 %1$s</string>
+    <string name="gd_kept_previous">已保留最近建议 · %1$s</string>
+    <string name="gd_slot_advice_title">本时段建议</string>
+    <string name="gd_personalization_title">结合你的情况</string>
+    <string name="gd_next_update">下次更新 %1$s</string>
+    <string name="gd_refresh">刷新</string>
+    <string name="gd_ai_tag">AI · 时段康养建议</string>
+</resources>

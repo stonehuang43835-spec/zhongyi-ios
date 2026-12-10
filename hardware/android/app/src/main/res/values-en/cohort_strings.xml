@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-22：报告逐项解读「同类案例对比 / 趋势参考 / 如何控制」 -->
+    <string name="fb_cohort_comparison">Similar cases comparison</string>
+    <string name="fb_cohort_trend">Trend outlook</string>
+    <string name="fb_cohort_control">How to control</string>
+    <string name="fb_cohort_summary">Population context</string>
+    <string name="fb_cohort_disclaimer">Reference notice</string>
+</resources>

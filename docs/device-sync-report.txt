@@ -1,0 +1,24 @@
+device / wearable sync verification (plain summary)
+=====================================================
+time    : 2026-11-20 11:49:10 +08:00
+account : records_demo@example.com
+member  : 2f0698bd-8067-4e31-b041-bab1aec79660
+elapsed : 63s
+
+PASS demo login + target member - user_id=3a862501-eff3-4f9f-8f4f-036b8896d115 member_id=2f0698bd-8067-4e31-b041-bab1aec79660
+PASS device API availability - /api/v1/devices present, adapter import=True
+PASS create device (xiaomi) - HTTP 200 device_id=374affd7-af32-4e51-a137-773cc379012c pairing_code=649799
+PASS pair device (ingest token) - HTTP 200 device_id=374affd7-af32-4e51-a137-773cc379012c token_len=47
+PASS band upload 12 metrics (inserted=12) - HTTP 200 total=12 inserted=12 skipped=0
+PASS repeat batch idempotent (inserted=0, skipped>0) - HTTP 200 inserted=0 skipped=12
+PASS GET devices list - HTTP 200 devices=11 contains_created=True
+PASS GET device sync logs - HTTP 200 logs=2
+PASS GET wearables metrics - HTTP 200 heart_rate=11
+PASS GET wearables summary - HTTP 200 hr=True steps=True sleep=True bp=True
+PASS GET wearables daily series - HTTP 200 points=3
+PASS Apple Health XML import (parsed>0) - HTTP 200 parsed=8 inserted=8 adapter=
+PASS linkage device_metric_import / goal update - goal=???? current 133.0 -> 132.0 (event=True goal=True)
+PASS revoked device ingest -> 401 - revoke=HTTP 200 ingest_after_revoke=401
+
+total   : 14 passed, 0 failed, 0 skipped, 14 checks
+overall : PASS

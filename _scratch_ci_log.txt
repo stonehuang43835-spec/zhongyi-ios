@@ -1,0 +1,1054 @@
+﻿# iOS CI log
+commit: 7199744c84cea9125ed1eb37e7f47ab6f694e709
+run: 46575455502
+job: success
+
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project LingdongKangyang.xcodeproj -scheme LingdongKangyang -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+
+2026-12-01 04:24:16.204 xcodebuild[1664:8862] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'LingdongKangyang' in project 'LingdongKangyang' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 380b3dccb9ac86ef6d46252fc3b2bd5a
+Build description path: /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/XCBuildData/380b3dccb9ac86ef6d46252fc3b2bd5a.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+    builtin-create-build-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products
+
+CreateBuildDirectory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+    builtin-create-build-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+    builtin-create-build-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+    builtin-create-build-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+    builtin-create-build-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang-3c981e635e0130ec68f27d56252e1a62-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang-3c981e635e0130ec68f27d56252e1a62-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj
+    builtin-create-build-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_const_extract_protocols.json (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.LinkFileList (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-OutputFileMap.json (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftFileList (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftConstValuesFileList (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_const_extract_protocols.json (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftFileList (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftConstValuesFileList (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.LinkFileList (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-OutputFileMap.json (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.hmap (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.hmap
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.DependencyStaticMetadataFileList (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.DependencyMetadataFileList (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-project-headers.hmap (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-own-target-headers.hmap (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-generated-files.hmap (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-target-headers.hmap (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-non-framework-target-headers.hmap (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibPath-normal-x86_64.txt (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibPath-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibPath-normal-arm64.txt (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibInstallName-normal-x86_64.txt (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibInstallName-normal-x86_64.txt
+
+WriteAuxiliaryFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibInstallName-normal-arm64.txt (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    write-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /bin/mkdir -p /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
+
+ProcessInfoPlistFile /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/Info.plist /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/Info.plist (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-infoPlistUtility /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/Info.plist
+
+Ld /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/__preview.dylib normal x86_64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -install_name @rpath/LingdongKangyang.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_dependency_info.dat -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/__preview.dylib
+
+Ld /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/__preview.dylib normal arm64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -install_name @rpath/LingdongKangyang.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_dependency_info.dat -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/__preview.dylib
+
+CreateUniversalBinary /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/__preview.dylib normal arm64\ x86_64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/__preview.dylib /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/__preview.dylib -output /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/__preview.dylib
+
+SwiftDriver LingdongKangyang normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LingdongKangyang -Onone @/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-generated-files.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-own-target-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-project-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-Swift.h -working-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver LingdongKangyang normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LingdongKangyang -Onone @/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-generated-files.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-own-target-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-project-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-Swift.h -working-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_float-EU06HKL1IQ7HQQK6YZP399DV1.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ptrcheck-BNHH1UX8SIQAVNCFQLZJGYNTT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ptrauth-4VBFY55GZMLRGT0UZFCUH45WP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/SwiftShims-B0KCQ7R434NG4YXTFNF3GHTXX.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stdarg-F4I4HHKOT5Y3AH8D1A0WWH5C7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stdarg-4TBWALKXXXNP75EQRCEHBIIY1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ptrcheck-EM19FYN5UEA18UDDO5XCAY1PQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_AvailabilityInternal-B6F1OP0V0TTHG9Z0MYAYDX4Y1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stdbool-7DE6IHEQIE2J70XDDDZMRJ4CZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stddef-10KJSZ499Y3BB4P5SSJWKL0ZV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_SwiftConcurrencyShims-DE9A1G428MI5YPN3VAAZLT9WA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/SwiftShims-2UA40N605INGJ8RBSA51HANQ6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_SwiftConcurrencyShims-88O3QJAKD2EJJW2NZXP5I2EY6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/DeveloperToolsSupport-BJMNEZ4P9QMZNOFCX6USQD04O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/DeveloperToolsSupport-HGETYRDDUXWN8IMW26B35EKZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_DarwinFoundation1-6NP1FSKBISVENJJIF2SJSF952.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_float-7WEQ6B6QNZ90YKYDMT71UH3GW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_AvailabilityInternal-D285MADYMVQ5UWNRADLVHFCYO.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stdbool-EQ3YKPP9FPR6JHU9BDKKN56DL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ptrauth-29BYC5UESRDO6UMVVUOMYL9AW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stddef-EOYSDKV871YC9CR3ZC736Y661.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_DarwinFoundation1-3P5I0SGL1OHMMB96545JY3I22.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_limits-2H4PGDM2QPZ417MUM9AGIINEW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_DarwinFoundation2-51TGWBA1WXHK22J7SCMYQM9D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ExtensionFoundation-BSDO6T8QZFG64P9QRUPHBO545.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ExtensionFoundation-1Y4KXBPOUIDM9S4JPN0EM0Q9F.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_DarwinFoundation2-6SCQCPMW4VXB2HXEH3STDWVQW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_limits-8G09H1WHQIQXDKRJIOLGPFCMM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stdint-7BP9RFJSEYO9X1N4BJOM71R9B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/sys_types-3W03NMKAP4I813XHX69LPTTMW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_tgmath-1MQ9C8FHL0YSZ6257BRV9441A.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_tgmath-8OXBFCQZCDGQ66E5SBFVKSWCS.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/sys_types-12MRSWNM3AF18AJQKD29R7XMV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stdint-8P14DQ20Q79Z8AKCEMDE1SCYQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_intrinsics-4N6SO434BP8OQYKPO13XL7OV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_DarwinFoundation3-CQMR38DKHFLXG47G6AI6QBVEW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stdatomic-2JLP1B3ZNAY4NPQ92IZYWED45.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_stdatomic-A8V8JM59EQNA8QUL7G864XYWY.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_DarwinFoundation3-8DWOYTLX9WDIKMTEGPSIDDYPZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_inttypes-170PLIXZ21R9URJ8UQDHY4WXE.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_intrinsics-1C8R98P9ZC9CTJX5M2TUHV1T3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_Builtin_inttypes-E03IKPET4CYGZB72I51D73DKQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Darwin-ARR9JZ3BXLIDJI9895K9J4S8J.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Darwin-BXRS098IHMB6UO5RNXNCBWDY2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/simd-8E831I0MG59IY0QGNMEW9TM8P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ObjectiveC-AGLWXMI7IL75QU0IHPH016R2I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/MachO-1XDAAPZTCBZI48DY2W37QDWIT.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/MachO-6BP0UU135AT2YB4LDES58DBGH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ObjectiveC-F2IYHY57R9FTQDQLGK570LH6S.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/simd-A1ASMA60ECZPNLD8MMW5Y88X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/os_object-9Q45SFH4YP37GX57B1MZ87RXK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/os_workgroup-3ZU1XGQ7QOG9YR7OOF7B8QH0Y.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/os_object-93AFWEWK9KI0YW51ZV2L05JD4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Spatial-6O8FBZNCQVTETELOU6BW4ZTNF.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/os_workgroup-1Z82NUA4D6S9AN7QVF1A2AYS4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Dispatch-17XS2Y4PJI0TGLMEMBNED49D7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Dispatch-AME883BYICEZG1E8HMWWZCTW5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreFoundation-1Z971UQ7JG4IX0UFRH06ZIHIE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/dnssd-8DXGEU5E4KOJ8D5QFVBSGB5IJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/XPC-7JPG85P8ONYL9VFKOW7C9SBCP.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreFoundation-EKGATA9X1Y3J8QD6QJP4V3K7L.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/dnssd-66TP9Q5BAZQ28RJF31694LWAM.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/XPC-5T84XGVT773EOHKSVT7IYFDGZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreGraphics-DI4IQSKYGGM52SKYFHCGF7YT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Security-B5NJ7Q4D91MNQGYTOW0DRDLTW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreAudioTypes-DRDOEFQXBI5TJACR9V2POO79X.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Spatial-ANIQ1E613RDJ3EUFOM7UYHCOW.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CFNetwork-B5ZRWMU0FVNN1USB9UPMN5QXG.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/os-49LJ5JIKV43OGBKNVUSCLMLMC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Security-7017IQ7XTF8D5UYFWH6Z1J7RP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreText-15FJ05OMWXQM4QIULVNU1X14Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreAudio-9T4A66NK3UKX3VRK3EA5FLN03.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ImageIO-A1YVSOHH1L4R3GR7UZ4FF8EY9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreAudioTypes-9BSRZACW36HFOWEC06O0AL2VC.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Foundation-6215M5K2WSJFXN6052K17OO1X.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreGraphics-B71TQVW90BLZAB8Z0R1XALH4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/os-755SNWOBCKI57FTM97MHZFWN8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CFNetwork-CDR36APFGZWV6A5A3IVX8H9T3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreAudio-EM5N4155C41GOXDP7A7MOK4PH.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/ImageIO-9Q4D954O6P6PSMK48OZM73MR6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreText-DRSF9BKUNF84JKDVHCVAYJ0PD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Foundation-59SR3B8HB2FNKUAY9SBFIU2EJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Accessibility-7PB9HNLQT2CLVW25IKOEKZH3Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreTransferable-3G4ABSTFUL4NP8TVJP5AZ4VB3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/UserNotifications-CC40M4U45Q3EGYKZ01X20KI3U.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/DataDetection-DGOR4XOMAURRUI4L03D3VQVT9.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/FileProvider-BJSBAJ46NN7WBY1MYIHM83SPK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Network-AO9FQ3AQCDIOQ47VIJTLXKUS6.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreMIDI-1JTPW45YNKBQA0844OD7V1RII.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/UIUtilities-E5A3AET2X7W5L5VZ5CVKOWB26.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/UniformTypeIdentifiers-2KZBZVR71R1CL87TPAHQHVC71.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_LocationEssentials-A8DT5F9BT23NTTHBVAFLQH82D.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/OpenGLES-FXO50N3SVDHAE4YU200Y9SR6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Network-BJYMSJKXS8TUIO06NSU8AE1N3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/IOSurface-6OOY6RPRR913QN8WVTEI6E3XX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/UniformTypeIdentifiers-AJILL0GCGDC640OIZL0XPWRZ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/DataDetection-CDV5UB6L9U2G8W2TNC6UNT2PC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/_LocationEssentials-EGAZ2D852K34GZY9UNEE0TM6E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/UserNotifications-AX44CWS4TY4ZFZPTJEBHJTYZK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreTransferable-974Q460FX5NBEKEY7ELRZDF4Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/FileProvider-D75ONZ7FZGXF5KCZTSWPQ3RQ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Metal-6GERPD4RYD19R3TH3ARUZINAQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreMIDI-2J2L7U2FQ6KRR1I5A32K89E75.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreLocation-A2CSGFKN3S70SQ9DI0F2V8EF5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/UIUtilities-8XMGHU4BTF8T7PACC3A1DBOUA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Symbols-7WRDCTRFD7IMR3Q1S0OHGITPA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/AudioToolbox-5C3LZGN7UZYTOFAQWO6YQSQ4E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/OpenGLES-77MNF60IPVY1QKWVW11CZRJGR.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/AVRouting-8ZBQABY5WMX4HPCRHM9YSFW60.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/AudioToolbox-ADP2EI9GS3G3FVLSBHSZ36NP7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Accessibility-BF7QL0IO01C84R1CBRWFPTBZ4.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/IOSurface-5AY0JZVZO14EO4M3NCIVV38LG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/AVRouting-4UPSRQIJ7IYTL3M3PS3HRBBIM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreVideo-9XSCG9PZVGOH3DLVM308IR5DJ.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreData-AZ1PMZKEK6JIKKGZWHMQX22H7.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/OSLog-CW4K8LZJZK8BAYOIX885MDSRA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Metal-1E8965IICNLFLTL9TSBOTP56T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreData-6HYXQJS1W3WEL21UTABTKIFJ5.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreLocation-3403KPTD8AUAG3K0HFMA4A0H9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/QuartzCore-6KR559O5ADO0Y5H1SVKMERKZV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreImage-BBDCLYEJQ149ZVB5AM9UO0RD8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreMedia-ETDSZDL6XUN9TBBO34K7U3LVO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/OSLog-C1LZGGZAO40WMK22PAJIEEEUI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Symbols-BVXS7PHU9C0ZDP5K46FG43Z3Q.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreVideo-2DXOX5ZS9XFBCFGAD4K6C5K7K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/SwiftUICore-AARMMFDGQZAHSOHMT9HOSTZCT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/UIKit-8UKA4T0P9OGAIVLYQBAMRZV4P.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreImage-3UOBDL6PRWNF6ERHWNTOCD23N.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/QuartzCore-6A873DIB6146Z1WMNM5SBIMHV.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/CoreMedia-DW555YJ2C6024OWF4N52PPIMF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/AVFAudio-2286127VQKUWZ1TESXAFASKY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/MediaToolbox-3DZI7Y6DPPJCZ4SNFRH50WB8S.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/SwiftUICore-5YPMVDGFOODRO4OKCW91T0GF3.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/UIKit-3CHAJB31G542ZT4F47QEVZP1E.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/MediaToolbox-9VW64POJSU87JBSBQVO79GL0V.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/AVFAudio-E8NJTT6SC2X1BB7F3UCKL46TB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/AVFoundation-7BLWQIEEZIH7YTDP3FECYJMLK.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/AVFoundation-3B2TFAHZFUKZ6VVCQ4CV964I5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Photos-BGDN06TXVDKE8QRAO7CFPQKP3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/SwiftUI-9RCXWHC2SYGI3IBISVE6PMDAA.pcm
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Photos-BO0MZVR3D8IA6P11N17UAW0MZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/PhotosUI-AX9P9822FPEM7NUF935ZXKZ9H.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ LingdongKangyang (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+EmitSwiftModule normal arm64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 Compiling\ APIClient.swift,\ AboutView.swift,\ AlertsView.swift,\ ArchiveTabView.swift,\ AvatarView.swift,\ ChatService.swift,\ ChatTabView.swift,\ ClinicalToolsView.swift,\ CoachConsultationsView.swift,\ CoachDetailView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/About/AboutView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Alerts/AlertsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Archive/ArchiveTabView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Profile/AvatarView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/ChatService.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Chat/ChatTabView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Clinical/ClinicalToolsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachConsultationsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachDetailView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/About/AboutView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Alerts/AlertsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Archive/ArchiveTabView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Profile/AvatarView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/ChatService.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Chat/ChatTabView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Clinical/ClinicalToolsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachConsultationsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachDetailView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 Compiling\ ServiceHubView.swift,\ SessionStore.swift,\ ShareCardView.swift,\ Tokens.swift,\ TongueView.swift,\ VoiceCommandView.swift,\ VoiceSheet.swift,\ WearableService.swift,\ WomenHealthView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Hub/ServiceHubView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/SessionStore.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Share/ShareCardView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/DesignSystem/Tokens.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Tongue/TongueView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Voice/VoiceCommandView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Voice/VoiceSheet.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/WearableService.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Women/WomenHealthView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Hub/ServiceHubView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/SessionStore.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Share/ShareCardView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/DesignSystem/Tokens.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Tongue/TongueView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Voice/VoiceCommandView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Voice/VoiceSheet.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/WearableService.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Women/WomenHealthView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 Compiling\ CoachesView.swift,\ Components.swift,\ ConsentView.swift,\ ConversationHistoryView.swift,\ DailyGuidanceView.swift,\ DailyReportView.swift,\ DemoMode.swift,\ DevicesView.swift,\ EscalationsView.swift,\ FamilyView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachesView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/DesignSystem/Components.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Consent/ConsentView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/History/ConversationHistoryView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Home/DailyGuidanceView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Report/DailyReportView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/DemoMode.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Devices/DevicesView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Clinical/EscalationsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Family/FamilyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachesView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/DesignSystem/Components.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Consent/ConsentView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/History/ConversationHistoryView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Home/DailyGuidanceView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Report/DailyReportView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/DemoMode.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Devices/DevicesView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Clinical/EscalationsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Family/FamilyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 Compiling\ GoalsTasksView.swift,\ HealthAPI.swift,\ HealthArchiveView.swift,\ HealthStatusView.swift,\ HomeTabView.swift,\ JoinFamilyView.swift,\ L10n.swift,\ LegalView.swift,\ LingdongKangyangApp.swift,\ LoginView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Goals/GoalsTasksView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/HealthAPI.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Archive/HealthArchiveView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Health/HealthStatusView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Main/HomeTabView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Family/JoinFamilyView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/L10n.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Legal/LegalView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/App/LingdongKangyangApp.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/LoginView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Goals/GoalsTasksView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/HealthAPI.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Archive/HealthArchiveView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Health/HealthStatusView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Main/HomeTabView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Family/JoinFamilyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/L10n.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Legal/LegalView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/App/LingdongKangyangApp.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/LoginView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/PhotosUI-907TGXGZH73LIJOAU6HI4OFSP.pcm
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for LingdongKangyang (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftDriver\ Compilation\ Requirements LingdongKangyang normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LingdongKangyang -Onone @/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-generated-files.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-own-target-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-project-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-Swift.h -working-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/SwiftUI-29OF96FM52OA8JMF0KCWO7NHZ.pcm
+
+Copy /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftmodule (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftmodule /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftdoc (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftdoc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.abi.json (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.abi.json /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftsourceinfo (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftsourceinfo /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ LingdongKangyang (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+EmitSwiftModule normal x86_64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 Compiling\ MembershipView.swift,\ MetricDetailView.swift,\ MonitorSettingsView.swift,\ OnboardingView.swift,\ PrivacyView.swift,\ ProfileTabView.swift,\ RealtimeVoiceClient.swift,\ RecordsCenterView.swift,\ ReferralView.swift,\ RegisterView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Membership/MembershipView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Metric/MetricDetailView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Settings/MonitorSettingsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Onboarding/OnboardingView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Privacy/PrivacyView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Profile/ProfileTabView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/RealtimeVoiceClient.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Records/RecordsCenterView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Referral/ReferralView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Auth/RegisterView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Membership/MembershipView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Metric/MetricDetailView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Settings/MonitorSettingsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Onboarding/OnboardingView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Privacy/PrivacyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Profile/ProfileTabView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/RealtimeVoiceClient.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/RealtimeVoiceClient.swift:165:67: warning: 'allowBluetooth' was deprecated in iOS 8.0: renamed to 'AVAudioSession.CategoryOptions.allowBluetoothHFP'
+                                    options: [.defaultToSpeaker, .allowBluetooth])
+                                                                  ^
+/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/RealtimeVoiceClient.swift:165:67: note: use 'AVAudioSession.CategoryOptions.allowBluetoothHFP' instead
+                                    options: [.defaultToSpeaker, .allowBluetooth])
+                                                                  ^~~~~~~~~~~~~~
+                                                                  AVAudioSession.CategoryOptions.allowBluetoothHFP
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Records/RecordsCenterView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Referral/ReferralView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Auth/RegisterView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for LingdongKangyang (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftDriver\ Compilation\ Requirements LingdongKangyang normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LingdongKangyang -Onone @/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-generated-files.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-own-target-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-project-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-Swift.h -working-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling CoachesView.swift, Components.swift, ConsentView.swift, ConversationHistoryView.swift, DailyGuidanceView.swift, DailyReportView.swift, DemoMode.swift, DevicesView.swift, EscalationsView.swift, FamilyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftCompile normal x86_64 Compiling\ GoalsTasksView.swift,\ HealthAPI.swift,\ HealthArchiveView.swift,\ HealthStatusView.swift,\ HomeTabView.swift,\ JoinFamilyView.swift,\ L10n.swift,\ LegalView.swift,\ LingdongKangyangApp.swift,\ LoginView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Goals/GoalsTasksView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/HealthAPI.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Archive/HealthArchiveView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Health/HealthStatusView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Main/HomeTabView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Family/JoinFamilyView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/L10n.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Legal/LegalView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/App/LingdongKangyangApp.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/LoginView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Goals/GoalsTasksView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/HealthAPI.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Archive/HealthArchiveView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Health/HealthStatusView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Main/HomeTabView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Family/JoinFamilyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/L10n.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Legal/LegalView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/App/LingdongKangyangApp.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/LoginView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 Compiling\ ServiceHubView.swift,\ SessionStore.swift,\ ShareCardView.swift,\ Tokens.swift,\ TongueView.swift,\ VoiceCommandView.swift,\ VoiceSheet.swift,\ WearableService.swift,\ WomenHealthView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Hub/ServiceHubView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/SessionStore.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Share/ShareCardView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/DesignSystem/Tokens.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Tongue/TongueView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Voice/VoiceCommandView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Voice/VoiceSheet.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/WearableService.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Women/WomenHealthView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Hub/ServiceHubView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/SessionStore.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Share/ShareCardView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/DesignSystem/Tokens.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Tongue/TongueView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Voice/VoiceCommandView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Voice/VoiceSheet.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/WearableService.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Women/WomenHealthView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling GoalsTasksView.swift, HealthAPI.swift, HealthArchiveView.swift, HealthStatusView.swift, HomeTabView.swift, JoinFamilyView.swift, L10n.swift, LegalView.swift, LingdongKangyangApp.swift, LoginView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources/LingdongKangyang-Swift.h /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-Swift.h /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-Swift.h (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-Swift.h -arch x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-Swift.h -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources/LingdongKangyang-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling ServiceHubView.swift, SessionStore.swift, ShareCardView.swift, Tokens.swift, TongueView.swift, VoiceCommandView.swift, VoiceSheet.swift, WearableService.swift, WomenHealthView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+Copy /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftmodule (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftmodule /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftdoc (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftdoc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.abi.json (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.abi.json /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftsourceinfo (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftsourceinfo /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ CoachesView.swift,\ Components.swift,\ ConsentView.swift,\ ConversationHistoryView.swift,\ DailyGuidanceView.swift,\ DailyReportView.swift,\ DemoMode.swift,\ DevicesView.swift,\ EscalationsView.swift,\ FamilyView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachesView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/DesignSystem/Components.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Consent/ConsentView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/History/ConversationHistoryView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Home/DailyGuidanceView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Report/DailyReportView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/DemoMode.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Devices/DevicesView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Clinical/EscalationsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Family/FamilyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachesView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/DesignSystem/Components.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Consent/ConsentView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/History/ConversationHistoryView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Home/DailyGuidanceView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Report/DailyReportView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/DemoMode.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Devices/DevicesView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Clinical/EscalationsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Family/FamilyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 Compiling\ APIClient.swift,\ AboutView.swift,\ AlertsView.swift,\ ArchiveTabView.swift,\ AvatarView.swift,\ ChatService.swift,\ ChatTabView.swift,\ ClinicalToolsView.swift,\ CoachConsultationsView.swift,\ CoachDetailView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/About/AboutView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Alerts/AlertsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Archive/ArchiveTabView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Profile/AvatarView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/ChatService.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Chat/ChatTabView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Clinical/ClinicalToolsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachConsultationsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachDetailView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/About/AboutView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Alerts/AlertsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Archive/ArchiveTabView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Profile/AvatarView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/ChatService.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Chat/ChatTabView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Clinical/ClinicalToolsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachConsultationsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Coaches/CoachDetailView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling APIClient.swift, AboutView.swift, AlertsView.swift, ArchiveTabView.swift, AvatarView.swift, ChatService.swift, ChatTabView.swift, ClinicalToolsView.swift, CoachConsultationsView.swift, CoachDetailView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling GoalsTasksView.swift, HealthAPI.swift, HealthArchiveView.swift, HealthStatusView.swift, HomeTabView.swift, JoinFamilyView.swift, L10n.swift, LegalView.swift, LingdongKangyangApp.swift, LoginView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftCompile normal arm64 Compiling\ MembershipView.swift,\ MetricDetailView.swift,\ MonitorSettingsView.swift,\ OnboardingView.swift,\ PrivacyView.swift,\ ProfileTabView.swift,\ RealtimeVoiceClient.swift,\ RecordsCenterView.swift,\ ReferralView.swift,\ RegisterView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Membership/MembershipView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Metric/MetricDetailView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Settings/MonitorSettingsView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Onboarding/OnboardingView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Privacy/PrivacyView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Profile/ProfileTabView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/RealtimeVoiceClient.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Records/RecordsCenterView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Referral/ReferralView.swift /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Auth/RegisterView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Membership/MembershipView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Metric/MetricDetailView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Settings/MonitorSettingsView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Onboarding/OnboardingView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Privacy/PrivacyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Profile/ProfileTabView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/RealtimeVoiceClient.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/RealtimeVoiceClient.swift:165:67: warning: 'allowBluetooth' was deprecated in iOS 8.0: renamed to 'AVAudioSession.CategoryOptions.allowBluetoothHFP'
+                                    options: [.defaultToSpeaker, .allowBluetooth])
+                                                                  ^
+/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Core/RealtimeVoiceClient.swift:165:67: note: use 'AVAudioSession.CategoryOptions.allowBluetoothHFP' instead
+                                    options: [.defaultToSpeaker, .allowBluetooth])
+                                                                  ^~~~~~~~~~~~~~
+                                                                  AVAudioSession.CategoryOptions.allowBluetoothHFP
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Records/RecordsCenterView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Referral/ReferralView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftCompile normal arm64 /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/LingdongKangyang/Features/Auth/RegisterView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling MembershipView.swift, MetricDetailView.swift, MonitorSettingsView.swift, OnboardingView.swift, PrivacyView.swift, ProfileTabView.swift, RealtimeVoiceClient.swift, RecordsCenterView.swift, ReferralView.swift, RegisterView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling ServiceHubView.swift, SessionStore.swift, ShareCardView.swift, Tokens.swift, TongueView.swift, VoiceCommandView.swift, VoiceSheet.swift, WearableService.swift, WomenHealthView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling CoachesView.swift, Components.swift, ConsentView.swift, ConversationHistoryView.swift, DailyGuidanceView.swift, DailyReportView.swift, DemoMode.swift, DevicesView.swift, EscalationsView.swift, FamilyView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling APIClient.swift, AboutView.swift, AlertsView.swift, ArchiveTabView.swift, AvatarView.swift, ChatService.swift, ChatTabView.swift, ClinicalToolsView.swift, CoachConsultationsView.swift, CoachDetailView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftDriver\ Compilation LingdongKangyang normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LingdongKangyang -Onone @/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target x86_64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-generated-files.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-own-target-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-project-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-Swift.h -working-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/LingdongKangyang.debug.dylib normal x86_64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.LinkFileList -install_name @rpath/LingdongKangyang.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.swiftmodule @/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/LingdongKangyang.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-ExecutorLinkFileList-normal-x86_64.txt (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    construct-stub-executor-link-file-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/LingdongKangyang.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+Ld /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/LingdongKangyang normal x86_64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios16.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/LingdongKangyang.debug.dylib -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/LingdongKangyang
+
+SwiftDriverJobDiscovery normal arm64 Compiling MembershipView.swift, MetricDetailView.swift, MonitorSettingsView.swift, OnboardingView.swift, PrivacyView.swift, ProfileTabView.swift, RealtimeVoiceClient.swift, RecordsCenterView.swift, ReferralView.swift, RegisterView.swift (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+SwiftDriver\ Compilation LingdongKangyang normal arm64 com.apple.xcode.tools.swift.compiler (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name LingdongKangyang -Onone @/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios16.0-simulator -g -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-generated-files.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-own-target-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-project-headers.hmap -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-Swift.h -working-directory /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/LingdongKangyang.debug.dylib normal arm64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -filelist /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.LinkFileList -install_name @rpath/LingdongKangyang.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.swiftmodule @/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/LingdongKangyang.debug.dylib
+
+CreateUniversalBinary /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/LingdongKangyang.debug.dylib normal arm64\ x86_64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/LingdongKangyang.debug.dylib /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/LingdongKangyang.debug.dylib -output /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/LingdongKangyang.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-ExecutorLinkFileList-normal-arm64.txt (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    construct-stub-executor-link-file-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/LingdongKangyang.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'LingdongKangyang' from project 'LingdongKangyang')
+
+Ld /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/LingdongKangyang normal arm64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -O0 -L/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -F/Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/LingdongKangyang.debug.dylib -o /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/LingdongKangyang
+
+CreateUniversalBinary /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/LingdongKangyang normal arm64\ x86_64 (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/Binary/LingdongKangyang /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/Binary/LingdongKangyang -output /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/LingdongKangyang
+
+CopySwiftLibs /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/LingdongKangyang.debug.dylib --scan-folder /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/Frameworks --scan-folder /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/PlugIns --scan-folder /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/SystemExtensions --scan-folder /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.tB2hcw/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.tB2hcw/Metal.xctoolchain --module-name LingdongKangyang --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 16.0 --bundle-identifier com.lingdong.kangyang.voice.ios --output /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app --target-triple arm64-apple-ios16.0-simulator --target-triple x86_64-apple-ios16.0-simulator --binary-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/LingdongKangyang --dependency-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang_dependency_info.dat --dependency-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang_dependency_info.dat --stringsdata-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftFileList --source-file-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftFileList --metadata-file-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/arm64/LingdongKangyang.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/Objects-normal/x86_64/LingdongKangyang.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-01 04:24:33.311 appintentsmetadataprocessor[2169:11023] Starting appintentsmetadataprocessor export
+2026-12-01 04:24:33.320 appintentsmetadataprocessor[2169:11023] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/Info.plist --temp-dir-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/ssu --bundle-id com.lingdong.kangyang.voice.ios --product-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app --extracted-metadata-path /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/Metadata.appintents --metadata-file-list /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Intermediates.noindex/LingdongKangyang.build/Debug-iphonesimulator/LingdongKangyang.build/LingdongKangyang.DependencyMetadataFileList --source-file /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app/Info.plist --archive-ssu-assets
+2026-12-01 04:24:33.350 appintentsnltrainingprocessor[2170:11024] Parsing options for appintentsnltrainingprocessor
+2026-12-01 04:24:33.351 appintentsnltrainingprocessor[2170:11024] Starting AppIntents SSU YAML Generation
+2026-12-01 04:24:33.355 appintentsnltrainingprocessor[2170:11024] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-RegisterExecutionPolicyException /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
+
+Validate /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    builtin-validationUtility /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app (in target 'LingdongKangyang' from project 'LingdongKangyang')
+    cd /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang
+    /usr/bin/touch -c /Users/runner/work/zhongyi/zhongyi/hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
+
+** BUILD SUCCEEDED **
+

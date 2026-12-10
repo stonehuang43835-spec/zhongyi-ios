@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_name">លីងដុង ពពកថែទាំ</string><string name="brand">លីងដុង ពពកថែទាំ</string><string name="brand_en">ពពកថែទាំ</string>    <string name="login_title">ចំណាយពេលរបស់អ្នក។
+តើអ្នកចង់និយាយអំពីអ្វីនៅថ្ងៃនេះ?</string>
+<string name="login_sub">កន្លែងជាដៃគូសម្រាប់ការថែទាំរបស់អ្នក។ កត់ត្រារាងកាយ ការគេង និងអារម្មណ៍ និងថ្ងៃដែលអ្នកត្រូវបានថែទាំ។</string><string name="account_hint">ទូរស័ព្ទ / អ៊ីមែល</string><string name="password_hint">ពាក្យសម្ងាត់</string><string name="server_hint">អាសយដ្ឋានម៉ាស៊ីនមេ</string><string name="login_action">ចូលកន្លែងថែទាំរបស់ខ្ញុំ</string><string name="home_greeting">អរុណសួស្តី</string><string name="home_question">ថ្ងៃនេះអ្នកចង់ចាប់ផ្តើមនៅឯណា?</string><string name="chat_hint">ចែករំលែកពីអារម្មណ៍របស់អ្នកឥឡូវនេះ ឬសួរសំណួរមួយ…</string><string name="nav_home">ថ្ងៃនេះ</string><string name="nav_chat">ជជែក</string><string name="nav_care">កំណត់ត្រា</string><string name="nav_profile">ខ្ញុំ</string><string name="login_role_user">អ្នកប្រើប្រាស់</string><string name="login_role_coach">គ្រូបង្វឹក</string><string name="login_welcome_back">ស្វាគមន៍ការត្រឡប់មកវិញ</string><string name="login_card_title">ត្រឡប់ទៅកាន់ទម្លាប់ថែទាំរបស់អ្នក</string><string name="login_first_time">មកទីនេះលើកដំបូងមែនទេ?</string><string name="login_register">បង្កើតគណនី</string><string name="login_connection">ការកំណត់ការតភ្ជាប់</string>    <string name="login_disclaimer">ព័ត៌មានរបស់អ្នកត្រូវបានប្រើសម្រាប់ការសន្ទនាការថែទាំប្រចាំថ្ងៃតែប៉ុណ្ណោះ។
+មិនមែនជាការជំនួសសម្រាប់ការណែនាំពីអ្នកជំនាញទេ។ ស្វែងរកជំនួយប្រសិនបើអ្នកមានអារម្មណ៍មិនស្រួល។</string>
+<string name="chat_thinking">កំពុងគិត</string><string name="greeting_night">ពេលយប់ជ្រៅ</string><string name="greeting_morning">អរុណសួស្តី</string><string name="greeting_noon">សួស្តីរសៀល</string><string name="greeting_afternoon">សួស្តីរសៀល</string><string name="greeting_evening">សួស្តីល្ងាច</string><string name="care_user">អ្នកប្រើការថែទាំ</string><string name="me">ខ្ញុំ</string><string name="member_record">កំណត់ត្រារបស់ %1$s</string><string name="family_space_count">លំហគ្រួសារ · %1$d នាក់</string><string name="family_space">លំហគ្រួសារ</string><string name="daily_care">ការថែទាំប្រចាំថ្ងៃ</string><string name="chat_quick_sleep">ថ្មីៗនេះខ្ញុំគេងមិនសូវបានល្អ</string><string name="chat_quick_throat">បំពង់ករបស់ខ្ញុំមានអារម្មណ៍មិនស្រួលបន្តិច</string><string name="chat_quick_today">តើខ្ញុំគួរធ្វើអ្វីនៅថ្ងៃនេះ?</string><string name="chat_quick_daily_status">ថ្ងៃនេះស្ថានភាពរាងកាយខ្ញុំយាងណា?</string>    <string name="chat_welcome">សួស្តី, %1$s.
+តើរាងកាយ និងអារម្មណ៍របស់អ្នកថ្ងៃនេះយ៉ាងម៉េចខ្លះ? សូមពណ៌នាតាមល្បឿនផ្ទាល់ខ្លួនរបស់អ្នក ឬកត់ត្រានូវអ្វីដែលអ្នកចង់ដឹង។</string>
+<string name="chat_default_title">ការពិគ្រោះយោបល់ថែទាំ</string><string name="chat_no_answer">ខ្ញុំបានឮអ្នកហើយ។ ខ្ញុំមិនអាចរៀបចំចម្លើយសមរម្យបានទេនៅពេលនេះ។ តើអ្នកអាចនិយាយវាតាមវិធីផ្សេងទៀតបានទេ?</string><string name="chat_connection_issue">មានបញ្ហាតូចមួយក្នុងការតភ្ជាប់។ ដកដង្ហើមធំៗ; អ្នកអាចព្យាយាមម្តងទៀតនៅពេលក្រោយ ឬកត់ត្រាអារម្មណ៍របស់អ្នកនៅក្នុងកំណត់ត្រា។</string><string name="login_language">ភាសា</string><string name="avatar_reading">កំពុងផ្ទុកព័ត៌មានសមាជិក សូមព្យាយាមម្តងទៀតក្នុងពេលឆាប់ៗ</string><string name="avatar_updated">រូបថតត្រូវបានធ្វើបច្ចុប្បន្នភាព</string><string name="avatar_upload_failed">ការបង្ហោះបរាជ័យ: </string><string name="avatar_desc">រូបថតប្រវត្តិរូប</string><string name="yucheng_ring">ឧបករណ៍ពាក់យូចេង</string><string name="yc_scan_hint">ប៉ះដើម្បីស្កេនរកឧបករណ៍ពាក់យូចេងនៅក្បែរ</string><string name="yc_scan">ស្កេនឧបករណ៍ពាក់ Yucheng</string><string name="yc_scanning">កំពុងស្កេន…</string><string name="yc_disconnect">ផ្ដាច់</string><string name="yc_disconnected">បានផ្ដាច់</string><string name="yc_scan_failed">មិនអាចចាប់ផ្តើមស្កេនបាន៖ </string><string name="yc_device_found">បានរកឃើញឧបករណ៍។ ជ្រើសរើសដើម្បីភ្ជាប់។</string><string name="yc_connecting">កំពុងភ្ជាប់…</string><string name="yc_connected">បានភ្ជាប់ឧបករណ៍ពាក់ Yucheng</string><string name="yc_not_named">គ្មានឈ្មោះ</string><string name="upload_health_doc">ផ្ទុកឡើងឯកសារសុខភាព</string><string name="yc_connect_failed">ការតភ្ជាប់បរាជ័យ</string><string name="yc_standard_ble">BLE ស្តង់ដារ</string><string name="yc_scan_hint_mac">ជ្រើសតាម MAC ឧបករណ៍</string>    <string name="i18n_lay_01">ទិន្នន័យឧបករណ៍ពាក់ រង់ចាំសមកាលកម្ម</string>
+    <string name="i18n_lay_02">អ្នកជំនួយសុខភាព AI គ្រាន់តែជាឯកសារយោងសុខភាព មិនជំនួសការព្យាបាលរបស់វេជ្ជបណ្ឌិតទេ។ ករណីបន្ទាន់សូមទូរស័ព្ទ 120 ភ្លាម។</string>
+    <string name="i18n_lay_03">អានរបាយការណ៍បាន · វិនិច្ឆ័យកម្រិតធ្ងន់ស្រាល · ផ្តល់វិធីព្យាបាលនៅផ្ទះ · ស្តាប់អ្នកនិយាយ</string>
+    <string name="i18n_lay_04">ខ្ញុំមិនចេញថ្នាំ មិនធ្វើរោគវិនិច្ឆ័យទេ។ ករណីបន្ទាន់សូមទូរស័ព្ទ 120 ការវិនិច្ឆ័យសំខាន់សូមស្តាប់វេជ្ជបណ្ឌិត។</string>
+    <string name="i18n_lay_05">មើលផែនការថែទាំសុខភាពថ្ងៃនេះ</string>
+    <string name="i18n_lay_06">ស្ថានភាពបន្ទាន់ សូមទូរស័ព្ទ 120</string>
+    <string name="i18n_lay_07">អានរបាយការណ៍មិនបាន</string>
+    <string name="i18n_lay_08">មិនស្រួលខ្លួន</string>
+    <string name="i18n_lay_09">គេងមិនលក់</string>
+    <string name="i18n_lay_10">ចង់និយាយជាមួយនរណាម្នាក់</string>
+    <string name="i18n_lay_11">វាស់ស្ទង់សុខភាពរាងកាយ</string>
+    <string name="i18n_lay_12">បន្ទាន់ · ទូរស័ព្ទ 120</string>
+    <string name="i18n_lay_13">ថាមពល --</string>
+    <string name="i18n_lay_14">ការវិភាគសុខភាព</string>
+    <string name="i18n_lay_15">រង់ចាំសមកាលកម្ម</string>
+    <string name="i18n_lay_16">បន្ទាប់ពីពាក់ខ្សែដៃ/ចិញ្ចៀន និងសមកាលកម្ម សូចនាករសុខភាពធម្មតាទាំងអស់នឹងបង្ហាញដោយស្វ័យប្រវត្តិនៅទីនេះ</string>
+    <string name="i18n_lay_17">មើលពិន្ទុសុខភាព និងការបកស្រាយ AI</string>
+    <string name="i18n_lay_18">មើលកញ្ចប់សមាជិក និងកូតានៅសល់</string>
+    <string name="i18n_lay_19">កំណត់ត្រាសុខភាព</string>
+    <string name="i18n_lay_20">កំណត់ត្រាការទំនាក់ទំនង</string>
+    <string name="i18n_lay_21">មើលសំឡេង/សំណួរតាមកាលបរិច្ឆេទ-ពេលវេលា អាចចែករំលែកបាន</string>
+    <string name="i18n_lay_22">ផែនការពិនិត្យឡើងវិញ</string>
+    <string name="i18n_lay_23">និន្នាការតេស្ត · ការពិនិត្យឡើងវិញលើកក្រោយ · រំលឹកមួយថ្ងៃមុន</string>
+    <string name="i18n_lay_24">កំណត់ត្រាសុខភាពគ្រួសារ</string>
+    <string name="i18n_lay_25">ពាក្យស្វាគមន៍ប្រចាំថ្ងៃ</string>
+    <string name="i18n_lay_26">បើកសំឡេង</string>
+    <string name="i18n_lay_27">សំឡេង</string>
+    <string name="i18n_lay_28">សំឡេងស្រីទន់ភ្លន់</string>
+    <string name="i18n_lay_29">ណែនាំមានរង្វាន់</string>
+    <string name="i18n_lay_30">ចែករំលែកទទួលបានពិន្ទុ</string>
+    <string name="i18n_lay_31">ព្រំដែនសុវត្ថិភាព និងការពន្យល់សមត្ថភាព</string>
+    <string name="i18n_lay_32">មិនបានភ្ជាប់</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">အသံ မရနိုင်ပါ</string>
+    <string name="voice_unavailable_message">ဤစက်တွင် အသံမှတ်မိခြင်း ဝန်ဆောင်မှု မရှိပါ။ စနစ်ဆက်တင်တွင် ထည့်သွင်း/ဖွင့်ပါ သို့မဟုတ် စာရိုက်ခြင်းသို့ ပြောင်းပါ။</string>
+    <string name="voice_use_text">စာသား သုံးမည်</string>
+    <string name="voice_error_message">အသံမှတ်မိခြင်း မအောင်မြင်ပါ။ စာသား သုံးနိုင်သည်။</string>
+    <string name="voice_error_status">မကြားရပါ။ ထပ်စမ်းရန် နှိပ်ပါ။</string>
+    <string name="voice_error_tip">ထပ်စမ်းပါ သို့မဟုတ် စာသား သုံးပါ။</string>
+</resources>

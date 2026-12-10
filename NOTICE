@@ -1,0 +1,107 @@
+NOTICE
+======
+
+Project : 灵动云医 (lingdongyunyi) — multi-agent TCM consultation platform
+Location: D:\DSH\zhongyi\zhongyi-agentic (source tree)
+License : MIT (see the LICENSE file; this NOTICE supplements it, it does not
+          replace it)
+
+This file records project provenance, upstream licensing evidence and the
+third-party components used by this deployment. The full analysis, the open
+questions and the commercial-use checklist live in
+D:\DSH\zhongyi\docs\UPSTREAM-LICENSE-STATUS.md.
+
+
+1. PROVENANCE
+-------------
+* Original repository (private, inaccessible without login):
+  GitCC  https://www.gitcc.com/manzhiqi/china-medical-miracle
+* Public mirror actually installed here:
+  Gitee  https://gitee.com/nanbowang/zhinengti-laile
+* Article that introduced the project:
+  https://mp.weixin.qq.com/s/zzfuZ7in3ZzqvH_bsQH_FA
+* Local workspace: the mirror tree was copied to zhongyi-agentic\ and then
+  patched locally (see section 3).
+
+
+2. UPSTREAM LICENSE DECLARATION (verbatim, preserved)
+------------------------------------------------------
+The upstream/mirror tree does NOT ship a standalone LICENSE file. The only
+license statement found in the tree is this line in backend/README.md, line
+265 (unchanged by this project):
+
+    License：MIT（医疗场景使用需遵守相关法规，建议结合专业医师审核）
+
+For the public Gitee mirror the license field is reported as undeclared.
+Because the evidence is a one-line README statement rather than a LICENSE
+file, a written confirmation from the copyright holder is still outstanding
+(see docs/UPSTREAM-LICENSE-STATUS.md, sections "待确认事项" and "授权确认模板").
+The MIT LICENSE added by this project expresses the license the upstream
+declaration claims; it does not by itself cure the missing authorization.
+
+
+3. LOCAL MODIFICATIONS (relative to the mirror)
+-----------------------------------------------
+* Brand renamed to 灵动云医 (lingdongyunyi); the legacy brand word was removed
+  from source, prompts, UI and configuration. Historical references to the
+  physician 张仲景 are intentionally preserved (they are not branding).
+* Backend/base-image pins aligned to uv.lock (Dockerfile uv sync --frozen).
+* APIYI (OpenAI-compatible) gateway integration and local .env bootstrap.
+* Deployment ports remapped to 7640-7647; docker-compose.full.yml adjusted.
+* Local operations scripts under D:\DSH\zhongyi\scripts\.
+* Compliance baseline: root LICENSE/NOTICE, upstream license status report,
+  PowerShell smoke test and backend unittest suites (tests/test_smoke.py,
+  tests/test_branding.py).
+* In progress: safety engine port (十八反/十九畏) and knowledge import; any
+  borrowed code keeps its own upstream license header (LingYi is Apache-2.0).
+
+All local modifications are derivative works of the upstream project and
+remain subject to the upstream license/authorization described in section 2.
+
+
+4. VENDORED THIRD-PARTY SOURCE
+------------------------------
+* Microsoft GraphRAG — MIT License, vendored under
+  backend/graphrag/ (its own license text is at
+  backend/graphrag/LICENSE, Copyright (c) Microsoft Corporation).
+  Keep that file in place when redistributing.
+
+
+5. THIRD-PARTY RUNTIME COMPONENTS (summary)
+-------------------------------------------
+| Component                | Version / image            | License                   | Commercial note |
+|--------------------------|----------------------------|---------------------------|-----------------|
+| Neo4j Community Edition  | neo4j:5.26.4               | GPLv3                     | copyleft; keep separate process, do not link/modify |
+| Redis                    | redis:7.2-alpine           | BSD-3-Clause (<=7.2)      | Redis 7.4+ is RSALv2/SSPLv1; do not bump without review |
+| Qdrant                   | qdrant/qdrant:v1.7.4       | Apache-2.0                | permissive |
+| PostgreSQL               | postgres:16-alpine         | PostgreSQL License        | permissive |
+| nginx (frontend image)   | nginx:alpine base          | BSD-2-Clause              | permissive |
+| Python runtime           | python:3.11-slim base      | PSF-2.0 + Debian licenses | permissive |
+| FastAPI / LangGraph /    | uv.lock pinned             | MIT                       | permissive |
+| LangChain / SQLModel ... |                            |                           |                 |
+| React / Vite / axios /   | package-lock pinned        | MIT / ISC                 | permissive |
+| react-router / uuid ...  |                            |                           |                 |
+| psycopg2 / psycopg       | (if installed)             | LGPL-3.0-or-later         | dynamic linking only; do not fork |
+| LingYi (rules/data,      | reference only             | Apache-2.0                | keep NOTICE/attribution when ported |
+|  borrowed by local work) |                            |                           |                 |
+| Ancient TCM texts        | public domain              | no copyright (pre-1929)   | verify modern annotations separately |
+
+This table is a summary. The authoritative list, per-dependency notes and the
+pre-commercial checklist are in docs/UPSTREAM-LICENSE-STATUS.md.
+
+
+6. MEDICAL DISCLAIMER
+---------------------
+This software provides TCM information for reference and education only. It is
+not a medical device, does not provide a diagnosis, and must not replace a
+licensed TCM practitioner. Production medical use is subject to the applicable
+laws and regulations (for example medical data protection and practitioner
+licensing rules); combining it with professional review is strongly advised.
+
+
+7. CONTACT / ISSUES
+-------------------
+* Upstream author (GitCC manzhiqi/china-medical-miracle) is the preferred point
+  of contact for licensing confirmation and redistribution permission.
+* Track compliance tasks in the project issue tracker; record the author's
+  written reply together with this repository.

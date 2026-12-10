@@ -72,6 +72,7 @@
     <string name="ve_thinking">Let me think for a moment, please wait.</string>
     <string name="ve_please_wait">Please wait</string>
     <string name="ve_thinking_master">Let me think for a moment, please wait.</string>
+    <string name="ve_thinking_deep">Please wait, I\'m still thinking it over.</string>
     <string name="ve_custom_wake_title">Custom wake word</string>
     <string name="ve_custom_wake_hint">Custom wake word and end phrase</string>
     <string name="ve_livekit_primary">Real-time voice · Recommended</string>

@@ -5567,6 +5567,142 @@
     {
       "name": "care_analyzing",
       "value": "Analyzing…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "Last night"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "Today's nap"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "No complete last-night sleep record yet"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "Last night's full sleep."
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "Today's nap; there is no complete last-night record yet. Do not count a nap as last night's sleep."
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "Based on your health profile"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "Delete conversation"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "This cannot be undone."
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "This week"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "This month"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "vs previous day"
+    },
+    {
+      "name": "h2_flat",
+      "value": "Flat"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "Account & Benefits"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "Health Records & Plans"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "Voice & Devices"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "Family & Safety"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "Settings & Help"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "Records Center"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "Wake Word"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "Voice Robot"
+    },
+    {
+      "name": "ia_devices",
+      "value": "Devices & Data"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "Elder Location"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "Safety Boundaries"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "Elder Mode"
+    },
+    {
+      "name": "ia_search",
+      "value": "Search"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "Enter a feature name, e.g. reports, devices, SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "Profile / Reports / Devices / Settings"
+    },
+    {
+      "name": "ia_recent",
+      "value": "Recently used"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "No matches. Try another keyword."
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "Family Health Records"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "My Chronic Care Plan"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "Follow-up Plan"
     }
   ]
 }

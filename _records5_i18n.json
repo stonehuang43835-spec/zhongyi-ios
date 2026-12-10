@@ -1,0 +1,102 @@
+{
+  "zh-CN": {
+    "rec.layout.home": "健康档案",
+    "rec.layout.families": "家庭档案",
+    "rec.layout.history": "历史查询",
+    "rec.layout.backChat": "返回问询",
+    "rec.layout.logout": "退出",
+    "rec.layout.logoutTitle": "退出登录",
+    "rec.layout.back": "返回",
+    "rec.layout.me": "我"
+  },
+  "en": {
+    "rec.layout.home": "Health Records",
+    "rec.layout.families": "Family Records",
+    "rec.layout.history": "History Query",
+    "rec.layout.backChat": "Back to Inquiry",
+    "rec.layout.logout": "Logout",
+    "rec.layout.logoutTitle": "Log Out",
+    "rec.layout.back": "Back",
+    "rec.layout.me": "Me"
+  },
+  "th-TH": {
+    "rec.layout.home": "ประวัติสุขภาพ",
+    "rec.layout.families": "ประวัติครอบครัว",
+    "rec.layout.history": "ประวัติ",
+    "rec.layout.backChat": "กลับไปสอบถาม",
+    "rec.layout.logout": "ออกจากระบบ",
+    "rec.layout.logoutTitle": "ออกจากระบบ",
+    "rec.layout.back": "กลับ",
+    "rec.layout.me": "ของฉัน"
+  },
+  "vi-VN": {
+    "rec.layout.home": "Hồ sơ sức khỏe",
+    "rec.layout.families": "Hồ sơ gia đình",
+    "rec.layout.history": "Lịch sử tra cứu",
+    "rec.layout.backChat": "Quay lại hỏi đáp",
+    "rec.layout.logout": "Đăng xuất",
+    "rec.layout.logoutTitle": "Đăng xuất",
+    "rec.layout.back": "Quay lại",
+    "rec.layout.me": "Tôi"
+  },
+  "id-ID": {
+    "rec.layout.home": "Catatan Kesehatan",
+    "rec.layout.families": "Catatan Keluarga",
+    "rec.layout.history": "Pencarian Riwayat",
+    "rec.layout.backChat": "Kembali ke Konsultasi",
+    "rec.layout.logout": "Keluar",
+    "rec.layout.logoutTitle": "Keluar Akun",
+    "rec.layout.back": "Kembali",
+    "rec.layout.me": "Saya"
+  },
+  "ms-MY": {
+    "rec.layout.home": "Profil Kesihatan",
+    "rec.layout.families": "Profil Keluarga",
+    "rec.layout.history": "Semakan Sejarah",
+    "rec.layout.backChat": "Kembali ke Pertanyaan",
+    "rec.layout.logout": "Log Keluar",
+    "rec.layout.logoutTitle": "Log Keluar",
+    "rec.layout.back": "Kembali",
+    "rec.layout.me": "Saya"
+  },
+  "fil-PH": {
+    "rec.layout.home": "Rekord ng Kalusugan",
+    "rec.layout.families": "Rekord ng Pamilya",
+    "rec.layout.history": "Kasaysayan",
+    "rec.layout.backChat": "Bumalik sa Usapan",
+    "rec.layout.logout": "Mag-logout",
+    "rec.layout.logoutTitle": "Mag-logout",
+    "rec.layout.back": "Bumalik",
+    "rec.layout.me": "Ako"
+  },
+  "km-KH": {
+    "rec.layout.home": "កំណត់ត្រាសុខភាព",
+    "rec.layout.families": "កំណត់ត្រាគ្រួសារ",
+    "rec.layout.history": "ប្រវត្តិ",
+    "rec.layout.backChat": "ត្រឡប់ទៅការសាកសួរ",
+    "rec.layout.logout": "ចាកចេញ",
+    "rec.layout.logoutTitle": "ចាកចេញពីប្រព័ន្ធ",
+    "rec.layout.back": "ត្រឡប់",
+    "rec.layout.me": "ខ្ញុំ"
+  },
+  "lo-LA": {
+    "rec.layout.home": "ບັນທຶກສຸຂະພາບ",
+    "rec.layout.families": "ບັນທຶກຄອບຄົວ",
+    "rec.layout.history": "ປະຫວັດການສອບຖາມ",
+    "rec.layout.backChat": "ກັບໄປສອບຖາມ",
+    "rec.layout.logout": "ອອກຈາກລະບົບ",
+    "rec.layout.logoutTitle": "ອອກຈາກລະບົບ",
+    "rec.layout.back": "ກັບຄືນ",
+    "rec.layout.me": "ຂ້ອຍ"
+  },
+  "my-MM": {
+    "rec.layout.home": "ကျန်းမာရေးမှတ်တမ်း",
+    "rec.layout.families": "မိသားစုမှတ်တမ်း",
+    "rec.layout.history": "သမိုင်းရှာဖွေမှု",
+    "rec.layout.backChat": "ပြန်လည်မေးမြန်းရန်",
+    "rec.layout.logout": "ထွက်ရန်",
+    "rec.layout.logoutTitle": "အကောင့်ထွက်ရန်",
+    "rec.layout.back": "ပြန်ရန်",
+    "rec.layout.me": "ကျွန်ုပ်"
+  }
+}

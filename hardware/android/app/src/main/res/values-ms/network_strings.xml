@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_error_retry">Sambungan rangkaian gagal. Sila semak rangkaian dan cuba lagi.</string>
+</resources>

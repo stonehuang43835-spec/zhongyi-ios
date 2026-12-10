@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">Bản ghi gần nhất · %1$s</string>
+    <string name="fb_partial_recent_hint">Một số chỉ số là bản ghi gần nhất, không phải giá trị thời gian thực</string>
+    <string name="fb_role_creator">Người tạo</string>
+    <string name="fb_role_member">Thành viên gia đình</string>
+    <string name="fb_family_meta">Thành viên %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">Thành viên %1$d / %2$d · Người tạo %3$s</string>
+    <string name="fb_tongue_group_today">Hôm nay</string>
+    <string name="fb_tongue_group_yesterday">Hôm qua</string>
+    <string name="fb_tongue_history_empty">Chưa đọc được bản ghi lưỡi. Nếu vừa chụp ảnh, hãy xem dòng thời gian My Health Records; trang này tự động làm mới khi mở lại.</string>
+    <string name="fb_tongue_refresh">Làm mới</string>
+    <string name="fb_tongue_hint">Chạm vào một bản ghi để xem phân tích đầy đủ.</string>
+    <string name="fb_tongue_color">Màu lưỡi</string>
+    <string name="fb_tongue_shape">Hình dạng lưỡi</string>
+    <string name="fb_tongue_coating_color">Màu rêu lưỡi</string>
+    <string name="fb_tongue_coating_texture">Chất rêu lưỡi</string>
+    <string name="fb_tongue_analysis">Phân tích</string>
+    <string name="fb_tongue_hints">Gợi ý chăm sóc</string>
+    <string name="fb_tongue_fields_missing">Bản ghi này chỉ lưu tóm tắt; chưa có đầy đủ trường (có thể do phiên bản cũ).</string>
+    <string name="fb_tongue_not_saved">Lần này chưa được lưu</string>
+    <string name="fb_tongue_retry">Thử phân tích lại</string>
+    <string name="fb_tongue_too_large">Ảnh quá lớn. Vui lòng chọn ảnh khác (khuyến nghị dưới 6 MB).</string>
+    <string name="fb_tongue_network_failed">Lỗi mạng. Ảnh đã được giữ lại; vui lòng thử lại sau.</string>
+    <string name="fb_tongue_analysis_failed">Phân tích thất bại và chưa được lưu. Ảnh đã được giữ lại; bạn có thể thử lại.</string>
+</resources>

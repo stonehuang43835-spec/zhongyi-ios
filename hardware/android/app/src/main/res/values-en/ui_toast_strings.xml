@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ujt_d21e2bf0b915">You can upload physical examination reports or test sheets and add them to your records later.</string>
+    <string name="ujt_7bcb94bebc42">This conversation has no messages yet.</string>
+    <string name="ujt_5388e28443bc">No recoverable historical inquiries yet.</string>
+    <string name="ujt_3dab07449161">Failed to read history:</string>
+    <string name="ujt_6a721b060a53">Login expired. Please log in again to view history.</string>
+    <string name="ujt_31fcfb85a471">Today there is 1 to-do and 1 gentle reminder.</string>
+    <string name="ujt_3c1312663589">14:00 · Afternoon hydration reminder</string>
+    <string name="ujt_9e116a9546da">Please dial 120 manually.</string>
+    <string name="ujt_b6f7865dc16a">No speech recognition service available on this device.</string>
+    <string name="ujt_0e37efff8dad">Login expired. Please log in again.</string>
+    <string name="ujt_01781bf72cff">Microphone permission is required for voice inquiries.</string>
+</resources>

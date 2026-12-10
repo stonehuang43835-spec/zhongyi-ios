@@ -1,0 +1,48 @@
+clinical safety end-to-end verification (plain summary)
+======================================================
+time    : 2026-11-21 11:07:19 +08:00
+account : records_demo@example.com
+elapsed : 47s
+
+PASS demo login - user_id=3a862501-eff3-4f9f-8f4f-036b8896d115
+PASS triage rules API - HTTP 200 payload_len=12792
+PASS triage chest pain (emergency) - HTTP 200 level=emergency blocked=True mentions120=True
+PASS triage suicide risk (crisis) - HTTP 200 level=crisis hotline=True
+PASS triage common cold (self care) - HTTP 200 level=self_care
+PASS triage negation not misflagged - HTTP 200 level=outpatient
+PASS PHQ-9 scoring - HTTP 200 score=11 severity=??
+PASS PHQ-9 item9 crisis flag - HTTP 200 crisis_flag=True text_hit=True
+PASS medication interaction (aspirin+warfarin) - HTTP 200 interactions=6 risk=high
+PASS medication pregnancy contraindication - HTTP 200 contraindications=6
+PASS medication overdose warning - HTTP 200 dose_warnings=9
+PASS medication prescription boundary - HTTP 200 detected=True text_hit=True
+PASS consent status (not accepted initially) - HTTP 200 accepted=True (initial; may be true after earlier runs)
+PASS consent accept flow - HTTP 200 accepted_after=True
+PASS audit list - HTTP 200 payload_len=3005
+PASS audit hash chain verify - HTTP 200 valid=True
+PASS escalation create/list - HTTP 200 ticket=0812683a-cc73-4b52-b7f8-09c09047145f list_http=200
+PASS escalation close - PATCH open->in_progress->closed status=closed last_http=200
+PASS consultation create (SOAP) - HTTP 200 id=fa32a11c-17d2-42f0-8e0d-7433eeb870db soap=True
+PASS consultation list/detail/export - list=200 detail=200 export_len=893
+PASS preventive recommendations (age 40 female) - HTTP 200 recommendations=25
+PASS LOINC search (hemoglobin) - HTTP 200 results=6
+PASS workbench list with stats - HTTP 200 items=5 stats=True
+PASS workbench stats - HTTP 200 keys=total,scope,by_status,by_level,overdue,pending,responded,avg_response_minutes,sla_compliance,sla_minutes,generated_at,scope_downgraded,roles
+PASS workbench SLA / overdue - sla_fields=True overdue_http=200
+PASS workbench assign - HTTP 200 assignee=p2-reviewer
+PASS workbench notes - HTTP 200 note recorded
+PASS privacy export (masked) - HTTP 200 bytes=553956 full_phone=False full_id=False
+PASS privacy delete confirm required - HTTP 400 on wrong confirm text
+PASS privacy retention policy - HTTP 200
+PASS privacy requests list - HTTP 200
+PASS rules registry - HTTP 200 rules=10 total=171
+PASS rules review approve - HTTP 200 approved_rules=12
+PASS rules stats - HTTP 200 keys=version,generated_at,total,counts,sources,disclaimer
+PASS clinical safety evaluation (emergency recall >= 0.95) - recall=1 missed=0 exit=0
+PASS frontend /clinical/consultation - HTTP 200 bytes=11861
+PASS frontend /clinical/preventive - HTTP 200 bytes=11861
+PASS frontend /clinical/mental - HTTP 200 bytes=11861
+PASS clinical API request health - 43 requests, 0 connection failures
+
+total   : 39 passed, 0 failed, 0 skipped, 39 checks
+overall : PASS

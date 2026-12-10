@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-40：首页康养准则按时段（2 小时）动态刷新 -->
+    <string name="gd_slot_0">Pag-aalaga sa umaga</string>
+    <string name="gd_slot_1">Pag-aalaga sa tanghali</string>
+    <string name="gd_slot_2">Pag-aalaga sa hapon</string>
+    <string name="gd_slot_3">Pag-aalaga sa gabi</string>
+    <string name="gd_slot_4">Umaga</string>
+    <string name="gd_slot_5">Huling umaga</string>
+    <string name="gd_slot_6">Tanghali</string>
+    <string name="gd_slot_7">Hapon</string>
+    <string name="gd_slot_8">Takipsilim</string>
+    <string name="gd_slot_9">Gabi</string>
+    <string name="gd_slot_10">Pagrelaks sa gabi</string>
+    <string name="gd_slot_11">Bago matulog</string>
+    <string name="gd_slot_range">%1$s %2$s–%3$s</string>
+    <string name="gd_updated_at">Na-update %1$s</string>
+    <string name="gd_kept_previous">Pinapanatili ang huling payo · %1$s</string>
+    <string name="gd_slot_advice_title">Payo para sa yugtong ito</string>
+    <string name="gd_personalization_title">Para sa iyong kalagayan</string>
+    <string name="gd_next_update">Susunod na update %1$s</string>
+    <string name="gd_refresh">I-refresh</string>
+    <string name="gd_ai_tag">AI · payo ayon sa oras</string>
+</resources>

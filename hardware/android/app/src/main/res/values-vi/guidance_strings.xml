@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-40：首页康养准则按时段（2 小时）动态刷新 -->
+    <string name="gd_slot_0">Chăm sóc buổi sáng</string>
+    <string name="gd_slot_1">Chăm sóc buổi trưa</string>
+    <string name="gd_slot_2">Chăm sóc buổi chiều</string>
+    <string name="gd_slot_3">Chăm sóc buổi tối</string>
+    <string name="gd_slot_4">Buổi sáng</string>
+    <string name="gd_slot_5">Cuối buổi sáng</string>
+    <string name="gd_slot_6">Giữa trưa</string>
+    <string name="gd_slot_7">Buổi chiều</string>
+    <string name="gd_slot_8">Chạng vạng</string>
+    <string name="gd_slot_9">Buổi tối</string>
+    <string name="gd_slot_10">Thư giãn ban đêm</string>
+    <string name="gd_slot_11">Trước khi ngủ</string>
+    <string name="gd_slot_range">%1$s %2$s–%3$s</string>
+    <string name="gd_updated_at">Cập nhật %1$s</string>
+    <string name="gd_kept_previous">Giữ lời khuyên mới nhất · %1$s</string>
+    <string name="gd_slot_advice_title">Lời khuyên cho khung giờ này</string>
+    <string name="gd_personalization_title">Theo tình trạng của bạn</string>
+    <string name="gd_next_update">Cập nhật tiếp theo %1$s</string>
+    <string name="gd_refresh">Làm mới</string>
+    <string name="gd_ai_tag">AI · lời khuyên theo khung giờ</string>
+</resources>

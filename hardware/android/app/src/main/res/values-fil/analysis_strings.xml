@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 「正在分析 / AI 生成中」统一提示：爱马仕橙 + 动态百分比（%1$d%% 由 AnalysisProgress 格式化） -->
+    <string name="analysis_percent">Sinusuri… %1$d%%</string>
+    <string name="analysis_ai_overview">Pinagsasama ng AI ang iyong profile, mga checkup, at data ng wearable… %1$d%%</string>
+    <string name="analysis_tongue_title">Sinusuri ng AI ang larawan ng dila… %1$d%%</string>
+    <string name="analysis_tongue_body">Sinusuri ang larawan ng dila, maghintay lang… %1$d%%</string>
+    <string name="analysis_health_status">Sinusuri ang iyong profile at mga sukatan… %1$d%%</string>
+    <string name="analysis_measure_done">Tapos na ang pagsukat, sinusuri… %1$d%%</string>
+    <string name="analysis_ecg_ai">Binibigyang-kahulugan ng AI… %1$d%%</string>
+    <string name="analysis_ecg_done">Tapos ang pagbibigay-kahulugan · Para sa sanggunian lamang, hindi diagnosis</string>
+    <string name="analysis_ecg_failed">Hindi available ang interpretasyon ng AI; ipinapakita ang lokal na pagsusuri</string>
+    <string name="analysis_chat_thinking">Nag-iisip ang AI… %1$d%%</string>
+    <string name="analysis_guidance">Binubuo ang gabay ngayong araw… %1$d%%</string>
+    <string name="analysis_guidance_detail">Binubuo ang gabay ngayong araw mula sa profile at huling 3 araw na data… %1$d%%</string>
+    <string name="analysis_records_parsing">Sinusuri ang ulat ng checkup; hinahanap ang tunay na petsa at mga sukatan… %1$d%%</string>
+    <string name="analysis_invite">Binubuo ang invite code… %1$d%%</string>
+    <string name="analysis_health_brief">Pinagsasama ng AI ang iyong profile at mga sukatan… %1$d%%</string>
+    <string name="analysis_measure_bp">Sinusukat ang presyon ng dugo: manatiling kalmado at ilagay nang pantay ang braso… %1$d%%</string>
+    <string name="analysis_measure_bp_real">Sinusukat ang presyon ng dugo: %1$d%% · manatiling kalmado at ilagay nang pantay ang braso…</string>
+    <string name="analysis_measure_temp_wait">Sinusukat ang temperatura, panatilihing suot ang smart wearable…</string>
+    <string name="analysis_measure_temp_progress">Sinusukat ang temperatura: %1$d%%…</string>
+    <string name="analysis_measure_temp_real">Sinusukat ang temperatura: %1$d%% · %2$.1f℃</string>
+    <string name="analysis_failed">Bigo ang pagsusuri, subukan muli mamaya</string>
+    <string name="analysis_scoring">Nag-iiskor… %1$d%%</string>
+    <string name="analysis_preventive">Kinukuha ang payo sa preventive care… %1$d%%</string>
+</resources>

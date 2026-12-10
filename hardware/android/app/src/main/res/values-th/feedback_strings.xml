@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">บันทึกล่าสุด · %1$s</string>
+    <string name="fb_partial_recent_hint">บางตัวชี้วัดเป็นบันทึกล่าสุด ไม่ใช่ค่าตามเวลาจริง</string>
+    <string name="fb_role_creator">ผู้สร้าง</string>
+    <string name="fb_role_member">สมาชิกครอบครัว</string>
+    <string name="fb_family_meta">สมาชิก %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">สมาชิก %1$d / %2$d · ผู้สร้าง %3$s</string>
+    <string name="fb_tongue_group_today">วันนี้</string>
+    <string name="fb_tongue_group_yesterday">เมื่อวาน</string>
+    <string name="fb_tongue_history_empty">ยังอ่านบันทึกลิ้นไม่ได้ หากเพิ่งถ่ายภาพ โปรดดูในไทม์ไลน์ My Health Records หน้านี้จะรีเฟรชอัตโนมัติเมื่อเปิดใหม่</string>
+    <string name="fb_tongue_refresh">รีเฟรช</string>
+    <string name="fb_tongue_hint">แตะบันทึกเพื่อดูการวิเคราะห์ฉบับเต็ม</string>
+    <string name="fb_tongue_color">สีลิ้น</string>
+    <string name="fb_tongue_shape">รูปร่างลิ้น</string>
+    <string name="fb_tongue_coating_color">สีฝ้าลิ้น</string>
+    <string name="fb_tongue_coating_texture">ลักษณะฝ้าลิ้น</string>
+    <string name="fb_tongue_analysis">การวิเคราะห์</string>
+    <string name="fb_tongue_hints">คำแนะนำการดูแล</string>
+    <string name="fb_tongue_fields_missing">บันทึกนี้เก็บเฉพาะบทสรุป ฟิลด์เต็มยังไม่มีให้บริการ (อาจบันทึกจากเวอร์ชันเก่า)</string>
+    <string name="fb_tongue_not_saved">ครั้งนี้ไม่ได้บันทึก</string>
+    <string name="fb_tongue_retry">ลองวิเคราะห์อีกครั้ง</string>
+    <string name="fb_tongue_too_large">รูปภาพใหญ่เกินไป โปรดเลือกรูปอื่น (แนะนำต่ำกว่า 6 MB)</string>
+    <string name="fb_tongue_network_failed">ปัญหาเครือข่าย รูปภาพถูกเก็บไว้ โปรดลองใหม่ภายหลัง</string>
+    <string name="fb_tongue_analysis_failed">การวิเคราะห์ล้มเหลวและไม่ได้บันทึก รูปภาพถูกเก็บไว้ คุณสามารถลองใหม่ได้</string>
+</resources>

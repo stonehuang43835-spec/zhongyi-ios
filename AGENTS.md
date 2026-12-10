@@ -23,6 +23,75 @@
   不得只回答“看不到/不知道”。
 - 违反上述任何一条视为 **P0**，必须从代码级修复并给出日志/截图证据；不得只在文档里写“已排期”。
 
+## ⚠️ 问题登记册与发布前防回归（P0，所有会话必读）
+
+- **单一事实来源**：`docs/ISSUE_REGISTER.json` + `docs/ISSUE_REGISTER.md`。反复出现的问题（睡眠午睡被写成昨夜、44 小时、`[[p=400]]`、问询不落库等）先查登记册，禁止每次重新发明修法。
+- 任何修复必须更新登记册（ID/现象/根因/修复/回归证据/状态），并运行 `_scratch/release_gate_known_issues.py`，看到 `ISSUE_REGISTRY_GATE PASS`。
+- `_scratch/publish_next.py --execute` 已内置该门禁；门禁失败必须中止发布，不得用 `--allow-*` 绕过。
+- 同一问题第二次出现且登记册没有对应回归项，视为 P0 流程事故。
+
+## ⚠️ 问询综合评估与时段规则（2026-12-05 用户强制指定，P0）
+
+- **术语必须分清（2026-12-05 用户纠正，P0）**：
+  - **康养知识库** = 程序内置的专业医学、护理、康复、营养等通用知识库（原“本程序知识库/公共知识库”，KB v2）；
+  - **个人知识库** = 用户自己上传/维护的私有知识库（私有 RAG-Wiki，只自己可见）；
+  - **个人健康档案 / 记录** = 当前成员的健康档案、历史记录、最新检查单/体检表、舌象、今日上报、穿戴数据；
+    “个人知识库”与“个人健康档案/记录”不得混用；
+  - **大模型** = API 服务商提供的模型；ESP 设备语音时优先使用小智大模型。
+- **含“分析”强制对话框模式（2026-12-07 用户指定，P0）**：用户问题含“分析”（“不分析/不用分析/不需要分析/
+  无需分析/别分析/不要分析”等否定除外），**一律走对话框模式**：康养知识库 + 大模型 + 个人知识库，
+  不得直接按数据/记录/本地知识库短答；ESP/手机语音同样先问“简短还是详细”再生成。
+- **查询顺序**：
+  - 纯个人事实/数据查询（我的血压、我11月29日吃了什么、舌象记录）先查个人档案/记录；
+  - 健康分析/症状解释/知识问答：先查**内置公共知识库**，再结合个人档案/记录，最后才由大模型综合；
+  - 不得用模型常识替代公共知识库，也不得用公共知识库替代个人记录。
+- **综合/整体/全面类问题**（“我现在身体综合情况如何 / 我的身体状况 / 整体评估”等）必须走
+  `service/consultation_assessment.py` 的确定性个性化评估：总体判断 + ≥2 条具体数据 +
+  舌象/体质 + 最近检查风险 + 当前时段 2–3 条 + 复测复查 + 边界。不得只回血压和睡眠两句。
+- **所有回答必须带当前时间与时段规则**（`service/care_time_context.py`）：现在是下午/傍晚/晚上，
+  禁止建议“今早/今天早上/去公园慢走…”；用户上午已完成的活动只能写“您今天早上已经…”，
+  不得当成现在的待办。模型输出用 `sanitize_time_advice()` 兜底。
+- **文字问询不得复用语音提示词**：文字通道用 `voice_prompt_v3.text_system_prompt()`
+  （250–500 字、分段、引用个人数据），语音通道才用 `stream_system_prompt()`（2–4 句/120 字）。
+  `/voice/turn/text-stream`、`/chat/generate` 与语音 `/turn*` 必须分开注入。
+- **短版/完整版**：语音/设备用 `comprehensive_assessment_answer(..., brief=True)`（约 100–140 字）；
+  文字问询用完整版。
+- **睡眠口径（2026-12-05，P0）**：任何问询/综合评估必须区分“昨晚整夜睡眠”和“今天午睡/小睡”；
+  `sleep.latest_at` 是醒来时间（UTC 裸时间），不能把最新一条 0.4 小时午睡说成整夜睡眠，也不能把午睡与整夜相加。
+  使用 `service/sleep_insight.py::summarize()` 查 36 小时明细分类；只有整夜睡眠 <6 小时才提示睡眠不足；
+  只有午睡时明确说“昨晚整夜睡眠还没有完整记录，不能把午睡当成整夜睡眠”。
+  语音 `/companion/stream`、`/voice/turn*`、文字问询、LLM 上下文、每日汇总必须同口径。
+- **回归门禁**：改问询链路必须跑
+  `python _scratch/backend_fix/test_consultation_quality.py`（时段/意图/渲染/截图原句/提示词 20 项），
+  并核对“下午问综合情况不再出现今早建议、回答含舌象/检查/复测”。
+- 违反任一条视为 **P0**，必须代码级修复并留测试证据；不得只改提示词或只写文档。
+- 2026-12-05 已部署生产并验证：`QUERY_TYPE=health_assessment`、565 字、下午问候、无“今早去”建议；
+  语音短版 91 字。改动问询链路后必须重新做这项生产验证。
+- **ESP/小智 MCP 语音短答（2026-12-05，P0）**：`xiaozhi_mcp._answer` 与 `xiaozhi_gateway` 的
+  短答模型必须 `max_tokens>=600` 且 `extra_body={"thinking":{"type":"disabled"}}`；
+  `deepseek-v4-flash` 是推理模型，320 tokens 会被 reasoning 吃光、content 为空、最后播“没查到”。
+  症状问句跳过 `preanswer` 与向量 KB，空答走 `symptom_consult_service.build_symptom_answer()`，
+  禁止恢复“我这边暂时没查到”。`start_xiaozhi_mcp()` 必须保留 `_warm_answer_stack()` 预热，
+  否则冷进程首问会多 10–15s。详见 `docs/esp-mcp-symptom-timeout-2026-12-05.md`。
+
+## 穿戴设备同步与睡眠总规则（2026-12-04，1.5.433 起）
+
+- **硬件能力禁止屏蔽（2026-12-05，1.5.438）**：型号 profile 只能作为兜底，不能把设备真实支持的功能隐藏。
+  IZ18 的 ECG 已在前后端 profile 恢复为 true，首页「更多」固定显示「心电图 · 可测量」；不再用 `ecgNativeAvailable`
+  作为入口显隐条件，native 加载失败由 `EcgMeasureActivity` 明确报错。禁止为了“避免报错”隐藏 ECG/体温/血压/HRV/压力等原有能力；
+  只有设备能力位/固件明确 `UNSUPPORT` 的项才隐藏（IZ18 体温即属此类）。
+- **设备归属禁止张冠李戴（2026-12-05，1.5.441）**：用户可见页面禁止写死 YC121/IZ18/C16 等型号；
+  只能用“可穿戴设备”或当前登录账号/当前成员的 active 设备名。设备数据必须走
+  “账号 → 成员 → `GET /devices?status=active`”链路，不得用本地旧缓存冒充。只有显式硬件探针页可指定 MAC。
+  黄磊账号 active 设备为 IZ18，不是 YC121；修复证据见 `docs/device-ownership-audit-2026-12-05.md`。
+- **前端 5 分钟**：`RingAutoSync` 新鲜度/最小间隔 5min；首页 5 分钟轮询执行 `syncNow` 强制重试；`WearableLatest` 缓存 5min。
+- **数据表 10 分钟**：`LocalDataDb` 由 `HomeFragment.saveHomeSnapshot` 与 `DataPrefetcher` 各按 10min 窗口写入；日志 `db snapshot skipped ... remaining` 是节流，不是丢失，只有 `db snapshot saved` 才是写入。
+- **睡眠三天全读**：`readSleepDataSingleDay(..., day=0/1/2, watchDataDay=3)`；单天多段（夜间/午睡）全部参与选择；顺序=日期新→醒来时间新→同时间更长；`allSleepTime<=0` 不上报。
+- **设备校时**：连接/密码校验成功后 `RingAutoSync.syncDeviceTime()` 把手机时间写入设备再读；手动玉成/Veepoo 连接页同样调用。设备日期落后一天会把今天午睡记成昨天，必须靠校时修，不能改写历史数据。
+- **午睡显示**：`sleep` 的 `latest_at` 是醒来时间（UTC 裸时间），`SleepInsight` 按本地时间分类；`summary?days=1` 超过 24h 会剔除睡眠，客户端必须用 `WearableLatest` 回退，不得直接显示 `--` 就认定无数据。
+- **连接失败**：`RingAutoSync` 的 `code=-1` 是 BLE 连接失败并进入退避，不是定时器丢失；需检查戒指是否被另一台手机/App 占用、距离/蓝牙状态。
+- 完整规则、真机日志证据与排查命令见 `docs/wearable-sync-rules-2026-12-04.md`。
+
 ## HarmonyOS 后台语音唤醒（1.2.46 起，必读）
 
 - `WakeWordService.ets`：Core Speech Kit 长时识别（online/long）+ `backgroundTaskManager` 持续任务（`AUDIO_RECORDING`）；
@@ -42,19 +111,42 @@
 - **垫句/等待提示（2026-12-04 用户指定）**：唤醒时只说一次“我在”，**不得每轮重复“我在听/我在”**；
   需要知识库或大模型时统一“我先思考下，请稍等”，只说一次；不再使用“嗯，我在听”
   “我正在咨询AI康养师/大师”。后端 `xiaozhi_gateway.py` 已移除每轮垫句，Android `ve_thinking*` 11 语言已同步。
-- **Qwen 优先（1.5.424 起）**：开放式康养语音优先 Qwen Live；只有 Qwen 握手/能力不足才回退腾讯 TTS。
+- **Qwen 优先（1.5.424 起，手机端）**：开放式康养语音优先 Qwen Live；只有 Qwen 握手/能力不足才回退腾讯 TTS。
+  **ESP 端例外（2026-12-09 用户修正）：官方 MCP 是 ESP 主线，Qwen 次之，腾讯 TTS 最后兜底。**
   数据/天气/日期/记录/结束语仍走确定性后端或腾讯，不让 Qwen 猜数据；Qwen 轮次以 `channel=voice_qwen` 落库。
 - **所有问询入口**（Android `ChatFragment`、Harmony `chatTurn`、iOS `ChatService`、Web `chat.ts`、语音 `/voice/turn*`、实时 `/companion/stream`）必须复用
   `backend/app/src/service/chat_preanswer_service.py`：安全 → 真实数据 → 本地知识库 → 日期/时间 → LLM。
 - **全局实时上下文（1.5.426 起）**：所有康养问答必须注入今日上报、舌象、最近检查/体检、档案文档、
   每日健康档案、穿戴数据和按问题检索的知识库；不得只凭模型常识回答，也不得说“看不到”已存在的数据。
-- **全局语音播放开关（1.5.428 起）**：所有语音播放页右上角有「语音」开关；60 岁及以上默认开、60 岁以下默认关，
-  手动选择持久化；关闭后 ServerTts/LocalTts/实时 PCM/Qwen Live 音频/LiveKit 远端音轨都必须静音。
+- **语音播报开关（1.5.430 起）**：所有语音播放页右上角有「语音播报」开关；60 岁及以上默认开、60 岁以下默认关，
+  手动选择持久化。**只控制问候/提醒/资讯等被动播报**；问话回答、实时 PCM、Qwen Live、LiveKit 交互语音始终可用，
+  不得因该开关静音语音沟通。
+- **语音路由锁定（1.5.434 起，P0）**：优先级固定为 结束语 → 天气/日期 → 数据查询 → 记录/提醒 → 健康知识/LLM → 未知澄清。
+  数据查询（步数/睡眠/血压/心率等）必须直接走 `/voice/command` 并直接播，**不得出现“先思考一下”、不得回落 LLM**；
+  明确“帮我记录…”必须直接确认（如“好的，已帮您记录并存档”），也不得播思考垫句。记录内容必须能兜底：
+  活动时间段（“早上6-7点在玩手机” → 玩手机60分钟、06:00）和通用记录（record_note）不得落成“没听清”；
+  用户省略“帮我记录”时客户端补前缀；活动句不得误存为食物，也不得播成“记录早餐”。
+  **真实账号数据禁止清理/覆盖**：测试必须用测试账号；用户记录丢失时先从 `voice_utterances.transcript` 恢复，
+  再重建当日汇总，不得重新问用户。`我早上吃什么了/早餐吃了什么/今天早上吃了什么` 必须走 `query_meal`，
+  不能判 unknown/query_data。
+  所有记录指令 1.2 秒未返回必须先播“稍等，我正在记录”，等垫句播完再播“好的，已帮您记录并存档”；
+  快速返回不得多播垫句，保存失败不得谎称成功。
+  查询含“多少/多久/怎么样/如何/什么”时不得被判成“记录”。只有健康知识/大模型回答才允许思考垫句（首句+5–6 秒后深思考，最多两次）。
+  确定性短答（≤40 字）不启动 barge-in，避免无 AEC 设备把自己的 TTS 截断；播完必须回到会话聆听。
+  用户省略疑问词的短查询（“我的血压/我的步数/我的心率/我的睡眠/今天体检”）也必须走真实数据查询，不能判 unknown/“没查到”；
+  腹部症状（肚子胀/腹胀/放屁/排气/嗳气/反酸/腹痛等）必须走健康问题分支，先思考后知识库回答。
+  唤醒后只对有意义内容回应；`这个/那个/嗯/啊/喂/听得到吗` 等 filler 必须静默；unknown 澄清一次会话最多一次，
+  禁止空闲噪声连续播“没听清”。昨晚睡眠窗口为空时回退当前设备最近一次睡眠，不能谎报没有记录。
+  改路由必须跑 `_scratch/voice_routing_regression.py`，发布门禁 `release_gate_voice.py` 已内置步数/昨晚睡眠/短查询/唤醒/记录/健康症状回归。
+  详见 `docs/voice-routing-lock-2026-12-04.md`。
+- **每日记录明细（1.5.436 起）**：健康档案「每日健康记录」必须有「查看今日明细」和每天「查看明细/收起明细」，
+  展开 `details.sections`（饮食/运动/睡眠/病情/用药/检查/档案/穿戴/问询）；今日上报必须按手机本地日期查询，
+  不能因服务器 UTC 跨日显示昨天；今天明细入口在首页「今日情况上报」。
 - 本地命中不扣 AI 次数、不调用 LLM；带图片/舌象也必须先过安全闸门，不能漏急症。
 - 文字对话框的 LLM 轮次同样注入 V3 人格 + 今日真实上下文（`/chat/generate` 已在代码里接）。
 - 客户端只能做“本地确定性”补充：Android 天气用 `HomeWeather.voiceSummary`（与首页同源）、日期/时间规则回答；
   不得在客户端另写数据/知识库/用药规则，避免各端口径漂移。
-- 规则全文见 `docs/voice-communication-rules-2026-12-03.md` §4；改任何问询入口必须回归“急症/自伤/用药/心率/睡眠/天气/日期/知识库/开放问答”。
+- 规则全文见 `docs/voice-communication-master-2026-12-05.md`（跨会话单一事实来源；旧规则文档与之冲突时以 master 为准）；改任何问询入口必须回归“急症/自伤/用药/心率/睡眠/天气/日期/知识库/开放问答”。
 
 ## 会话实时落库与每日汇总（2026-12-03，P0）
 
@@ -65,6 +157,10 @@
   `health_events.daily_summary`；即使当天没主动上报也要生成。
 - 每日汇总必须覆盖：吃（三餐/加餐）、运动/活动、睡眠、病情/症状/心情/备注、用药/康养、
   当天检查（含异常项）、档案文档、健康事件、康养问询、穿戴数据；结构化存 `details.sections`。
+- **每日边界（2026-12-05 起）**：只收目标日本地 00:00–24:00 内容；任务到期提醒
+  （`reminder/task_due`）、可穿戴原始同步、语音记录等已在别处展示的事件不得重复进
+  `condition_events`；康养问询过滤 TTS 回音/闲聊且最多 6 条；历史穿戴数据必须按目标日范围取数，
+  不能用当前最近 1 天冒充历史某天。重建历史汇总后需核对 API 的 `sections` 不含旧任务。
 - 查询入口：Android「我的 → 历史健康档案（或 档案 → 查看完整档案）→ 每日健康记录」；Web「健康档案 → 时间线」。
   接口 `/api/v1/records/members/{id}/timeline?event_type=daily_summary`；今天记录要等 23:50 任务后出现。
 - 改完后端必须同时重建 backend + worker/beat；只重启 backend 不会执行每日任务。
@@ -86,12 +182,25 @@
 
 - 工程在 `_scratch/MetalioClaw4`（CloudZao/MetalioClaw4 主线，ESP32-P4，720×720，COM4 真机 MAC `80:f1:b2:d2:ec:a7`）；
   OTA/WS 已指向 `tend.ldityun.com` 生产网关。
+- **ESP 规范规则总表**：`docs/esp-device-rules-2026-12-09.md`（开机/网络/唤醒/A-B-C/语气/安全/烧录/验收/问题状态，先读这份）。
+- **官方 MCP 主线（2026-12-09，用户强制）**：ESP 唤醒后的语音沟通优先走小智官方 MCP；Qwen Live 次之，腾讯 TTS 最后兜底。
+  本地 WakeNet/网关 `detect` 只负责叫醒，叫醒后交给官方 MCP；不能默认绕开官方 MCP 走 Qwen/腾讯，官方 MCP 故障才允许显式降级并记录。
 - 构建环境：`IDF_PATH=C:\idf5\esp-idf-v5.5.4`、`IDF_TOOLS_PATH=C:\Espressif`、`ESP_IDF_VERSION=5.5`；
   `ninja.exe` 在 `C:\Espressif\python_env\idf5.5_py3.12_env\Scripts`，`cmake` 在 `C:\Espressif\tools\cmake\3.30.2\bin`，
   `riscv32-esp-elf-gcc` 在 `C:\Espressif\tools\riscv32-esp-elf\esp-14.2.0_20260121\riscv32-esp-elf\bin`；PATH 里默认都没有。
 - 构建 `python C:\idf5\esp-idf-v5.5.4\tools\idf.py -DCMAKE_NINJA_FORCE_RESPONSE_FILE=1 build`；只写 app 分区
   `python -m esptool --chip esp32p4 -p COM4 -b 921600 write_flash 0x200000 build/xiaozhi.bin`（约 8.3MB/45s）。
 - `idf.py monitor` 在 GBK 控制台会 UnicodeEncodeError；抓日志用 `_scratch/claw4_capture.py`（DTR/RTS 不拉高，带重连）。
+- **唤醒后无声/自动待命（2026-12-09，P0，已反复约 10 次）**：禁止只看唤醒灯/提示音判定通过；
+  先跑 `python _scratch/care_segments/esp_voice_preflight.py`（TTS 200 + 音频字节 > 阈值；它只证明串口+TTS 服务，**不证明设备 WS/播放**），
+  再抓 COM4 日志核对 `wake → stt final → tts sentence_start → 首个二进制音频帧 → tts stop`；
+  没有首个音频帧或用户没听到声音，一律按失败记录。问题登记 `ESP-003`，详见 `docs/esp-wake-no-audio-2026-12-09.md`。
+- **开机联网/出厂页（2026-12-09 已修，勿回退）**：Metalio 板 `DualNetworkBoard` 默认网络类型必须是 **0（WiFi）**；
+  设回 1 会重启后不自动联网，必须进设置-网络点一下。`LVAdapterDisplay::SetupUI()` 不得恢复 2 秒后加载出厂
+  `HomeScreen` 的定时器，否则会覆盖 `CareRingScreen`，唤醒进入出厂聊天页。详见 `docs/esp-boot-fix-2026-12-09.md`。
+- **开机不得自动开 listening（2026-12-09，P0）**：`Application::Start()` 不得再 `Schedule(OnVoiceActivityDetected())`；
+  否则开机即关闭本地 WakeNet，服务端 gate ASR 收不到“小安”，表现为难唤醒、唤醒后回聆听且无 TTS。
+  已改为只 `SetVoiceUiDesired(true)`，由 WakeNet 或首次 VAD 触发；问题登记 `ESP-007`。
 - **切 LVGL 必须 `esp_lv_adapter_lock`**：`LVAdapterDisplay::Lock()` 是空实现，`DisplayLockGuard` 不互斥；
   从主事件循环直接 `lv_screen_load` 会卡死 + task_wdt（已修 `application.cc`）。
 - 设备绑定页 `DeviceBindingScreen` 已实现：开机未绑定引导、系统信息入口、6 位配对码键盘、已绑定家庭/模式/成员；
@@ -110,7 +219,8 @@
 - **烧录硬规则**：esptool 4.8.1 是 24 位地址，写 `0xf00000` 的 4MB resources 会回卷到 0x0 冲掉引导区，
   设备无限 WDT 复位；resources 已改到 **0xB00000**（`partitions/v1/32m_dual.csv`），任何 `write_flash`
   都要带 `--flash_size 32MB` 且地址+长度 < 0x1000000。只改代码时只写 0x200000。
-- 语音/模型优先级（用户 2026-12-04 指定）：**1 小智 token + 人声；2 Qwen；3 腾讯 TTS**。
+- 语音/模型优先级（用户 2026-12-09 修正）：**1 官方 MCP（ESP 主线、优先、常用渠道）；2 Qwen Live；3 腾讯 TTS 兜底**。
+  数据/天气/日期/记录/提醒仍走确定性后端，不让模型猜；官方 MCP 故障必须显式降级并记录，不能默认绕过主线。
   Metalio 设备继续用 xiaozhi token（OTA 下发）与我方后端，不接原厂问答。
 - **Metalio 语音延迟/截断（2026-12-04 定位）**：6 秒首音来自串行 ASR→LLM→TTS；说几个字停
   来自无 AEC 的 VAD 自打断。已加唤醒 fast path（“小安”→不经过 LLM，直接“我在”）、删除每轮垫句、
@@ -345,7 +455,7 @@ D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
   已连接时也应用 FRESH_MS（约 3 分钟一次），force 手动同步不受门控。
 - `HealthMonitorService.tick` 顺序：`RingBpMonitor.measureIfDue()` 先于 `RingAutoSync.maybeSync()`（否则自动血压被饿死）；
   `RingBpMonitor` 每个 early-return 都有 skip 原因日志；10 分钟周期、90s 超时。
-- 睡眠读取：`SLEEP_DAYS {0,1,2}` 全读，`pickSleep()` 按醒来时间最新选段（同天多段不再被午睡覆盖）；
+- 睡眠读取：`SLEEP_DAYS {0,1,2}` 全读，`pickSleep()` 先按睡眠日期、同日期再按醒来时间最新选段（设备日期/醒来时间不可解析时用日期+时分兜底，不再退化成当天 00:00）；
   `start_at`=睡眠日期+醒来时间（36h 内可信），避免落在 summary 24h 窗口外。
 
 ## 发布与部署工具（1.5.174 起）
@@ -459,12 +569,13 @@ D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
 
 ## CoolWear K6 手环 SDK（1.5.413 起，验证阶段）
 
-- 来源：`玉成SDK/Android&iOS_SDK20260910.zip`；Android AAR `app/libs/coolwear_bluesdk-release.aar`（SHA256 `AD482D5D…0F5F`），
-  在 `LingdongApp` 初始化；入口「我的 → CoolWear K6 手环」→ `K6BandActivity`。
+- 来源：2026-12-04 官方 `github.com/Coolwear/androidSDK`；Android AAR `app/libs/coolwear_bluesdk-release.aar`
+  已升级 **1.4.3**（SHA256 `242D4F67…D998`），在 `LingdongApp` 初始化；入口「我的 → CoolWear K6 手环」。
 - 当前只做扫描/连接/实时数据验证，**不写健康档案/后端**；不得把未验证指标写进 `daily_reports`/`health_events`/`LocalDataDb`。
 - SDK AAR 哈希由 `app/build.gradle` 的 `verifyK6Sdk` 锁定；替换必须更新哈希与本记录。
-- iOS framework 暂存 `hardware/ios/LingdongKangyang/Vendor/CoolWear/`，未接 Xcode/未验证。
-- 详见 `docs/coolwear-k6-band-sdk-2026-12-03.md`。
+- iOS `BluetoothLibrary.framework` 已更新并写入 `project.yml` 设备链接/嵌入；Windows 无 Xcode，未编译验证。
+- HarmonyOS 官方仓库目前只有空 README，**没有可下载 HAR**；不得伪造，现有 HAR 仍是 Veepoo。
+- 详见 `docs/coolwear-sdk-embed-2026-12-04.md`、`docs/coolwear-k6-band-sdk-2026-12-03.md`。
 
 ## 穿戴设备多型号（IZ18 / C16）与账号绑定（2026-11-30 真机更新）
 
@@ -598,12 +709,14 @@ D:\tools\gradle-8.2.1\bin\gradle.bat assembleDebug --console=plain
 - **TTS 为腾讯云，不是 MOSS**：生产 `VOICE_TTS_PROVIDER=tencent`；1.5.389 起默认 `101002` 亲切女声、
   `TENCENT_TTS_SPEED=0.95`、`VOICE_TTS_CHUNK_MODE=sentence`（原 101001/0.75/clause 偏慢偏硬）。
 - 位置：首页问候头与 AI 康养 hero 之间（`fragment_home.xml` `cardHomeWeather`），即「康养准则」之前。
-- 数据源（无需 API Key）：城市=IP 定位 pconline（GBK）→ 档案 `profile.basic_info.city` → 本地缓存；
+- 数据源（无需 API Key）：城市=手机当前定位（网络/GPS，需位置权限）→ IP 定位 pconline（GBK）→ 本地缓存；
+  **档案常居城市不参与天气**（人在中山、档案东莞时不能显示东莞/广州）；
   天气=Open-Meteo forecast（当前/体感/湿度/风/降水/今日最高最低）；空气=Open-Meteo air-quality（可选，4s 超时）。
 - 城市 geocode：先去掉「市/地区」后缀再查，并按 population 取最大；**不要**直接查"中山市"（会命中湛江同名村庄，
   实测 21.31,110.57 错误坐标）。正确中山为 22.52,113.38。
-- 刷新：每天 **06:00** 后第一次打开/后台巡检刷新（`HomeWeather.refreshIfDue` + `HealthMonitorService.tick`）；
-  其余时间用缓存；失败保留旧缓存，10 分钟后重试；首页 onResume/5 分钟轮询只重渲染。
+- 刷新：首页每次进入按当前定位强制刷新（`HomeWeather.bind`），06:00 后台巡检也刷新；
+  失败保留旧缓存，10 分钟后重试；定位被拒绝/关闭时回退 IP。
+- 位置权限：`ACCESS_COARSE_LOCATION`（首页首次进入请求）；没有权限时不能伪装成当前城市。
 - 穿衣建议 `WeatherAdvice`：按体感分档 + 雨雪/大风/温差/AQI 最多补一条；个性化按高血压（含高温变体）/心脏/
   呼吸/关节/糖尿病/阳虚/阴虚/年龄；无档案不编造个人提示。
 - 文案全部走 `UiTranslator`，已补 `ui_consent_i18n.json` 9 语言 42 键；新增天气/穿衣文案必须继续补 9 语言。
@@ -835,3 +948,11 @@ Set-Location hardware\harmonyos\LingdongKangyang
   - CI 分支：`main`（源码）、`ci-logs`（日志）、`ci-start`（启动标记）、`ci-shots`（截图）；
   - 同步方式：把 `hardware/ios` 变更从 `master` 提交到 `public-ios` 分支后用 worktree 推 `ios-public`；**主私有仓库不再跑 iOS Actions**。
 - 现状：iOS 骨架（登录/首页占位/实时语音 Sheet）编译通过；全页面 parity 尚未开始。
+
+## 四端一致性（2026-12-06 用户强制指定，P0）
+
+- **任何用户可见更新必须同一轮完成四端：Android / HarmonyOS / iOS / Web，不能有差异**；
+  后端接口契约只写一份，四端共用；文案同轮补齐（Android 9 外语、Web 10 语言、Harmony/iOS 各自资源）。
+- 每端留一条可复现证据（截图/接口返回/构建日志）写入 `docs/OPTIMIZATION_PROGRESS.md`；
+  门禁脚本 `_scratch/release_gate_cross_port.py` 检查四端入口/接口/文案，缺失即 FAIL。
+- 计划与现状见 `docs/CROSS_PORT_PARITY_PLAN_2026-12-06.md`；Android 仍只本地 adb 安装、禁止发版。

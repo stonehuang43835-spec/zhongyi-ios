@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">最近记录 · %1$s</string>
+    <string name="fb_partial_recent_hint">部分指标为最近记录，非实时值</string>
+    <string name="fb_role_creator">创建者</string>
+    <string name="fb_role_member">家庭成员</string>
+    <string name="fb_family_meta">成员 %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">成员 %1$d / %2$d · 创建者 %3$s</string>
+    <string name="fb_tongue_group_today">今天</string>
+    <string name="fb_tongue_group_yesterday">昨天</string>
+    <string name="fb_tongue_history_empty">暂时没有读到舌象记录。若最近拍过照片，可在「我的健康档案」时间线查看；重新进入本页会自动刷新。</string>
+    <string name="fb_tongue_refresh">刷新</string>
+    <string name="fb_tongue_hint">点按一条记录可展开完整分析。</string>
+    <string name="fb_tongue_color">舌色</string>
+    <string name="fb_tongue_shape">舌形</string>
+    <string name="fb_tongue_coating_color">苔色</string>
+    <string name="fb_tongue_coating_texture">苔质</string>
+    <string name="fb_tongue_analysis">分析</string>
+    <string name="fb_tongue_hints">调养提示</string>
+    <string name="fb_tongue_fields_missing">该记录仅保存了摘要，完整字段暂未返回（可能由旧版本保存）。</string>
+    <string name="fb_tongue_not_saved">本次未保存</string>
+    <string name="fb_tongue_retry">重试分析</string>
+    <string name="fb_tongue_too_large">照片过大，请重新选择（建议小于 6MB）</string>
+    <string name="fb_tongue_network_failed">网络异常，照片已保留，可稍后重试分析。</string>
+    <string name="fb_tongue_analysis_failed">分析失败，本次未保存。照片已保留，可重试。</string>
+</resources>

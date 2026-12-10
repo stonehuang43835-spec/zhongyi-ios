@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-93：首页 AI 今日行动卡 -->
+    <string name="iv_title">Aksi AI hari ini</string>
+    <string name="iv_subtitle">Dibuat dari data kesehatan dan riwayat kepatuhan Anda</string>
+    <string name="iv_loading">Memuat aksi hari ini…</string>
+    <string name="iv_load_failed">Gagal memuat aksi hari ini</string>
+    <string name="iv_kept_previous">Menampilkan catatan terakhir · diperbarui %1$s</string>
+    <string name="iv_level_call">Peringatan tingkat telepon</string>
+    <string name="iv_level_immediate">Pengingat segera</string>
+    <string name="iv_level_weekly">Pengingat mingguan</string>
+    <string name="iv_trust_behavior">Berbasis perilaku</string>
+    <string name="iv_trust_trend">Berbasis tren</string>
+    <string name="iv_trust_external">Rujukan eksternal</string>
+    <string name="iv_trust_hint">Lapisan kepercayaan data: catatan perilaku paling andal, tren berikutnya, data eksternal hanya rujukan.</string>
+    <string name="iv_why">Mengapa</string>
+    <string name="iv_done">Selesai</string>
+    <string name="iv_skip">Lewati</string>
+    <string name="iv_status_done">Selesai</string>
+    <string name="iv_status_skipped">Dilewati</string>
+    <string name="iv_adherence">Kepatuhan</string>
+    <string name="iv_adherence_format">Kepatuhan perilaku %1$d%% · Kepatuhan obat %2$d%%</string>
+    <string name="iv_streak">Selesai %1$d hari berturut-turut</string>
+    <string name="iv_streak_zero">Streak dimulai hari ini</string>
+    <string name="iv_alerts_title">Peringatan</string>
+    <string name="iv_action_failed">Aksi gagal, coba lagi nanti</string>
+    <string name="iv_action_done">Ditandai selesai</string>
+    <string name="iv_action_skipped">Ditandai dilewati</string>
+    <string name="iv_empty">Belum ada aksi hari ini; akan diperbarui otomatis</string>
+    <string name="iv_disclaimer">Hanya untuk dukungan kesehatan harian dan kepatuhan, bukan diagnosis atau resep. Untuk obat dan pengobatan, ikuti saran dokter.</string>
+    <string name="iv_updated">Diperbarui %1$s</string>
+    <string name="iv_streak_label">Streak</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-68：智能穿戴设备（含 C16 手环）状态/电量/设备名 -->
+    <string name="wearable_connected_name">%1$s ເຊື່ອມຕໍ່ແລ້ວ</string>
+    <string name="wearable_connected_generic">ອຸປະກອນໃສ່ເຊື່ອມຕໍ່ແລ້ວ</string>
+    <string name="wearable_connected_battery">%1$s ເຊື່ອມຕໍ່ແລ້ວ · ແບັດເຕີຣີ %2$d%%</string>
+    <string name="wearable_connected_battery_unknown">%1$s ເຊື່ອມຕໍ່ແລ້ວ · ບໍ່ຮູ້ແບັດເຕີຣີ</string>
+    <string name="wearable_offline">%1$s ບໍ່ໄດ້ຢູ່ໃກ້ · ເຊື່ອມຕໍ່ຫຼ້າສຸດ %2$s</string>
+    <string name="wearable_offline_battery">%1$s ບໍ່ໄດ້ຢູ່ໃກ້ · ເຊື່ອມຕໍ່ຫຼ້າສຸດ %2$s · ບໍ່ຮູ້ແບັດເຕີຣີ</string>
+    <string name="wearable_low_battery">ແບັດເຕີຣີ %1$s ພຽງ %2$d%% ກະລຸນາສາກໄຟ</string>
+    <string name="wearable_last_sync">ຊິງຄ໌ຫຼ້າສຸດ %1$s</string>
+    <string name="wearable_reconnect">ເຊື່ອມຕໍ່ໃໝ່</string>
+    <string name="wearable_title">ອຸປະກອນໃສ່ຂອງຂ້ອຍ</string>
+    <string name="wearable_connect_prompt_title">ເຊື່ອມຕໍ່ອຸປະກອນໃສ່</string>
+    <string name="wearable_connect_prompt_message">ຍັງບໍ່ມີອຸປະກອນໃສ່ຜູກ. ເຊື່ອມຕໍ່ເພື່ອຊິງຄ໌ອັດຕາການເຕັ້ນຫົວໃຈ SpO2 ການນອນ ກ້າວ ແລະ ຄວາມດັນ.</string>
+</resources>

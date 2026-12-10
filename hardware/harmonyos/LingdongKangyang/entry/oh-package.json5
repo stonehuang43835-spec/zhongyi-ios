@@ -1,0 +1,12 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "@veepoo/vpble-sdk": "file:libs/veepoo-vpble-sdk-1.2.8.har"
+  }
+}
+

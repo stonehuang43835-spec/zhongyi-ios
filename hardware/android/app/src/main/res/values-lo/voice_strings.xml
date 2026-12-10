@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">ສຽງບໍ່ພ້ອມໃຊ້</string>
+    <string name="voice_unavailable_message">ອຸປະກອນນີ້ບໍ່ມີບໍລິການຈຳສຽງ. ກະລຸນາຕິດຕັ້ງ ຫຼື ເປີດໃນການຕັ້ງຄ່າລະບົບ, ຫຼື ໃຊ້ການພິມຂໍ້ຄວາມແທນ.</string>
+    <string name="voice_use_text">ໃຊ້ຂໍ້ຄວາມແທນ</string>
+    <string name="voice_error_message">ການຈຳສຽງລົ້ມເຫຼວ. ທ່ານສາມາດໃຊ້ຂໍ້ຄວາມໄດ້.</string>
+    <string name="voice_error_status">ຟັງບໍ່ຊັດ. ແຕະເພື່ອລອງໃໝ່.</string>
+    <string name="voice_error_tip">ກະລຸນາລອງໃໝ່ ຫຼື ໃຊ້ຂໍ້ຄວາມ.</string>
+</resources>

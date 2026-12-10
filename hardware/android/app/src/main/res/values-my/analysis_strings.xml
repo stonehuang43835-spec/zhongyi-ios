@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 「正在分析 / AI 生成中」统一提示：爱马仕橙 + 动态百分比（%1$d%% 由 AnalysisProgress 格式化） -->
+    <string name="analysis_percent">ခွဲခြမ်းစိတ်ဖြာနေသည်… %1$d%%</string>
+    <string name="analysis_ai_overview">AI သည် သင့်ပရိုဖိုင်၊ ကျန်းမာရေးစစ်ဆေးမှုနှင့် ဝတ်ဆင်နိုင်သည့်ကိရိယာဒေတာများကို ပေါင်းစပ်နေသည်… %1$d%%</string>
+    <string name="analysis_tongue_title">AI သည် လျှာပုံကို ခွဲခြမ်းစိတ်ဖြာနေသည်… %1$d%%</string>
+    <string name="analysis_tongue_body">လျှာပုံကို ခွဲခြမ်းစိတ်ဖြာနေသည်၊ ခဏစောင့်ပါ… %1$d%%</string>
+    <string name="analysis_health_status">သင့်ပရိုဖိုင်နှင့် အညွှန်းကိန်းများကို ခွဲခြမ်းစိတ်ဖြာနေသည်… %1$d%%</string>
+    <string name="analysis_measure_done">တိုင်းတာမှု ပြီးဆုံးပါပြီ၊ ခွဲခြမ်းစိတ်ဖြာနေသည်… %1$d%%</string>
+    <string name="analysis_ecg_ai">AI သည် အဓိပ္ပာယ်ဖွင့်ဆိုနေသည်… %1$d%%</string>
+    <string name="analysis_ecg_done">အဓိပ္ပာယ်ဖွင့်ဆိုမှု ပြီးဆုံးပါပြီ · ရည်ညွှန်းချက်အတွက်သာ၊ ရောဂါစစ်ဆေးခြင်းမဟုတ်ပါ</string>
+    <string name="analysis_ecg_failed">AI အဓိပ္ပာယ်ဖွင့်ဆိုချက် မရနိုင်ပါ; စက်တွင်းခွဲခြမ်းစိတ်ဖြာချက်ကို ပြသနေသည်</string>
+    <string name="analysis_chat_thinking">AI စဉ်းစားနေသည်… %1$d%%</string>
+    <string name="analysis_guidance">ယနေ့လမ်းညွှန်ချက်ကို ဖန်တီးနေသည်… %1$d%%</string>
+    <string name="analysis_guidance_detail">သင့်ပရိုဖိုင်နှင့် ပြီးခဲ့သည့် 3 ရက်ဒေတာမှ ယနေ့လမ်းညွှန်ချက်ကို ဖန်တီးနေသည်… %1$d%%</string>
+    <string name="analysis_records_parsing">ကျန်းမာရေးစစ်ဆေးမှုအစီရင်ခံစာကို ခွဲခြမ်းစိတ်ဖြာနေသည်; စစ်မှန်သောရက်စွဲနှင့် အညွှန်းကိန်းများကို ဖော်ထုတ်နေသည်… %1$d%%</string>
+    <string name="analysis_invite">ဖိတ်ကြားကုဒ်ကို ဖန်တီးနေသည်… %1$d%%</string>
+    <string name="analysis_health_brief">AI သည် သင့်ပရိုဖိုင်နှင့် အညွှန်းကိန်းများကို ပေါင်းစပ်နေသည်… %1$d%%</string>
+    <string name="analysis_measure_bp">သွေးပေါင်ချိန်တိုင်းနေသည်: ငြိမ်ငြိမ်ထိုင်ပြီး လက်မောင်းကို ညီညာစွာထားပါ… %1$d%%</string>
+    <string name="analysis_measure_bp_real">သွေးပေါင်ချိန်တိုင်းနေသည်: %1$d%% · ငြိမ်ငြိမ်ထိုင်ပြီး လက်မောင်းကို ညီညာစွာထားပါ…</string>
+    <string name="analysis_measure_temp_wait">အပူချိန်တိုင်းနေသည်: ဝတ်ဆင်နိုင်သော စက်ကို ဆက်ဝတ်ထားပါ…</string>
+    <string name="analysis_measure_temp_progress">အပူချိန်တိုင်းနေသည်: %1$d%%…</string>
+    <string name="analysis_measure_temp_real">အပူချိန်တိုင်းနေသည်: %1$d%% · %2$.1f℃</string>
+    <string name="analysis_failed">ခွဲခြမ်းစိတ်ဖြာမှု မအောင်မြင်ပါ၊ နောက်မှ ထပ်စမ်းပါ</string>
+    <string name="analysis_scoring">အမှတ်ပေးနေသည်… %1$d%%</string>
+    <string name="analysis_preventive">ကာကွယ်ရေးအကြံပြုချက်များကို ရယူနေသည်… %1$d%%</string>
+</resources>

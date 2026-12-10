@@ -1,0 +1,18 @@
+{
+  "portal.answerEmergencyAdvice": "后端回答包含急症/心理危机预警，请立即寻求专业帮助或联系热线，不要等待在线回复。",
+  "portal.consentUnavailableTitle": "知情同意服务未就绪",
+  "portal.consentUnavailableDesc": "您的同意已先保存在本机浏览器，问答可继续使用；服务恢复后建议重新确认同意。",
+  "portal.consentRevokedTitle": "已撤回知情同意",
+  "portal.consentRevokedDesc": "问答输入已暂停。如需继续咨询，请重新阅读并同意知情同意书。",
+  "portal.deleteFailed": "删除失败",
+  "portal.deleteConversationFailed": "删除会话时发生错误，请稍后重试。",
+  "portal.deleteMessageFailed": "删除消息时发生错误，请稍后重试。",
+  "portal.confirmDeleteConversation": "确认删除会话",
+  "portal.confirmDeleteConversationDesc": "确定要删除这个会话吗？此操作不可恢复。",
+  "portal.confirmDeleteMessage": "确认删除消息",
+  "portal.confirmDeleteMessageDesc": "确定要删除这条消息吗？",
+  "portal.listening": "正在倾听...",
+  "portal.imageReadFailed": "读取图片失败",
+  "portal.imageDecodeFailed": "解码图片失败",
+  "portal.canceled": "[对话已取消]"
+}

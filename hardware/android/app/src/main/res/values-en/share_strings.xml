@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">Share health progress</string>
+    <string name="share_brand">Lingdong Care Cloud · Daily care</string>
+    <string name="share_loading">Generating share card…</string>
+    <string name="share_no_data">No shareable data yet; complete today\'s actions and come back</string>
+    <string name="share_close">Close</string>
+    <string name="share_tab_daily">Daily card</string>
+    <string name="share_tab_weekly">Weekly card</string>
+    <string name="share_card_daily_title">Today\'s health progress</string>
+    <string name="share_card_weekly_title">This week\'s health progress</string>
+    <string name="share_date">Date: %1$s</string>
+    <string name="share_adherence">Behavior adherence %1$d%% · Medication adherence %2$d%%</string>
+    <string name="share_streak">%1$d-day streak</string>
+    <string name="share_risk_label">Alert level: %1$s</string>
+    <string name="share_risk_high">Needs attention</string>
+    <string name="share_risk_medium">Keep an eye on it</string>
+    <string name="share_risk_low">Stable</string>
+    <string name="share_basis">Basis: %1$s</string>
+    <string name="share_invite">Invite code: %1$s</string>
+    <string name="share_privacy_name">Hide name / phone</string>
+    <string name="share_privacy_metrics">Hide detailed metrics</string>
+    <string name="share_privacy_note">Masked by default; no phone number or real name is included. The card is for daily wellness reference only, not a diagnosis or prescription.</string>
+    <string name="share_privacy_on">Privacy masking on</string>
+    <string name="share_privacy_off">Aggregated info only</string>
+    <string name="share_save">Save image</string>
+    <string name="share_send">Share</string>
+    <string name="share_sent">System share opened</string>
+    <string name="share_saved">Image saved to gallery</string>
+    <string name="share_failed">Save or share failed, please retry</string>
+    <string name="share_system_chooser">Share to</string>
+    <string name="share_send_text">I\'m tracking health and daily care with Lingdong Care Cloud. Join me in caring for our family.</string>
+    <string name="elder_mode_title">Elder mode</string>
+    <string name="elder_mode_desc">Larger text and fewer distractions for elders</string>
+    <string name="elder_mode_on">Elder mode enabled</string>
+    <string name="elder_mode_off">Elder mode disabled</string>
+    <string name="elder_mode_toggle_hint">Home is simplified to today\'s actions, voice and emergency contact, with larger text. Switch back anytime.</string>
+    <string name="share_entry_title">Share health progress card</string>
+    <string name="share_entry_desc">Generate daily/weekly progress cards to save or share with family</string>
+    <string name="elder_mode_recommend_title">A display that suits older adults</string>
+    <string name="elder_mode_recommend_desc">You are %1$d. Elder mode gives larger text, larger buttons and a simpler home screen.</string>
+    <string name="elder_mode_enable">Enable elder mode</string>
+    <string name="elder_mode_later">Not now</string>
+</resources>

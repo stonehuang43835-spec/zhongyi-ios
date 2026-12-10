@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 「正在分析 / AI 生成中」统一提示：爱马仕橙 + 动态百分比（%1$d%% 由 AnalysisProgress 格式化） -->
+    <string name="analysis_percent">Menganalisis… %1$d%%</string>
+    <string name="analysis_ai_overview">AI menggabungkan profil, pemeriksaan, dan data wearable Anda… %1$d%%</string>
+    <string name="analysis_tongue_title">AI menganalisis gambar lidah… %1$d%%</string>
+    <string name="analysis_tongue_body">Menganalisis gambar lidah, mohon tunggu… %1$d%%</string>
+    <string name="analysis_health_status">Menganalisis profil dan metrik Anda… %1$d%%</string>
+    <string name="analysis_measure_done">Pengukuran selesai, menganalisis… %1$d%%</string>
+    <string name="analysis_ecg_ai">AI sedang menafsirkan… %1$d%%</string>
+    <string name="analysis_ecg_done">Penafsiran selesai · Hanya untuk referensi, bukan diagnosis</string>
+    <string name="analysis_ecg_failed">Penafsiran AI tidak tersedia; menampilkan analisis lokal</string>
+    <string name="analysis_chat_thinking">AI sedang berpikir… %1$d%%</string>
+    <string name="analysis_guidance">Membuat panduan hari ini… %1$d%%</string>
+    <string name="analysis_guidance_detail">Membuat panduan hari ini dari profil dan data 3 hari terakhir… %1$d%%</string>
+    <string name="analysis_records_parsing">Mengurai laporan pemeriksaan; mengenali tanggal dan metrik sebenarnya… %1$d%%</string>
+    <string name="analysis_invite">Membuat kode undangan… %1$d%%</string>
+    <string name="analysis_health_brief">AI menggabungkan profil dan metrik Anda… %1$d%%</string>
+    <string name="analysis_measure_bp">Mengukur tekanan darah: duduk tenang dan luruskan lengan… %1$d%%</string>
+    <string name="analysis_measure_bp_real">Mengukur tekanan darah: %1$d%% · duduk tenang dan luruskan lengan…</string>
+    <string name="analysis_measure_temp_wait">Mengukur suhu, tetap kenakan perangkat wearable…</string>
+    <string name="analysis_measure_temp_progress">Mengukur suhu: %1$d%%…</string>
+    <string name="analysis_measure_temp_real">Mengukur suhu: %1$d%% · %2$.1f℃</string>
+    <string name="analysis_failed">Analisis gagal, silakan coba lagi nanti</string>
+    <string name="analysis_scoring">Menghitung skor… %1$d%%</string>
+    <string name="analysis_preventive">Mengambil saran perawatan preventif… %1$d%%</string>
+</resources>

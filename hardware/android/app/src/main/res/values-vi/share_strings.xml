@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">Chia sẻ tiến bộ sức khỏe</string>
+    <string name="share_brand">Lingdong Care Cloud · Chăm sóc hằng ngày</string>
+    <string name="share_loading">Đang tạo thẻ chia sẻ…</string>
+    <string name="share_no_data">Chưa có dữ liệu để chia sẻ; hãy hoàn thành hành động hôm nay rồi quay lại</string>
+    <string name="share_close">Đóng</string>
+    <string name="share_tab_daily">Thẻ hằng ngày</string>
+    <string name="share_tab_weekly">Thẻ hằng tuần</string>
+    <string name="share_card_daily_title">Tiến bộ sức khỏe hôm nay</string>
+    <string name="share_card_weekly_title">Tiến bộ sức khỏe tuần này</string>
+    <string name="share_date">Ngày: %1$s</string>
+    <string name="share_adherence">Tuân thủ hành vi %1$d%% · Tuân thủ thuốc %2$d%%</string>
+    <string name="share_streak">Chuỗi %1$d ngày</string>
+    <string name="share_risk_label">Mức cảnh báo: %1$s</string>
+    <string name="share_risk_high">Cần chú ý</string>
+    <string name="share_risk_medium">Nên theo dõi</string>
+    <string name="share_risk_low">Ổn định</string>
+    <string name="share_basis">Căn cứ: %1$s</string>
+    <string name="share_invite">Mã mời: %1$s</string>
+    <string name="share_privacy_name">Ẩn tên / số điện thoại</string>
+    <string name="share_privacy_metrics">Ẩn chỉ số chi tiết</string>
+    <string name="share_privacy_note">Ẩn thông tin mặc định; không có số điện thoại hay tên thật. Thẻ chỉ để tham khảo sức khỏe hằng ngày, không phải chẩn đoán hay đơn thuốc.</string>
+    <string name="share_privacy_on">Đã bật ẩn thông tin</string>
+    <string name="share_privacy_off">Chỉ hiển thị thông tin tổng hợp</string>
+    <string name="share_save">Lưu ảnh</string>
+    <string name="share_send">Chia sẻ</string>
+    <string name="share_sent">Đã mở chia sẻ hệ thống</string>
+    <string name="share_saved">Đã lưu ảnh vào thư viện</string>
+    <string name="share_failed">Lưu hoặc chia sẻ thất bại, vui lòng thử lại</string>
+    <string name="share_system_chooser">Chia sẻ đến</string>
+    <string name="share_send_text">Tôi ghi lại sức khỏe và chăm sóc hằng ngày trên Lingdong Care Cloud. Cùng nhau quan tâm sức khỏe gia đình.</string>
+    <string name="elder_mode_title">Chế độ người lớn tuổi</string>
+    <string name="elder_mode_desc">Chữ lớn hơn, ít xao nhãng hơn cho người lớn tuổi</string>
+    <string name="elder_mode_on">Đã bật chế độ người lớn tuổi</string>
+    <string name="elder_mode_off">Đã tắt chế độ người lớn tuổi</string>
+    <string name="elder_mode_toggle_hint">Trang chủ được đơn giản hóa còn hành động hôm nay, giọng nói và liên hệ khẩn cấp với chữ lớn hơn. Có thể quay lại bất cứ lúc nào.</string>
+    <string name="share_entry_title">Chia sẻ thẻ tiến bộ</string>
+    <string name="share_entry_desc">Tạo thẻ tiến bộ hằng ngày/tuần để lưu hoặc chia sẻ với gia đình</string>
+    <string name="elder_mode_recommend_title">Hiển thị phù hợp với người lớn tuổi</string>
+    <string name="elder_mode_recommend_desc">Bạn %1$d tuổi. Chế độ người lớn tuổi có chữ và nút lớn hơn, trang chủ đơn giản hơn.</string>
+    <string name="elder_mode_enable">Bật chế độ người lớn tuổi</string>
+    <string name="elder_mode_later">Để sau</string>
+</resources>

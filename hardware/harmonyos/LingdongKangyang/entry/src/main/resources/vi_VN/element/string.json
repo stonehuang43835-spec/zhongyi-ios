@@ -5559,6 +5559,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "Cả đêm qua"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "Giấc trưa hôm nay"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "Chưa có bản ghi giấc ngủ cả đêm qua"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "Giấc ngủ cả đêm qua."
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "Giấc trưa hôm nay; chưa có bản ghi cả đêm qua, không tính giấc trưa là giấc ngủ cả đêm."
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "Dựa trên hồ sơ sức khỏe của bạn"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "Xóa cuộc trò chuyện"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "Không thể hoàn tác sau khi xóa."
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "Hủy"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "Xóa"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "Tổng kết tuần này"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "Tổng kết tháng này"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "So với hôm trước"
+    },
+    {
+      "name": "h2_flat",
+      "value": "Không đổi"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "Tài khoản & Quyền lợi"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "Hồ sơ sức khỏe & Kế hoạch"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "Giọng nói & Thiết bị"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "Gia đình & An toàn"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "Cài đặt & Trợ giúp"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "Trung tâm hồ sơ"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "Từ đánh thức"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "Robot giọng nói"
+    },
+    {
+      "name": "ia_devices",
+      "value": "Thiết bị & Dữ liệu"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "Vị trí người cao tuổi"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "Giới hạn an toàn"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "Chế độ người cao tuổi"
+    },
+    {
+      "name": "ia_search",
+      "value": "Tìm kiếm"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "Nhập tên tính năng, ví dụ: báo cáo, thiết bị, SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "Hồ sơ / Báo cáo / Thiết bị / Cài đặt"
+    },
+    {
+      "name": "ia_recent",
+      "value": "Dùng gần đây"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "Không tìm thấy. Thử từ khóa khác."
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "Hồ sơ sức khỏe gia đình"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "Kế hoạch chăm sóc bệnh mạn tính"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "Kế hoạch tái khám"
     }
   ]
 }

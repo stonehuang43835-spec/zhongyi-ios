@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 「正在分析 / AI 生成中」统一提示：爱马仕橙 + 动态百分比（%1$d%% 由 AnalysisProgress 格式化） -->
+    <string name="analysis_percent">Analyzing… %1$d%%</string>
+    <string name="analysis_ai_overview">AI is combining your profile, checkups, and wearable data… %1$d%%</string>
+    <string name="analysis_tongue_title">AI is analyzing the tongue image… %1$d%%</string>
+    <string name="analysis_tongue_body">Analyzing the tongue image, please wait… %1$d%%</string>
+    <string name="analysis_health_status">Analyzing your profile and metrics… %1$d%%</string>
+    <string name="analysis_measure_done">Measurement complete, analyzing… %1$d%%</string>
+    <string name="analysis_ecg_ai">AI is interpreting… %1$d%%</string>
+    <string name="analysis_ecg_done">Interpretation complete · For reference only, not a diagnosis</string>
+    <string name="analysis_ecg_failed">AI interpretation unavailable; showing local analysis</string>
+    <string name="analysis_chat_thinking">AI is thinking… %1$d%%</string>
+    <string name="analysis_guidance">Generating guidance for today… %1$d%%</string>
+    <string name="analysis_guidance_detail">Generating guidance for today from your profile and recent 3-day data… %1$d%%</string>
+    <string name="analysis_records_parsing">Parsing the checkup report; detecting the real checkup date and metrics… %1$d%%</string>
+    <string name="analysis_invite">Generating invite code… %1$d%%</string>
+    <string name="analysis_health_brief">AI is combining your profile and metrics… %1$d%%</string>
+    <string name="analysis_measure_bp">Measuring blood pressure: sit still and keep your arm flat… %1$d%%</string>
+    <string name="analysis_measure_bp_real">Measuring blood pressure: %1$d%% · sit still and keep your arm flat…</string>
+    <string name="analysis_measure_temp_wait">Measuring temperature, keep wearing the wearable device…</string>
+    <string name="analysis_measure_temp_progress">Measuring temperature: %1$d%%…</string>
+    <string name="analysis_measure_temp_real">Measuring temperature: %1$d%% · %2$.1f℃</string>
+    <string name="analysis_failed">Analysis failed, please try again later</string>
+    <string name="analysis_scoring">Scoring… %1$d%%</string>
+    <string name="analysis_preventive">Fetching preventive care advice… %1$d%%</string>
+</resources>

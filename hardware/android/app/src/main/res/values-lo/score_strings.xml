@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-17：评分新口径（label/tone/risk_cap/data_adequacy）与报告 risk_detail_items -->
+    <string name="fb_score_high_risk">ຄວາມສ່ຽງສູງ ຕ້ອງຈັດການກ່ອນ</string>
+    <string name="fb_score_insufficient">ຂໍ້ມູນບໍ່ພຽງພໍ ຕ້ອງເພີ່ມເຕີມ</string>
+    <string name="fb_score_partial_day">ຂໍ້ມູນມື້ນີ້ບໍ່ຄົບຖ້ວນ</string>
+    <string name="fb_score_attention">ຕ້ອງເອົາໃຈໃສ່</string>
+    <string name="fb_score_excellent">ດີເລີດ</string>
+    <string name="fb_score_good">ດີ</string>
+    <string name="fb_score_risk_high">ຄວາມສ່ຽງສູງກວ່າ</string>
+    <string name="fb_score_note">ຄຳອະທິບາຍຄະແນນ</string>
+    <string name="fb_score_basis">ພື້ນຖານ</string>
+    <string name="fb_score_risk_cap">ຂີດຈຳກັດຄວາມສ່ຽງ</string>
+    <string name="fb_report_evidence">ຫຼັກຖານລາຍງານ</string>
+    <string name="fb_data_adequacy">ຄວາມພຽງພໍຂອງຂໍ້ມູນ</string>
+    <string name="fb_hint">ໝາຍເຫດ</string>
+    <string name="fb_risk_detail_items">ລາຍການຄວາມສ່ຽງຫຼັກ</string>
+    <string name="fb_unverified">ຕ້ອງກວດສອບ</string>
+    <string name="fb_reference">ຊ່ວງອ້າງອີງ</string>
+    <string name="fb_medical_meaning">ຄວາມໝາຍທາງການແພດ</string>
+    <string name="fb_advice">ຄຳແນະນຳ</string>
+</resources>

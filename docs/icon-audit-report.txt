@@ -1,0 +1,14 @@
+﻿# Icon audit report
+Generated: 2026-11-20 16:54:17
+Source: frontend/src
+
+Scanned files: 75
+Direct lucide imports: medical=69 generic-allowed=107
+Icons.* usage count: 144
+Violations: 0
+
+PASS: no residual non-medical icons / emoji / legacy logo terms detected.
+
+Allowed medical icons: Activity, History, BookHeart, Brain, BrainCircuit, ChartLine, ClipboardList, ClipboardPlus, CloudUpload, Droplets, Dumbbell, FileHeart, Flower2, FolderHeart, Gauge, HeartHandshake, HeartPulse, Hospital, Leaf, MessageCircleHeart, Moon, NotebookPen, Pill, Salad, ScanFace, ShieldPlus, Stethoscope, Thermometer, UserRound
+Allowed generic interaction icons: AlertTriangle, ArrowLeft, ArrowRight, CalendarClock, CalendarDays, Check, CheckCircle2, Copy, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, ExternalLink, Eye, FileUp, Fish, Github, Globe, Image, Info, Link2, Loader2, LogOut, Menu, Mic, Minus, PanelLeft, Paperclip, Pause, Pencil, PencilLine, Phone, Play, Plus, RefreshCw, RotateCcw, Ruler, Save, Search, Send, ShieldCheck, SlidersHorizontal, Smile, Sparkles, Star, Sun, Tags, Target, Trash2, TrendingDown, TrendingUp, Undo2, User, UserCircle2, UserPlus, X, XCircle, ListTodo
+Allowed inline SVG: BrandLogo.tsx, TrendsPanel.tsx, AdminPortal.tsx, TongueDatasetsPage.tsx

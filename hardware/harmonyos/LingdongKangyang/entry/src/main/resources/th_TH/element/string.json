@@ -5559,6 +5559,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "ทั้งคืนเมื่อคืน"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "งีบวันนี้"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "ยังไม่มีบันทึกการนอนทั้งคืนเมื่อคืน"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "การนอนเต็มคืนเมื่อคืน"
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "งีบวันนี้ ยังไม่มีบันทึกการนอนทั้งคืนเมื่อคืน ไม่ควรนับงีบเป็นการนอนทั้งคืน"
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "ตามโปรไฟล์สุขภาพของคุณ"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "ลบบทสนทนา"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "ลบแล้วไม่สามารถกู้คืนได้"
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "ยกเลิก"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "ลบ"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "สรุปสัปดาห์นี้"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "สรุปเดือนนี้"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "เทียบวันก่อน"
+    },
+    {
+      "name": "h2_flat",
+      "value": "ทรงตัว"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "บัญชีและสิทธิประโยชน์"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "บันทึกสุขภาพและแผน"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "เสียงและอุปกรณ์"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "ครอบครัวและความปลอดภัย"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "การตั้งค่าและช่วยเหลือ"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "ศูนย์บันทึก"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "คำปลุก"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "หุ่นยนต์เสียง"
+    },
+    {
+      "name": "ia_devices",
+      "value": "อุปกรณ์และข้อมูล"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "ตำแหน่งผู้สูงอายุ"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "ขอบเขตความปลอดภัย"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "โหมดผู้สูงอายุ"
+    },
+    {
+      "name": "ia_search",
+      "value": "ค้นหา"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "พิมพ์ชื่อฟังก์ชัน เช่น รายงาน อุปกรณ์ SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "โปรไฟล์ / รายงาน / อุปกรณ์ / การตั้งค่า"
+    },
+    {
+      "name": "ia_recent",
+      "value": "ใช้ล่าสุด"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "ไม่พบรายการ ลองคำอื่น"
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "บันทึกสุขภาพครอบครัว"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "แผนดูแลโรคเรื้อรังของฉัน"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "แผนติดตามผล"
     }
   ]
 }

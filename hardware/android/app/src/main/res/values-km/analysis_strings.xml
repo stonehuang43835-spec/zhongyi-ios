@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 「正在分析 / AI 生成中」统一提示：爱马仕橙 + 动态百分比（%1$d%% 由 AnalysisProgress 格式化） -->
+    <string name="analysis_percent">កំពុងវិភាគ… %1$d%%</string>
+    <string name="analysis_ai_overview">AI កំពុងបញ្ជូលព័ត៌មានផ្ទាល់ខ្លួន ការពិនិត្យសុខភាព និងទិន្នន័យឧបករណ៍ពាក់… %1$d%%</string>
+    <string name="analysis_tongue_title">AI កំពុងវិភាគរូបភាពអណ្តាត… %1$d%%</string>
+    <string name="analysis_tongue_body">កំពុងវិភាគរូបភាពអណ្តាត សូមរង់ចាំ… %1$d%%</string>
+    <string name="analysis_health_status">កំពុងវិភាគឯកសារ និងសូចនាករ… %1$d%%</string>
+    <string name="analysis_measure_done">ការវាស់វែងបានបញ្ចប់ កំពុងវិភាគ… %1$d%%</string>
+    <string name="analysis_ecg_ai">AI កំពុងបកស្រាយ… %1$d%%</string>
+    <string name="analysis_ecg_done">ការបកស្រាយបានបញ្ចប់ · សម្រាប់ជាឯកសារយោងប៉ុណ្ណោះ មិនមែនជាការធ្វើរោគវិនិច្ឆ័យ</string>
+    <string name="analysis_ecg_failed">ការបកស្រាយ AI មិនអាចប្រើបាន; បង្ហាញការវិភាគក្នុងឧបករណ៍</string>
+    <string name="analysis_chat_thinking">AI កំពុងគិត… %1$d%%</string>
+    <string name="analysis_guidance">កំពុងបង្កើតការណែនាំថ្ងៃនេះ… %1$d%%</string>
+    <string name="analysis_guidance_detail">កំពុងបង្កើតការណែនាំថ្ងៃនេះពីឯកសារ និងទិន្នន័យ 3 ថ្ងៃចុងក្រោយ… %1$d%%</string>
+    <string name="analysis_records_parsing">កំពុងញែករបាយការណ៍ពិនិត្យសុខភាព៖ ស្គាល់កាលបរិច្ឆេទ និងសូចនាករពិត… %1$d%%</string>
+    <string name="analysis_invite">កំពុងបង្កើតកូដអញ្ជើញ… %1$d%%</string>
+    <string name="analysis_health_brief">AI កំពុងបញ្ជូលឯកសារ និងសូចនាករ… %1$d%%</string>
+    <string name="analysis_measure_bp">កំពុងវាស់សម្ពាធឈាម៖ អង្គុយស្ងាត់ និងដាក់ដៃឱ្យស្មើ… %1$d%%</string>
+    <string name="analysis_measure_bp_real">កំពុងវាស់សម្ពាធឈាម៖ %1$d%% · អង្គុយស្ងាត់ និងដាក់ដៃឱ្យស្មើ…</string>
+    <string name="analysis_measure_temp_wait">កំពុងវាស់សីតុណ្ហភាព៖ សូមពាក់ឧបករណ៍ពាក់បន្ត…</string>
+    <string name="analysis_measure_temp_progress">កំពុងវាស់សីតុណ្ហភាព៖ %1$d%%…</string>
+    <string name="analysis_measure_temp_real">កំពុងវាស់សីតុណ្ហភាព៖ %1$d%% · %2$.1f℃</string>
+    <string name="analysis_failed">ការវិភាគបរាជ័យ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ</string>
+    <string name="analysis_scoring">កំពុងគណនាពិន្ទុ… %1$d%%</string>
+    <string name="analysis_preventive">កំពុងទាញយកដំបូន្មានបង្ការ… %1$d%%</string>
+</resources>

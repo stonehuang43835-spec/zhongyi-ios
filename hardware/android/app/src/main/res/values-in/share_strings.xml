@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">Bagikan progres kesehatan</string>
+    <string name="share_brand">Lingdong Care Cloud · Perawatan harian</string>
+    <string name="share_loading">Membuat kartu berbagi…</string>
+    <string name="share_no_data">Belum ada data untuk dibagikan; selesaikan aksi hari ini lalu kembali</string>
+    <string name="share_close">Tutup</string>
+    <string name="share_tab_daily">Kartu harian</string>
+    <string name="share_tab_weekly">Kartu mingguan</string>
+    <string name="share_card_daily_title">Progres kesehatan hari ini</string>
+    <string name="share_card_weekly_title">Progres kesehatan minggu ini</string>
+    <string name="share_date">Tanggal: %1$s</string>
+    <string name="share_adherence">Kepatuhan perilaku %1$d%% · Kepatuhan obat %2$d%%</string>
+    <string name="share_streak">%1$d hari berturut-turut</string>
+    <string name="share_risk_label">Tingkat peringatan: %1$s</string>
+    <string name="share_risk_high">Perlu perhatian</string>
+    <string name="share_risk_medium">Perlu dipantau</string>
+    <string name="share_risk_low">Stabil</string>
+    <string name="share_basis">Dasar: %1$s</string>
+    <string name="share_invite">Kode undangan: %1$s</string>
+    <string name="share_privacy_name">Sembunyikan nama / telepon</string>
+    <string name="share_privacy_metrics">Sembunyikan metrik detail</string>
+    <string name="share_privacy_note">Disamarkan secara default; tanpa nomor telepon atau nama asli. Kartu hanya untuk referensi kesehatan harian, bukan diagnosis atau resep.</string>
+    <string name="share_privacy_on">Penyamaran privasi aktif</string>
+    <string name="share_privacy_off">Hanya info agregat</string>
+    <string name="share_save">Simpan gambar</string>
+    <string name="share_send">Bagikan</string>
+    <string name="share_sent">Berbagi sistem dibuka</string>
+    <string name="share_saved">Gambar disimpan ke galeri</string>
+    <string name="share_failed">Gagal menyimpan atau membagikan, coba lagi</string>
+    <string name="share_system_chooser">Bagikan ke</string>
+    <string name="share_send_text">Saya mencatat kesehatan dan perawatan harian di Lingdong Care Cloud. Mari bersama merawat keluarga.</string>
+    <string name="elder_mode_title">Mode lansia</string>
+    <string name="elder_mode_desc">Teks lebih besar dan lebih sedikit gangguan untuk lansia</string>
+    <string name="elder_mode_on">Mode lansia aktif</string>
+    <string name="elder_mode_off">Mode lansia nonaktif</string>
+    <string name="elder_mode_toggle_hint">Beranda disederhanakan menjadi aksi hari ini, suara dan kontak darurat dengan teks lebih besar. Bisa dikembalikan kapan saja.</string>
+    <string name="share_entry_title">Bagikan kartu progres</string>
+    <string name="share_entry_desc">Buat kartu progres harian/mingguan untuk disimpan atau dibagikan ke keluarga</string>
+    <string name="elder_mode_recommend_title">Tampilan yang cocok untuk lansia</string>
+    <string name="elder_mode_recommend_desc">Anda berusia %1$d. Mode lansia memberi teks dan tombol lebih besar serta beranda lebih sederhana.</string>
+    <string name="elder_mode_enable">Aktifkan mode lansia</string>
+    <string name="elder_mode_later">Nanti saja</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-57：戒指绑定归属安全提示 -->
+<string name="ring_guard_checking">ກຳລັງກວດສອບເຈົ້າຂອງອຸປະກອນໃສ່…</string><string name="ring_guard_blocked_title">ບໍ່ສາມາດເຊື່ອມຕໍ່ອຸປະກອນໃສ່ນີ້ໄດ້</string><string name="ring_guard_blocked_other">ອຸປະກອນໃສ່ນີ້ຜູກກັບບັນຊີອື່ນແລ້ວ. ກະລຸນາຖອດຜູກຈາກບັນຊີເດີມ (ຂ້ອຍ → ອຸປະກອນໃສ່) ກ່ອນໃຊ້.</string><string name="ring_guard_unavailable">ບໍ່ສາມາດກວດສອບເຈົ້າຂອງອຸປະກອນໃສ່ໄດ້. ກະລຸນາກວດເຄືອຂ່າຍແລ້ວລອງໃໝ່.</string><string name="ring_guard_no_mac">ບໍ່ສາມາດລະບຸອຸປະກອນໃສ່ (MAC) ໄດ້; ການເຊື່ອມຕໍ່ຖືກບລັອກ.</string><string name="ring_guard_unknown_device">ອຸປະກອນນີ້ບໍ່ແມ່ນອຸປະກອນໃສ່ IZ18 ແລະ ຖືກຂ້າມ. ກະລຸນາເລືອກ IZ18 ຈາກລາຍການ ຫຼື ເຊື່ອມຕໍ່ດ້ວຍ MAC.</string><string name="ring_guard_session_cleared">ບັນຊີປ່ຽນແລ້ວ; ລ້າງການຜູກອຸປະກອນໃສ່ໃນເຄື່ອງ ແລະ ຕັດ BLE ແລ້ວ.</string><string name="ring_guard_auto_invalid">ການຜູກອຸປະກອນໃສ່ໃນເຄື່ອງບໍ່ຖືກຕ້ອງແລ້ວ; ຢຸດການເຊື່ອມຕໍ່ອັດຕະໂນມັດ.</string></resources>

@@ -1,0 +1,15 @@
+tongue datasets end-to-end verification (plain summary)
+=====================================================
+time    : 2026-11-21 10:03:59 +08:00
+account : records_demo@example.com
+elapsed : 5s
+
+PASS login / public API access - user_id=3a862501-eff3-4f9f-8f4f-036b8896d115
+PASS tongue datasets stats API - datasets=7 total_images=13839 (threshold 2/1500)
+PASS tongue dataset samples API - HTTP 200 samples=5
+PASS tongue benchmark API - HTTP 200 metrics=True payload_len=14097
+PASS sample image file exists - ref=/uploads/tongue_datasets/tongueproject/train/tongueproject_train_000000.jpg http=200 via http://localhost:7641
+PASS frontend /tongue-datasets page - HTTP 200 bytes=11861
+
+total   : 6 passed, 0 failed, 0 skipped, 6 checks
+overall : PASS

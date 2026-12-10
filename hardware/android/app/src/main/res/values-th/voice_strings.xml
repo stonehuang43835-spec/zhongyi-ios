@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">เสียงไม่พร้อมใช้งาน</string>
+    <string name="voice_unavailable_message">อุปกรณ์นี้ไม่มีบริการรู้จำเสียง โปรดติดตั้งหรือเปิดใช้งานในการตั้งค่าระบบ หรือใช้การพิมพ์ข้อความแทน</string>
+    <string name="voice_use_text">ใช้ข้อความแทน</string>
+    <string name="voice_error_message">การรู้จำเสียงล้มเหลว คุณสามารถใช้ข้อความแทนได้</string>
+    <string name="voice_error_status">ไม่ได้ยินชัด แตะเพื่อลองใหม่</string>
+    <string name="voice_error_tip">โปรดลองอีกครั้งหรือใช้ข้อความแทน</string>
+</resources>

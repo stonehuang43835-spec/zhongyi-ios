@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">分享健康成果</string>
+    <string name="share_brand">灵动康养云 · 每日康养</string>
+    <string name="share_loading">正在生成分享卡…</string>
+    <string name="share_no_data">暂时没有可分享的数据，完成今日行动后再来看看</string>
+    <string name="share_close">关闭</string>
+    <string name="share_tab_daily">每日卡</string>
+    <string name="share_tab_weekly">每周卡</string>
+    <string name="share_card_daily_title">今日健康成果</string>
+    <string name="share_card_weekly_title">本周健康成果</string>
+    <string name="share_date">日期：%1$s</string>
+    <string name="share_adherence">行为依从率 %1$d%% · 用药依从率 %2$d%%</string>
+    <string name="share_streak">连续完成 %1$d 天</string>
+    <string name="share_risk_label">异常分级：%1$s</string>
+    <string name="share_risk_high">需重点关注</string>
+    <string name="share_risk_medium">需要留意</string>
+    <string name="share_risk_low">平稳</string>
+    <string name="share_basis">知识依据：%1$s</string>
+    <string name="share_invite">邀请码：%1$s</string>
+    <string name="share_privacy_name">隐藏姓名/手机号</string>
+    <string name="share_privacy_metrics">隐藏具体指标</string>
+    <string name="share_privacy_note">分享前默认脱敏，不包含手机号与真实姓名；卡片仅作日常康养参考，不构成诊断或处方。</string>
+    <string name="share_privacy_on">已开启隐私脱敏</string>
+    <string name="share_privacy_off">仅展示聚合信息</string>
+    <string name="share_save">保存图片</string>
+    <string name="share_send">分享</string>
+    <string name="share_sent">已打开系统分享</string>
+    <string name="share_saved">图片已保存到相册</string>
+    <string name="share_failed">保存或分享失败，请稍后重试</string>
+    <string name="share_system_chooser">分享到</string>
+    <string name="share_send_text">我在灵动康养云记录健康与日常陪伴，邀请你一起关注家人健康。</string>
+    <string name="elder_mode_title">长辈模式</string>
+    <string name="elder_mode_desc">更大字号、更少干扰，适合长辈使用</string>
+    <string name="elder_mode_on">已开启长辈模式</string>
+    <string name="elder_mode_off">已关闭长辈模式</string>
+    <string name="elder_mode_toggle_hint">开启后首页精简为今日行动、语音与紧急联系，字号更大；可随时切回。</string>
+    <string name="share_entry_title">分享健康成果卡</string>
+    <string name="share_entry_desc">生成每日/每周健康成果卡，保存或分享给家人</string>
+    <string name="elder_mode_recommend_title">更适合长辈的显示方式</string>
+    <string name="elder_mode_recommend_desc">检测到您 %1$d 岁，可开启长辈模式：字号更大、按钮更大、首页更简洁。</string>
+    <string name="elder_mode_enable">开启长辈模式</string>
+    <string name="elder_mode_later">暂不开启</string>
+</resources>

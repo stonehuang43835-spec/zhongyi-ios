@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">Membership quota &amp; TOKEN packs</string>
+    <string name="token_entry_title">Quota &amp; TOKEN packs</string>
+    <string name="token_entry_desc">Review plan quota, TOKEN balance and purchase history</string>
+    <string name="token_current_account">Current account: %1$s</string>
+    <string name="token_loading">Loading quota information…</string>
+    <string name="token_load_failed">Failed to load quota, please retry later</string>
+    <string name="token_retry">Reload</string>
+    <string name="token_close">Close</string>
+    <string name="token_quota_title">Annual plan quota (used / remaining)</string>
+    <string name="token_quota_features">Plan quota usage</string>
+    <string name="token_usage_unavailable">Plan quota details are not available yet</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">Report / archive parsing</string>
+    <string name="token_feature_analysis">Health analysis</string>
+    <string name="token_feature_used_remaining">%1$s: used %2$d / remaining %3$d</string>
+    <string name="token_purchase_count">Plan purchases: %1$d</string>
+    <string name="token_balance">TOKEN balance: %1$d points</string>
+    <string name="token_total_purchased">Total purchased %1$d points</string>
+    <string name="token_total_used">Total used %1$d points</string>
+    <string name="token_daily_used">Used today %1$d points</string>
+    <string name="token_packs_title">TOKEN packs (5 tiers)</string>
+    <string name="token_pack_title">%1$s · %2$d points</string>
+    <string name="token_pack_equivalence">AI chat %1$d · report parsing %2$d · health analysis %3$d</string>
+    <string name="token_pack_validity">Valid %1$d days · about ¥%2$s per point</string>
+    <string name="token_buy">Buy now</string>
+    <string name="token_purchasing">Purchasing…</string>
+    <string name="token_purchased">Purchase succeeded, balance %1$d points</string>
+    <string name="token_purchase_failed">Purchase failed, please retry later</string>
+    <string name="token_orders_title">Plan &amp; TOKEN orders</string>
+    <string name="token_order_item">Order %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">No orders yet</string>
+    <string name="token_ledger_title">Consumption ledger</string>
+    <string name="token_ledger_item">%1$s %2$d points · %3$s</string>
+    <string name="token_no_ledger">No consumption records</string>
+    <string name="token_source_purchase">Purchase</string>
+    <string name="token_source_consume">Consumption</string>
+    <string name="token_required_title">Quota used up</string>
+    <string name="token_required_message">Your quota is used up. Buy a TOKEN pack to continue. Points apply to AI chat, report parsing and health analysis only.</string>
+    <string name="token_required_detail">Required %1$d points, current balance %2$d points</string>
+    <string name="token_feature_label">Feature: %1$s</string>
+    <string name="token_view_membership">View membership center</string>
+    <string name="token_footer_note">Points are usable only by the current account and cannot be transferred or shared.</string>
+    <string name="token_refund_note">Unpaid orders can be cancelled; paid refunds are based on unused points; consumed points are non-refundable.</string>
+    <string name="token_privacy_note">Data is used only for this account\'s quota and order queries and is not shared with others.</string>
+    <string name="token_daily_limit_note">Each account can consume at most %1$d points per day.</string>
+</resources>

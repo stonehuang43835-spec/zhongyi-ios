@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-17：评分新口径（label/tone/risk_cap/data_adequacy）与报告 risk_detail_items -->
+    <string name="fb_score_high_risk">Nguy cơ cao, ưu tiên xử lý</string>
+    <string name="fb_score_insufficient">Dữ liệu chưa đủ, cần bổ sung</string>
+    <string name="fb_score_partial_day">Dữ liệu hôm nay chưa đầy đủ</string>
+    <string name="fb_score_attention">Cần chú ý</string>
+    <string name="fb_score_excellent">Xuất sắc</string>
+    <string name="fb_score_good">Tốt</string>
+    <string name="fb_score_risk_high">Nguy cơ cao hơn</string>
+    <string name="fb_score_note">Giải thích điểm</string>
+    <string name="fb_score_basis">Căn cứ</string>
+    <string name="fb_score_risk_cap">Giới hạn nguy cơ</string>
+    <string name="fb_report_evidence">Bằng chứng báo cáo</string>
+    <string name="fb_data_adequacy">Mức độ đầy đủ dữ liệu</string>
+    <string name="fb_hint">Lưu ý</string>
+    <string name="fb_risk_detail_items">Hạng mục nguy cơ chính</string>
+    <string name="fb_unverified">Cần xác minh</string>
+    <string name="fb_reference">Khoảng tham chiếu</string>
+    <string name="fb_medical_meaning">Ý nghĩa y tế</string>
+    <string name="fb_advice">Lời khuyên</string>
+</resources>

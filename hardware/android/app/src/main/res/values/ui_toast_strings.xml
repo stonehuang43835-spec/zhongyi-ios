@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ujt_d21e2bf0b915">可上传体检报告或检查单，稍后在档案中补充</string>
+    <string name="ujt_7bcb94bebc42">这个会话还没有消息</string>
+    <string name="ujt_5388e28443bc">还没有可恢复的历史问询</string>
+    <string name="ujt_3dab07449161">历史读取失败：</string>
+    <string name="ujt_6a721b060a53">登录已过期，请重新登录后查看历史</string>
+    <string name="ujt_31fcfb85a471">今天有 1 个待办和 1 个温和提醒</string>
+    <string name="ujt_3c1312663589">14:00 · 午后补水提醒</string>
+    <string name="ujt_9e116a9546da">请手动拨打 120</string>
+    <string name="ujt_b6f7865dc16a">当前设备没有可用的语音识别服务</string>
+    <string name="ujt_0e37efff8dad">登录已过期，请重新登录</string>
+    <string name="ujt_01781bf72cff">需要麦克风权限才能语音问询</string>
+</resources>

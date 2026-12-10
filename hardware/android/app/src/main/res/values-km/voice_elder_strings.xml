@@ -72,6 +72,7 @@
     <string name="ve_thinking">ខ្ញុំសូមគិតបន្តិច សូមរង់ចាំ</string>
     <string name="ve_please_wait">សូមរង់ចាំ</string>
     <string name="ve_thinking_master">ខ្ញុំសូមគិតបន្តិច សូមរង់ចាំ</string>
+    <string name="ve_thinking_deep">សូមរង់ចាំ ខ្ញុំនៅតែគិត។</string>
     <string name="ve_custom_wake_title">ពាក្យដាស់ផ្ទាល់ខ្លួន</string>
     <string name="ve_custom_wake_hint">ពាក្យដាស់ និងពាក្យបញ្ចប់ផ្ទាល់ខ្លួន</string>
     <string name="ve_livekit_primary">សំឡេងពេលវេលាពិត · ណែនាំ</string>

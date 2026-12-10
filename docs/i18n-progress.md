@@ -5328,3 +5328,234 @@ ecords/cache.ts（localStorage 最近数据缓存）；RecordsHome/MemberDossier
 - 模拟器实测 age=65 默认 checked=true，手动关闭写入 enabled=false 并保持；黄磊 51 岁默认关。
 - 发布 Android 1.5.427/461（89,492,877 字节，SHA256 41C21FDA82EB47F6AD884974D1BD1DC67DA2B59C4A8CDAE9290BB680443DCCE2）；HarmonyOS 保持 1.2.46。
 - 详细：docs/voice-playback-toggle-2026-12-04.md。
+
+## Round 465（2026-12-04 语音开关补充 Qwen/实时 PCM 闸门，1.5.428）
+
+- Qwen Live 音频、实时语音 PCM、LiveKit 远端音轨也纳入全局语音开关；关闭后静音。
+- 发布 Android 1.5.428/462（89,492,873 字节，SHA256 EFBFEE604157EE3BBF03C40C633BDBCE6B35C88B4A61418CC36AE879E5E9ACD8）；HarmonyOS 保持 1.2.46。
+- 页面开关与 60 岁默认规则同 1.5.427；真机声学未验证。
+
+
+## Round 466（2026-12-04 CoolWear K6 连接失败修复 + 1.5.429 真机验证）
+
+- 根因：CoolWear SDK 1.4.0 自带 `YDBleContentProvider`，但 AAR manifest 未声明；SDK 查询
+  `content://<包名>/key_deviceId` 抛 `Unknown URI`，K6 连接失败。
+- 修复：AndroidManifest 补 provider（`ce.com.cenewbluesdk.BleContentProvider.YDBleContentProvider`，
+  authority=`${applicationId}`，exported=false）。
+- 真机 Huawei CET-AL00（WWY0222A10002808）安装 1.5.429/463 后实测：QW800（42:57:60:00:6B:30）
+  扫描→连接成功，页面显示固件 843.0.1.2.0、电量 90%、心率 80、血氧 98%、压力 40、体温 33.1°C。
+- 截图 `_scratch/k6_real_connect.png`；仅本地 adb 安装，**未发布**；K6 仍只做验证，不写健康档案。
+- 设备入口收口：删除「我的」主列表里单独的 CoolWear K6 行，K6 入口移入「我的 → 智能穿戴设备 → 其他设备」；
+  该页仍统一承载 IZ18/C16/玉成 YC 戒指与 CoolWear K6 手环。
+- 真机验证汇总入口：1.5.429 华为机「我的」只剩一个「智能穿戴设备」；进入后可见「其他设备 / CoolWear K6 手环」，
+  点击可打开 K6 页。截图 `_scratch/wearable_hub_k6.png`。
+- 设备入口按用户要求改为统一四型号总页：IZ18 / C16 / 玉成 YC121 / CoolWear K6 各一行，
+  每行进入后只扫描对应 profile（`profile_id` 过滤）；K6 不再单独出现在「我的」主列表。
+- 真机 Huawei CET-AL00 验证：我的只剩「智能穿戴设备」；总页显示四个型号；IZ18 行提示“只显示 IZ18 智能戒指”；
+  K6 行可打开 K6 页。截图 `_scratch/wearable_hub_all.png`。
+- 修正总页入口遗漏：顶部新增「当前设备」卡与「立即读取并同步」按钮（已绑定则带 auto_sync 进原页并自动触发；
+  未绑定则进入连接）。用户不再需要进二级页找同步按钮。截图 `_scratch/wearable_hub_sync.png`。
+- 按用户要求取消四型号总页，恢复单一「智能穿戴设备」页：自动扫描识别 IZ18/C16/YC121/K6；
+  `WearableProfiles` 增加 QW800 广播名兜底，K6 卡片显示「进入 K6」并带 `auto_scan` 打开 K6 页。
+- 型号专属按钮仍按当前连接设备能力显隐（C16 隐藏血压/体温/ECG，IZ18 隐藏体温，YC 显示血压/体温/ECG）；
+  不再从入口传 profile 过滤，避免“进入一堆其他设备”。
+- 首页「健康数据」标题行改为两行布局（标题+电量 / 健康分析+更新时间），真机截图 `_scratch/home_metrics_title_fix3.png`。
+- K6 单页识别补齐：`WearableProfiles.matchScan` 增加 QW800 广播名兜底；单页最下面增加 K6 兜底卡
+  （未广播时显示“进入 K6”），扫到真实 QW800 时隐藏兜底、显示设备卡“进入 K6”。
+- 真机 Huawei 实测：单页扫描到 `QW800 42:57:60:00:6B:30`，点“进入 K6”打开 K6 页并自动扫描；
+  若 K6 不在广播，最下面仍保留 CoolWear K6 入口。截图 `_scratch/wearable_single_k6.png`。
+- K6 连接态同步修复：K6BandActivity 在 `BLUE_CONNECTED/BLUE_DISCONNECT` 持久化 `k6_connection`
+  （connected/name/mac/at）；单页 `readAndSync` 先判断 K6 连接态，避免误报“请先连接智能穿戴设备”。
+- 真机 Huawei 实测：K6 连接 QW800 后返回单页，点“立即读取并同步”显示“K6 已连接，实时数据在 K6 页面；
+  K6 暂不写入健康档案”，不再提示先连接；截图 `_scratch/k6_sync_connected.png`。
+
+## Round 466（2026-12-04 CoolWear SDK 内置）
+
+- Android K6 SDK 1.4.0 → 1.4.3（SHA256 242D4F67…D998），assembleDebug 通过、模拟器启动无 crash；线上暂未覆盖。
+- iOS BluetoothLibrary.framework 更新为官方最新（SHA256 997ABB68…4D94），project.yml 设备链接/嵌入；Windows 无 Xcode 未编译。
+- HarmonyOS 官方仓库只有空 README、站点标注更新中，无 HAR；不伪造，现有仍为 Veepoo HAR。
+- 详见 docs/coolwear-sdk-embed-2026-12-04.md。
+
+## Round 467（2026-12-04 语音播报与语音沟通分离，1.5.430）
+
+- 年龄分段默认关闭只作用于「语音播报」；问话回答、实时语音、Qwen 交互始终可用。
+- 黄磊 1.5.429 无声根因：51 岁默认关闭被错误当成所有 TTS 总闸门；1.5.430 已拆分。
+- 天气城市改为档案优先；黄磊档案城市由东莞修正为中山市，实测 `city=中山市`。
+- 数据问询“今天中午睡眠”确认走确定性后端，当天无记录时回答“今天中午没有监测到睡眠记录…”，不走 Qwen。
+- 发布 Android 1.5.430/464（89,524,213 字节，SHA256 04AB4DA8F3085357D963373CB10081BD267F5789047A547CED237961EF9B6401）；门禁 PASS。
+
+## Round 468（2026-12-04 天气改为当前定位，1.5.432）
+
+- 纠正：不改黄磊档案常居城市；已恢复为东莞。
+- 首页天气城市改为“手机当前定位（网络/GPS）→ IP → 缓存”，档案城市不参与；人在中山显示中山。
+- 首页每次进入强制刷新天气，位置权限为 ACCESS_COARSE_LOCATION；拒绝/定位关闭才回退 IP。
+- 模拟器 GPS 设为中山（113.38,22.52）实测日志 `weather updated city=中山市`。
+- 发布 Android 1.5.432/466（89,532,489 字节，SHA256 B0259BBBA70E764AE11695A625C43C22722A25393236F7D57CD60C596EDEB22A）；门禁 PASS。
+
+## Round 469（2026-12-04 穿戴设备时间校准与午睡同步，1.5.433）
+
+- 真机日志确认：12/4 15:06 IZ18 `day=0` 无数据、`day=1` 返回 12/3 夜间 234min + 午睡 21min；设备日期落后一天，App 原样上报 12/3。
+- 5 分钟同步/10 分钟落库未被删除；日志中 `db snapshot skipped` 为 10 分钟窗口未到；同期 `RingAutoSync` 有 BLE `code=-1` 失败退避。
+- 修复：连接后设备校时、睡眠选段改为日期优先、醒来时间不可解析时日期+时分兜底；首页 5 分钟轮询强制重试。
+- 发布 Android 1.5.433/467（89,534,513 字节，SHA256 AA8436EC46769750D61BCD185A9E7B9871B15FD1F730F3122C1F5C8A94709BC2）；门禁 PASS；真机校时后睡眠归档未验证。
+- 新增 `docs/wearable-sync-rules-2026-12-04.md` 作为跨会话总表。
+
+## Round 470（2026-12-04 语音路由锁定，1.5.434）
+
+- 根因：`looksLikeRecord` 把“走了/睡了”当记录，步数/睡眠查询被记录分支截走，落入 LLM，出现“先思考一下/答非所问”；数据查询空结果也会回落 LLM。
+- 修复：查询词（多少/多久/怎么样/什么等）不判记录；数据查询无论结果是否为空都直接答复并 continue，禁止 thinking/LLM；只有健康知识/LLM 允许一次“我先思考下，请稍等”（删除第二句“请稍等”）。
+- TTS：≤40 字确定性短答不启动 barge-in，避免无 AEC 设备自截断；播完回 standby；“我在”短答同样保护。
+- 新增 `_scratch/voice_routing_regression.py`，数据路由 3/3 PASS；`release_gate_voice.py` 内置 `--data-only` 回归，失败 VOICE_GATE FAIL。
+- 发布 Android 1.5.434/468（89,534,697 字节，SHA256 EA097B304903B3319F222EF74C457FB214F3E1B2C6C4E0386A68CEB2B6F873C3）；门禁 PASS；真人声学待复测。
+- 详见 docs/voice-routing-lock-2026-12-04.md。
+
+## Round 471（2026-12-05 记录直接确认 + 每日明细兜底，1.5.436）
+
+- “小安，帮我记录一下今天5点就醒来了”真机旧版会落 LLM/思考；修复为显式记录分支直接确认，日志 `session record reply saved=true: 好的，已帮您记录并存档。`，无 thinking/LLM。
+- 后端 `voice_elder` 支持早醒/醒来时间（record_sleep_feeling + sleep_feel），写入今日上报、健康事件和每日归档；生产已部署。
+- 每日汇总卡新增「查看今日明细」「查看明细/收起明细」，展开 `details.sections`；今日上报按本地日期读取（`/daily-reports/today?date=...`）。
+- 发布 Android 1.5.436/470（89,553,037 字节，SHA256 7E1CAFA4732A22AD6655ADBDBABBB60F7E3B285CDF6FEBC2149D36A1DA0FCC2C）；语音门禁/记录路由 3/3 PASS；全量路由 4/4 PASS。
+- 真机声学和每日明细 UI 未在真机复测，禁止写成已验证。
+
+## Round 472（2026-12-05 早醒记录显示，1.5.437）
+
+- 今日情况上报「睡眠」区显示自定义 sleep_feel（“今天5点就醒来”），不再只显示固定标签；
+- 每日健康记录「查看明细/查看今日明细」已可用；
+- 发布 Android 1.5.437/471（89,553,277 字节，SHA256 76CB5A45A9C55C756BC99D8167B2FBE6E8458DAA9949BAB8E823D6AF049FED0D）；门禁 3/3 PASS。
+
+## Round 473（2026-12-05 我的知识库 + 私库 L1/L2，1.5.438）
+
+- 新增「我的 → 我的知识库」：上传 txt/PDF/Word、写 Wiki、检索/问答、`[P#]` 引用；私库按账号隔离。
+- 新增 L2 端到端加密仓：Android Keystore AES-256-GCM，服务端只存密文；加密笔记/文件解密查看与分享。
+- 私库页中文字面量补 9 语言；公共知识库增加启动预热、Redis 缓存、高置信实体 top 跳过 rerank。
+- 发布 Android 1.5.438/472（89,553,277 字节，SHA256 24BB3F8D84AD304C742860F6782C5BD88AD9AAA79D1A953845EC7ED4004BCBC2）。
+- 更新门禁 PASS；语音门禁在模拟器 1.5.438 PASS（真机 R5CY92FPJMR 未连接）；lintDebug PASS、crash buffer 空。
+- HAP 1.2.46 未改动、原包重发；未做 Harmony 运行时验证。
+
+## Round 474（2026-12-05 活动时间段记录与“没听清”根治，1.5.440）
+
+- 根因：`玩手机`不在活动词典，解析器落 `record_diet 0.45 → needs_confirmation`，客户端把后端“我没有完全听清”原样播，用户重复 3 次仍失败；
+- 修复：活动词/时间段（6-7点取 06:00 + duration 60）、通用 record_note、活动不误存食物、活动不播成早餐、时间戳时区归一、客户端隐式记录补前缀、记录网络失败重试一次；
+- 生产验证：`小安，帮我记录早上6-7点在玩手机` → `intent=record_activity saved=true occurred=2026-12-05T06:00:00 activities=[玩手机60分钟] reply=好的，已帮您记录并存档`；
+- App 验证：显式/隐式记录均 `saved=true`，无 thinking；
+- 回归 6/6 PASS；发布门禁 PASS；Android 1.5.440/474，SHA256 `4D17AA9A471B0634D7018B63F5461656AF19745DC6BCA7DC95C639D6EC85F461`；
+- 真机声学未验证。
+
+## Round 475（2026-12-05 每日汇总日期边界，后端）
+
+- 12/4 每日汇总曾把 11/29 任务到期提醒、可穿戴原始同步、语音记录、噪声问询都塞进当天；根因是 `condition_events` 收当天全部 health_events，历史穿戴又用“当前最近1天”；
+- 修复：排除 reminder/task_due/device_metric_import/wearable_sync/voice_record/activity 等重复事件；康养问询只留当天健康问句（过滤 TTS 回音，最多 6 条）；穿戴按目标日 00:00–23:59:59 取数；sections 去重；
+- 已重建 2026-12-03/04/05 汇总，12/4 不再出现 11/29 任务，问询从 6 条噪声降为 2 条健康问题；
+- 后端部署完成；Android 1.5.440/474 不变。
+
+## Round 476（2026-12-05 设备归属与体质分析，1.5.441）
+
+- 黄磊账号 active 设备只有 IZ18（veepoo_iz18，EA:53:FE:52:50:28），YC121 未绑定；体质分析页的 YC121 是硬编码文案，不是设备串号；
+- 移除 HealthAnalysisActivity/ConstitutionTestActivity/ECG payload/戒指页 6 处用户可见 YC121 硬编码；
+- 修复后端 health-overview 500（records_service lang 签名），页面从“读取失败”恢复为 58 分/需关注；
+- 修复 WeatherSceneView 雨景数组越界崩溃；
+- 模拟器实测体质分析页显示“可穿戴设备数据”、58 分、雷达活动 32、体温待补（IZ18 无体温能力），无 YC121；
+- 发布 Android 1.5.441/475，SHA256 8D987696A161D049CB32D7CED5DFFCC42D418055E32D11749B20B41293DC3297；语音门禁 5/5 PASS。
+
+## Round 477（2026-12-05 查询/健康分流/唤醒，1.5.443）
+
+- 短查询“我的血压/我的步数/我的心率/我的睡眠/今天体检”后端识别 query_data，不再 unknown/没查到；
+- “早上肚子胀，放屁，帮我分析原因”进入健康问题分支，先思考后知识库回答；
+- 数据查询网络失败重试一次；记录链路保持 saved=true；
+- 唤醒增加小爱/小艾近似词，重叠1.2s、RMS 45；
+- 生产回归 7/7 PASS，发布 Android 1.5.443/477，SHA256 ABE8BEBF6FF444B382C7815338B9DB205538063893C31EAAE0359D2569118CB5。
+
+## Round 478（2026-12-05 唤醒误报/空闲重复/昨晚睡眠，1.5.444）
+
+- 刚唤醒带 ASR 尾音“这个/那个”会被 filler 过滤，不再马上播“没听清”；
+- unknown 澄清一次会话最多一次，短噪声静默，解决空闲连续两次“没听清”；
+- “昨晚睡眠记录/昨晚睡得怎么样/昨晚睡了多久”窗口为空时回退最近一次睡眠，实际回复 7小时6分钟（12-04 22:15）；
+- 记录链路保持 saved=true；短查询/健康问题保持；
+- 唤醒增加小爱/小艾、重叠1.2s、RMS45；
+- 回归 9/9 PASS，发布 Android 1.5.444/478，SHA256 D1FE5D194EF7409A3115B540344B24520B7777EE408AA425F42190C09EDD5C1A；真机声学未验证。
+
+## Round 479（2026-12-05 早餐记录恢复/meal query，后端）
+
+- 2026-12-05 07:50 原始语音“帮我记录两个馒头，一个鸡蛋，一碗粥”存在；daily_reports.meals 被我清理测试数据时误删，已从 voice_utterances 恢复，并重建汇总；
+- 修复“我早上吃什么了/早餐吃了什么”未识别 meal query；生产与 App 均回答早餐内容；
+- 记录链路保持；全量回归 11/11 PASS；
+- Android 1.5.444/478 不变，后端已部署。
+
+## Round 480（2026-12-05 记录慢响应垫句，1.5.446）
+
+- 所有记录指令 1.2s 未返回先播“稍等，我正在记录”，返回后等垫句播完再播“已帮您记录并存档”；
+- 快速记录不播垫句；保存失败不谎称成功；
+- 显式/隐式记录共用 `commandRecordWithFiller`，记录链路未改；
+- 实测垫句 1.24s、确认在垫句后 2.9s，未截断；回归 10/10 PASS；
+- 发布 Android 1.5.446/480，SHA256 BCBE044C49F4D1FB4C85FC3BFF9E5EEFB5A32EB8C9C6A4CDBFC5605D775E1A93。
+
+## Round 481（2026-12-05 定义题/意图边界，1.5.447）
+
+- “高血压是什么/血压正常范围是多少/高血压有哪些症状/太极有什么用”等定义/范围/症状题不再被个人数据查询截走，改走健康知识；
+- “今天有哪些活动/安排”仍保持当天记录查询；
+- 本地知识库+大模型边界文档 `docs/voice-intent-taxonomy-2026-12-05.md` 完成；
+- 回归 11/11 PASS；发布 Android 1.5.447/481，SHA256 7A01A9F0D649B81DE334A554F7784D3290248D610125FDE3836AE9EA372F9B4F。
+
+## Round 486（2026-12-05 语音症状问询/知识库对话模式，1.5.452）
+
+- 用户对小安说“我今天腰疼，眼睛有点干涩，帮我分析下原因”，客户端回答“暂时查不到”：
+  - 根因 1：Android `looksLikeDataQuery` 把“今天”同时当查询词和数据词，含“今天”且无建议词的句子被误判为数据查询；
+  - 根因 2：后端 `/voice/command` 已返回 `needs_ai_chat=true`，客户端完全没消费，空回复直接播“没查到”；
+  - 根因 3：后端 `voice_elder.parse_intent` 对症状分析落到 `record_diet`，未识别为健康咨询。
+- 修复：
+  - 新增纯 Java `VoiceRouteRules`：数据查询必须有指标/档案名词；含症状/分析/情绪且无具体指标时一律不算数据查询；
+  - `WakeWordService` 数据查询分支消费 `needs_ai_chat`：不再播“没查到”，直接转健康/知识库 AI 分支；
+  - `voice_elder` 增加症状分析意图（→ unknown→needs_ai_chat），补齐腰疼/眼干/耳鸣/麻木等常见症状；
+  - 文字与语音提示词明确：症状分析必须结合知识库与今日上下文，个人数据为空不等于不能回答，禁止只回“查不到/没有记录”。
+- 回归：Java 路由 14/14 PASS；后端症状路由 8/8 PASS；真机语音待用户复测。
+- ESP（Metalio/小智）同一句话走官方 xiaozhi agent + 本后端 MCP `kangyang_qa`，与手机 `/voice/command` 是两条链：
+  - 根因：`xiaozhi_mcp` 短答 `max_tokens=320` 被 `deepseek-v4-flash` 的 reasoning 全部吃光，`content` 为空 → “我这边暂时没查到”；
+  - 修复：`max_tokens=600` + `thinking disabled`；症状句跳过 `preanswer`/向量 KB；空答走 `symptom_consult_service` 症状卡；
+    `start_xiaozhi_mcp` 启动预热重模块；
+  - 生产验证：预热进程 **3.8s** 返回 118 字，不再出现“查不到”；**ESP 固件无需为本次修改烧录**，
+    固件「康」UI/唤醒由 ESP 专项会话继续。
+
+
+
+## Round 482（2026-12-05 夜间睡眠/午睡口径，后端）
+
+- 综合评估不再把最新 0.4 小时午睡当整夜睡眠；查询最近 36 小时睡眠明细，分开输出“昨晚整夜睡眠 7.1 小时”和“今天午睡 0.4 小时（24分钟）”；
+- `/companion/stream` 综合/整体类健康问题进入确定性 assessment，不再交给 LLM 自由生成；
+- 语音查询、LLM 上下文、每日汇总同步标注午睡；
+- 生产语音实测日志三段：整夜 7.1、午睡 0.4、当前时段复测建议全部保留；
+- 回归 `test_consultation_quality.py` 21/21 OK；Android 1.5.447/481 不变。
+
+
+## Round 489：老人外出定位进每日明细 + 家庭离家/回家提醒（1.5.456）
+
+- 后端新增 `service/location_insight.py`：定位记录转每日明细行（排序/去重/上限 12 条），离家/回家状态迁移生成家庭预警；
+- `daily_report_service.build_daily_archive` 新增 `sections["location"]` 与 `【外出定位】` 摘要，健康档案「查看明细」可见；
+- Android 新增 `ElderLocationSync`：回前台按服务端设置自愈采样（创建者给老人开启后，老人手机不再永不采样）；
+- `ElderLocationService` 改 `setAndAllowWhileIdle` 逐次续排，避免 Doze 下长时间不记录；
+- `FamilyAlertNotifier` 首轮基线只吞 30 分钟前旧预警，刚离家不会被吞；
+- `HealthArchiveActivity` 每日明细新增「外出定位」；`ui_consent_i18n.json` 9 种语言补词条；
+- 回归：`test_location_tracking.py` 16/16、`ISSUE_REGISTRY_GATE PASS (27 checks)`；Android assembleDebug 成功；
+- **仅本地构建，未发布、未 adb 安装（真机未连接）；后端未部署（缺 DEPLOY_PASS）。**
+
+
+## Round 490：外出定位入口拆分 + 地图轨迹（1.5.457）
+
+- 「我的」入口改名「外出定位」，并统一「右侧箭头 + 分隔线」样式（分享健康成果卡 / 长辈模式 / 外出定位三行不再像纯文本）；
+- 新增「外出定位」二级页：外出设置 / 外出记录两个入口；
+- 「外出设置」改名并更新口径：离开家 100 米开始采集轨迹，离开提醒半径（默认 300 米）通知家人；
+- 新增「外出记录」页：按日期切换（今天/昨天/MM-dd），高德地图瓦片 + 轨迹线（WGS-84→GCJ-02 纠偏）、起点/终点/家标记、当天地点列表（时间 + 距离 + 地址）；
+- `ElderLocationService`：采集阈值改为「离家 > 100 米」，上报前反查中文地址（Geocoder），地址随记录入库；
+- i18n：外出相关 23 条中文补 9 语言（`ui_consent_i18n.json`）；
+- 真机验证：1.5.457/490 安装于 R5CY92FPJMR，我的/外出定位/外出设置/外出记录/昨天切换均正常，地图显示中文地名；
+- **仅本地安装，未发布**。
+
+- 08:45 修正：外出记录地址改为后端 POI 反查（OSM Photon），真机显示「红星美凯龙 · 广东省中山市港口镇港口大道」，不再是同一条路；新增 `GET /api/v1/locations/reverse`。
+
+
+## Round 491：Android 389 条补齐 + iOS 搜索条目 10 语言（2026-12-09）
+
+- Android：`scripts/i18n_coverage.py` 从 389 条缺失 → **0 缺失**；`ui_consent_i18n.json` 9 语言各补 389 条；覆盖率 **1534/1534**。
+- 布局 XML 32 条硬编码已全部改为 `@string/i18n_lay_*`，11 个 values 目录补齐；`layout_hits` = 0。
+- iOS：新增 `ProfileSearchL10n.swift`，覆盖 28 个入口标题/副标题 + 5 个分类，10 语言；`ProfileSearchView` 接入，最近使用改存 entry id，切换语言后仍能定位。
+- 构建：Android `assembleDebug` 成功，APK 92,139,917 B，SHA256 `285B906C…D4D6`；emulator-5554 `adb install -r` Success，英文登录页已截图验证（`_scratch/android_i18n_login3.png`），弹窗/登录/语言入口均为英文；未逐页验收。
+- iOS 未编译（Windows 无 Xcode）；`ProfileSearchL10n.swift` 已按 `project.yml` 的源码目录自动纳入工程；tree-sitter Swift 语法解析 `ProfileSearchView/ProfileSearchL10n/WearableAutoSync` 等 7 个文件 **0 ERROR**，仅语法级，不等于类型检查/编译。

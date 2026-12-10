@@ -1,0 +1,111 @@
+import { common, wantAgent } from '@kit.AbilityKit';
+import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
+import { geoLocationManager } from '@kit.LocationKit';
+import { ApiClient, LocationSettingData } from './Api';
+
+/**
+ * 老人外出定位：开启系统定位长时任务，每 30 分钟取一次位置；
+ * 离开家庭位置且移动时上报后端（后端写记录并通知全家）。
+ */
+export class ElderLocationTracker {
+  private static api: ApiClient | null = null;
+  private static ctx: common.UIAbilityContext | null = null;
+  private static setting: LocationSettingData = {};
+  private static memberId: string = '';
+  private static memberName: string = '';
+  private static timer: number = -1;
+  private static running: boolean = false;
+  private static busy: boolean = false;
+
+  static isRunning(): boolean {
+    return ElderLocationTracker.running;
+  }
+
+  static currentMemberId(): string {
+    return ElderLocationTracker.memberId;
+  }
+
+  static async start(context: common.UIAbilityContext, api: ApiClient,
+    memberId: string, memberName: string, setting: LocationSettingData): Promise<void> {
+    ElderLocationTracker.stop();
+    if (!setting.enabled || memberId.length === 0) return;
+    ElderLocationTracker.ctx = context;
+    ElderLocationTracker.api = api;
+    ElderLocationTracker.memberId = memberId;
+    ElderLocationTracker.memberName = memberName;
+    ElderLocationTracker.setting = setting;
+    try {
+      const agent = await wantAgent.getWantAgent({
+        wants: [{
+          bundleName: 'com.lingdong.kangyang.voice',
+          abilityName: 'EntryAbility'
+        }],
+        actionType: wantAgent.OperationType.START_ABILITY,
+        requestCode: 0,
+        wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
+      });
+      await backgroundTaskManager.startBackgroundRunning(
+        context, backgroundTaskManager.BackgroundMode.LOCATION, agent);
+    } catch (e) {
+      // 无系统长时任务授权时仍在前台继续计时
+    }
+    ElderLocationTracker.running = true;
+    const interval = Math.max(10, Math.min(120, setting.interval_minutes ?? 30));
+    ElderLocationTracker.timer = setInterval(() => {
+      ElderLocationTracker.sample();
+    }, interval * 60 * 1000);
+    await ElderLocationTracker.sample();
+  }
+
+  static stop(): void {
+    if (ElderLocationTracker.timer >= 0) {
+      clearInterval(ElderLocationTracker.timer);
+      ElderLocationTracker.timer = -1;
+    }
+    if (ElderLocationTracker.running && ElderLocationTracker.ctx !== null) {
+      backgroundTaskManager.stopBackgroundRunning(ElderLocationTracker.ctx).catch(() => {
+      });
+    }
+    ElderLocationTracker.running = false;
+    ElderLocationTracker.busy = false;
+  }
+
+  private static async sample(): Promise<void> {
+    if (!ElderLocationTracker.running || ElderLocationTracker.busy) return;
+    if (ElderLocationTracker.api === null || ElderLocationTracker.memberId.length === 0) return;
+    ElderLocationTracker.busy = true;
+    try {
+      const location = await geoLocationManager.getCurrentLocation({
+        priority: geoLocationManager.LocationRequestPriority.ACCURACY,
+        timeoutMs: 20000,
+        maxAccuracy: 200
+      });
+      const homeLat = ElderLocationTracker.setting.home_lat ?? 0;
+      const homeLng = ElderLocationTracker.setting.home_lng ?? 0;
+      const distance = ElderLocationTracker.distance(homeLat, homeLng, location.latitude, location.longitude);
+      const radius = ElderLocationTracker.setting.radius_m ?? 300;
+      const speed = location.speed ?? 0;
+      const moving = distance > radius || speed > 0.6;
+      if (!moving) return;
+      await ElderLocationTracker.api.postLocationRecord(
+        ElderLocationTracker.memberId, location.latitude, location.longitude,
+        location.accuracy ?? 0, speed, true);
+    } catch (e) {
+      // 定位失败/权限不足：等下一周期，不伪造位置
+    } finally {
+      ElderLocationTracker.busy = false;
+    }
+  }
+
+  private static distance(lat1: number, lng1: number, lat2: number, lng2: number): number {
+    if (lat1 === 0 && lng1 === 0) return 0;
+    const radius = 6371000;
+    const p1 = lat1 * Math.PI / 180;
+    const p2 = lat2 * Math.PI / 180;
+    const dp = (lat2 - lat1) * Math.PI / 180;
+    const dl = (lng2 - lng1) * Math.PI / 180;
+    const a = Math.sin(dp / 2) * Math.sin(dp / 2)
+      + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return radius * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+  }
+}

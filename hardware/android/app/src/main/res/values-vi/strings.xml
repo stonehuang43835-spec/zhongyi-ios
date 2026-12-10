@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_name">Lingdong Care Cloud</string><string name="brand">Lingdong Care Cloud</string><string name="brand_en">CARE CLOUD</string><string name="login_title">Từ từ thôi.\nHôm nay bạn muốn trò chuyện điều gì?</string><string name="login_sub">Không gian đồng hành chăm sóc của bạn. Ghi lại cơ thể, giấc ngủ, cảm xúc và những ngày được quan tâm.</string><string name="account_hint">Số điện thoại / Email</string><string name="password_hint">Mật khẩu</string><string name="server_hint">Địa chỉ máy chủ</string><string name="login_action">Vào không gian chăm sóc của tôi</string><string name="home_greeting">Chào buổi sáng</string><string name="home_question">Hôm nay bạn muốn bắt đầu từ đâu?</string><string name="chat_hint">Hãy chia sẻ cảm giác lúc này, hoặc hỏi một câu…</string><string name="nav_home">Hôm nay</string><string name="nav_chat">Hỏi</string><string name="nav_care">Hồ sơ</string><string name="nav_profile">Tôi</string><string name="login_role_user">Người dùng</string><string name="login_role_coach">Huấn luyện viên</string><string name="login_welcome_back">WELCOME BACK</string><string name="login_card_title">Trở lại nhịp sống chăm sóc</string><string name="login_first_time">Lần đầu đến?</string><string name="login_register">Tạo tài khoản</string><string name="login_connection">Cài đặt kết nối</string><string name="login_disclaimer">Dữ liệu chỉ dùng cho trò chuyện chăm sóc hằng ngày.\nKhông thay thế tư vấn chuyên môn. Hãy tìm trợ giúp khi thấy khó chịu.</string><string name="chat_thinking">Đang suy nghĩ</string><string name="greeting_night">Đã khuya</string><string name="greeting_morning">Chào buổi sáng</string><string name="greeting_noon">Chào buổi trưa</string><string name="greeting_afternoon">Chào buổi chiều</string><string name="greeting_evening">Chào buổi tối</string><string name="care_user">Người dùng chăm sóc</string><string name="me">Tôi</string><string name="member_record">Hồ sơ của %1$s</string><string name="family_space_count">Không gian gia đình · %1$d người</string><string name="family_space">Không gian gia đình</string><string name="daily_care">Chăm sóc hằng ngày</string><string name="chat_quick_sleep">Dạo này tôi ngủ không ngon</string><string name="chat_quick_throat">Cổ họng hơi khó chịu</string><string name="chat_quick_today">Hôm nay nên làm gì?</string><string name="chat_quick_daily_status">Hôm nay cơ thể tôi thế nào?</string><string name="chat_welcome">Chào %1$s.\nHôm nay cơ thể và tâm trạng của bạn thế nào? Hãy kể theo nhịp của bạn, hoặc viết điều bạn muốn biết.</string><string name="chat_default_title">Tư vấn chăm sóc</string><string name="chat_no_answer">Tôi đã nghe bạn. Lần này tôi chưa sắp xếp được câu trả lời phù hợp. Bạn có thể nói cách khác không?</string><string name="chat_connection_issue">Kết nối gặp chút vấn đề. Hít thở sâu, bạn có thể thử lại sau hoặc ghi lại cảm xúc trong Hồ sơ.</string><string name="login_language">Ngôn ngữ</string><string name="avatar_reading">Đang tải thông tin thành viên, vui lòng thử lại sau</string><string name="avatar_updated">Đã cập nhật ảnh</string><string name="avatar_upload_failed">Tải lên thất bại: </string><string name="avatar_desc">Ảnh hồ sơ</string><string name="yucheng_ring">Thiết bị đeo Yucheng</string><string name="yc_scan_hint">Nhấn để quét thiết bị đeo Yucheng gần đó</string><string name="yc_scan">Quét thiết bị đeo Yucheng</string><string name="yc_scanning">Đang quét…</string><string name="yc_disconnect">Ngắt kết nối</string><string name="yc_disconnected">Đã ngắt kết nối</string><string name="yc_scan_failed">Không thể bắt đầu quét: </string><string name="yc_device_found">Đã tìm thấy thiết bị. Chọn để kết nối.</string><string name="yc_connecting">Đang kết nối…</string><string name="yc_connected">Đã kết nối thiết bị đeo Yucheng</string><string name="yc_not_named">Chưa đặt tên</string><string name="upload_health_doc">Tải lên hồ sơ sức khỏe</string><string name="yc_connect_failed">Kết nối thất bại</string><string name="yc_standard_ble">BLE tiêu chuẩn</string><string name="yc_scan_hint_mac">Chọn theo MAC thiết bị</string>    <string name="i18n_lay_01">Dữ liệu thiết bị đeo đang chờ đồng bộ</string>
+    <string name="i18n_lay_02">AI chuyên gia chăm sóc sức khỏe chỉ để tham khảo, không thay thế chẩn đoán của bác sĩ; trường hợp cấp cứu hãy gọi ngay 120.</string>
+    <string name="i18n_lay_03">Hiểu báo cáo · Đánh giá mức độ · Đưa cách xử lý tại nhà · Lắng nghe bạn</string>
+    <string name="i18n_lay_04">Tôi không kê thuốc, không chẩn đoán; cấp cứu hãy gọi 120, phán đoán quan trọng hãy nghe bác sĩ.</string>
+    <string name="i18n_lay_05">Xem phác đồ chăm sóc sức khỏe hôm nay</string>
+    <string name="i18n_lay_06">Trường hợp khẩn cấp, gọi 120</string>
+    <string name="i18n_lay_07">Không hiểu báo cáo</string>
+    <string name="i18n_lay_08">Cơ thể không khỏe</string>
+    <string name="i18n_lay_09">Không ngủ được</string>
+    <string name="i18n_lay_10">Muốn tâm sự với ai đó</string>
+    <string name="i18n_lay_11">Đo thể trạng</string>
+    <string name="i18n_lay_12">Khẩn cấp · Gọi 120</string>
+    <string name="i18n_lay_13">Pin --</string>
+    <string name="i18n_lay_14">Phân tích sức khỏe</string>
+    <string name="i18n_lay_15">Chờ đồng bộ</string>
+    <string name="i18n_lay_16">Sau khi đeo vòng tay/nhẫn và đồng bộ, tất cả chỉ số sức khỏe thông thường sẽ tự động hiển thị tại đây</string>
+    <string name="i18n_lay_17">Xem điểm sức khỏe và diễn giải AI</string>
+    <string name="i18n_lay_18">Xem gói hội viên và hạn mức còn lại</string>
+    <string name="i18n_lay_19">Hồ sơ sức khỏe</string>
+    <string name="i18n_lay_20">Lịch sử trao đổi</string>
+    <string name="i18n_lay_21">Xem giọng nói/câu hỏi theo ngày-giờ, có thể chia sẻ</string>
+    <string name="i18n_lay_22">Kế hoạch tái khám</string>
+    <string name="i18n_lay_23">Xu hướng xét nghiệm · Lần tái khám tiếp theo · Nhắc trước một ngày</string>
+    <string name="i18n_lay_24">Hồ sơ sức khỏe gia đình</string>
+    <string name="i18n_lay_25">Lời chào hằng ngày</string>
+    <string name="i18n_lay_26">Bật giọng nói</string>
+    <string name="i18n_lay_27">giọng</string>
+    <string name="i18n_lay_28">Giọng nữ dịu dàng</string>
+    <string name="i18n_lay_29">Giới thiệu có quà</string>
+    <string name="i18n_lay_30">Chia sẻ nhận điểm</string>
+    <string name="i18n_lay_31">Giới hạn an toàn và mô tả năng lực</string>
+    <string name="i18n_lay_32">Chưa kết nối</string>
+</resources>

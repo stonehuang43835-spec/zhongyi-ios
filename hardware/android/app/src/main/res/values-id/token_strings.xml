@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">Kuota membership &amp; TOKEN pack</string>
+    <string name="token_entry_title">Kuota &amp; TOKEN pack</string>
+    <string name="token_entry_desc">Lihat kuota paket, saldo TOKEN dan riwayat pembelian</string>
+    <string name="token_current_account">Akun saat ini: %1$s</string>
+    <string name="token_loading">Memuat informasi kuota…</string>
+    <string name="token_load_failed">Gagal memuat kuota, coba lagi nanti</string>
+    <string name="token_retry">Muat ulang</string>
+    <string name="token_close">Tutup</string>
+    <string name="token_quota_title">Kuota paket tahunan (terpakai / tersisa)</string>
+    <string name="token_quota_features">Penggunaan kuota paket</string>
+    <string name="token_usage_unavailable">Detail kuota paket belum tersedia</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">Parsing laporan / arsip</string>
+    <string name="token_feature_analysis">Analisis kesehatan</string>
+    <string name="token_feature_used_remaining">%1$s: terpakai %2$d / tersisa %3$d</string>
+    <string name="token_purchase_count">Jumlah pembelian paket: %1$d</string>
+    <string name="token_balance">Saldo TOKEN: %1$d poin</string>
+    <string name="token_total_purchased">Total dibeli %1$d poin</string>
+    <string name="token_total_used">Total terpakai %1$d poin</string>
+    <string name="token_daily_used">Terpakai hari ini %1$d poin</string>
+    <string name="token_packs_title">TOKEN pack (5 tier)</string>
+    <string name="token_pack_title">%1$s · %2$d poin</string>
+    <string name="token_pack_equivalence">AI chat %1$d · parsing laporan %2$d · analisis kesehatan %3$d</string>
+    <string name="token_pack_validity">Berlaku %1$d hari · sekitar ¥%2$s per poin</string>
+    <string name="token_buy">Beli sekarang</string>
+    <string name="token_purchasing">Membeli…</string>
+    <string name="token_purchased">Pembelian berhasil, saldo %1$d poin</string>
+    <string name="token_purchase_failed">Pembelian gagal, coba lagi nanti</string>
+    <string name="token_orders_title">Pesanan paket &amp; TOKEN</string>
+    <string name="token_order_item">Pesanan %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">Belum ada pesanan</string>
+    <string name="token_ledger_title">Riwayat pemakaian</string>
+    <string name="token_ledger_item">%1$s %2$d poin · %3$s</string>
+    <string name="token_no_ledger">Belum ada riwayat pemakaian</string>
+    <string name="token_source_purchase">Pembelian</string>
+    <string name="token_source_consume">Pemakaian</string>
+    <string name="token_required_title">Kuota habis</string>
+    <string name="token_required_message">Kuota Anda habis. Beli TOKEN pack untuk melanjutkan. Poin hanya untuk AI chat, parsing laporan dan analisis kesehatan.</string>
+    <string name="token_required_detail">Diperlukan %1$d poin, saldo saat ini %2$d poin</string>
+    <string name="token_feature_label">Fitur: %1$s</string>
+    <string name="token_view_membership">Lihat pusat membership</string>
+    <string name="token_footer_note">Poin hanya dapat digunakan oleh akun saat ini dan tidak dapat ditransfer atau dibagikan.</string>
+    <string name="token_refund_note">Pesanan belum dibayar dapat dibatalkan; refund berdasarkan poin yang belum terpakai; poin terpakai tidak dapat dikembalikan.</string>
+    <string name="token_privacy_note">Data hanya digunakan untuk kuota dan pesanan akun ini dan tidak dibagikan kepada orang lain.</string>
+    <string name="token_daily_limit_note">Setiap akun maksimal memakai %1$d poin per hari.</string>
+</resources>

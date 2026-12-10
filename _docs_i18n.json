@@ -1,0 +1,112 @@
+{
+  "zh-CN": {
+    "docp.upload": "上传康养文档",
+    "docp.selectFile": "选择文件",
+    "docp.noFile": "未选择文件（可多选）",
+    "docp.docType": "文档类型",
+    "docp.uploadParse": "上传并解析",
+    "docp.uploaded": "已上传文档",
+    "docp.emptyTitle": "还没有上传文档",
+    "docp.emptyDesc": "上传体检报告、检查单或病历，系统会提取指标与档案更新建议。",
+    "docp.uploading": "上传中…"
+  },
+  "en": {
+    "docp.upload": "Upload Health Document",
+    "docp.selectFile": "Select File",
+    "docp.noFile": "No file selected (can select multiple)",
+    "docp.docType": "Document Type",
+    "docp.uploadParse": "Upload and Parse",
+    "docp.uploaded": "Uploaded Documents",
+    "docp.emptyTitle": "No documents uploaded yet",
+    "docp.emptyDesc": "Upload health check reports, test results, or medical records. The system will extract metrics and suggest profile updates.",
+    "docp.uploading": "Uploading..."
+  },
+  "th-TH": {
+    "docp.upload": "อัปโหลดเอกสารสุขภาพ",
+    "docp.selectFile": "เลือกไฟล์",
+    "docp.noFile": "ยังไม่ได้เลือกไฟล์ (เลือกได้หลายไฟล์)",
+    "docp.docType": "ประเภทเอกสาร",
+    "docp.uploadParse": "อัปโหลดและวิเคราะห์",
+    "docp.uploaded": "เอกสารที่อัปโหลดแล้ว",
+    "docp.emptyTitle": "ยังไม่มีเอกสารที่อัปโหลด",
+    "docp.emptyDesc": "อัปโหลดรายงานการตรวจสุขภาพ ใบตรวจหรือเวชระเบียน ระบบจะดึงข้อมูลตัวชี้วัดและคำแนะนำในการอัปเดตเอกสาร",
+    "docp.uploading": "กำลังอัปโหลด..."
+  },
+  "vi-VN": {
+    "docp.upload": "Tải lên tài liệu sức khỏe",
+    "docp.selectFile": "Chọn tệp",
+    "docp.noFile": "Chưa chọn tệp (có thể chọn nhiều)",
+    "docp.docType": "Loại tài liệu",
+    "docp.uploadParse": "Tải lên và phân tích",
+    "docp.uploaded": "Tài liệu đã tải lên",
+    "docp.emptyTitle": "Chưa có tài liệu nào được tải lên",
+    "docp.emptyDesc": "Tải lên báo cáo khám sức khỏe, phiếu kiểm tra hoặc hồ sơ bệnh án, hệ thống sẽ trích xuất các chỉ số và đề xuất cập nhật hồ sơ.",
+    "docp.uploading": "Đang tải lên…"
+  },
+  "id-ID": {
+    "docp.upload": "Unggah Dokumen Kesehatan",
+    "docp.selectFile": "Pilih File",
+    "docp.noFile": "Tidak ada file dipilih (dapat memilih banyak)",
+    "docp.docType": "Jenis Dokumen",
+    "docp.uploadParse": "Unggah dan Analisis",
+    "docp.uploaded": "Dokumen Terunggah",
+    "docp.emptyTitle": "Belum Ada Dokumen Terunggah",
+    "docp.emptyDesc": "Unggah laporan pemeriksaan kesehatan, lembar pemeriksaan, atau rekam medis; sistem akan mengekstrak indikator dan saran pembaruan arsip.",
+    "docp.uploading": "Mengunggah…"
+  },
+  "ms-MY": {
+    "docp.upload": "Muat naik dokumen kesihatan",
+    "docp.selectFile": "Pilih fail",
+    "docp.noFile": "Tiada fail dipilih (boleh pilih berbilang)",
+    "docp.docType": "Jenis dokumen",
+    "docp.uploadParse": "Muat naik dan hurai",
+    "docp.uploaded": "Dokumen Dimuat Naik",
+    "docp.emptyTitle": "Tiada dokumen dimuat naik",
+    "docp.emptyDesc": "Muat naik laporan pemeriksaan kesihatan, helaian pemeriksaan atau rekod perubatan, sistem akan mengekstrak penunjuk dan cadangan kemas kini rekod.",
+    "docp.uploading": "Sedang memuat naik…"
+  },
+  "fil-PH": {
+    "docp.upload": "Mag-upload ng dokumentong pangkalusugan",
+    "docp.selectFile": "Pumili ng file",
+    "docp.noFile": "Walang napiling file (maaaring maramihan)",
+    "docp.docType": "Uri ng dokumento",
+    "docp.uploadParse": "I-upload at i-parse",
+    "docp.uploaded": "Na-upload na dokumento",
+    "docp.emptyTitle": "Wala pang na-upload na dokumento",
+    "docp.emptyDesc": "Mag-upload ng medical exam report, test result, o medical record; kukunin ng system ang mga sukatan at rekomendasyon sa pag-update ng rekord.",
+    "docp.uploading": "Ina-upload…"
+  },
+  "km-KH": {
+    "docp.upload": "ផ្ទុកឯកសារសុខភាព",
+    "docp.selectFile": "ជ្រើសរើសឯកសារ",
+    "docp.noFile": "មិនទាន់បានជ្រើសរើសឯកសារ (អាចជ្រើសរើសច្រើន)",
+    "docp.docType": "ប្រភេទឯកសារ",
+    "docp.uploadParse": "ផ្ទុកឡើង និងវិភាគ",
+    "docp.uploaded": "ឯកសារដែលបានផ្ទុកឡើង",
+    "docp.emptyTitle": "មិនទាន់បានផ្ទុកឯកសារនៅឡើយទេ",
+    "docp.emptyDesc": "ផ្ទុកឡើងរបាយការណ៍ពិនិត្យសុខភាព បញ្ជីពិនិត្យ ឬកំណត់ត្រាវេជ្ជសាស្ត្រ ប្រព័ន្ធនឹងទាញយកសូចនាករ និងការណែនាំអំពីការធ្វើបច្ចុប្បន្នភាពឯកសារ។",
+    "docp.uploading": "កំពុងផ្ទុកឡើង…"
+  },
+  "lo-LA": {
+    "docp.upload": "ອັບໂຫຼດເອກະສານສຸຂະພາບ",
+    "docp.selectFile": "ເລືອກໄຟລ໌",
+    "docp.noFile": "ຍັງບໍ່ໄດ້ເລືອກໄຟລ໌ (ສາມາດເລືອກໄດ້ຫຼາຍ)",
+    "docp.docType": "ປະເພດເອກະສານ",
+    "docp.uploadParse": "ອັບໂຫຼດແລະວິເຄາະ",
+    "docp.uploaded": "ເອກະສານທີ່ອັບໂຫຼດແລ້ວ",
+    "docp.emptyTitle": "ຍັງບໍ່ມີເອກະສານທີ່ອັບໂຫຼດ",
+    "docp.emptyDesc": "ອັບໂຫຼດລາຍງານການກວດສຸຂະພາບ, ໃບກວດ ຫຼື ບັນທຶກຄົນເຈັບ, ລະບົບຈະດຶງດຕົວຊີ້ວັດ ແລະ ຄຳແນະນຳການອັບເດດແຟ້ມ.",
+    "docp.uploading": "ກຳລັງອັບໂຫຼດ…"
+  },
+  "my-MM": {
+    "docp.upload": "ကျန်းမာရေးစာရွက်စာတမ်း တင်ပါ",
+    "docp.selectFile": "ဖိုင်ရွေးပါ",
+    "docp.noFile": "ဖိုင်မရွေးရသေးပါ (အများအပြားရွေးနိုင်သည်)",
+    "docp.docType": "စာရွက်စာတမ်းအမျိုးအစား",
+    "docp.uploadParse": "တင်ပြီး ခွဲခြမ်းစိတ်ဖြာပါ",
+    "docp.uploaded": "တင်ပြီးစာရွက်စာတမ်းများ",
+    "docp.emptyTitle": "စာရွက်စာတမ်းများ မတင်ရသေးပါ",
+    "docp.emptyDesc": "ကျန်းမာရေးစစ်ဆေးမှုအစီရင်ခံစာ၊ စစ်ဆေးမှုစာရွက် သို့မဟုတ် ဆေးမှတ်တမ်းများကို တင်ပါ၊ စနစ်သည် ညွှန်းကိန်းများနှင့် မှတ်တမ်းမွမ်းမံမှုအကြံပြုချက်များကို ထုတ်ယူပါမည်။",
+    "docp.uploading": "တင်နေသည်…"
+  }
+}

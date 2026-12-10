@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">กำลังดาวน์โหลดอัปเดตแอป</string>
+    <string name="update_downloading_started">เริ่มดาวน์โหลดแล้ว สามารถล็อกหน้าจอหรือสลับแอปได้ จะแจ้งให้ติดตั้งเมื่อเสร็จ</string>
+    <string name="update_download_failed_title">ดาวน์โหลดอัปเดตล้มเหลว</string>
+    <string name="update_download_failed_msg">ดาวน์โหลดล้มเหลวหรือแพ็กเกจตรวจสอบไม่ผ่าน โปรดลองใหม่ภายหลัง</string>
+    <string name="update_done_title">ดาวน์โหลดอัปเดตแล้ว</string>
+    <string name="update_done_version">เวอร์ชัน: %1$s</string>
+    <string name="update_install_now">ติดตั้งเลย</string>
+    <string name="update_later">ไว้ภายหลัง</string>
+    <string name="update_go_authorize">อนุญาตการติดตั้ง</string>
+    <string name="update_authorize_hint">โปรดอนุญาตการติดตั้งแอปจากแหล่งที่ไม่รู้จัก แล้วติดตั้งอีกครั้ง</string>
+    <string name="update_channel_name">อัปเดตแอป</string>
+    <string name="update_channel_desc">การดาวน์โหลดเสร็จสิ้นและแจ้งเตือนติดตั้ง</string>
+    <string name="update_notification_title">ดาวน์โหลดอัปเดตแล้ว แตะเพื่อติดตั้ง</string>
+    <string name="update_install_unavailable">ไม่สามารถเปิดตัวติดตั้งของระบบได้ โปรดตรวจสอบสิทธิ์การติดตั้ง</string>
+</resources>

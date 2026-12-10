@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-17：评分新口径（label/tone/risk_cap/data_adequacy）与报告 risk_detail_items -->
+    <string name="fb_score_high_risk">Mataas na panganib, unahin</string>
+    <string name="fb_score_insufficient">Kulang ang data, kumpletuhin</string>
+    <string name="fb_score_partial_day">Hindi kumpleto ang data ngayon</string>
+    <string name="fb_score_attention">Kailangan ng pansin</string>
+    <string name="fb_score_excellent">Mahusay</string>
+    <string name="fb_score_good">Mabuti</string>
+    <string name="fb_score_risk_high">Mas mataas ang panganib</string>
+    <string name="fb_score_note">Paliwanag ng iskor</string>
+    <string name="fb_score_basis">Batayan</string>
+    <string name="fb_score_risk_cap">Limitasyon sa panganib</string>
+    <string name="fb_report_evidence">Ebidensya ng ulat</string>
+    <string name="fb_data_adequacy">Kasapatan ng data</string>
+    <string name="fb_hint">Paalala</string>
+    <string name="fb_risk_detail_items">Mga pangunahing risk item</string>
+    <string name="fb_unverified">Kailangang i-verify</string>
+    <string name="fb_reference">Saklaw ng reference</string>
+    <string name="fb_medical_meaning">Kahulugang medikal</string>
+    <string name="fb_advice">Payo</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-40：首页康养准则按时段（2 小时）动态刷新 -->
+    <string name="gd_slot_0">ការថែទាំព្រឹក</string>
+    <string name="gd_slot_1">ការថែទាំថ្ងៃត្រង់</string>
+    <string name="gd_slot_2">ការថែទាំរសៀល</string>
+    <string name="gd_slot_3">ការថែទាំល្ងាច</string>
+    <string name="gd_slot_4">ព្រឹក</string>
+    <string name="gd_slot_5">ចុងព្រឹក</string>
+    <string name="gd_slot_6">ថ្ងៃត្រង់</string>
+    <string name="gd_slot_7">រសៀល</string>
+    <string name="gd_slot_8">ល្ងាច</string>
+    <string name="gd_slot_9">យប់</string>
+    <string name="gd_slot_10">សម្រាកយប់</string>
+    <string name="gd_slot_11">មុនគេង</string>
+    <string name="gd_slot_range">%1$s %2$s–%3$s</string>
+    <string name="gd_updated_at">ធ្វើបច្ចុប្បន្នភាព %1$s</string>
+    <string name="gd_kept_previous">រក្សាការណែនាំចុងក្រោយ · %1$s</string>
+    <string name="gd_slot_advice_title">ការណែនាំសម្រាប់រយៈពេលនេះ</string>
+    <string name="gd_personalization_title">សម្រាប់ស្ថានភាពរបស់អ្នក</string>
+    <string name="gd_next_update">ធ្វើបច្ចុប្បន្នភាពបន្ទាប់ %1$s</string>
+    <string name="gd_refresh">ធ្វើឱ្យស្រស់</string>
+    <string name="gd_ai_tag">AI · ការណែនាំតាមពេលវេលា</string>
+</resources>

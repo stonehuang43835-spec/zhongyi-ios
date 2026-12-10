@@ -1,0 +1,19 @@
+zhongyi local CI report
+====================================================
+time    : 2026-11-23 10:57:54 +08:00
+mode    : NoBuild (no docker build/recreate)
+api     : http://localhost:7640
+web     : http://localhost:7641
+compose : D:\DSH\zhongyi\zhongyi-agentic\docker-compose.full.yml
+logs    : C:\Users\surface\AppData\Local\Temp\zhongyi-ci-20261123-105632
+
+1. [PASS] compose services running/healthy - services: backend,frontend,postgres,neo4j,qdrant,redis; worker=state=running health=healthy
+2. [PASS] rebuild backend - skipped (-NoBuild: no docker build/recreate)
+3. [PASS] container unittest - exit=0 ran=1902 result=OK skipped=11 log=C:\Users\surface\AppData\Local\Temp\zhongyi-ci-20261123-105632\container-unittest.log
+4. [PASS] smoke test - exit=0 passed=46 failed=0 total=46 log=C:\Users\surface\AppData\Local\Temp\zhongyi-ci-20261123-105632\smoke-test.log
+5. [PASS] brand check - exit=0 files=1454 violations=0 scope=zhongyi-agentic log=C:\Users\surface\AppData\Local\Temp\zhongyi-ci-20261123-105632\brand-check.log
+6. [PASS] key endpoint probes - capabilities=ok clinical=ok fhir=ok knowledge=ok records=ok tongue=ok provenance=ok tongue-validation=ok qdrant=ok(7) neo4j-http=ok records-versions=ok(versions=4) trends=ok(8) tongue-regions=ok wearables=ok(11) alerts=ok(10) tongue-evidence=ok icd10=ok(5) drugs=ok(5) labs=ok(3) cases=ok(5) guidelines=ok(2) cpm=ok(5) topics=ok(5) western-diseases=ok(1) drug-products=ok(5) interactions=ok(2) tongue-datasets=ok(13839) clinical=ok workbench=ok privacy=ok rules=ok harvest=ok harvest-p4=ok tool-stream=skip(dedicated script) graph-herb=ok(3)
+
+total   : 6 passed, 0 failed, 6 checks
+elapsed : 82s
+overall : PASS

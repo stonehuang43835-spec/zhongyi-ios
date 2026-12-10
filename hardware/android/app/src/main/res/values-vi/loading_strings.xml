@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-25：历史优先提示 + 动态百分比加载文案 + 聊天思考 -->
+    <string name="lk_cached_at">Đang hiển thị bản ghi mới nhất · %1$s</string>
+    <string name="lk_refreshing">Đang làm mới… %1$d%%</string>
+    <string name="lk_loading">Đang tải… %1$d%%</string>
+    <string name="lk_loading_archive">Đang tải hồ sơ… %1$d%%</string>
+    <string name="lk_loading_records">Đang tải báo cáo… %1$d%%</string>
+    <string name="lk_loading_health">Đang tải tình trạng sức khỏe… %1$d%%</string>
+    <string name="lk_parsing_report">Đang phân tích báo cáo… %1$d%%</string>
+    <string name="lk_uploading">Đang tải lên… %1$d%%</string>
+    <string name="lk_refresh_failed_keep">Làm mới thất bại; vẫn hiển thị bản ghi mới nhất.</string>
+    <string name="lk_no_record">Chưa có bản ghi</string>
+    <string name="lk_chat_thinking">Đang suy nghĩ</string>
+    <string name="lk_progress_only">%1$d%%</string>
+</resources>

@@ -1,0 +1,19 @@
+zhongyi deep verification report
+====================================================
+time    : 2026-11-20 09:33:57 +08:00
+api     : http://localhost:7640
+web     : http://localhost:7641
+demo    : records_demo@example.com
+elapsed : 19s
+
+1. [PASS] infrastructure - backend=healthy qdrant_collections=1 neo4j_http=up
+2. [PASS] demo patient login - HTTP 200 user_id=3a862501-eff3-4f9f-8f4f-036b8896d115 token_len=209
+3. [PASS] records profile - families=4 member_id=2f0698bd-8067-4e31-b041-bab1aec79660 allergies=2
+4. [PASS] records versions - versions=4 current=10
+5. [PASS] personalized allergy answer - query_type=tcm-chat elapsed_ms=109 content_len=315 has_allergy=True has_penicillin_or_amoxicillin=True has_contraindication=True safety_warnings=1 profile_in_steps=True
+6. [PASS] RAG retrieval answer - query_type=tcm-chat elapsed_ms=8445 steps=8 content_len=139 vector_source=True rerank=True
+7. [PASS] knowledge graph herb - HTTP 200 relations=3
+8. [PASS] tongue analysis - HTTP 200 elapsed_ms=9524 image_b64_len=844 tongue_color_set=True coating_color_set=True
+
+total   : 8 passed, 0 failed, 0 skipped, 8 checks
+overall : PASS

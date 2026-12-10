@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">Giọng nói không khả dụng</string>
+    <string name="voice_unavailable_message">Thiết bị này không có dịch vụ nhận dạng giọng nói. Vui lòng cài đặt hoặc bật trong cài đặt hệ thống, hoặc chuyển sang nhập văn bản.</string>
+    <string name="voice_use_text">Dùng văn bản</string>
+    <string name="voice_error_message">Nhận dạng giọng nói thất bại. Bạn có thể dùng văn bản.</string>
+    <string name="voice_error_status">Không nghe rõ. Nhấn để thử lại.</string>
+    <string name="voice_error_tip">Vui lòng thử lại hoặc dùng văn bản.</string>
+</resources>

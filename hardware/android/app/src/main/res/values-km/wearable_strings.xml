@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-68：智能穿戴设备（含 C16 手环）状态/电量/设备名 -->
+    <string name="wearable_connected_name">%1$s បានភ្ជាប់</string>
+    <string name="wearable_connected_generic">ឧបករណ៍ពាក់បានភ្ជាប់</string>
+    <string name="wearable_connected_battery">%1$s បានភ្ជាប់ · ថ្ម %2$d%%</string>
+    <string name="wearable_connected_battery_unknown">%1$s បានភ្ជាប់ · មិនដឹងថ្ម</string>
+    <string name="wearable_offline">%1$s មិននៅក្បែរ · ភ្ជាប់ចុងក្រោយ %2$s</string>
+    <string name="wearable_offline_battery">%1$s មិននៅក្បែរ · ភ្ជាប់ចុងក្រោយ %2$s · មិនដឹងថ្ម</string>
+    <string name="wearable_low_battery">ថ្ម %1$s នៅតែ %2$d%% សូមសាកថ្ម</string>
+    <string name="wearable_last_sync">ធ្វើសមកាលកម្មចុងក្រោយ %1$s</string>
+    <string name="wearable_reconnect">ភ្ជាប់ឡើងវិញ</string>
+    <string name="wearable_title">ឧបករណ៍ពាក់របស់ខ្ញុំ</string>
+    <string name="wearable_connect_prompt_title">ភ្ជាប់ឧបករណ៍ពាក់</string>
+    <string name="wearable_connect_prompt_message">មិនទាន់មានឧបករណ៍ពាក់ភ្ជាប់ទេ។ ភ្ជាប់ដើម្បីធ្វើសមកាលកម្មចង្វាក់បេះដូង SpO2 ការគេង ជំហាន និងសម្ពាធឈាម។</string>
+</resources>

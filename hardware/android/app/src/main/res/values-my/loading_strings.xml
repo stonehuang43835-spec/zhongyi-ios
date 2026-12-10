@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-25：历史优先提示 + 动态百分比加载文案 + 聊天思考 -->
+    <string name="lk_cached_at">နောက်ဆုံးမှတ်တမ်းကို ပြသနေသည် · %1$s</string>
+    <string name="lk_refreshing">ပြန်လည်စုစည်းနေသည်… %1$d%%</string>
+    <string name="lk_loading">ဖွင့်နေသည်… %1$d%%</string>
+    <string name="lk_loading_archive">မှတ်တမ်းဖွင့်နေသည်… %1$d%%</string>
+    <string name="lk_loading_records">အစီရင်ခံစာများ ဖွင့်နေသည်… %1$d%%</string>
+    <string name="lk_loading_health">ကျန်းမာရေးအခြေအနေ ဖွင့်နေသည်… %1$d%%</string>
+    <string name="lk_parsing_report">အစီရင်ခံစာကို ခွဲခြမ်းစိတ်ဖြာနေသည်… %1$d%%</string>
+    <string name="lk_uploading">တင်နေသည်… %1$d%%</string>
+    <string name="lk_refresh_failed_keep">ပြန်လည်စုစည်းမှု မအောင်မြင်ပါ; နောက်ဆုံးမှတ်တမ်းကို ဆက်ပြထားသည်။</string>
+    <string name="lk_no_record">မှတ်တမ်း မရှိသေးပါ</string>
+    <string name="lk_chat_thinking">စဉ်းစားနေသည်</string>
+    <string name="lk_progress_only">%1$d%%</string>
+</resources>

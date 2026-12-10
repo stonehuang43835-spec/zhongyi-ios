@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-93：首页 AI 今日行动卡 -->
+    <string name="iv_title">Mga aksyon ng AI ngayong araw</string>
+    <string name="iv_subtitle">Ginawa mula sa iyong health data at adherence history</string>
+    <string name="iv_loading">Naglo-load ng mga aksyon ngayong araw…</string>
+    <string name="iv_load_failed">Nabigong i-load ang mga aksyon</string>
+    <string name="iv_kept_previous">Ipinapakita ang huling record · na-update %1$s</string>
+    <string name="iv_level_call">Alerto na antas-tawag</string>
+    <string name="iv_level_immediate">Agarang paalala</string>
+    <string name="iv_level_weekly">Lingguhang paalala</string>
+    <string name="iv_trust_behavior">Batay sa pag-uugali</string>
+    <string name="iv_trust_trend">Batay sa trend</string>
+    <string name="iv_trust_external">Panlabas na sanggunian</string>
+    <string name="iv_trust_hint">Trust tier ng data: pinaka-maaasahan ang behavior record, sumunod ang trend, panlabas na data ay sanggunian lamang.</string>
+    <string name="iv_why">Bakit</string>
+    <string name="iv_done">Tapos</string>
+    <string name="iv_skip">Laktawan</string>
+    <string name="iv_status_done">Tapos na</string>
+    <string name="iv_status_skipped">Nilaktawan</string>
+    <string name="iv_adherence">Adherence</string>
+    <string name="iv_adherence_format">Adherence sa ugali %1$d%% · Adherence sa gamot %2$d%%</string>
+    <string name="iv_streak">Nakumpleto %1$d araw na sunod-sunod</string>
+    <string name="iv_streak_zero">Magsisimula ngayon ang streak</string>
+    <string name="iv_alerts_title">Mga alerto</string>
+    <string name="iv_action_failed">Nabigo ang aksyon, subukang muli</string>
+    <string name="iv_action_done">Naitala bilang tapos</string>
+    <string name="iv_action_skipped">Naitala bilang nilaktawan</string>
+    <string name="iv_empty">Wala pang aksyon ngayon; awtomatikong mag-a-update</string>
+    <string name="iv_disclaimer">Para sa pang-araw-araw na pangangalaga at pagsunod lamang, hindi diagnosis o reseta. Sundin ang payo ng doktor sa gamot at paggamot.</string>
+    <string name="iv_updated">Na-update %1$s</string>
+    <string name="iv_streak_label">Streak</string>
+</resources>

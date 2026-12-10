@@ -5559,6 +5559,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "Malam tadi"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "Tidur siang hari ini"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "Tiada rekod tidur malam tadi yang lengkap"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "Tidur malam tadi."
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "Tidur siang hari ini; tiada rekod tidur malam tadi yang lengkap, jangan anggap tidur siang sebagai tidur malam."
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "Berdasarkan profil kesihatan anda"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "Padam perbualan"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "Tidak boleh dibatalkan selepas dipadam."
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "Batal"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "Padam"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "Ringkasan minggu ini"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "Ringkasan bulan ini"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "Berbanding hari sebelumnya"
+    },
+    {
+      "name": "h2_flat",
+      "value": "Sama"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "Akaun & Faedah"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "Rekod Kesihatan & Pelan"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "Suara & Peranti"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "Keluarga & Keselamatan"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "Tetapan & Bantuan"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "Pusat Rekod"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "Kata Bangun"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "Robot Suara"
+    },
+    {
+      "name": "ia_devices",
+      "value": "Peranti & Data"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "Lokasi Warga Emas"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "Sempadan Keselamatan"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "Mod Warga Emas"
+    },
+    {
+      "name": "ia_search",
+      "value": "Cari"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "Masukkan nama ciri, cth. laporan, peranti, SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "Profil / Laporan / Peranti / Tetapan"
+    },
+    {
+      "name": "ia_recent",
+      "value": "Baru digunakan"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "Tiada padanan. Cuba kata kunci lain."
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "Rekod Kesihatan Keluarga"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "Pelan Penjagaan Kronik Saya"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "Pelan Susulan"
     }
   ]
 }

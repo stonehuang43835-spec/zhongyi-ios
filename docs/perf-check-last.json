@@ -1,0 +1,61 @@
+{
+    "generated_at":  "2026-11-21 12:58:04 +08:00",
+    "api_base":  "http://localhost:7640",
+    "model":  "DeepSeek V4 Flash",
+    "checks":  [
+                   {
+                       "Name":  "perf gate (first token \u003c10s, done \u003c60s)",
+                       "Status":  "PASS",
+                       "Detail":  "first_content=2628ms done=3046ms events=26"
+                   },
+                   {
+                       "Name":  "intent rule latency",
+                       "Status":  "PASS",
+                       "Detail":  "avg=0.02ms over 5 queries (\u003c50ms)"
+                   },
+                   {
+                       "Name":  "retrieval second-hit",
+                       "Status":  "PASS",
+                       "Detail":  "first_done=7433ms second_done=7205ms change=3.1%"
+                   },
+                   {
+                       "Name":  "tongue stats cache",
+                       "Status":  "PASS",
+                       "Detail":  "first=817ms second=268ms cache=miss/hit"
+                   },
+                   {
+                       "Name":  "harvest stats cache",
+                       "Status":  "PASS",
+                       "Detail":  "first=308ms second=273ms cache=miss/hit"
+                   }
+               ],
+    "metrics":  {
+                    "model":  "DeepSeek V4 Flash",
+                    "gate":  {
+                                 "first_content_ms":  2628,
+                                 "done_ms":  3046,
+                                 "events":  26,
+                                 "query_type":  "tcm-chat"
+                             },
+                    "intent_ms":  0.02,
+                    "retrieval":  {
+                                      "first_done_ms":  7433,
+                                      "second_done_ms":  7205,
+                                      "change_pct":  3.1
+                                  },
+                    "tongue_stats":  {
+                                         "first_ms":  817,
+                                         "second_ms":  268,
+                                         "cache":  "miss/hit"
+                                     },
+                    "harvest_stats":  {
+                                          "first_ms":  308,
+                                          "second_ms":  273,
+                                          "cache":  "miss/hit"
+                                      }
+                },
+    "passed":  5,
+    "failed":  0,
+    "skipped":  0,
+    "overall":  "PASS"
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 「正在分析 / AI 生成中」统一提示：爱马仕橙 + 动态百分比（%1$d%% 由 AnalysisProgress 格式化） -->
+    <string name="analysis_percent">กำลังวิเคราะห์… %1$d%%</string>
+    <string name="analysis_ai_overview">AI กำลังผสานข้อมูลโปรไฟล์ ผลตรวจสุขภาพ และข้อมูลอุปกรณ์สวมใส่… %1$d%%</string>
+    <string name="analysis_tongue_title">AI กำลังวิเคราะห์ภาพลิ้น… %1$d%%</string>
+    <string name="analysis_tongue_body">กำลังวิเคราะห์ภาพลิ้น โปรดรอ… %1$d%%</string>
+    <string name="analysis_health_status">กำลังวิเคราะห์โปรไฟล์และตัวชี้วัด… %1$d%%</string>
+    <string name="analysis_measure_done">วัดเสร็จแล้ว กำลังวิเคราะห์… %1$d%%</string>
+    <string name="analysis_ecg_ai">AI กำลังตีความ… %1$d%%</string>
+    <string name="analysis_ecg_done">ตีความเสร็จแล้ว · ใช้เพื่ออ้างอิงเท่านั้น ไม่ใช่การวินิจฉัย</string>
+    <string name="analysis_ecg_failed">การตีความ AI ไม่พร้อมใช้งาน แสดงผลการวิเคราะห์ในเครื่อง</string>
+    <string name="analysis_chat_thinking">AI กำลังคิด… %1$d%%</string>
+    <string name="analysis_guidance">กำลังสร้างคำแนะนำประจำวัน… %1$d%%</string>
+    <string name="analysis_guidance_detail">กำลังสร้างคำแนะนำประจำวันจากโปรไฟล์และข้อมูล 3 วันล่าสุด… %1$d%%</string>
+    <string name="analysis_records_parsing">กำลังแยกรายงานตรวจสุขภาพ ระบุวันที่และตัวชี้วัดจริง… %1$d%%</string>
+    <string name="analysis_invite">กำลังสร้างรหัสเชิญ… %1$d%%</string>
+    <string name="analysis_health_brief">AI กำลังผสานโปรไฟล์และตัวชี้วัด… %1$d%%</string>
+    <string name="analysis_measure_bp">กำลังวัดความดันโลหิต: นั่งนิ่งและวางแขนให้ราบ… %1$d%%</string>
+    <string name="analysis_measure_bp_real">กำลังวัดความดันโลหิต: %1$d%% · นั่งนิ่งและวางแขนให้ราบ…</string>
+    <string name="analysis_measure_temp_wait">กำลังวัดอุณหภูมิ โปรดสวมอุปกรณ์สวมใส่ต่อ…</string>
+    <string name="analysis_measure_temp_progress">กำลังวัดอุณหภูมิ: %1$d%%…</string>
+    <string name="analysis_measure_temp_real">กำลังวัดอุณหภูมิ: %1$d%% · %2$.1f℃</string>
+    <string name="analysis_failed">การวิเคราะห์ล้มเหลว โปรดลองใหม่ภายหลัง</string>
+    <string name="analysis_scoring">กำลังให้คะแนน… %1$d%%</string>
+    <string name="analysis_preventive">กำลังดึงคำแนะนำการป้องกัน… %1$d%%</string>
+</resources>

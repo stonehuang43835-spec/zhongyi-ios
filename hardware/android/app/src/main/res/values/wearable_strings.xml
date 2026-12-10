@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-68：智能穿戴设备（含 C16 手环）状态/电量/设备名 -->
+    <string name="wearable_connected_name">%1$s 已连接</string>
+    <string name="wearable_connected_generic">智能穿戴设备已连接</string>
+    <string name="wearable_connected_battery">%1$s 已连接 · 电量 %2$d%%</string>
+    <string name="wearable_connected_battery_unknown">%1$s 已连接 · 电量未知</string>
+    <string name="wearable_offline">%1$s 不在身边 · 上次连接 %2$s</string>
+    <string name="wearable_offline_battery">%1$s 不在身边 · 上次连接 %2$s · 电量未知</string>
+    <string name="wearable_low_battery">%1$s 电量仅 %2$d%%，请及时充电</string>
+    <string name="wearable_last_sync">最近同步 %1$s</string>
+    <string name="wearable_reconnect">重新连接</string>
+    <string name="wearable_title">我的智能穿戴设备</string>
+    <string name="wearable_connect_prompt_title">连接智能穿戴设备</string>
+    <string name="wearable_connect_prompt_message">检测到尚未绑定智能穿戴设备。连接后可同步心率、血氧、睡眠、步数、血压等数据。</string>
+</resources>

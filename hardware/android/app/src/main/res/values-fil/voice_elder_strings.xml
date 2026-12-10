@@ -72,6 +72,7 @@
     <string name="ve_thinking">Mag-iisip muna ako, maghintay lang.</string>
     <string name="ve_please_wait">Maghintay lang</string>
     <string name="ve_thinking_master">Mag-iisip muna ako, maghintay lang.</string>
+    <string name="ve_thinking_deep">Maghintay lang, nag-iisip pa ako.</string>
     <string name="ve_custom_wake_title">Custom wake word</string>
     <string name="ve_custom_wake_hint">Custom wake word at end phrase</string>
     <string name="ve_livekit_primary">Real-time na boses · Inirerekomenda</string>

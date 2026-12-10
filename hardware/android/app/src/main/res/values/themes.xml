@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Lingdong" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/care_purple</item>
+        <item name="colorPrimaryVariant">@color/care_purple_deep</item>
+        <item name="colorSecondary">@color/care_green</item>
+        <item name="colorOnPrimary">@color/care_white</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowBackground">@color/care_bg</item>
+        <item name="android:statusBarColor">@color/care_bg</item>
+        <item name="android:navigationBarColor">@color/care_white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:colorAccent">@color/care_purple</item>
+        <item name="materialButtonStyle">@style/Widget.Lingdong.Button</item>
+        <item name="textInputStyle">@style/Widget.Lingdong.TextInput</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
+    </style>
+
+    <!-- 更新完成安装提示：MaterialComponents 对话框主题（透明背景），避免 NativeUi MaterialButton 崩溃 -->
+    <style name="Theme.Lingdong.Dialog" parent="Theme.MaterialComponents.Light.Dialog.Alert">
+        <item name="colorPrimary">@color/care_purple</item>
+        <item name="colorOnPrimary">@color/care_white</item>
+        <item name="materialButtonStyle">@style/Widget.Lingdong.Button</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.Lingdong.Voice" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/care_purple</item>
+        <item name="colorOnPrimary">@color/care_white</item>
+        <item name="android:windowBackground">@color/care_voice_bg</item>
+        <item name="android:statusBarColor">@color/care_voice_bg</item>
+        <item name="android:navigationBarColor">@color/care_voice_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+
+    <style name="Widget.Lingdong.Button" parent="Widget.MaterialComponents.Button">
+        <item name="cornerRadius">22dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Widget.Lingdong.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeColor">@color/care_purple</item>
+        <item name="hintTextColor">@color/care_sub</item>
+        <item name="android:textColorHint">@color/care_muted</item>
+    </style>
+
+    <style name="TextAppearance.Lingdong.Eyebrow" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:textColor">@color/care_sub</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.Lingdong.Title" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">@color/care_ink</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

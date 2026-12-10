@@ -5579,6 +5579,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "昨晚整夜"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "今日午睡"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "昨夜整夜还没有完整记录"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "昨晚整夜睡眠。"
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "今日午睡；昨晚整夜还没有完整记录，不能把午睡当成整夜睡眠。"
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "结合你的健康档案"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "删除对话"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "删除后不可恢复。"
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "取消"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "删除"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "本周总结"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "本月总结"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "较上一日"
+    },
+    {
+      "name": "h2_flat",
+      "value": "持平"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "账号与权益"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "健康档案与计划"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "语音与设备"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "家人与安全"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "设置与帮助"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "记录中心"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "定义唤醒词"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "语音机器人"
+    },
+    {
+      "name": "ia_devices",
+      "value": "设备与数据"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "老人外出定位"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "安全边界与能力说明"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "长辈模式"
+    },
+    {
+      "name": "ia_search",
+      "value": "搜索功能"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "输入功能名，如 报告、设备、SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "档案 / 报告 / 设备 / 设置"
+    },
+    {
+      "name": "ia_recent",
+      "value": "最近使用"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "没有找到，换个关键词试试"
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "家庭健康档案"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "我的慢病策略"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "复检计划"
     }
   ]
 }

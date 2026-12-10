@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_name">Lingdong Care Cloud</string><string name="brand">Lingdong Care Cloud</string><string name="brand_en">CARE CLOUD</string><string name="login_title">Dahan-dahan lang.\nAno ang gusto mong pag-usapan ngayon?</string><string name="login_sub">Ang iyong espasyo para sa pag-aalaga. Itala ang katawan, tulog, damdamin at mga araw na inaalagaan ka.</string><string name="account_hint">Numero ng telepono / Email</string><string name="password_hint">Password</string><string name="server_hint">Address ng server</string><string name="login_action">Pumasok sa aking care space</string><string name="home_greeting">Magandang umaga</string><string name="home_question">Saan mo gustong magsimula ngayon?</string><string name="chat_hint">Ibahagi ang nararamdaman ngayon, o magtanong ng isa…</string><string name="nav_home">Ngayon</string><string name="nav_chat">Tanong</string><string name="nav_care">Talaan</string><string name="nav_profile">Ako</string><string name="login_role_user">User</string><string name="login_role_coach">Coach</string><string name="login_welcome_back">WELCOME BACK</string><string name="login_card_title">Bumalik sa iyong care routine</string><string name="login_first_time">Unang beses dito?</string><string name="login_register">Gumawa ng account</string><string name="login_connection">Mga setting ng koneksyon</string><string name="login_disclaimer">Ang data mo ay para lamang sa pang-araw-araw na pag-uusap tungkol sa pag-aalaga.\nHindi kapalit ng propesyonal na payo. Humingi ng tulong kung hindi ka komportable.</string><string name="chat_thinking">Nag-iisip</string><string name="greeting_night">Hatinggabi na</string><string name="greeting_morning">Magandang umaga</string><string name="greeting_noon">Magandang tanghali</string><string name="greeting_afternoon">Magandang hapon</string><string name="greeting_evening">Magandang gabi</string><string name="care_user">Care user</string><string name="me">Ako</string><string name="member_record">Mga rekord ni %1$s</string><string name="family_space_count">Espasyo ng pamilya · %1$d katao</string><string name="family_space">Espasyo ng pamilya</string><string name="daily_care">Pang-araw-araw na pag-aalaga</string><string name="chat_quick_sleep">Hindi ako makatulog nang maayos kamakailan</string><string name="chat_quick_throat">Medyo hindi komportable ang lalamunan ko</string><string name="chat_quick_today">Ano ang magandang gawin ngayon?</string><string name="chat_quick_daily_status">Kumusta ang kalagayan ng katawan ko ngayon?</string><string name="chat_welcome">Kumusta %1$s.\nPaano ang katawan at damdamin mo ngayon? Magbahagi sa sarili mong bilis, o isulat ang gusto mong malaman.</string><string name="chat_default_title">Konsultasyon sa pag-aalaga</string><string name="chat_no_answer">Narinig kita. Sa pagkakataong ito hindi ako nakabuo ng angkop na sagot. Maaari mo bang sabihin sa ibang paraan?</string><string name="chat_connection_issue">May maliit na problema sa koneksyon. Huminga nang malalim; subukan ulit mamaya, o itala ang damdamin sa Talaan.</string><string name="login_language">Wika</string><string name="avatar_reading">Naglo-load ng info ng miyembro, subukan muli mamaya</string><string name="avatar_updated">Na-update ang photo</string><string name="avatar_upload_failed">Nabigo ang pag-upload: </string><string name="avatar_desc">Profile photo</string><string name="yucheng_ring">Lingdong smart wearable</string><string name="yc_scan_hint">I-tap para i-scan ang kalapit na Lingdong smart wearable</string><string name="yc_scan">I-scan ang Lingdong smart wearable</string><string name="yc_scanning">Nagsi-scan…</string><string name="yc_disconnect">Idiskonekta</string><string name="yc_disconnected">Nadiskonekta</string><string name="yc_scan_failed">Nabigong simulan ang scan: </string><string name="yc_device_found">May nahanap na device. Piliin para kumonekta.</string><string name="yc_connecting">Kumokonekta…</string><string name="yc_connected">Nakakonekta ang Lingdong smart wearable</string><string name="yc_not_named">Walang pangalan</string><string name="upload_health_doc">Mag-upload ng health document</string><string name="yc_connect_failed">Nabigong kumonekta</string><string name="yc_standard_ble">Standard BLE</string><string name="yc_scan_hint_mac">Pumili ayon sa MAC ng device</string>    <string name="i18n_lay_01">Data ng wearable, naghihintay ng pag-sync</string>
+    <string name="i18n_lay_02">Ang AI wellness coach ay para sa reference lamang, hindi kapalit ng doktor; sa emergency tumawag agad sa 120.</string>
+    <string name="i18n_lay_03">Maintindihan ang report · Tasahin ang tindi · Bigyan ng home remedy · Makinig sa iyo</string>
+    <string name="i18n_lay_04">Hindi ako nagrereseta o nagdidiagnose; sa emergency tumawag sa 120, ang mahalagang desisyon ay sa doktor.</string>
+    <string name="i18n_lay_05">Tingnan ang wellness plan ngayong araw</string>
+    <string name="i18n_lay_06">Emergency, tumawag sa 120</string>
+    <string name="i18n_lay_07">Hindi maintindihan ang report</string>
+    <string name="i18n_lay_08">Hindi maganda ang pakiramdam</string>
+    <string name="i18n_lay_09">Hindi makatulog</string>
+    <string name="i18n_lay_10">Gustong may makausap</string>
+    <string name="i18n_lay_11">Sukatin ang katawan</string>
+    <string name="i18n_lay_12">Emergency · Tumawag sa 120</string>
+    <string name="i18n_lay_13">Baterya --</string>
+    <string name="i18n_lay_14">Pagsusuri ng kalusugan</string>
+    <string name="i18n_lay_15">Naghihintay ng pag-sync</string>
+    <string name="i18n_lay_16">Pagkatapos magsuot ng bracelet/ring at mag-sync, awtomatikong ipapakita dito ang lahat ng regular na health indicator</string>
+    <string name="i18n_lay_17">Tingnan ang health score at AI interpretation</string>
+    <string name="i18n_lay_18">Tingnan ang membership plan at natitirang credit</string>
+    <string name="i18n_lay_19">Health record</string>
+    <string name="i18n_lay_20">Talaan ng komunikasyon</string>
+    <string name="i18n_lay_21">Tingnan ang voice/inquiry ayon sa petsa-oras, maaaring i-share</string>
+    <string name="i18n_lay_22">Plano ng follow-up check</string>
+    <string name="i18n_lay_23">Trend ng test · Susunod na check · Paalala isang araw bago</string>
+    <string name="i18n_lay_24">Health record ng pamilya</string>
+    <string name="i18n_lay_25">Araw-araw na pagbati</string>
+    <string name="i18n_lay_26">Bukas ang boses</string>
+    <string name="i18n_lay_27">boses</string>
+    <string name="i18n_lay_28">Malambing na boses babae</string>
+    <string name="i18n_lay_29">May regalo ang pag-refer</string>
+    <string name="i18n_lay_30">Makakakuha ng points sa pag-share</string>
+    <string name="i18n_lay_31">Paliwanag ng safety boundary at kakayahan</string>
+    <string name="i18n_lay_32">Hindi konektado</string>
+</resources>

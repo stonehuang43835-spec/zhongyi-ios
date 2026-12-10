@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-17：评分新口径（label/tone/risk_cap/data_adequacy）与报告 risk_detail_items -->
+    <string name="fb_score_high_risk">မြင့်မားသောအန္တရာယ် ဦးစားပေးကိုင်တွယ်ပါ</string>
+    <string name="fb_score_insufficient">ဒေတာမလုံလောက်ပါ၊ ဖြည့်စွက်ပါ</string>
+    <string name="fb_score_partial_day">ယနေ့ဒေတာ မပြည့်စုံပါ</string>
+    <string name="fb_score_attention">အာရုံစိုက်ရန်လိုသည်</string>
+    <string name="fb_score_excellent">ကောင်းမွန်သည်</string>
+    <string name="fb_score_good">ကောင်းသည်</string>
+    <string name="fb_score_risk_high">အန္တရာယ်ပိုမြင့်သည်</string>
+    <string name="fb_score_note">ရမှတ်ရှင်းလင်းချက်</string>
+    <string name="fb_score_basis">အခြေခံ</string>
+    <string name="fb_score_risk_cap">အန္တရာယ်ကန့်သတ်ချက်</string>
+    <string name="fb_report_evidence">အစီရင်ခံစာ အထောက်အထား</string>
+    <string name="fb_data_adequacy">ဒေတာလုံလောက်မှု</string>
+    <string name="fb_hint">မှတ်ချက်</string>
+    <string name="fb_risk_detail_items">အဓိကအန္တရာယ်အချက်များ</string>
+    <string name="fb_unverified">အတည်ပြုရန်လိုသည်</string>
+    <string name="fb_reference">ရည်ညွှန်းအပိုင်းအခြား</string>
+    <string name="fb_medical_meaning">ဆေးဘက်ဆိုင်ရာအဓိပ္ပာယ်</string>
+    <string name="fb_advice">အကြံပြုချက်</string>
+</resources>

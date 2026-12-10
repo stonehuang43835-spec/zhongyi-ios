@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-40：首页康养准则按时段（2 小时）动态刷新 -->
+    <string name="gd_slot_0">မနက်ပိုင်း စောင့်ရှောက်မှု</string>
+    <string name="gd_slot_1">နေ့လယ် စောင့်ရှောက်မှု</string>
+    <string name="gd_slot_2">ညနေ စောင့်ရှောက်မှု</string>
+    <string name="gd_slot_3">ညပိုင်း စောင့်ရှောက်မှု</string>
+    <string name="gd_slot_4">မနက်</string>
+    <string name="gd_slot_5">မနက်နှောင်း</string>
+    <string name="gd_slot_6">မွန်းတည့်</string>
+    <string name="gd_slot_7">ညနေ</string>
+    <string name="gd_slot_8">နေဝင်ချိန်</string>
+    <string name="gd_slot_9">ည</string>
+    <string name="gd_slot_10">ညအနားယူ</string>
+    <string name="gd_slot_11">အိပ်ရာမဝင်မီ</string>
+    <string name="gd_slot_range">%1$s %2$s–%3$s</string>
+    <string name="gd_updated_at">အပ်ဒိတ် %1$s</string>
+    <string name="gd_kept_previous">နောက်ဆုံး အကြံပြုချက် ထိန်းထားသည် · %1$s</string>
+    <string name="gd_slot_advice_title">ဤအချိန်အတွက် အကြံပြုချက်</string>
+    <string name="gd_personalization_title">သင့်အခြေအနေအတွက်</string>
+    <string name="gd_next_update">နောက်အပ်ဒိတ် %1$s</string>
+    <string name="gd_refresh">ပြန်လည်စုစည်း</string>
+    <string name="gd_ai_tag">AI · အချိန်အလိုက် အကြံပြုချက်</string>
+</resources>

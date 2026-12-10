@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-40：首页康养准则按时段（2 小时）动态刷新 -->
+    <string name="gd_slot_0">Morning care</string>
+    <string name="gd_slot_1">Noon care</string>
+    <string name="gd_slot_2">Afternoon care</string>
+    <string name="gd_slot_3">Evening care</string>
+    <string name="gd_slot_4">Forenoon</string>
+    <string name="gd_slot_5">Late morning</string>
+    <string name="gd_slot_6">Midday</string>
+    <string name="gd_slot_7">Afternoon</string>
+    <string name="gd_slot_8">Early evening</string>
+    <string name="gd_slot_9">Evening</string>
+    <string name="gd_slot_10">Night wind-down</string>
+    <string name="gd_slot_11">Bedtime</string>
+    <string name="gd_slot_range">%1$s %2$s–%3$s</string>
+    <string name="gd_updated_at">Updated %1$s</string>
+    <string name="gd_kept_previous">Keeping latest advice · %1$s</string>
+    <string name="gd_slot_advice_title">Advice for this slot</string>
+    <string name="gd_personalization_title">For your situation</string>
+    <string name="gd_next_update">Next update %1$s</string>
+    <string name="gd_refresh">Refresh</string>
+    <string name="gd_ai_tag">AI · time-slot guidance</string>
+</resources>

@@ -1,0 +1,26 @@
+import paramiko,requests,json,io,re,time
+src=json.load(open(r'D:\DSH\zhongyi\_en_dict.json',encoding='utf-8')); keys=list(src); vals=[src[k] for k in keys]
+langs={'km':'Khmer','lo':'Lao','my':'Burmese'}
+c=paramiko.SSHClient(); c.set_missing_host_key_policy(paramiko.AutoAddPolicy()); c.connect('43.142.53.224',22,'ubuntu','Huang@438350',timeout=20,look_for_keys=False,allow_agent=False)
+i,o,e=c.exec_command("docker exec zhongyi-backend printenv OPENAI_API_KEY; docker exec zhongyi-backend printenv OPENAI_BASE_URL",timeout=20); lines=o.read().decode().splitlines(); key=lines[0].strip(); base=(lines[1].strip() if len(lines)>1 and lines[1].strip() else 'https://api.apiyi.com/v1'); c.close()
+out={}
+for code,name in langs.items():
+ res={}
+ for start in range(0,len(vals),20):
+  batch=vals[start:start+20]; ids=[str(i) for i in range(len(batch))]
+  payload={'model':'deepseek-v4-flash','temperature':0,'max_tokens':1800,'messages':[{'role':'system','content':f'Translate health-app UI strings to {name}. Return ONLY a JSON object mapping numeric ids to translations; no markdown; keep placeholders, phone 120/12356, product name Lingdong Kangyang Cloud unchanged.'},{'role':'user','content':json.dumps(dict(zip(ids,batch)),ensure_ascii=False)}]}
+  ok=False
+  for a in range(3):
+   try:
+    r=requests.post(base.rstrip('/')+'/chat/completions',headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'},json=payload,timeout=90)
+    t=r.json()['choices'][0]['message']['content'].strip()
+    if t.startswith('```'): t=re.sub(r'^```[a-zA-Z]*\n?','',t); t=re.sub(r'\n?```$','',t)
+    m=json.loads(t)
+    for i,v in enumerate(batch): res[keys[start+i]]=m.get(str(i)) or v
+    ok=True; break
+   except Exception as ex: print('retry',code,start,str(ex)[:50]); time.sleep(1)
+  if not ok:
+   for i,v in enumerate(batch): res[keys[start+i]]=v
+  print(code,start+len(batch),'/',len(vals),flush=True)
+ out[code]=res
+io.open(r'D:\DSH\zhongyi\_second_dicts.json','w',encoding='utf-8').write(json.dumps(out,ensure_ascii=False,indent=2)); print('ALL DONE')

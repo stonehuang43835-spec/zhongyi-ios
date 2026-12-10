@@ -1,0 +1,442 @@
+[
+  {
+    "kind": "message",
+    "text": "语言已保存 / Language saved"
+  },
+  {
+    "kind": "message",
+    "text": "已撤回知情同意"
+  },
+  {
+    "kind": "message",
+    "text": "已同意健康咨询知情同意"
+  },
+  {
+    "kind": "message",
+    "text": "目标已归档"
+  },
+  {
+    "kind": "message",
+    "text": "档案更新已应用"
+  },
+  {
+    "kind": "message",
+    "text": "会员已开通"
+  },
+  {
+    "kind": "message",
+    "text": "目标进度已更新"
+  },
+  {
+    "kind": "message",
+    "text": "咨询已提交，等待康养师回复"
+  },
+  {
+    "kind": "message",
+    "text": "已触发解析"
+  },
+  {
+    "kind": "message",
+    "text": "家庭名称不能为空"
+  },
+  {
+    "kind": "message",
+    "text": "家庭信息已更新"
+  },
+  {
+    "kind": "message",
+    "text": "请填写家庭名称"
+  },
+  {
+    "kind": "message",
+    "text": "家庭已创建"
+  },
+  {
+    "kind": "message",
+    "text": "请先选择家庭"
+  },
+  {
+    "kind": "message",
+    "text": "请填写成员姓名"
+  },
+  {
+    "kind": "message",
+    "text": "家庭成员已添加"
+  },
+  {
+    "kind": "message",
+    "text": "邀请码已生成"
+  },
+  {
+    "kind": "message",
+    "text": "家庭已删除"
+  },
+  {
+    "kind": "message",
+    "text": "请填写体检摘要或至少一项指标"
+  },
+  {
+    "kind": "message",
+    "text": "体检记录已新增"
+  },
+  {
+    "kind": "message",
+    "text": "报告已上传，后端自动解析中"
+  },
+  {
+    "kind": "message",
+    "text": "已触发解析，请稍后刷新"
+  },
+  {
+    "kind": "message",
+    "text": "档案已保存"
+  },
+  {
+    "kind": "message",
+    "text": "Markdown 已生成，可复制"
+  },
+  {
+    "kind": "message",
+    "text": "请允许麦克风权限后使用语音输入"
+  },
+  {
+    "kind": "message",
+    "text": "已复制"
+  },
+  {
+    "kind": "message",
+    "text": "依从性需为 0-100"
+  },
+  {
+    "kind": "message",
+    "text": "画像摘要不能为空"
+  },
+  {
+    "kind": "message",
+    "text": "人物画像已保存"
+  },
+  {
+    "kind": "message",
+    "text": "请填写供应商和模型 ID"
+  },
+  {
+    "kind": "message",
+    "text": "模型已更新"
+  },
+  {
+    "kind": "message",
+    "text": "自定义模型已添加"
+  },
+  {
+    "kind": "message",
+    "text": "供应商已删除"
+  },
+  {
+    "kind": "message",
+    "text": "模型已删除"
+  },
+  {
+    "kind": "message",
+    "text": "请填写供应商名称和服务地址"
+  },
+  {
+    "kind": "message",
+    "text": "自定义供应商已添加"
+  },
+  {
+    "kind": "message",
+    "text": "已选择模型"
+  },
+  {
+    "kind": "message",
+    "text": "请填写需要人工协助的原因"
+  },
+  {
+    "kind": "message",
+    "text": "已提交人工升级，康养师会尽快处理"
+  },
+  {
+    "kind": "message",
+    "text": "请输入邀请码"
+  },
+  {
+    "kind": "placeholder",
+    "text": "手机号"
+  },
+  {
+    "kind": "placeholder",
+    "text": "密码"
+  },
+  {
+    "kind": "placeholder",
+    "text": "搜索问询历史"
+  },
+  {
+    "kind": "placeholder",
+    "text": "说说此刻的感受，或想问的一件事…"
+  },
+  {
+    "kind": "placeholder",
+    "text": "需要协助的原因"
+  },
+  {
+    "kind": "placeholder",
+    "text": "联系方式（选填）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "例如 ABC12345"
+  },
+  {
+    "kind": "placeholder",
+    "text": "用户名（至少 2 位）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "密码（至少 6 位）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "姓名"
+  },
+  {
+    "kind": "placeholder",
+    "text": "性别（男/女）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "出生日期 YYYY-MM-DD"
+  },
+  {
+    "kind": "placeholder",
+    "text": "身高 cm"
+  },
+  {
+    "kind": "placeholder",
+    "text": "体重 kg"
+  },
+  {
+    "kind": "placeholder",
+    "text": "常住城市"
+  },
+  {
+    "kind": "placeholder",
+    "text": "体检日期 YYYY-MM-DD"
+  },
+  {
+    "kind": "placeholder",
+    "text": "体检机构"
+  },
+  {
+    "kind": "placeholder",
+    "text": "体检摘要"
+  },
+  {
+    "kind": "placeholder",
+    "text": "指标名"
+  },
+  {
+    "kind": "placeholder",
+    "text": "值"
+  },
+  {
+    "kind": "placeholder",
+    "text": "单位"
+  },
+  {
+    "kind": "placeholder",
+    "text": "常住地"
+  },
+  {
+    "kind": "placeholder",
+    "text": "职业"
+  },
+  {
+    "kind": "placeholder",
+    "text": "婚姻状况"
+  },
+  {
+    "kind": "placeholder",
+    "text": "紧急联系人"
+  },
+  {
+    "kind": "placeholder",
+    "text": "紧急联系电话"
+  },
+  {
+    "kind": "placeholder",
+    "text": "康养体质（如 阳虚质）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "过敏史（每行一项）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "用药情况（每行一项）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "既往史（每行一项）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "家族史（每行一项）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "手术史（每行一项）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "疫苗接种（每行一项）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "补充剂（每行一项）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "睡眠：如 23:00-7:00，约 7 小时"
+  },
+  {
+    "kind": "placeholder",
+    "text": "饮食：如清淡、少油少盐"
+  },
+  {
+    "kind": "placeholder",
+    "text": "运动：如每周 3 次快走"
+  },
+  {
+    "kind": "placeholder",
+    "text": "吸烟：不吸/每日 5 支"
+  },
+  {
+    "kind": "placeholder",
+    "text": "饮酒：不饮/偶尔"
+  },
+  {
+    "kind": "placeholder",
+    "text": "情志：如工作压力较大"
+  },
+  {
+    "kind": "placeholder",
+    "text": "档案备注"
+  },
+  {
+    "kind": "placeholder",
+    "text": "标签（逗号/顿号分隔），如高血压、素食"
+  },
+  {
+    "kind": "placeholder",
+    "text": "新目标标题"
+  },
+  {
+    "kind": "placeholder",
+    "text": "目标值"
+  },
+  {
+    "kind": "placeholder",
+    "text": "当前值"
+  },
+  {
+    "kind": "placeholder",
+    "text": "新任务标题"
+  },
+  {
+    "kind": "placeholder",
+    "text": "描述当前症状或困扰…"
+  },
+  {
+    "kind": "placeholder",
+    "text": "药品名，用逗号分隔"
+  },
+  {
+    "kind": "placeholder",
+    "text": "年龄"
+  },
+  {
+    "kind": "placeholder",
+    "text": "性别"
+  },
+  {
+    "kind": "placeholder",
+    "text": "供应商标识（英文，如 my-gateway）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "显示名称"
+  },
+  {
+    "kind": "placeholder",
+    "text": "服务地址 Base URL"
+  },
+  {
+    "kind": "placeholder",
+    "text": "Base URL（可选）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "模型 ID（与控制台一致）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "显示名称（可选）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "主诉（必填）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "现病史"
+  },
+  {
+    "kind": "placeholder",
+    "text": "既往史"
+  },
+  {
+    "kind": "placeholder",
+    "text": "家族史"
+  },
+  {
+    "kind": "placeholder",
+    "text": "描述想咨询的问题…"
+  },
+  {
+    "kind": "placeholder",
+    "text": "补充说明…"
+  },
+  {
+    "kind": "placeholder",
+    "text": "依从性 0-100"
+  },
+  {
+    "kind": "placeholder",
+    "text": "健康目标（每行一项）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "风险标签（逗号分隔）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "家庭名称，如：我的家庭"
+  },
+  {
+    "kind": "placeholder",
+    "text": "备注（可选）"
+  },
+  {
+    "kind": "placeholder",
+    "text": "家庭名称"
+  },
+  {
+    "kind": "placeholder",
+    "text": "备注"
+  },
+  {
+    "kind": "placeholder",
+    "text": "成员姓名/昵称"
+  }
+]

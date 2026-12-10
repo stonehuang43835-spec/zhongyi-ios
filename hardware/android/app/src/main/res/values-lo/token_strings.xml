@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">ໂຄຕ້າສະມາຊິກ ແລະ TOKEN pack</string>
+    <string name="token_entry_title">ໂຄຕ້າ ແລະ TOKEN pack</string>
+    <string name="token_entry_desc">ເບິ່ງໂຄຕ້າແພັກ ຍອດ TOKEN ແລະ ປະຫວັດການຊື້</string>
+    <string name="token_current_account">ບັນຊີປັດຈຸບັນ: %1$s</string>
+    <string name="token_loading">ກຳລັງໂຫຼດຂໍ້ມູນໂຄຕ້າ…</string>
+    <string name="token_load_failed">ໂຫຼດໂຄຕ້າບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່</string>
+    <string name="token_retry">ໂຫຼດຄືນ</string>
+    <string name="token_close">ປິດ</string>
+    <string name="token_quota_title">ໂຄຕ້າແພັກປະຈຳປີ (ໃຊ້ແລ້ວ / ຍັງເຫຼືອ)</string>
+    <string name="token_quota_features">ການໃຊ້ໂຄຕ້າແພັກ</string>
+    <string name="token_usage_unavailable">ຍັງບໍ່ມີລາຍລະອຽດໂຄຕ້າແພັກ</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">ການວິເຄາະລາຍງານ / ເອກະສານ</string>
+    <string name="token_feature_analysis">ການວິເຄາະສຸຂະພາບ</string>
+    <string name="token_feature_used_remaining">%1$s: ໃຊ້ແລ້ວ %2$d / ຍັງເຫຼືອ %3$d</string>
+    <string name="token_purchase_count">ຈຳນວນຄັ້ງຊື້ແພັກ: %1$d</string>
+    <string name="token_balance">ຍອດ TOKEN: %1$d ຄະແນນ</string>
+    <string name="token_total_purchased">ຊື້ລວມ %1$d ຄະແນນ</string>
+    <string name="token_total_used">ໃຊ້ລວມ %1$d ຄະແນນ</string>
+    <string name="token_daily_used">ໃຊ້ມື້ນີ້ %1$d ຄະແນນ</string>
+    <string name="token_packs_title">TOKEN pack (5 ລະດັບ)</string>
+    <string name="token_pack_title">%1$s · %2$d ຄະແນນ</string>
+    <string name="token_pack_equivalence">AI chat %1$d · ວິເຄາະລາຍງານ %2$d · ວິເຄາະສຸຂະພາບ %3$d</string>
+    <string name="token_pack_validity">ໃຊ້ໄດ້ %1$d ມື້ · ປະມານ ¥%2$s ຕໍ່ຄະແນນ</string>
+    <string name="token_buy">ຊື້ດຽວນີ້</string>
+    <string name="token_purchasing">ກຳລັງຊື້…</string>
+    <string name="token_purchased">ຊື້ສຳເລັດ ຍອດເຫຼືອ %1$d ຄະແນນ</string>
+    <string name="token_purchase_failed">ຊື້ບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່</string>
+    <string name="token_orders_title">ຄຳສັ່ງຊື້ແພັກ ແລະ TOKEN</string>
+    <string name="token_order_item">ຄຳສັ່ງຊື້ %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">ຍັງບໍ່ມີຄຳສັ່ງຊື້</string>
+    <string name="token_ledger_title">ປະຫວັດການໃຊ້</string>
+    <string name="token_ledger_item">%1$s %2$d ຄະແນນ · %3$s</string>
+    <string name="token_no_ledger">ຍັງບໍ່ມີປະຫວັດການໃຊ້</string>
+    <string name="token_source_purchase">ຊື້</string>
+    <string name="token_source_consume">ໃຊ້</string>
+    <string name="token_required_title">ໂຄຕ້າໝົດແລ້ວ</string>
+    <string name="token_required_message">ໂຄຕ້າຂອງທ່ານໝົດແລ້ວ. ຊື້ TOKEN pack ເພື່ອໃຊ້ຕໍ່. ຄະແນນໃຊ້ສຳລັບ AI chat, ວິເຄາະລາຍງານ ແລະ ວິເຄາະສຸຂະພາບເທົ່ານັ້ນ.</string>
+    <string name="token_required_detail">ຕ້ອງການ %1$d ຄະແນນ ຍອດປັດຈຸບັນ %2$d ຄະແນນ</string>
+    <string name="token_feature_label">ຟັງຊັນ: %1$s</string>
+    <string name="token_view_membership">ເບິ່ງສູນສະມາຊິກ</string>
+    <string name="token_footer_note">ຄະແນນໃຊ້ໄດ້ສະເພາະບັນຊີປັດຈຸບັນ ບໍ່ສາມາດໂອນ ຫຼື ແບ່ງປັນໄດ້.</string>
+    <string name="token_refund_note">ຄຳສັ່ງຊື້ທີ່ຍັງບໍ່ຈ່າຍສາມາດຍົກເລີກໄດ້; ການຄືນເງິນອີງໃສ່ຄະແນນທີ່ຍັງບໍ່ໄດ້ໃຊ້; ຄະແນນທີ່ໃຊ້ແລ້ວຄືນບໍ່ໄດ້.</string>
+    <string name="token_privacy_note">ຂໍ້ມູນໃຊ້ສຳລັບໂຄຕ້າ ແລະ ຄຳສັ່ງຊື້ຂອງບັນຊີນີ້ເທົ່ານັ້ນ ບໍ່ແບ່ງປັນໃຫ້ຜູ້ອື່ນ.</string>
+    <string name="token_daily_limit_note">ແຕ່ລະບັນຊີໃຊ້ໄດ້ສູງສຸດ %1$d ຄະແນນຕໍ່ມື້.</string>
+</resources>

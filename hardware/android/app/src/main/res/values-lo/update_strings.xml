@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">ກຳລັງດຶງເອົາ update ແອັບ</string>
+    <string name="update_downloading_started">ເລີ່ມດຶງແລ້ວ. ທ່ານສາມາດລັອກໜ້າຈໍ ຫຼື ສະຫຼັບແອັບ; ຈະແຈ້ງໃຫ້ຕິດຕັ້ງເມື່ອສຳເລັດ.</string>
+    <string name="update_download_failed_title">ດຶງ update ລົ້ມເຫຼວ</string>
+    <string name="update_download_failed_msg">ດຶງລົ້ມເຫຼວ ຫຼື ແພັກເກັດບໍ່ຜ່ານການກວດສອບ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="update_done_title">ດຶງ update ສຳເລັດ</string>
+    <string name="update_done_version">ເວີຊັນ: %1$s</string>
+    <string name="update_install_now">ຕິດຕັ້ງດຽວນີ້</string>
+    <string name="update_later">ພາຍຫຼັງ</string>
+    <string name="update_go_authorize">ອະນຸຍາດຕິດຕັ້ງ</string>
+    <string name="update_authorize_hint">ກະລຸນາອະນຸຍາດຕິດຕັ້ງແອັບຈາກແຫຼ່ງທີ່ບໍ່ຮູ້ຈັກ, ແລ້ວຕິດຕັ້ງອີກຄັ້ງ.</string>
+    <string name="update_channel_name">ອັບເດດແອັບ</string>
+    <string name="update_channel_desc">ການດຶງສຳເລັດ ແລະ ການແຈ້ງເຕືອນຕິດຕັ້ງ.</string>
+    <string name="update_notification_title">ດຶງ update ສຳເລັດແລ້ວ. ແຕະເພື່ອຕິດຕັ້ງ</string>
+    <string name="update_install_unavailable">ເປີດໂຕຕິດຕັ້ງລະບົບບໍ່ໄດ້. ກະລຸນາກວດສິດຕິດຕັ້ງ.</string>
+</resources>

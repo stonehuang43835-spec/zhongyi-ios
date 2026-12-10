@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">Kongsi kemajuan kesihatan</string>
+    <string name="share_brand">Lingdong Care Cloud · Penjagaan harian</string>
+    <string name="share_loading">Menjana kad kongsi…</string>
+    <string name="share_no_data">Tiada data untuk dikongsi lagi; selesaikan aksi hari ini dan kembali</string>
+    <string name="share_close">Tutup</string>
+    <string name="share_tab_daily">Kad harian</string>
+    <string name="share_tab_weekly">Kad mingguan</string>
+    <string name="share_card_daily_title">Kemajuan kesihatan hari ini</string>
+    <string name="share_card_weekly_title">Kemajuan kesihatan minggu ini</string>
+    <string name="share_date">Tarikh: %1$s</string>
+    <string name="share_adherence">Kepatuhan tingkah laku %1$d%% · Kepatuhan ubat %2$d%%</string>
+    <string name="share_streak">%1$d hari berturut-turut</string>
+    <string name="share_risk_label">Tahap amaran: %1$s</string>
+    <string name="share_risk_high">Perlu perhatian</string>
+    <string name="share_risk_medium">Perlu dipantau</string>
+    <string name="share_risk_low">Stabil</string>
+    <string name="share_basis">Asas: %1$s</string>
+    <string name="share_invite">Kod jemputan: %1$s</string>
+    <string name="share_privacy_name">Sembunyikan nama / telefon</string>
+    <string name="share_privacy_metrics">Sembunyikan metrik terperinci</string>
+    <string name="share_privacy_note">Dimalarkan secara lalai; tiada nombor telefon atau nama sebenar. Kad untuk rujukan kesihatan harian sahaja, bukan diagnosis atau preskripsi.</string>
+    <string name="share_privacy_on">Penyamaran privasi dihidupkan</string>
+    <string name="share_privacy_off">Maklumat agregat sahaja</string>
+    <string name="share_save">Simpan imej</string>
+    <string name="share_send">Kongsi</string>
+    <string name="share_sent">Kongsi sistem dibuka</string>
+    <string name="share_saved">Imej disimpan ke galeri</string>
+    <string name="share_failed">Gagal menyimpan atau berkongsi, cuba lagi</string>
+    <string name="share_system_chooser">Kongsi ke</string>
+    <string name="share_send_text">Saya merekod kesihatan dan penjagaan harian di Lingdong Care Cloud. Mari bersama menjaga keluarga.</string>
+    <string name="elder_mode_title">Mod warga emas</string>
+    <string name="elder_mode_desc">Teks lebih besar dan kurang gangguan untuk warga emas</string>
+    <string name="elder_mode_on">Mod warga emas dihidupkan</string>
+    <string name="elder_mode_off">Mod warga emas dimatikan</string>
+    <string name="elder_mode_toggle_hint">Laman utama diringkaskan kepada aksi hari ini, suara dan kenalan kecemasan dengan teks lebih besar. Boleh kembali bila-bila masa.</string>
+    <string name="share_entry_title">Kongsi kad kemajuan</string>
+    <string name="share_entry_desc">Jana kad kemajuan harian/mingguan untuk disimpan atau dikongsi dengan keluarga</string>
+    <string name="elder_mode_recommend_title">Paparan sesuai untuk warga emas</string>
+    <string name="elder_mode_recommend_desc">Anda berumur %1$d tahun. Mod warga emas memberikan teks dan butang lebih besar serta laman utama lebih ringkas.</string>
+    <string name="elder_mode_enable">Hidupkan mod warga emas</string>
+    <string name="elder_mode_later">Bukan sekarang</string>
+</resources>

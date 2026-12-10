@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">Ibahagi ang progreso sa kalusugan</string>
+    <string name="share_brand">Lingdong Care Cloud · Pang-araw-araw na pangangalaga</string>
+    <string name="share_loading">Ginagawa ang share card…</string>
+    <string name="share_no_data">Wala pang data na maibabahagi; kumpletuhin ang mga aksyon ngayon</string>
+    <string name="share_close">Isara</string>
+    <string name="share_tab_daily">Araw-araw na card</string>
+    <string name="share_tab_weekly">Lingguhang card</string>
+    <string name="share_card_daily_title">Progreso ngayong araw</string>
+    <string name="share_card_weekly_title">Progreso ngayong linggo</string>
+    <string name="share_date">Petsa: %1$s</string>
+    <string name="share_adherence">Adherence sa ugali %1$d%% · Adherence sa gamot %2$d%%</string>
+    <string name="share_streak">%1$d araw na sunod-sunod</string>
+    <string name="share_risk_label">Antas ng alerto: %1$s</string>
+    <string name="share_risk_high">Kailangan ng pansin</string>
+    <string name="share_risk_medium">Dapat bantayan</string>
+    <string name="share_risk_low">Stable</string>
+    <string name="share_basis">Batayan: %1$s</string>
+    <string name="share_invite">Invite code: %1$s</string>
+    <string name="share_privacy_name">Itago ang pangalan / telepono</string>
+    <string name="share_privacy_metrics">Itago ang detalyadong metro</string>
+    <string name="share_privacy_note">Naka-mask sa default; walang telepono o tunay na pangalan. Para sa pang-araw-araw na sanggunian lamang, hindi diagnosis o reseta.</string>
+    <string name="share_privacy_on">Naka-on ang privacy mask</string>
+    <string name="share_privacy_off">Pinagsama-samang impormasyon lamang</string>
+    <string name="share_save">I-save ang larawan</string>
+    <string name="share_send">Ibahagi</string>
+    <string name="share_sent">Nabuksan ang system share</string>
+    <string name="share_saved">Nai-save ang larawan sa gallery</string>
+    <string name="share_failed">Nabigo ang pag-save o pagbahagi, subukang muli</string>
+    <string name="share_system_chooser">Ibahagi sa</string>
+    <string name="share_send_text">Nagrekord ako ng kalusugan at pangangalaga sa Lingdong Care Cloud. Sumama sa pag-aalaga sa pamilya.</string>
+    <string name="elder_mode_title">Elder mode</string>
+    <string name="elder_mode_desc">Mas malaking teksto at mas kaunting abala para sa nakatatanda</string>
+    <string name="elder_mode_on">Naka-on ang elder mode</string>
+    <string name="elder_mode_off">Naka-off ang elder mode</string>
+    <string name="elder_mode_toggle_hint">Ang home ay pinapasimple sa mga aksyon ngayon, boses at emergency contact, mas malaking teksto. Maaaring ibalik anumang oras.</string>
+    <string name="share_entry_title">Ibahagi ang card ng progreso</string>
+    <string name="share_entry_desc">Gumawa ng araw-araw/lingguhang card para i-save o ibahagi sa pamilya</string>
+    <string name="elder_mode_recommend_title">Display na angkop para sa nakatatanda</string>
+    <string name="elder_mode_recommend_desc">Ikaw ay %1$d taong gulang. Ang elder mode ay may mas malaking teksto at pindutan at mas simpleng home.</string>
+    <string name="elder_mode_enable">I-enable ang elder mode</string>
+    <string name="elder_mode_later">Hindi muna</string>
+</resources>

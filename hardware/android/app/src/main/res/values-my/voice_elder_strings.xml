@@ -72,6 +72,7 @@
     <string name="ve_thinking">ကျွန်ုပ် ခဏစဉ်းစားပါရစေ ခဏစောင့်ပါ</string>
     <string name="ve_please_wait">ခဏစောင့်ပါ</string>
     <string name="ve_thinking_master">ကျွန်ုပ် ခဏစဉ်းစားပါရစေ ခဏစောင့်ပါ</string>
+    <string name="ve_thinking_deep">ခဏစောင့်ပါ၊ ကျွန်တော် စဉ်းစားနေတုန်းပါ။</string>
     <string name="ve_custom_wake_title">စိတ်ကြိုက် နှိုးစကား</string>
     <string name="ve_custom_wake_hint">စိတ်ကြိုက် နှိုးစကားနှင့် အဆုံးသတ်စကား</string>
     <string name="ve_livekit_primary">အချိန်နှင့်တပြေးညီ အသံ · အကြံပြုထားသည်</string>

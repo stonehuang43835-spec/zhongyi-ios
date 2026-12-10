@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>灵动云医·多智能体中医问诊系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Serif+SC:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Noto Serif SC"', 'serif'],
+              sans: ['"Inter"', 'sans-serif'],
+              calligraphy: ['"Ma Shan Zheng"', 'cursive'],
+              'mcm-serif': ['"Fraunces"', '"Noto Serif SC"', 'Georgia', 'serif'],
+              'mcm-sans': ['"Outfit"', '"Inter"', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              vintage: {
+                cream: '#f2e8d5',
+                sand: '#e5d9c4',
+                parchment: '#faf6ee',
+                mustard: '#c9a227',
+                rust: '#a64b2b',
+                teak: '#2f1f15',
+                teakMid: '#4a3428',
+                olive: '#5f6f4e',
+                ink: '#2a2218',
+                blush: '#e8c4b8',
+              },
+              /* 全局主色：与中古暖色统一，仍保留中医「青绿 + 金」意象 */
+              tcm: {
+                cream: '#faf6ee',
+                darkGreen: '#2a3228',
+                lightGreen: '#5f7164',
+                freshGreen: '#ebe6dc',
+                gold: '#b8942e',
+                accent: '#a64b2b',
+                charcoal: '#2c2416',
+                darkBg: '#1a1510',
+                darkSurface: '#2a2218'
+              }
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 1s ease-out forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'ink-spread': 'inkSpread 1.5s ease-out forwards',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              inkSpread: {
+                 '0%': { transform: 'scale(0.8)', opacity: '0' },
+                 '100%': { transform: 'scale(1)', opacity: '1' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      /* Rice Paper Texture Effect - Adaptive */
+      .bg-rice-paper {
+        background-color: #f4efe6;
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.07'/%3E%3C/svg%3E");
+        transition: background-color 0.5s ease, color 0.5s ease;
+      }
+
+      html.dark .bg-rice-paper {
+        background-color: #1a1510 !important;
+        background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E") !important;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(95, 113, 100, 0.35);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(42, 50, 40, 0.55);
+      }
+
+      .font-serif-sc {
+        font-family: 'Noto Serif SC', serif;
+      }
+
+      .font-calligraphy {
+        font-family: 'Ma Shan Zheng', cursive;
+      }
+
+      /* Glassmorphism Utilities */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+      }
+
+      .glass-panel-dark {
+        background: rgba(26, 60, 52, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+      }
+
+      /* Text Gradients */
+      .text-gradient-gold {
+        background: linear-gradient(to right, #b8942e, #e8d5a8, #b8942e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: shine 4s linear infinite;
+      }
+
+      .text-gradient-green {
+        background: linear-gradient(135deg, #2a3228 0%, #5f7164 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      html.dark .text-gradient-green {
+        background: linear-gradient(135deg, #6b7d70 0%, #ebe6dc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      @keyframes shine {
+        to {
+          background-position: 200% center;
+        }
+      }
+    </style>
+
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.3/client",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-BLut3e1J.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CtMWNcIV.css">
+</head>
+  <body class="bg-rice-paper transition-colors duration-500">
+    <div id="root"></div>
+  </body>
+</html>

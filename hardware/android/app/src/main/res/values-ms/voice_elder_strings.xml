@@ -72,6 +72,7 @@
     <string name="ve_thinking">Saya fikirkan sekejap, sila tunggu.</string>
     <string name="ve_please_wait">Sila tunggu</string>
     <string name="ve_thinking_master">Saya fikirkan sekejap, sila tunggu.</string>
+    <string name="ve_thinking_deep">Tunggu sebentar, saya masih berfikir.</string>
     <string name="ve_custom_wake_title">Kata bangun tersuai</string>
     <string name="ve_custom_wake_hint">Kata bangun dan frasa tamat tersuai</string>
     <string name="ve_livekit_primary">Suara masa nyata · Disyorkan</string>

@@ -5559,6 +5559,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "မနေ့ည တစ်ညလုံး"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "ဒီနေ့ နေ့လယ်အိပ်"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "မနေ့ည တစ်ညလုံး အိပ်စက်မှု မှတ်တမ်း မပြည့်စုံသေးပါ"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "မနေ့ည တစ်ညလုံး အိပ်စက်မှု"
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "ဒီနေ့ နေ့လယ်အိပ်; မနေ့ည တစ်ညလုံး မှတ်တမ်း မပြည့်စုံသေးပါ၊ နေ့လယ်အိပ်ခြင်းကို တစ်ညလုံးအိပ်ခြင်းအဖြစ် မသတ်မှတ်ပါ။"
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "သင့်ကျန်းမာရေးမှတ်တမ်းအပေါ် အခြေခံ"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "စကားပြောခန်း ဖျက်ရန်"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "ဖျက်ပြီးနောက် ပြန်လည်မရယူနိုင်ပါ။"
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "ပယ်ဖျက်"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "ဖျက်ရန်"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "ဤအပတ် အနှစ်ချုပ်"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "ဤလ အနှစ်ချုပ်"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "ယမန်နေ့နှင့် နှိုင်းယှဉ်"
+    },
+    {
+      "name": "h2_flat",
+      "value": "မပြောင်းလဲ"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "အကောင့်နှင့် အကျိုးခံစားခွင့်"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "ကျန်းမာရေးမှတ်တမ်းနှင့် အစီအစဉ်"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "အသံနှင့် စက်များ"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "မိသားစုနှင့် လုံခြုံရေး"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "ဆက်တင်နှင့် အကူအညီ"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "မှတ်တမ်းစင်တာ"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "နှိုးစကား"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "အသံရိုဘုတ်"
+    },
+    {
+      "name": "ia_devices",
+      "value": "စက်များနှင့် ဒေတာ"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "သက်ကြီးရွယ်အို တည်နေရာ"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "လုံခြုံရေး နယ်နိမိတ်"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "သက်ကြီးရွယ်အို မုဒ်"
+    },
+    {
+      "name": "ia_search",
+      "value": "ရှာဖွေ"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "လုပ်ဆောင်ချက်အမည် ထည့်ပါ ဥပမာ အစီရင်ခံစာ စက် SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "ပရိုဖိုင် / အစီရင်ခံစာများ / စက်များ / ဆက်တင်"
+    },
+    {
+      "name": "ia_recent",
+      "value": "မကြာသေးမီ အသုံးပြု"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "မတွေ့ပါ။ အခြားစကားလုံး စမ်းပါ။"
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "မိသားစု ကျန်းမာရေးမှတ်တမ်း"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "နာတာရှည်ရောဂါ စောင့်ရှောက်မှုအစီအစဉ်"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "နောက်ဆက်တွဲစစ်ဆေးရန် အစီအစဉ်"
     }
   ]
 }

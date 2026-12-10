@@ -1,0 +1,214 @@
+=== 中文 69x5
+产品型号 |  | IZ18 智能戒指 |  | 
+图片
+
+
+
+
+      详细参数 |  |  |  | 
+硬件参数 | 方案商 APP | APP：G Band |  | 
+ | APP二维码 |  |  | 
+ | 主控芯片 CPU | Nordic 54L15  RAM256KB，ROM1.5MB |  | 
+ | 兼容系统 | iOS 13.0及以上，Android 8.0及以上，鸿蒙5.0以下【纯血鸿蒙不支持】 |  | 
+ | 外观材质 | 钛合金 |  | 
+ | 戒指颜色 | 黑/金/银 |  | 
+ | 戒指尺寸 | 戒指宽度：8.0mm，戒指厚度：2.8mm |  | 
+连接参数 | 蓝牙 | BT 6.0 |  | 
+ | 蓝牙有效距离 | 5-10米 |  | 
+传感器 | 加速传感器 gsensors | 明镐DA267 |  | 
+ | 心率 | 聚飞 RA3220P*2PD |  | 
+ | 心电图 | TI 4950(PPG+ECG+SPO2)，ECG采样率500MHZ |  | 
+电池 | 电池类型 | 聚合物锂电池 |  | 
+ | 电池容量 | 戒指电池容量：15-28mAh ；充电仓电池容量：200mAh |  | 
+ | 充电方式 | 戒指充电：充电仓磁吸式充电；充电仓充电：TYPE-C |  | 
+健康检测      (APP开启) | ECG【心脏功能】 | 支持 | 心电32种诊断风险评估:
+1.停搏
+2.心律不齐
+3.心动过缓
+4.心动过速
+5.房性早搏
+6.三联律
+7.二联律
+8.室性早搏
+9.心房扑动
+10.阵发性室性心动过速
+11.阵发性室上性心动过速
+12.交界性早搏
+13.心房肥大
+14.心室颤动
+15.心室扑动
+16.心房颤动
+17.心肌梗死(损伤型)
+18.心肌梗死(缺血型)
+19.心肌缺血
+20.心室肥大
+21.房性逸搏
+22.室性逸搏
+23.交界性逸搏
+24.心肌梗死(坏死型)
+25.三度房室传导阻滞
+26.二度房室传导阻滞---二度II型
+27.二度房室传导阻滞---二度I型
+28.一度房室传导阻滞
+29.预激综合征(WPW)
+30.左前分支传导阻滞(LAFB)
+31.右東支传导阻滞(RBBB)
+32.左東支传导阻滞(LBBB) | 
+ | EDA【皮电功能】(GSR) | 支持（皮肤含水量，情绪，皮质醇，交感神经活跃度，抑郁症风险评估） |  | 
+ | 日常活动数据（计步/卡路里/距离） | 支持 |  | 
+ | 睡眠监测 | 支持全天科学睡眠 |  | 
+ | 全天 心率监测 | 支持 |  | 
+ | 全天血氧（0-24） | 支持 |  | 
+ | 夜间睡眠呼吸暂停 | 支持 |  | 
+ | 全天 HRV 监测 | 支持 |  | 
+ | （0-7 点）洛伦兹散点图 | 支持 |  | 
+ | 全天压力监测 | 支持 |  | 
+ | 全天心率 | 支持 |  | 
+ | 全天血压 | 支持 |  | 
+ | 全天 体温监测 | 支持 |  | 
+ | 全天梅脱监测 | 支持 |  | 
+ | 全天血糖 | 支持 |  | 
+ | 全天身体成分 | 支持 |  | 
+ | 全天血液成分 | 支持 |  | 
+运动 | 运动模式 | 12 类，最多可选 147 种 |  | 
+ | 跑走运动（6） | 户外跑  健走  跑步机  室内步行 越野跑 竞走 |  | 
+ | 骑行运动（4） | 户外骑行 室内骑行  山地骑行 小轮车 |  | 
+ | 户外运动（11） | 登山 户外徒步 定向越野 攀岩 钓鱼 打猎 滑板 轮滑 跑酷 沙滩车 越野摩托 |  | 
+ | 室内运动（24） | 椭圆机 划船机 爬楼机 踏步机 动感单车 室内健身 混合有氧 交叉训练 健身操 团体操 搏击操 力量训练 踏步训练 核心训练 柔韧训练 自由训练 高强度间歇训练 瑜珈 普拉提 体操 单杠 双杠 战绳 拉伸 |  | 
+ | 舞蹈运动（16） | 广场舞 交际舞 肚皮舞 芭蕾舞 街舞 尊巴 拉丁舞 爵士舞 嘻哈舞 钢管舞 霹雳舞 民族舞 舞蹈 现代舞 迪斯科 踢踏舞 |  | 
+ | 博击运动（12） | 拳击 摔跤 武术 太极 泰拳 柔道 跆拳道 空手道 自由搏击 剑术 柔术 击剑 |  | 
+ | 球类运动（30） | 足球 沙滩足球 篮球 排球 沙滩排球 棒球 垒球 橄榄球 曲棍球 乒乓球 网球 羽毛球 壁球 门球 板球 手球 保龄球 马球 墙球 台球 藤球 躲避球 水球 冰球 毽球 室内足球 沙包球 地掷球 回力球 地板球 |  | 
+ | 水上运动（9） | 户外划船 帆船运动 皮划艇 赛艇 龙舟 桨板冲浪 室内充浪 漂流 滑水 |  | 
+ | 冰雪运动（13） | 双板滑雪 单板滑雪 高山滑雪 越野滑雪 定向滑雪 冬季两项 户外滑冰 室内滑冰 冰壶 雪车 雪橇 雪地摩托 雪鞋健行 |  | 
+ | 休闲运动（12） | 呼啦圈 飞盘 飞镖 放风筝 拔河 踢毽子 电子竞技 漫步机 秋千 沙狐球 桌上足球 体感游戏 |  | 
+ | 棋牌运动（5） | 国际象棋 国际跳棋 围棋 桥牌 桌游 |  | 
+ | 其它运动（5） | 跳绳 射箭 马术运动 爬楼 驾车 |  | 
+社交/预警/关爱 | 遥控拍照 | 支持 |  | 
+ | 经期跟踪 | APP支持 |  | 
+ | 微信运动 | 支持 |  | 
+ | 久坐提醒 | 支持 |  | 
+ | 心率过高警报 | 支持 |  | 
+ | 运动达标提醒 | 支持 |  | 
+ | SOS | 支持 |  | 
+ | 亲友关护 | G Band支持 |  | 
+技术参数 | 防水等级 | 5 ATM |  | 
+ | 充电时长 | 充电时间：≤1小时 |  | 
+ | 续航时长 | 使用时间4-7天 |  | 
+ | APP语种 | 35+国语言设置 |  | 
+ | 工作温度 | 工作温度：0℃ - 50℃，充电温度：0℃ - 40℃ |  | 
+ | 工作湿度 | 工作湿度：10%-90%RH，存储湿度：5%-90%RH（不凝结） |  | 
+ | 技术工艺 | 全柔性FPC 工艺，PCBA 宽度<7mm |  | 
+ | 戒指尺寸 | 7-13号全码 |  | 
+包装参数 | 产品重量 | 4.5g，加包装10g. |  | 
+ | 包装清单 | 戒指*1，充电盒*1，数据线*1，说明书*1 |  | 
+ | 彩盒尺寸（L*W*H）mm | 90*90*36mm |  | 
+ | 包装数量(台） | 100台 |  | 
+ | 整箱重量(kg): | 10.5kg |  | 
+备注：各项参数和功能，以实物为准 |  |  |  | 
+=== EN 69x5
+Product Model |  | IZ18 Smart Ring |  | 
+Pictures
+
+
+
+
+      Parameters |  |  |  | 
+Hardware parameters | Solution Provider APP | APP：G Band |  | 
+ | APP QR code |  |  | 
+ | CPU | Nordic 54L15  RAM256KB，ROM1.5MB |  | 
+ | Compatible System | iOS 13.0 and above, Android 8.0 and above, HarmonyOS 5.0 and below（Pure HarmonyOS is not supported） |  | 
+ | Appearance Material | Titanium Alloy |  | 
+ | Ring Color | Black/Gold/Silver |  | 
+ | Ring Size | Ring width: 8.0mm, Ring thickness:2.8mm |  | 
+Connection parameters | Bluetooth | BT 6.0 |  | 
+ | Bluetooth effective distance | 5-10M |  | 
+Sensors | Acceleration Sensors | DA267 |  | 
+ | PPG Heart rate | RA3220P*2PD |  | 
+ | ECG | TI 4950(PPG+ECG+SPO2)，ECG sampling rate 500MHz |  | 
+Battery | Battery Type | Polymer lithium battery |  | 
+ | Battery Capacity | Ring battery capacity: 15-28mAh ;                                                                                Charging compartment battery capacity: 200mAh |  | 
+ | Charging Method | Ring charging: charging compartment magnetic charging;                                        Charging compartment charging: TYPE-C |  | 
+Health monitoring (enabled via app) | ECG [Heart Function] | Yes | Electrocardiographic 32-Type Diagnostic Risk Assessment:
+1.  Cardiac Pause / Standstill
+2.  Arrhythmia
+3.  Bradycardia
+4.  Tachycardia
+5.  Premature Atrial Contraction (PAC)
+6.  Trigeminy
+7.  Bigeminy
+8.  Premature Ventricular Contraction (PVC)
+9.  Atrial Flutter
+10. Paroxysmal Ventricular Tachycardia
+11. Paroxysmal Supraventricular Tachycardia
+12. Premature Junctional Contraction
+13. Atrial Enlargement / Atrial Hypertrophy
+14. Ventricular Fibrillation
+15. Ventricular Flutter
+16. Atrial Fibrillation
+17. Myocardial Infarction (Injury Type)
+18. Myocardial Infarction (Ischemic Type)
+19. Myocardial Ischemia
+20. Ventricular Hypertrophy
+21. Atrial Escape Beat
+22. Ventricular Escape Beat
+23. Junctional Escape Beat
+24. Myocardial Infarction (Necrosis Type)
+25. Third-Degree Atrioventricular Block (Complete Heart Block)
+26. Second-Degree Atrioventricular Block -- Type II (Mobitz II)
+27. Second-Degree Atrioventricular Block -- Type I (Mobitz I / Wenckebach)
+28. First-Degree Atrioventricular Block
+29. Ventricular Pre-excitation (WPF/Wolff-Parkinson-White Syndrome)
+30. Left Anterior Fascicular Block (LAFB)
+31. Right Bundle Branch Block (RBBB)
+32. Left Bundle Branch Block (LBBB) | 
+ | EDA (Electrical Activation of the Skin) and GSR (Electrical Response of the Skin) | Yes (skin hydration, mood, cortisol, sympathetic nerve activity, depression risk assessment) |  | 
+ | Daily activity data (steps/calories/distance) | Yes |  | 
+ | sleep | Yes （24-hour monitoring ） |  | 
+ | Heart rate | Yes （24-hour monitoring ） |  | 
+ | blood oxygen | Yes （24-hour monitoring ） |  | 
+ | Nocturnal sleep apnea | Yes |  | 
+ | HRV | Yes （24-hour monitoring ） |  | 
+ | (0-7 o'clock) Lorenz scatter plot | Yes |  | 
+ | Pressure monitoring | Yes （24-hour monitoring ） |  | 
+ | Heart rate | Yes （24-hour monitoring ） |  | 
+ | blood pressure | Yes （24-hour monitoring ） |  | 
+ | Body temperature | Yes （24-hour monitoring ） |  | 
+ | MET (Metabolic Equivalent of Task) | Yes （24-hour monitoring ） |  | 
+ | blood sugar | Yes （24-hour monitoring ） |  | 
+ | Body composition | Yes （24-hour monitoring ） |  | 
+ | blood components | Yes （24-hour monitoring ） |  | 
+sports | Sports Mode | 12 main categories, with a maximum selection of 147 types. |  | 
+ | Running and walking exercise（6） | Outdoor running, walking, treadmill walking, indoor walking, trail running, race walking |  | 
+ | Cycling（4） | Outdoor cycling, indoor cycling, mountain biking, BMX. |  | 
+ | Outdoor sports（11） | Hiking, outdoor trekking, orienteering, rock climbing, fishing, hunting, skateboarding, rollerblading, parkour, ATVs, motocross |  | 
+ | Indoor sports（24） | Elliptical trainer, rowing machine, stair climber, stepper, spinning bike, indoor fitness, mixed aerobics, cross-training, aerobics, group aerobics, kickboxing, strength training, stepping exercises, core training, flexibility training, free training, high-intensity interval training, yoga, Pilates, gymnastics, horizontal bar, parallel bars, battle ropes, stretching. |  | 
+ | Dance（16） | Square dancing, ballroom dancing, belly dancing, ballet, street dance, Zumba, Latin dance, jazz dance, hip-hop dance, pole dancing, breakdancing, folk dance, modern dance, disco, tap dance |  | 
+ | combat sports（12） | Boxing, Wrestling, Martial Arts, Tai Chi, Muay Thai, Judo, Taekwondo, Karate, Kickboxing, Swordsmanship, Jiu-Jitsu, Fencing |  | 
+ | ball sports（30） | Soccer, Beach Soccer, Basketball, Volleyball, Beach Volleyball, Baseball, Softball, Rugby, Hockey, Table Tennis, Tennis, Badminton, Squash, Gateball, Cricket, Handball, Bowling, Polo, Wallball, Billiards, Sepak Takraw, Dodgeball, Water Polo, Ice Hockey, Shuttlecock, Indoor Soccer, Sandbag Ball, Bocce, Jai Alai, Floorball |  | 
+ | Water sports（9） | Outdoor boating, sailing, kayaking, rowing, dragon boating, paddleboarding, indoor surfing, rafting, water skiing. |  | 
+ | Winter sports（13） | Skiing, Snowboarding, Alpine Skiing, Cross-Country Skiing, Orienteering, Biathlon, Outdoor Skating, Indoor Skating, Curling, Bobsleigh, Sledding, Snowmobiling, Snowshoeing |  | 
+ | Leisure sports（12） | Hula hoop, frisbee, darts, kite flying, tug-of-war, shuttlecock kicking, e-sports, walking machine, swing, shuffleboard, table football, motion-sensing games |  | 
+ | Chess and card games（5） | Chess, Checkers, Go, Bridge, Board Games |  | 
+ | Other sports（5） | Rope skipping, archery, equestrian sports, stair climbing, driving |  | 
+social contact /Warning/Care | Remote photography | Yes |  | 
+ | Menstrual cycle tracking | Yes |  | 
+ | WeChat Sports | Yes |  | 
+ | Sedentary reminder | Yes |  | 
+ | High heart rate alarm | Yes |  | 
+ | Exercise target reminder | Yes |  | 
+ | SOS | Yes |  | 
+ | care from relatives and friends | Yes |  | 
+Other parameters | Waterproof grade | 5 ATM |  | 
+ | Charging time | Charging time: ≤ 1 hour |  | 
+ | Duration | Useing time4-7 days |  | 
+ | APP Language | 35+ languages |  | 
+ | Working Temperature | Operating temperature: 0℃ - 50℃, charging temperature: 0℃ - 40℃ |  | 
+ | Working Humidity | Working humidity: 10% - 90%RH,                                                                                        Storage humidity: 5% - 90%RH (non-condensing) |  | 
+ | Technical Craftsmanship | Fully flexible FPC process, PCBA width <7mm |  | 
+ | Ring Size | #7- #13 |  | 
+Packaging Parameters | Product weight | 4.5g, + color box10g |  | 
+ | Packing List | Ring*1, Charging Case*1, Data Cable*1, Manual*1 |  | 
+ | Color box size (L*W*H)mm | 90*90*36mm |  | 
+ | Packing quantity | 100PCS |  | 
+ | Weight of whole box(kg). | 10.5kg |  | 
+Remarks: All parameters and functions, subject to the real thing. |  |  |  | 

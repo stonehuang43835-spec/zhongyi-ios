@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">Suara tidak tersedia</string>
+    <string name="voice_unavailable_message">Tidak ada layanan pengenalan suara di perangkat ini. Pasang atau aktifkan di pengaturan sistem, atau gunakan input teks.</string>
+    <string name="voice_use_text">Gunakan teks</string>
+    <string name="voice_error_message">Pengenalan suara gagal. Anda dapat menggunakan input teks.</string>
+    <string name="voice_error_status">Tidak terdengar. Ketuk untuk mencoba lagi.</string>
+    <string name="voice_error_tip">Coba lagi atau gunakan input teks.</string>
+</resources>

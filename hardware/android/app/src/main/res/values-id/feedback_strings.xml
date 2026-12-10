@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">Catatan terbaru · %1$s</string>
+    <string name="fb_partial_recent_hint">Beberapa metrik adalah catatan terbaru, bukan nilai real-time</string>
+    <string name="fb_role_creator">Pembuat</string>
+    <string name="fb_role_member">Anggota keluarga</string>
+    <string name="fb_family_meta">Anggota %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">Anggota %1$d / %2$d · Pembuat %3$s</string>
+    <string name="fb_tongue_group_today">Hari ini</string>
+    <string name="fb_tongue_group_yesterday">Kemarin</string>
+    <string name="fb_tongue_history_empty">Belum ada catatan lidah yang terbaca. Jika baru saja mengambil foto, lihat timeline My Health Records; halaman ini menyegarkan otomatis saat dibuka kembali.</string>
+    <string name="fb_tongue_refresh">Segarkan</string>
+    <string name="fb_tongue_hint">Ketuk catatan untuk melihat analisis lengkap.</string>
+    <string name="fb_tongue_color">Warna lidah</string>
+    <string name="fb_tongue_shape">Bentuk lidah</string>
+    <string name="fb_tongue_coating_color">Warna selaput</string>
+    <string name="fb_tongue_coating_texture">Tekstur selaput</string>
+    <string name="fb_tongue_analysis">Analisis</string>
+    <string name="fb_tongue_hints">Saran perawatan</string>
+    <string name="fb_tongue_fields_missing">Catatan ini hanya menyimpan ringkasan; kolom lengkap tidak tersedia (mungkin dari versi lama).</string>
+    <string name="fb_tongue_not_saved">Tidak tersimpan kali ini</string>
+    <string name="fb_tongue_retry">Coba analisis lagi</string>
+    <string name="fb_tongue_too_large">Foto terlalu besar. Pilih gambar lain (disarankan di bawah 6 MB).</string>
+    <string name="fb_tongue_network_failed">Gangguan jaringan. Foto tetap disimpan; silakan coba lagi nanti.</string>
+    <string name="fb_tongue_analysis_failed">Analisis gagal dan tidak tersimpan. Foto tetap disimpan; Anda bisa mencoba lagi.</string>
+</resources>

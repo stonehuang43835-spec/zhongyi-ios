@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">Mengunduh pembaruan aplikasi</string>
+    <string name="update_downloading_started">Unduhan diperbarui dimulai. Anda dapat mengunci layar atau berpindah aplikasi; akan diminta memasang setelah selesai.</string>
+    <string name="update_download_failed_title">Unduhan pembaruan gagal</string>
+    <string name="update_download_failed_msg">Unduhan gagal atau verifikasi paket tidak lolos. Coba lagi nanti.</string>
+    <string name="update_done_title">Pembaruan terunduh</string>
+    <string name="update_done_version">Versi: %1$s</string>
+    <string name="update_install_now">Pasang sekarang</string>
+    <string name="update_later">Nanti</string>
+    <string name="update_go_authorize">Izinkan pemasangan</string>
+    <string name="update_authorize_hint">Izinkan pemasangan aplikasi dari sumber tidak dikenal, lalu pasang lagi.</string>
+    <string name="update_channel_name">Pembaruan aplikasi</string>
+    <string name="update_channel_desc">Penyelesaian unduhan dan permintaan pemasangan.</string>
+    <string name="update_notification_title">Pembaruan terunduh. Ketuk untuk memasang</string>
+    <string name="update_install_unavailable">Tidak dapat membuka pemasang sistem. Periksa izin pemasangan.</string>
+</resources>

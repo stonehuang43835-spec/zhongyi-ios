@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-68：智能穿戴设备（含 C16 手环）状态/电量/设备名 -->
+    <string name="wearable_connected_name">%1$s connected</string>
+    <string name="wearable_connected_generic">Wearable device connected</string>
+    <string name="wearable_connected_battery">%1$s connected · Battery %2$d%%</string>
+    <string name="wearable_connected_battery_unknown">%1$s connected · Battery unknown</string>
+    <string name="wearable_offline">%1$s not nearby · Last connected %2$s</string>
+    <string name="wearable_offline_battery">%1$s not nearby · Last connected %2$s · Battery unknown</string>
+    <string name="wearable_low_battery">%1$s battery is only %2$d%%, please charge soon</string>
+    <string name="wearable_last_sync">Last synced %1$s</string>
+    <string name="wearable_reconnect">Reconnect</string>
+    <string name="wearable_title">My wearable device</string>
+    <string name="wearable_connect_prompt_title">Connect wearable device</string>
+    <string name="wearable_connect_prompt_message">No wearable device is bound yet. Connect one to sync heart rate, SpO2, sleep, steps and blood pressure.</string>
+</resources>

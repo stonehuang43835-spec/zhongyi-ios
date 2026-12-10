@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">ແບ່ງປັນຄວາມກ້າວໜ້າສຸຂະພາບ</string>
+    <string name="share_brand">Lingdong Care Cloud · ການດູແລປະຈຳວັນ</string>
+    <string name="share_loading">ກຳລັງສ້າງກາດແບ່ງປັນ…</string>
+    <string name="share_no_data">ຍັງບໍ່ມີຂໍ້ມູນສຳລັບແບ່ງປັນ ກະລຸນາເຮັດການກະທຳມື້ນີ້ໃຫ້ສຳເລັດແລ້ວກັບມາເບິ່ງ</string>
+    <string name="share_close">ປິດ</string>
+    <string name="share_tab_daily">ກາດປະຈຳວັນ</string>
+    <string name="share_tab_weekly">ກາດປະຈຳອາທິດ</string>
+    <string name="share_card_daily_title">ຄວາມກ້າວໜ້າສຸຂະພາບມື້ນີ້</string>
+    <string name="share_card_weekly_title">ຄວາມກ້າວໜ້າສຸຂະພາບອາທິດນີ້</string>
+    <string name="share_date">ວັນທີ: %1$s</string>
+    <string name="share_adherence">ປະຕິບັດຕາມພຶດຕິກຳ %1$d%% · ປະຕິບັດຕາມຢາ %2$d%%</string>
+    <string name="share_streak">ຕິດຕໍ່ກັນ %1$d ມື້</string>
+    <string name="share_risk_label">ລະດັບແຈ້ງເຕືອນ: %1$s</string>
+    <string name="share_risk_high">ຕ້ອງໃຫ້ຄວາມສົນໃຈ</string>
+    <string name="share_risk_medium">ຄວນຕິດຕາມ</string>
+    <string name="share_risk_low">ຄົງທີ່</string>
+    <string name="share_basis">ພື້ນຖານ: %1$s</string>
+    <string name="share_invite">ລະຫັດເຊີນ: %1$s</string>
+    <string name="share_privacy_name">ເຊື່ອງຊື່ / ເບີໂທ</string>
+    <string name="share_privacy_metrics">ເຊື່ອງຕົວເລກສຸຂະພາບລະອຽດ</string>
+    <string name="share_privacy_note">ເຊື່ອງຂໍ້ມູນຕາມຄ່າເລີ່ມຕົ້ນ; ບໍ່ມີເບີໂທ ຫຼື ຊື່ແທ້. ກາດສຳລັບອ້າງອີງສຸຂະພາບປະຈຳວັນເທົ່ານັ້ນ ບໍ່ແມ່ນການວິນິດໄສ ຫຼື ໃບສັ່ງຢາ.</string>
+    <string name="share_privacy_on">ເປີດການເຊື່ອງຂໍ້ມູນແລ້ວ</string>
+    <string name="share_privacy_off">ສະແດງພຽງຂໍ້ມູນສັງລວມ</string>
+    <string name="share_save">ບັນທຶກຮູບ</string>
+    <string name="share_send">ແບ່ງປັນ</string>
+    <string name="share_sent">ເປີດການແບ່ງປັນລະບົບແລ້ວ</string>
+    <string name="share_saved">ບັນທຶກຮູບໃນຄັງຮູບແລ້ວ</string>
+    <string name="share_failed">ບັນທຶກ ຫຼື ແບ່ງປັນບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່</string>
+    <string name="share_system_chooser">ແບ່ງປັນໄປຍັງ</string>
+    <string name="share_send_text">ຂ້ອຍບັນທຶກສຸຂະພາບ ແລະ ການດູແລປະຈຳວັນໃນ Lingdong Care Cloud ມາຮ່ວມກັນດູແລຄອບຄົວ.</string>
+    <string name="elder_mode_title">ໂໝດຜູ້ສູງອາຍຸ</string>
+    <string name="elder_mode_desc">ຕົວອັກສອນໃຫຍ່ກວ່າ ແລະ ລົບກວນໜ້ອຍລົງ ສຳລັບຜູ້ສູງອາຍຸ</string>
+    <string name="elder_mode_on">ເປີດໂໝດຜູ້ສູງອາຍຸແລ້ວ</string>
+    <string name="elder_mode_off">ປິດໂໝດຜູ້ສູງອາຍຸແລ້ວ</string>
+    <string name="elder_mode_toggle_hint">ໜ້າຫຼັກຖືກເຮັດໃຫ້ງ່າຍຂຶ້ນ ເຫຼືອການກະທຳມື້ນີ້ ສຽງ ແລະ ຕິດຕໍ່ສຸກເສີນ ພ້ອມຕົວອັກສອນໃຫຍ່ກວ່າ. ກັບຄືນໄດ້ທຸກເວລາ.</string>
+    <string name="share_entry_title">ແບ່ງປັນກາດຄວາມກ້າວໜ້າ</string>
+    <string name="share_entry_desc">ສ້າງກາດຄວາມກ້າວໜ້າປະຈຳວັນ/ອາທິດ ເພື່ອບັນທຶກ ຫຼື ແບ່ງປັນໃຫ້ຄອບຄົວ</string>
+    <string name="elder_mode_recommend_title">ການສະແດງທີ່ເໝາະສຳລັບຜູ້ສູງອາຍຸ</string>
+    <string name="elder_mode_recommend_desc">ທ່ານອາຍຸ %1$d ປີ. ໂໝດຜູ້ສູງອາຍຸມີຕົວອັກສອນ ແລະ ປຸ່ມໃຫຍ່ກວ່າ ແລະ ໜ້າຫຼັກງ່າຍກວ່າ.</string>
+    <string name="elder_mode_enable">ເປີດໂໝດຜູ້ສູງອາຍຸ</string>
+    <string name="elder_mode_later">ບໍ່ທັນ</string>
+</resources>

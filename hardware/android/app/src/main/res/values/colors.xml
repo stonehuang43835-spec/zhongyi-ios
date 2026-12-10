@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="care_bg">#F6F5FD</color>
+    <color name="care_surface">#FFFFFF</color>
+    <color name="care_ink">#20212F</color>
+    <color name="care_sub">#73758A</color>
+    <color name="care_muted">#A6A8BA</color>
+    <color name="care_lavender">#EEECFF</color>
+    <color name="care_lilac">#DCD7FF</color>
+    <color name="care_purple">#6C5CE7</color>
+    <color name="care_purple_deep">#5140C8</color>
+    <color name="care_mint">#DFF2EA</color>
+    <color name="care_green">#2E6B57</color>
+    <color name="care_green_deep">#1C4A3B</color>
+    <color name="care_orange">#F39A5C</color>
+    <color name="care_peach">#FFF0E6</color>
+    <color name="care_border">#E9E7F5</color>
+    <color name="care_soft">#F9F8FF</color>
+    <color name="care_dark">#171826</color>
+    <color name="care_white">#FFFFFF</color>
+    <color name="care_sos">#C8554B</color>
+    <color name="care_online">#42B883</color>
+    <color name="care_ai_bubble">#FFFFFF</color>
+    <color name="care_user_bubble">#6C5CE7</color>
+    <color name="care_voice_bg">#17142B</color>
+    <color name="care_voice_soft">#2A2545</color>
+    <color name="care_warning">#B8791A</color>
+    <color name="care_hermes_orange">#F37021</color>
+    <color name="care_risk_high">#B3261E</color>
+    <color name="care_risk_medium">#F37021</color>
+    <color name="care_risk_low">#6E8A7D</color>
+    <color name="care_risk_unknown">#8A87A0</color>
+</resources>

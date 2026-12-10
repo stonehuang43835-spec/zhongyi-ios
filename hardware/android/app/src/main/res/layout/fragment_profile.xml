@@ -1,0 +1,246 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/care_bg" android:clipToPadding="false" android:overScrollMode="never" android:paddingBottom="116dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="20dp" android:paddingTop="22dp" android:paddingEnd="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:letterSpacing="0.16" android:text="MY CARE SPACE" android:textColor="@color/care_purple" android:textSize="9sp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="sans-serif-medium" android:text="@string/ui_a82c993d7388" android:textColor="@color/care_ink" android:textSize="24sp"/>
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:background="@drawable/bg_hero" android:padding="20dp">
+
+            <View android:layout_width="150dp" android:layout_height="150dp" android:layout_gravity="top|end" android:layout_marginTop="-50dp" android:layout_marginEnd="-34dp" android:alpha="0.4" android:background="@drawable/bg_avatar_mint"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <FrameLayout android:id="@+id/avatarContainer" android:layout_width="62dp" android:layout_height="62dp" android:background="@drawable/bg_avatar" android:clickable="true" android:focusable="true">
+
+                    <TextView android:id="@+id/tvProfileAvatar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:fontFamily="sans-serif-medium" android:text="@string/ui_a14fda66e051" android:textColor="@color/care_purple_deep" android:textSize="24sp"/>
+                    <ImageView android:id="@+id/ivProfileAvatar" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:visibility="gone" android:contentDescription="@string/avatar_desc"/>
+                </FrameLayout>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:layout_weight="1" android:orientation="vertical">
+
+                    <TextView android:id="@+id/tvProfileName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:text="@string/ui_cfe5a226df9b" android:textColor="@color/care_ink" android:textSize="18sp"/>
+
+                    <TextView android:id="@+id/tvProfilePhone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/ui_4b3bfcadcaa6" android:textColor="@color/care_sub" android:textSize="10sp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_tag" android:paddingStart="8dp" android:paddingTop="4dp" android:paddingEnd="8dp" android:paddingBottom="4dp" android:text="@string/ui_1b1c481b12ed" android:textColor="@color/care_purple_deep" android:textSize="9sp"/>
+                </LinearLayout>
+
+                <ImageView android:id="@+id/btnEditProfile" android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/bg_card" android:padding="8dp" android:contentDescription="@string/ui_7719bdd192cd" android:src="@drawable/ic_edit" app:tint="@color/care_ink"/>
+            </LinearLayout>
+        </FrameLayout>
+
+        <LinearLayout android:id="@+id/btnProfileFamily" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_card" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
+
+            <FrameLayout android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/bg_lavender">
+
+                <ImageView android:layout_width="19dp" android:layout_height="19dp" android:layout_gravity="center" android:src="@drawable/ic_family" app:tint="@color/care_purple"/>
+            </FrameLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:text="@string/ui_c498ee8dc4e2" android:textColor="@color/care_ink" android:textSize="13sp"/>
+
+                <TextView android:id="@+id/tvProfileFamily" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/ui_03870b7d32c8" android:textColor="@color/care_sub" android:textSize="10sp"/>
+            </LinearLayout>
+
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:fontFamily="sans-serif-medium" android:letterSpacing="0.12" android:text="@string/ui_e261c9544619" android:textColor="@color/care_muted" android:textSize="11sp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_card" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp">
+
+            <LinearLayout android:id="@+id/menuMembership" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_heart" app:tint="@color/care_purple"/>
+
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ui_0d1da821b9d3" android:textColor="@color/care_ink" android:textSize="14sp"/>
+
+                    <TextView android:id="@+id/tvMembershipUsage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/i18n_lay_18" android:textColor="@color/care_sub" android:textSize="9sp"/>
+                </LinearLayout>
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuArchive" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_folder_heart" app:tint="@color/care_purple"/>
+                <TextView android:id="@+id/tvMenuArchive" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/i18n_lay_19" android:textColor="@color/care_ink" android:textSize="14sp"/>
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuCommunication" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_bell" app:tint="@color/care_purple"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/i18n_lay_20" android:textColor="@color/care_ink" android:textSize="14sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/i18n_lay_21" android:textColor="@color/care_sub" android:textSize="9sp"/>
+                </LinearLayout>
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuFollowUpPlan" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_bell" app:tint="@color/care_orange"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/i18n_lay_22" android:textColor="@color/care_ink" android:textSize="14sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/i18n_lay_23" android:textColor="@color/care_sub" android:textSize="9sp"/>
+                </LinearLayout>
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuRecords" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_folder_heart" app:tint="@color/care_green"/>
+
+                <TextView android:id="@+id/tvMenuRecords" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/i18n_lay_24" android:textColor="@color/care_ink" android:textSize="14sp"/>
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuMorningGreeting" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_sparkle" app:tint="@color/care_purple"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/i18n_lay_25" android:textColor="@color/care_ink" android:textSize="14sp"/>
+                <TextView android:id="@+id/tvMorningVoice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:text="@string/i18n_lay_26" android:textColor="@color/care_muted" android:textSize="11sp"/>
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuWakePhrase" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_sparkle" app:tint="@color/care_purple"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ve_custom_wake_title" android:textColor="@color/care_ink" android:textSize="14sp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/ve_custom_wake_hint" android:textColor="@color/care_muted" android:textSize="11sp"/>
+                </LinearLayout>
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuVoiceRobot" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="28dp" android:layout_height="wrap_content" android:text="@string/i18n_lay_27" android:textColor="@color/care_purple_deep" android:textSize="13sp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/voice_robot_title" android:textColor="@color/care_ink" android:textSize="14sp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/voice_robot_sub" android:textColor="@color/care_sub" android:textSize="9sp"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvVoiceRobotValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:text="@string/i18n_lay_28" android:textColor="@color/care_muted" android:textSize="11sp"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/menuReferral" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_sparkle" app:tint="@color/care_orange"/>
+                <TextView android:id="@+id/tvMenuReferral" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/i18n_lay_29" android:textColor="@color/care_ink" android:textSize="14sp"/>
+                <TextView android:id="@+id/tvMenuReferralSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:text="@string/i18n_lay_30" android:textColor="@color/care_orange" android:textSize="9sp"/>
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuSafety" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_shield" app:tint="@color/care_hermes_orange"/>
+
+                <TextView android:id="@+id/tvMenuSafety" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/i18n_lay_31" android:textColor="@color/care_ink" android:textSize="14sp"/>
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuConsent" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_shield" app:tint="@color/care_purple"/>
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_a14f6c6b8823" android:textColor="@color/care_ink" android:textSize="14sp"/>
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuDevice" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_watch" app:tint="@color/care_green"/>
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_380a5cfff54c" android:textColor="@color/care_ink" android:textSize="14sp"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:text="@string/ui_65fe35c45e4e" android:textColor="@color/care_green" android:textSize="9sp" android:visibility="gone"/>
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuYuchengRing" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_watch" app:tint="@color/care_purple"/>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="@string/yucheng_ring" android:textColor="@color/care_ink" android:textSize="14sp"/>
+                    <TextView android:id="@+id/tvRingStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:ellipsize="end" android:maxLines="1" android:text="@string/i18n_lay_32" android:textColor="@color/care_muted" android:textSize="9sp"/>
+                </LinearLayout>
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/btnAllServices" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="10dp" android:background="@drawable/bg_lavender" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp">
+
+            <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_sparkle" app:tint="@color/care_purple"/>
+
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:fontFamily="sans-serif-medium" android:text="@string/ui_b4afb1e07950" android:textColor="@color/care_purple_deep" android:textSize="12sp"/>
+
+            <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_purple_deep"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:fontFamily="sans-serif-medium" android:letterSpacing="0.12" android:text="@string/ui_1a26edf94a81" android:textColor="@color/care_muted" android:textSize="11sp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/bg_card" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp">
+
+            <LinearLayout android:id="@+id/menuLanguage" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_settings" app:tint="@color/care_purple"/>
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_8d6bc0a28fa1" android:textColor="@color/care_ink" android:textSize="14sp"/>
+
+                <TextView android:id="@+id/tvLanguageValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:text="@string/ui_93659150d0e5" android:textColor="@color/care_muted" android:textSize="11sp"/>
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuAbout" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_sparkle" app:tint="@color/care_orange"/>
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_49cdada93f3c" android:textColor="@color/care_ink" android:textSize="14sp"/>
+
+                <TextView android:id="@+id/tvAppVersion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:text="v1.0" android:textColor="@color/care_muted" android:textSize="11sp"/>
+
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chevron" app:tint="@color/care_muted"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/care_border"/>
+
+            <LinearLayout android:id="@+id/menuLogout" android:layout_width="match_parent" android:layout_height="52dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_logout" app:tint="@color/care_sos"/>
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/ui_4836f60681fb" android:textColor="@color/care_sos" android:textSize="12sp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:lineSpacingExtra="4dp" android:text="@string/ui_74b7fe47ab44" android:textColor="@color/care_muted" android:textSize="11sp"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

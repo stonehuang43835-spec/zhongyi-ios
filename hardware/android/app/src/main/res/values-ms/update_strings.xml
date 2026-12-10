@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">Memuat turun kemas kini aplikasi</string>
+    <string name="update_downloading_started">Muat turun bermula. Anda boleh kunci skrin atau tukar aplikasi; anda akan diminta memasang selepas selesai.</string>
+    <string name="update_download_failed_title">Muat turun kemas kini gagal</string>
+    <string name="update_download_failed_msg">Muat turun gagal atau pengesahan pakej gagal. Cuba lagi kemudian.</string>
+    <string name="update_done_title">Kemas kini dimuat turun</string>
+    <string name="update_done_version">Versi: %1$s</string>
+    <string name="update_install_now">Pasang sekarang</string>
+    <string name="update_later">Kemudian</string>
+    <string name="update_go_authorize">Benarkan pemasangan</string>
+    <string name="update_authorize_hint">Sila benarkan pemasangan aplikasi dari sumber tidak diketahui, kemudian pasang semula.</string>
+    <string name="update_channel_name">Kemas kini aplikasi</string>
+    <string name="update_channel_desc">Penyempurnaan muat turun dan gesaan pemasangan.</string>
+    <string name="update_notification_title">Kemas kini dimuat turun. Ketik untuk memasang</string>
+    <string name="update_install_unavailable">Tidak dapat membuka pemasang sistem. Sila semak kebenaran pemasangan.</string>
+</resources>

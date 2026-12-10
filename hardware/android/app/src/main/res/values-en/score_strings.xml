@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-17：评分新口径（label/tone/risk_cap/data_adequacy）与报告 risk_detail_items -->
+    <string name="fb_score_high_risk">High risk, handle first</string>
+    <string name="fb_score_insufficient">Insufficient data, to be completed</string>
+    <string name="fb_score_partial_day">Today\'s data is incomplete</string>
+    <string name="fb_score_attention">Needs attention</string>
+    <string name="fb_score_excellent">Excellent</string>
+    <string name="fb_score_good">Good</string>
+    <string name="fb_score_risk_high">Higher risk</string>
+    <string name="fb_score_note">Score notes</string>
+    <string name="fb_score_basis">Basis</string>
+    <string name="fb_score_risk_cap">Risk cap</string>
+    <string name="fb_report_evidence">Report evidence</string>
+    <string name="fb_data_adequacy">Data adequacy</string>
+    <string name="fb_hint">Note</string>
+    <string name="fb_risk_detail_items">Key risk items</string>
+    <string name="fb_unverified">To be verified</string>
+    <string name="fb_reference">Reference range</string>
+    <string name="fb_medical_meaning">Medical meaning</string>
+    <string name="fb_advice">Advice</string>
+</resources>

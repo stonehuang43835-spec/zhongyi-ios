@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ujt_d21e2bf0b915">Có thể tải lên báo cáo kiểm tra sức khỏe hoặc phiếu xét nghiệm, bổ sung vào hồ sơ sau.</string>
+    <string name="ujt_7bcb94bebc42">Cuộc hội thoại này chưa có tin nhắn.</string>
+    <string name="ujt_5388e28443bc">Chưa có lịch sử hỏi đáp nào để khôi phục.</string>
+    <string name="ujt_3dab07449161">Đọc lịch sử thất bại:</string>
+    <string name="ujt_6a721b060a53">Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại để xem lịch sử.</string>
+    <string name="ujt_31fcfb85a471">Hôm nay có 1 việc cần làm và 1 nhắc nhở nhẹ nhàng.</string>
+    <string name="ujt_3c1312663589">14:00 · Nhắc nhở bổ sung nước buổi chiều.</string>
+    <string name="ujt_9e116a9546da">Vui lòng gọi thủ công 120.</string>
+    <string name="ujt_b6f7865dc16a">Thiết bị hiện tại không có dịch vụ nhận dạng giọng nói khả dụng.</string>
+    <string name="ujt_0e37efff8dad">Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.</string>
+    <string name="ujt_01781bf72cff">Cần quyền truy cập micrô để hỏi đáp bằng giọng nói.</string>
+</resources>

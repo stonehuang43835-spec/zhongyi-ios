@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">Quota ng membership at TOKEN packs</string>
+    <string name="token_entry_title">Quota at TOKEN packs</string>
+    <string name="token_entry_desc">Tingnan ang plan quota, TOKEN balance at purchase history</string>
+    <string name="token_current_account">Kasalukuyang account: %1$s</string>
+    <string name="token_loading">Naglo-load ng quota…</string>
+    <string name="token_load_failed">Nabigo ang pag-load ng quota, subukang muli</string>
+    <string name="token_retry">I-reload</string>
+    <string name="token_close">Isara</string>
+    <string name="token_quota_title">Taunang quota ng plan (nagamit / natitira)</string>
+    <string name="token_quota_features">Paggamit ng plan quota</string>
+    <string name="token_usage_unavailable">Wala pang detalye ng plan quota</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">Report / archive parsing</string>
+    <string name="token_feature_analysis">Health analysis</string>
+    <string name="token_feature_used_remaining">%1$s: nagamit %2$d / natitira %3$d</string>
+    <string name="token_purchase_count">Bilang ng pagbili ng plan: %1$d</string>
+    <string name="token_balance">TOKEN balance: %1$d puntos</string>
+    <string name="token_total_purchased">Kabuuang binili %1$d puntos</string>
+    <string name="token_total_used">Kabuuang nagamit %1$d puntos</string>
+    <string name="token_daily_used">Nagamit ngayon %1$d puntos</string>
+    <string name="token_packs_title">TOKEN packs (5 tier)</string>
+    <string name="token_pack_title">%1$s · %2$d puntos</string>
+    <string name="token_pack_equivalence">AI chat %1$d · report parsing %2$d · health analysis %3$d</string>
+    <string name="token_pack_validity">Valid %1$d araw · humigit-kumulang ¥%2$s bawat punto</string>
+    <string name="token_buy">Bumili ngayon</string>
+    <string name="token_purchasing">Binibili…</string>
+    <string name="token_purchased">Matagumpay ang pagbili, balance %1$d puntos</string>
+    <string name="token_purchase_failed">Nabigo ang pagbili, subukang muli</string>
+    <string name="token_orders_title">Mga order ng plan at TOKEN</string>
+    <string name="token_order_item">Order %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">Wala pang order</string>
+    <string name="token_ledger_title">Ledger ng paggamit</string>
+    <string name="token_ledger_item">%1$s %2$d puntos · %3$s</string>
+    <string name="token_no_ledger">Walang rekord ng paggamit</string>
+    <string name="token_source_purchase">Pagbili</string>
+    <string name="token_source_consume">Paggamit</string>
+    <string name="token_required_title">Naubos ang quota</string>
+    <string name="token_required_message">Naubos ang iyong quota. Bumili ng TOKEN pack para magpatuloy. Ang puntos ay para lamang sa AI chat, report parsing at health analysis.</string>
+    <string name="token_required_detail">Kailangan %1$d puntos, kasalukuyang balance %2$d puntos</string>
+    <string name="token_feature_label">Feature: %1$s</string>
+    <string name="token_view_membership">Tingnan ang membership center</string>
+    <string name="token_footer_note">Ang puntos ay magagamit lamang ng kasalukuyang account at hindi maaaring ilipat o ibahagi.</string>
+    <string name="token_refund_note">Maaaring kanselahin ang hindi bayad na order; ang refund ay batay sa hindi pa nagamit na puntos; hindi refundable ang nagamit na puntos.</string>
+    <string name="token_privacy_note">Ang data ay gagamitin lamang para sa quota at order ng account na ito at hindi ibabahagi sa iba.</string>
+    <string name="token_daily_limit_note">Bawat account ay maaaring gumamit ng hanggang %1$d puntos bawat araw.</string>
+</resources>

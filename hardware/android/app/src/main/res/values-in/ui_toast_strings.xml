@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ujt_d21e2bf0b915">Anda dapat mengunggah laporan pemeriksaan kesehatan atau formulir pemeriksaan, nanti dilengkapi di arsip.</string>
+    <string name="ujt_7bcb94bebc42">Percakapan ini belum ada pesan.</string>
+    <string name="ujt_5388e28443bc">Belum ada riwayat pertanyaan yang dapat dipulihkan.</string>
+    <string name="ujt_3dab07449161">Gagal membaca riwayat:</string>
+    <string name="ujt_6a721b060a53">Sesi login telah berakhir, silakan masuk kembali untuk melihat riwayat.</string>
+    <string name="ujt_31fcfb85a471">Hari ini ada 1 tugas dan 1 pengingat lembut.</string>
+    <string name="ujt_3c1312663589">14:00 · Pengingat minum air di sore hari.</string>
+    <string name="ujt_9e116a9546da">Silakan hubungi 120 secara manual.</string>
+    <string name="ujt_b6f7865dc16a">Perangkat saat ini tidak memiliki layanan pengenalan suara yang tersedia.</string>
+    <string name="ujt_0e37efff8dad">Sesi login telah berakhir, silakan masuk kembali.</string>
+    <string name="ujt_01781bf72cff">Izin mikrofon diperlukan untuk bertanya dengan suara.</string>
+</resources>

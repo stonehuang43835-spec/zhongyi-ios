@@ -22,7 +22,10 @@
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
@@ -181,6 +184,18 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".RobotBindActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:replace="screenOrientation" />
+
+        <activity
             android:name=".InviteFamilyActivity"
             android:exported="false"
             android:screenOrientation="portrait"
@@ -269,6 +284,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".CommunicationRecordsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".HealthArchiveActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
@@ -307,6 +327,12 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- CoolWear K6 SDK 1.4.3：AAR 未声明该 provider，SDK 用 content://<包名>/key_deviceId 取设备 ID -->
+        <provider
+            android:name="ce.com.cenewbluesdk.BleContentProvider.YDBleContentProvider"
+            android:authorities="${applicationId}"
+            android:exported="false" />
+
         <receiver
             android:name=".BootReceiver"
             android:exported="true">
@@ -315,7 +341,6 @@
             </intent-filter>
         </receiver>
             <activity android:name=".YuchengRingActivity" android:exported="false" />
-            <activity android:name=".K6BandActivity" android:exported="false" />
             <activity android:name=".HealthStatusActivity" android:exported="false" />
             <activity android:name=".JoinFamilyActivity" android:exported="false" />
         <activity android:name=".DeviceCapabilitiesActivity" android:exported="false" />
@@ -337,6 +362,7 @@
         <activity android:name=".DailyGuidanceActivity" android:exported="false" />
         <activity android:name=".FollowUpPlanActivity" android:exported="false" />
         <activity android:name=".DiseaseStrategyActivity" android:exported="false" />
+        <activity android:name=".PrivateKbActivity" android:exported="false" />
         <activity android:name=".AvatarCropActivity" android:exported="false" />
         <activity android:name=".ReferralActivity" android:exported="false" />
         <receiver android:name=".FamilyJoinAlarmReceiver" android:exported="false" />
@@ -344,6 +370,11 @@
         <activity android:name=".PendingApprovalActivity" android:exported="false" />
         <receiver android:name=".ReminderAlarmReceiver" android:exported="false" />
         <receiver android:name=".ReminderActionReceiver" android:exported="false" />
+        <service
+            android:name=".ReminderVoiceService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="dataSync" />
         <!-- task-51：DownloadManager 完成回调（系统广播，target34 用 exported=false） -->
         <receiver android:name=".UpdateDownloadReceiver" android:exported="false">
             <intent-filter>
@@ -367,6 +398,69 @@
             android:exported="false"
             android:theme="@style/Theme.Lingdong" />
         <activity
+            android:name=".ElderLocationActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".ElderLocationHomeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".ElderLocationRecordsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <service
+            android:name=".FirstCheckAnalysisService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false" />
+
+        <activity
+            android:name=".FirstCheckActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".CaregiverScriptsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".GeofenceActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".SosActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".WeeklyStoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".CheckInActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".DialectActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".BurnoutActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".FamilyCareActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".PrivacyActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
+            android:name=".LiveLocationActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Lingdong" />
+        <activity
             android:name=".VoiceHistoryActivity"
             android:exported="false"
             android:theme="@style/Theme.Lingdong" />
@@ -383,5 +477,12 @@
             android:name=".WakeWordService"
             android:exported="false"
             android:foregroundServiceType="microphone" />
+        <service
+            android:name=".ElderLocationService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+        <receiver
+            android:name=".ElderLocationAlarmReceiver"
+            android:exported="false" />
     </application>
 </manifest>

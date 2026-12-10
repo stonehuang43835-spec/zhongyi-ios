@@ -1,0 +1,23 @@
+{
+  "consent.section1.title": "服务性质：健康咨询与教育，不是问询",
+  "consent.section1.body": "本平台由 AI 多智能体提供健康咨询与健康教育信息，不进行疾病判断、不开具用药方案、不提供用药剂量，不能替代专业人员的面对面咨询、检查与调理。任何用药、停药或调整剂量，请先咨询专业人员或药师。",
+  "consent.section2.title": "急症与心理危机：请立即拨打 120 / 心理热线",
+  "consent.section2.body": "如出现胸痛、呼吸困难、意识不清、抽搐、大出血等急症表现，请立即拨打 120 或前往最近的紧急救助点，不要等待在线回复。如出现自伤/自杀想法，请立即拨打全国心理援助热线 12356，并联系身边可信任的人陪同。",
+  "consent.section3.title": "隐私与数据使用",
+  "consent.section3.body": "为生成健康建议、进行安全审计与保存健康档案，咨询内容（含您主动提供的症状、用药与过敏信息）会被记录和处理。您可以在“知情同意”中查看同意版本、随时撤回同意；撤回后问答会被暂停。",
+  "consent.section4.title": "人工转接与随访",
+  "consent.section4.body": "遇到高风险情况时，平台可创建人工升级工单转接专业服务；您也可主动点击“转人工”。工单信息与随访记录仅用于健康服务闭环。",
+  "consent.version": "版本",
+  "consent.degraded": "同意服务暂未就绪，将本地留痕",
+  "consent.close": "关闭",
+  "consent.postpone": "暂不阅读",
+  "consent.accepted": "您已同意本版本知情同意书",
+  "consent.acceptedAt": "同意时间",
+  "consent.localSource": "来源：本机留痕（服务未就绪）",
+  "consent.degradedBody": "知情同意服务暂不可用：您的同意将先保存在本机浏览器，服务恢复后建议重新确认。",
+  "consent.decline": "不同意，暂不使用问答",
+  "consent.submitting": "正在记录同意…",
+  "consent.accept": "我已阅读并同意",
+  "consent.hint": "同意前输入框将被禁用；撤回同意后问答会立即暂停。",
+  "consent.revoke": "撤回同意"
+}

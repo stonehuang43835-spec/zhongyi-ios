@@ -1,0 +1,18 @@
+deep features end-to-end verification (plain summary)
+=====================================================
+time    : 2026-11-20 12:01:41 +08:00
+account : records_demo@example.com
+member  : 2f0698bd-8067-4e31-b041-bab1aec79660
+elapsed : 41s
+
+PASS demo login + target member - user_id=3a862501-eff3-4f9f-8f4f-036b8896d115 member_id=2f0698bd-8067-4e31-b041-bab1aec79660
+PASS F1 tongue regional CV - HTTP 200 elapsed_ms=8960 regions=True tooth_marks=True cracks=True legacy=tongue_color/coating_color fields=tongue_color,tongue_shape,coating_color,coating_texture,analysis,syndrome_hints,suggestions,regions,tooth_marks,cracks
+PASS F2 diagnosis profile/persona - HTTP 200 elapsed_ms=5260 profile_in_steps=True loaded=True personal_evidence=True content_len=471 personalization={"loaded":true,"allergy_count":2,"medication_count":1,"past_history_count":1,"abnormal_checkup_count":7}
+PASS F3a tool call tcm_kg_query - HTTP 200 elapsed_ms=5356 tool_step=False content_evidence=True content_len=314; primary_question_routed_to_tcm_herb_no_tool_step; fallback_tool_query=tcm_kg_query called (general chat intent)
+PASS F3b tool call medical_calculator - HTTP 200 elapsed_ms=9768 tool_step=True content_evidence=True content_len=68
+PASS F4 checkup trends (batch) - HTTP 200 array_fields=indicators/abnormal_summary/suggestions summary_fields=abnormal_count fields=member_id,generated_at,data_range,indicators,abnormal_summary,abnormal_count,suggestions,coverage,
+PASS F4b checkup trends (single indicator) - HTTP 200 indicator=???? points=2
+PASS all chat requests 2xx - 4/4 chat requests HTTP 200 (diag/kg/calc/kg-tool)
+
+total   : 8 passed, 0 failed, 0 skipped, 8 checks
+overall : PASS

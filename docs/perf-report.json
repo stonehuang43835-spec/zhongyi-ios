@@ -1,0 +1,715 @@
+{
+    "generated_at":  "2026-11-21 13:09:59 +08:00",
+    "mode":  "compare",
+    "environment":  {
+                        "api_base":  "http://localhost:7640",
+                        "backend":  "zhongyi-agentic-backend|2026-11-21T05:05:03.438924622Z",
+                        "account":  "perfbench_20261121130900@example.com",
+                        "account_type":  "perf-fresh",
+                        "backend_uptime":  180,
+                        "model":  "DeepSeek V4 Flash",
+                        "provider_id":  "b0000001-0000-4000-8000-000000000001",
+                        "model_id":  "43020a02-549c-42df-9152-84d8797149f4",
+                        "runs_per_query":  2,
+                        "concurrency":  1,
+                        "unique_query_suffix":  true,
+                        "host":  "DESKTOP-6TNIIBQ",
+                        "ps_version":  "5.1.26100.9818"
+                    },
+    "queries":  [
+                    {
+                        "key":  "simple",
+                        "label":  "simple chat",
+                        "query_type":  "tcm-chat",
+                        "runs":  [
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  92,
+                                         "first_step_ms":  1288,
+                                         "first_content_ms":  8470,
+                                         "done_ms":  9584,
+                                         "events":  40,
+                                         "query_type":  "tcm-chat"
+                                     },
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  70,
+                                         "first_step_ms":  71,
+                                         "first_content_ms":  73,
+                                         "done_ms":  73,
+                                         "events":  4,
+                                         "query_type":  "tcm-chat"
+                                     }
+                                 ],
+                        "stats":  {
+                                      "first_byte":  {
+                                                         "P50":  81,
+                                                         "P95":  90.9,
+                                                         "Mean":  81,
+                                                         "N":  2
+                                                     },
+                                      "first_step":  {
+                                                         "P50":  679.5,
+                                                         "P95":  1227.1,
+                                                         "Mean":  679.5,
+                                                         "N":  2
+                                                     },
+                                      "first_content":  {
+                                                            "P50":  4271.5,
+                                                            "P95":  8050.2,
+                                                            "Mean":  4271.5,
+                                                            "N":  2
+                                                        },
+                                      "done":  {
+                                                   "P50":  4828.5,
+                                                   "P95":  9108.4,
+                                                   "Mean":  4828.5,
+                                                   "N":  2
+                                               },
+                                      "events":  22
+                                  }
+                    },
+                    {
+                        "key":  "profile",
+                        "label":  "profile-based advice",
+                        "query_type":  "tcm-chat",
+                        "runs":  [
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  48,
+                                         "first_step_ms":  1250,
+                                         "first_content_ms":  2537,
+                                         "done_ms":  6943,
+                                         "events":  81,
+                                         "query_type":  "tcm-chat"
+                                     },
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  43,
+                                         "first_step_ms":  44,
+                                         "first_content_ms":  44,
+                                         "done_ms":  45,
+                                         "events":  6,
+                                         "query_type":  "tcm-chat"
+                                     }
+                                 ],
+                        "stats":  {
+                                      "first_byte":  {
+                                                         "P50":  45.5,
+                                                         "P95":  47.8,
+                                                         "Mean":  45.5,
+                                                         "N":  2
+                                                     },
+                                      "first_step":  {
+                                                         "P50":  647,
+                                                         "P95":  1189.7,
+                                                         "Mean":  647,
+                                                         "N":  2
+                                                     },
+                                      "first_content":  {
+                                                            "P50":  1290.5,
+                                                            "P95":  2412.4,
+                                                            "Mean":  1290.5,
+                                                            "N":  2
+                                                        },
+                                      "done":  {
+                                                   "P50":  3494,
+                                                   "P95":  6598.1,
+                                                   "Mean":  3494,
+                                                   "N":  2
+                                               },
+                                      "events":  44
+                                  }
+                    },
+                    {
+                        "key":  "diagnose",
+                        "label":  "TCM differentiation",
+                        "query_type":  "tcm-chat",
+                        "runs":  [
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  56,
+                                         "first_step_ms":  852,
+                                         "first_content_ms":  7233,
+                                         "done_ms":  17267,
+                                         "events":  129,
+                                         "query_type":  "tcm-chat"
+                                     },
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  47,
+                                         "first_step_ms":  48,
+                                         "first_content_ms":  49,
+                                         "done_ms":  52,
+                                         "events":  9,
+                                         "query_type":  "tcm-chat"
+                                     }
+                                 ],
+                        "stats":  {
+                                      "first_byte":  {
+                                                         "P50":  51.5,
+                                                         "P95":  55.6,
+                                                         "Mean":  51.5,
+                                                         "N":  2
+                                                     },
+                                      "first_step":  {
+                                                         "P50":  450,
+                                                         "P95":  811.8,
+                                                         "Mean":  450,
+                                                         "N":  2
+                                                     },
+                                      "first_content":  {
+                                                            "P50":  3641,
+                                                            "P95":  6873.8,
+                                                            "Mean":  3641,
+                                                            "N":  2
+                                                        },
+                                      "done":  {
+                                                   "P50":  8659.5,
+                                                   "P95":  16406.2,
+                                                   "Mean":  8659.5,
+                                                   "N":  2
+                                               },
+                                      "events":  69
+                                  }
+                    },
+                    {
+                        "key":  "herb",
+                        "label":  "herb knowledge",
+                        "query_type":  "tcm-chat",
+                        "runs":  [
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  53,
+                                         "first_step_ms":  749,
+                                         "first_content_ms":  7541,
+                                         "done_ms":  9173,
+                                         "events":  57,
+                                         "query_type":  "tcm-chat"
+                                     },
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  42,
+                                         "first_step_ms":  42,
+                                         "first_content_ms":  44,
+                                         "done_ms":  45,
+                                         "events":  6,
+                                         "query_type":  "tcm-chat"
+                                     }
+                                 ],
+                        "stats":  {
+                                      "first_byte":  {
+                                                         "P50":  47.5,
+                                                         "P95":  52.4,
+                                                         "Mean":  47.5,
+                                                         "N":  2
+                                                     },
+                                      "first_step":  {
+                                                         "P50":  395.5,
+                                                         "P95":  713.6,
+                                                         "Mean":  395.5,
+                                                         "N":  2
+                                                     },
+                                      "first_content":  {
+                                                            "P50":  3792.5,
+                                                            "P95":  7166.2,
+                                                            "Mean":  3792.5,
+                                                            "N":  2
+                                                        },
+                                      "done":  {
+                                                   "P50":  4609,
+                                                   "P95":  8716.6,
+                                                   "Mean":  4609,
+                                                   "N":  2
+                                               },
+                                      "events":  32
+                                  }
+                    },
+                    {
+                        "key":  "syndrome",
+                        "label":  "syndrome knowledge",
+                        "query_type":  "tcm-chat",
+                        "runs":  [
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  50,
+                                         "first_step_ms":  1063,
+                                         "first_content_ms":  8207,
+                                         "done_ms":  11500,
+                                         "events":  71,
+                                         "query_type":  "tcm-chat"
+                                     },
+                                     {
+                                         "ok":  true,
+                                         "http":  200,
+                                         "error":  "",
+                                         "first_byte_ms":  51,
+                                         "first_step_ms":  61,
+                                         "first_content_ms":  61,
+                                         "done_ms":  72,
+                                         "events":  5,
+                                         "query_type":  "tcm-chat"
+                                     }
+                                 ],
+                        "stats":  {
+                                      "first_byte":  {
+                                                         "P50":  50.5,
+                                                         "P95":  51,
+                                                         "Mean":  50.5,
+                                                         "N":  2
+                                                     },
+                                      "first_step":  {
+                                                         "P50":  562,
+                                                         "P95":  1012.9,
+                                                         "Mean":  562,
+                                                         "N":  2
+                                                     },
+                                      "first_content":  {
+                                                            "P50":  4134,
+                                                            "P95":  7799.7,
+                                                            "Mean":  4134,
+                                                            "N":  2
+                                                        },
+                                      "done":  {
+                                                   "P50":  5786,
+                                                   "P95":  10928.6,
+                                                   "Mean":  5786,
+                                                   "N":  2
+                                               },
+                                      "events":  38
+                                  }
+                    }
+                ],
+    "overall":  {
+                    "FirstByte":  {
+                                      "P50":  50.5,
+                                      "P95":  82.1,
+                                      "Mean":  55.2,
+                                      "N":  10
+                                  },
+                    "FirstStep":  {
+                                      "P50":  410,
+                                      "P95":  1270.9,
+                                      "Mean":  546.8,
+                                      "N":  10
+                                  },
+                    "FirstContent":  {
+                                         "P50":  1305,
+                                         "P95":  8351.6,
+                                         "Mean":  3425.9,
+                                         "N":  10
+                                     },
+                    "Done":  {
+                                 "P50":  3508,
+                                 "P95":  14671.8,
+                                 "Mean":  5475.4,
+                                 "N":  10
+                             }
+                },
+    "baseline":  {
+                     "generated_at":  "2026-11-21 12:49:26 +08:00",
+                     "mode":  "baseline",
+                     "environment":  {
+                                         "api_base":  "http://localhost:7640",
+                                         "backend":  "zhongyi-agentic-backend|2026-11-21T04:08:32.002694972Z",
+                                         "account":  "perfbench_20261121124822@example.com",
+                                         "account_type":  "perf-fresh",
+                                         "backend_uptime":  2340,
+                                         "model":  "DeepSeek V4 Flash",
+                                         "provider_id":  "b0000001-0000-4000-8000-000000000001",
+                                         "model_id":  "43020a02-549c-42df-9152-84d8797149f4",
+                                         "runs_per_query":  2,
+                                         "concurrency":  1,
+                                         "host":  "DESKTOP-6TNIIBQ",
+                                         "ps_version":  "5.1.26100.9818"
+                                     },
+                     "queries":  [
+                                     {
+                                         "key":  "simple",
+                                         "label":  "simple chat",
+                                         "query_type":  "tcm-chat",
+                                         "runs":  [
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  214,
+                                                          "first_step_ms":  248,
+                                                          "first_content_ms":  2397,
+                                                          "done_ms":  2669,
+                                                          "events":  25,
+                                                          "query_type":  "tcm-chat"
+                                                      },
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  71,
+                                                          "first_step_ms":  79,
+                                                          "first_content_ms":  1673,
+                                                          "done_ms":  1969,
+                                                          "events":  24,
+                                                          "query_type":  "tcm-chat"
+                                                      }
+                                                  ],
+                                         "stats":  {
+                                                       "first_byte":  {
+                                                                          "P50":  142.5,
+                                                                          "P95":  206.8,
+                                                                          "Mean":  142.5,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_step":  {
+                                                                          "P50":  163.5,
+                                                                          "P95":  239.6,
+                                                                          "Mean":  163.5,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_content":  {
+                                                                             "P50":  2035,
+                                                                             "P95":  2360.8,
+                                                                             "Mean":  2035,
+                                                                             "N":  2
+                                                                         },
+                                                       "done":  {
+                                                                    "P50":  2319,
+                                                                    "P95":  2634,
+                                                                    "Mean":  2319,
+                                                                    "N":  2
+                                                                },
+                                                       "events":  24
+                                                   }
+                                     },
+                                     {
+                                         "key":  "profile",
+                                         "label":  "profile-based advice",
+                                         "query_type":  "tcm-chat",
+                                         "runs":  [
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  52,
+                                                          "first_step_ms":  62,
+                                                          "first_content_ms":  1533,
+                                                          "done_ms":  4845,
+                                                          "events":  77,
+                                                          "query_type":  "tcm-chat"
+                                                      },
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  49,
+                                                          "first_step_ms":  57,
+                                                          "first_content_ms":  1362,
+                                                          "done_ms":  5017,
+                                                          "events":  80,
+                                                          "query_type":  "tcm-chat"
+                                                      }
+                                                  ],
+                                         "stats":  {
+                                                       "first_byte":  {
+                                                                          "P50":  50.5,
+                                                                          "P95":  51.8,
+                                                                          "Mean":  50.5,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_step":  {
+                                                                          "P50":  59.5,
+                                                                          "P95":  61.8,
+                                                                          "Mean":  59.5,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_content":  {
+                                                                             "P50":  1447.5,
+                                                                             "P95":  1524.4,
+                                                                             "Mean":  1447.5,
+                                                                             "N":  2
+                                                                         },
+                                                       "done":  {
+                                                                    "P50":  4931,
+                                                                    "P95":  5008.4,
+                                                                    "Mean":  4931,
+                                                                    "N":  2
+                                                                },
+                                                       "events":  78
+                                                   }
+                                     },
+                                     {
+                                         "key":  "diagnose",
+                                         "label":  "TCM differentiation",
+                                         "query_type":  "tcm-chat",
+                                         "runs":  [
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  102,
+                                                          "first_step_ms":  123,
+                                                          "first_content_ms":  1816,
+                                                          "done_ms":  13601,
+                                                          "events":  141,
+                                                          "query_type":  "tcm-chat"
+                                                      },
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  52,
+                                                          "first_step_ms":  808,
+                                                          "first_content_ms":  2420,
+                                                          "done_ms":  12108,
+                                                          "events":  123,
+                                                          "query_type":  "tcm-chat"
+                                                      }
+                                                  ],
+                                         "stats":  {
+                                                       "first_byte":  {
+                                                                          "P50":  77,
+                                                                          "P95":  99.5,
+                                                                          "Mean":  77,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_step":  {
+                                                                          "P50":  465.5,
+                                                                          "P95":  773.8,
+                                                                          "Mean":  465.5,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_content":  {
+                                                                             "P50":  2118,
+                                                                             "P95":  2389.8,
+                                                                             "Mean":  2118,
+                                                                             "N":  2
+                                                                         },
+                                                       "done":  {
+                                                                    "P50":  12854.5,
+                                                                    "P95":  13526.4,
+                                                                    "Mean":  12854.5,
+                                                                    "N":  2
+                                                                },
+                                                       "events":  132
+                                                   }
+                                     },
+                                     {
+                                         "key":  "herb",
+                                         "label":  "herb knowledge",
+                                         "query_type":  "tcm-chat",
+                                         "runs":  [
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  45,
+                                                          "first_step_ms":  754,
+                                                          "first_content_ms":  2511,
+                                                          "done_ms":  5306,
+                                                          "events":  64,
+                                                          "query_type":  "tcm-chat"
+                                                      },
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  204,
+                                                          "first_step_ms":  219,
+                                                          "first_content_ms":  1565,
+                                                          "done_ms":  3171,
+                                                          "events":  57,
+                                                          "query_type":  "tcm-chat"
+                                                      }
+                                                  ],
+                                         "stats":  {
+                                                       "first_byte":  {
+                                                                          "P50":  124.5,
+                                                                          "P95":  196,
+                                                                          "Mean":  124.5,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_step":  {
+                                                                          "P50":  486.5,
+                                                                          "P95":  727.2,
+                                                                          "Mean":  486.5,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_content":  {
+                                                                             "P50":  2038,
+                                                                             "P95":  2463.7,
+                                                                             "Mean":  2038,
+                                                                             "N":  2
+                                                                         },
+                                                       "done":  {
+                                                                    "P50":  4238.5,
+                                                                    "P95":  5199.2,
+                                                                    "Mean":  4238.5,
+                                                                    "N":  2
+                                                                },
+                                                       "events":  60
+                                                   }
+                                     },
+                                     {
+                                         "key":  "syndrome",
+                                         "label":  "syndrome knowledge",
+                                         "query_type":  "tcm-chat",
+                                         "runs":  [
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  49,
+                                                          "first_step_ms":  942,
+                                                          "first_content_ms":  2469,
+                                                          "done_ms":  6078,
+                                                          "events":  78,
+                                                          "query_type":  "tcm-chat"
+                                                      },
+                                                      {
+                                                          "ok":  true,
+                                                          "http":  200,
+                                                          "first_byte_ms":  57,
+                                                          "first_step_ms":  64,
+                                                          "first_content_ms":  1263,
+                                                          "done_ms":  4465,
+                                                          "events":  73,
+                                                          "query_type":  "tcm-chat"
+                                                      }
+                                                  ],
+                                         "stats":  {
+                                                       "first_byte":  {
+                                                                          "P50":  53,
+                                                                          "P95":  56.6,
+                                                                          "Mean":  53,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_step":  {
+                                                                          "P50":  503,
+                                                                          "P95":  898.1,
+                                                                          "Mean":  503,
+                                                                          "N":  2
+                                                                      },
+                                                       "first_content":  {
+                                                                             "P50":  1866,
+                                                                             "P95":  2408.7,
+                                                                             "Mean":  1866,
+                                                                             "N":  2
+                                                                         },
+                                                       "done":  {
+                                                                    "P50":  5271.5,
+                                                                    "P95":  5997.4,
+                                                                    "Mean":  5271.5,
+                                                                    "N":  2
+                                                                },
+                                                       "events":  76
+                                                   }
+                                     }
+                                 ],
+                     "overall":  {
+                                     "first_byte":  {
+                                                        "P50":  54.5,
+                                                        "P95":  209.5,
+                                                        "Mean":  89.5,
+                                                        "N":  10
+                                                    },
+                                     "first_step":  {
+                                                        "P50":  171,
+                                                        "P95":  881.7,
+                                                        "Mean":  335.6,
+                                                        "N":  10
+                                                    },
+                                     "first_content":  {
+                                                           "P50":  1744.5,
+                                                           "P95":  2492.1,
+                                                           "Mean":  1900.9,
+                                                           "N":  10
+                                                       },
+                                     "done":  {
+                                                  "P50":  4931,
+                                                  "P95":  12929.1,
+                                                  "Mean":  5922.9,
+                                                  "N":  10
+                                              }
+                                 }
+                 },
+    "cold_hit":  [
+                     {
+                         "class":  "simple",
+                         "label":  "simple chat",
+                         "cold":  {
+                                      "first_content_ms":  8470,
+                                      "done_ms":  9584,
+                                      "events":  40
+                                  },
+                         "hit":  {
+                                     "first_content_ms":  73,
+                                     "done_ms":  73,
+                                     "events":  4
+                                 }
+                     },
+                     {
+                         "class":  "profile",
+                         "label":  "profile-based advice",
+                         "cold":  {
+                                      "first_content_ms":  2537,
+                                      "done_ms":  6943,
+                                      "events":  81
+                                  },
+                         "hit":  {
+                                     "first_content_ms":  44,
+                                     "done_ms":  45,
+                                     "events":  6
+                                 }
+                     },
+                     {
+                         "class":  "diagnose",
+                         "label":  "TCM differentiation",
+                         "cold":  {
+                                      "first_content_ms":  7233,
+                                      "done_ms":  17267,
+                                      "events":  129
+                                  },
+                         "hit":  {
+                                     "first_content_ms":  49,
+                                     "done_ms":  52,
+                                     "events":  9
+                                 }
+                     },
+                     {
+                         "class":  "herb",
+                         "label":  "herb knowledge",
+                         "cold":  {
+                                      "first_content_ms":  7541,
+                                      "done_ms":  9173,
+                                      "events":  57
+                                  },
+                         "hit":  {
+                                     "first_content_ms":  44,
+                                     "done_ms":  45,
+                                     "events":  6
+                                 }
+                     },
+                     {
+                         "class":  "syndrome",
+                         "label":  "syndrome knowledge",
+                         "cold":  {
+                                      "first_content_ms":  8207,
+                                      "done_ms":  11500,
+                                      "events":  71
+                                  },
+                         "hit":  {
+                                     "first_content_ms":  61,
+                                     "done_ms":  72,
+                                     "events":  5
+                                 }
+                     }
+                 ]
+}

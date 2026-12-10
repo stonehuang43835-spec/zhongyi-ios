@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">កំណត់ត្រាចុងក្រោយ · %1$s</string>
+    <string name="fb_partial_recent_hint">សូចនាករខ្លះជាកំណត់ត្រាចុងក្រោយ មិនមែនតម្លៃពេលវេលាពិត</string>
+    <string name="fb_role_creator">អ្នកបង្កើត</string>
+    <string name="fb_role_member">សមាជិកគ្រួសារ</string>
+    <string name="fb_family_meta">សមាជិក %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">សមាជិក %1$d / %2$d · អ្នកបង្កើត %3$s</string>
+    <string name="fb_tongue_group_today">ថ្ងៃនេះ</string>
+    <string name="fb_tongue_group_yesterday">ម្សិលមិញ</string>
+    <string name="fb_tongue_history_empty">មិនទាន់អានកំណត់ត្រាអណ្តាតបានទេ។ ប្រសិនបើទើបថតរូប សូមមើលនៅ «កំណត់ត្រាសុខភាពរបស់ខ្ញុំ»។ ទំព័រនេះនឹងធ្វើឱ្យស្រស់ដោយស្វ័យប្រវត្តិពេលបើកម្តងទៀត។</string>
+    <string name="fb_tongue_refresh">ធ្វើឱ្យស្រស់</string>
+    <string name="fb_tongue_hint">ចុចលើកំណត់ត្រា ដើម្បីមើលការវិភាគពេញលេញ។</string>
+    <string name="fb_tongue_color">ពណ៌អណ្តាត</string>
+    <string name="fb_tongue_shape">រូបរាងអណ្តាត</string>
+    <string name="fb_tongue_coating_color">ពណ៌ស្រោម</string>
+    <string name="fb_tongue_coating_texture">វាយនភាពស្រោម</string>
+    <string name="fb_tongue_analysis">ការវិភាគ</string>
+    <string name="fb_tongue_hints">ដំបូន្មានថែទាំ</string>
+    <string name="fb_tongue_fields_missing">កំណត់ត្រានេះរក្សាទុកតែសេចក្តីសង្ខេបប៉ុណ្ណោះ។</string>
+    <string name="fb_tongue_not_saved">មិនបានរក្សាទុកពេលនេះ</string>
+    <string name="fb_tongue_retry">ព្យាយាមវិភាគម្តងទៀត</string>
+    <string name="fb_tongue_too_large">រូបថតធំពេក។ សូមជ្រើសរូបផ្សេង (ណែនាំក្រោម 6 MB)។</string>
+    <string name="fb_tongue_network_failed">បញ្ហាបណ្តាញ។ រូបថតត្រូវបានរក្សាទុក; សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
+    <string name="fb_tongue_analysis_failed">ការវិភាគបរាជ័យ មិនបានរក្សាទុក។ រូបថតត្រូវបានរក្សាទុក; អ្នកអាចព្យាយាមម្តងទៀត។</string>
+</resources>

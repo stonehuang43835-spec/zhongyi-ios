@@ -1,0 +1,558 @@
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath D:\DSH\zhongyi\.toolchain\android\sdk\system-images\android-34\google_apis\x86_64\
+INFO         | Saving last run QEMU version for the AVD to 2
+INFO         | Increasing RAM size to 2560MB
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 10fc:9275:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: 10fc:9275:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: 10fc:9275:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: a803:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: a803:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: a803:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: 9009:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: 9009:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: 9009:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: f816:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: f816:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: f816:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: f01c:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: f01c:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: f01c:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: d822:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: d822:9375:2d02:0:10fc:9275:2d02:0
+INFO         | Ignore IPv6 address: d822:9375:2d02:0:10fc:9275:2d02:0
+##############################################################################
+##                        WARNING - ACTION REQUIRED                         ##
+##  Consider using the '-metrics-collection' flag to help improve the       ##
+##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+##  flag to bypass this warning and turn off the metrics collection.        ##
+##  In a future release this warning will turn into a one-time blocking     ##
+##  prompt to ask for explicit user input regarding metrics collection.     ##
+##                                                                          ##
+##  Please see '-help-metrics-collection' for more details. You can use     ##
+##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+##  data is being collected by emulator as part of usage statistics.        ##
+##############################################################################
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+INFO         |      Ok: Hypervisor compatibility to run avd: `lingdong_test` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `lingdong_test` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `lingdong_test` are met
+ERROR        | Unable to connect to adb daemon on port: 5037
+INFO         | Storing crashdata in: C:\Users\surface\AppData\Local\Temp\\AndroidEmulator\emu-crash-37.3.10.db, detection is enabled for process: 28248
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | GPU #1
+  Make: 8086
+  Model: Intel(R) Arc(TM) 140V GPU (16GB)
+  Device ID: 64a0
+
+INFO         | Disabling implicit Vulkan layers to avoid compatibility issues. Set VK_LOADER_LAYERS_DISABLE manually to disable this behavior.
+INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+INFO         | Setting ICD filenames for the loader = D:\DSH\zhongyi\.toolchain\android\sdk\emulator\lib64\vulkan\vk_swiftshader_icd.json
+INFO         | SharedLibrary::open for [D:\DSH\zhongyi\.toolchain\android\sdk\emulator\qemu\windows-x86_64\lib64\vulkan\vulkan-1.dll]
+INFO         | SharedLibrary::open for [D:\DSH\zhongyi\.toolchain\android\sdk\emulator\lib64\vulkan\vulkan-1.dll]
+INFO         | Added library: D:\DSH\zhongyi\.toolchain\android\sdk\emulator\lib64\vulkan\vulkan-1.dll
+INFO         | Selecting Vulkan device: SwiftShader Device (LLVM 10.0.0), Version: 1.2.0
+INFO         | Using Vulkan externalMemoryMode: HostAllocation for VkEmulation
+INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 does not support YCbCr sampler conversion
+INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+INFO         | queryConfigs: Host EGL config 0000000000000010 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000011 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000012 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000013 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000014 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000015 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000017 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000018 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000019 was not added
+INFO         | queryConfigs: Host EGL config 000000000000001A was not added
+INFO         | queryConfigs: Host EGL config 000000000000001B was not added
+INFO         | queryConfigs: Host EGL config 000000000000001C was not added
+INFO         | queryConfigs: Host EGL config 000000000000001D was not added
+INFO         | queryConfigs: Host EGL config 000000000000001E was not added
+INFO         | queryConfigs: Host EGL config 000000000000001F was not added
+INFO         | queryConfigs: Host EGL config 0000000000000021 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000022 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000023 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000024 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000025 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000026 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000027 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000028 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000029 was not added
+INFO         | queryConfigs: Host EGL config 000000000000002A was not added
+INFO         | queryConfigs: Host EGL config 000000000000002B was not added
+INFO         | queryConfigs: Host EGL config 000000000000002C was not added
+INFO         | queryConfigs: Host EGL config 000000000000002D was not added
+INFO         | queryConfigs: Host EGL config 000000000000002E was not added
+INFO         | queryConfigs: Host EGL config 000000000000002F was not added
+INFO         | queryConfigs: Host EGL config 0000000000000030 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000031 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000032 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000033 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000035 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000036 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000037 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000038 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000039 was not added
+INFO         | queryConfigs: Host EGL config 000000000000003A was not added
+INFO         | queryConfigs: Host EGL config 000000000000003B was not added
+INFO         | queryConfigs: Host EGL config 000000000000003C was not added
+INFO         | queryConfigs: Host EGL config 000000000000003D was not added
+INFO         | queryConfigs: Host EGL config 000000000000003F was not added
+INFO         | queryConfigs: Host EGL config 0000000000000040 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000041 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000042 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000043 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000044 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000045 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000046 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000047 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000048 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000049 was not added
+INFO         | queryConfigs: Host EGL config 000000000000004A was not added
+INFO         | queryConfigs: Host EGL config 000000000000004B was not added
+INFO         | queryConfigs: Host EGL config 0000000000000001 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000002 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000003 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000005 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000006 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000007 was not added
+INFO         | queryConfigs: Host EGL config 0000000000000008 was not added
+INFO         | queryConfigs: Host EGL config 000000000000000A was not added
+INFO         | queryConfigs: Host EGL config 000000000000000B was not added
+INFO         | queryConfigs: Host EGL config 000000000000000C was not added
+INFO         | queryConfigs: Host EGL config 000000000000000D was not added
+INFO         | queryConfigs: Host EGL config 000000000000000E was not added
+INFO         | queryConfigs: Host EGL config 000000000000000F was not added
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAAINVSpjVniATYz8jguOfWWg76Vsqy5LQvSw9v0VZBp4gM6heVaJDkzmccTw06AOFgEbEdLqzwzvLGolRnR/JTstzCP6rkg702TVZVlFTop9TfYj/rMUh7G/KSMpFvSlS5t6d1AgxpKnE6+MS7yoOCJ6dliYHXNBTUOxpVPf4PNzMa0HtN0vnk81kN1ELZR+G9VQuVVNazWJptIAnoInIgBl70iYYi8oklxs7d5Yo8gtnXdCjO9BERX7bDCuPOclxJVU7kvHod+M/27FsWfmL9vYj3u8gtYRMZqN3tEuz1GiVt3ltzaPVOPWTeR4trSkTk4m9Cbh/EPaT39nHAZFvIQm60oXA4ogDbod85fdqjqt+Ei1KcBwVhbvK/FlLhejF5i9NXcbHlCkhj/FjdA7H6vOcUeRKUTvHN27ewx6iPZPKnrXP80x5DQXscBPRiIAthYhFdJszZuR2yg0SeLrcJvjnyXiclgdoZ8bM3SdJ6p8RMmvYCznXVdORWU5NX+SPXwT80rk3CHmU7Wj/WCajshWJgZCZxtak4eeu/BMl2DoT//vGTxm4tAK4M7s2XTGOQ5UjRZtPFCQAExm09iDez5LWQ7N8nOGKjKokxe0u5DWffo712/bAuNQjzmf8RMc2f8tpsuXfh5fRjit9ko1VcdiI7xm8RsLlpXgbTnP44wCclB8NKgEAAQA= @unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAINVSpjVniATYz8jguOfWWg76Vsqy5LQvSw9v0VZBp4gM6heVaJDkzmccTw06AOFgEbEdLqzwzvLGolRnR/JTstzCP6rkg702TVZVlFTop9TfYj/rMUh7G/KSMpFvSlS5t6d1AgxpKnE6+MS7yoOCJ6dliYHXNBTUOxpVPf4PNzMa0HtN0vnk81kN1ELZR+G9VQuVVNazWJptIAnoInIgBl70iYYi8oklxs7d5Yo8gtnXdCjO9BERX7bDCuPOclxJVU7kvHod+M/27FsWfmL9vYj3u8gtYRMZqN3tEuz1GiVt3ltzaPVOPWTeR4trSkTk4m9Cbh/EPaT39nHAZFvIQm60oXA4ogDbod85fdqjqt+Ei1KcBwVhbvK/FlLhejF5i9NXcbHlCkhj/FjdA7H6vOcUeRKUTvHN27ewx6iPZPKnrXP80x5DQXscBPRiIAthYhFdJszZuR2yg0SeLrcJvjnyXiclgdoZ8bM3SdJ6p8RMmvYCznXVdORWU5NX+SPXwT80rk3CHmU7Wj/WCajshWJgZCZxtak4eeu/BMl2DoT//vGTxm4tAK4M7s2XTGOQ5UjRZtPFCQAExm09iDez5LWQ7N8nOGKjKokxe0u5DWffo712/bAuNQjzmf8RMc2f8tpsuXfh5fRjit9ko1VcdiI7xm8RsLlpXgbTnP44wCclB8NKgEAAQA= @unknown
+INFO         |   androidboot.qemu.avd_name=lingdong_test
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6656
+INFO         |   androidboot.veritymode=enforcing
+WHPX on Windows 10.0.26200 detected.
+Windows Hypervisor Platform accelerator is operational
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: D:\DSH\zhongyi\.toolchain\android\sdk\emulator\lib\emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: C:\Users\surface\AppData\Local\Temp\avd\running\28248\jwks\ca57dfc3-56e5-4493-8bc9-b57a7af11fdd\active.jwk
+INFO         | Scanning C:\Users\surface\AppData\Local\Temp\avd\running\28248\jwks\ca57dfc3-56e5-4493-8bc9-b57a7af11fdd for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: C:\Users\surface\AppData\Local\Temp\avd\running\pid_28248.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Boot completed in 70732 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 70e5:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 8ed:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: f0f2:4935:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5800:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 5006:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Ignore IPv6 address: 380c:4a35:2d02:0:70e5:4935:2d02:0
+INFO         | Created VkInstance:0000022D2F372BA0 for application:'Chromium' engine:''.
+INFO         | Created VkDevice:0000022D683CC180 for application:'Chromium' instance:0000022D2F372BA0. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0000022D683CC180
+INFO         | Destroyed VkInstance:0000022D2F372BA0 for application:'Chromium' engine:''.
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 80de:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 18e6:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: ec:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 68f9:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 60ff:410d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | Ignore IPv6 address: 4805:420d:2d02:0:80de:410d:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 488b:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 4091:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 2897:1149:2d02:0:6070:1149:2d02:0
+INFO         | IPv4 server found: 168.168.0.4
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: 6070:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: f877:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149:2d02:0
+INFO         | Ignore IPv6 address: e07d:1149:2d02:0:6070:1149

@@ -72,6 +72,7 @@
     <string name="ve_thinking">Để tôi suy nghĩ một chút, vui lòng đợi.</string>
     <string name="ve_please_wait">Vui lòng đợi</string>
     <string name="ve_thinking_master">Để tôi suy nghĩ một chút, vui lòng đợi.</string>
+    <string name="ve_thinking_deep">Đợi chút, tôi vẫn đang suy nghĩ.</string>
     <string name="ve_custom_wake_title">Tùy chỉnh từ đánh thức</string>
     <string name="ve_custom_wake_hint">Từ đánh thức và câu kết thúc tùy chỉnh</string>
     <string name="ve_livekit_primary">Giọng nói thời gian thực · Đề xuất</string>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">ບັນທຶກລ່າສຸດ · %1$s</string>
+    <string name="fb_partial_recent_hint">ບາງຕົວຊີ້ວັດເປັນບັນທຶກລ່າສຸດ ບໍ່ແມ່ນຄ່າເວລາຈິງ</string>
+    <string name="fb_role_creator">ຜູ້ສ້າງ</string>
+    <string name="fb_role_member">ສະມາຊິກຄອບຄົວ</string>
+    <string name="fb_family_meta">ສະມາຊິກ %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">ສະມາຊິກ %1$d / %2$d · ຜູ້ສ້າງ %3$s</string>
+    <string name="fb_tongue_group_today">ມື້ນີ້</string>
+    <string name="fb_tongue_group_yesterday">ມື້ວານ</string>
+    <string name="fb_tongue_history_empty">ຍັງບໍ່ພົບບັນທຶກລີ້ນ. ຖ້າຫາກໍ່ຖ່າຍຮູບ ໃຫ້ເບິ່ງໃນ «ບັນທຶກສຸຂະພາບຂອງຂ້ອຍ». ໜ້ານີ້ຈະຣີເຟຣຊອັດຕະໂນມັດເມື່ອເປີດຄືນ.</string>
+    <string name="fb_tongue_refresh">ຣີເຟຣຊ</string>
+    <string name="fb_tongue_hint">ກົດທີ່ບັນທຶກເພື່ອເບິ່ງການວິເຄາະເຕັມຮູບແບບ.</string>
+    <string name="fb_tongue_color">ສີລີ້ນ</string>
+    <string name="fb_tongue_shape">ຮູບຊົງລີ້ນ</string>
+    <string name="fb_tongue_coating_color">ສີເຄືອບລີ້ນ</string>
+    <string name="fb_tongue_coating_texture">ເນື້ອເຄືອບລີ້ນ</string>
+    <string name="fb_tongue_analysis">ການວິເຄາະ</string>
+    <string name="fb_tongue_hints">ຄຳແນະນຳການດູແລ</string>
+    <string name="fb_tongue_fields_missing">ບັນທຶກນີ້ເກັບພຽງບົດສະຫຼຸບເທົ່ານັ້ນ.</string>
+    <string name="fb_tongue_not_saved">ບໍ່ໄດ້ບັນທຶກຄັ້ງນີ້</string>
+    <string name="fb_tongue_retry">ລອງວິເຄາະອີກຄັ້ງ</string>
+    <string name="fb_tongue_too_large">ຮູບໃຫຍ່ເກີນໄປ. ກະລຸນາເລືອກຮູບອື່ນ (ແນະນຳໃຫ້ຕ່ຳກວ່າ 6 MB).</string>
+    <string name="fb_tongue_network_failed">ບັນຫາເຄືອຂ່າຍ. ຮູບຖືກເກັບໄວ້; ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="fb_tongue_analysis_failed">ການວິເຄາະລົ້ມເຫຼວ ແລະ ບໍ່ໄດ້ບັນທຶກ. ຮູບຖືກເກັບໄວ້; ທ່ານສາມາດລອງໃໝ່.</string>
+</resources>

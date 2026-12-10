@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-81：分享卡 + 长辈模式 -->
+    <string name="share_title">ကျန်းမာရေး တိုးတက်မှု မျှဝေရန်</string>
+    <string name="share_brand">Lingdong Care Cloud · နေ့စဉ် စောင့်ရှောက်မှု</string>
+    <string name="share_loading">မျှဝေကတ် ဖန်တီးနေသည်…</string>
+    <string name="share_no_data">မျှဝေရန် ဒေတာ မရှိသေးပါ၊ ယနေ့ လုပ်ဆောင်ချက်များ ပြီးအောင်လုပ်ပြီး ပြန်ကြည့်ပါ</string>
+    <string name="share_close">ပိတ်</string>
+    <string name="share_tab_daily">နေ့စဉ်ကတ်</string>
+    <string name="share_tab_weekly">အပတ်စဉ်ကတ်</string>
+    <string name="share_card_daily_title">ယနေ့ ကျန်းမာရေး တိုးတက်မှု</string>
+    <string name="share_card_weekly_title">ဤအပတ် ကျန်းမာရေး တိုးတက်မှု</string>
+    <string name="share_date">ရက်စွဲ- %1$s</string>
+    <string name="share_adherence">အမူအကျင့် လိုက်နာမှု %1$d%% · ဆေးဝါး လိုက်နာမှု %2$d%%</string>
+    <string name="share_streak">%1$d ရက် ဆက်တိုက်</string>
+    <string name="share_risk_label">သတိပေးအဆင့်- %1$s</string>
+    <string name="share_risk_high">အာရုံစိုက်ရန် လိုအပ်သည်</string>
+    <string name="share_risk_medium">စောင့်ကြည့်သင့်သည်</string>
+    <string name="share_risk_low">တည်ငြိမ်</string>
+    <string name="share_basis">အခြေခံ- %1$s</string>
+    <string name="share_invite">ဖိတ်ကြားကုဒ်- %1$s</string>
+    <string name="share_privacy_name">အမည် / ဖုန်းနံပါတ် ဖျောက်ရန်</string>
+    <string name="share_privacy_metrics">အသေးစိတ် ကိန်းဂဏန်းများ ဖျောက်ရန်</string>
+    <string name="share_privacy_note">မူလအားဖြင့် ဖျောက်ထားသည်; ဖုန်းနံပါတ် သို့မဟုတ် အမည်ရင်း မပါဝင်ပါ။ ကတ်သည် နေ့စဉ် ကျန်းမာရေး ရည်ညွှန်းရန်သာ ဖြစ်ပြီး ရောဂါရှာဖွေမှု သို့မဟုတ် ဆေးညွှန်း မဟုတ်ပါ။</string>
+    <string name="share_privacy_on">ကိုယ်ရေးကာကွယ်မှု ဖျောက်ခြင်း ဖွင့်ထားသည်</string>
+    <string name="share_privacy_off">စုစည်းထားသော အချက်အလက်သာ ပြသသည်</string>
+    <string name="share_save">ရုပ်ပုံ သိမ်းရန်</string>
+    <string name="share_send">မျှဝေရန်</string>
+    <string name="share_sent">စနစ် မျှဝေမှု ဖွင့်ပြီး</string>
+    <string name="share_saved">ပြခန်းထဲ ရုပ်ပုံ သိမ်းပြီး</string>
+    <string name="share_failed">သိမ်းခြင်း သို့မဟုတ် မျှဝေခြင်း မအောင်မြင်ပါ၊ ထပ်စမ်းပါ</string>
+    <string name="share_system_chooser">မျှဝေရန်</string>
+    <string name="share_send_text">ကျွန်ုပ် Lingdong Care Cloud တွင် ကျန်းမာရေးနှင့် နေ့စဉ် စောင့်ရှောက်မှုကို မှတ်တမ်းတင်ထားသည်။ မိသားစု ကျန်းမာရေးကို အတူ ဂရုစိုက်ကြရအောင်။</string>
+    <string name="elder_mode_title">သက်ကြီးရွယ်အို မုဒ်</string>
+    <string name="elder_mode_desc">သက်ကြီးရွယ်အိုများအတွက် စာလုံးကြီးပြီး အနှောင့်အယှက် နည်းသော မုဒ်</string>
+    <string name="elder_mode_on">သက်ကြီးရွယ်အို မုဒ် ဖွင့်ပြီး</string>
+    <string name="elder_mode_off">သက်ကြီးရွယ်အို မုဒ် ပိတ်ပြီး</string>
+    <string name="elder_mode_toggle_hint">ပင်မစာမျက်နှာကို ယနေ့ လုပ်ဆောင်ချက်၊ အသံနှင့် အရေးပေါ် ဆက်သွယ်ရန်သာ ရိုးရှင်းစေပြီး စာလုံးကြီးထားသည်။ အချိန်မရွေး ပြန်ပြောင်းနိုင်သည်။</string>
+    <string name="share_entry_title">တိုးတက်မှုကတ် မျှဝေရန်</string>
+    <string name="share_entry_desc">မိသားစုနှင့် သိမ်းရန် သို့မဟုတ် မျှဝေရန် နေ့စဉ်/အပတ်စဉ် တိုးတက်မှုကတ် ဖန်တီးပါ</string>
+    <string name="elder_mode_recommend_title">သက်ကြီးရွယ်အိုများအတွက် သင့်လျော်သော ပြသမှု</string>
+    <string name="elder_mode_recommend_desc">သင့်အသက် %1$d နှစ်ဖြစ်သည်။ သက်ကြီးရွယ်အို မုဒ်သည် စာလုံးနှင့် ခလုတ်ကြီးပြီး ပင်မစာမျက်နှာ ပိုရိုးရှင်းသည်။</string>
+    <string name="elder_mode_enable">သက်ကြီးရွယ်အို မုဒ်ဖွင့်ရန်</string>
+    <string name="elder_mode_later">နောက်မှ</string>
+</resources>

@@ -72,6 +72,7 @@
     <string name="ve_thinking">ຂ້ອຍຂໍຄິດໜ້ອຍໜຶ່ງ ກະລຸນາລໍຖ້າ</string>
     <string name="ve_please_wait">ກະລຸນາລໍຖ້າ</string>
     <string name="ve_thinking_master">ຂ້ອຍຂໍຄິດໜ້ອຍໜຶ່ງ ກະລຸນາລໍຖ້າ</string>
+    <string name="ve_thinking_deep">ລໍຖ້າແດ່ ຂ້ອຍຍັງຄິດຢູ່.</string>
     <string name="ve_custom_wake_title">ຄຳປຸກສ່ວນຕົວ</string>
     <string name="ve_custom_wake_hint">ຄຳປຸກ ແລະ ຄຳສິ້ນສຸດສ່ວນຕົວ</string>
     <string name="ve_livekit_primary">ສຽງເວລາຈິງ · ແນະນຳ</string>

@@ -316,7 +316,8 @@ public class DevicesActivity extends BaseActivity {
         contentHost.addView(buildSummaryCard(), cardLp());
         contentHost.addView(buildBleCard(), cardLp());
         contentHost.addView(buildHealthConnectCard(), cardLp());
-        contentHost.addView(buildVoiceDeviceCard(), cardLp());
+        // 语音设备配网码入口已移到「我的 → 灵动机器人 → 灵动语音设备」，
+        // 这里不再重复展示（避免两处入口文案不一致）。
         if (!latestPairingCode.isEmpty()) contentHost.addView(buildPairingCodeCard(), cardLp());
         contentHost.addView(buildDevicesCard(), cardLp());
         contentHost.addView(buildPairCard(), cardLp());
@@ -355,10 +356,13 @@ public class DevicesActivity extends BaseActivity {
         return card;
     }
 
+    // 语音设备配对码卡片已迁到「我的 → 灵动机器人」，此方法不再使用。
+    // 保留方法体仅为兼容旧调用点排查，实际渲染走 RobotBindActivity。
+    @SuppressWarnings("unused")
     private MaterialCardView buildVoiceDeviceCard() {
         MaterialCardView card = NativeUi.card(this);
         LinearLayout body = cardBody(16);
-        body.addView(NativeUi.text(this, "小智语音设备", 15, color(R.color.care_ink), true));
+        body.addView(NativeUi.text(this, "灵动语音设备", 15, color(R.color.care_ink), true));
         TextView desc = NativeUi.body(this,
                 "为小智语音设备生成 6 位配对码，输入到设备后即可绑定到当前家庭。");
         desc.setPadding(0, dp(8), 0, 0);
@@ -479,7 +483,7 @@ public class DevicesActivity extends BaseActivity {
     private String bloodPressureText(JSONObject bloodPressure) {
         if (bloodPressure == null) return "—";
         String text = str(bloodPressure, "value_text");
-        if (!text.isEmpty()) return text;
+        if (!text.isEmpty()) return BpDisplay.calibrated(this, text);
         double value = bloodPressure.optDouble("value", Double.NaN);
         if (Double.isNaN(value)) return "—";
         String unit = str(bloodPressure, "unit");

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="ui_ff93ad0e4ec6">ទំព័រដើម</string><string name="ui_bb3976ed2d78">ពិគ្រោះយោបល់</string><string name="ui_3ca928cd4078">កំណត់ត្រា</string><string name="ui_a82c993d7388">ខ្ញុំ</string><string name="ui_8d650b3bfbd7">ការពិគ្រោះយោបល់ជាសំឡេង</string><string name="ui_11d024154013">ត្រឡប់</string><string name="ui_42d850aa86b2">សម្រាប់ខ្លួនអ្នក,\nកន្លែងដែលត្រូវបានគេចងចាំ។</string><string name="ui_adbfb7a717eb">បំពេញប្រវត្តិរូបរបស់អ្នកបន្ទាប់ពីចុះឈ្មោះ ដើម្បីដោះសោបទពិសោធន៍ពិគ្រោះយោបល់រយៈពេល 7 ថ្ងៃ។</string><string name="ui_aff30932159b">ឈ្មោះអ្នកប្រើ (អនុញ្ញាតឱ្យស្ទួន)</string><string name="ui_3725cdd074fa">លេខទូរស័ព្ទ (គណនីចូលតែមួយគត់)</string><string name="ui_6de822156c7a">អ៊ីមែល (ស្រេចចិត្ត)</string><string name="ui_699ec2aa3910">ពាក្យសម្ងាត់ (យ៉ាងហោចណាស់ 6 តួអក្សរ)</string><string name="ui_1d0167f69320">បញ្ជាក់ពាក្យសម្ងាត់</string><string name="ui_32d8a7f90ff6">វិធីសាស្ត្របង្កើត</string><string name="ui_2d7c0c32a376">ផ្ទាល់ខ្លួន</string><string name="ui_7cc8d6a5089f">គ្រួសារ</string><string name="ui_3ce41dfa2231">ឈ្មោះគ្រួសារ</string><string name="ui_99306ec130f2">ចំនួនសមាជិកគ្រួសារ (2–20)</string><string name="ui_10d73d9230f2">ចុះឈ្មោះ និងបំពេញប្រវត្តិរូប</string><string name="ui_fac6d69e1c4e">មានគណនីរួចហើយ? ត្រឡប់ទៅការចូល</string>    <string name="ui_0b01ccad5a73">ឈ្មោះអ្នកប្រើដដែលត្រូវបានអនុញ្ញាត · លេខទូរស័ព្ទគឺជាគណនីចូលតែមួយគត់
+កូតាការអញ្ជើញគ្រួសារគឺផ្អែកលើទំហំគ្រួសារ។</string>
+<string name="ui_da0d834be99c">ចុចលើមីក្រូហ្វូន ហើយពិពណ៌នាអំពីបញ្ហារបស់អ្នក</string><string name="ui_64f6f1003a57">របៀបអត្ថបទ</string>    <string name="ui_a73252e32d73">ចុចមីក្រូហ្វូនខាងក្រោម
+ដើម្បីពិពណ៌នាពីអារម្មណ៍រាងកាយរបស់អ្នកនាពេលនេះ ឬសួរសំណួរ។</string>
+<string name="ui_c3b56768ac20">ការពិគ្រោះយោបល់សុខភាព</string><string name="ui_4dbfb2d8575f">ចាប់ផ្តើមនិយាយ</string><string name="ui_5bf8f0cb8e7c">ចុចដើម្បីចាប់ផ្តើម</string><string name="ui_e5bc80357e84">ខ្ញុំមានបញ្ហាក្នុងការគេង</string><string name="ui_505ac91c6fe5">តើអ្នកមានអារម្មណ៍យ៉ាងណានៅថ្ងៃនេះ?</string><string name="ui_6d7ca0242b87">ខ្ញុំចង់ពិគ្រោះយោបល់</string><string name="ui_aca471b63076">ហៅទូរស័ព្ទ 120 ក្នុងករណីអាសន្ន</string><string name="ui_869ac4a94fac">ប្រភេទ</string><string name="ui_cd9193d8b0d2">ទម្រង់សុខភាព</string><string name="ui_8c59a69b6752">កែសម្រួលទម្រង់</string><string name="ui_a14fda66e051">Ling</string><string name="ui_e5173be29d53">ទម្រង់សុខភាពរបស់ខ្ញុំ</string><string name="ui_2a279feab641">ខ្លួនឯង · អាយុមិនស្គាល់ · ស្ថានភាពរាងកាយមិនត្រូវបានវាយតម្លៃ</string><string name="ui_6c9c228c2ac7">ពិនិត្យសុខភាព</string><string name="ui_a12728f620d8">គ្រួសារ</string><string name="ui_01f2c16cda65">ឧបករណ៍</string><string name="ui_c09719afb193">សម្ពាធឈាម</string><string name="ui_ca5f735b7036">ដំណេក</string><string name="ui_bc0d9c65e1c0">ជំហាន</string><string name="ui_3934913d21c0">ការពិនិត្យថ្មីៗ</string><string name="ui_d86d3eff788b">+ បន្ថែម</string><string name="ui_87026265e0ff">មិនទាន់មានកំណត់ត្រាពិនិត្យនៅឡើយទេ</string><string name="ui_ba1215d1dcb6">ត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិបន្ទាប់ពីផ្ទុករបាយការណ៍ពិនិត្យ</string><string name="ui_75abcd6fe8f7">នឹងត្រូវបន្ថែម</string><string name="ui_03870b7d32c8">កន្លែងគ្រួសារ</string><string name="ui_ba88dbe0d3f2">គ្រួសារ ៥នាក់ · ចូលរួម ២នាក់</string><string name="ui_3d24f4b8a17c">គ្រប់គ្រងទម្រង់គ្រួសារ</string><string name="ui_e404b11ba535">ខ្សែដៃសុខភាព</string><string name="ui_6ef3d7d25d35">គ្មានឧបករណ៍ភ្ជាប់ · ប៉ះដើម្បីបន្ថែម</string><string name="ui_4989b5cf9483">គ្រប់គ្រង</string><string name="ui_79bcd78973fa">ចាប់ផ្តើមការពិគ្រោះយោបល់សុខភាពជាមួយទម្រង់របស់អ្នក។</string><string name="ui_e210a5cdcbb8">ប្រវត្តិការពិគ្រោះ</string><string name="ui_cfddd6dddfc6">ថ្មីៗនេះគេងមិនបានល្អ</string><string name="ui_637cbef0de10">ឈឺបំពង់កបន្តិច</string><string name="ui_382a09d18af0">តើថ្ងៃនេះគួរធ្វើអ្វីល្អ?</string><string name="ui_99f6fe6c41ad">ឯកសារភ្ជាប់</string><string name="ui_7a73e125c156">សំឡេង</string><string name="ui_1214d633a448">ផ្ញើ</string><string name="ui_e548bb9ff768">អរុណសួស្តី</string><string name="ui_c9f3520d54a1">ថ្ងៃនេះចូរកុំប្រញាប់ប្រញាល់ ហើយថែរក្សាខ្លួនឯងជាមុនសិន។</string><string name="ui_b4afb1e07950">សេវាកម្មទាំងអស់</string><string name="ui_81944e48a3b4">ការរំលឹក</string><string name="ui_b26360f56be9">សុខភាពប្រចាំថ្ងៃ</string><string name="ui_cbae3df0e921">តើថ្ងៃនេះអ្នកចង់\nថែទាំអ្វី?</string><string name="ui_9664aaf61bc4">ការគេង អាហារ អារម្មណ៍ ឬភាពមិនស្រួលតូចៗ គ្រាន់តែនិយាយរឿងមួយ យើងនឹងធ្វើមួយជំហានម្តងៗតាមចង្វាក់ថែទាំ។</string><string name="ui_cef5eb3a227f">ចាប់ផ្តើមពិគ្រោះថែទាំថ្ងៃនេះ</string><string name="ui_242769978605">ការរំលឹកថ្ងៃនេះ</string><string name="ui_185bea2b622b">ស្ថានភាពថ្ងៃនេះ</string><string name="ui_bd14ad963d27">កំណត់ត្រាទូលំទូលាយនៃសុខភាពផ្លូវកាយ ការគេង និងអារម្មណ៍។</string><string name="ui_0d7416e2e222">ពិន្ទុ</string><string name="ui_300ee58e24cf">អារម្មណ៍</string><string name="ui_85dc6e7aed2b">ស្ងប់ស្ងាត់</string><string name="ui_7f62033d8617">គ្រួសាររបស់ខ្ញុំ</string><string name="ui_34f201bc507e">ខ្ញុំ</string><string name="ui_7a2bf9c8ede2">ប្រវត្តិរូបសមាជិក</string><string name="ui_28327c54a192">កំពុងធ្វើសមកាលកម្មទិន្នន័យ…</string><string name="ui_7de8177ce74b">ទំព័រដើម</string>    <string name="ui_e7d19a7246f6">ខ្លឹមសារនេះគឺសម្រាប់តែឯកសារយោងសុខភាពប្រចាំថ្ងៃប៉ុណ្ណោះ មិនមែនជាការជំនួសការវិនិច្ឆ័យរបស់អ្នកជំនាញនោះទេ។
+ប្រសិនបើអ្នកមានអារម្មណ៍មិនស្រួលជាបន្ទាន់ សូមទាក់ទងសេវាសង្គ្រោះបន្ទាន់ ឬអ្នកដែលអ្នកទុកចិត្តនៅក្បែរនោះជាបន្ទាន់។</string>
+<string name="ui_cfe5a226df9b">អ្នកប្រើប្រាស់សុខភាព Lingdong</string><string name="ui_4b3bfcadcaa6">គ្មានលេខទូរសព្ទភ្ជាប់</string><string name="ui_1b1c481b12ed">ការសាកល្បងពិគ្រោះយោបល់រយៈពេល 7 ថ្ងៃកំពុងដំណើរការ</string><string name="ui_7719bdd192cd">កែសម្រួលប្រវត្តិរូប</string><string name="ui_c498ee8dc4e2">គ្រួសាររបស់ខ្ញុំ</string><string name="ui_e261c9544619">សេវាកម្មសុខភាព</string><string name="ui_0d1da821b9d3">បញ្ចូលទឹកប្រាក់សមាជិកភាព</string><string name="ui_ac5c9edc19a0">កំណត់ត្រាសុខភាពរបស់ខ្ញុំ</string><string name="ui_a14f6c6b8823">ការយល់ព្រមដោយចំណេះដឹង និងសុវត្ថិភាព</string><string name="ui_380a5cfff54c">ឧបករណ៍ និងសមកាលទិន្នន័យ</string><string name="ui_65fe35c45e4e">បានភ្ជាប់</string><string name="ui_1a26edf94a81">ផ្សេងទៀត</string><string name="ui_8d6bc0a28fa1">ភាសា / ភាសា</string><string name="ui_93659150d0e5">ចិនសាមញ្ញ</string><string name="ui_49cdada93f3c">អំពី Lingdong Health Cloud</string><string name="ui_4836f60681fb">ចាកចេញ</string><string name="ui_74b7fe47ab44">Lingdong Health Cloud · កុំប្រញាប់ នោះក៏ល្អដែរ\nខ្លឹមសារគឺសម្រាប់ជាឯកសារយោងសុខភាពប្រចាំថ្ងៃប៉ុណ្ណោះ មិនមែនជាការជំនួសការវិនិច្ឆ័យដោយអ្នកជំនាញនោះទេ។</string>
+<string name="home_metrics_hint">ទិន្នន័យក្នុងឧបករណ៍ចុងក្រោយបង្ហាញមុន ហើយធ្វើបច្ចុប្បន្នភាពមិនលើសពីរៀងរាល់ 10 នាទី។ ពាក់ខ្សែដៃ/ឧបករណ៍ពាក់ដើម្បីមើលសូចនាករសុខភាពទាំងអស់។</string><string name="home_battery_label">ថាមពល %1$d%%</string><string name="home_battery_none">ថាមពល --</string>
+<string name="home_sync_retry">មិនទាន់ធ្វើសមកាលកម្ម កំពុងព្យាយាមម្តងទៀត…</string><string name="home_waiting_sync">រង់ចាំសមកាលកម្ម</string>    <string name="voice_robot_title">Voice robot</string>
+    <string name="voice_robot_sub">Choose gender, age and voice</string>
+    <string name="voice_robot_current">Current voice</string>
+    <string name="voice_robot_sample">Upload sample</string>
+    <string name="voice_robot_single">One voice only; never switches between male and female.</string>
+    <string name="voice_robot_back">Back</string>
+    <string name="voice_robot_intro">Choose gender, age and voice, preview, then save. The whole account uses one voice only; no switching between male and female.</string>
+    <string name="voice_robot_preview">Preview voice</string>
+    <string name="voice_robot_upload">Upload sample</string>
+    <string name="voice_robot_sample_status">Voice cloning requires consent and an authorized voiceprint service. Samples are stored only; cloning is not faked.</string>
+    <string name="voice_robot_tip">Tip: choose a warm female or steady male voice for older adults.</string>
+    <string name="voice_robot_sync_failed">Saved locally; cloud sync failed: </string>
+    <string name="voice_robot_preview_failed">Preview failed: </string>
+    <string name="voice_robot_uploading">Saving sample…</string>
+    <string name="voice_robot_sample_failed">Sample upload failed: </string>
+    <string name="voice_robot_sample_read_failed">Could not read sample: </string>
+    <string name="home_metrics_title">ទិន្នន័យសុខភាព</string>
+    <string name="care_score_unit">ពិន្ទុ</string>
+    <string name="elder_ai_title">គ្រូសុខភាព AI</string>
+    <string name="elder_ai_capability">អានរបាយការណ៍ និងផ្តល់ដំបូន្មានថែទាំនៅផ្ទះ</string>
+    <string name="elder_ai_boundary">មិនចេញវេជ្ជបញ្ជា ឬធ្វើរោគវិនិច្ឆ័យ; ហៅ 120 បើមានអាសន្ន</string>
+    <string name="elder_ai_date">គ្រូសុខភាព AI · ថ្ងៃនេះ</string>
+    <string name="elder_iv_title">អ្វីដែលត្រូវធ្វើថ្ងៃនេះ</string>
+    <string name="elder_iv_subtitle">សកម្មភាពថ្ងៃនេះផ្អែកលើទិន្នន័យសុខភាពរបស់អ្នក</string>
+    <string name="elder_dr_title">កត់ត្រាអារម្មណ៍ថ្ងៃនេះ</string>
+    <string name="elder_todo_title">រឿងត្រូវធ្វើ</string>
+    <string name="elder_care_title">ញ៉ាំអ្វី និងធ្វើចលនាយ៉ាងណាថ្ងៃនេះ</string>
+    <string name="elder_health_detail">មើលពិន្ទុសុខភាព និងដំបូន្មាន</string>
+    <string name="elder_view_plan">ផែនការថ្ងៃនេះ</string>
+    <string name="elder_dial_120">ហៅ 120</string>
+    <string name="elder_record_meal">កត់ត្រាអាហារ</string>
+    <string name="elder_todo_empty">គ្មានភារកិច្ច</string>
+    <string name="elder_home_disclaimer">សម្រាប់ជាឯកសារយោងប៉ុណ្ណោះ; មិនជំនួសវេជ្ជបណ្ឌិត; ហៅ 120 បើមានអាសន្ន</string>
+    <string name="elder_help_title">ត្រូវការជំនួយ?</string>
+    <string name="elder_help_message">បើមានអាសន្ន សូមហៅ 120 ភ្លាម ឬសុំអ្នកនៅក្បែរជួយ។</string>
+    <string name="elder_help_call">ហៅ 120</string>
+    <string name="elder_help_cancel">បោះបង់</string>
+    <string name="elder_help_tile">ជំនួយ</string>
+</resources>

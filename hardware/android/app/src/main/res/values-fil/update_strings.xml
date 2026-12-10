@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">Dina-download ang update ng app</string>
+    <string name="update_downloading_started">Nagsimula na ang pag-download. Maaaring i-lock ang screen o lumipat ng app; ipapaalala ang pag-install kapag tapos na.</string>
+    <string name="update_download_failed_title">Bigo ang pag-download ng update</string>
+    <string name="update_download_failed_msg">Bigo ang pag-download o hindi pumasa ang verification. Subukan muli mamaya.</string>
+    <string name="update_done_title">Nai-download ang update</string>
+    <string name="update_done_version">Bersyon: %1$s</string>
+    <string name="update_install_now">I-install ngayon</string>
+    <string name="update_later">Mamaya</string>
+    <string name="update_go_authorize">Payagan ang pag-install</string>
+    <string name="update_authorize_hint">Pahintulutan ang pag-install ng hindi kilalang app, pagkatapos ay i-install muli.</string>
+    <string name="update_channel_name">Mga update ng app</string>
+    <string name="update_channel_desc">Pagkumpleto ng download at paalala sa pag-install.</string>
+    <string name="update_notification_title">Nai-download na ang update. I-tap upang i-install</string>
+    <string name="update_install_unavailable">Hindi mabuksan ang system installer. Suriin ang pahintulot sa pag-install.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">နောက်ဆုံးမှတ်တမ်း · %1$s</string>
+    <string name="fb_partial_recent_hint">အချို့အညွှန်းကိန်းများသည် နောက်ဆုံးမှတ်တမ်းဖြစ်ပြီး အချိန်နှင့်တပြေးညီတန်ဖိုးမဟုတ်ပါ</string>
+    <string name="fb_role_creator">ဖန်တီးသူ</string>
+    <string name="fb_role_member">မိသားစုအဖွဲ့ဝင်</string>
+    <string name="fb_family_meta">အဖွဲ့ဝင် %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">အဖွဲ့ဝင် %1$d / %2$d · ဖန်တီးသူ %3$s</string>
+    <string name="fb_tongue_group_today">ယနေ့</string>
+    <string name="fb_tongue_group_yesterday">မနေ့က</string>
+    <string name="fb_tongue_history_empty">လျှာမှတ်တမ်းများ မဖတ်ရသေးပါ။ မကြာသေးမီက ဓာတ်ပုံရိုက်ခဲ့လျှင် My Health Records အချိန်လိုင်းတွင် ကြည့်ပါ။ ဤစာမျက်နှာကို ပြန်ဖွင့်လျှင် အလိုအလျောက် ပြန်လည်စတင်ပါမည်။</string>
+    <string name="fb_tongue_refresh">ပြန်လည်စတင်</string>
+    <string name="fb_tongue_hint">မှတ်တမ်းတစ်ခုကို နှိပ်ပြီး ခွဲခြမ်းစိတ်ဖြာချက်အပြည့်အစုံကို ကြည့်ပါ။</string>
+    <string name="fb_tongue_color">လျှာအရောင်</string>
+    <string name="fb_tongue_shape">လျှာပုံသဏ္ဌာန်</string>
+    <string name="fb_tongue_coating_color">အပေါ်ယံအရောင်</string>
+    <string name="fb_tongue_coating_texture">အပေါ်ယံအသားအရေညံ့</string>
+    <string name="fb_tongue_analysis">ခွဲခြမ်းစိတ်ဖြာမှု</string>
+    <string name="fb_tongue_hints">စောင့်ရှောက်ရေးအကြံပြုချက်များ</string>
+    <string name="fb_tongue_fields_missing">ဤမှတ်တမ်းသည် အနှစ်ချုပ်သာ သိမ်းထားသည်။</string>
+    <string name="fb_tongue_not_saved">ဤတစ်ကြိမ် မသိမ်းဆည်းပါ</string>
+    <string name="fb_tongue_retry">ခွဲခြမ်းစိတ်ဖြာမှု ထပ်စမ်းပါ</string>
+    <string name="fb_tongue_too_large">ဓာတ်ပုံအလွန်ကြီးပါသည်။ အခြားပုံကို ရွေးပါ (6 MB အောက် အကြံပြုသည်)။</string>
+    <string name="fb_tongue_network_failed">ကွန်ရက်ပြဿနာ။ ဓာတ်ပုံကို သိမ်းထားသည်; နောက်မှ ထပ်စမ်းပါ။</string>
+    <string name="fb_tongue_analysis_failed">ခွဲခြမ်းစိတ်ဖြာမှု မအောင်မြင်ပါ၊ မသိမ်းဆည်းပါ။ ဓာတ်ပုံကို သိမ်းထားသည်; ထပ်စမ်းနိုင်ပါသည်။</string>
+</resources>

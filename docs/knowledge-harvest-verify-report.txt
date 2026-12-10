@@ -1,0 +1,30 @@
+knowledge harvest end-to-end verification (plain summary)
+=========================================================
+time    : 2026-11-21 12:12:00 +08:00
+admin   : admin@qq.com
+elapsed : 113s
+
+PASS admin login - token_len=209
+PASS harvest stats API - HTTP 200 keys=sources,staging,runs,pending_by_source,overdue_pending,conflicts,conflicts_confirmed,today_new,today_auto_applied,last_run_at,last_run_status,last_run_batch,last_run_triggered_by,cursors
+PASS harvest dry-run - HTTP 200 batch=harvest-20261121-041039-96201b fetched=30 new=12 payload_len=1320
+PASS harvest runs list - HTTP 200 contains_batch=True real_batch=harvest-20261121-041125-81140e payload_len=2967
+PASS harvest staging list - HTTP 200 items=20 pending=0
+PASS harvest staging filters - HTTP 200
+SKIP harvest approve item - no pending staging items (dry-run does not stage)
+SKIP harvest reject item - no pending staging items (dry-run does not stage)
+PASS harvest non-admin blocked - HTTP 403 as non-admin
+PASS celery beat harvest schedule - config present in worker/tasks.py (matches=1; beat service starts with next rebuild)
+PASS clinical recall regression - triage emergency recall=1 (>=0.95, no regression)
+PASS frontend /admin/knowledge-harvest - HTTP 200 bytes=11861
+PASS harvest stats P4 fields (overdue/conflicts) - HTTP 200 overdue=True conflicts=True
+PASS new source dry-run (pubmed_recent) - HTTP 200 fetched=3 no_errors=True
+PASS new source dry-run (clinicaltrials_gov) - HTTP 200 fetched=3 no_errors=True
+PASS new source dry-run (medlineplus_whatsnew) - HTTP 200 fetched=3 no_errors=True
+PASS harvest staging overdue filter - HTTP 200
+PASS harvest staging conflict filter - HTTP 200
+PASS harvest rollback applied item - id=170075e4-bf8a-4ac3-a243-f5883cd689a2 http=200 {"id":"170075e4-bf8a-4ac3-a243-f5883cd689a2","status":"rolled_back","target":"drug_labels","vector_rolled_back":0,"error
+PASS harvest rollback non-admin 403 - HTTP 403 as non-admin
+PASS frontend /admin/knowledge-harvest (P4) - HTTP 200 bytes=11861 source_hint=False
+
+total   : 19 passed, 0 failed, 2 skipped, 21 checks
+overall : PASS

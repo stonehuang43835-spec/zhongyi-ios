@@ -1,0 +1,1015 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-10T08:49:35+08:00",
+  "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
+  "issues": [
+    {
+      "id": "SLEEP-001",
+      "title": "0.4 小时午睡被写成“昨夜仅睡 0.4 小时”",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android通知",
+        "后端提醒",
+        "语音",
+        "每日档案",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "通知用 sleep_insight.describe(types) 只看最新一条，把午睡当成昨夜；其他链路曾直接 sum 睡眠记录。",
+      "fix": "统一 sleep_insight.summarize()：只有 night_hours 才叫昨夜；reminder_controller 只有 night_hours<6 才生成睡眠不足文案，nap 只写今日午睡。",
+      "regression": [
+        "tests/sleep_nap_not_night",
+        "source/reminder_uses_night_hours"
+      ],
+      "evidence": "2026-12-05 22:00 用户截图；生产 0.4h nap 被写成昨夜。"
+    },
+    {
+      "id": "SLEEP-002",
+      "title": "睡眠 44 小时（多段记录直接相加）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "语音",
+        "每日档案"
+      ],
+      "root_cause": "voice_controller 与 records_service 用 sum() 汇总所有 sleep 段，未区分整夜/午睡，也没有 24h 上限。",
+      "fix": "改用 sleep_insight.summarize() 取单段整夜；backend device_service 单段硬校验 0.05–24h；分钟单位换算。",
+      "regression": [
+        "tests/sleep_no_sum",
+        "source/voice_uses_summarize"
+      ],
+      "evidence": "生产实测由 44 小时修正为昨晚整夜 7小时6分钟。"
+    },
+    {
+      "id": "CHAT-001",
+      "title": "对话出现 [[p=400]] TTS 停顿标记",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web/后端"
+      ],
+      "root_cause": "语音提示词的停顿标记进入文字通道展示/落库。",
+      "fix": "后端 _display_text/record_turn、Android DisplayText、Harmony cleanChatText、iOS displayText 统一剥离；历史 messages 清理 8 条。",
+      "regression": [
+        "source/marker_filters_all_clients",
+        "source/conversation_log_strips_marker"
+      ],
+      "evidence": "文字问询实测 marker_present=false。"
+    },
+    {
+      "id": "CHAT-002",
+      "title": "健康/知识库问询有回答但未进入对话框历史",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web"
+      ],
+      "root_cause": "_DIALOG_EXCLUDED_QUERY_TYPES 排除了 health_daily/health_med/health_archive/data_local/local_data/voice_query。",
+      "fix": "只排除天气/日期/操作提醒/记录确认/澄清；健康与知识类全部 record_turn。",
+      "regression": [
+        "source/dialog_exclusions",
+        "source/chat_archive_records"
+      ],
+      "evidence": "实测 conversation_id 7ebc4f59… 用户/助手两条消息可查。"
+    },
+    {
+      "id": "CHAT-003",
+      "title": "每日健康档案漏掉最新问询/没有回答摘要",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "每日档案",
+        "Android",
+        "Web"
+      ],
+      "root_cause": "消息查询 limit 400 且只取用户问题、topics 取前 6 条，旧会话挤掉最新问询。",
+      "fix": "limit 2000；问题+回答摘要；保留当天最后 6 轮。",
+      "regression": [
+        "source/archive_limit_2000",
+        "source/archive_last_six"
+      ],
+      "evidence": "重建 2026-12-05 档案，康养问询 5 轮含最新问答。"
+    },
+    {
+      "id": "CHAT-004",
+      "title": "症状分析不专业、把今天活动写成明天",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web"
+      ],
+      "root_cause": "文字提示词缺少硬性的当前时间、2 条个人数据、时段约束。",
+      "fix": "文字提示词强制结构、引用 2 条今日数据、当前北京时间；今天已发生时间不得写成明天。",
+      "regression": [
+        "source/text_prompt_time_guard"
+      ],
+      "evidence": "待下一轮真实问询复测；门禁只校验提示词约束存在。"
+    },
+    {
+      "id": "DATA-001",
+      "title": "早餐已记录但语音查询说没有",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "语音",
+        "设备"
+      ],
+      "root_cause": "只读 daily_reports.meals，未读逐条 CareRecord；meal_period 为空。",
+      "fix": "补读当天 diet/meal 记录，按时间/文本推断餐次。",
+      "regression": [
+        "source/meal_care_record_fallback"
+      ],
+      "evidence": "实测返回早餐两个馒头、一个鸡蛋、一碗粥。"
+    },
+    {
+      "id": "DATA-002",
+      "title": "原始异常血压 70/43 被语音当有效值",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "语音",
+        "后端入库",
+        "每日档案"
+      ],
+      "root_cause": "血压业务范围过宽，且不了解客户端个人校准。",
+      "fix": "后端拒绝收缩压<80/舒张压<50/高<=低；语音扫描最近有效血压；每日档案过滤异常值。",
+      "regression": [
+        "source/bp_business_guard"
+      ],
+      "evidence": "实测语音返回最近一次有效血压 117/85；首页校准值 152/103 仍属本地校准口径。"
+    },
+    {
+      "id": "DATA-003",
+      "title": "首页步数 1684 与详情 1891 不一致",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "首页全部指标 limit=300，详情 500，步数被其他指标挤出。",
+      "fix": "首页 limit=500；详情增加 metric_type 过滤。",
+      "regression": [
+        "source/home_limit_500",
+        "source/detail_metric_type"
+      ],
+      "evidence": "真机首页/详情均为 1,891。"
+    },
+    {
+      "id": "WAKE-001",
+      "title": "黄磊账号小安无法唤醒",
+      "severity": "P0",
+      "status": "monitoring",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "真机 wake_keepalive enabled=false/user_stopped=true；服务未运行。",
+      "fix": "通过定义唤醒词→重新锁定唤醒恢复 enabled=true/user_stopped=false；待真人复测。",
+      "regression": [
+        "source/wake_keepalive_policy"
+      ],
+      "evidence": "真机服务已存在；USB 断开后未做声学复测。"
+    },
+    {
+      "id": "CHAT-005",
+      "title": "ESP 已落库但 APP 问询页仍不显示/不续聊",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "ESP32问询显示"
+      ],
+      "root_cause": "ChatFragment 只要本地 conversation_id 非空就只加载旧会话；ESP 写入最新会话后 APP 不切换。",
+      "fix": "Android 1.5.454 进入问询页先拉 /conversations/me，按 updated_at 选最新且有消息的会话；onResume 也节流刷新。",
+      "regression": [
+        "source/chat_latest_conversation"
+      ],
+      "evidence": "生产接口第一条为 b2c7d837…；旧本地 ID 为 710bab5f…。真机自动刷新仍待复验。"
+    },
+    {
+      "id": "CHAT-006",
+      "title": "舌象纯数据查询进入问询对话框",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "ESP32",
+        "Android问询",
+        "每日档案"
+      ],
+      "root_cause": "local_tongue 被当作健康知识写入；纯数据查询也进入对话。",
+      "fix": "保存白名单排除 local_tongue/天气/时间/数据/提醒；已有舌象 Q/A 软删除。",
+      "regression": [
+        "source/dialog_excludes_local_tongue"
+      ],
+      "evidence": "2026-12-05 22:43 舌象问答已软删除 2 条。"
+    },
+    {
+      "id": "CHAT-007",
+      "title": "TTS 回音被当成用户提问并自问自答",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP32",
+        "问询落库",
+        "每日档案"
+      ],
+      "root_cause": "设备外放被麦克风拾取，官方 ASR 把助手整句当用户问题。",
+      "fix": "xiaozhi_mcp 每个账号保留最近 6 条助手答复，归一化后包含/相似度≥0.82 直接丢弃。",
+      "regression": [
+        "source/assistant_echo_guard"
+      ],
+      "evidence": "22:08 记录中 user 内容等于上轮助手问题；过滤已部署。"
+    },
+    {
+      "id": "ESP-001",
+      "title": "脚踝肿大/受伤问题 0ms 返回、不查知识库也不落库",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP32",
+        "公共知识库",
+        "问询落库"
+      ],
+      "root_cause": "_looks_like_health_question 关键词缺脚踝/肿/受伤/关节/皮肤/痒等，问题被直接判为范围外。",
+      "fix": "补齐关键词；健康问题进入公共 KB→个人档案→大模型→落库。",
+      "regression": [
+        "source/health_keyword_coverage"
+      ],
+      "evidence": "日志 tools/call q=脚踝… ms=0，无 preanswer；修复后已部署。"
+    },
+    {
+      "id": "ESP-002",
+      "title": "健康分析先个人知识库/大模型，未先公共知识库",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "ESP32",
+        "公共知识库",
+        "回答质量"
+      ],
+      "root_cause": "症状问句曾跳过 preanswer/KB；公共 KB 检索在 LLM 分支才追加。",
+      "fix": "健康问题先检索公共 KB，再 preanswer 个人档案；提示词要求先公共原则再个人记录。",
+      "regression": [
+        "source/public_kb_before_personal"
+      ],
+      "evidence": "23:03 后端已部署，待真实脚踝/皮肤问询复测。"
+    },
+    {
+      "id": "REM-001",
+      "title": "ESP 语音创建“明天8点叫我起床”提醒后 APP 今日提醒找不到",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP32",
+        "Android提醒"
+      ],
+      "root_cause": "xiaozhi_mcp 没有 create_reminder 分支；提醒只存在 /voice/command，设备 MCP 返回范围外，HealthTask 未创建。",
+      "fix": "MCP 增加提醒识别与 create_reminder_event 落库；补建 2026-12-06 08:00 起床提醒；APP 任务列表按 /records/members/{id}/tasks 读取。",
+      "regression": [
+        "source/xiaozhi_reminder_create"
+      ],
+      "evidence": "HealthTask id=d0be51ee-1f60-429d-982a-47ba65851d80 due=2026-12-06T08:00:00 source=voice_reminder；APP tasks API 返回 pending。"
+    },
+    {
+      "id": "DATA-004",
+      "title": "ESP 问“11月29日我吃了什么”回复没有数据",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "语音",
+        "ESP32",
+        "历史饮食查询"
+      ],
+      "root_cause": "_query_meal_record 只识别今天/昨天/前天，显式“11月29日”未解析，target_date 被当成今天。",
+      "fix": "增加 年月日/月日号/斜杠日期解析；按解析目标日读 daily_reports 与 CareRecord；今天/昨天/前天保持相对日期。",
+      "regression": [
+        "source/meal_explicit_date"
+      ],
+      "evidence": "容器实测 11月29日/11月29号/我11月29日 均返回 11月29日早餐绿豆粥、晚餐臊子面凉面。"
+    },
+    {
+      "id": "REM-002",
+      "title": "所有提醒到点只通知不语音播报",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android提醒",
+        "ESP语音提醒",
+        "全局"
+      ],
+      "root_cause": "ReminderAlarmReceiver 只发通知，没有统一 TTS 播报；自定义提醒和任务提醒来源不同。",
+      "fix": "新增 ReminderVoiceService；到点统一生成“XXX主人，到点了，该…了。”，系统中文 TTS 连续播 2 次；所有来源共用 ReminderAlarmReceiver。",
+      "regression": [
+        "source/reminder_voice_service"
+      ],
+      "evidence": "Android 1.5.455 构建成功；真机 USB 当前未连接，运行时未验证，需安装后实测。"
+    },
+    {
+      "id": "LOC-001",
+      "title": "老人外出定位已开启但没有任何移动记录",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "老人外出定位",
+        "后端定位接口"
+      ],
+      "root_cause": "设置存在服务端与创建者手机，采样服务只在设置页保存那一刻、且仅当所选成员==当前登录成员时才在本机启动；老人自己的手机即使被创建者设为开启也永不开始上报。另外 setInexactRepeating 在 Doze 下会被长时间推迟。",
+      "fix": "新增 ElderLocationSync：登录/回前台按服务端 setting 自愈，enabled 且成员一致才启动采样；ElderLocationService.schedule 改 setAndAllowWhileIdle 一次性闹钟逐次续排。",
+      "regression": [
+        "tests/location_tracking_source",
+        "source/elder_location_sync"
+      ],
+      "evidence": "真机验证(2026-12-06 07:42, 1.5.456/489)：清本机 enabled 后重启 -> ElderLocationSync 'server setting enabled -> start sampling for 黄磊' -> 'location reported'；prefs 写回 enabled=true；闹钟一次性 repeatInterval=0。"
+    },
+    {
+      "id": "LOC-002",
+      "title": "外出移动记录没有进每日记录明细",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "每日档案",
+        "Android每日明细",
+        "Web时间线"
+      ],
+      "root_cause": "定位记录只写 member_location_records；build_daily_archive 的 sections 只有吃/动/睡/病情/检查/档案/穿戴/问询，没有 location 段，Android 明细页也没有对应栏目。",
+      "fix": "新增 service/location_insight.py；build_daily_archive 增加 location 段与【外出定位】摘要；Android HealthArchiveActivity 明细增加「外出定位」。",
+      "regression": [
+        "tests/location_daily_archive",
+        "source/daily_archive_location_section"
+      ],
+      "evidence": "真机截图 _scratch/real_device/location_daily_detail_20261206.png：2026-12-05 明细出现「外出定位 · 18:21 距家约 24 米（移动中）」；生产 sections.location 已含该行。"
+    },
+    {
+      "id": "LOC-003",
+      "title": "老人离家后家庭成员收不到通知",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android通知",
+        "家庭预警"
+      ],
+      "root_cause": "后端只在 is_moving 时逐条写“正在移动”提醒、没有离家/回家状态迁移；客户端 FamilyAlertNotifier 首轮 poll 把当前全部预警记为已读不通知，会吞掉刚发生的离家提醒。",
+      "fix": "location_insight.location_alert 只在家内→家外（离家，high）/家外→家内（回家，info）产生通知；FamilyAlertNotifier 首轮基线只吞 30 分钟前的旧预警，最近 30 分钟仍通知。",
+      "regression": [
+        "tests/location_alert_transition",
+        "source/family_alert_first_batch_recent"
+      ],
+      "evidence": "生产 family_alerts 已出现「老人已离家 · 距家约 1193 米」high；新增离家范围记录未重复写提醒(仍 2 条)；家庭另一成员手机的通知端到端仍未复验。"
+    },
+    {
+      "id": "LOC-004",
+      "title": "外出定位一天只有一条记录：recorded_at 抹掉时区导致节流失效",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "老人外出定位",
+        "每日明细",
+        "后端定位接口"
+      ],
+      "root_cause": "客户端上报带 +08:00 的本地时间，controller 用 replace(tzinfo=None) 直接抹掉时区当作 UTC 存库，recorded_at 比 created_at 快 8 小时；节流条件 (datetime.now() - last.recorded_at) 变成负数，之后每次上报都判“未到记录间隔”，10 分钟间隔形同虚设。",
+      "fix": "_parse_recorded_at() 把带时区时间转 UTC 裸时间再存；location_insight.utc_day_bounds() 按本地日换算查询窗口；展示时 _hhmm 把 UTC 换回 Asia/Shanghai；修正 1 条历史错位记录。",
+      "regression": [
+        "tests/location_timezone",
+        "source/location_recorded_at_utc"
+      ],
+      "evidence": "真机上报入库 recorded_at=2026-12-05 23:42:48.686 / created_at=23:42:51.934(差 3s=网络耗时)，不再差 8h；2 条历史记录已修正；单测 20/20、GATE 28 checks。"
+    },
+    {
+      "id": "REM-003",
+      "title": "问“还有多久到提醒”回答没有提醒记录",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP32",
+        "Android语音",
+        "文字问询",
+        "提醒"
+      ],
+      "root_cause": "xiaozhi_mcp 只有“创建提醒”分支没有“查询提醒”分支；查询句里含“提醒我”还会被 _looks_like_reminder 误判成新建；chat_preanswer 的待办匹配也没有“提醒/闹钟/还有多久”。",
+      "fix": "新增 service/reminder_query.py（查询判定、倒计时、今日列表、已到点），xiaozhi_mcp 先查提醒再建提醒、工具描述补“已设置的提醒/闹钟”，chat_preanswer 接同一条链路。",
+      "regression": [
+        "tests/reminder_query_countdown",
+        "source/mcp_reminder_query_before_create"
+      ],
+      "evidence": "生产已部署(2026-12-06 07:46)：容器内 _answer('现在距离提醒我起床还有多少时间') => '距离今天 08:00的「起床」提醒还有 10 分钟。到点我会通知你。'；07:44/08:05/今日列表三种口径均正确；单测 16/16、GATE 31 checks；真机 dumpsys alarm 已确认 2026-12-06 08:00 REMINDER_FIRE 已排程。"
+    },
+    {
+      "id": "DATA-005",
+      "title": "ESP 官方 agent 未调用 MCP，导致历史饮食仍答查不到",
+      "severity": "P0",
+      "status": "monitoring",
+      "affects": [
+        "ESP32",
+        "MCP",
+        "历史饮食"
+      ],
+      "root_cause": "后端 MCP _answer 已能返回 11月29日数据，但设备官方 agent 对该问句没有发起 tools/call；后端日志无任何 xiaozhi-mcp 调用。",
+      "fix": "已增强 MCP 工具描述，明确任意历史日期饮食/个人数据必须调用 kangyang_qa；需设备重启/重连让官方 agent 重新拉取工具列表。若仍不调用，下一步把设备 OTA/WS 切到自有网关或在官方 agent 提示词强制调用。",
+      "regression": [
+        "source/mcp_tool_description_history_data"
+      ],
+      "evidence": "容器内 _answer('11月29日我吃了什么') 返回 54 字记录；同期生产日志无 tools/call。"
+    },
+    {
+      "id": "REM-004",
+      "title": "早上 8 点自定义提醒没排上（“今天”按 UTC 算）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android提醒",
+        "ESP语音提醒",
+        "每日提醒"
+      ],
+      "root_cause": "reminder_service.list_today_custom 用 datetime.now()（容器 UTC）算“今天”。本地 00:00–08:00 之间 UTC 还是前一天，once 类型的当天提醒被 due_day != start.date() 过滤，客户端只排了固定康养提醒。",
+      "fix": "改用 now_local()（Asia/Shanghai）+ 抽出 reminder_query.matches_local_day 按本地日判断日/周/月频率。",
+      "regression": [
+        "tests/reminder_local_day",
+        "source/reminder_uses_local_now"
+      ],
+      "evidence": "真机 08:00 只响“早餐提醒”（固定项），health_tasks 的 08:00 起床未进 reminder_store；修复后真机 reminder_store 已出现 {kind:custom,title:起床,time:08:00}；单测 21/21。"
+    },
+    {
+      "id": "LOC-005",
+      "title": "外出记录的地址只显示道路名，看起来像“家”的位置",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android外出记录",
+        "每日明细",
+        "后端定位"
+      ],
+      "root_cause": "系统 Geocoder 在真机上只返回道路（feature/premises 均为 null），同一条路上的不同点位全部显示「港口镇港口大道辅路」；用户以为定位一直停在家里。",
+      "fix": "新增后端 location_reverse（OSM Photon）反查 POI：万民汇MO CITY / 红星美凯龙 / 木河迳工业区；上报前优先取后端地点名并入库，旧记录在记录页逐条补全；后端不可用时回退系统 Geocoder。",
+      "regression": [
+        "tests/location_reverse_source",
+        "source/location_poi_before_road"
+      ],
+      "evidence": "真机 1.5.457：08:42 记录 address=「红星美凯龙 · 广东省中山市港口镇港口大道」（DB hex e7baa2e6989f...）；记录页 5 条分别显示万民汇MO CITY/红星美凯龙；截图 location_records_poi_final_20261206.png。"
+    },
+    {
+      "id": "TONGUE-001",
+      "title": "舌象检查的照片没显示出来",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android舌象",
+        "舌象历史",
+        "每日明细"
+      ],
+      "root_cause": "两层原因：①后端舌象记录 image_url 固定写 'local'，history 返回 null；②即便修好后端，nginx 的静态资源正则 `\\.(jpg|png|...)$` 会抢先匹配 `/api/v1/media/...jpg`，转发到前端静态目录导致 404，图片仍不显示。",
+      "fix": "① 照片落盘 /app/uploads/tongue/...，history 返回 /api/v1/media/...，Android 用带登录态的 MediaImageLoader 显示缩略图/大图；② nginx 增加 `location ^~ /api/v1/media/` 显式转发后端（^~ 优先于图片正则）。",
+      "regression": [
+        "tests/media_storage_roundtrip",
+        "source/tongue_history_media_url"
+      ],
+      "evidence": "真机验证：舌象历史出现真实缩略图；媒体 URL 经 nginx 返回 200（49KB），未登录 401。"
+    },
+    {
+      "id": "LOC-006",
+      "title": "外出记录出现 10976438 米的离家距离",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android外出定位",
+        "家庭提醒",
+        "每日明细",
+        "外出记录页"
+      ],
+      "root_cause": "异常 GPS 坐标（模拟器/伪造位置 39.237255,-123.150031，美国加州）被当作黄磊的位置上报；后端无任何合理性校验，按离家距离计算后得到 10976438 米。",
+      "fix": "① 后端写入前拦截：精度>3km、离家>300km、与上一条平均速度>200km/h（teleport）→ 返回 skipped 且不落库；读取接口再过滤 >300km 脏数据；② Android 端跳过 mock 位置/精度>3km/离家>300km/速度>200km/h；③ 清理历史脏记录 2 条。",
+      "regression": [
+        "_scratch/backend_fix/test_location_plausibility.py",
+        "container: california replied skipped too_far_from_home",
+        "source/location_guard"
+      ],
+      "evidence": "容器实测加州坐标返回 {skipped:true,reason:too_far_from_home}，正常点可写入；脏数据已删除；Android 构建通过。"
+    },
+    {
+      "id": "DAILY-001",
+      "title": "每日记录「今日上报」缺少真实上报时间（回归）",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "每日健康记录",
+        "Android 档案明细",
+        "Web 时间线"
+      ],
+      "root_cause": "每日汇总重写后，「今日上报」直接拼接摘要，未带 DailyReport 的 updated_at/created_at；逐条记录把时间截断到分钟。",
+      "fix": "「今日上报」加（上报时间 YYYY-MM-DD HH:MM:SS）；逐条记录补齐秒级时间（record_time 或 created_at 本地转换）；按用户要求把外出定位从每日记录移除（只在外出定位页查询）。",
+      "regression": [
+        "_scratch/backend_fix/test_daily_report_timestamps.py",
+        "test_location_tracking.py"
+      ],
+      "evidence": "重建 2026-12-06 汇总：上报时间 14:28:16、逐条记录 07:20:54 / 12:28:16，无【外出定位】；定位测试 20/20。"
+    },
+    {
+      "id": "FIRST-002",
+      "title": "首检结论过于简单，缺少专业推理与康养方案",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "今日首检",
+        "历史首检"
+      ],
+      "root_cause": "首检摘要只是“睡眠+舌象+血压+固定建议”的模板，未把舌象/模型/慢病/睡眠串成推理链，也没有复测与就医边界。",
+      "fix": "新增 service/tcm_care_advice.py：证型知识表（脾虚湿困/湿热/气阴不足/肝郁脾虚/阳虚/血瘀/平和）+ 推理链；首检输出改为“一、今天的情况 / 二、康养思路 / 三、今天的调养重点 / 四、复测与边界”，含饮食/茶饮/起居/运动/穴位与高血压控盐，保留模型提示与依据声明。",
+      "regression": [
+        "_scratch/backend_fix/test_first_check.py"
+      ],
+      "evidence": "容器实测：脾虚湿困+湿热双证型推理、模型提示白苔0.88/胖大0.70/齿痕0.69、四项调养与复测边界；17/17 测试通过，门禁 PASS。"
+    },
+    {
+      "id": "HOME-REFRESH-001",
+      "title": "穿戴设备已更新（08:48），首页仍显示 00:30 旧快照；指标详情页是最新",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android 首页"
+      ],
+      "root_cause": "HomeFragment.loadHomeMetrics 的 5 分钟 LocalDataDb 快照门禁没有判断 force，设备同步成功的 ACTION_RING_SYNCED / 回到前台传入 force=true 仍被旧快照挡住，直到下一次 5 分钟轮询才更新。",
+      "fix": "门禁改为 !force && dbSnapshot != null && now-lastFetch < FRONTEND_SYNC_MS；force 时直接拉 /wearables/summary?refresh=true 并重绘。",
+      "regression": [
+        "HomeFragment 代码检查：force 绕过 5 分钟快照门禁",
+        "真机：设备页 08:48 同步后回首页，健康数据更新时间/心率/睡眠变为最新"
+      ]
+    },
+    {
+      "id": "BP-UNIFY-001",
+      "title": "血压各页面口径不一致：首页用本机旧快照、设备页/健康状态/档案未走校准",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android 首页",
+        "智能穿戴设备页",
+        "健康状态",
+        "档案中心",
+        "设备与数据",
+        "康养页"
+      ],
+      "root_cause": "首页 injectLocalYuchengMetrics 用本机旧快照覆盖后端 blood_pressure_latest；设备页/健康状态/档案中心/设备页直接显示原始值，未应用 BpCalibrationStore 偏移。",
+      "fix": "首页不再覆盖后端档案最新血压；新增 BpDisplay 统一“档案最新 + 个人校准”；设备页、健康状态、档案中心、设备与数据、康养页全部接入 BpDisplay.calibrated。",
+      "regression": [
+        "真机：设备页“档案最新”血压与首页一致（校准后最终值）",
+        "HomeFragment 不再包含 out.remove(blood_pressure_latest)",
+        "release_gate_known_issues.py 检查 BpDisplay 接入点"
+      ]
+    },
+    {
+      "id": "NAP-001",
+      "title": "上午 11 点问今天中午午睡，回答“还没有记录到午睡”",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android/ESP 语音"
+      ],
+      "root_cause": "午睡查询在 now<11:00 时把窗口整体减一天，11:00 边界也会把昨天午睡当成今天；未判断“还没到中午”。",
+      "fix": "now.hour<12 直接回答“现在才上午（HH:MM），还没到午睡时间，中午以后再看”，不再查昨天。",
+      "regression": [
+        "接口：今天中午我睡了多久 → 上午提示，不说没记录"
+      ]
+    },
+    {
+      "id": "MEAL-002",
+      "title": "早餐查询今天没记录时直说没有；历史记录回退又选中“推荐/记录”等非食物文本",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android 语音"
+      ],
+      "root_cause": "今天餐次缺失无回退；CareRecord 里有“帮我记录/推荐”等非食物内容被当成食物。",
+      "fix": "今天餐次缺失回退最近14天同类餐；过滤含推荐/帮我/记录/之前/什么等元数据的记录；回答改为“今天早餐还没记录；最近一次早餐是…”。",
+      "regression": [
+        "接口：我早上吃什么了 → 回退到含鸡蛋/馒头/粥的真实早餐",
+        "voice gate meal_query PASS"
+      ]
+    },
+    {
+      "id": "CHOICE-001",
+      "title": "ESP 分析睡眠选“详细”说没查到，选“简短”却正常",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP 语音",
+        "手机语音",
+        "对话"
+      ],
+      "root_cause": "xiaozhi_mcp._answer 的选择处理在给 selected 赋值之前就使用了 selected，pending 存在时抛 NameError 被 except 吞掉，详细/简短选择未进入对话框，落到兜底话术。",
+      "fix": "先执行 selected = detect_choice(text)，再判断 pending；详细/简短均走 _answer_dialog_choice → dialog_voice_bridge。",
+      "regression": [
+        "容器实测：分析昨晚睡眠 → choice_prompt → 详细：含 7.5h/血氧/心率/HRV/压力 的 300+ 字回答",
+        "容器实测：同样问题 → 简短：111 字汇总，含 7.5h，不再说没查到"
+      ]
+    },
+    {
+      "id": "CHOICE-002",
+      "title": "ESP 说“帮忙分析睡眠”时直接答“7小时30分钟，还不错”，没进入对话框/没问简短详细",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP 语音",
+        "Qwen Live 实时链路"
+      ],
+      "root_cause": "ESP 的 Qwen Live 实时链路在 _rt_on_user_text 里只发 stt，直接由 Qwen 回答，绕过了分析强制对话框与简短/详细选择。",
+      "fix": "_rt_on_user_text 命中分析类或待选择词时，取消 Qwen 输出、关闭实时桥，改走网关 answer() 对话链路（会问简短/详细并走对话框）。",
+      "regression": [
+        "代码路径：is_analysis_question → cancel_realtime_output → answer()",
+        "MCP 链路：分析→choice_prompt→详细/简短均含睡眠数据"
+      ]
+    },
+    {
+      "id": "PARITY-001",
+      "title": "三端穿戴指标详情/会话口径不一致（iOS summary 字段/时间、Harmony 睡眠 start_at/单位）",
+      "severity": "P0",
+      "status": "in_progress",
+      "affects": [
+        "Android",
+        "iOS",
+        "HarmonyOS"
+      ],
+      "root_cause": "iOS 读 value/value_text/measured_at，后端 summary 是 latest_text/latest/latest_at、metrics 是 start_at 且倒序；Harmony sleep start_at 固定当天 00:00、sleepMinutesOf 把 <=24 当小时；iOS/Harmony conversation_id 只存内存。",
+      "fix": "iOS 统一 WearableFields、start_at 升序、metric_type、血压分级、睡眠整夜优先、会话持久化/删除；Harmony sleepStartIso(睡眠日期+wakeTime)、统一分钟、三天多段睡眠、首页整夜/午睡分区、会话持久化；Android 基线保持不变。",
+      "regression": [
+        "harmony assembleHap 成功",
+        "ios xcodebuild 待 macOS",
+        "待真机验证"
+      ],
+      "evidence": "docs/three-client-parity-2026-12-08.md"
+    },
+    {
+      "id": "NOTIFY-001",
+      "title": "通知点击后未打开对应内容界面（回首页/空页）",
+      "severity": "P0",
+      "status": "in_progress",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "Android FamilyAlertNotifier 非首检预警/提醒/唤醒恢复等只打开 MainActivity 无目标；Harmony 家庭预警一律 familyAlerts；iOS AlertsView 卡片不可点。",
+      "fix": "新增 NotificationText 统一清洗；tips 按 JSONObject 解析并映射 metric:blood_pressure 等目标；久坐通知改 DailyGuidanceActivity；Harmony Notify 清洗+按 kind 路由 healthStatus/dailyCare；Android 内容通知统一 setContentIntent；iOS 新增 AppDelegate/UNUserNotificationCenterDelegate，WakeWord 通知 userInfo 深链 realtimeVoice。",
+      "regression": [
+        "Android APK 285B906C…D4D6 真机通知正文「今日康养提醒 / · 07:30 晨起血压与用药提醒；· 08:00 早餐提醒」无 JSON",
+        "真机 dumpsys activity intents：requestCode=7311 → MetricDetailActivity (has extras)",
+        "未做手指点击截图",
+        "当前 APK 已升级 CA8125FB…7531（含断连重试修复）",
+        "iOS 未编译"
+      ],
+      "evidence": "docs/notification-routing-2026-12-09.md"
+    },
+    {
+      "id": "UX-001",
+      "title": "首页/档案/我的信息架构混乱，SOS 与报告入口深或断链",
+      "severity": "P0",
+      "status": "resolved",
+      "affects": [
+        "Android",
+        "iOS",
+        "HarmonyOS"
+      ],
+      "root_cause": "三页按功能平铺而非任务分组；我的 23–32 项且多组重复；SOS 在 Harmony/Android 首页不可见或错绑；iOS 报告详情不可达、SOS 误触群发；档案多处假分段/空态无下一步。",
+      "fix": "三端 IA 审计 + 蓝图收口：iOS/Harmony 我的 5 组、Android 我的 4 张独立卡 + 账号主卡；三端首页 SOS/家人设备入口、iOS 睡眠摘要、Harmony 4 宫格；档案命名/点击/空错态；iOS 报告详情/上传、SOS 确认+120；Harmony 死 chip 修复；三端我的搜索。",
+      "regression": [
+        "Android assembleDebug 成功 APK 29D83700…28EE",
+        "Harmony assembleHap 成功 HAP 5D503FD0…E94E",
+        "ISSUE_REGISTRY_GATE PASS 138 checks",
+        "iOS 未编译（无 Xcode）；真机未验证（adb/hdc 空）"
+      ],
+      "evidence": "docs/mobile-ia-blueprint-2026-12-09.md; docs/profile-ia-2026-12-09.md"
+    },
+    {
+      "id": "CHAT-008",
+      "title": "简短/详细选择后流式请求失败，重试丢失上一轮上下文",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "iOS",
+        "HarmonyOS",
+        "Backend"
+      ],
+      "root_cause": "text-stream/companion 用 take_pending 立即消费问题；生成或网络失败后客户端重试只带“详细”，pending 已空，后端再次追问或答非所问；截图 2026-12-09 06:33 显示最终落连接失败兜底。",
+      "fix": "dialog_choice 新增 peek_pending/clear_pending；text-stream 与 companion 改为先 peek，成功产出后再 clear；失败保留上一轮问题供“详细/简短”重试；pending 过期时明确提示重新描述，不再重复追问。",
+      "regression": [
+        "生产部署 07:09 + provider 修复 07:17",
+        "text-stream 详细请求 query_type=voice_direct，reply 358 字，保留原问题“持续快10年…”",
+        "pending peek/take 单测通过",
+        "ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": "screenshot 2026-12-09 06:34; hardware/android ChatFragment.java:766-870; backend voice_controller.py:3010-3330; dialog_choice.py"
+    },
+    {
+      "id": "CHAT-009",
+      "title": "智能分析失败时本地兜底堆砌指标，答非所问且含异常步数",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "iOS",
+        "HarmonyOS",
+        "Backend"
+      ],
+      "root_cause": "_local_health_reply 无条件拼接 records/score/risk/advice；详细问答失败时把“报告看不懂/症状”回答成指标清单，且 steps=15 这类异常值未过滤，用户看到“昨日步数15步”。",
+      "fix": "症状/现象类 query 不再走指标模板，改为明确“分析服务未接上”+安全分诊追问+就医边界；过滤 steps<100、sleep<=0/>24 等异常值；模型 key/base 半配置时回退服务端 env；Android 重试延迟 1.2s。",
+      "regression": [
+        "生产容器内 _local_health_reply 实测：症状 query 返回安全分诊，不再拼指标",
+        "生产 text-stream 已恢复模型直答（voice_direct），无 local_fallback",
+        "steps<100 过滤已部署",
+        "ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": "screenshot 2026-12-09 06:39; voice_controller.py _local_health_reply; voice_i18n.py:36 records/risk_prefix"
+    },
+    {
+      "id": "AI-001",
+      "title": "分析/康养问询未全局强制知识库+个人档案/化验",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "iOS",
+        "HarmonyOS",
+        "Web",
+        "ESP",
+        "Backend"
+      ],
+      "root_cause": "preanswer 对 local_kb/local_private_kb 直接短答；多个入口只按“分析”两字判定；_live_daily_context 缺个人知识库和结构化化验异常项；兜底用指标堆砌。",
+      "fix": "新增 analysis_scope 全局判定；preanswer 对分析问询返回空走模型；_live_daily_context 增加公共/个人知识库、体检摘要、结构化异常项、档案/日常/舌象/穿戴；MASTER_ANSWER_SUFFIX 强制依据+建议+边界；各入口复用判定。",
+      "regression": [
+        "analysis_scope 单测 15/15",
+        "App text-stream 详细 643 字，引用个人 HBV-DNA/RF/CRP/总胆固醇",
+        "Web 非流式/流式 voice_direct 引用个人化验",
+        "ESP 详细 676 字，跨报告引用 HBV-DNA/核心抗体/LDL/CYFRA",
+        "Qwen live context 1215 字含异常项，注入上限 6000",
+        "ISSUE_REGISTRY_GATE PASS",
+        "Qwen 真机/iOS 未验证"
+      ],
+      "evidence": "docs/ai-global-analysis-rule-2026-12-09.md"
+    },
+    {
+      "id": "SLEEP-003",
+      "title": "华为手表与 IZ18 深睡/浅睡/REM 分期差异，HC 分期未导入",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "IZ18/华为算法不同；旧 APK 仅精准睡眠解析 REM；HealthConnectActivity 只导入总睡眠、丢弃 SleepSessionRecord.stages。",
+      "fix": "新增 SleepStageStore；HealthConnectActivity 汇总 stages；MetricDetailActivity 优先 HC 分期并标注来源；YuchengRingActivity 补 REM；增加跨设备差异说明。",
+      "regression": [
+        "assembleDebug 成功 APK BE92AF62…43E6",
+        "未真机验证华为是否写入 HC stages",
+        "旧 APK 需升级"
+      ],
+      "evidence": "docs/sleep-stage-huawei-2026-12-09.md"
+    },
+    {
+      "id": "WEAR-001",
+      "title": "穿戴设备断连后自动同步被数据新鲜度跳过，需手动进设备页才连接",
+      "severity": "P0",
+      "status": "in_progress",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "Android RingAutoSync 先判断 5 分钟数据新鲜再判断连接，BLE 断连时直接跳过；K6/YC 同样；Harmony 只有回前台一次、hasBinding 依赖当前连接、断连不重连；iOS 仅设备页手动连接。",
+      "fix": "Android 仅 connected&&fresh 时跳过；断连每 5 分钟主动重连，且退避到期后不再被 5 分钟最小间隔二次挡住；K6/YC 分支同步修正；Harmony 5 分钟周期+MAC 重连；iOS 前台 5 分钟重连（未上传/未后台）。",
+      "regression": [
+        "Android assembleDebug 成功 APK CA8125FB…7531",
+        "Harmony assembleHap 成功 HAP 1D45EF78…AFEA",
+        "真机 R5CY92FPJMR 正常自动同步 6 项",
+        "真机蓝牙关闭/恢复：10:11 读失败退避，10:14 新 APK 重连读取成功",
+        "未证明从断连起严格 5 分钟内恢复",
+        "iOS 未编译"
+      ],
+      "evidence": "docs/wearable-connection-repair-2026-12-09.md"
+    },
+    {
+      "id": "ESP-003",
+      "title": "ESP 唤醒后有唤醒提示但无声音，随后自动回到待命（近 10 次）",
+      "severity": "P0",
+      "status": "monitoring",
+      "affects": [
+        "ESP",
+        "语音",
+        "TTS",
+        "小智网关"
+      ],
+      "root_cause": "唤醒链路已经识别并进入会话，但 TTS 首包/播放链路失败或 tts start 后没有音频帧；本轮 COM4 日志反复出现 `esp-tls-mbedtls: read error :-0x004C` / `SSL receive failed: -76`，随后 `STATE: idle` 并重新初始化唤醒词，怀疑空闲 WSS 连接被中间层断开、设备重连期间唤醒导致无音频；尚未拿到同一时刻的 wake→tts 帧，根因未定，保持 monitoring。",
+      "fix": "待实施：网关/设备增加 WSS 应用层保活（20–30s）并记录 tts_request/tts_first_byte/tts_done/tts_error；TTS 首包超时或异常时下发短兜底句并保持 listen，不得直接 idle；设备收到 tts stop 后保持 listening；发布前跑 esp_voice_preflight 再真人测试。",
+      "regression": [
+        "esp_wake_tts_first_byte",
+        "esp_wake_tts_failure_fallback",
+        "esp_wake_no_silent_standby"
+      ],
+      "evidence": "用户 2026-12-09 报告唤醒无声且常回待命；预检 PREFLIGHT_SERVICE_PASS（TTS 200/5472）。追加修复：删除开机自动 listening（ESP-007）；`esp_wake_noauto.log` + 后端 `realtime wake` / `realtime first audio 781ms` 证明会话与首包已通，但设备扬声器实际听感仍需人工确认。"
+    },
+    {
+      "id": "I18N-001",
+      "title": "Android 387/389 条硬编码中文与 iOS 搜索条目未翻译",
+      "severity": "P2",
+      "status": "in_progress",
+      "affects": [
+        "Android",
+        "iOS"
+      ],
+      "root_cause": "Android Java/Kotlin 新增文案未补 ui_consent_i18n.json 9 语言；iOS ProfileSearchView 的 28 个入口标题/副标题和 5 个分类写死中文。",
+      "fix": "Android 389 条×9 语言补齐；32 条布局 XML 全部资源化并补 11 个 values 目录；iOS 新增 ProfileSearchL10n（28 条目标题/副标题+5 分类×10 语言）并接入 ProfileSearchView，最近使用改存 id。",
+      "regression": [
+        "Android i18n_coverage: UI CJK 1534, missing 0, layout 0",
+        "Android assembleDebug 成功 APK 285B906C…D4D6，emulator-5554 install Success",
+        "英文登录页截图验证：`_scratch/android_i18n_login3.png`（无权限弹窗，登录/语言入口全英文）",
+        "未逐页英文 UI 验收",
+        "iOS 38KB ProfileSearchL10n.swift 已生成；tree-sitter Swift 语法解析 7 文件 0 ERROR；Windows 无 Xcode，未编译"
+      ],
+      "evidence": "docs/i18n-progress.md"
+    },
+    {
+      "id": "ESP-004",
+      "title": "ESP 重启后不自动联网，必须进设置-网络点一下才连上",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "网络",
+        "开机启动"
+      ],
+      "root_cause": "代码审查发现 Metalio 板构造 DualNetworkBoard 时默认网络类型为 1（4G/NT26）；WiFi 未配置/未被选为当前网络时，开机 StartNetwork 走 4G 分支，不会自动扫描已保存 WiFi；进设置-网络页会触发扫描/连接，所以看起来“点一下才连”。需用串口启动日志确认实际 network/type 与 Got IP。",
+      "fix": "Metalio 板 DualNetworkBoard 默认网络类型改为 0（WiFi）；已重建并只写 app 分区 0x200000（esptool，32MB，hash verified）。冷启动串口出现 Found AP + Got IP，未触屏即自动联网。",
+      "regression": [
+        "esp_boot_wifi_auto_connect",
+        "esp_boot_network_type_wifi"
+      ],
+      "evidence": "用户 2026-12-09 报告每次重启须进设置-网络点一下；修复后 `_scratch/care_segments/esp_boot_fix.log` 显示 `Found AP: MGI-IT`、`WifiStation: Got IP: 192.168.137.132`，未触屏；`CareRing: screen created/load`。"
+    },
+    {
+      "id": "ESP-005",
+      "title": "ESP 重启后唤醒进入出厂聊天页（非全屏、待唤醒），不是康主界面",
+      "severity": "P0",
+      "status": "monitoring",
+      "affects": [
+        "ESP",
+        "UI",
+        "唤醒"
+      ],
+      "root_cause": "代码审查发现 LVAdapterDisplay::SetupUI 在 BootScreen 后 2 秒加载出厂 HomeScreen；Application 随后又加载 CareRingScreen，两者存在竞态；若 HomeScreen 后加载，唤醒就进入出厂 ChatScreen（非全屏待唤醒样式）。",
+      "fix": "移除 LVAdapterDisplay::SetupUI 里 2 秒后加载出厂 HomeScreen 的定时器；开机只保留 BootScreen，随后由 Application 加载 CareRingScreen。已重建并写 app 分区；启动日志已看到 CareRing 创建/加载，未见出厂 HomeScreen。",
+      "regression": [
+        "esp_boot_no_factory_home",
+        "esp_wake_stays_care_ring"
+      ],
+      "evidence": "用户 2026-12-09 报告重启后唤醒进入出厂聊天页；修复后 `esp_boot_fix.log` 显示 `CareRing: screen created mode=C` / `CareRing: load`，无 HomeScreen 建屏；`esp_wake_fix.log` 唤醒后进入 `STATE: listening`/`speaking`，仍未看到 ChatScreen 建屏日志；最终屏幕需用户目视确认。"
+    },
+    {
+      "id": "ESP-006",
+      "title": "移除出厂 HomeScreen 后，主页 WiFi/电量图标和设置-网络入口消失",
+      "severity": "P0",
+      "status": "monitoring",
+      "affects": [
+        "ESP",
+        "UI",
+        "网络配置"
+      ],
+      "root_cause": "ESP-005 修复删除了出厂 HomeScreen，但 WiFi/电量状态栏和网络配置入口原本只存在于 HomeScreen；CareRing 自定义主页没有补回，导致用户看不到状态图标，也进不了网络配置。",
+      "fix": "CareRing 头部补回 Font Awesome WiFi/电量图标；WiFi 图标可点进入 NetworkScreen；SettingsScreen 新增「网络配置」Tab（打开 NetworkScreen）；NetworkScreen 返回改为 CareRing。",
+      "regression": [
+        "esp_status_icons_visible",
+        "esp_network_entry_visible",
+        "esp_network_back_to_care_ring"
+      ],
+      "evidence": "用户 2026-12-09 报告：删 HomeScreen 后主页 WiFi/电量图标和设置-网络都不见了；已补代码并烧 app 分区，`esp_ui_restore.log` 显示自动联网 + CareRing 加载，图标/入口需用户目视确认。"
+    },
+    {
+      "id": "ESP-007",
+      "title": "ESP 很难唤醒；唤醒后无响应、回聆听且没声音",
+      "severity": "P0",
+      "status": "monitoring",
+      "affects": [
+        "ESP",
+        "唤醒",
+        "语音",
+        "TTS"
+      ],
+      "root_cause": "Application 启动末尾 Schedule(OnVoiceActivityDetected()) 自动开了一个 listening 会话；设备一开机就关掉本地 WakeNet，服务端 gate ASR 又未收到明确的“小安”，表现为难唤醒、唤醒后只回聆听、没有 TTS/声音。",
+      "fix": "设备本地 WakeNet 命中后发送 listen/detect；网关旧逻辑只 cancel，不设 awake，导致设备已唤醒但服务端继续只聆听、无 TTS。网关新增：detect 文本含小安/钛灵时设置 awake_until=60s，并立即 speak_short('我在')；设备侧保留康环点击 StartListening 兜底，并禁止开机/空闲自动进入 listening。",
+      "regression": [
+        "esp_boot_no_auto_listening",
+        "esp_wake_via_gate_asr",
+        "esp_wake_first_audio"
+      ],
+      "evidence": "用户 2026-12-09 报告两次唤醒后无回应、自动聆听。网关代码定位到 `state == detect` 未打开 awake；已部署 xiaozhi_gateway.py（hash fd1812…，backup 094640）。容器内 `_is_wake_event` 对 你好小安/Hi 钛灵/小安 返回 True，对普通问题返回 False；后端 plans/knowledge 200。最终需用户重启后说“你好小安”听到“我在”才算通过。"
+    },
+    {
+      "id": "CHAT-010",
+      "title": "同一会话重复询问简短/详细且丢失上文",
+      "severity": "P0",
+      "status": "in_progress",
+      "affects": [
+        "Android",
+        "Web",
+        "ESP"
+      ],
+      "root_cause": "回复模式未按 conversation_id 持久化；_direct_voice_* 未读取同会话 recent dialog，只注入今日上下文。",
+      "fix": "dialog_choice 增加按会话 get/set_reply_mode（Redis 24h）；conversation_log_service.recent_dialog_context 注入最近6条；text-stream/chat_controller/ESP 传入 conversation_id 并复用已存模式。",
+      "regression": [
+        "生产 QA 同一会话：首问 choice_prompt → 详细 voice_direct 641 字 → 追问不再询问 773 字并承接上文",
+        "生产 Web 同会话：527→597 字，不再落 tcm-chat",
+        "ESP 单 loop：453→520 字，stored mode=detailed",
+        "黄磊会话 6a8c 的 Redis mode 曾未写入；已直接 SET 并用 redis_manager 验证 MODE detailed",
+        "用户 11:24 复测仍询问，待按新日志 cid 复核"
+      ],
+      "evidence": "docs/chat-choice-context-2026-12-09.md"
+    },
+    {
+      "id": "PROFILE-001",
+      "title": "点击「我的」闪退：ScrollView 只能有一个直接子 View",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "ProfileFragment.regroupHealthRows 把新的 MaterialCardView 加到了 NestedScrollView（页面根节点）而不是内部 LinearLayout 内容容器，触发 IllegalStateException: ScrollView can host only one direct child。",
+      "fix": "regroupHealthRows/VoiceDeviceRows/SettingsRows/SafetyRows 改为取 menuCard/otherCard 的父级 LinearLayout 作为 contentRoot，再在 contentRoot 中插入分组卡，禁止直接向 NestedScrollView addView。",
+      "regression": [
+        "真机 R5CY92FPJMR 实际点击底部「我的」(922,2103)：Profile 正常显示黄磊/我的家庭/康养服务",
+        "topResumedActivity=MainActivity，logcat -b crash 无新记录",
+        "APK E8C2A947…E3F1 安装成功",
+        "未补自动化 Profile UI 回归"
+      ],
+      "evidence": "docs/android-profile-crash-2026-12-09.md"
+    },
+    {
+      "id": "LOC-007",
+      "title": "老人离开家没有主动提醒（当天首条记录已在外面时）",
+      "severity": "P0",
+      "status": "in_progress",
+      "affects": [
+        "Android",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "轨迹只在离家100m后采集，当天第一条记录通常已经在半径外；后端 location_alert 只比较上一条距离，上一条也是外面时返回 None；当天无 FamilyAlert，Android 无通知可投递。",
+      "fix": "后端增加当天首次离家兜底+本地日界去重；Android 增加在家 source=home_state 心跳，使后端有“在家→离家”基线；轨迹列表/每日地点过滤 home_state。",
+      "regression": [
+        "生产部署，plans 200",
+        "黄磊 settings 正常",
+        "补发 07:41 通知 id=2097006356 已投递",
+        "用户 22:07 反馈第二次离家仍没有提醒；原因是当天已有提醒+旧 APK 从不上报回家状态",
+        "新 APK 3DA92F68…E015 已构建，USB 掉线未安装",
+        "下一次安装后首次回家→离家待验证"
+      ],
+      "evidence": "docs/location-leave-alert-2026-12-09.md"
+    },
+    {
+      "id": "CHAT-011",
+      "title": "体检/化验报告未按日期排序且 AI 未引用最新西医指标",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "健康报告 API 按 checkup_date DESC 排序，PostgreSQL 把无日期报告排在最前；前端未二次排序；AI live context 只取最近 3 条且只取异常项，旧高风险报告/无日期报告会挤掉最新化验。",
+      "fix": "API/全量档案/列表统一 nulls last + 报告日期新→旧，同日按创建时间；Android RecordsCenter 本地再按日期降序；AI live context 取最近 8 份报告并注入最多 40 项结构化指标（异常优先、含正常血常规/肝肾/血脂/尿/肿瘤标志物），提示词要求引用最新日期和 ≥3 项具体指标。",
+      "regression": [
+        "真实账号 /checkups API：2026-06-29 → 2026-06-28 → 2026-05-04 → 2026-04-27，无日期报告排最后",
+        "Android APK E025… 已安装（本地排序）",
+        "live context 实测包含最新报告和体检/化验明细",
+        "AI 真实回答未走公网请求；用 live context 验证",
+        "未在 Android 截图逐条核对"
+      ],
+      "evidence": "docs/checkup-sort-ai-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-012",
+      "title": "策略矩阵/康养分析请求被“停药/根治”安全话术截短",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "Web",
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "用户明确写“不给处方/不给停药建议/只做康养解释”，但 _voice_safety_reply 只匹配“停药/根治/处方”关键词，直接返回 91 字通用安全话术，没有进入知识库+档案分析。",
+      "fix": "识别策略矩阵/只做康养解释/不给处方等分析提示；急症/自伤仍先判，其他通用安全话术跳过，交给分析直连；提示词补充按矩阵输出病种定位、监测指标、复查频率、安全红旗、今天可做。",
+      "regression": [
+        "生产 QA 同提示词：首轮 choice_prompt；回“详细”后 voice_direct 466 字",
+        "回答包含安全红旗、高血压/血脂/甲减矩阵、2026-11-27/11-20 化验引用，不再是一句停药警告",
+        "真实黄磊账户当前会话 15d09… 已设 detailed 模式",
+        "未在真实账户重新发问"
+      ],
+      "evidence": "docs/checkup-sort-ai-2026-12-10.md"
+    }
+  ]
+}

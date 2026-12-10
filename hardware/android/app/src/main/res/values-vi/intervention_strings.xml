@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-93：首页 AI 今日行动卡 -->
+    <string name="iv_title">Hành động AI hôm nay</string>
+    <string name="iv_subtitle">Được tạo từ dữ liệu sức khỏe và lịch sử tuân thủ của bạn</string>
+    <string name="iv_loading">Đang tải hành động hôm nay…</string>
+    <string name="iv_load_failed">Tải hành động hôm nay thất bại</string>
+    <string name="iv_kept_previous">Đang hiển thị bản ghi gần nhất · cập nhật %1$s</string>
+    <string name="iv_level_call">Cảnh báo mức gọi điện</string>
+    <string name="iv_level_immediate">Nhắc nhở tức thời</string>
+    <string name="iv_level_weekly">Nhắc nhở hằng tuần</string>
+    <string name="iv_trust_behavior">Dựa trên hành vi</string>
+    <string name="iv_trust_trend">Dựa trên xu hướng</string>
+    <string name="iv_trust_external">Tham chiếu bên ngoài</string>
+    <string name="iv_trust_hint">Phân tầng độ tin cậy dữ liệu: bản ghi hành vi đáng tin nhất, xu hướng tiếp theo, dữ liệu bên ngoài chỉ để tham khảo.</string>
+    <string name="iv_why">Vì sao</string>
+    <string name="iv_done">Hoàn thành</string>
+    <string name="iv_skip">Bỏ qua</string>
+    <string name="iv_status_done">Đã hoàn thành</string>
+    <string name="iv_status_skipped">Đã bỏ qua</string>
+    <string name="iv_adherence">Tỷ lệ tuân thủ</string>
+    <string name="iv_adherence_format">Tuân thủ hành vi %1$d%% · Tuân thủ thuốc %2$d%%</string>
+    <string name="iv_streak">Hoàn thành %1$d ngày liên tiếp</string>
+    <string name="iv_streak_zero">Bắt đầu tính streak hôm nay</string>
+    <string name="iv_alerts_title">Cảnh báo</string>
+    <string name="iv_action_failed">Hành động thất bại, vui lòng thử lại sau</string>
+    <string name="iv_action_done">Đã ghi nhận hoàn thành</string>
+    <string name="iv_action_skipped">Đã ghi nhận bỏ qua</string>
+    <string name="iv_empty">Chưa có hành động hôm nay; sẽ tự động cập nhật</string>
+    <string name="iv_disclaimer">Chỉ nhằm hỗ trợ chăm sóc hằng ngày và tuân thủ điều trị, không phải chẩn đoán hay đơn thuốc. Về thuốc và điều trị, hãy theo hướng dẫn của bác sĩ.</string>
+    <string name="iv_updated">Cập nhật %1$s</string>
+    <string name="iv_streak_label">Streak</string>
+</resources>

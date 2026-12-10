@@ -69,9 +69,10 @@
     <string name="ve_wake_stop_action">停止</string>
     <string name="ve_wake_started">已开启，小安正在聆听</string>
     <string name="ve_wake_stopped">已停止唤醒</string>
-    <string name="ve_thinking">我先思考下，请稍等</string>
+    <string name="ve_thinking">请稍等，我正在思考</string>
     <string name="ve_please_wait">请稍等</string>
-    <string name="ve_thinking_master">我先思考下，请稍等</string>
+    <string name="ve_thinking_master">请稍等，我正在思考</string>
+    <string name="ve_thinking_deep">稍等，我还在深入思考。</string>
     <string name="ve_custom_wake_title">定义唤醒词</string>
     <string name="ve_custom_wake_hint">自定义唤醒词和结束语</string>
     <string name="ve_livekit_primary">实时语音 · 推荐</string>

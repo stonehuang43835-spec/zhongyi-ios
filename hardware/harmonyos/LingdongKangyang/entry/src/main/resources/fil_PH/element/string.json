@@ -5559,6 +5559,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "Buong gabi kagabi"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "Umaga ngayon"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "Wala pang kumpletong record ng buong gabing tulog"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "Buong gabing tulog kagabi."
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "Umaga ngayon; wala pang kumpletong record ng buong gabing tulog kagabi, huwag ituring ang umaga bilang tulog sa gabi."
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "Batay sa iyong health profile"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "Delete conversation"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "Hindi na maibabalik pagkatapos tanggalin."
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "Buod ng linggong ito"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "Buod ng buwang ito"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "Kumpara sa nakaraang araw"
+    },
+    {
+      "name": "h2_flat",
+      "value": "Walang pagbabago"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "Account at Benepisyo"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "Health Records at Mga Plano"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "Boses at Device"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "Pamilya at Kaligtasan"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "Settings at Tulong"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "Records Center"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "Wake Word"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "Voice Robot"
+    },
+    {
+      "name": "ia_devices",
+      "value": "Device at Data"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "Lokasyon ng Nakatatanda"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "Safety Boundaries"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "Elder Mode"
+    },
+    {
+      "name": "ia_search",
+      "value": "Maghanap"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "Ilagay ang pangalan ng feature, hal. reports, devices, SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "Profile / Mga Ulat / Device / Settings"
+    },
+    {
+      "name": "ia_recent",
+      "value": "Huling ginamit"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "Walang nahanap. Subukan ang ibang keyword."
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "Family Health Records"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "Aking Chronic Care Plan"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "Follow-up Plan"
     }
   ]
 }

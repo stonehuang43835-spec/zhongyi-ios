@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-22：报告逐项解读「同类案例对比 / 趋势参考 / 如何控制」 -->
+    <string name="fb_cohort_comparison">ការប្រៀបធៀបករណីស្រដៀង</string>
+    <string name="fb_cohort_trend">ទស្សនវិស័យនិន្នាការ</string>
+    <string name="fb_cohort_control">របៀបគ្រប់គ្រង</string>
+    <string name="fb_cohort_summary">ឯកសារយោងករណីស្រដៀង</string>
+    <string name="fb_cohort_disclaimer">ចំណាំឯកសារយោង</string>
+</resources>

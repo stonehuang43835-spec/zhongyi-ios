@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-93：首页 AI 今日行动卡 -->
+    <string name="iv_title">ການກະທຳ AI ມື້ນີ້</string>
+    <string name="iv_subtitle">ສ້າງຈາກຂໍ້ມູນສຸຂະພາບ ແລະ ປະຫວັດການປະຕິບັດຕາມຂອງທ່ານ</string>
+    <string name="iv_loading">ກຳລັງໂຫຼດການກະທຳມື້ນີ້…</string>
+    <string name="iv_load_failed">ໂຫຼດການກະທຳມື້ນີ້ບໍ່ສຳເລັດ</string>
+    <string name="iv_kept_previous">ສະແດງບັນທຶກລ່າສຸດ · ອັບເດດ %1$s</string>
+    <string name="iv_level_call">ການແຈ້ງເຕືອນລະດັບໂທລະສັບ</string>
+    <string name="iv_level_immediate">ການເຕືອນທັນທີ</string>
+    <string name="iv_level_weekly">ການເຕືອນປະຈຳອາທິດ</string>
+    <string name="iv_trust_behavior">ອີງໃສ່ພຶດຕິກຳ</string>
+    <string name="iv_trust_trend">ອີງໃສ່ແນວໂນ້ມ</string>
+    <string name="iv_trust_external">ເອກະສານອ້າງອີງພາຍນອກ</string>
+    <string name="iv_trust_hint">ຊັ້ນຄວາມໜ້າເຊື່ອຂອງຂໍ້ມູນ: ບັນທຶກພຶດຕິກຳໜ້າເຊື່ອທີ່ສຸດ, ແນວໂນ້ມຕໍ່ມາ, ຂໍ້ມູນພາຍນອກໃຊ້ອ້າງອີງເທົ່ານັ້ນ.</string>
+    <string name="iv_why">ເຫດຜົນ</string>
+    <string name="iv_done">ສຳເລັດ</string>
+    <string name="iv_skip">ຂ້າມ</string>
+    <string name="iv_status_done">ສຳເລັດແລ້ວ</string>
+    <string name="iv_status_skipped">ຂ້າມແລ້ວ</string>
+    <string name="iv_adherence">ອັດຕາການປະຕິບັດຕາມ</string>
+    <string name="iv_adherence_format">ປະຕິບັດຕາມພຶດຕິກຳ %1$d%% · ປະຕິບັດຕາມຢາ %2$d%%</string>
+    <string name="iv_streak">ສຳເລັດ %1$d ມື້ຕິດຕໍ່ກັນ</string>
+    <string name="iv_streak_zero">ເລີ່ມນັບ streak ມື້ນີ້</string>
+    <string name="iv_alerts_title">ການແຈ້ງເຕືອນ</string>
+    <string name="iv_action_failed">ການກະທຳບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່</string>
+    <string name="iv_action_done">ບັນທຶກວ່າສຳເລັດແລ້ວ</string>
+    <string name="iv_action_skipped">ບັນທຶກວ່າຂ້າມແລ້ວ</string>
+    <string name="iv_empty">ຍັງບໍ່ມີການກະທຳມື້ນີ້ ຈະອັບເດດອັດຕະໂນມັດ</string>
+    <string name="iv_disclaimer">ສຳລັບສະໜັບສະໜູນການດູແລສຸຂະພາບປະຈຳວັນ ແລະ ການປະຕິບັດຕາມແຜນເທົ່ານັ້ນ ບໍ່ແມ່ນການວິນິດໄສ ຫຼື ໃບສັ່ງຢາ. ກ່ຽວກັບຢາ ແລະ ການປິ່ນປົວ ໃຫ້ປະຕິບັດຕາມແພດ.</string>
+    <string name="iv_updated">ອັບເດດ %1$s</string>
+    <string name="iv_streak_label">Streak</string>
+</resources>

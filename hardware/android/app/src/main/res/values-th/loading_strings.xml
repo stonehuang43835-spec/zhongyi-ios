@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-25：历史优先提示 + 动态百分比加载文案 + 聊天思考 -->
+    <string name="lk_cached_at">แสดงบันทึกล่าสุด · %1$s</string>
+    <string name="lk_refreshing">กำลังรีเฟรช… %1$d%%</string>
+    <string name="lk_loading">กำลังโหลด… %1$d%%</string>
+    <string name="lk_loading_archive">กำลังโหลดแฟ้ม… %1$d%%</string>
+    <string name="lk_loading_records">กำลังโหลดรายงาน… %1$d%%</string>
+    <string name="lk_loading_health">กำลังโหลดสถานะสุขภาพ… %1$d%%</string>
+    <string name="lk_parsing_report">กำลังวิเคราะห์รายงาน… %1$d%%</string>
+    <string name="lk_uploading">กำลังอัปโหลด… %1$d%%</string>
+    <string name="lk_refresh_failed_keep">รีเฟรชไม่สำเร็จ ยังคงแสดงบันทึกล่าสุด</string>
+    <string name="lk_no_record">ยังไม่มีบันทึก</string>
+    <string name="lk_chat_thinking">กำลังคิด</string>
+    <string name="lk_progress_only">%1$d%%</string>
+</resources>

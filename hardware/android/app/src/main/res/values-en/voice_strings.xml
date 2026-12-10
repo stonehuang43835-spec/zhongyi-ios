@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">Voice unavailable</string>
+    <string name="voice_unavailable_message">No speech recognition service is available on this device. You can install or enable one in system settings, or switch to text input.</string>
+    <string name="voice_use_text">Use text instead</string>
+    <string name="voice_error_message">Speech recognition failed. You can switch to text input.</string>
+    <string name="voice_error_status">Didn\'t catch that. Tap to try again.</string>
+    <string name="voice_error_tip">Please try again or switch to text input.</string>
+</resources>

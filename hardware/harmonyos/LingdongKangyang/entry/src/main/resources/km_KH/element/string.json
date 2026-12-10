@@ -5559,6 +5559,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "ពេញមួយយប់ម្សិលមិញ"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "ដេកថ្ងៃនេះ"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "មិនទាន់មានកំណត់ត្រាដេកពេញមួយយប់ម្សិលមិញ"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "ការដេកពេញមួយយប់ម្សិលមិញ"
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "ដេកថ្ងៃនេះ; មិនទាន់មានកំណត់ត្រាដេកពេញមួយយប់ម្សិលមិញ មិនអាចរាប់ការដេកថ្ងៃជាការដេកពេញមួយយប់បានទេ។"
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "ផ្អែកលើប្រវត្តិសុខភាពរបស់អ្នក"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "លុបការសន្ទនា"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "មិនអាចសង្គ្រោះវិញបានទេបន្ទាប់ពីលុប។"
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "បោះបង់"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "លុប"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "សេចក្តីសង្ខេបសប្តាហ៍នេះ"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "សេចក្តីសង្ខេបខែនេះ"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "ធៀបនឹងថ្ងៃមុន"
+    },
+    {
+      "name": "h2_flat",
+      "value": "មិនផ្លាស់ប្តូរ"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "គណនី និងអត្ថប្រយោជន៍"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "កំណត់ត្រាសុខភាព និងផែនការ"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "សំឡេង និងឧបករណ៍"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "គ្រួសារ និងសុវត្ថិភាព"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "ការកំណត់ និងជំនួយ"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "មជ្ឈមណ្ឌលកំណត់ត្រា"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "ពាក្យដាស់"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "រ៉ូបូសំឡេង"
+    },
+    {
+      "name": "ia_devices",
+      "value": "ឧបករណ៍ និងទិន្នន័យ"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "ទីតាំងមនុស្សចាស់"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "ព្រំដែនសុវត្ថិភាព"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "របៀបមនុស្សចាស់"
+    },
+    {
+      "name": "ia_search",
+      "value": "ស្វែងរក"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "បញ្ចូលឈ្មោះមុខងារ ឧ. របាយការណ៍ ឧបករណ៍ SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "ប្រវត្តិ / របាយការណ៍ / ឧបករណ៍ / ការកំណត់"
+    },
+    {
+      "name": "ia_recent",
+      "value": "ប្រើថ្មីៗ"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "រកមិនឃើញ។ សូមព្យាយាមពាក្យផ្សេង។"
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "កំណត់ត្រាសុខភាពគ្រួសារ"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "ផែនការថែទាំជំងឺរ៉ាំរ៉ៃ"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "ផែនការតាមដាន"
     }
   ]
 }

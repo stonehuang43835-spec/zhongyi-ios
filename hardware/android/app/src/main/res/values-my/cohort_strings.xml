@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-22：报告逐项解读「同类案例对比 / 趋势参考 / 如何控制」 -->
+    <string name="fb_cohort_comparison">ဆင်တူဖြစ်ရပ်နှိုင်းယှဉ်ချက်</string>
+    <string name="fb_cohort_trend">လမ်းကြောင်းအလားအလာ</string>
+    <string name="fb_cohort_control">ထိန်းချုပ်နည်း</string>
+    <string name="fb_cohort_summary">ဆင်တူဖြစ်ရပ်ရည်ညွှန်း</string>
+    <string name="fb_cohort_disclaimer">ရည်ညွှန်းမှတ်ချက်</string>
+</resources>

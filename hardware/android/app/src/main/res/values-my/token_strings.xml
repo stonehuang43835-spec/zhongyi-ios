@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">အဖွဲ့ဝင် ခွဲတမ်း နှင့် TOKEN pack</string>
+    <string name="token_entry_title">ခွဲတမ်း နှင့် TOKEN pack</string>
+    <string name="token_entry_desc">အစီအစဉ် ခွဲတမ်း၊ TOKEN လက်ကျန် နှင့် ဝယ်ယူမှု မှတ်တမ်း ကြည့်ရန်</string>
+    <string name="token_current_account">လက်ရှိ အကောင့်: %1$s</string>
+    <string name="token_loading">ခွဲတမ်း အချက်အလက် တင်နေသည်…</string>
+    <string name="token_load_failed">ခွဲတမ်း တင်၍ မရပါ၊ နောက်မှ ထပ်စမ်းပါ</string>
+    <string name="token_retry">ပြန်တင်</string>
+    <string name="token_close">ပိတ်</string>
+    <string name="token_quota_title">နှစ်စဉ် အစီအစဉ် ခွဲတမ်း (အသုံးပြု / လက်ကျန်)</string>
+    <string name="token_quota_features">အစီအစဉ် ခွဲတမ်း အသုံးပြုမှု</string>
+    <string name="token_usage_unavailable">အစီအစဉ် ခွဲတမ်း အသေးစိတ် မရသေးပါ</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">အစီရင်ခံစာ / မှတ်တမ်း ခွဲခြမ်းစိတ်ဖြာမှု</string>
+    <string name="token_feature_analysis">ကျန်းမာရေး ခွဲခြမ်းစိတ်ဖြာမှု</string>
+    <string name="token_feature_used_remaining">%1$s: အသုံးပြု %2$d / လက်ကျန် %3$d</string>
+    <string name="token_purchase_count">အစီအစဉ် ဝယ်ယူမှု အရေအတွက်: %1$d</string>
+    <string name="token_balance">TOKEN လက်ကျန်: %1$d မှတ်</string>
+    <string name="token_total_purchased">စုစုပေါင်း ဝယ်ယူ %1$d မှတ်</string>
+    <string name="token_total_used">စုစုပေါင်း အသုံးပြု %1$d မှတ်</string>
+    <string name="token_daily_used">ယနေ့ အသုံးပြု %1$d မှတ်</string>
+    <string name="token_packs_title">TOKEN pack (အဆင့် 5)</string>
+    <string name="token_pack_title">%1$s · %2$d မှတ်</string>
+    <string name="token_pack_equivalence">AI chat %1$d · အစီရင်ခံစာ ခွဲခြမ်း %2$d · ကျန်းမာရေး ခွဲခြမ်း %3$d</string>
+    <string name="token_pack_validity">သက်တမ်း %1$d ရက် · တစ်မှတ်လျှင် ခန့်မှန်း ¥%2$s</string>
+    <string name="token_buy">ယခု ဝယ်ရန်</string>
+    <string name="token_purchasing">ဝယ်ယူနေသည်…</string>
+    <string name="token_purchased">ဝယ်ယူ အောင်မြင်ပါသည်၊ လက်ကျန် %1$d မှတ်</string>
+    <string name="token_purchase_failed">ဝယ်ယူ မအောင်မြင်ပါ၊ နောက်မှ ထပ်စမ်းပါ</string>
+    <string name="token_orders_title">အစီအစဉ် နှင့် TOKEN အမှာစာများ</string>
+    <string name="token_order_item">အမှာစာ %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">အမှာစာ မရှိသေးပါ</string>
+    <string name="token_ledger_title">အသုံးပြုမှု မှတ်တမ်း</string>
+    <string name="token_ledger_item">%1$s %2$d မှတ် · %3$s</string>
+    <string name="token_no_ledger">အသုံးပြုမှု မှတ်တမ်း မရှိသေးပါ</string>
+    <string name="token_source_purchase">ဝယ်ယူခြင်း</string>
+    <string name="token_source_consume">အသုံးပြုခြင်း</string>
+    <string name="token_required_title">ခွဲတမ်း ကုန်သွားပါပြီ</string>
+    <string name="token_required_message">သင့် ခွဲတမ်း ကုန်သွားပါပြီ။ ဆက်လက် အသုံးပြုရန် TOKEN pack ဝယ်ပါ။ မှတ်များကို AI chat၊ အစီရင်ခံစာ ခွဲခြမ်းစိတ်ဖြာမှု နှင့် ကျန်းမာရေး ခွဲခြမ်းစိတ်ဖြာမှုအတွက်သာ အသုံးပြုနိုင်သည်။</string>
+    <string name="token_required_detail">လိုအပ် %1$d မှတ်၊ လက်ရှိ လက်ကျန် %2$d မှတ်</string>
+    <string name="token_feature_label">အင်္ဂါရပ်: %1$s</string>
+    <string name="token_view_membership">အဖွဲ့ဝင် စင်တာ ကြည့်ရန်</string>
+    <string name="token_footer_note">မှတ်များကို လက်ရှိ အကောင့်ဖြင့်သာ အသုံးပြုနိုင်ပြီး လွှဲပြောင်း သို့မဟုတ် မျှဝေ၍ မရပါ။</string>
+    <string name="token_refund_note">မပေးသေးသော အမှာစာကို ပယ်ဖျက်နိုင်သည်။ ငွေပြန်အမ်းမှုမှာ အသုံးမပြုရသေးသော မှတ်များအပေါ် အခြေခံသည်။ အသုံးပြုပြီး မှတ်များ ပြန်အမ်း၍ မရပါ။</string>
+    <string name="token_privacy_note">ဤအကောင့်၏ ခွဲတမ်း နှင့် အမှာစာ စစ်ဆေးရန်အတွက်သာ အချက်အလက် အသုံးပြုပြီး အခြားသူများထံ မျှဝေမည် မဟုတ်ပါ။</string>
+    <string name="token_daily_limit_note">အကောင့်တိုင်း တစ်ရက်လျှင် အများဆုံး %1$d မှတ် အသုံးပြုနိုင်သည်။</string>
+</resources>

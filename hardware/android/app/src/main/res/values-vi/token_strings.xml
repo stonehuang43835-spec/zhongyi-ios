@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">Hạn mức hội viên &amp; TOKEN pack</string>
+    <string name="token_entry_title">Hạn mức &amp; TOKEN pack</string>
+    <string name="token_entry_desc">Xem hạn mức gói, số dư TOKEN và lịch sử mua</string>
+    <string name="token_current_account">Tài khoản hiện tại: %1$s</string>
+    <string name="token_loading">Đang tải thông tin hạn mức…</string>
+    <string name="token_load_failed">Tải hạn mức thất bại, vui lòng thử lại sau</string>
+    <string name="token_retry">Tải lại</string>
+    <string name="token_close">Đóng</string>
+    <string name="token_quota_title">Hạn mức gói năm (đã dùng / còn lại)</string>
+    <string name="token_quota_features">Mức sử dụng hạn mức gói</string>
+    <string name="token_usage_unavailable">Chưa có chi tiết hạn mức gói</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">Phân tích báo cáo / hồ sơ</string>
+    <string name="token_feature_analysis">Phân tích sức khỏe</string>
+    <string name="token_feature_used_remaining">%1$s: đã dùng %2$d / còn lại %3$d</string>
+    <string name="token_purchase_count">Số lần mua gói: %1$d</string>
+    <string name="token_balance">Số dư TOKEN: %1$d điểm</string>
+    <string name="token_total_purchased">Tổng đã mua %1$d điểm</string>
+    <string name="token_total_used">Tổng đã dùng %1$d điểm</string>
+    <string name="token_daily_used">Đã dùng hôm nay %1$d điểm</string>
+    <string name="token_packs_title">TOKEN pack (5 mức)</string>
+    <string name="token_pack_title">%1$s · %2$d điểm</string>
+    <string name="token_pack_equivalence">AI chat %1$d · phân tích báo cáo %2$d · phân tích sức khỏe %3$d</string>
+    <string name="token_pack_validity">Hiệu lực %1$d ngày · khoảng ¥%2$s mỗi điểm</string>
+    <string name="token_buy">Mua ngay</string>
+    <string name="token_purchasing">Đang mua…</string>
+    <string name="token_purchased">Mua thành công, số dư %1$d điểm</string>
+    <string name="token_purchase_failed">Mua thất bại, vui lòng thử lại sau</string>
+    <string name="token_orders_title">Đơn hàng gói và TOKEN</string>
+    <string name="token_order_item">Đơn %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">Chưa có đơn hàng</string>
+    <string name="token_ledger_title">Lịch sử sử dụng</string>
+    <string name="token_ledger_item">%1$s %2$d điểm · %3$s</string>
+    <string name="token_no_ledger">Chưa có lịch sử sử dụng</string>
+    <string name="token_source_purchase">Mua</string>
+    <string name="token_source_consume">Sử dụng</string>
+    <string name="token_required_title">Đã hết hạn mức</string>
+    <string name="token_required_message">Bạn đã dùng hết hạn mức. Mua TOKEN pack để tiếp tục. Điểm chỉ dùng cho AI chat, phân tích báo cáo và phân tích sức khỏe.</string>
+    <string name="token_required_detail">Cần %1$d điểm, số dư hiện tại %2$d điểm</string>
+    <string name="token_feature_label">Tính năng: %1$s</string>
+    <string name="token_view_membership">Xem trung tâm hội viên</string>
+    <string name="token_footer_note">Điểm chỉ dùng cho tài khoản hiện tại, không thể chuyển nhượng hoặc chia sẻ.</string>
+    <string name="token_refund_note">Đơn chưa thanh toán có thể hủy; hoàn tiền dựa trên số điểm chưa dùng; điểm đã dùng không được hoàn.</string>
+    <string name="token_privacy_note">Dữ liệu chỉ dùng để tra cứu hạn mức và đơn hàng của tài khoản này, không chia sẻ cho người khác.</string>
+    <string name="token_daily_limit_note">Mỗi tài khoản dùng tối đa %1$d điểm mỗi ngày.</string>
+</resources>

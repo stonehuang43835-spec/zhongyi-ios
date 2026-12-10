@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="net_error_retry">การเชื่อมต่อเครือข่ายล้มเหลว โปรดตรวจสอบเครือข่ายและลองใหม่</string>
+</resources>

@@ -1,0 +1,4 @@
+const lucide=require('D:/DSH/zhongyi/.toolchain/lucide/package/dist/cjs/lucide-react.js');
+const names=['AlertTriangle','BookHeart','ChartLine','Check','ChevronDown','ChevronRight','CloudUpload','ExternalLink','FileHeart','Fish','Flower2','FolderHeart','Footprints','Github','Globe','HeartHandshake','HeartPulse','Image','Leaf','LogOut','Menu','MessageCircleHeart','Mic','Moon','NotebookPen','PanelLeft','Paperclip','PencilLine','Plus','RotateCcw','Salad','Search','Send','ShieldCheck','SlidersHorizontal','Smile','Sparkles','Sun','Trash2','User','UserCircle2','UserRound','X'];
+for(const n of names){ if(!lucide[n]) console.log('MISSING',n); }
+console.log('checked',names.length);

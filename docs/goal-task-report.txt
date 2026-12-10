@@ -1,0 +1,22 @@
+goal / task scenario report (plain summary)
+=====================================================
+time        : 2026-11-20 10:51:13 +08:00
+account     : records_demo@example.com
+member      : 2f0698bd-8067-4e31-b041-bab1aec79660
+goal_api    : DEPLOYED
+elapsed     : 80s
+
+PASS demo login + target member - user_id=3a862501-eff3-4f9f-8f4f-036b8896d115 member_id=2f0698bd-8067-4e31-b041-bab1aec79660
+PASS goal/task API availability - goals HTTP 200, tasks HTTP 200
+PASS A goal generation (goals>=3, tasks>=3) - HTTP rebuild=200 goals_active=11 tasks=19 categories=bp/lipid/sleep titles=????; ????; ????; ?????; ????; ????
+PASS A idempotent rebuild - rebuild#1 goals=11 tasks=19 -> rebuild#2 goals=11 tasks=19
+PASS B conversation task extraction - new task title=???? 5000 ? source=conversation source_hit=True title_hit=True chat_ms=13983
+PASS C progress update - no goal current_value change but timeline event found: ??????????? 135/85
+PASS D task complete / recurrence - task=???? 5000 ? frequency=daily HTTP=200 status_after=pending next_due_at=2026-11-21T02:51:12.020494 next_occurrence=True
+PASS E due tasks (within 24h) - HTTP 200 due_count=17
+PASS E weekly report fields - HTTP 200 completion=True overdue=True progress=True keys=week_start,week_end,generated_at,task_total,task_completed,completion_rate,overdue_count,achieved_goal_count,active_goal_count,goals,suggestions,member_id
+PASS conversation requests 2xx - walk chat HTTP 200, bp chat HTTP 200
+PASS health events increased - timeline 111 -> 116 (delta 5)
+
+total   : 11 passed, 0 failed, 0 skipped, 11 checks
+overall : PASS

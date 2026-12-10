@@ -1,0 +1,21 @@
+remaining features end-to-end verification (plain summary)
+=====================================================
+time    : 2026-11-20 12:18:11 +08:00
+account : records_demo@example.com
+member  : 2f0698bd-8067-4e31-b041-bab1aec79660
+elapsed : 56s
+
+PASS demo login + target member - user_id=3a862501-eff3-4f9f-8f4f-036b8896d115 member_id=2f0698bd-8067-4e31-b041-bab1aec79660
+PASS device wearables summary - HTTP 200 fields=11
+PASS device list - HTTP 200 devices=12
+PASS frontend /records page - HTTP 200 bytes=11860 (device UI detail is covered by CDP checks)
+PASS alerts scan structure - HTTP 200 created_sum=0 fields=member_id,generated_at,trend,reminders,created_tasks,created_events,created_task_count,created_event_count,alert_created_count,reminder_created_count,skipped_count,trend_candidates,goal_count,task_count
+PASS alerts scan idempotent - first_created=0 second_created=0 (no growth)
+PASS alerts list fields - HTTP 200 items=3 fields=member_id,days,from,to,summary,pending_checkups,due_tasks,due_goals,alerts,reminders
+PASS tongue evidence in chat - HTTP 200 elapsed_ms=18638 tongue_in_steps=True tongue_in_answer=True content_len=671
+PASS chat without tongue_analysis - HTTP 200 elapsed_ms=6931
+PASS tool-calling stream (SSE) - HTTP 200 events=38 tool_step=True done=True content_len=62 (attempt 1: events=6 done=True tool=False; attempt 2: events=6 done=True tool=False; attempt 3: events=38 done=True tool=True)
+PASS chat requests 2xx - 3/3 chat requests HTTP 200
+
+total   : 11 passed, 0 failed, 0 skipped, 11 checks
+overall : PASS

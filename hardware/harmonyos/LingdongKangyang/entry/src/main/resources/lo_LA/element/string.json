@@ -5559,6 +5559,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "ເຕັມຄືນມື້ວານ"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "ນອນກາງເວັນມື້ນີ້"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "ຍັງບໍ່ມີບັນທຶກການນອນເຕັມຄືນມື້ວານ"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "ການນອນເຕັມຄືນມື້ວານ"
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "ນອນກາງເວັນມື້ນີ້; ຍັງບໍ່ມີບັນທຶກນອນເຕັມຄືນມື້ວານ ບໍ່ຄວນຖືວ່າການນອນກາງເວັນແມ່ນການນອນທັງຄືນ."
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "ອີງໃສ່ໂປຣໄຟລ໌ສຸຂະພາບຂອງທ່ານ"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "ລຶບການສົນທະນາ"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "ລຶບແລ້ວບໍ່ສາມາດກູ້ຄືນໄດ້."
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "ຍົກເລີກ"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "ລຶບ"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "ສະຫຼຸບອາທິດນີ້"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "ສະຫຼຸບເດືອນນີ້"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "ທຽບກັບມື້ກ່ອນ"
+    },
+    {
+      "name": "h2_flat",
+      "value": "ບໍ່ປ່ຽນ"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "ບັນຊີ ແລະ ສິດທິປະໂຫຍດ"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "ບັນທຶກສຸຂະພາບ ແລະ ແຜນ"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "ສຽງ ແລະ ອຸປະກອນ"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "ຄອບຄົວ ແລະ ຄວາມປອດໄພ"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "ການຕັ້ງຄ່າ ແລະ ຊ່ວຍເຫຼືອ"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "ສູນບັນທຶກ"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "ຄຳປຸກ"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "ໂຣບົດສຽງ"
+    },
+    {
+      "name": "ia_devices",
+      "value": "ອຸປະກອນ ແລະ ຂໍ້ມູນ"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "ຕຳແໜ່ງຜູ້ສູງອາຍຸ"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "ຂອບເຂດຄວາມປອດໄພ"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "ໂໝດຜູ້ສູງອາຍຸ"
+    },
+    {
+      "name": "ia_search",
+      "value": "ຄົ້ນຫາ"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "ໃສ່ຊື່ຟັງຊັນ ເຊັ່ນ ລາຍງານ ອຸປະກອນ SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "ໂປຣໄຟລ໌ / ລາຍງານ / ອຸປະກອນ / ການຕັ້ງຄ່າ"
+    },
+    {
+      "name": "ia_recent",
+      "value": "ໃຊ້ລ່າສຸດ"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "ບໍ່ພົບ. ລອງຄຳອື່ນ."
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "ບັນທຶກສຸຂະພາບຄອບຄົວ"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "ແຜນດູແລພະຍາດຊໍາເຮື້ອ"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "ແຜນຕິດຕາມ"
     }
   ]
 }

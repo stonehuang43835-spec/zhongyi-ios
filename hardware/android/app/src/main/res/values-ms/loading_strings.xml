@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-25：历史优先提示 + 动态百分比加载文案 + 聊天思考 -->
+    <string name="lk_cached_at">Memaparkan rekod terkini · %1$s</string>
+    <string name="lk_refreshing">Menyegarkan… %1$d%%</string>
+    <string name="lk_loading">Memuatkan… %1$d%%</string>
+    <string name="lk_loading_archive">Memuatkan arkib… %1$d%%</string>
+    <string name="lk_loading_records">Memuatkan laporan… %1$d%%</string>
+    <string name="lk_loading_health">Memuatkan status kesihatan… %1$d%%</string>
+    <string name="lk_parsing_report">Menghurai laporan… %1$d%%</string>
+    <string name="lk_uploading">Memuat naik… %1$d%%</string>
+    <string name="lk_refresh_failed_keep">Penyegaran gagal; rekod terkini masih dipaparkan.</string>
+    <string name="lk_no_record">Tiada rekod lagi</string>
+    <string name="lk_chat_thinking">Sedang berfikir</string>
+    <string name="lk_progress_only">%1$d%%</string>
+</resources>

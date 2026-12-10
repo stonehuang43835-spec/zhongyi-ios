@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-68：智能穿戴设备（含 C16 手环）状态/电量/设备名 -->
+    <string name="wearable_connected_name">%1$s ချိတ်ဆက်ပြီး</string>
+    <string name="wearable_connected_generic">ဝတ်ဆင်နိုင်သော စက် ချိတ်ဆက်ပြီး</string>
+    <string name="wearable_connected_battery">%1$s ချိတ်ဆက်ပြီး · ဘက်ထရီ %2$d%%</string>
+    <string name="wearable_connected_battery_unknown">%1$s ချိတ်ဆက်ပြီး · ဘက်ထရီ မသိ</string>
+    <string name="wearable_offline">%1$s အနီးတွင် မရှိ · နောက်ဆုံးချိတ်ဆက်ချိန် %2$s</string>
+    <string name="wearable_offline_battery">%1$s အနီးတွင် မရှိ · နောက်ဆုံးချိတ်ဆက်ချိန် %2$s · ဘက်ထရီ မသိ</string>
+    <string name="wearable_low_battery">%1$s ဘက်ထရီ %2$d%% သာ ကျန်သည်၊ အားသွင်းပါ</string>
+    <string name="wearable_last_sync">နောက်ဆုံး စင့်ခ်ချိန် %1$s</string>
+    <string name="wearable_reconnect">ပြန်ချိတ်ဆက်</string>
+    <string name="wearable_title">ကျွန်ုပ်၏ ဝတ်ဆင်နိုင်သော စက်</string>
+    <string name="wearable_connect_prompt_title">ဝတ်ဆင်နိုင်သော စက် ချိတ်ဆက်</string>
+    <string name="wearable_connect_prompt_message">ဝတ်ဆင်နိုင်သော စက် မချိတ်ဆက်ရသေးပါ။ နှလုံးခုန်နှုန်း SpO2 အိပ်စက်မှု ခြေလှမ်း နှင့် သွေးတိုးကို စင့်ခ်ရန် ချိတ်ဆက်ပါ။</string>
+</resources>

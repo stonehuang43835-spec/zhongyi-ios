@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_name">灵动康养云</string><string name="brand">灵动康养云</string><string name="brand_en">CARE CLOUD</string><string name="login_title">慢慢来，\n今天想聊什么？</string><string name="login_sub">你的康养陪伴空间。记录身体、睡眠与心情，也记录被照顾的每一天。</string><string name="account_hint">手机号 / 邮箱</string><string name="password_hint">密码</string><string name="server_hint">服务地址</string><string name="login_action">进入我的康养空间</string><string name="home_greeting">早上好</string><string name="home_question">今天，想从哪里开始？</string><string name="chat_hint">说说此刻的感受，或想问的一件事…</string><string name="nav_home">今日</string><string name="nav_chat">问询</string><string name="nav_care">档案</string><string name="nav_profile">我的</string><string name="login_role_user">用户端</string><string name="login_role_coach">康养师端</string><string name="login_welcome_back">WELCOME BACK</string><string name="login_card_title">回到你的康养日常</string><string name="login_first_time">第一次来？</string><string name="login_register">注册新账号</string><string name="login_connection">连接设置</string><string name="login_disclaimer">你的数据只用于日常康养问询\n不替代专业判断 · 如有紧急不适请及时求助</string><string name="chat_thinking">正在思考</string><string name="greeting_night">夜深了</string><string name="greeting_morning">早上好</string><string name="greeting_noon">中午好</string><string name="greeting_afternoon">下午好</string><string name="greeting_evening">晚上好</string><string name="care_user">康养用户</string><string name="me">我</string><string name="member_record">%1$s的档案</string><string name="family_space_count">家庭空间 · %1$d 人</string><string name="family_space">家庭空间</string><string name="daily_care">每日康养</string><string name="chat_quick_sleep">最近总是睡不踏实</string><string name="chat_quick_throat">喉咙有点不舒服，想了解怎么照顾</string><string name="chat_quick_today">今天适合做点什么</string><string name="chat_quick_daily_status">今日我身体状态如何？</string><string name="chat_welcome">你好，%1$s。\n今天身体和心情怎么样？可以按自己的节奏描述，也可以直接写下想了解的问题。</string><string name="chat_default_title">康养问询</string><string name="chat_no_answer">我听到了。只是这次没有整理出合适的回答，可以再换个说法吗？</string><string name="chat_connection_issue">连接服务时遇到一点问题。先抱抱你，可以稍后再试，或去「档案」里记录此刻的感受。</string><string name="login_language">语言 / Language</string><string name="avatar_reading">正在读取成员信息，请稍后再试</string><string name="avatar_updated">照片已更新</string><string name="avatar_upload_failed">上传失败：</string><string name="avatar_desc">个人照片</string><string name="yucheng_ring">智能穿戴设备</string><string name="yc_scan_hint">点击扫描附近的智能穿戴设备</string><string name="yc_scan">扫描智能穿戴设备</string><string name="yc_scanning">正在扫描…</string><string name="yc_disconnect">断开</string><string name="yc_disconnected">已断开</string><string name="yc_scan_failed">扫描启动失败：</string><string name="yc_device_found">发现设备，请选择连接</string><string name="yc_connecting">正在连接…</string><string name="yc_connected">智能穿戴设备已连接</string><string name="yc_not_named">未命名</string><string name="upload_health_doc">上传康养文档</string><string name="yc_connect_failed">连接失败</string><string name="yc_standard_ble">标准BLE</string><string name="yc_scan_hint_mac">请对照设备 MAC 选择</string>    <string name="i18n_lay_01">可穿戴数据 等待同步</string>
+    <string name="i18n_lay_02">AI 康养师仅作康养参考，不替代医生诊疗；急症请立即拨打 120。</string>
+    <string name="i18n_lay_03">看得懂报告 · 判断轻重 · 给居家办法 · 听您说说</string>
+    <string name="i18n_lay_04">我不开药、不下诊断；急症请拨 120，关键判断听医生的。</string>
+    <string name="i18n_lay_05">查看今日康养方案</string>
+    <string name="i18n_lay_06">紧急情况，拨打 120</string>
+    <string name="i18n_lay_07">报告看不懂</string>
+    <string name="i18n_lay_08">身体不舒服</string>
+    <string name="i18n_lay_09">睡不着</string>
+    <string name="i18n_lay_10">想找人说说</string>
+    <string name="i18n_lay_11">测体质</string>
+    <string name="i18n_lay_12">紧急 · 拨 120</string>
+    <string name="i18n_lay_13">电量 --</string>
+    <string name="i18n_lay_14">健康分析</string>
+    <string name="i18n_lay_15">等待同步</string>
+    <string name="i18n_lay_16">戴上手环/戒指并同步后，这里会自动展示全部常规健康指标</string>
+    <string name="i18n_lay_17">查看健康分与 AI 解读</string>
+    <string name="i18n_lay_18">查看会员套餐与剩余额度</string>
+    <string name="i18n_lay_19">健康档案</string>
+    <string name="i18n_lay_20">沟通记录</string>
+    <string name="i18n_lay_21">按日期-时间查看语音/问询，可分享</string>
+    <string name="i18n_lay_22">复检计划</string>
+    <string name="i18n_lay_23">检验趋势 · 下次复查 · 提前一天提醒</string>
+    <string name="i18n_lay_24">家庭健康档案</string>
+    <string name="i18n_lay_25">每日问候语</string>
+    <string name="i18n_lay_26">语音开</string>
+    <string name="i18n_lay_27">声</string>
+    <string name="i18n_lay_28">温柔女声</string>
+    <string name="i18n_lay_29">推荐有礼</string>
+    <string name="i18n_lay_30">分享得积分</string>
+    <string name="i18n_lay_31">安全边界与能力说明</string>
+    <string name="i18n_lay_32">未连接</string>
+</resources>

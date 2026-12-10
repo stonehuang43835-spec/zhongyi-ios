@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">会员额度与 TOKEN 加油包</string>
+    <string name="token_entry_title">额度与 TOKEN 加油包</string>
+    <string name="token_entry_desc">查看套餐额度使用、TOKEN 余额与购买记录</string>
+    <string name="token_current_account">当前账号：%1$s</string>
+    <string name="token_loading">正在加载额度信息…</string>
+    <string name="token_load_failed">额度信息加载失败，请稍后重试</string>
+    <string name="token_retry">重新加载</string>
+    <string name="token_close">关闭</string>
+    <string name="token_quota_title">本年度套餐额度（已用 / 剩余）</string>
+    <string name="token_quota_features">套餐额度使用情况</string>
+    <string name="token_usage_unavailable">暂未获取到套餐额度明细</string>
+    <string name="token_feature_chat">AI 健康对话</string>
+    <string name="token_feature_report">报告/档案解析</string>
+    <string name="token_feature_analysis">健康分析解读</string>
+    <string name="token_feature_used_remaining">%1$s：已用 %2$d / 剩余 %3$d</string>
+    <string name="token_purchase_count">套餐购买次数 %1$d</string>
+    <string name="token_balance">TOKEN 余额：%1$d 点</string>
+    <string name="token_total_purchased">累计购买 %1$d 点</string>
+    <string name="token_total_used">累计使用 %1$d 点</string>
+    <string name="token_daily_used">今日已用 %1$d 点</string>
+    <string name="token_packs_title">TOKEN 加油包（5 档）</string>
+    <string name="token_pack_title">%1$s · %2$d 点</string>
+    <string name="token_pack_equivalence">AI 对话 %1$d 次 · 报告解析 %2$d 次 · 健康分析 %3$d 次</string>
+    <string name="token_pack_validity">有效期 %1$d 天 · 单点约 ¥%2$s</string>
+    <string name="token_buy">立即购买</string>
+    <string name="token_purchasing">购买中…</string>
+    <string name="token_purchased">购买成功，当前余额 %1$d 点</string>
+    <string name="token_purchase_failed">购买失败，请稍后重试</string>
+    <string name="token_orders_title">套餐与 TOKEN 订单</string>
+    <string name="token_order_item">订单 %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">暂无订单</string>
+    <string name="token_ledger_title">消耗流水</string>
+    <string name="token_ledger_item">%1$s %2$d 点 · %3$s</string>
+    <string name="token_no_ledger">暂无消耗记录</string>
+    <string name="token_source_purchase">购买</string>
+    <string name="token_source_consume">消耗</string>
+    <string name="token_required_title">额度已用完</string>
+    <string name="token_required_message">本次额度已用完，可购买 TOKEN 加油包继续使用；点数仅用于 AI 对话、报告解析与健康分析。</string>
+    <string name="token_required_detail">本次需要 %1$d 点，当前余额 %2$d 点</string>
+    <string name="token_feature_label">功能：%1$s</string>
+    <string name="token_view_membership">查看会员中心</string>
+    <string name="token_footer_note">点数仅限当前账号使用，不支持转赠或共享。</string>
+    <string name="token_refund_note">未支付订单可取消；已支付退款按剩余未使用点数处理，已消耗点数不支持退款。</string>
+    <string name="token_privacy_note">数据仅用于本次账号的额度与订单查询，不会向他人共享。</string>
+    <string name="token_daily_limit_note">单账号每日最多消耗 %1$d 点。</string>
+</resources>

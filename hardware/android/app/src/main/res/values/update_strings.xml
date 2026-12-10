@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">正在下载应用更新</string>
+    <string name="update_downloading_started">已开始下载更新包，可锁屏或切到后台，完成后会提示安装。</string>
+    <string name="update_download_failed_title">更新包下载失败</string>
+    <string name="update_download_failed_msg">下载失败或安装包校验不通过，请稍后重试。</string>
+    <string name="update_done_title">更新包下载完成</string>
+    <string name="update_done_version">版本：%1$s</string>
+    <string name="update_install_now">立即安装</string>
+    <string name="update_later">稍后</string>
+    <string name="update_go_authorize">去授权</string>
+    <string name="update_authorize_hint">请允许安装未知来源应用后再安装。</string>
+    <string name="update_channel_name">应用更新</string>
+    <string name="update_channel_desc">更新包下载完成与安装提示。</string>
+    <string name="update_notification_title">更新包已下载完成，点击安装</string>
+    <string name="update_install_unavailable">无法打开系统安装器，请检查安装权限。</string>
+</resources>

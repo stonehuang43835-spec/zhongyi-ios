@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">Đang tải bản cập nhật ứng dụng</string>
+    <string name="update_downloading_started">Đã bắt đầu tải. Bạn có thể khóa màn hình hoặc chuyển ứng dụng; sẽ nhắc cài đặt khi xong.</string>
+    <string name="update_download_failed_title">Tải bản cập nhật thất bại</string>
+    <string name="update_download_failed_msg">Tải thất bại hoặc gói không vượt qua kiểm tra. Vui lòng thử lại sau.</string>
+    <string name="update_done_title">Đã tải xong bản cập nhật</string>
+    <string name="update_done_version">Phiên bản: %1$s</string>
+    <string name="update_install_now">Cài đặt ngay</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_go_authorize">Cho phép cài đặt</string>
+    <string name="update_authorize_hint">Vui lòng cho phép cài đặt ứng dụng từ nguồn không xác định, rồi cài lại.</string>
+    <string name="update_channel_name">Cập nhật ứng dụng</string>
+    <string name="update_channel_desc">Hoàn tất tải xuống và nhắc cài đặt.</string>
+    <string name="update_notification_title">Đã tải xong bản cập nhật. Chạm để cài đặt</string>
+    <string name="update_install_unavailable">Không mở được trình cài đặt hệ thống. Vui lòng kiểm tra quyền cài đặt.</string>
+</resources>

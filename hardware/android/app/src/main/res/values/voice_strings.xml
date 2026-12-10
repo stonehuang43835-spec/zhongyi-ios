@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">语音暂不可用</string>
+    <string name="voice_unavailable_message">当前设备没有可用的语音识别服务。可在系统设置中安装或启用语音服务，也可以改用文字提问。</string>
+    <string name="voice_use_text">改用文字提问</string>
+    <string name="voice_error_message">语音识别失败，可改用文字提问。</string>
+    <string name="voice_error_status">没听清，可以再按一下重说</string>
+    <string name="voice_error_tip">请再试一次，或改用文字提问</string>
+</resources>

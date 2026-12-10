@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-25：历史优先提示 + 动态百分比加载文案 + 聊天思考 -->
+    <string name="lk_cached_at">Ipinapakita ang pinakabagong rekord · %1$s</string>
+    <string name="lk_refreshing">Nagre-refresh… %1$d%%</string>
+    <string name="lk_loading">Nilo-load… %1$d%%</string>
+    <string name="lk_loading_archive">Nilo-load ang archive… %1$d%%</string>
+    <string name="lk_loading_records">Nilo-load ang mga ulat… %1$d%%</string>
+    <string name="lk_loading_health">Nilo-load ang kalusugan… %1$d%%</string>
+    <string name="lk_parsing_report">Sinusuri ang ulat… %1$d%%</string>
+    <string name="lk_uploading">Nag-a-upload… %1$d%%</string>
+    <string name="lk_refresh_failed_keep">Bigo ang refresh; nananatili ang pinakabagong rekord.</string>
+    <string name="lk_no_record">Wala pang rekord</string>
+    <string name="lk_chat_thinking">Nag-iisip</string>
+    <string name="lk_progress_only">%1$d%%</string>
+</resources>

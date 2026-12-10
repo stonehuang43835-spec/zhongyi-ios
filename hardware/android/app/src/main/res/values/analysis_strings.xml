@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 「正在分析 / AI 生成中」统一提示：爱马仕橙 + 动态百分比（%1$d%% 由 AnalysisProgress 格式化） -->
+    <string name="analysis_percent">正在分析… %1$d%%</string>
+    <string name="analysis_ai_overview">AI 正在综合档案、体检与可穿戴数据… %1$d%%</string>
+    <string name="analysis_tongue_title">AI 正在分析舌象… %1$d%%</string>
+    <string name="analysis_tongue_body">正在分析舌象，请稍候… %1$d%%</string>
+    <string name="analysis_health_status">正在分析档案与指标… %1$d%%</string>
+    <string name="analysis_measure_done">测量完成，正在分析… %1$d%%</string>
+    <string name="analysis_ecg_ai">AI 正在解读… %1$d%%</string>
+    <string name="analysis_ecg_done">解读完成 · 以上内容仅供参考，不构成诊断</string>
+    <string name="analysis_ecg_failed">AI 解读暂不可用，已展示本地分析</string>
+    <string name="analysis_chat_thinking">AI 正在思考… %1$d%%</string>
+    <string name="analysis_guidance">正在生成今日准则… %1$d%%</string>
+    <string name="analysis_guidance_detail">正在结合档案与近 3 日数据生成今日准则… %1$d%%</string>
+    <string name="analysis_records_parsing">正在解析体检报告，自动识别真实体检日期、机构和指标… %1$d%%</string>
+    <string name="analysis_invite">正在生成邀请码… %1$d%%</string>
+    <string name="analysis_health_brief">AI 正在综合档案与指标… %1$d%%</string>
+    <string name="analysis_measure_bp">正在测量血压：请保持静息、手臂放平… %1$d%%</string>
+    <string name="analysis_measure_bp_real">正在测量血压：%1$d%% · 请保持静息、手臂放平…</string>
+    <string name="analysis_measure_temp_wait">正在测量体温：请保持佩戴…</string>
+    <string name="analysis_measure_temp_progress">体温测量中：%1$d%%…</string>
+    <string name="analysis_measure_temp_real">体温测量中：%1$d%% · %2$.1f℃</string>
+    <string name="analysis_failed">分析失败，请稍后重试</string>
+    <string name="analysis_scoring">正在计分… %1$d%%</string>
+    <string name="analysis_preventive">正在获取预防保健建议… %1$d%%</string>
+</resources>

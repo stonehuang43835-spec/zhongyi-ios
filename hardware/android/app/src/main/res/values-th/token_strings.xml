@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">โควตาmembership และ TOKEN pack</string>
+    <string name="token_entry_title">โควตาและ TOKEN pack</string>
+    <string name="token_entry_desc">ดูโควตาแพ็ก ยอด TOKEN และประวัติการซื้อ</string>
+    <string name="token_current_account">บัญชีปัจจุบัน: %1$s</string>
+    <string name="token_loading">กำลังโหลดข้อมูลโควตา…</string>
+    <string name="token_load_failed">โหลดโควตาไม่สำเร็จ โปรดลองใหม่ภายหลัง</string>
+    <string name="token_retry">โหลดใหม่</string>
+    <string name="token_close">ปิด</string>
+    <string name="token_quota_title">โควตาแพ็กรายปี (ใช้แล้ว / คงเหลือ)</string>
+    <string name="token_quota_features">การใช้โควตาแพ็ก</string>
+    <string name="token_usage_unavailable">ยังไม่มีรายละเอียดโควตาแพ็ก</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">การแยกรายงาน / เอกสาร</string>
+    <string name="token_feature_analysis">การวิเคราะห์สุขภาพ</string>
+    <string name="token_feature_used_remaining">%1$s: ใช้แล้ว %2$d / คงเหลือ %3$d</string>
+    <string name="token_purchase_count">จำนวนครั้งที่ซื้อแพ็ก: %1$d</string>
+    <string name="token_balance">ยอด TOKEN: %1$d คะแนน</string>
+    <string name="token_total_purchased">ซื้อสะสม %1$d คะแนน</string>
+    <string name="token_total_used">ใช้สะสม %1$d คะแนน</string>
+    <string name="token_daily_used">ใช้วันนี้ %1$d คะแนน</string>
+    <string name="token_packs_title">TOKEN pack (5 ระดับ)</string>
+    <string name="token_pack_title">%1$s · %2$d คะแนน</string>
+    <string name="token_pack_equivalence">AI chat %1$d · แยกรายงาน %2$d · วิเคราะห์สุขภาพ %3$d</string>
+    <string name="token_pack_validity">ใช้ได้ %1$d วัน · ประมาณ ¥%2$s ต่อคะแนน</string>
+    <string name="token_buy">ซื้อเลย</string>
+    <string name="token_purchasing">กำลังซื้อ…</string>
+    <string name="token_purchased">ซื้อสำเร็จ ยอดคงเหลือ %1$d คะแนน</string>
+    <string name="token_purchase_failed">ซื้อไม่สำเร็จ โปรดลองใหม่ภายหลัง</string>
+    <string name="token_orders_title">คำสั่งซื้อแพ็กและ TOKEN</string>
+    <string name="token_order_item">คำสั่งซื้อ %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">ยังไม่มีคำสั่งซื้อ</string>
+    <string name="token_ledger_title">ประวัติการใช้</string>
+    <string name="token_ledger_item">%1$s %2$d คะแนน · %3$s</string>
+    <string name="token_no_ledger">ยังไม่มีประวัติการใช้</string>
+    <string name="token_source_purchase">ซื้อ</string>
+    <string name="token_source_consume">ใช้</string>
+    <string name="token_required_title">โควตาหมดแล้ว</string>
+    <string name="token_required_message">โควตาของคุณหมดแล้ว ซื้อ TOKEN pack เพื่อใช้งานต่อ คะแนนใช้ได้กับ AI chat การแยกรายงาน และการวิเคราะห์สุขภาพเท่านั้น</string>
+    <string name="token_required_detail">ต้องใช้ %1$d คะแนน ยอดคงเหลือปัจจุบัน %2$d คะแนน</string>
+    <string name="token_feature_label">ฟีเจอร์: %1$s</string>
+    <string name="token_view_membership">ดูศูนย์สมาชิก</string>
+    <string name="token_footer_note">คะแนนใช้ได้เฉพาะบัญชีปัจจุบัน ไม่สามารถโอนหรือแบ่งปันได้</string>
+    <string name="token_refund_note">คำสั่งซื้อที่ยังไม่ชำระสามารถยกเลิกได้; การคืนเงินขึ้นกับคะแนนที่ยังไม่ได้ใช้; คะแนนที่ใช้แล้วไม่สามารถคืนได้</string>
+    <string name="token_privacy_note">ข้อมูลใช้เพื่อสอบถามโควตาและคำสั่งซื้อของบัญชีนี้เท่านั้น ไม่แชร์ให้ผู้อื่น</string>
+    <string name="token_daily_limit_note">แต่ละบัญชีใช้ได้ไม่เกิน %1$d คะแนนต่อวัน</string>
+</resources>

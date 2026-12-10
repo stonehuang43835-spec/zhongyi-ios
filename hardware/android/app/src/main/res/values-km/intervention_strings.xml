@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-93：首页 AI 今日行动卡 -->
+    <string name="iv_title">សកម្មភាព AI ថ្ងៃនេះ</string>
+    <string name="iv_subtitle">បង្កើតពីទិន្នន័យសុខភាព និងប្រវត្តិការអនុវត្តតាមរបស់អ្នក</string>
+    <string name="iv_loading">កំពុងផ្ទុកសកម្មភាពថ្ងៃនេះ…</string>
+    <string name="iv_load_failed">ផ្ទុកសកម្មភាពថ្ងៃនេះបរាជ័យ</string>
+    <string name="iv_kept_previous">បង្ហាញកំណត់ត្រាចុងក្រោយ · ធ្វើបច្ចុប្បន្នភាព %1$s</string>
+    <string name="iv_level_call">ការជូនដំណឹងកម្រិតទូរស័ព្ទ</string>
+    <string name="iv_level_immediate">ការរំលឹកភ្លាមៗ</string>
+    <string name="iv_level_weekly">ការរំលឹកប្រចាំសប្តាហ៍</string>
+    <string name="iv_trust_behavior">ផ្អែកលើឥរិយាបថ</string>
+    <string name="iv_trust_trend">ផ្អែកលើទំនោរ</string>
+    <string name="iv_trust_external">ឯកសារយោងខាងក្រៅ</string>
+    <string name="iv_trust_hint">កម្រិតទុកចិត្តទិន្នន័យ៖ កំណត់ត្រាឥរិយាបថគួរទុកចិត្តបំផុត បន្ទាប់មកទំនោរ ទិន្នន័យខាងក្រៅសម្រាប់យោងតែប៉ុណ្ណោះ។</string>
+    <string name="iv_why">ហេតុអ្វី</string>
+    <string name="iv_done">បានបញ្ចប់</string>
+    <string name="iv_skip">រំលង</string>
+    <string name="iv_status_done">បានបញ្ចប់</string>
+    <string name="iv_status_skipped">បានរំលង</string>
+    <string name="iv_adherence">អត្រាអនុវត្តតាម</string>
+    <string name="iv_adherence_format">អនុវត្តតាមឥរិយាបថ %1$d%% · អនុវត្តតាមឱសថ %2$d%%</string>
+    <string name="iv_streak">បញ្ចប់ %1$d ថ្ងៃជាប់គ្នា</string>
+    <string name="iv_streak_zero">ចាប់ផ្តើមរាប់ streak ថ្ងៃនេះ</string>
+    <string name="iv_alerts_title">ការជូនដំណឹង</string>
+    <string name="iv_action_failed">សកម្មភាពបរាជ័យ សូមព្យាយាមម្តងទៀត</string>
+    <string name="iv_action_done">បានកត់ត្រាថាបញ្ចប់</string>
+    <string name="iv_action_skipped">បានកត់ត្រាថារំលង</string>
+    <string name="iv_empty">មិនទាន់មានសកម្មភាពថ្ងៃនេះទេ នឹងធ្វើបច្ចុប្បន្នភាពដោយស្វ័យប្រវត្តិ</string>
+    <string name="iv_disclaimer">សម្រាប់គាំទ្រការថែទាំសុខភាពប្រចាំថ្ងៃ និងការអនុវត្តតាមផែនការប៉ុណ្ណោះ មិនមែនការធ្វើរោគវិនិច្ឆ័យ ឬវេជ្ជបញ្ជាទេ។ ស្តីពីឱសថ និងការព្យាបាល សូមធ្វើតាមគ្រូពេទ្យ។</string>
+    <string name="iv_updated">ធ្វើបច្ចុប្បន្នភាព %1$s</string>
+    <string name="iv_streak_label">Streak</string>
+</resources>

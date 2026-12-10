@@ -1,0 +1,50 @@
+{
+  "th-TH": {
+    "care_overview_title": true,
+    "care_overview_refresh": true,
+    "care_overview_voice": true,
+    "care_overview_ai_title": true
+  },
+  "vi-VN": {
+    "care_overview_title": true,
+    "care_overview_refresh": true,
+    "care_overview_voice": true,
+    "care_overview_ai_title": true
+  },
+  "id-ID": {
+    "care_overview_title": false,
+    "care_overview_refresh": false,
+    "care_overview_voice": false,
+    "care_overview_ai_title": false
+  },
+  "ms-MY": {
+    "care_overview_title": true,
+    "care_overview_refresh": true,
+    "care_overview_voice": true,
+    "care_overview_ai_title": true
+  },
+  "fil-PH": {
+    "care_overview_title": true,
+    "care_overview_refresh": true,
+    "care_overview_voice": true,
+    "care_overview_ai_title": true
+  },
+  "km-KH": {
+    "care_overview_title": true,
+    "care_overview_refresh": true,
+    "care_overview_voice": true,
+    "care_overview_ai_title": true
+  },
+  "lo-LA": {
+    "care_overview_title": true,
+    "care_overview_refresh": true,
+    "care_overview_voice": true,
+    "care_overview_ai_title": true
+  },
+  "my-MM": {
+    "care_overview_title": true,
+    "care_overview_refresh": true,
+    "care_overview_voice": true,
+    "care_overview_ai_title": true
+  }
+}

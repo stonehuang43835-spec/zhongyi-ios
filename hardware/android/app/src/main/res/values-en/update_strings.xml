@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">Downloading app update</string>
+    <string name="update_downloading_started">Update download started. You can lock the screen or switch apps; you will be prompted to install when done.</string>
+    <string name="update_download_failed_title">Update download failed</string>
+    <string name="update_download_failed_msg">Download failed or the package failed verification. Please try again later.</string>
+    <string name="update_done_title">Update downloaded</string>
+    <string name="update_done_version">Version: %1$s</string>
+    <string name="update_install_now">Install now</string>
+    <string name="update_later">Later</string>
+    <string name="update_go_authorize">Allow installs</string>
+    <string name="update_authorize_hint">Please allow installing unknown apps, then install again.</string>
+    <string name="update_channel_name">App updates</string>
+    <string name="update_channel_desc">Update download completion and install prompts.</string>
+    <string name="update_notification_title">Update downloaded. Tap to install</string>
+    <string name="update_install_unavailable">Unable to open the system installer. Please check install permission.</string>
+</resources>

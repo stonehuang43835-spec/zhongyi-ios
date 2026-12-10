@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-17：评分新口径（label/tone/risk_cap/data_adequacy）与报告 risk_detail_items -->
+    <string name="fb_score_high_risk">Risiko tinggi, utamakan</string>
+    <string name="fb_score_insufficient">Data tidak mencukupi, perlu dilengkapkan</string>
+    <string name="fb_score_partial_day">Data hari ini belum lengkap</string>
+    <string name="fb_score_attention">Perlu perhatian</string>
+    <string name="fb_score_excellent">Cemerlang</string>
+    <string name="fb_score_good">Baik</string>
+    <string name="fb_score_risk_high">Risiko lebih tinggi</string>
+    <string name="fb_score_note">Penjelasan skor</string>
+    <string name="fb_score_basis">Asas</string>
+    <string name="fb_score_risk_cap">Had risiko</string>
+    <string name="fb_report_evidence">Bukti laporan</string>
+    <string name="fb_data_adequacy">Kecukupan data</string>
+    <string name="fb_hint">Nota</string>
+    <string name="fb_risk_detail_items">Item risiko utama</string>
+    <string name="fb_unverified">Perlu disahkan</string>
+    <string name="fb_reference">Julat rujukan</string>
+    <string name="fb_medical_meaning">Makna perubatan</string>
+    <string name="fb_advice">Nasihat</string>
+</resources>

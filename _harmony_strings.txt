@@ -1,0 +1,1509 @@
+0	简体中文
+1	已连接，正在读取服务…
+2	设备已断开
+3	)) {
+      const bytes = new Uint8Array(characteristic.characteristicValue);
+      if (bytes.length < 2) {
+        return;
+      }
+      const flags = bytes[0];
+      const bpm = (flags & 0x01) !== 0 ? (bytes[1] | (bytes[2] << 8)) : bytes[1];
+      this.bleHeartRate = `${bpm} bpm`;
+      this.bleStatus = `心率数据：${bpm} bpm`;
+      this.syncBleMetric(
+4	)) {
+      const bytes = new Uint8Array(characteristic.characteristicValue);
+      if (bytes.length >= 7) {
+        const flags = bytes[0];
+        const factor = (flags & 0x01) !== 0 ? 7.50062 : 1.0;
+        const systolic = Math.round(this.bleSfloat(bytes[1] | (bytes[2] << 8)) * factor);
+        const diastolic = Math.round(this.bleSfloat(bytes[3] | (bytes[4] << 8)) * factor);
+        if (systolic > 0 && diastolic > 0) {
+          const text = `${systolic}/${diastolic}`;
+          this.bleBloodPressure = `${text} mmHg`;
+          this.bleStatus = `血压数据：${text} mmHg`;
+          this.syncBleMetric(
+5	)) {
+      const bytes = new Uint8Array(characteristic.characteristicValue);
+      if (bytes.length >= 5) {
+        const spo2 = Math.round(this.bleSfloat(bytes[1] | (bytes[2] << 8)));
+        const pulse = Math.round(this.bleSfloat(bytes[3] | (bytes[4] << 8)));
+        if (spo2 > 0) {
+          this.bleSpo2 = `${spo2}%`;
+          this.bleStatus = `血氧数据：${spo2}%`;
+          this.syncBleMetric(
+6	未命名设备
+7	女
+8	语言已保存 / Language saved
+9	;
+    return true;
+  }
+
+  private context(): common.UIAbilityContext {
+    return getContext(this) as common.UIAbilityContext;
+  }
+
+  private async restoreSession(): Promise<void> {
+    let loggedIn = false;
+    try {
+      const session = await SessionStore.load(this.context());
+      if (session.token && session.token.length > 0) {
+        this.phone = session.phone;
+        this.accountName = session.name;
+        this.api.setToken(session.token);
+        await this.loadProfile();
+        loggedIn = true;
+      }
+    } catch (e) {
+      // 首次启动没有会话，正常进入登录
+    } finally {
+      if (!loggedIn) {
+        this.page = 
+10	请输入手机号和密码
+11	;
+    } catch (e) {
+      this.error = `读取档案失败：${e}`;
+    }
+  }
+
+  private async registerAndLogin(): Promise<void> {
+    if (this.regUsername.trim().length < 2 || this.regPhone.trim().length < 6 || this.regPassword.length < 6) {
+      this.error = 
+12	;
+    try {
+      await this.api.register(this.regUsername.trim(), this.regPhone.trim(), this.regPassword);
+      this.phone = this.regPhone.trim();
+      this.password = this.regPassword;
+      await this.login();
+    } catch (e) {
+      this.error = `注册失败：${e}`;
+    } finally {
+      this.submitting = false;
+    }
+  }
+
+  private async submitOnboarding(): Promise<void> {
+    if (this.onbName.trim().length === 0) {
+      this.error = 
+13	;
+    } catch (e) {
+      this.error = `完成引导失败：${e}`;
+    } finally {
+      this.submitting = false;
+    }
+  }
+
+  private async openTrends(): Promise<void> {
+    this.page = 
+14	;
+    this.detailLoading = true;
+    try {
+      this.trendsData = await this.api.trends(this.memberId);
+    } catch (e) {
+      this.error = `读取趋势失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private bleServiceLabel(uuids: string[]): string {
+    const labels: string[] = [];
+    const lower = uuids.map((item: string) => item.toLowerCase());
+    if (lower.some((item: string) => item.includes(
+15	心率
+16	血压
+17	体重
+18	血氧
+19	体温
+20	血糖
+21	未知服务
+22	蓝牙权限未授权
+23	正在扫描标准蓝牙健康设备…
+24	, this.bleCallback);
+      const filter: ble.ScanFilter = {};
+      ble.startBLEScan([filter]);
+      this.bleScanning = true;
+      setTimeout(() => { this.stopBleScan(); }, 12000);
+    } catch (e) {
+      this.bleScanning = false;
+      this.bleStatus = `扫描失败：${e}`;
+    }
+  }
+
+  private stopBleScan(): void {
+    if (!this.bleScanning) {
+      return;
+    }
+    this.bleScanning = false;
+    try {
+      ble.stopBLEScan();
+      ble.off(
+25	没有发现标准蓝牙设备
+26	扫描结束，选择设备查看服务
+27	BLE 健康设备
+28	, this.bleCharacteristicCallback);
+      this.gattClient.connect();
+    } catch (e) {
+      this.bleStatus = `连接失败：${e}`;
+    }
+  }
+
+  private async discoverGattServices(): Promise<void> {
+    if (!this.gattClient) {
+      return;
+    }
+    try {
+      const services = await this.gattClient.getServices();
+      let heartRateFound = false;
+      for (const service of services) {
+        for (const characteristic of service.characteristics) {
+          const uuid = characteristic.characteristicUuid.toLowerCase();
+          if (uuid.includes(
+29	已连接，等待标准健康数据…
+30	已连接，未发现标准健康服务
+31	;
+    this.detailLoading = true;
+    try {
+      this.timelineItems = await this.api.timeline(this.memberId);
+      this.profileUpdates = await this.api.updates(this.memberId);
+    } catch (e) {
+      this.error = `读取时间线失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async openSoap(): Promise<void> {
+    this.page = 
+32	;
+    this.clinicalLoading = true;
+    try {
+      this.consultations = await this.api.consultations();
+    } catch (e) {
+      this.error = `读取咨询记录失败：${e}`;
+    } finally {
+      this.clinicalLoading = false;
+    }
+  }
+
+  private async submitSoap(): Promise<void> {
+    if (this.soapChief.trim().length === 0) {
+      this.error = 
+33	;
+      return;
+    }
+    this.clinicalLoading = true;
+    try {
+      this.soapResult = await this.api.createConsultation(
+        this.soapChief.trim(), this.soapPresent.trim(), this.soapPast.trim(),
+        this.soapFamily.trim(), this.soapAge.trim(), this.soapSex.trim()
+      );
+      this.consultations = await this.api.consultations();
+    } catch (e) {
+      this.error = `生成咨询记录失败：${e}`;
+    } finally {
+      this.clinicalLoading = false;
+    }
+  }
+
+  private mentalQuestions(): string[] {
+    if (this.mentalInstrument === 
+34	感到紧张、焦虑或急切
+35	不能停止或控制担忧
+36	对各种各样的事情担忧过多
+37	很难放松下来
+38	由于不安而无法静坐
+39	变得容易烦恼或急躁
+40	感到似乎将有可怕的事情发生
+41	做事时提不起劲或没有兴趣
+42	感到心情低落、沮丧或绝望
+43	入睡困难、睡不安稳或睡眠过多
+44	感觉疲倦或没有活力
+45	食欲不振或吃太多
+46	觉得自己很糟，或觉得自己很失败
+47	对事物专注有困难
+48	动作或说话速度缓慢，或烦躁不安
+49	有不如死掉或用某种方式伤害自己的念头
+50	 ? 7 : 9;
+    const answers: number[] = [];
+    for (let i = 0; i < count; i++) {
+      answers.push(0);
+    }
+    this.mentalAnswers = answers;
+  }
+
+  private async submitMental(): Promise<void> {
+    this.clinicalLoading = true;
+    try {
+      this.mentalResult = await this.api.questionnaire(this.mentalInstrument, this.mentalAnswers, this.memberId);
+    } catch (e) {
+      this.error = `量表提交失败：${e}`;
+    } finally {
+      this.clinicalLoading = false;
+    }
+  }
+
+  private async chooseTongueImage(): Promise<void> {
+    try {
+      const photoPicker = new picker.PhotoViewPicker();
+      const result = await photoPicker.select();
+      if (result.photoUris.length === 0) {
+        return;
+      }
+      this.tongueUri = result.photoUris[0];
+      this.tongueLoading = true;
+      const file = fileIo.openSync(this.tongueUri, fileIo.OpenMode.READ_ONLY);
+      let buffer: ArrayBuffer;
+      try {
+        const stat = fileIo.statSync(file.fd);
+        buffer = new ArrayBuffer(stat.size);
+        fileIo.readSync(file.fd, buffer);
+      } finally {
+        fileIo.closeSync(file);
+      }
+      const base64 = new util.Base64Helper().encodeToStringSync(new Uint8Array(buffer));
+      this.tongueResult = await this.api.analyzeTongue(
+51	舌象服务暂时没有返回结果
+52	).map((item: string) => item.trim()).filter((item: string) => item.length > 0);
+    if (drugs.length === 0) {
+      return;
+    }
+    this.clinicalLoading = true;
+    try {
+      this.medResult = await this.api.checkMedication(drugs, this.memberId);
+    } catch (e) {
+      this.error = `用药检查失败：${e}`;
+    } finally {
+      this.clinicalLoading = false;
+    }
+  }
+
+  private async loadPreventive(): Promise<void> {
+    const age = Number(this.clinicalAge);
+    if (!Number.isFinite(age) || age <= 0) {
+      return;
+    }
+    this.clinicalLoading = true;
+    try {
+      this.preventiveItems = await this.api.preventive(age, this.clinicalSex);
+    } catch (e) {
+      this.error = `读取预防建议失败：${e}`;
+    } finally {
+      this.clinicalLoading = false;
+    }
+  }
+
+  private async revokeConsentAction(): Promise<void> {
+    this.consentLoading = true;
+    try {
+      await this.api.revokeConsent();
+      this.consentAccepted = false;
+      promptAction.showToast({ message: 
+53	 });
+    } catch (e) {
+      this.error = `撤回失败：${e}`;
+    } finally {
+      this.consentLoading = false;
+    }
+  }
+
+  private async acceptConsent(): Promise<void> {
+    this.consentLoading = true;
+    try {
+      await this.api.acceptConsent();
+      this.consentAccepted = true;
+      promptAction.showToast({ message: 
+54	 });
+    } catch (e) {
+      this.error = `同意失败：${e}`;
+    } finally {
+      this.consentLoading = false;
+    }
+  }
+
+  private async deleteGoal(goalId: string): Promise<void> {
+    try {
+      await this.api.deleteGoal(goalId);
+      await this.openGoals();
+      promptAction.showToast({ message: 
+55	 });
+    } catch (e) {
+      this.error = `删除目标失败：${e}`;
+    }
+  }
+
+  private async cancelTask(taskId: string): Promise<void> {
+    try {
+      await this.api.cancelTask(taskId);
+      await this.openGoals();
+    } catch (e) {
+      this.error = `取消任务失败：${e}`;
+    }
+  }
+
+  private async updateTask(taskId: string, complete: boolean): Promise<void> {
+    try {
+      if (complete) {
+        await this.api.completeTask(taskId);
+      } else {
+        await this.api.skipTask(taskId);
+      }
+      await this.openGoals();
+    } catch (e) {
+      this.error = `更新任务失败：${e}`;
+    }
+  }
+
+  private async applyProfileUpdate(updateId: string): Promise<void> {
+    try {
+      await this.api.applyUpdate(updateId);
+      await this.openTimeline();
+      promptAction.showToast({ message: 
+56	 });
+    } catch (e) {
+      this.error = `应用更新失败：${e}`;
+    }
+  }
+
+  private async openCoachDetail(coachId: string): Promise<void> {
+    this.page = 
+57	;
+    this.detailLoading = true;
+    try {
+      this.selectedCoach = await this.api.coachDetail(coachId);
+    } catch (e) {
+      this.error = `读取康养师失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async purchasePlan(planType: string): Promise<void> {
+    const seats = Math.max(1, Number(this.membershipSeats) || 1);
+    let familyId = this.selectedFamilyId;
+    if (planType === 
+58	会员已开通
+59	目标进度已更新
+60	;
+      await this.openGoals();
+    } catch (e) {
+      this.error = `新建目标失败：${e}`;
+    }
+  }
+
+  private async addTask(): Promise<void> {
+    if (this.newTaskTitle.trim().length === 0) {
+      return;
+    }
+    try {
+      await this.api.createTask(this.memberId, this.newTaskTitle.trim());
+      this.newTaskTitle = 
+61	;
+      await this.openGoals();
+    } catch (e) {
+      this.error = `新建任务失败：${e}`;
+    }
+  }
+
+  private async openMyConsultations(): Promise<void> {
+    this.page = 
+62	;
+    this.detailLoading = true;
+    try {
+      this.myConsultations = await this.api.myCoachConsultations();
+    } catch (e) {
+      this.error = `读取咨询失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async openConsultation(id: string): Promise<void> {
+    this.page = 
+63	;
+    this.detailLoading = true;
+    try {
+      this.selectedConsultation = await this.api.coachConsultation(id);
+    } catch (e) {
+      this.error = `读取咨询详情失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async sendCoachMessage(): Promise<void> {
+    const content = this.coachMessageText.trim();
+    if (content.length === 0 || !this.selectedConsultation.id) {
+      return;
+    }
+    try {
+      await this.api.sendCoachMessage(this.selectedConsultation.id, content);
+      this.coachMessageText = 
+64	;
+      this.selectedConsultation = await this.api.coachConsultation(this.selectedConsultation.id);
+    } catch (e) {
+      this.error = `发送失败：${e}`;
+    }
+  }
+
+  private async submitCoachQuestion(): Promise<void> {
+    if (!this.selectedCoach.accountId || this.coachQuestion.trim().length === 0) {
+      return;
+    }
+    this.coachSubmitting = true;
+    try {
+      await this.api.createCoachConsultation(this.selectedCoach.accountId, this.memberId, this.coachQuestion.trim());
+      promptAction.showToast({ message: 
+65	;
+    } catch (e) {
+      this.error = `提交咨询失败：${e}`;
+    } finally {
+      this.coachSubmitting = false;
+    }
+  }
+
+  private async openCoaches(): Promise<void> {
+    this.page = 
+66	;
+    this.detailLoading = true;
+    try {
+      this.coaches = await this.api.coaches();
+    } catch (e) {
+      this.error = `读取康养师失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async rebuildGoalsFromPersona(): Promise<void> {
+    this.goalRebuilding = true;
+    try {
+      const result = await this.api.rebuildGoals(this.memberId);
+      promptAction.showToast({ message: `按画像生成完成，新增 ${result.created ?? 0} 个目标` });
+      await this.openGoals();
+    } catch (e) {
+      this.error = `按画像生成目标失败：${e}`;
+    } finally {
+      this.goalRebuilding = false;
+    }
+  }
+
+  private async loadWeeklyReport(): Promise<void> {
+    try {
+      this.weeklyReport = await this.api.weeklyReport(this.memberId);
+    } catch (e) {
+      this.error = `读取周报失败：${e}`;
+    }
+  }
+
+  private async openGoals(): Promise<void> {
+    this.page = 
+67	;
+    this.detailLoading = true;
+    try {
+      this.goals = await this.api.goals(this.memberId);
+      this.tasks = await this.api.tasks(this.memberId);
+    } catch (e) {
+      this.error = `读取目标失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async openHistory(): Promise<void> {
+    this.page = 
+68	;
+    this.detailLoading = true;
+    try {
+      this.historyItems = await this.api.history(this.memberId);
+    } catch (e) {
+      this.error = `读取历史失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private openCheckupDetail(checkup: Checkup): void {
+    this.selectedCheckup = checkup;
+    this.page = 
+69	;
+    this.detailLoading = true;
+    try {
+      this.selectedDocument = await this.api.document(documentId);
+    } catch (e) {
+      this.error = `读取报告失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async parseSelectedDocument(): Promise<void> {
+    if (!this.selectedDocument.id) {
+      return;
+    }
+    try {
+      this.uploadText = 
+70	已触发解析
+71	我的家庭
+72	家庭名称不能为空
+73	家庭信息已更新
+74	请填写家庭名称
+75	家庭已创建
+76	请先选择家庭
+77	请填写成员姓名
+78	家庭成员已添加
+79	邀请码已生成
+80	家庭已删除
+81	请填写体检摘要或至少一项指标
+82	体检记录已新增
+83	;
+    this.detailLoading = true;
+    try {
+      this.checkups = await this.api.checkups(this.memberId);
+    } catch (e) {
+      this.error = `读取体检失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async pickAndUpload(): Promise<void> {
+    if (this.uploading) {
+      return;
+    }
+    try {
+      const documentPicker = new picker.DocumentViewPicker(this.context());
+      const uris = await documentPicker.select();
+      if (uris.length === 0) {
+        return;
+      }
+      const uri = uris[0];
+      const parts = uri.split(
+84	体检报告
+85	正在上传…
+86	上传成功，正在刷新…
+87	报告已上传，后端自动解析中
+88	正在触发解析…
+89	已触发解析，请稍后刷新
+90	;
+    this.detailLoading = true;
+    try {
+      this.documents = await this.api.documents(this.memberId);
+    } catch (e) {
+      this.error = `读取文档失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private openProfileEdit(): void {
+    const member = this.dossier.member ?? {};
+    const profile = this.dossier.profile ?? {};
+    const basic = profile.basic_info ?? {};
+    this.editName = member.name ?? 
+91	档案已保存
+92	基本信息
+93	康养体质
+94	过敏史
+95	用药情况
+96	既往史
+97	家族史
+98	手术史
+99	疫苗接种
+100	生活方式
+101	补充剂
+102	档案备注
+103	健康文档
+104	;
+    this.detailLoading = true;
+    try {
+      this.selectedConsultationRecord = await this.api.consultationDetail(record.id);
+    } catch (e) {
+      this.selectedConsultationRecord = record;
+      this.error = `读取咨询失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async exportSelectedConsultation(): Promise<void> {
+    if (!this.selectedConsultationRecord.id) return;
+    this.detailLoading = true;
+    try {
+      this.consultationMarkdown = await this.api.exportConsultation(this.selectedConsultationRecord.id);
+      promptAction.showToast({ message: 
+105	 });
+    } catch (e) {
+      this.error = `导出失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async startVoiceInput(): Promise<void> {
+    try {
+      const atManager = abilityAccessCtrl.createAtManager();
+      const permissions: Array<Permissions> = [
+106	请允许麦克风权限后使用语音输入
+107	已复制
+108	) {
+        lastUser = i;
+        break;
+      }
+    }
+    if (lastUser < 0) return;
+    const text = this.chatMessages[lastUser].text;
+    this.chatMessages = this.chatMessages.slice(0, lastUser);
+    this.input = text;
+    await this.sendChat();
+  }
+
+  private async deleteChatMessageAction(messageId: string): Promise<void> {
+    if (messageId.length === 0) return;
+    try {
+      await this.api.deleteChatMessage(messageId);
+      this.chatMessages = this.chatMessages.filter((message: ChatMessage) => message.id !== messageId);
+    } catch (e) {
+      this.error = `删除消息失败：${e}`;
+    }
+  }
+
+  private async openTongueDatasets(): Promise<void> {
+    this.page = 
+109	;
+    this.tongueDatasetLoading = true;
+    this.tongueDatasetOffset = 0;
+    try {
+      this.tongueStats = await this.api.tongueDatasetStats();
+      const samples = await this.api.tongueDatasetSamples(12, 0);
+      this.tongueSamples = samples.items ?? [];
+      this.tongueSampleTotal = samples.total ?? 0;
+      this.tongueBenchmark = await this.api.tongueDatasetBenchmark();
+    } catch (e) {
+      this.error = `读取舌象数据集失败：${e}`;
+    } finally {
+      this.tongueDatasetLoading = false;
+    }
+  }
+
+  private async loadTongueSamplePage(next: boolean): Promise<void> {
+    const offset = next ? this.tongueDatasetOffset + 12 : Math.max(0, this.tongueDatasetOffset - 12);
+    this.tongueDatasetLoading = true;
+    try {
+      const samples = await this.api.tongueDatasetSamples(12, offset);
+      this.tongueSamples = samples.items ?? [];
+      this.tongueSampleTotal = samples.total ?? this.tongueSampleTotal;
+      this.tongueDatasetOffset = offset;
+    } catch (e) {
+      this.error = `读取样本失败：${e}`;
+    } finally {
+      this.tongueDatasetLoading = false;
+    }
+  }
+
+  private tongueImageUrl(value: string): string {
+    if (value.startsWith(
+110	;
+    this.detailLoading = true;
+    try {
+      this.profileUpdates = await this.api.updates(this.memberId);
+    } catch (e) {
+      this.error = `读取待确认更新失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async openPersona(): Promise<void> {
+    this.page = 
+111	);
+      this.personaEditing = false;
+    } catch (e) {
+      this.persona = {};
+      this.error = `读取人物画像失败：${e}`;
+    } finally {
+      this.personaLoading = false;
+    }
+  }
+
+  private async rebuildPersona(): Promise<void> {
+    this.personaLoading = true;
+    try {
+      this.persona = await this.api.rebuildPersona(this.memberId);
+      promptAction.showToast({ message: `人物画像已重建（version ${this.persona.version ?? 1}）` });
+      await this.openPersona();
+    } catch (e) {
+      this.error = `重建失败：${e}`;
+    } finally {
+      this.personaLoading = false;
+    }
+  }
+
+  private async savePersona(): Promise<void> {
+    const adherence = Number(this.personaAdherence);
+    if (Number.isNaN(adherence) || adherence < 0 || adherence > 100) {
+      promptAction.showToast({ message: 
+112	画像摘要不能为空
+113	人物画像已保存
+114	;
+    await this.refreshModelData();
+  }
+
+  private async refreshModelData(): Promise<void> {
+    try {
+      this.modelProviders = await this.api.modelProviders();
+      this.providerConfigs = await this.api.providersFiltered();
+    } catch (e) {
+      this.error = `读取模型列表失败：${e}`;
+    }
+  }
+
+  private chooseProviderForConfig(provider: ModelProviderItem): void {
+    this.modelManageProvider = provider.id ?? provider.name ?? 
+115	API Key 已保存
+116	正在验证…
+117	}`;
+      this.modelVerifyMessage = valid ? `验证通过${message.length > 0 ? 
+118	}` :
+        `验证失败${message.length > 0 ? 
+119	}`;
+    } catch (e) {
+      this.modelVerifyMessage = `验证失败：${e}`;
+    } finally {
+      this.modelManageBusy = false;
+    }
+  }
+
+  private editCustomModel(model: ModelItem): void {
+    this.editingModelId = model.model_config_id ?? 
+120	请填写供应商和模型 ID
+121	模型已更新
+122	自定义模型已添加
+123	;
+      await this.refreshModelData();
+    } catch (e) {
+      this.error = `保存模型失败：${e}`;
+    } finally {
+      this.modelManageBusy = false;
+    }
+  }
+
+  private async deleteCustomProvider(provider: ModelProviderItem): Promise<void> {
+    const id = provider.id ?? provider.name ?? 
+124	供应商已删除
+125	模型已删除
+126	请填写供应商名称和服务地址
+127	自定义供应商已添加
+128	已选择模型
+129	舌象/健康图片
+130	;
+    } catch (e) {
+      this.error = `选择图片失败：${e}`;
+    }
+  }
+
+  private async pickChatFile(): Promise<void> {
+    try {
+      const documentPicker = new picker.DocumentViewPicker(this.context());
+      const uris = await documentPicker.select();
+      if (uris.length === 0) {
+        return;
+      }
+      const uri = uris[0];
+      const file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+      let buffer: ArrayBuffer;
+      try {
+        const stat = fileIo.statSync(file.fd);
+        buffer = new ArrayBuffer(stat.size);
+        fileIo.readSync(file.fd, buffer);
+      } finally {
+        fileIo.closeSync(file);
+      }
+      const base64 = new util.Base64Helper().encodeToStringSync(new Uint8Array(buffer));
+      const nameParts = uri.split(
+131	附件
+132	;
+      this.chatTongueAnalysis = {};
+    } catch (e) {
+      this.error = `选择文件失败：${e}`;
+    }
+  }
+
+  private async sendChat(): Promise<void> {
+    const text = this.input.trim();
+    if ((text.length === 0 && this.attachmentUrl.length === 0) || this.chatLoading) {
+      return;
+    }
+    this.chatMessages.push({ role: 
+133	[文件]
+134	[图片]
+135	暂时没有返回内容
+136	急症预警
+137	心理危机
+138	立即就医
+139	安全提示：回复中出现急症/心理危机警示，请优先联系急救或专业机构，不要只依赖在线建议。
+140	用药安全阻断
+141	用药安全提示
+142	用药安全提示：请核对正在使用的药物，必要时咨询医生或药师。
+143	;
+    await this.loadChatSessions();
+    if (this.familyMembers.length === 0) {
+      try {
+        this.families = await this.api.families();
+        if (this.families.length > 0 && this.families[0].id) {
+          const detail = await this.api.family(this.families[0].id);
+          this.familyMembers = detail.members ?? [];
+        }
+      } catch (ignored) {
+      }
+    }
+  }
+
+  private async loadChatSessions(): Promise<void> {
+    this.chatSessionsLoading = true;
+    try {
+      this.chatSessions = await this.api.conversations();
+    } catch (e) {
+      this.error = `读取问询历史失败：${e}`;
+    } finally {
+      this.chatSessionsLoading = false;
+    }
+  }
+
+  private visibleChatSessions(): ConversationItem[] {
+    const keyword = this.chatSearch.trim().toLowerCase();
+    if (keyword.length === 0) return this.chatSessions;
+    return this.chatSessions.filter((item: ConversationItem) =>
+      (item.title ?? 
+144	}` });
+        }
+      });
+      this.chatMessages = converted;
+      this.conversationId = id;
+    } catch (e) {
+      this.error = `读取会话失败：${e}`;
+    } finally {
+      this.chatLoading = false;
+    }
+  }
+
+  private newChat(): void {
+    this.conversationId = 
+145	;
+    this.showChatSessions = false;
+  }
+
+  private async removeChatSession(item: ConversationItem): Promise<void> {
+    const id = this.sessionId(item);
+    if (id.length === 0) return;
+    try {
+      await this.api.deleteConversation(id);
+      if (this.conversationId === id) this.newChat();
+      await this.loadChatSessions();
+    } catch (e) {
+      this.error = `删除会话失败：${e}`;
+    }
+  }
+
+  private async switchChatMember(member: FamilyMemberInfo): Promise<void> {
+    if (!member.id || member.id === this.memberId) return;
+    this.detailLoading = true;
+    try {
+      await this.api.setDefaultMember(member.id);
+      this.memberId = member.id;
+      this.familyName = member.name ?? this.familyName;
+      this.accountName = member.name ?? this.accountName;
+      const dossier = await this.api.dossier(member.id);
+      this.dossier = dossier;
+      this.memberId = dossier.member?.id ?? member.id;
+      this.accountName = dossier.member?.name ?? member.name ?? this.accountName;
+      this.conversationId = 
+146	;
+      this.chatMessages = [];
+      this.chatMemberPicker = false;
+    } catch (e) {
+      this.error = `切换成员失败：${e}`;
+    } finally {
+      this.detailLoading = false;
+    }
+  }
+
+  private async openEscalation(): Promise<void> {
+    this.showEscalation = true;
+    this.escalationReason = this.escalationReason.length > 0 ? this.escalationReason : this.input;
+    try {
+      this.escalations = await this.api.escalations();
+    } catch (ignored) {
+    }
+  }
+
+  private async submitEscalation(): Promise<void> {
+    if (this.escalationReason.trim().length === 0) {
+      promptAction.showToast({ message: 
+147	已提交人工升级，康养师会尽快处理
+148	;
+    } catch (e) {
+      this.error = `提交升级失败：${e}`;
+    } finally {
+      this.escalationLoading = false;
+    }
+  }
+
+  private openInviteLanding(): void {
+    this.page = 
+149	请输入邀请码
+150	邀请码无效或已过期
+151	本人
+152	成员
+153	年龄未填
+154	体质未评估
+155	灵动康养云
+156	慢慢来，今天想聊什么？
+157	你的康养陪伴空间。记录身体、睡眠与心情，也记录被照顾的每一天。
+158	手机号
+159	密码
+160	正在进入…
+161	进入我的康养空间
+162	第一次来？注册新账号
+163	登录即表示同意健康档案仅用于日常康养参考
+164	)
+    .backgroundColor(COLOR_BG)
+  }
+
+  @Builder
+  private topBar(): void {
+    Row() {
+      Column({ space: 2 }) {
+        Text(`早上好，${this.accountName || 
+165	今天也慢慢来，先照顾自己
+166	灵
+167	今天，想了解什么？
+168	把此刻最在意的一件事说清楚，剩下的我们一步步来。
+169	开启康养问询
+170	健康工具
+171	档案完整度
+172	)
+          if (this.missing.length > 0) {
+            Text(`还差 ${this.missing.length} 项：${this.missing.join(
+173	档案已完善，继续保持。
+174	最近体检
+175	全部 ›
+176	日期未填
+177	机构未填
+178	已归档
+179	暂无体检记录，上传报告后自动解析归档
+180	家庭空间
+181	管理 ›
+182	设备与数据
+183	标准蓝牙连接 ›
+184	康养问询
+185	我的档案
+186	模型
+187	思考开
+188	思考关
+189	健康
+190	历史
+191	升级
+192	关闭
+193	)
+      }
+      if (this.showChatHealth) {
+        Column({ space: 4 }) {
+          Row() {
+            Text(`档案完整度 ${this.completeness}%`).fontSize(12).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK).layoutWeight(1)
+            Text(
+194	)
+          if (this.missing.length > 0) {
+            Text(`待补：${this.missing.join(
+195	).fontSize(10).fontColor(COLOR_SUB).maxLines(2)
+          }
+          Text(`最近体检：${this.latestCheckup()?.checkup_date ?? 
+196	} · 文档 ${(this.dossier.documents ?? []).length} 份`)
+            .fontSize(9).fontColor(COLOR_SUB)
+        }.alignItems(HorizontalAlign.Start).padding(10).width(
+197	搜索问询历史
+198	新问询
+199	暂无历史问询
+200	未命名问询
+201	打开
+202	删除
+203	健康咨询知情同意
+204	问询会结合你的健康档案提供康养参考，不替代医生诊断。请确认你已了解并同意。
+205	处理中…
+206	同意并继续
+207	复制
+208	重新生成
+209	联系康养师
+210	正在结合健康档案整理…
+211	移除
+212	停止
+213	语音
+214	图片
+215	文件
+216	说说此刻的感受，或想问的一件事…
+217	发送
+218	人工升级
+219	紧急或需要康养师跟进时提交；急症请直接拨打 120。
+220	急症
+221	紧急
+222	一般
+223	需要协助的原因
+224	联系方式（选填）
+225	提交中…
+226	提交升级
+227	)
+              .enabled(!this.escalationLoading)
+              .onClick(() => { this.submitEscalation(); })
+            Blank()
+            Text(`已有 ${this.escalations.length} 条记录`).fontSize(9).fontColor(COLOR_SUB)
+          }.width(
+228	健康档案
+229	刷新
+230	我的康养档案
+231	查看完整报告
+232	暂无体检记录
+233	完整健康档案
+234	编辑档案
+235	体检列表
+236	历史记录
+237	目标与任务
+238	时间线
+239	趋势
+240	设备
+241	更新
+242	家庭成员
+243	人物画像
+244	基本资料和体质可编辑；体检、文档与 PC 使用同一后端数据。
+245	受邀注册
+246	输入邀请码，加入家人的健康档案空间。
+247	例如 ABC12345
+248	校验中…
+249	校验
+250	邀请码有效
+251	)
+            Text(`邀请类型：${this.inviteLandingResult.invite_type === 
+252	家庭邀请
+253	用户邀请
+254	).length > 0) {
+              Text(`邀请家庭：${this.inviteLandingResult.family_name}`).fontSize(10).fontColor(COLOR_SUB)
+            }
+            Button(
+255	注册新账号
+256	用户名（至少 2 位）
+257	密码（至少 6 位）
+258	我已阅读并同意
+259	《用户协议与隐私政策》
+260	注册中…
+261	注册并登录
+262	注册后进入首次引导，完善档案
+263	先完善你的康养档案
+264	这些信息会作为问询和档案的基础，可随后在档案里继续补充。
+265	姓名
+266	性别（男/女）
+267	出生日期 YYYY-MM-DD
+268	身高 cm
+269	体重 kg
+270	常住城市
+271	保存中…
+272	完成引导，进入首页
+273	暂无历史记录
+274	未命名记录
+275	记录
+276	体检记录
+277	新增
+278	体检日期 YYYY-MM-DD
+279	体检机构
+280	体检摘要
+281	指标名
+282	值
+283	单位
+284	保存体检记录
+285	暂无摘要
+286	上传
+287	暂无健康文档
+288	未命名文档
+289	未知
+290	常住地
+291	职业
+292	婚姻状况
+293	紧急联系人
+294	紧急联系电话
+295	康养体质（如 阳虚质）
+296	以下每行一项，保存时追加到档案：
+297	过敏史（每行一项）
+298	用药情况（每行一项）
+299	既往史（每行一项）
+300	家族史（每行一项）
+301	手术史（每行一项）
+302	疫苗接种（每行一项）
+303	补充剂（每行一项）
+304	睡眠：如 23:00-7:00，约 7 小时
+305	饮食：如清淡、少油少盐
+306	运动：如每周 3 次快走
+307	吸烟：不吸/每日 5 支
+308	饮酒：不饮/偶尔
+309	情志：如工作压力较大
+310	标签（逗号/顿号分隔），如高血压、素食
+311	保存档案
+312	体检详情
+313	)
+        }
+        Text(`指标 ${(this.selectedCheckup.items ?? []).length} 项`).fontSize(12)
+          .fontColor(COLOR_PURPLE).width(
+314	报告详情
+315	解析
+316	报告
+317	)
+        Text(`状态：${this.selectedDocument.status ?? 
+318	解析原文尚未生成，点右上角「解析」触发。
+319	按画像生成
+320	周报
+321	本周周报
+322	新目标标题
+323	目标值
+324	添加目标
+325	当前值
+326	保存进度
+327	健康目标
+328	暂无目标
+329	未命名目标
+330	} / 目标 ${goal.target_value ?? 
+331	记录进度
+332	新任务标题
+333	添加任务
+334	任务
+335	暂无任务
+336	未命名任务
+337	完成
+338	跳过
+339	取消
+340	健康时间线
+341	).padding({ top: 14 })
+        if (this.detailLoading) {
+          LoadingProgress().width(32).height(32).color(COLOR_PURPLE)
+        } else {
+          if (this.profileUpdates.length > 0) {
+            Text(`待确认更新 ${this.profileUpdates.length} 条`).fontSize(12)
+              .fontColor(
+342	档案更新建议
+343	应用
+344	暂无时间线事件
+345	未命名事件
+346	体检趋势
+347	).padding({ top: 14, left: 12, right: 16 })
+      if (this.detailLoading) {
+        LoadingProgress().width(32).height(32).color(COLOR_PURPLE)
+      } else {
+        Text(`异常指标 ${this.trendsData.abnormal_count ?? 0} 项`).fontSize(13)
+          .fontColor(COLOR_PURPLE).width(
+348	}`).fontSize(13)
+                    .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+                  Text(`${item.point_count ?? 0} 个数据点 · ${item.analysis ?? 
+349	标准蓝牙扫描
+350	停止扫描
+351	扫描
+352	)
+        if (this.bleStatus.length > 0) {
+          Text(this.bleStatus).fontSize(10).fontColor(COLOR_SUB)
+        }
+        if (this.bleHeartRate.length > 0) {
+          Text(`实时心率：${this.bleHeartRate}（${this.bleConnectedName}）`)
+            .fontSize(12).fontColor(COLOR_PURPLE)
+        }
+        if (this.bleBloodPressure.length > 0) {
+          Text(`血压：${this.bleBloodPressure}`).fontSize(12).fontColor(COLOR_PURPLE)
+        }
+        if (this.bleSpo2.length > 0) {
+          Text(`血氧：${this.bleSpo2}`).fontSize(12).fontColor(COLOR_PURPLE)
+        }
+        if (this.bleWeight.length > 0) {
+          Text(`体重：${this.bleWeight}`).fontSize(12).fontColor(COLOR_PURPLE)
+        }
+        if (this.bleTemperature.length > 0) {
+          Text(`体温：${this.bleTemperature}`).fontSize(12).fontColor(COLOR_PURPLE)
+        }
+        if (this.bleGlucose.length > 0) {
+          Text(`血糖：${this.bleGlucose}`).fontSize(12).fontColor(COLOR_PURPLE)
+        }
+        ForEach(this.bleDevices, (device: BleDeviceInfo) => {
+          Column({ space: 2 }) {
+            Text(device.name).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(`${device.services} · ${device.rssi} dBm · ${device.deviceId}`).fontSize(9)
+              .fontColor(COLOR_SUB)
+          }.alignItems(HorizontalAlign.Start).padding(10).width(
+353	标准 BLE 连接与解析下一步接入。
+354	暂无已登记设备
+355	}`).fontSize(10)
+                  .fontColor(COLOR_SUB)
+                Text(`状态：${device.status ?? 
+356	} · 最近同步：${device.last_sync_at ?? 
+357	鸿蒙标准 BLE 连接正在迁移；当前可查看后端已登记设备和同步状态。
+358	心理量表
+359	请选择最近两周内，以下问题困扰你的频率。
+360	完全不会
+361	几天
+362	一半以上
+363	几乎每天
+364	计算中…
+365	提交并计算
+366	)
+          .enabled(!this.clinicalLoading)
+          .onClick(() => { this.submitMental(); })
+        if (this.mentalResult.score !== undefined) {
+          Column({ space: 4 }) {
+            Text(`得分：${this.mentalResult.score}`).fontSize(16).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_PURPLE)
+            Text(`程度：${this.mentalResult.severity ?? this.mentalResult.level ?? 
+367	结构化问询
+368	描述当前症状或困扰…
+369	分析症状
+370	)
+          .onClick(() => { this.runTriage(); })
+        if (this.triageResult.level) {
+          Text(`分级：${this.triageResult.level}`).fontSize(12).fontColor(COLOR_PURPLE)
+          Text(this.triageResult.emergency_advice ?? this.triageResult.advice ?? 
+371	舌象分析
+372	结构化咨询记录（SOAP）
+373	心理量表（PHQ-9 / GAD-7）
+374	用药安全
+375	药品名，用逗号分隔
+376	检查用药
+377	)
+          .onClick(() => { this.runMedication(); })
+        if (this.medResult.risk_level) {
+          Text(`风险：${this.medResult.risk_level}`).fontSize(12).fontColor(COLOR_PURPLE)
+          ForEach(this.medResult.advice ?? [], (advice: string) => {
+            Text(`· ${advice}`).fontSize(11).fontColor(COLOR_INK)
+          }, (advice: string, index: number) => `${index}`)
+        }
+        Text(
+378	年龄
+379	性别
+380	获取预防建议
+381	模型管理
+382	可配置 API Key、服务地址，验证连通性，并添加自定义模型/供应商；留空使用系统默认模型。
+383	当前选择
+384	系统默认模型
+385	新增供应商
+386	新增自定义供应商
+387	供应商标识（英文，如 my-gateway）
+388	显示名称
+389	服务地址 Base URL
+390	创建供应商
+391	) {
+          Column({ space: 8 }) {
+            Row() {
+              Text(`配置：${this.modelManageProvider}`).fontSize(13).fontWeight(FontWeight.Bold)
+                .fontColor(COLOR_INK).layoutWeight(1)
+              Text(
+392	Base URL（可选）
+393	保存
+394	验证中…
+395	验证 Key
+396	通过
+397	已保存
+398	添加自定义模型
+399	模型 ID（与控制台一致）
+400	显示名称（可选）
+401	保存模型
+402	添加模型
+403	供应商
+404	配置
+405	编辑
+406	已选
+407	选择
+408	自定义供应商
+409	API Key 由后端加密保存；验证与自定义模型均走 PC 相同接口。
+410	关于与隐私
+411	HarmonyOS 原生版 1.0.0
+412	医学基础上的康养护理记录与问询工具，不提供诊断、处方或治疗。
+413	隐私说明
+414	1. 健康档案仅用于你的康养记录、问询上下文与报告解析。
+415	2. 数据保存在你的账号下，不向无关第三方出售。
+416	3. 上传的报告仅用于解析和归档，可随时在档案中管理。
+417	4. 问询内容会结合档案生成参考建议，不替代医生判断。
+418	5. 如需注销或删除数据，请通过应用内反馈联系管理员。
+419	6. 问询由 AI 生成，可能存在错误；不构成诊断、处方或治疗建议。
+420	7. 舌象/图片仅用于本次分析与档案记录，不会用于训练第三方模型。
+421	8. 急症或心理危机请立即拨打 120 / 12356，不要仅依赖在线回复。
+422	服务地址
+423	).fontSize(10).fontColor(COLOR_SUB)
+          Text(`版本：${this.appVersionName} · 全原生 ArkUI`).fontSize(10).fontColor(COLOR_SUB)
+        }.alignItems(HorizontalAlign.Start).padding(16).width(
+424	咨询详情
+425	导出
+426	咨询记录
+427	}`)
+              .fontSize(10).fontColor(COLOR_SUB)
+            Text(`分级：${this.selectedConsultationRecord.triage_level ?? 
+428	S · 主观
+429	O · 客观
+430	A · 评估
+431	P · 计划
+432	Markdown 导出
+433	舌象公开数据集
+434	).padding({ top: 14 })
+        if (this.tongueDatasetLoading) {
+          LoadingProgress().width(32).height(32).color(COLOR_PURPLE)
+        } else {
+          Column({ space: 4 }) {
+            Text(`${this.tongueStats.dataset_count ?? 0} 个数据集`).fontSize(18)
+              .fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(`共 ${this.tongueStats.total_samples ?? 0} 条样本元数据`).fontSize(11).fontColor(COLOR_SUB)
+          }.alignItems(HorizontalAlign.Start).padding(14).width(
+435	)
+          .backgroundColor(COLOR_CARD).borderRadius(14)
+          ForEach(this.tongueDatasetNames(), (name: string) => {
+            Row() {
+              Text(name).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+              Text(`${this.tongueStats.datasets?.[name]?.count ?? 0} 条`).fontSize(10).fontColor(COLOR_SUB)
+            }.padding(10).width(
+436	模型基线评测
+437	).margin({ top: 4 })
+            ForEach(this.tongueBenchmarkNames(), (name: string) => {
+              Text(`${name} · ${this.tongueBenchmark.datasets?.[name]?.samples ?? 0} 样本`).fontSize(10)
+                .fontColor(COLOR_SUB).width(
+438	样本预览
+439	数据集
+440	未标注
+441	上一页
+442	下一页
+443	)
+          Text(`共 ${this.tongueSampleTotal} 条，当前偏移 ${this.tongueDatasetOffset}`)
+            .fontSize(9).fontColor(COLOR_SUB)
+        }
+      }.padding({ left: 16, right: 16, bottom: 80 })
+    }.height(
+444	主诉（必填）
+445	现病史
+446	生成中…
+447	生成 SOAP 记录
+448	)
+          .enabled(!this.clinicalLoading)
+          .onClick(() => { this.submitSoap(); })
+        if (this.soapResult.id) {
+          Column({ space: 6 }) {
+            Text(`状态：${this.soapResult.status ?? 
+449	历史咨询记录
+450	查看详情 / 导出 ›
+451	康养师详情
+452	康养师
+453	} · ${this.selectedCoach.yearsExperience ?? 0} 年经验 · ${this.selectedCoach.isOnline ? 
+454	离线
+455	)
+          Text(`评分 ${this.selectedCoach.rating ?? 
+456	} · 咨询 ${this.selectedCoach.consultationCount ?? 0} 次`)
+            .fontSize(11).fontColor(COLOR_PURPLE).width(
+457	)
+          if ((this.selectedCoach.specialties ?? []).length > 0) {
+            Text(`擅长：${(this.selectedCoach.specialties ?? []).join(
+458	发起咨询
+459	描述想咨询的问题…
+460	提交咨询
+461	我的康养咨询
+462	暂无咨询记录
+463	康养咨询
+464	)
+          }, (message: CoachMessage, index: number) => message.id ?? `${index}`)
+          if (this.selectedConsultation.final_advice) {
+            Text(`康养师建议：${this.selectedConsultation.final_advice}`)
+              .fontSize(12).fontColor(COLOR_INK).padding(10).width(
+465	补充说明…
+466	分析中…
+467	选择舌象照片并分析
+468	舌象分析仅用于康养参考，不替代医生诊断。
+469	待确认更新
+470	暂无待确认更新
+471	忽略
+472	重建
+473	画像摘要
+474	健康素养
+475	依从性 0-100
+476	健康目标（每行一项）
+477	风险标签（逗号分隔）
+478	暂无人物画像，可点击重建生成。
+479	生成人物画像
+480	).fontSize(12).fontColor(COLOR_INK)
+            Text(`健康素养：${this.persona.health_literacy ?? 
+481	} · 依从性：${Math.round((this.persona.adherence ?? 0) * 100)}%`)
+              .fontSize(10).fontColor(COLOR_SUB)
+          }.alignItems(HorizontalAlign.Start).padding(12).width(
+482	风险标签
+483	近期关注
+484	}${concern.count !== undefined ? `（提及 ${concern.count} 次）` : 
+485	画像目标
+486	编辑画像
+487	家庭档案
+488	邀请
+489	新建
+490	家庭名称，如：我的家庭
+491	备注（可选）
+492	创建中…
+493	创建家庭
+494	家庭名称
+495	备注
+496	家庭
+497	家庭邀请码
+498	家人登录后在「我的-家庭档案」输入邀请码即可加入
+499	添加成员
+500	删除家庭
+501	成员姓名/昵称
+502	配偶
+503	子女
+504	父母
+505	亲属
+506	保存成员
+507	未命名成员
+508	当前
+509	切换到此成员
+510	账号与设备
+511	未命名
+512	}）`)
+            .fontSize(10).fontColor(COLOR_SUB)
+          Text(`服务地址：https://tend.ldityun.com`).fontSize(10).fontColor(COLOR_SUB)
+          Text(`版本：${this.appVersionName} · 全原生 ArkUI`).fontSize(10).fontColor(COLOR_SUB)
+        }.alignItems(HorizontalAlign.Start).padding(14).width(
+513	隐私与安全
+514	健康数据仅用于你的档案、问询上下文与报告解析；不上传无关第三方。
+515	蓝牙权限仅在你点击扫描/连接设备时使用；可随时在系统设置关闭。
+516	急症/心理危机请拨打 120 或 12356。
+517	查看关于与隐私
+518	撤回知情同意
+519	退出登录
+520	会员中心
+521	).padding({ top: 14, left: 12, right: 16 })
+      Text(`当前状态：${this.membership.status ?? 
+522	).padding({ left: 16 })
+      Text(`套餐：${this.membership.plan_type ?? 
+523	} · 剩余 ${this.membership.days_left ?? 0} 天`)
+        .fontSize(11).fontColor(COLOR_SUB).width(
+524	家庭套餐人数
+525	人
+526	).padding({ left: 16 })
+      if (this.membership.expires_at) {
+        Text(`到期：${this.membership.expires_at}`).fontSize(11).fontColor(COLOR_SUB)
+          .width(
+527	按人数计费
+528	个人套餐
+529	处理中
+530	开通
+531	开发期支付为模拟支付，不会真实扣款；家庭套餐按人数计费。
+532	我的咨询
+533	暂无康养师
+534	} · ${coach.yearsExperience ?? 0} 年经验`).fontSize(10)
+                  .fontColor(COLOR_SUB)
+                Text(coach.introduction ?? 
+535	在线
+536	我的
+537	康养用户
+538	灵动康养云 · 鸿蒙原生版
+539	关于
+540	设置
+541	)
+      Text(`会员状态：${this.membership.status ?? 
+542	} · 剩余 ${this.membership.days_left ?? 0} 天`)
+        .fontSize(11).fontColor(COLOR_SUB)
+      Button(
+543	本应用仅用于日常康养记录与问询参考，不替代专业医疗判断。
+544	正在打开康养空间…

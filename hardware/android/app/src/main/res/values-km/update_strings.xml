@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-51：系统下载更新包 + 安装提示 -->
+    <string name="update_download_title">កំពុងទាញយកបច្ចុប្បន្នភាពកម្មវិធី</string>
+    <string name="update_downloading_started">បានចាប់ផ្តើមទាញយក។ អ្នកអាចចាក់សោអេក្រង់ ឬប្តូរកម្មវិធី; នឹងរំលឹកដំឡើងពេលរួចរាល់។</string>
+    <string name="update_download_failed_title">ទាញយកបច្ចុប្បន្នភាពបរាជ័យ</string>
+    <string name="update_download_failed_msg">ទាញយកបរាជ័យ ឬកញ្ចប់មិនឆ្លងកាត់ការផ្ទៀងផ្ទាត់។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
+    <string name="update_done_title">បានទាញយកបច្ចុប្បន្នភាពរួចរាល់</string>
+    <string name="update_done_version">កំណែ: %1$s</string>
+    <string name="update_install_now">ដំឡើងឥឡូវ</string>
+    <string name="update_later">ពេលក្រោយ</string>
+    <string name="update_go_authorize">អនុញ្ញាតដំឡើង</string>
+    <string name="update_authorize_hint">សូមអនុញ្ញាតដំឡើងកម្មវិធីពីប្រភពមិនស្គាល់ រួចដំឡើងម្តងទៀត។</string>
+    <string name="update_channel_name">បច្ចុប្បន្នភាពកម្មវិធី</string>
+    <string name="update_channel_desc">ការបញ្ចប់ទាញយក និងការរំលឹកដំឡើង។</string>
+    <string name="update_notification_title">បានទាញយកបច្ចុប្បន្នភាពរួចរាល់។ ប៉ះដើម្បីដំឡើង</string>
+    <string name="update_install_unavailable">មិនអាចបើកកម្មវិធីដំឡើងប្រព័ន្ធបានទេ។ សូមពិនិត្យសិទ្ធិដំឡើង។</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">Kuota keahlian &amp; pek TOKEN</string>
+    <string name="token_entry_title">Kuota &amp; pek TOKEN</string>
+    <string name="token_entry_desc">Lihat kuota pelan, baki TOKEN dan sejarah pembelian</string>
+    <string name="token_current_account">Akaun semasa: %1$s</string>
+    <string name="token_loading">Memuatkan maklumat kuota…</string>
+    <string name="token_load_failed">Gagal memuatkan kuota, cuba lagi nanti</string>
+    <string name="token_retry">Muat semula</string>
+    <string name="token_close">Tutup</string>
+    <string name="token_quota_title">Kuota pelan tahunan (digunakan / baki)</string>
+    <string name="token_quota_features">Penggunaan kuota pelan</string>
+    <string name="token_usage_unavailable">Butiran kuota pelan belum tersedia</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">Penghuraian laporan / arkib</string>
+    <string name="token_feature_analysis">Analisis kesihatan</string>
+    <string name="token_feature_used_remaining">%1$s: digunakan %2$d / baki %3$d</string>
+    <string name="token_purchase_count">Bilangan pembelian pelan: %1$d</string>
+    <string name="token_balance">Baki TOKEN: %1$d mata</string>
+    <string name="token_total_purchased">Jumlah dibeli %1$d mata</string>
+    <string name="token_total_used">Jumlah digunakan %1$d mata</string>
+    <string name="token_daily_used">Digunakan hari ini %1$d mata</string>
+    <string name="token_packs_title">Pek TOKEN (5 tier)</string>
+    <string name="token_pack_title">%1$s · %2$d mata</string>
+    <string name="token_pack_equivalence">AI chat %1$d · penghuraian laporan %2$d · analisis kesihatan %3$d</string>
+    <string name="token_pack_validity">Sah %1$d hari · kira-kira ¥%2$s setiap mata</string>
+    <string name="token_buy">Beli sekarang</string>
+    <string name="token_purchasing">Membeli…</string>
+    <string name="token_purchased">Pembelian berjaya, baki %1$d mata</string>
+    <string name="token_purchase_failed">Pembelian gagal, cuba lagi nanti</string>
+    <string name="token_orders_title">Pesanan pelan &amp; TOKEN</string>
+    <string name="token_order_item">Pesanan %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">Tiada pesanan lagi</string>
+    <string name="token_ledger_title">Lejar penggunaan</string>
+    <string name="token_ledger_item">%1$s %2$d mata · %3$s</string>
+    <string name="token_no_ledger">Tiada rekod penggunaan</string>
+    <string name="token_source_purchase">Pembelian</string>
+    <string name="token_source_consume">Penggunaan</string>
+    <string name="token_required_title">Kuota habis</string>
+    <string name="token_required_message">Kuota anda habis. Beli pek TOKEN untuk meneruskan. Mata hanya untuk AI chat, penghuraian laporan dan analisis kesihatan.</string>
+    <string name="token_required_detail">Diperlukan %1$d mata, baki semasa %2$d mata</string>
+    <string name="token_feature_label">Ciri: %1$s</string>
+    <string name="token_view_membership">Lihat pusat keahlian</string>
+    <string name="token_footer_note">Mata hanya boleh digunakan oleh akaun semasa dan tidak boleh dipindahkan atau dikongsi.</string>
+    <string name="token_refund_note">Pesanan belum dibayar boleh dibatalkan; bayaran balik berdasarkan mata yang belum digunakan; mata telah digunakan tidak boleh dikembalikan.</string>
+    <string name="token_privacy_note">Data digunakan hanya untuk kuota dan pesanan akaun ini dan tidak dikongsi dengan orang lain.</string>
+    <string name="token_daily_limit_note">Setiap akaun boleh menggunakan maksimum %1$d mata sehari.</string>
+</resources>

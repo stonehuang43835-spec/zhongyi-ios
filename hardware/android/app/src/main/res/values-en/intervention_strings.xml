@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-93：首页 AI 今日行动卡 -->
+    <string name="iv_title">Today\'s AI actions</string>
+    <string name="iv_subtitle">Generated from your health data and adherence history</string>
+    <string name="iv_loading">Loading today\'s actions…</string>
+    <string name="iv_load_failed">Failed to load today\'s actions</string>
+    <string name="iv_kept_previous">Showing the last record · updated %1$s</string>
+    <string name="iv_level_call">Call-level alert</string>
+    <string name="iv_level_immediate">Immediate note</string>
+    <string name="iv_level_weekly">Weekly note</string>
+    <string name="iv_trust_behavior">Behavior-based</string>
+    <string name="iv_trust_trend">Trend-based</string>
+    <string name="iv_trust_external">External reference</string>
+    <string name="iv_trust_hint">Data trust tiers: behavior records are most reliable, trends next, external data for reference only.</string>
+    <string name="iv_why">Why</string>
+    <string name="iv_done">Done</string>
+    <string name="iv_skip">Skip</string>
+    <string name="iv_status_done">Done</string>
+    <string name="iv_status_skipped">Skipped</string>
+    <string name="iv_adherence">Adherence</string>
+    <string name="iv_adherence_format">Behavior adherence %1$d%% · Medication adherence %2$d%%</string>
+    <string name="iv_streak">Completed %1$d days in a row</string>
+    <string name="iv_streak_zero">Streak starts today</string>
+    <string name="iv_alerts_title">Alerts</string>
+    <string name="iv_action_failed">Action failed, please retry later</string>
+    <string name="iv_action_done">Marked as done</string>
+    <string name="iv_action_skipped">Marked as skipped</string>
+    <string name="iv_empty">No actions for today yet; it will update automatically</string>
+    <string name="iv_disclaimer">For daily wellness and adherence support only, not a diagnosis or prescription. Follow clinician advice for medication and treatment.</string>
+    <string name="iv_updated">Updated %1$s</string>
+    <string name="iv_streak_label">Streak</string>
+</resources>

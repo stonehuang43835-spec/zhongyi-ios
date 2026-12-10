@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">Hindi available ang boses</string>
+    <string name="voice_unavailable_message">Walang available na serbisyo ng speech recognition sa device na ito. Mag-install o mag-enable sa system settings, o gumamit ng teksto.</string>
+    <string name="voice_use_text">Gumamit ng teksto</string>
+    <string name="voice_error_message">Bigo ang speech recognition. Maaari kang gumamit ng teksto.</string>
+    <string name="voice_error_status">Hindi narinig. I-tap para subukan muli.</string>
+    <string name="voice_error_tip">Subukan muli o gumamit ng teksto.</string>
+</resources>

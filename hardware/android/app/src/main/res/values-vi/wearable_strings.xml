@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-68：智能穿戴设备（含 C16 手环）状态/电量/设备名 -->
+    <string name="wearable_connected_name">Đã kết nối %1$s</string>
+    <string name="wearable_connected_generic">Đã kết nối thiết bị đeo</string>
+    <string name="wearable_connected_battery">%1$s đã kết nối · Pin %2$d%%</string>
+    <string name="wearable_connected_battery_unknown">%1$s đã kết nối · Chưa rõ pin</string>
+    <string name="wearable_offline">%1$s không ở gần · Kết nối lần cuối %2$s</string>
+    <string name="wearable_offline_battery">%1$s không ở gần · Kết nối lần cuối %2$s · Chưa rõ pin</string>
+    <string name="wearable_low_battery">Pin %1$s chỉ còn %2$d%%, vui lòng sạc</string>
+    <string name="wearable_last_sync">Đồng bộ lần cuối %1$s</string>
+    <string name="wearable_reconnect">Kết nối lại</string>
+    <string name="wearable_title">Thiết bị đeo của tôi</string>
+    <string name="wearable_connect_prompt_title">Kết nối thiết bị đeo</string>
+    <string name="wearable_connect_prompt_message">Chưa liên kết thiết bị đeo. Kết nối để đồng bộ nhịp tim, SpO2, giấc ngủ, số bước và huyết áp.</string>
+</resources>

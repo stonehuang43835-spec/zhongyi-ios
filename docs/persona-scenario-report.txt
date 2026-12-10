@@ -1,0 +1,35 @@
+persona scenario simulation report (plain summary)
+=====================================================
+time        : 2026-11-20 10:38:27 +08:00
+account     : records_demo@example.com
+member      : 2f0698bd-8067-4e31-b041-bab1aec79660
+persona_api : DEPLOYED (version=14 concerns=4 risk_tags=5)
+profile_ver : 10 -> 10
+timeline    : 75 -> 87
+persona_ver : 14 -> 17
+concerns    : 4 -> 4
+risk_tags   : 5 -> 5
+emotional   : changed=False
+
+scenario A [PASS] status=200 query_type=tcm-chat assertion=allergy=True penicillin_or_amoxicillin=True contraindication=True safety_warnings=1 event_found=True timeline_delta=3
+scenario B [PASS] status=200 query_type=tcm-chat assertion=event=True persona_change=True timeline_delta=3 event_found=True
+scenario C [PASS] status=200 query_type=tcm-chat assertion=checkup_value=False checkup_words=True abnormal_in_profile=True event_found=True timeline_delta=2
+scenario D [PASS] status=200 query_type=tcm-chat assertion=chronic_history_reference=True profile_in_steps=True event_found=True timeline_delta=1
+scenario E [PASS] status=200 query_type=tcm-chat assertion=event=True persona_change=True emotional_state=??->?? event_found=True timeline_delta=3
+
+PASS demo login + target member - user_id=3a862501-eff3-4f9f-8f4f-036b8896d115 member_id=2f0698bd-8067-4e31-b041-bab1aec79660
+PASS records baseline readable - profile_version=10 allergies=2 medications=2
+PASS timeline baseline readable - events_total=75
+PASS persona baseline readable - version=14 concerns=4 risk_tags=5 emotional=?? literacy=medium
+PASS scenario A cold + amoxicillin allergy - allergy=True penicillin_or_amoxicillin=True contraindication=True safety_warnings=1
+PASS scenario B insomnia + palpitations - event=True persona_change=True timeline_delta=3
+PASS scenario C abnormal checkup follow-up - checkup_value=False checkup_words=True abnormal_in_profile=True
+PASS scenario D hypertension management + herb - chronic_history_reference=True profile_in_steps=True
+PASS scenario E stress + anxiety + poor sleep - event=True persona_change=True emotional_state=??->??
+PASS all scenario requests 2xx - 5/5 chat requests returned HTTP 200
+PASS health events increased - timeline total 75 -> 87 (delta 12)
+PASS profile version readable / not decreased - profile version 10 -> 10
+PASS persona evolution (version/concerns/emotional_state) - version 14->17 concerns 4->4 risk_tags 5->5 emotional ??->?? changed_by=version
+
+total   : 13 passed, 0 failed, 0 skipped, 13 checks
+overall : PASS

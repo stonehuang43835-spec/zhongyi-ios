@@ -5559,6 +5559,142 @@
     {
       "name": "care_analyzing",
       "value": "正在分析…"
+    },
+    {
+      "name": "h2_sleep_night",
+      "value": "Semalam penuh"
+    },
+    {
+      "name": "h2_sleep_nap",
+      "value": "Tidur siang hari ini"
+    },
+    {
+      "name": "h2_sleep_none",
+      "value": "Belum ada catatan tidur semalam yang lengkap"
+    },
+    {
+      "name": "h2_sleep_night_advice",
+      "value": "Tidur semalam penuh."
+    },
+    {
+      "name": "h2_sleep_nap_advice",
+      "value": "Tidur siang hari ini; belum ada catatan tidur semalam yang lengkap, jangan anggap tidur siang sebagai tidur malam."
+    },
+    {
+      "name": "h2_metric_profile_title",
+      "value": "Berdasarkan profil kesehatan Anda"
+    },
+    {
+      "name": "h2_chat_delete_title",
+      "value": "Hapus percakapan"
+    },
+    {
+      "name": "h2_chat_delete_message",
+      "value": "Tidak dapat dibatalkan setelah dihapus."
+    },
+    {
+      "name": "h2_common_cancel",
+      "value": "Batal"
+    },
+    {
+      "name": "h2_common_delete",
+      "value": "Hapus"
+    },
+    {
+      "name": "h2_week_summary",
+      "value": "Ringkasan minggu ini"
+    },
+    {
+      "name": "h2_month_summary",
+      "value": "Ringkasan bulan ini"
+    },
+    {
+      "name": "h2_prev_day",
+      "value": "Dibanding hari sebelumnya"
+    },
+    {
+      "name": "h2_flat",
+      "value": "Stabil"
+    },
+    {
+      "name": "ia_group_account",
+      "value": "Akun & Manfaat"
+    },
+    {
+      "name": "ia_group_health",
+      "value": "Rekam Kesehatan & Rencana"
+    },
+    {
+      "name": "ia_group_voice",
+      "value": "Suara & Perangkat"
+    },
+    {
+      "name": "ia_group_family",
+      "value": "Keluarga & Keamanan"
+    },
+    {
+      "name": "ia_group_settings",
+      "value": "Pengaturan & Bantuan"
+    },
+    {
+      "name": "ia_records_center",
+      "value": "Pusat Rekam"
+    },
+    {
+      "name": "ia_wake_word",
+      "value": "Kata Bangun"
+    },
+    {
+      "name": "ia_voice_robot",
+      "value": "Robot Suara"
+    },
+    {
+      "name": "ia_devices",
+      "value": "Perangkat & Data"
+    },
+    {
+      "name": "ia_elder_location",
+      "value": "Lokasi Lansia"
+    },
+    {
+      "name": "ia_safety_boundary",
+      "value": "Batas Keamanan"
+    },
+    {
+      "name": "ia_elder_mode",
+      "value": "Mode Lansia"
+    },
+    {
+      "name": "ia_search",
+      "value": "Cari"
+    },
+    {
+      "name": "ia_search_hint",
+      "value": "Masukkan nama fitur, mis. laporan, perangkat, SOS"
+    },
+    {
+      "name": "ia_search_sub",
+      "value": "Profil / Laporan / Perangkat / Pengaturan"
+    },
+    {
+      "name": "ia_recent",
+      "value": "Terakhir digunakan"
+    },
+    {
+      "name": "ia_no_result",
+      "value": "Tidak ditemukan. Coba kata kunci lain."
+    },
+    {
+      "name": "ia_family_archive",
+      "value": "Rekam Kesehatan Keluarga"
+    },
+    {
+      "name": "ia_entry_disease",
+      "value": "Rencana Perawatan Kronis Saya"
+    },
+    {
+      "name": "ia_entry_followup",
+      "value": "Rencana Tindak Lanjut"
     }
   ]
 }

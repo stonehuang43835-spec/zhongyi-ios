@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-25：历史优先提示 + 动态百分比加载文案 + 聊天思考 -->
+    <string name="lk_cached_at">Showing latest record · %1$s</string>
+    <string name="lk_refreshing">Refreshing… %1$d%%</string>
+    <string name="lk_loading">Loading… %1$d%%</string>
+    <string name="lk_loading_archive">Loading archive… %1$d%%</string>
+    <string name="lk_loading_records">Loading reports… %1$d%%</string>
+    <string name="lk_loading_health">Loading health status… %1$d%%</string>
+    <string name="lk_parsing_report">Parsing report… %1$d%%</string>
+    <string name="lk_uploading">Uploading… %1$d%%</string>
+    <string name="lk_refresh_failed_keep">Refresh failed. Latest record is still shown.</string>
+    <string name="lk_no_record">No record yet</string>
+    <string name="lk_chat_thinking">Thinking</string>
+    <string name="lk_progress_only">%1$d%%</string>
+</resources>

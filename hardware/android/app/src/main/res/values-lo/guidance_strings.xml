@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-40：首页康养准则按时段（2 小时）动态刷新 -->
+    <string name="gd_slot_0">ການດູແລຕອນເຊົ້າ</string>
+    <string name="gd_slot_1">ການດູແລຕອນທ່ຽງ</string>
+    <string name="gd_slot_2">ການດູແລຕອນບ່າຍ</string>
+    <string name="gd_slot_3">ການດູແລຕອນແລງ</string>
+    <string name="gd_slot_4">ສາຍເຊົ້າ</string>
+    <string name="gd_slot_5">ທ້າຍສາຍ</string>
+    <string name="gd_slot_6">ທ່ຽງ</string>
+    <string name="gd_slot_7">ບ່າຍ</string>
+    <string name="gd_slot_8">ຫົວຄ່ຳ</string>
+    <string name="gd_slot_9">ຄ່ຳ</string>
+    <string name="gd_slot_10">ຜ່ອນຄາຍກາງຄືນ</string>
+    <string name="gd_slot_11">ກ່ອນນອນ</string>
+    <string name="gd_slot_range">%1$s %2$s–%3$s</string>
+    <string name="gd_updated_at">ອັບເດດ %1$s</string>
+    <string name="gd_kept_previous">ຮັກສາຄຳແນະນຳລ່າສຸດ · %1$s</string>
+    <string name="gd_slot_advice_title">ຄຳແນະນຳສຳລັບໄລຍະນີ້</string>
+    <string name="gd_personalization_title">ສຳລັບສະພາບຂອງທ່ານ</string>
+    <string name="gd_next_update">ອັບເດດຕໍ່ໄປ %1$s</string>
+    <string name="gd_refresh">ໂຫຼດຄືນ</string>
+    <string name="gd_ai_tag">AI · ຄຳແນະນຳຕາມເວລາ</string>
+</resources>

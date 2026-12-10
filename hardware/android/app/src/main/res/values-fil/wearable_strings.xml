@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-68：智能穿戴设备（含 C16 手环）状态/电量/设备名 -->
+    <string name="wearable_connected_name">Konektado ang %1$s</string>
+    <string name="wearable_connected_generic">Konektado ang smart wearable</string>
+    <string name="wearable_connected_battery">%1$s konektado · Baterya %2$d%%</string>
+    <string name="wearable_connected_battery_unknown">%1$s konektado · Hindi alam ang baterya</string>
+    <string name="wearable_offline">Wala sa tabi ang %1$s · Huling koneksyon %2$s</string>
+    <string name="wearable_offline_battery">Wala sa tabi ang %1$s · Huling koneksyon %2$s · Hindi alam ang baterya</string>
+    <string name="wearable_low_battery">Baterya ng %1$s ay %2$d%% lamang, mag-charge na</string>
+    <string name="wearable_last_sync">Huling sync %1$s</string>
+    <string name="wearable_reconnect">Kumonekta muli</string>
+    <string name="wearable_title">Aking smart wearable</string>
+    <string name="wearable_connect_prompt_title">Kumonekta ng smart wearable</string>
+    <string name="wearable_connect_prompt_message">Wala pang naka-bind na smart wearable. Kumonekta para ma-sync ang tibok ng puso, SpO2, tulog, hakbang at presyon.</string>
+</resources>

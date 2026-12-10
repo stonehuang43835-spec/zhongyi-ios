@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-93：首页 AI 今日行动卡 -->
+    <string name="iv_title">ယနေ့ AI လုပ်ဆောင်ချက်များ</string>
+    <string name="iv_subtitle">သင့်ကျန်းမာရေးဒေတာနှင့် လိုက်နာမှုမှတ်တမ်းမှ ဖန်တီးထားသည်</string>
+    <string name="iv_loading">ယနေ့ လုပ်ဆောင်ချက်များ တင်နေသည်…</string>
+    <string name="iv_load_failed">ယနေ့ လုပ်ဆောင်ချက်များ တင်၍မရပါ</string>
+    <string name="iv_kept_previous">နောက်ဆုံး မှတ်တမ်းကို ပြသနေသည် · %1$s တွင် မွမ်းမံခဲ့သည်</string>
+    <string name="iv_level_call">ဖုန်းအဆင့် သတိပေးချက်</string>
+    <string name="iv_level_immediate">ချက်ချင်း သတိပေးချက်</string>
+    <string name="iv_level_weekly">အပတ်စဉ် သတိပေးချက်</string>
+    <string name="iv_trust_behavior">အမူအကျင့် အခြေခံ</string>
+    <string name="iv_trust_trend">လမ်းကြောင်း အခြေခံ</string>
+    <string name="iv_trust_external">ပြင်ပ ရည်ညွှန်း</string>
+    <string name="iv_trust_hint">ဒေတာ ယုံကြည်မှု အလွှာများ- အမူအကျင့် မှတ်တမ်းများ ယုံကြည်ရဆုံး၊ ထို့နောက် လမ်းကြောင်း၊ ပြင်ပ ဒေတာများမှာ ရည်ညွှန်းသာဖြစ်သည်။</string>
+    <string name="iv_why">အကြောင်းရင်း</string>
+    <string name="iv_done">ပြီးပါပြီ</string>
+    <string name="iv_skip">ကျော်ရန်</string>
+    <string name="iv_status_done">ပြီးပါပြီ</string>
+    <string name="iv_status_skipped">ကျော်ပြီး</string>
+    <string name="iv_adherence">လိုက်နာမှုနှုန်း</string>
+    <string name="iv_adherence_format">အမူအကျင့် လိုက်နာမှု %1$d%% · ဆေးဝါး လိုက်နာမှု %2$d%%</string>
+    <string name="iv_streak">နောက်ဆက်တွဲ %1$d ရက် ပြီးမြောက်</string>
+    <string name="iv_streak_zero">ယနေ့မှ စတင် တွက်ချက်မည်</string>
+    <string name="iv_alerts_title">သတိပေးချက်များ</string>
+    <string name="iv_action_failed">လုပ်ဆောင်မှု မအောင်မြင်ပါ၊ နောက်မှ ထပ်စမ်းပါ</string>
+    <string name="iv_action_done">ပြီးကြောင်း မှတ်တမ်းတင်ပြီး</string>
+    <string name="iv_action_skipped">ကျော်ကြောင်း မှတ်တမ်းတင်ပြီး</string>
+    <string name="iv_empty">ယနေ့ လုပ်ဆောင်ချက် မရှိသေးပါ၊ အလိုအလျောက် မွမ်းမံပါမည်</string>
+    <string name="iv_disclaimer">နေ့စဉ် ကျန်းမာရေးစောင့်ရှောက်မှုနှင့် လိုက်နာမှု ပံ့ပိုးရန်အတွက်သာ ဖြစ်ပြီး ရောဂါရှာဖွေတွေ့ရှိမှု သို့မဟုတ် ဆေးညွှန်း မဟုတ်ပါ။ ဆေးဝါးနှင့် ကုသမှုအတွက် ဆရာဝန်၏ အကြံပြုချက်ကို လိုက်နာပါ။</string>
+    <string name="iv_updated">%1$s တွင် မွမ်းမံ</string>
+    <string name="iv_streak_label">Streak</string>
+</resources>

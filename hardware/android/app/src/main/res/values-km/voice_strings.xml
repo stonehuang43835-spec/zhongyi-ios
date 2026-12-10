@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-58：语音识别不可用兜底（改用文字提问） -->
+    <string name="voice_unavailable_title">សំឡេងមិនអាចប្រើបាន</string>
+    <string name="voice_unavailable_message">ឧបករណ៍នេះមិនមានសេវាស្គាល់សំឡេងទេ។ សូមដំឡើង ឬបើកក្នុងការកំណត់ប្រព័ន្ធ ឬប្រើការវាយអត្ថបទជំនួស។</string>
+    <string name="voice_use_text">ប្រើអត្ថបទជំនួស</string>
+    <string name="voice_error_message">ការស្គាល់សំឡេងបរាជ័យ។ អ្នកអាចប្រើអត្ថបទ។</string>
+    <string name="voice_error_status">ស្តាប់មិនច្បាស់។ ប៉ះដើម្បីព្យាយាមម្តងទៀត។</string>
+    <string name="voice_error_tip">សូមព្យាយាមម្តងទៀត ឬប្រើអត្ថបទ។</string>
+</resources>

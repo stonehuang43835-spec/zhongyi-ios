@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-40：首页康养准则按时段（2 小时）动态刷新 -->
+    <string name="gd_slot_0">Perawatan pagi</string>
+    <string name="gd_slot_1">Perawatan siang</string>
+    <string name="gd_slot_2">Perawatan sore</string>
+    <string name="gd_slot_3">Perawatan malam</string>
+    <string name="gd_slot_4">Pagi</string>
+    <string name="gd_slot_5">Menjelang siang</string>
+    <string name="gd_slot_6">Siang</string>
+    <string name="gd_slot_7">Sore</string>
+    <string name="gd_slot_8">Petang</string>
+    <string name="gd_slot_9">Malam</string>
+    <string name="gd_slot_10">Relaksasi malam</string>
+    <string name="gd_slot_11">Menjelang tidur</string>
+    <string name="gd_slot_range">%1$s %2$s–%3$s</string>
+    <string name="gd_updated_at">Diperbarui %1$s</string>
+    <string name="gd_kept_previous">Saran terakhir dipertahankan · %1$s</string>
+    <string name="gd_slot_advice_title">Saran untuk periode ini</string>
+    <string name="gd_personalization_title">Sesuai kondisimu</string>
+    <string name="gd_next_update">Pembaruan berikutnya %1$s</string>
+    <string name="gd_refresh">Segarkan</string>
+    <string name="gd_ai_tag">AI · saran sesuai waktu</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ujt_d21e2bf0b915">Maaaring i-upload ang medical report o test form, idadagdag sa talaan mamaya.</string>
+    <string name="ujt_7bcb94bebc42">Wala pang mensahe ang session na ito.</string>
+    <string name="ujt_5388e28443bc">Wala pang naibalik na kasaysayan ng mga katanungan.</string>
+    <string name="ujt_3dab07449161">Nabigo ang pagbasa ng kasaysayan:</string>
+    <string name="ujt_6a721b060a53">Lumipas na ang login, mangyaring mag-login muli upang makita ang kasaysayan.</string>
+    <string name="ujt_31fcfb85a471">May 1 na dapat gawin at 1 na banayad na paalala ngayon.</string>
+    <string name="ujt_3c1312663589">14:00 · Paalala sa pag-inom ng tubig sa hapon</string>
+    <string name="ujt_9e116a9546da">Mangyaring manu-manong tumawag sa 120</string>
+    <string name="ujt_b6f7865dc16a">Ang kasalukuyang device ay walang available na serbisyo sa pagkilala ng boses.</string>
+    <string name="ujt_0e37efff8dad">Lumipas na ang login, mangyaring mag-login muli.</string>
+    <string name="ujt_01781bf72cff">Kailangan ng pahintulot sa mikropono para makapagtanong gamit ang boses.</string>
+</resources>

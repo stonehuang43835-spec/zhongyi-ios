@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="ui_ff93ad0e4ec6">首页</string><string name="ui_bb3976ed2d78">问询</string><string name="ui_3ca928cd4078">档案</string><string name="ui_a82c993d7388">我的</string><string name="ui_8d650b3bfbd7">语音问询</string><string name="ui_11d024154013">返回</string><string name="ui_42d850aa86b2">给自己，\n一个被记住的空间。</string><string name="ui_adbfb7a717eb">注册后完善资料，即可开启 7 天问询体验</string><string name="ui_aff30932159b">用户名（允许重名）</string><string name="ui_3725cdd074fa">手机号（唯一登录账号）</string><string name="ui_6de822156c7a">邮箱（可选）</string><string name="ui_699ec2aa3910">密码（至少 6 位）</string><string name="ui_1d0167f69320">确认密码</string><string name="ui_32d8a7f90ff6">创建方式</string><string name="ui_2d7c0c32a376">个人</string><string name="ui_7cc8d6a5089f">家庭</string><string name="ui_3ce41dfa2231">家庭名称</string><string name="ui_99306ec130f2">家庭人数（2–20）</string><string name="ui_10d73d9230f2">注册并完善资料</string><string name="ui_fac6d69e1c4e">已有账号？返回登录</string><string name="ui_0b01ccad5a73">用户名允许重名 · 手机号是唯一登录账号\n家庭邀请名额按家庭人数核定</string><string name="ui_da0d834be99c">轻触麦克风，描述你的问题</string><string name="ui_64f6f1003a57">文字模式</string><string name="ui_a73252e32d73">按一下下面的麦克风\n描述此刻的身体感受或想问的问题</string><string name="ui_c3b56768ac20">康养问询</string><string name="ui_4dbfb2d8575f">开始说话</string><string name="ui_5bf8f0cb8e7c">轻触开始</string><string name="ui_e5bc80357e84">我有点睡不着</string><string name="ui_505ac91c6fe5">今天身体怎么样</string><string name="ui_6d7ca0242b87">我想做一次问询</string><string name="ui_aca471b63076">紧急时拨打 120</string><string name="ui_869ac4a94fac">打字</string><string name="ui_cd9193d8b0d2">健康档案</string><string name="ui_8c59a69b6752">编辑档案</string><string name="ui_a14fda66e051">灵</string><string name="ui_e5173be29d53">我的康养档案</string><string name="ui_2a279feab641">本人 · 年龄未知 · 体质未评估</string><string name="ui_6c9c228c2ac7">体检</string><string name="ui_a12728f620d8">家人</string><string name="ui_01f2c16cda65">设备</string><string name="ui_c09719afb193">血压</string><string name="ui_ca5f735b7036">睡眠</string><string name="ui_bc0d9c65e1c0">步数</string><string name="ui_3934913d21c0">最近体检</string><string name="ui_d86d3eff788b">+ 添加</string><string name="ui_87026265e0ff">暂无体检记录</string><string name="ui_ba1215d1dcb6">上传体检报告后自动归档</string><string name="ui_75abcd6fe8f7">待添加</string><string name="ui_03870b7d32c8">家庭空间</string><string name="ui_ba88dbe0d3f2">5 人家庭 · 已加入 2 人</string><string name="ui_3d24f4b8a17c">管理家人档案</string><string name="ui_e404b11ba535">康养手环</string><string name="ui_6ef3d7d25d35">未连接设备 · 点此添加</string><string name="ui_4989b5cf9483">管理</string><string name="ui_79bcd78973fa">带着你的档案，开始一次康养问询</string><string name="ui_e210a5cdcbb8">历史问询</string><string name="ui_cfddd6dddfc6">最近睡不踏实</string><string name="ui_637cbef0de10">喉咙有点不舒服</string><string name="ui_382a09d18af0">今天适合做什么</string><string name="ui_99f6fe6c41ad">附件</string><string name="ui_7a73e125c156">语音</string><string name="ui_1214d633a448">发送</string><string name="ui_e548bb9ff768">早上好</string><string name="ui_c9f3520d54a1">今天也慢慢来，先照顾自己</string><string name="ui_b4afb1e07950">全部服务</string><string name="ui_81944e48a3b4">提醒</string><string name="ui_b26360f56be9">每日康养</string><string name="ui_cbae3df0e921">今天，想调养\n哪里？</string><string name="ui_9664aaf61bc4">睡眠、饮食、情绪或身体的小不适，说一件就好，我们按康养节奏一步步来。</string><string name="ui_cef5eb3a227f">开始今日康养问询</string><string name="ui_242769978605">今日提醒</string><string name="ui_185bea2b622b">今日状态</string><string name="ui_bd14ad963d27">身体、睡眠与心情的综合记录</string><string name="ui_0d7416e2e222">分</string><string name="ui_300ee58e24cf">心情</string><string name="ui_85dc6e7aed2b">平静</string><string name="ui_7f62033d8617">我的家人</string><string name="ui_34f201bc507e">我</string><string name="ui_7a2bf9c8ede2">成员档案</string><string name="ui_28327c54a192">数据同步中…</string><string name="ui_7de8177ce74b">家</string><string name="ui_e7d19a7246f6">内容用于日常康养参考，不替代专业判断\n如有紧急不适，请立即联系急救或身边可信任的人</string><string name="ui_cfe5a226df9b">灵动康养用户</string><string name="ui_4b3bfcadcaa6">未绑定手机号</string><string name="ui_1b1c481b12ed">7 天问询体验中</string><string name="ui_7719bdd192cd">编辑资料</string><string name="ui_c498ee8dc4e2">我的家庭</string><string name="ui_e261c9544619">康养服务</string><string name="ui_0d1da821b9d3">会员充值</string><string name="ui_ac5c9edc19a0">我的健康档案</string><string name="ui_a14f6c6b8823">知情同意与安全</string><string name="ui_380a5cfff54c">设备与数据同步</string><string name="ui_65fe35c45e4e">已连接</string><string name="ui_1a26edf94a81">其他</string><string name="ui_8d6bc0a28fa1">语言 / Language</string><string name="ui_93659150d0e5">简体中文</string><string name="ui_49cdada93f3c">关于灵动康养云</string><string name="ui_4836f60681fb">退出账号</string><string name="ui_74b7fe47ab44">灵动康养云 · 慢慢来，也很好\n内容用于日常康养参考，不替代专业判断</string>
+<string name="home_metrics_hint">数据优先展示本地最新记录，每 10 分钟最多刷新一次；戴上智能穿戴设备即可看到全部常规指标。</string><string name="home_battery_label">电量 %1$d%%</string><string name="home_battery_none">电量 --</string>
+<string name="home_sync_retry">未同步，自动重试中…</string><string name="home_waiting_sync">等待同步</string>    <string name="voice_robot_title">语音机器人</string>
+    <string name="voice_robot_sub">选择性别、年龄和音色</string>
+    <string name="voice_robot_current">当前声音</string>
+    <string name="voice_robot_sample">上传声音样本</string>
+    <string name="voice_robot_single">整个账号只使用一个声音，不会一句男声、一句女声。</string>
+    <string name="voice_robot_back">返回</string>
+    <string name="voice_robot_intro">选择性别、年龄和音色，预览满意后保存。整个账号只使用一个声音，不会一句男声、一句女声。语气会跟着感叹号和句读自然起伏。</string>
+    <string name="voice_robot_preview">试听当前音色</string>
+    <string name="voice_robot_upload">上传声音样本</string>
+    <string name="voice_robot_sample_status">声音复刻需要本人授权和声纹服务；当前仅保存样本，不会假装复刻成功。</string>
+    <string name="voice_robot_tip">推荐：长辈陪伴选“温柔女声/沉稳男声”，语速默认适合老人；如有听力下降，可再调慢。</string>
+    <string name="voice_robot_sync_failed">已在本机保存；同步云端失败：</string>
+    <string name="voice_robot_preview_failed">试听失败：</string>
+    <string name="voice_robot_uploading">正在保存样本…</string>
+    <string name="voice_robot_sample_failed">样本上传失败：</string>
+    <string name="voice_robot_sample_read_failed">读取样本失败：</string>
+    <string name="home_metrics_title">健康数据</string>
+    <string name="care_score_unit">分</string>
+    <string name="elder_ai_title">AI 康养师</string>
+    <string name="elder_ai_capability">看得懂报告，会给居家办法</string>
+    <string name="elder_ai_boundary">不开药、不下诊断；急症拨 120</string>
+    <string name="elder_ai_date">AI 康养师 · 今天</string>
+    <string name="elder_iv_title">今天要做的事</string>
+    <string name="elder_iv_subtitle">按你的健康数据，安排今天要做的事</string>
+    <string name="elder_dr_title">记录今天的情况</string>
+    <string name="elder_todo_title">要办的事</string>
+    <string name="elder_care_title">今天怎么吃、怎么动</string>
+    <string name="elder_health_detail">看健康评分和建议</string>
+    <string name="elder_view_plan">今日方案</string>
+    <string name="elder_dial_120">紧急拨120</string>
+    <string name="elder_record_meal">记录三餐</string>
+    <string name="elder_todo_empty">暂无待办</string>
+    <string name="elder_home_disclaimer">内容仅供康养参考，不能替代医生；急症请拨120</string>
+    <string name="elder_help_title">需要帮助？</string>
+    <string name="elder_help_message">如果是紧急情况，请立即拨打120，或让身边的人帮忙。</string>
+    <string name="elder_help_call">拨打120</string>
+    <string name="elder_help_cancel">取消</string>
+    <string name="elder_help_tile">求助</string>
+</resources>

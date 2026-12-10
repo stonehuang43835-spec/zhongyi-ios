@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-85：会员额度 + TOKEN 加油包（5 档） -->
+    <string name="token_center_title">កូតាសមាជិក និង TOKEN pack</string>
+    <string name="token_entry_title">កូតា និង TOKEN pack</string>
+    <string name="token_entry_desc">មើលកូតាគម្រោង សមតុល្យ TOKEN និងប្រវត្តិទិញ</string>
+    <string name="token_current_account">គណនីបច្ចុប្បន្ន៖ %1$s</string>
+    <string name="token_loading">កំពុងផ្ទុកព័ត៌មានកូតា…</string>
+    <string name="token_load_failed">ផ្ទុកកូតាបរាជ័យ សូមព្យាយាមម្តងទៀត</string>
+    <string name="token_retry">ផ្ទុកឡើងវិញ</string>
+    <string name="token_close">បិទ</string>
+    <string name="token_quota_title">កូតាគម្រោងប្រចាំឆ្នាំ (ប្រើ / នៅសល់)</string>
+    <string name="token_quota_features">ការប្រើកូតាគម្រោង</string>
+    <string name="token_usage_unavailable">មិនទាន់មានព័ត៌មានកូតាគម្រោង</string>
+    <string name="token_feature_chat">AI health chat</string>
+    <string name="token_feature_report">ការវិភាគរបាយការណ៍ / ឯកសារ</string>
+    <string name="token_feature_analysis">ការវិភាគសុខភាព</string>
+    <string name="token_feature_used_remaining">%1$s៖ ប្រើ %2$d / នៅសល់ %3$d</string>
+    <string name="token_purchase_count">ចំនួនទិញគម្រោង %1$d</string>
+    <string name="token_balance">សមតុល្យ TOKEN៖ %1$d ពិន្ទុ</string>
+    <string name="token_total_purchased">ទិញសរុប %1$d ពិន្ទុ</string>
+    <string name="token_total_used">ប្រើសរុប %1$d ពិន្ទុ</string>
+    <string name="token_daily_used">ប្រើថ្ងៃនេះ %1$d ពិន្ទុ</string>
+    <string name="token_packs_title">TOKEN pack (5 កម្រិត)</string>
+    <string name="token_pack_title">%1$s · %2$d ពិន្ទុ</string>
+    <string name="token_pack_equivalence">AI chat %1$d · វិភាគរបាយការណ៍ %2$d · វិភាគសុខភាព %3$d</string>
+    <string name="token_pack_validity">មានសុពលភាព %1$d ថ្ងៃ · ប្រហែល ¥%2$s ក្នុងមួយពិន្ទុ</string>
+    <string name="token_buy">ទិញឥឡូវ</string>
+    <string name="token_purchasing">កំពុងទិញ…</string>
+    <string name="token_purchased">ទិញជោគជ័យ សមតុល្យ %1$d ពិន្ទុ</string>
+    <string name="token_purchase_failed">ទិញបរាជ័យ សូមព្យាយាមម្តងទៀត</string>
+    <string name="token_orders_title">ការបញ្ជាទិញគម្រោង និង TOKEN</string>
+    <string name="token_order_item">ការបញ្ជាទិញ %1$s · %2$s · %3$s</string>
+    <string name="token_no_orders">មិនទាន់មានការបញ្ជាទិញ</string>
+    <string name="token_ledger_title">ប្រវត្តិប្រើប្រាស់</string>
+    <string name="token_ledger_item">%1$s %2$d ពិន្ទុ · %3$s</string>
+    <string name="token_no_ledger">មិនទាន់មានប្រវត្តិប្រើប្រាស់</string>
+    <string name="token_source_purchase">ទិញ</string>
+    <string name="token_source_consume">ប្រើ</string>
+    <string name="token_required_title">កូតាអស់ហើយ</string>
+    <string name="token_required_message">កូតារបស់អ្នកអស់ហើយ។ សូមទិញ TOKEN pack ដើម្បីបន្ត។ ពិន្ទុប្រើសម្រាប់ AI chat ការវិភាគរបាយការណ៍ និងការវិភាគសុខភាពតែប៉ុណ្ណោះ។</string>
+    <string name="token_required_detail">ត្រូវការ %1$d ពិន្ទុ សមតុល្យបច្ចុប្បន្ន %2$d ពិន្ទុ</string>
+    <string name="token_feature_label">មុខងារ៖ %1$s</string>
+    <string name="token_view_membership">មើលមជ្ឈមណ្ឌលសមាជិក</string>
+    <string name="token_footer_note">ពិន្ទុប្រើបានតែគណនីបច្ចុប្បន្ន មិនអាចផ្ទេរ ឬចែករំលែកបានទេ។</string>
+    <string name="token_refund_note">ការបញ្ជាទិញមិនទាន់បង់ប្រាក់អាចបោះបង់បាន; ការសងប្រាក់វិញផ្អែកលើពិន្ទុដែលមិនទាន់ប្រើ; ពិន្ទុដែលប្រើហើយមិនអាចសងវិញបានទេ។</string>
+    <string name="token_privacy_note">ទិន្នន័យប្រើសម្រាប់តែកូតា និងការបញ្ជាទិញរបស់គណនីនេះប៉ុណ្ណោះ មិនចែករំលែកឱ្យអ្នកដទៃទេ។</string>
+    <string name="token_daily_limit_note">គណនីនីមួយៗប្រើបានអតិបរមា %1$d ពិន្ទុក្នុងមួយថ្ងៃ។</string>
+</resources>

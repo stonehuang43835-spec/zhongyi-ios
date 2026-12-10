@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-14：最近记录兜底 / 家庭角色 / 舌象历史详情 -->
+    <string name="fb_recent_record">Pinakabagong tala · %1$s</string>
+    <string name="fb_partial_recent_hint">Ang ilang sukatan ay pinakabagong tala, hindi real-time</string>
+    <string name="fb_role_creator">Tagapaglikha</string>
+    <string name="fb_role_member">Miyembro ng pamilya</string>
+    <string name="fb_family_meta">Miyembro %1$d / %2$d</string>
+    <string name="fb_family_meta_creator">Miyembro %1$d / %2$d · Tagapaglikha %3$s</string>
+    <string name="fb_tongue_group_today">Ngayon</string>
+    <string name="fb_tongue_group_yesterday">Kahapon</string>
+    <string name="fb_tongue_history_empty">Wala pang nakuhang tala ng dila. Kung may litratong kinuha kamakailan, tingnan ang timeline ng My Health Records; awtomatikong nagre-refresh kapag bumalik sa pahinang ito.</string>
+    <string name="fb_tongue_refresh">I-refresh</string>
+    <string name="fb_tongue_hint">I-tap ang isang tala para makita ang buong pagsusuri.</string>
+    <string name="fb_tongue_color">Kulay ng dila</string>
+    <string name="fb_tongue_shape">Hugis ng dila</string>
+    <string name="fb_tongue_coating_color">Kulay ng balot</string>
+    <string name="fb_tongue_coating_texture">Textura ng balot</string>
+    <string name="fb_tongue_analysis">Pagsusuri</string>
+    <string name="fb_tongue_hints">Mga payo sa pangangalaga</string>
+    <string name="fb_tongue_fields_missing">Summary lang ang na-save sa talang ito; wala ang buong fields (maaaring mula sa lumang bersyon).</string>
+    <string name="fb_tongue_not_saved">Hindi na-save ngayon</string>
+    <string name="fb_tongue_retry">Subukang muli ang pagsusuri</string>
+    <string name="fb_tongue_too_large">Masyadong malaki ang larawan. Pumili ng ibang larawan (inirerekomenda ang &lt;6 MB).</string>
+    <string name="fb_tongue_network_failed">May problema sa network. Naitago ang larawan; subukan muli mamaya.</string>
+    <string name="fb_tongue_analysis_failed">Bigo ang pagsusuri at hindi na-save. Naitago ang larawan; maaari mong subukan muli.</string>
+</resources>

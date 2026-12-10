@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- task-93：首页 AI 今日行动卡 -->
+    <string name="iv_title">Aksi AI hari ini</string>
+    <string name="iv_subtitle">Dijana daripada data kesihatan dan sejarah kepatuhan anda</string>
+    <string name="iv_loading">Memuatkan aksi hari ini…</string>
+    <string name="iv_load_failed">Gagal memuatkan aksi hari ini</string>
+    <string name="iv_kept_previous">Menunjukkan rekod terakhir · dikemas kini %1$s</string>
+    <string name="iv_level_call">Peringatan tahap panggilan</string>
+    <string name="iv_level_immediate">Peringatan segera</string>
+    <string name="iv_level_weekly">Peringatan mingguan</string>
+    <string name="iv_trust_behavior">Berasaskan tingkah laku</string>
+    <string name="iv_trust_trend">Berasaskan trend</string>
+    <string name="iv_trust_external">Rujukan luaran</string>
+    <string name="iv_trust_hint">Lapisan kepercayaan data: rekod tingkah laku paling boleh dipercayai, trend seterusnya, data luaran hanya rujukan.</string>
+    <string name="iv_why">Mengapa</string>
+    <string name="iv_done">Selesai</string>
+    <string name="iv_skip">Langkau</string>
+    <string name="iv_status_done">Selesai</string>
+    <string name="iv_status_skipped">Dilangkau</string>
+    <string name="iv_adherence">Kepatuhan</string>
+    <string name="iv_adherence_format">Kepatuhan tingkah laku %1$d%% · Kepatuhan ubat %2$d%%</string>
+    <string name="iv_streak">Selesai %1$d hari berturut-turut</string>
+    <string name="iv_streak_zero">Streak bermula hari ini</string>
+    <string name="iv_alerts_title">Peringatan</string>
+    <string name="iv_action_failed">Aksi gagal, cuba lagi nanti</string>
+    <string name="iv_action_done">Ditanda selesai</string>
+    <string name="iv_action_skipped">Ditanda dilangkau</string>
+    <string name="iv_empty">Belum ada aksi hari ini; akan dikemas kini automatik</string>
+    <string name="iv_disclaimer">Hanya untuk sokongan kesihatan harian dan kepatuhan, bukan diagnosis atau preskripsi. Untuk ubat dan rawatan, ikut nasihat doktor.</string>
+    <string name="iv_updated">Dikemas kini %1$s</string>
+    <string name="iv_streak_label">Streak</string>
+</resources>

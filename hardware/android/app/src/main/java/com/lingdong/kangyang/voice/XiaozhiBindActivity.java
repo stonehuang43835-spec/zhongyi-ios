@@ -21,7 +21,8 @@ import java.util.List;
 /**
  * 小智语音设备绑定：为当前家庭/成员生成 6 位配对码。
  *
- * <p>用户在设备上打开「系统信息 → 设备绑定」，输入这里的配对码即可把设备绑定到
+ * <p>入口：我的 → 灵动机器人 → 灵动语音设备 → 生成配对码。
+ * 用户在设备屏幕的设备绑定页输入这里的配对码即可把设备绑定到
  * 当前家庭；family 模式可以在设备上按说话人切换成员，single 模式固定当前成员。</p>
  *
  * <p>接口：GET /api/v1/records/families、GET /api/v1/records/families/{id}/members、
@@ -284,7 +285,7 @@ public class XiaozhiBindActivity extends BaseActivity {
         LinearLayout body = cardBody(16);
         body.addView(NativeUi.text(this, "只需一步", 13, color(R.color.care_purple), true));
         TextView desc = NativeUi.body(this,
-                "生成 6 位配对码，在设备上打开「系统信息 → 设备绑定」输入即可把设备绑定到当前家庭。");
+                "生成 6 位配对码，在设备屏幕的绑定页输入即可把设备绑定到当前家庭。");
         desc.setPadding(0, dp(8), 0, 0);
         body.addView(desc);
         TextView family = NativeUi.body(this,
@@ -391,7 +392,7 @@ public class XiaozhiBindActivity extends BaseActivity {
         body.addView(countdownView);
 
         TextView hint = NativeUi.body(this,
-                "在设备的「系统信息 → 设备绑定」页输入这 6 位配对码。");
+                "在设备的绑定页输入这 6 位配对码。");
         hint.setGravity(Gravity.CENTER);
         hint.setPadding(0, dp(10), 0, 0);
         body.addView(hint);

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_voice_gradient">
+
+    <View android:layout_width="280dp" android:layout_height="280dp" android:layout_gravity="top|end" android:layout_marginTop="-100dp" android:layout_marginEnd="-90dp" android:alpha="0.35" android:background="@drawable/bg_voice_ring"/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="22dp" android:paddingTop="22dp" android:paddingEnd="22dp" android:paddingBottom="24dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+
+            <FrameLayout android:id="@+id/btnVoiceBack" android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_voice_card">
+
+                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="center" android:contentDescription="@string/ui_11d024154013" android:src="@drawable/ic_back" app:tint="@color/care_white"/>
+            </FrameLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:text="@string/ui_8d650b3bfbd7" android:textColor="@color/care_white" android:textSize="17sp"/>
+
+                <TextView android:id="@+id/tvVoiceStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/ui_da0d834be99c" android:textColor="#99C9C4F0" android:textSize="10sp"/>
+            </LinearLayout>
+
+            <FrameLayout android:id="@+id/btnVoiceTextMode" android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_voice_card">
+
+                <ImageView android:layout_width="19dp" android:layout_height="19dp" android:layout_gravity="center" android:contentDescription="@string/ui_64f6f1003a57" android:src="@drawable/ic_chat" app:tint="@color/care_white"/>
+            </FrameLayout>
+        </LinearLayout>
+
+        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:overScrollMode="never">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="18dp">
+
+                <TextView android:id="@+id/tvVoiceCaption" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:lineSpacingExtra="6dp" android:paddingStart="18dp" android:paddingEnd="18dp" android:text="@string/ui_a73252e32d73" android:textColor="@color/care_white" android:textSize="20sp" android:fontFamily="sans-serif-medium"/>
+
+                <LinearLayout android:id="@+id/voiceAnswerCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:background="@drawable/bg_voice_card" android:orientation="vertical" android:padding="18dp" android:visibility="gone">
+
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+
+                        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_logo_leaf" app:tint="#C9C4F0"/>
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/ui_c3b56768ac20" android:textColor="#C9C4F0" android:textSize="10sp"/>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/tvVoiceAnswer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="6dp" android:textColor="@color/care_white" android:textSize="14sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/voicePulseWrap" android:layout_width="192dp" android:layout_height="192dp" android:layout_marginTop="30dp" android:gravity="center" android:orientation="vertical">
+
+                    <View android:id="@+id/pulseOuter" android:layout_width="166dp" android:layout_height="166dp" android:alpha="0.32" android:background="@drawable/bg_voice_ring" android:scaleX="1" android:scaleY="1"/>
+                </LinearLayout>
+
+                <FrameLayout android:id="@+id/btnVoiceMic" android:layout_width="102dp" android:layout_height="102dp" android:layout_marginTop="-166dp" android:background="@drawable/bg_mic_outer">
+
+                    <FrameLayout android:layout_width="82dp" android:layout_height="82dp" android:layout_gravity="center" android:background="@drawable/bg_mic_inner">
+
+                        <ImageView android:id="@+id/ivVoiceMic" android:layout_width="42dp" android:layout_height="42dp" android:layout_gravity="center" android:contentDescription="@string/ui_4dbfb2d8575f" android:src="@drawable/ic_mic" app:tint="@color/care_purple"/>
+                    </FrameLayout>
+                </FrameLayout>
+
+                <TextView android:id="@+id/tvVoiceTip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="@string/ui_5bf8f0cb8e7c" android:textColor="#99FFFFFF" android:textSize="10sp"/>
+
+                <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:clipToPadding="false" android:overScrollMode="never" android:paddingStart="2dp" android:paddingEnd="2dp" android:scrollbars="none">
+
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+
+                        <TextView android:id="@+id/voiceChip1" android:layout_width="wrap_content" android:layout_height="38dp" android:background="@drawable/bg_voice_card" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:text="@string/ui_e5bc80357e84" android:textColor="#DDD8F0" android:textSize="10sp"/>
+
+                        <TextView android:id="@+id/voiceChip2" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginStart="8dp" android:background="@drawable/bg_voice_card" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:text="@string/ui_505ac91c6fe5" android:textColor="#DDD8F0" android:textSize="10sp"/>
+
+                        <TextView android:id="@+id/voiceChip3" android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginStart="8dp" android:background="@drawable/bg_voice_card" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:text="@string/ui_6d7ca0242b87" android:textColor="#DDD8F0" android:textSize="10sp"/>
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+            <LinearLayout android:id="@+id/btnVoiceSos" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/bg_voice_sos" android:gravity="center" android:orientation="horizontal">
+
+                <ImageView android:layout_width="17dp" android:layout_height="17dp" android:src="@drawable/ic_phone" app:tint="#FF9C8F"/>
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/ui_aca471b63076" android:textColor="#FFB3A8" android:textSize="11sp"/>
+            </LinearLayout>
+
+            <TextView android:id="@+id/btnVoiceKeyboard" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginStart="10dp" android:background="@drawable/bg_voice_card" android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:text="@string/ui_869ac4a94fac" android:textColor="@color/care_white" android:textSize="11sp"/>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

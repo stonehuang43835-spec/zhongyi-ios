@@ -1,0 +1,122 @@
+{
+  "zh-CN": {
+    "rec.recentActivity": "最近动态",
+    "rec.noCheckups": "暂无体检记录",
+    "rec.noDate": "未填日期",
+    "rec.abnormalFmt": "{n} 项异常",
+    "rec.normal": "无异常",
+    "rec.noInstitution": "未填写机构",
+    "rec.metricsFmt": "{n} 项指标",
+    "rec.noDocuments": "暂无上传文档",
+    "rec.unnamedDoc": "未命名文档",
+    "rec.noEvents": "暂无事件；发起一次问询对话后会自动生成"
+  },
+  "en": {
+    "rec.recentActivity": "Recent Activity",
+    "rec.noCheckups": "No checkup records",
+    "rec.noDate": "No date provided",
+    "rec.abnormalFmt": "{n} abnormalities",
+    "rec.normal": "No abnormalities",
+    "rec.noInstitution": "Institution not provided",
+    "rec.metricsFmt": "{n} metrics",
+    "rec.noDocuments": "No uploaded documents",
+    "rec.unnamedDoc": "Untitled document",
+    "rec.noEvents": "No events; automatically generated after an inquiry conversation"
+  },
+  "th-TH": {
+    "rec.recentActivity": "กิจกรรมล่าสุด",
+    "rec.noCheckups": "ไม่มีบันทึกการตรวจสุขภาพ",
+    "rec.noDate": "ไม่ระบุวันที่",
+    "rec.abnormalFmt": "ผิดปกติ {n} รายการ",
+    "rec.normal": "ปกติ",
+    "rec.noInstitution": "ไม่ระบุหน่วยงาน",
+    "rec.metricsFmt": "ตัวชี้วัด {n} รายการ",
+    "rec.noDocuments": "ไม่มีเอกสารที่อัปโหลด",
+    "rec.unnamedDoc": "เอกสารไม่มีชื่อ",
+    "rec.noEvents": "ไม่มีเหตุการณ์; จะถูกสร้างขึ้นโดยอัตโนมัติเมื่อเริ่มการสนทนาสอบถาม"
+  },
+  "vi-VN": {
+    "rec.recentActivity": "Hoạt động gần đây",
+    "rec.noCheckups": "Chưa có hồ sơ khám sức khỏe",
+    "rec.noDate": "Chưa có ngày",
+    "rec.abnormalFmt": "{n} bất thường",
+    "rec.normal": "Không bất thường",
+    "rec.noInstitution": "Chưa điền cơ sở",
+    "rec.metricsFmt": "{n} chỉ số",
+    "rec.noDocuments": "Chưa có tài liệu tải lên",
+    "rec.unnamedDoc": "Tài liệu chưa đặt tên",
+    "rec.noEvents": "Chưa có sự kiện; sẽ tự động tạo sau khi bắt đầu một cuộc hội thoại tư vấn"
+  },
+  "id-ID": {
+    "rec.recentActivity": "Aktivitas Terbaru",
+    "rec.noCheckups": "Tidak ada catatan pemeriksaan",
+    "rec.noDate": "Tanggal tidak diisi",
+    "rec.abnormalFmt": "{n} kelainan",
+    "rec.normal": "Tidak ada kelainan",
+    "rec.noInstitution": "Institusi tidak diisi",
+    "rec.metricsFmt": "{n} indikator",
+    "rec.noDocuments": "Tidak ada dokumen yang diunggah",
+    "rec.unnamedDoc": "Dokumen tanpa nama",
+    "rec.noEvents": "Tidak ada peristiwa; akan dibuat otomatis setelah memulai percakapan tanya-jawab."
+  },
+  "ms-MY": {
+    "rec.recentActivity": "Aktiviti Terkini",
+    "rec.noCheckups": "Tiada rekod pemeriksaan kesihatan",
+    "rec.noDate": "Tiada tarikh diisi",
+    "rec.abnormalFmt": "{n} abnormal",
+    "rec.normal": "Normal",
+    "rec.noInstitution": "Tiada institusi diisi",
+    "rec.metricsFmt": "{n} metrik",
+    "rec.noDocuments": "Tiada dokumen dimuat naik",
+    "rec.unnamedDoc": "Dokumen tanpa nama",
+    "rec.noEvents": "Tiada acara; akan dijana secara automatik selepas memulakan sesi soal jawab"
+  },
+  "fil-PH": {
+    "rec.recentActivity": "Kamakailang Aktibidad",
+    "rec.noCheckups": "Walang rekord ng checkup",
+    "rec.noDate": "Walang petsa",
+    "rec.abnormalFmt": "{n} abnormal",
+    "rec.normal": "Walang abnormalidad",
+    "rec.noInstitution": "Walang institusyon",
+    "rec.metricsFmt": "{n} na sukatan",
+    "rec.noDocuments": "Walang na-upload na dokumento",
+    "rec.unnamedDoc": "Walang pangalang dokumento",
+    "rec.noEvents": "Wala pang mga kaganapan; awtomatikong bubuo pagkatapos magsimula ng isang pag-uusap."
+  },
+  "km-KH": {
+    "rec.recentActivity": "សកម្មភាពថ្មីៗ",
+    "rec.noCheckups": "មិនទាន់មានកំណត់ត្រាពិនិត្យសុខភាព",
+    "rec.noDate": "មិនបានបំពេញកាលបរិច្ឆេទ",
+    "rec.abnormalFmt": "ភាពមិនប្រក្រតី {n} ចំណុច",
+    "rec.normal": "គ្មានភាពមិនប្រក្រតី",
+    "rec.noInstitution": "មិនបានបំពេញស្ថាប័ន",
+    "rec.metricsFmt": "{n} សូចនាករ",
+    "rec.noDocuments": "មិនទាន់មានឯកសារផ្ទុកឡើង",
+    "rec.unnamedDoc": "ឯកសារគ្មានឈ្មោះ",
+    "rec.noEvents": "មិនទាន់មានព្រឹត្តិការណ៍; នឹងត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិបន្ទាប់ពីចាប់ផ្តើមការសន្ទនាសាកសួរ"
+  },
+  "lo-LA": {
+    "rec.recentActivity": "ກິດຈະກຳຫຼ້າສຸດ",
+    "rec.noCheckups": "ຍັງບໍ່ມີບັນທຶກການກວດສຸຂະພາບ",
+    "rec.noDate": "ບໍ່ໄດ້ລະບຸວັນທີ",
+    "rec.abnormalFmt": "{n} ລາຍການຜິດປົກກະຕິ",
+    "rec.normal": "ບໍ່ມີຄວາມຜິດປົກກະຕິ",
+    "rec.noInstitution": "ບໍ່ໄດ້ລະບຸສະຖາບັນ",
+    "rec.metricsFmt": "{n} ລາຍການຕົວຊີ້ວັດ",
+    "rec.noDocuments": "ຍັງບໍ່ມີເອກະສານທີ່ອັບໂຫຼດ",
+    "rec.unnamedDoc": "ເອກະສານທີ່ບໍ່ມີຊື່",
+    "rec.noEvents": "ຍັງບໍ່ມີເຫດການ; ຈະຖືກສ້າງອັດຕະໂນມັດຫຼັງຈາກເລີ່ມການສົນທະນາສອບຖາມ"
+  },
+  "my-MM": {
+    "rec.recentActivity": "လတ်တလော လှုပ်ရှားမှုများ",
+    "rec.noCheckups": "ကျန်းမာရေးစစ်ဆေးမှု မှတ်တမ်းများ မရှိပါ",
+    "rec.noDate": "ရက်စွဲ မဖြည့်ထားပါ",
+    "rec.abnormalFmt": "{n} ခု ပုံမှန်မဟုတ်ပါ",
+    "rec.normal": "ပုံမှန်",
+    "rec.noInstitution": "အဖွဲ့အစည်း မဖြည့်ထားပါ",
+    "rec.metricsFmt": "{n} ခု ညွှန်ကိန်း",
+    "rec.noDocuments": "စာရွက်စာတမ်းများ တင်ထားခြင်း မရှိပါ",
+    "rec.unnamedDoc": "အမည်မရှိသော စာရွက်စာတမ်း",
+    "rec.noEvents": "ဖြစ်ရပ်များ မရှိပါ။ မေးမြန်းမှု စကားဝိုင်း တစ်ခု စတင်ပြီးနောက် အလိုအလျောက် ဖန်တီးပေးပါမည်။"
+  }
+}

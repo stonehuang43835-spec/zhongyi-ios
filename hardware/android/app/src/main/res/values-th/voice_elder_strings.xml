@@ -72,6 +72,7 @@
     <string name="ve_thinking">ขอคิดสักครู่ โปรดรอสักครู่</string>
     <string name="ve_please_wait">โปรดรอสักครู่</string>
     <string name="ve_thinking_master">ขอคิดสักครู่ โปรดรอสักครู่</string>
+    <string name="ve_thinking_deep">รอสักครู่ ฉันยังคิดอยู่</string>
     <string name="ve_custom_wake_title">กำหนดคำปลุก</string>
     <string name="ve_custom_wake_hint">คำปลุกและคำจบที่กำหนดเอง</string>
     <string name="ve_livekit_primary">เสียงเรียลไทม์ · แนะนำ</string>
