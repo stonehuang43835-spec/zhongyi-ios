@@ -41,3 +41,9 @@
 - 构建 **1.0 (26)** 已上传（`VALID`，export compliance false）。
 - 阻塞：Apple API 对 24/25/26 均返回 `404 no resource builds` 添加到 TestFlight 组；而 23 可以（23 已在上架审核中的版本里）。判断为 1.0 审核期间新构建无法入组。
 - 处理：需在 App Store Connect 网页把 1.0「从审核中移除」，然后重新提交 build 26；或等审核结束。
+## build 27（arm64-only，2026-12-11 21:20）
+
+- lipo 仅保留 arm64，上传不再有 90747 架构警告；
+- 构建 1.0 (27) `VALID`，Beta App Review 已 **APPROVED**；
+- 仍无法加入 TestFlight 外部组：Apple 对 24/25/26/27 均返回 `404 no resource builds`（23 可以），判断与 App Store 1.0 正在审核有关；
+- API 取消审核均被拒绝（PATCH submitted=false 非法、state 非法、DELETE 403），只能在网页「从审核中移除」。
