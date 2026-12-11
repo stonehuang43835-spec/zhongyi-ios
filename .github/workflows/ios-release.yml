@@ -22,7 +22,7 @@ jobs:
       KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
       ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
       TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      BUNDLE_ID: com.lingdongyun.lively
+      BUNDLE_ID: com.ldityun.kangyang
     steps:
       - uses: actions/checkout@v4
 
