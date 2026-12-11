@@ -12,7 +12,7 @@ struct DeviceCapabilitiesView: View {
     private let channels: [(String, String, String)] = [
         ("IZ18 智能戒指", "Veepoo / HBandSDK", "心率 · 血氧 · 血压 · HRV · 压力 · MET · 睡眠 · ECG"),
         ("C16 智能手环", "Veepoo / HBandSDK", "心率 · 血氧 · 睡眠 · 步数/卡路里/距离"),
-        ("CoolWear K6", "Coolwear BlueSDK", "iOS 已内置 SDK，扫描/连接读取待接入"),
+        ("CoolWear K6", "Coolwear BlueSDK", "已接入扫描/连接与实时数据读取"),
         ("玉成 YC 系列", "Veepoo 兼容通道", "密码 0000 连接，读步数与睡眠")
     ]
 

@@ -19,6 +19,7 @@ struct ChatTabView: View {
     @State private var errorText: String?
     @State private var showVoice = false
     @State private var memberName = ""
+    @State private var memberAddress = ""
 
     private static let starters = ["今日状态", "最近睡不踏实", "喉咙有点不舒服", "今天适合做什么"]
 
@@ -151,8 +152,9 @@ struct ChatTabView: View {
     }
 
     private var greeting: String {
-        let who = memberName.isEmpty ? "你好。" : "你好，\(memberName)。"
-        return who + "今天身体和心情怎么样？不用想好怎么说，想到什么就告诉我。"
+        let who = memberAddress.isEmpty ? memberName : memberAddress
+        let hello = who.isEmpty ? "你好。" : "你好，\(who)。"
+        return hello + "今天身体和心情怎么样？可以按自己的节奏描述，和我沟通康养相关问题。"
     }
 
     private var starterChips: some View {
@@ -180,7 +182,9 @@ struct ChatTabView: View {
     private func bubbleView(_ bubble: ChatBubble) -> some View {
         HStack {
             if bubble.role == .user { Spacer(minLength: 40) }
-            Text(displayText(bubble.text.isEmpty ? (bubble.streaming ? "正在思考…" : "") : bubble.text))
+            Text(bubble.role == .assistant
+                 ? withSalutation(displayText(bubble.text.isEmpty ? (bubble.streaming ? "正在思考…" : "") : bubble.text))
+                 : displayText(bubble.text))
                 .font(.system(size: 15))
                 .foregroundStyle(bubble.role == .user ? Color.white : Tokens.ink)
                 .padding(12)
@@ -200,6 +204,16 @@ struct ChatTabView: View {
         )
         value = value.replacingOccurrences(of: "**", with: "")
         return value.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// 模型偶尔在回答开头直呼全名；统一成“黄叔叔/张奶奶”等。
+    private func withSalutation(_ text: String) -> String {
+        guard !memberName.isEmpty, !memberAddress.isEmpty, memberAddress != memberName else { return text }
+        let limit = min(text.count, 48)
+        let head = String(text.prefix(limit))
+        guard head.contains(memberName) else { return text }
+        return head.replacingOccurrences(of: memberName, with: memberAddress)
+            + String(text.dropFirst(limit))
     }
 
     private var inputBar: some View {
@@ -247,6 +261,11 @@ struct ChatTabView: View {
         guard memberName.isEmpty, let memberId = session.memberId, !memberId.isEmpty else { return }
         if let dossier = try? await session.api.dossier(memberId: memberId) {
             memberName = dossier.str("name") ?? dossier.obj("member").str("name") ?? ""
+            let member = dossier.obj("member")
+            let basic = dossier.obj("profile").obj("basic_info")
+            let gender = member.str("gender") ?? basic.str("gender")
+            let birth = member.str("birth_date") ?? basic.str("birth_date")
+            memberAddress = MemberSalutation.of(name: memberName, gender: gender, birthDate: birth)
         }
     }
 
@@ -323,7 +342,8 @@ struct ChatTabView: View {
                 memberId: memberId,
                 conversationId: session.conversationId,
                 token: token,
-                language: session.language
+                language: session.language,
+                bpCalibration: BpCalibrationStore.load()
             ) {
                 switch event {
                 case .sentence(let sentence):

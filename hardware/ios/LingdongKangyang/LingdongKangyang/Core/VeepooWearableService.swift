@@ -1,10 +1,10 @@
-import Foundation
+﻿import Foundation
 
 #if canImport(VeepooBleSDK)
 import VeepooBleSDK
 
 /// 单次续体保护：SDK 回调可能多次触发，避免重复 resume 崩溃。
-private final class OnceFlag: @unchecked Sendable {
+final class OnceFlag: @unchecked Sendable {
     private var fired = false
     private let lock = NSLock()
     func fire(_ action: () -> Void) {

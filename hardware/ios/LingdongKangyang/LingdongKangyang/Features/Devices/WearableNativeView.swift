@@ -27,7 +27,7 @@ struct WearableNativeView: View {
                 if let errorText {
                     Banner(text: errorText)
                 }
-                Text("读取顺序与 Android 一致：先校时，再读电量/步数/睡眠/心率/血压/血氧/HRV/压力/体温，读到的指标直接同步到健康档案。")
+                Text("Veepoo：校时后读电量/步数/睡眠/心率/血压/血氧/HRV/压力/体温；CoolWear K6：读电量/计步/心率/血氧/血压。读到的指标直接同步到健康档案。")
                     .font(.system(size: 11))
                     .foregroundStyle(Tokens.sub)
                     .fixedSize(horizontal: false, vertical: true)
@@ -49,7 +49,7 @@ struct WearableNativeView: View {
             Text("智能穿戴设备")
                 .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(Tokens.ink)
-            Text("扫描 / 连接 / 读取与安卓同一套规则；当前只实现 Veepoo SDK 支持范围。")
+            Text("同时支持 Veepoo 系列（IZ18/C16 等）与 CoolWear K6 手环：扫描 / 连接 / 读取并同步到健康档案。")
                 .font(.system(size: 13))
                 .foregroundStyle(Tokens.sub)
         }

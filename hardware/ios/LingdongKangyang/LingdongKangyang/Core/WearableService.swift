@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 struct WearableDevice: Identifiable, Hashable {
     let id: String
@@ -16,6 +16,7 @@ enum WearableError: LocalizedError {
     case notConnected
     case deviceBusy
     case noLogin
+    case bluetoothDenied
 
     var errorDescription: String? {
         switch self {
@@ -23,6 +24,7 @@ enum WearableError: LocalizedError {
         case .notConnected: return "设备未连接"
         case .deviceBusy: return "设备忙，请稍后重试"
         case .noLogin: return "请先登录后再同步穿戴数据"
+        case .bluetoothDenied: return "蓝牙权限未开启。请到 设置 → 灵动康养云 → 蓝牙 打开后重试"
         }
     }
 }
@@ -47,10 +49,6 @@ final class UnavailableWearableService: WearableService {
 
 enum WearableFactory {
     static func make() -> WearableService {
-        #if canImport(VeepooBleSDK)
-        return VeepooWearableService()
-        #else
-        return UnavailableWearableService()
-        #endif
+        return WearableHub()
     }
 }
