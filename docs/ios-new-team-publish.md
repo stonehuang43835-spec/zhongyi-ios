@@ -29,3 +29,9 @@
 - 旧 App 6843284382、6845349573 均作废；
 - 旧 API Key `4Y997WU92X` 建议在 Apple Developer 网页撤销；
 - 旧 TestFlight 链接（NxrDNXCf、n1VPFv8q）作废。
+## 提交结果（2026-12-11 16:05）
+
+- TestFlight build 23 Beta 审核：**APPROVED**（2026-12-11 02:56 美西）；
+- App Store 版本 1.0 (23)：**已提交审核**，状态 `WAITING_FOR_REVIEW`（2026-12-11 08:04 UTC）；
+- App 隐私问卷已由账号持有人发布并校验通过；
+- 新 TestFlight 链接：https://testflight.apple.com/join/Qmspk3Tc
