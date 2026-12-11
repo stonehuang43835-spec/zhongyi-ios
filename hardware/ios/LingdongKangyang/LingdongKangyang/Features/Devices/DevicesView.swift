@@ -23,6 +23,7 @@ struct DevicesView: View {
         ("huawei", "华为"), ("xiaomi", "小米"), ("other", "其他")
     ]
     @StateObject private var health = HealthKitService.shared
+    @StateObject private var appleSync = AppleHealthSync.shared
 
     var body: some View {
         ZStack {
@@ -151,6 +152,25 @@ struct DevicesView: View {
                             .clipShape(Capsule())
                     }
                     .buttonStyle(.plain)
+                    Button {
+                        Task { await appleSync.sync() }
+                    } label: {
+                        Text(appleSync.busy ? "同步中…" : "同步到档案")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 14)
+                            .frame(minHeight: 46)
+                            .background(Tokens.green)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(appleSync.busy)
+                }
+                if !appleSync.statusText.isEmpty {
+                    Text(appleSync.statusText)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
