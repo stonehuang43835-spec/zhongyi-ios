@@ -73,3 +73,5 @@ open LingdongKangyang.xcodeproj
 - 断网 → 提示"连接已断开"，返回后不崩溃。
 
 <!-- beta retry 2026-12-10 14:36:22 -->
+
+<!-- retry b24 20:03:54 -->
