@@ -35,3 +35,9 @@
 - App Store 版本 1.0 (23)：**已提交审核**，状态 `WAITING_FOR_REVIEW`（2026-12-11 08:04 UTC）；
 - App 隐私问卷已由账号持有人发布并校验通过；
 - 新 TestFlight 链接：https://testflight.apple.com/join/Qmspk3Tc
+## 2026-12-11 晚：穿戴聚合 build 26
+
+- 代码：新增 `CoolWearWearableService`（K6 扫描/连接/电量/计步/心率/血氧/血压）+ `WearableHub`（Veepoo + CoolWear 同时扫描、按设备分派）；启动服务延迟 1.5s，先出首页。
+- 构建 **1.0 (26)** 已上传（`VALID`，export compliance false）。
+- 阻塞：Apple API 对 24/25/26 均返回 `404 no resource builds` 添加到 TestFlight 组；而 23 可以（23 已在上架审核中的版本里）。判断为 1.0 审核期间新构建无法入组。
+- 处理：需在 App Store Connect 网页把 1.0「从审核中移除」，然后重新提交 build 26；或等审核结束。
