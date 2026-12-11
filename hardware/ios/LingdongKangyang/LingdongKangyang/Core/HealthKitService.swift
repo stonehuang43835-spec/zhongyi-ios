@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 import HealthKit
 
 /// HealthKit 接入（对应参考文档要求的 `NSHealthShareUsageDescription` / `NSHealthUpdateUsageDescription`）。
@@ -21,6 +21,12 @@ final class HealthKitService: ObservableObject {
         if let energy = HKObjectType.quantityType(forIdentifier: .activeEnergyBurned) { types.insert(energy) }
         if let distance = HKObjectType.quantityType(forIdentifier: .distanceWalkingRunning) { types.insert(distance) }
         if let sleep = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) { types.insert(sleep) }
+        if let hrv = HKObjectType.quantityType(forIdentifier: .heartRateVariabilitySDNN) { types.insert(hrv) }
+        if let oxygen = HKObjectType.quantityType(forIdentifier: .oxygenSaturation) { types.insert(oxygen) }
+        if let temp = HKObjectType.quantityType(forIdentifier: .bodyTemperature) { types.insert(temp) }
+        if let resp = HKObjectType.quantityType(forIdentifier: .respiratoryRate) { types.insert(resp) }
+        if let sys = HKObjectType.quantityType(forIdentifier: .bloodPressureSystolic) { types.insert(sys) }
+        if let dia = HKObjectType.quantityType(forIdentifier: .bloodPressureDiastolic) { types.insert(dia) }
         return types
     }
 
@@ -119,6 +125,21 @@ final class HealthKitService: ObservableObject {
         if let sleep = await sleepHours(), sleep > 0 {
             metrics.append(WearableMetric(type: "sleep", value: sleep, valueText: nil, unit: "h", startAt: now))
         }
+        if let hrv = await latestQuantityValue(.heartRateVariabilitySDNN, unit: .secondUnit(with: .milli)), hrv > 0 {
+            metrics.append(WearableMetric(type: "hrv", value: hrv, valueText: nil, unit: "ms", startAt: now))
+        }
+        if let spo2 = await latestQuantityValue(.oxygenSaturation, unit: .percent()), spo2 > 0 {
+            metrics.append(WearableMetric(type: "spo2", value: spo2 * 100, valueText: nil, unit: "%", startAt: now))
+        }
+        if let temp = await latestQuantityValue(.bodyTemperature, unit: .degreeCelsius()), temp > 30 {
+            metrics.append(WearableMetric(type: "temperature", value: temp, valueText: nil, unit: "C", startAt: now))
+        }
+        if let respiration = await latestQuantityValue(.respiratoryRate, unit: HKUnit.count().unitDivided(by: .minute())), respiration > 0 {
+            metrics.append(WearableMetric(type: "breathing_rate", value: respiration, valueText: nil, unit: "/min", startAt: now))
+        }
+        if let bp = await latestBloodPressure() {
+            metrics.append(WearableMetric(type: "blood_pressure", value: nil, valueText: bp, unit: "mmHg", startAt: now))
+        }
         return metrics
     }
 
@@ -159,4 +180,37 @@ final class HealthKitService: ObservableObject {
             store.execute(query)
         }
     }
-}
+
+    private func latestQuantityValue(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit) async -> Double? {
+        guard let type = HKObjectType.quantityType(forIdentifier: identifier) else { return nil }
+        let predicate = HKQuery.predicateForSamples(withStart: Date().addingTimeInterval(-24 * 3600), end: Date())
+        let sort = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
+        return await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(sampleType: type, predicate: predicate, limit: 1, sortDescriptors: [sort]) { _, samples, _ in
+                continuation.resume(returning: (samples?.first as? HKQuantitySample)?.quantity.doubleValue(for: unit))
+            }
+            store.execute(query)
+        }
+    }
+
+    /// 最近一次血压（收缩/舒张），来自 HealthKit 关联记录或最近 24h 的两条独立记录。
+    private func latestBloodPressure() async -> String? {
+        let systolicId: HKQuantityTypeIdentifier = .bloodPressureSystolic
+        let diastolicId: HKQuantityTypeIdentifier = .bloodPressureDiastolic
+        let sys = await latestQuantityRaw(systolicId, unit: .millimeterOfMercury())
+        let dia = await latestQuantityRaw(diastolicId, unit: .millimeterOfMercury())
+        guard let sys, let dia, sys > 40, dia > 20, sys > dia else { return nil }
+        return "\(Int(sys))/\(Int(dia))"
+    }
+
+    private func latestQuantityRaw(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit) async -> Double? {
+        guard let type = HKObjectType.quantityType(forIdentifier: identifier) else { return nil }
+        let predicate = HKQuery.predicateForSamples(withStart: Date().addingTimeInterval(-7 * 24 * 3600), end: Date())
+        let sort = NSSortDescriptor(key: HKSampleSortIdentifierEndDate, ascending: false)
+        return await withCheckedContinuation { continuation in
+            let query = HKSampleQuery(sampleType: type, predicate: predicate, limit: 1, sortDescriptors: [sort]) { _, samples, _ in
+                continuation.resume(returning: (samples?.first as? HKQuantitySample)?.quantity.doubleValue(for: unit))
+            }
+            store.execute(query)
+        }
+    }}
