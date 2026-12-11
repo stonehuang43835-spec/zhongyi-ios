@@ -16,7 +16,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import asc_signing as asc  # noqa: E402
 
-APP = os.environ.get("APP_ID", "6845349573")
+APP = os.environ.get("APP_ID", "6845584375")
 VERSION = os.environ.get("APP_VERSION", "1.0")
 
 
