@@ -12,7 +12,8 @@ enum ChatService {
         memberId: String,
         conversationId: String?,
         token: String,
-        language: String
+        language: String,
+        bpCalibration: BpCalibrationData? = nil
     ) -> AsyncThrowingStream<ChatEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
@@ -31,6 +32,12 @@ enum ChatService {
                     var body: [String: Any] = ["text": text, "language": language]
                     if !memberId.isEmpty { body["member_id"] = memberId }
                     if let conversationId, !conversationId.isEmpty { body["conversation_id"] = conversationId }
+                    if let bpCalibration {
+                        body["bp_calibration"] = [
+                            "sysOffset": bpCalibration.sysOffset,
+                            "diaOffset": bpCalibration.diaOffset
+                        ]
+                    }
                     request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
                     let (bytes, response) = try await URLSession.shared.bytes(for: request)

@@ -95,8 +95,27 @@ struct LiveLocationView: View {
                 body: ["member_id": memberId],
                 token: session.token, language: session.language))
             let requestId = data.str("request_id") ?? ""
-            message = requestId.isEmpty ? "已发送位置请求" : "已发送位置请求（\(requestId)），等家人手机上报"
+            if requestId.isEmpty {
+                message = "已发送位置请求"
+                return
+            }
+            message = "已发送位置请求，等家人手机上报…"
             errorText = nil
+            for _ in 0..<20 {
+                try await Task.sleep(nanoseconds: 3_000_000_000)
+                let result = APIClient.dict(try await APIClient.payload(
+                    "/api/v1/locations/members/\(memberId)/live-request/\(requestId)",
+                    token: session.token, language: session.language))
+                let record = APIClient.dict(result["record"])
+                if !record.isEmpty {
+                    let address = record.str("address") ?? ""
+                    let accuracy = record.num("accuracy_m") ?? 0
+                    message = address.isEmpty ? "位置已上报"
+                        : "\(address)\(accuracy > 0 ? "（手机精度约 \(Int(accuracy)) 米）" : "")"
+                    return
+                }
+            }
+            message = "没有等到位置上报，可能老人手机没网或没开定位；可以稍后再试。"
         } catch {
             errorText = "请求失败：\(error.localizedDescription)"
         }

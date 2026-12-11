@@ -50,6 +50,16 @@ struct ElderLocationSettingsView: View {
                         }
                     } else {
                         memberCard
+                        NavigationLink { LiveLocationView() } label: {
+                            Text("实时查询当前位置")
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(Tokens.purple)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 44)
+                                .background(Tokens.purpleSoft.opacity(0.5))
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
                         settingCard
                         Button {
                             Task { await save() }

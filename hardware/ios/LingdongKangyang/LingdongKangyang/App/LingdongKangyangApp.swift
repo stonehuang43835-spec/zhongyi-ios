@@ -27,22 +27,28 @@ struct RootView: View {
             }
         }
         .onAppear {
-            if session.isLoggedIn {
-                if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
-                WearableAutoSync.shared.start()
-                Task { await restoreElderLocation() }
-            }
+            if session.isLoggedIn { schedulePostLoginServices() }
         }
         .onChange(of: session.isLoggedIn) { loggedIn in
             if loggedIn {
-                if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
-                WearableAutoSync.shared.start()
-                Task { await restoreElderLocation() }
+                schedulePostLoginServices()
             } else {
                 WearableAutoSync.shared.stop()
                 WakeWordService.shared.stop()
                 ElderLocationService.shared.stop()
             }
+        }
+    }
+
+    /// 先让首页完成首次渲染，再启动语音/穿戴/定位；避免启动瞬间申请权限或初始化 SDK 阻塞交互。
+    @MainActor
+    private func schedulePostLoginServices() {
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            guard session.isLoggedIn else { return }
+            if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
+            WearableAutoSync.shared.start()
+            await restoreElderLocation()
         }
     }
 
