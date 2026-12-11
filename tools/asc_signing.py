@@ -75,7 +75,7 @@ def create_cert(csr_path: str) -> tuple[str, bytes]:
 
 def create_profile(cert_id: str) -> tuple[str, bytes]:
     auth = token()
-    bundle = os.environ.get("ASC_BUNDLE_ID", "com.lingdongyun.lively")
+    bundle = os.environ.get("ASC_BUNDLE_ID", "com.ldityun.kangyang")
     status, ids = call("GET", f"/v1/bundleIds?filter[identifier]={bundle}", auth=auth)
     bundle_id = ids["data"][0]["id"]
     name = f"Lingdong App Store CI {time.strftime('%Y%m%d-%H%M')}"
