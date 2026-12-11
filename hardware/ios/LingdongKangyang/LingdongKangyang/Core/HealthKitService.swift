@@ -97,7 +97,6 @@ final class HealthKitService: ObservableObject {
             store.execute(query)
         }
     }
-}
 
     // MARK: - 导出给健康档案（Apple Watch / 健康 App）
 
@@ -160,3 +159,4 @@ final class HealthKitService: ObservableObject {
             store.execute(query)
         }
     }
+}
