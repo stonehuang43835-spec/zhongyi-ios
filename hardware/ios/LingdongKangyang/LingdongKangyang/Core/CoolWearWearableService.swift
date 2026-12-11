@@ -130,13 +130,13 @@ final class CoolWearWearableService: WearableService {
         let counterCmd = CE_RequestCounterInfoCmd()
         let measureCmd = CE_SyncHeartO2Cmd()
         measureCmd.status = 1
-        product.sendCmdToDevice(batteryCmd) { _ in }
-        product.sendCmdToDevice(counterCmd) { _ in }
-        product.sendCmdToDevice(measureCmd) { _ in }
+        product.sendCmd(toDevice: batteryCmd) { _ in }
+        product.sendCmd(toDevice: counterCmd) { _ in }
+        product.sendCmd(toDevice: measureCmd) { _ in }
 
         try? await Task.sleep(nanoseconds: 18_000_000_000)
         measureCmd.status = 0
-        product.sendCmdToDevice(measureCmd) { _ in }
+        product.sendCmd(toDevice: measureCmd) { _ in }
         if let observer { center.removeObserver(observer) }
 
         var metrics: [WearableMetric] = []
@@ -158,7 +158,7 @@ final class CoolWearWearableService: WearableService {
     }
 
     func disconnect() async {
-        product.cancel()
+        product.connect.cancel()
         connected = false
     }
 
