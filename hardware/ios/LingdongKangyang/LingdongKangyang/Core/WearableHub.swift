@@ -51,6 +51,11 @@ final class WearableHub: WearableService {
         return try await active.readSnapshot()
     }
 
+    func setPassword(_ password: String) async -> Bool {
+        if let active { return await active.setPassword(password) }
+        return await veepoo.setPassword(password)
+    }
+
     func disconnect() async {
         await veepoo.disconnect()
         await coolwear.disconnect()

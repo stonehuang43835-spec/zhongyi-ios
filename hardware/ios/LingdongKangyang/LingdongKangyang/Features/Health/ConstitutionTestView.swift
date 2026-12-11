@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 27 题快速体质倾向测评：对齐 Android `ConstitutionTestActivity`（9 种体质 × 3 题，1–5 分）。
 /// 量表结果仅作倾向参考，不构成诊断；保存到本机，供体质分析页读取。
@@ -141,7 +141,7 @@ struct ConstitutionTestView: View {
                     Button {
                         submitted = false
                         answers = Array(repeating: 0, count: 27)
-                        result = nil
+                        self.result = nil
                     } label: {
                         Text("重新填写")
                             .font(.system(size: 13))
