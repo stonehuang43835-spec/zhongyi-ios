@@ -1,11 +1,19 @@
-import Foundation
+﻿import Foundation
 import CoreBluetooth
 
 /// 多 SDK 穿戴聚合：Veepoo（IZ18/C16 等）+ CoolWear K6。
 /// 扫描同时问两个 SDK；连接按设备 profile 分派；读取由当前连接的服务完成。
 final class WearableHub: WearableService {
-    private let veepoo = VeepooWearableService()
-    private let coolwear = CoolWearWearableService()
+    private let veepoo: WearableService
+    private let coolwear: WearableService = CoolWearWearableService()
+
+    init() {
+        #if canImport(VeepooBleSDK)
+        veepoo = VeepooWearableService()
+        #else
+        veepoo = UnavailableWearableService()
+        #endif
+    }
     private var active: WearableService?
 
     var isConnected: Bool {
