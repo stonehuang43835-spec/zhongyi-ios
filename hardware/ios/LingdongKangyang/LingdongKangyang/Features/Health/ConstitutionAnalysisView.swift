@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// iOS 体质分析页：对齐 Android/Harmony 的「健康数据 → 体质分析」。
 /// 当前 Windows 环境无 Xcode，本文件未编译验证。

@@ -109,7 +109,42 @@ final class VeepooWearableService: WearableService {
         if connectedAddress.isEmpty { connectedAddress = device.id }
         connectedName = device.name
         connectedProfile = device.profileId
+
+        // 2026-12-11 P0 安全：用该设备已设置的新密码校验；
+        // 出厂密码 0000 是公开值，任何 App 都能连上，必须要求用户改掉。
+        let password = DevicePasswordStore.shared.password(for: connectedAddress)
+        _ = await verifyPassword(password)
         await syncDeviceTime()
+    }
+
+    /// 用指定密码校验连接（设备端会校验）。返回是否成功。
+    @discardableResult
+    func verifyPassword(_ password: String) async -> Bool {
+        guard let manager = VPBleCentralManage.sharedBleManager() as? VPBleCentralManage else {
+            return false
+        }
+        return await withCheckedContinuation { continuation in
+            let flag = OnceFlag()
+            manager.veepooSDKSynchronousPassword(with: VerifyPasswordType,
+                                                 password: password) { success in
+                flag.fire { continuation.resume(returning: success) }
+            }
+        }
+    }
+
+    /// 把新的 4 位密码写入设备固件（2026-12-11 P0 安全）。
+    @discardableResult
+    func setPassword(_ password: String) async -> Bool {
+        guard let manager = VPBleCentralManage.sharedBleManager() as? VPBleCentralManage else {
+            return false
+        }
+        return await withCheckedContinuation { continuation in
+            let flag = OnceFlag()
+            manager.veepooSDKSynchronousPassword(with: SettingPasswordType,
+                                                 password: password) { success in
+                flag.fire { continuation.resume(returning: success) }
+            }
+        }
     }
 
     /// 连接后把手机时间写入设备，避免设备日期落后一天把数据记到昨天。

@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
