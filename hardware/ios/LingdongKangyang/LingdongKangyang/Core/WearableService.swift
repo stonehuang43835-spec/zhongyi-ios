@@ -17,6 +17,8 @@ enum WearableError: LocalizedError {
     case deviceBusy
     case noLogin
     case bluetoothDenied
+    /// 2026-12-11 硬规则：一台穿戴设备只能绑定一台手机。
+    case boundToOther(String)
 
     var errorDescription: String? {
         switch self {
@@ -25,6 +27,7 @@ enum WearableError: LocalizedError {
         case .deviceBusy: return "设备忙，请稍后重试"
         case .noLogin: return "请先登录后再同步穿戴数据"
         case .bluetoothDenied: return "蓝牙权限未开启。请到 设置 → 灵动康养云 → 蓝牙 打开后重试"
+        case .boundToOther(let message): return message
         }
     }
 }
