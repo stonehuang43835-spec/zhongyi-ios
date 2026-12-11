@@ -112,7 +112,7 @@ final class VeepooWearableService: WearableService {
 
         // 2026-12-11 P0 安全：用该设备已设置的新密码校验；
         // 出厂密码 0000 是公开值，任何 App 都能连上，必须要求用户改掉。
-        let password = DevicePasswordStore.shared.password(for: connectedAddress)
+        let password = await DevicePasswordStore.shared.password(for: connectedAddress)
         _ = await verifyPassword(password)
         await syncDeviceTime()
     }
