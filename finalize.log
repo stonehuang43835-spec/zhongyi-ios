@@ -1,0 +1,51 @@
+waiting for build 25 VALID (0)
+waiting for build 25 VALID (1)
+waiting for build 25 VALID (2)
+waiting for build 25 VALID (3)
+waiting for build 25 VALID (4)
+waiting for build 25 VALID (5)
+waiting for build 25 VALID (6)
+waiting for build 25 VALID (7)
+waiting for build 25 VALID (8)
+waiting for build 25 VALID (9)
+waiting for build 25 VALID (10)
+waiting for build 25 VALID (11)
+waiting for build 25 VALID (12)
+waiting for build 25 VALID (13)
+waiting for build 25 VALID (14)
+waiting for build 25 VALID (15)
+waiting for build 25 VALID (16)
+waiting for build 25 VALID (17)
+waiting for build 25 VALID (18)
+waiting for build 25 VALID (19)
+waiting for build 25 VALID (20)
+HTTP 404 POST /v1/betaGroups/282ef50f-34be-4940-84f3-7ab7f7691aa3/relationships/builds: {
+  "errors" : [ {
+    "id" : "154a86d6-2dc9-4c74-8e14-ed2dbf9f851d",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'builds' with id '660e3dd3-47c5-4231-8cf8-9813592614a6'"
+  } ]
+}
+HTTP 404 POST /v1/betaGroups/282ef50f-34be-4940-84f3-7ab7f7691aa3/relationships/builds: {
+  "errors" : [ {
+    "id" : "93735c2e-b85c-4481-ae7b-2a86c489de89",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'builds' with id '660e3dd3-47c5-4231-8cf8-9813592614a6'"
+  } ]
+}
+HTTP 404 POST /v1/betaGroups/282ef50f-34be-4940-84f3-7ab7f7691aa3/relationships/builds: {
+  "errors" : [ {
+    "id" : "60539ac6-b830-418a-a18e-388e2f912bce",
+    "status" : "404",
+    "code" : "NOT_FOUND",
+    "title" : "The specified resource does not exist",
+    "detail" : "There is no resource of type 'builds' with id '660e3dd3-47c5-4231-8cf8-9813592614a6'"
+  } ]
+}
+found build 25 id=660e3dd3-47c5-4231-8cf8-9813592614a6
+groups: internal=None external=282ef50f-34be-4940-84f3-7ab7f7691aa3
+POST /v1/betaGroups/282ef50f-34be-4940-84f3-7ab7f7691aa3/relationships/builds failed: HTTP Error 404: Not Found
