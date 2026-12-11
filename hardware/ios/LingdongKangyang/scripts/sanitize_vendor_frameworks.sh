@@ -59,6 +59,17 @@ for name in "${DYNAMIC[@]}"; do
   "$PB" -c "Delete :CFBundleSignature" "$PLIST" 2>/dev/null || true
 
   if [ -f "$BIN" ]; then
+    # 只保留 arm64，去掉 armv7/x86_64 切片，避免 App Store 90747
+    ARCHS="$(xcrun lipo -archs "$BIN" 2>/dev/null || true)"
+    if [[ "$ARCHS" == *"armv7"* || "$ARCHS" == *"armv7s"* || "$ARCHS" == *"i386"* || "$ARCHS" == *"x86_64"* ]]; then
+      if xcrun lipo -thin arm64 "$BIN" -output "$BIN.thin" 2>/dev/null; then
+        mv "$BIN.thin" "$BIN"
+        echo "thinned arm64: $(basename "$BIN")"
+      else
+        rm -f "$BIN.thin"
+        echo "warning: lipo -thin failed for $BIN"
+      fi
+    fi
     strip_bitcode "$BIN"
   else
     echo "warning: $BIN missing"
