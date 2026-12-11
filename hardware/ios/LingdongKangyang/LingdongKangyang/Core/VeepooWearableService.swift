@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 #if canImport(VeepooBleSDK)
 import VeepooBleSDK
@@ -125,7 +125,7 @@ final class VeepooWearableService: WearableService {
         }
         return await withCheckedContinuation { continuation in
             let flag = OnceFlag()
-            manager.veepooSDKSynchronousPassword(withType: SynchronousPasswordType(rawValue: 0)!,
+            manager.veepooSDKSynchronousPassword(with: SynchronousPasswordType(rawValue: 0)!,
                                                  password: password) { result in
                 let ok = result.rawValue == 1 || result.rawValue == 6
                 flag.fire { continuation.resume(returning: ok) }
@@ -141,7 +141,7 @@ final class VeepooWearableService: WearableService {
         }
         return await withCheckedContinuation { continuation in
             let flag = OnceFlag()
-            manager.veepooSDKSynchronousPassword(withType: SynchronousPasswordType(rawValue: 1)!,
+            manager.veepooSDKSynchronousPassword(with: SynchronousPasswordType(rawValue: 1)!,
                                                  password: password) { result in
                 flag.fire { continuation.resume(returning: result.rawValue == 3) }
             }
