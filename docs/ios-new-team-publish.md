@@ -47,3 +47,9 @@
 - 构建 1.0 (27) `VALID`，Beta App Review 已 **APPROVED**；
 - 仍无法加入 TestFlight 外部组：Apple 对 24/25/26/27 均返回 `404 no resource builds`（23 可以），判断与 App Store 1.0 正在审核有关；
 - API 取消审核均被拒绝（PATCH submitted=false 非法、state 非法、DELETE 403），只能在网页「从审核中移除」。
+## build 28（Apple 健康同步，2026-12-11 22:35）
+
+- 新增 Apple Watch / 健康 App 导入：步数、心率、活动能量、距离、昨晚睡眠，经 `/devices/{id}/sync` 写入档案；
+- 穿戴后端按设备隔离缓存（修复多设备串号）；
+- 构建 1.0 (28) `VALID`，Beta 审核已提交（201）；
+- TestFlight 组加入仍 404；App Store 1.0 仍在 `WAITING_FOR_REVIEW`。
