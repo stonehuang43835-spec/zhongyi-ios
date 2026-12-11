@@ -157,6 +157,8 @@ final class CoolWearWearableService: WearableService {
         )
     }
 
+    func setPassword(_ password: String) async -> Bool { false }
+
     func disconnect() async {
         product.connect.cancel()
         connected = false
@@ -183,6 +185,8 @@ final class CoolWearWearableService: WearableService {
     func scan() async throws -> [WearableDevice] { throw WearableError.sdkUnavailable }
     func connect(_ device: WearableDevice) async throws { throw WearableError.sdkUnavailable }
     func readSnapshot() async throws -> WearableSnapshot { throw WearableError.sdkUnavailable }
+    func setPassword(_ password: String) async -> Bool { false }
+
     func disconnect() async {}
 }
 #endif

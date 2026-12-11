@@ -10,6 +10,10 @@ struct WearableNativeView: View {
     @State private var status = "扫描以连接附近设备"
     @State private var snapshot: WearableSnapshot?
     @State private var busy = false
+    // 2026-12-11 P0: force device password setup after first binding
+    @State private var showPasswordSetup = false
+    @State private var passwordMac = ""
+    @State private var passwordDeviceName = ""
     @State private var errorText: String?
 
     var body: some View {
@@ -38,6 +42,15 @@ struct WearableNativeView: View {
         .background(Tokens.background.ignoresSafeArea())
         .navigationTitle("智能穿戴设备")
         .navigationBarTitleDisplayMode(.inline)
+        // 2026-12-11 P0: 首次绑定后强制设置设备新密码（出厂 0000 是公开值）
+        .sheet(isPresented: $showPasswordSetup) {
+            NavigationStack {
+                DevicePwdSetupView(mac: passwordMac,
+                                   deviceId: connected?.id ?? "",
+                                   deviceName: passwordDeviceName,
+                                   force: true)
+            }
+        }
     }
 
     private var header: some View {
@@ -218,6 +231,13 @@ struct WearableNativeView: View {
             connected = device
             WearableAutoSync.shared.noteConnected(device)
             status = "已连接 \(device.name)"
+            // 2026-12-11 P0: first binding must set a 4-digit password,
+            // otherwise factory 0000 lets any App connect this device.
+            if !DevicePasswordStore.shared.isConfigured(for: device.id) {
+                passwordDeviceName = device.name
+                passwordMac = device.id
+                showPasswordSetup = true
+            }
             snapshot = try? await service.readSnapshot()
             if let snapshot {
                 let count = (try? await WearableSyncService.shared.upload(snapshot: snapshot, device: device)) ?? 0

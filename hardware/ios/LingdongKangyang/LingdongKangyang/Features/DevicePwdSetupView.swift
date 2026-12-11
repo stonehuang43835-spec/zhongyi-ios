@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 
 /// 穿戴设备新密码设置页（2026-12-11，P0 安全，强制）。
 ///
@@ -88,7 +88,7 @@ struct DevicePwdSetupView: View {
             TextField("0000 以外的 4 位数字", text: text)
                 .keyboardType(.numberPad)
                 .textFieldStyle(.roundedBorder)
-                .onChange(of: text.wrappedValue) { _, value in
+                .onChange(of: text.wrappedValue) { value in
                     let digits = value.filter { $0.isNumber }
                     text.wrappedValue = String(digits.prefix(4))
                 }

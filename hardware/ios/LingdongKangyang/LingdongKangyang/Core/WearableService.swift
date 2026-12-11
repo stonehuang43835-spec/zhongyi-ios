@@ -39,6 +39,7 @@ protocol WearableService: AnyObject {
     func scan() async throws -> [WearableDevice]
     func connect(_ device: WearableDevice) async throws
     func readSnapshot() async throws -> WearableSnapshot
+    func setPassword(_ password: String) async -> Bool
     func disconnect() async
 }
 
@@ -47,6 +48,7 @@ final class UnavailableWearableService: WearableService {
     func scan() async throws -> [WearableDevice] { throw WearableError.sdkUnavailable }
     func connect(_ device: WearableDevice) async throws { throw WearableError.sdkUnavailable }
     func readSnapshot() async throws -> WearableSnapshot { throw WearableError.sdkUnavailable }
+    func setPassword(_ password: String) async -> Bool { false }
     func disconnect() async {}
 }
 
