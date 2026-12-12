@@ -402,6 +402,12 @@ struct MetricDetailView: View {
         BpCalibrationStore.save(data)
         bpCalib = data
         calibMessage = "已保存校准"
+        // BP-002：校准必须上传服务端，ESP/Web/综合评估才会用同一套偏移。
+        Task {
+            await BpCalibrationStore.syncToServer(
+                memberId: session.memberId, token: session.token,
+                language: session.language, data: data)
+        }
     }
 
     private func clearBpCalibration() {
@@ -410,6 +416,11 @@ struct MetricDetailView: View {
         calibRefSys = ""
         calibRefDia = ""
         calibMessage = "已清除校准"
+        Task {
+            await BpCalibrationStore.syncToServer(
+                memberId: session.memberId, token: session.token,
+                language: session.language, data: nil)
+        }
     }
 
     private var summaryCard: some View {        HeroCard {
@@ -745,6 +756,14 @@ struct MetricDetailView: View {
                 if let calib = bpCalib {
                     calibRefSys = "\(calib.refSys)"
                     calibRefDia = "\(calib.refDia)"
+                    // BP-002：上次上传失败（断网/未登录）时补同步一次，
+                    // 保证 ESP/Web/综合评估与 iOS 展示同口径。
+                    let snapshot = calib
+                    Task {
+                        await BpCalibrationStore.syncToServer(
+                            memberId: memberId, token: session.token,
+                            language: session.language, data: snapshot)
+                    }
                 }
             }
             errorText = nil
