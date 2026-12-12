@@ -63,7 +63,7 @@ enum DeviceFactoryReset {
 
     private static func runCoolWear() -> CoolWearOutcome {
         #if canImport(BluetoothLibrary)
-        let product = CEProductK6.shareInstance()
+        guard let product = CEProductK6.shareInstance() else { return .notLinked }
         guard product.isConnected() else { return .notLinked }
         var failed = false
         let command = CE_ClearDataCmd()
