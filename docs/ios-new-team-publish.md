@@ -64,3 +64,9 @@
 - build 31（登录超时/502 自动重试、5xx 友好提示）上传 `VALID`，已加入外部组，Beta 审核 `APPROVED`；
 - 已关联 App Store 版本 1.0，等待网页 Resolution Center 解除旧 submission 后重新提交；
 - 链接不变：https://testflight.apple.com/join/Qmspk3Tc
+## 2026-12-12 18:50：上架提交仍待 Resolution Center
+
+- 版本元数据核验完整：zh-Hans 描述/支持 URL/4 张 6.7" 截图、审核信息、build 31 已关联；
+- API 提交仍 409：旧 submission `a01f9691` 占用 + “Version is not ready to be submitted yet”；
+- TestFlight 不受影响：build 31 已批准并可从 https://testflight.apple.com/join/Qmspk3Tc 安装；
+- 待账号持有人网页回复 2.1 材料（含真机录屏）后重新提交。
