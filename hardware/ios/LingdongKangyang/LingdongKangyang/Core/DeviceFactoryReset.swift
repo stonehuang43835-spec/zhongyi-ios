@@ -1,4 +1,11 @@
-import Foundation
+﻿import Foundation
+
+#if canImport(VeepooBleSDK)
+import VeepooBleSDK
+#endif
+#if canImport(BluetoothLibrary)
+import BluetoothLibrary
+#endif
 
 /// 设备端「清空数据 / 恢复出厂」（2026-12-12 新功能 2）。
 ///
