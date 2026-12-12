@@ -102,7 +102,7 @@ struct PermissionSetupView: View {
     }
 
     private func refresh() async {
-        micGranted = AVAudioApplication.shared.recordPermission == .granted
+        micGranted = AVAudioSession.sharedInstance().recordPermission == .granted
         cameraGranted = AVCaptureDevice.authorizationStatus(for: .video) == .authorized
         locationGranted = CLLocationManager().authorizationStatus == .authorizedWhenInUse
             || CLLocationManager().authorizationStatus == .authorizedAlways
@@ -116,7 +116,9 @@ struct PermissionSetupView: View {
     private func requestAll() async {
         busy = true
         defer { busy = false }
-        _ = await AVAudioApplication.requestRecordPermission()
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            AVAudioSession.sharedInstance().requestRecordPermission { _ in continuation.resume() }
+        }
         _ = await AVCaptureDevice.requestAccess(for: .video)
         let manager = CLLocationManager()
         manager.requestWhenInUseAuthorization()
