@@ -1,4 +1,4 @@
-import Foundation
+﻿import Foundation
 
 /// 后端统一信封 `Code/Message/Data`（兼容小写）。
 /// 复杂页面按 Android 的口径处理：取 payload 后按字段取值，避免为 102 个接口写死 102 套 Codable。
@@ -17,7 +17,7 @@ struct APIClient {
                 if (500...599).contains(code) {
                     return "服务暂时不可用（\(code)），请稍后重试"
                 }
-                return "服务返回 \(code)：\(Self.clean(text).prefix(120))"
+                return "服务返回 \(code)：\(APIClient.clean(text).prefix(120))"
             case .payload(let text): return text
             }
         }
