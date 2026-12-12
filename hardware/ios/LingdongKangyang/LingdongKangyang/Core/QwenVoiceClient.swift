@@ -127,7 +127,7 @@ final class QwenVoiceClient: NSObject, ObservableObject {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             if case .failed = state { return false }
-            if let socket, socket.state == .running, socket.currentURL != nil {
+            if let socket, socket.state == .running {
                 // URLSessionWebSocketTask 没有 open 回调；靠 sendPing 探活
                 var alive = true
                 let semaphore = DispatchSemaphore(value: 0)
@@ -269,7 +269,8 @@ final class QwenVoiceClient: NSObject, ObservableObject {
         header.append(Data(bytes: &subchunk1, count: 4))
         var audioFormat: UInt16 = 1
         header.append(Data(bytes: &audioFormat, count: 2))
-        header.append(Data(bytes: &channels, count: 2))
+        var channelsLE = channels
+        header.append(Data(bytes: &channelsLE, count: 2))
         var rate = UInt32(sampleRate)
         header.append(Data(bytes: &rate, count: 4))
         var byteRateLE = byteRate
@@ -295,7 +296,8 @@ final class QwenVoiceClient: NSObject, ObservableObject {
         let input = engine.inputNode
         let format = input.inputFormat(forBus: 0)
         sourceFormat = format
-        converter = AVAudioConverter(from: format, to: Self.targetFormat)
+        guard let target = Self.targetFormat else { return }
+        converter = AVAudioConverter(from: format, to: target)
         input.installTap(onBus: 0, bufferSize: 1024, format: format) { [weak self] buffer, _ in
             guard let self else { return }
             guard let data = self.convert(buffer) else { return }
