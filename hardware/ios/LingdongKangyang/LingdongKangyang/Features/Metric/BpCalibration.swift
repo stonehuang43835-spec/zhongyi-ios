@@ -28,6 +28,29 @@ enum BpCalibrationStore {
         UserDefaults.standard.removeObject(forKey: key)
     }
 
+    /// 把本地校准上传服务端（2026-12-13，BP-002）。
+    ///
+    /// 校准是全局规则，唯一事实来源是服务端 `member_bp_calibrations`：
+    /// 原先 iOS 只写 UserDefaults，导致 iOS 校准后 ESP/小智、Web、综合评估
+    /// 仍拿原始穿戴值，同一句“我的血压是多少”在端与端之间答案不一致（BP-001 形态）。
+    /// `data == nil` 时上传 0/0，让服务端也不再套用旧偏移。
+    static func syncToServer(memberId: String?, token: String?,
+                             language: String, data: BpCalibrationData?) async {
+        guard let memberId, !memberId.isEmpty else { return }
+        var body: [String: Any] = ["sys_offset": 0, "dia_offset": 0, "samples": 0]
+        if let data {
+            body["sys_offset"] = data.sysOffset
+            body["dia_offset"] = data.diaOffset
+            body["ref_sys"] = data.refSys
+            body["ref_dia"] = data.refDia
+            body["samples"] = data.samples
+        }
+        // 同步失败不影响本地展示；下次保存/打开指标页会再试。
+        _ = try? await APIClient.payload(
+            "/api/v1/records/members/\(memberId)/bp-calibration",
+            method: "PUT", body: body, token: token, language: language)
+    }
+
     static func apply(sys: Int, dia: Int, calibration: BpCalibrationData?) -> (sys: Int, dia: Int) {
         guard let calibration else { return (sys, dia) }
         var nextSys = sys + calibration.sysOffset

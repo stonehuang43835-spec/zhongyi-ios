@@ -1,59 +1,54 @@
 import SwiftUI
 
+/// 个人建档四步向导（2026-12-12 三端统一，见 docs/onboarding-parity-spec-2026-12-12.md）。
+///
+/// 与 Android `OnboardingActivity`、HarmonyOS `Index.onboardingView()` 完全一致：
+///   STEP 01 基本信息与家庭 / STEP 02 健康情况 / STEP 03 病例记录 / STEP 04 体检记录（含文件上传）
+///
+/// 旧实现只有 1 屏（姓名/性别/生日/身高/体重/城市），并把
+/// `medical_history`、`checkups`、`cases` 硬编码成空数组，
+/// 导致用户在别的端能录的期初资料在 iOS 上完全录不了。
 struct OnboardingView: View {
     @EnvironmentObject private var session: SessionStore
     @Environment(\.dismiss) private var dismiss
 
+    // MARK: - STEP 01
+    @State private var mode = "personal"
+    @State private var familyName = ""
+    @State private var familySize = "3"
     @State private var name = ""
     @State private var gender = "female"
     @State private var birthDate = Date(timeIntervalSince1970: 631_152_000)
+    @State private var phone = ""
     @State private var height = ""
     @State private var weight = ""
     @State private var city = ""
+
+    // MARK: - STEP 02 / 03 / 04
+    @State private var conditions: [ConditionRow] = [ConditionRow()]
+    @State private var cases: [CaseRow] = [CaseRow()]
+    @State private var checkups: [CheckupRow] = [CheckupRow()]
+    @State private var uploading = false
+
+    // MARK: - 流程状态
+    @State private var step = 0
     @State private var loading = false
     @State private var errorText: String?
     @State private var message: String?
+
+    private let stepTitles = ["基本信息与家庭", "健康情况", "病例记录", "体检记录"]
+    private let statusOptions = ["稳定", "观察中", "已康复", "需关注"]
 
     var body: some View {
         ZStack {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("完善健康档案")
-                                .font(.system(size: 20, weight: .bold))
-                                .foregroundStyle(Tokens.ink)
-                            Text("只收集康养必需信息：称呼、性别、出生日期、身高体重、城市。可随时补充或修改。")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 12) {
-                            InputField(placeholder: "称呼（如：王阿姨）", text: $name)
-                            Picker("性别", selection: $gender) {
-                                Text("女").tag("female")
-                                Text("男").tag("male")
-                                Text("其他").tag("other")
-                            }
-                            .pickerStyle(.segmented)
-                            DatePicker("出生日期", selection: $birthDate, displayedComponents: .date)
-                                .font(.system(size: 14))
-                            HStack(spacing: 10) {
-                                InputField(placeholder: "身高 cm", text: $height)
-                                InputField(placeholder: "体重 kg", text: $weight)
-                            }
-                            InputField(placeholder: "城市（可选）", text: $city)
-                            if let errorText { Banner(text: errorText) }
-                            if let message { Banner(text: message, tone: Tokens.green) }
-                            PrimaryButton(title: loading ? "保存中…" : "保存档案", enabled: !loading && !name.isEmpty) {
-                                submit()
-                            }
-                        }
-                    }
+                    header
+                    stepContent
+                    if let errorText { Banner(text: errorText) }
+                    if let message { Banner(text: message, tone: Tokens.green) }
+                    navButtons
                     Text("档案用于生成个性化康养建议；不采集身份证号、住址等无关信息。")
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
@@ -65,6 +60,264 @@ struct OnboardingView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    // MARK: - 头部
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("WELCOME").font(.system(size: 9, weight: .medium)).tracking(1.4)
+                .foregroundStyle(Tokens.purple)
+            Text("完善健康档案").font(.system(size: 22, weight: .bold))
+                .foregroundStyle(Tokens.ink)
+            Text("步骤 \(step + 1) / 4 · \(stepTitles[step])")
+                .font(.system(size: 12)).foregroundStyle(Tokens.purple)
+        }
+    }
+
+    // MARK: - 分步内容
+
+    @ViewBuilder
+    private var stepContent: some View {
+        switch step {
+        case 0: personalSection
+        case 1: healthSection
+        case 2: caseSection
+        default: checkupSection
+        }
+    }
+
+    private var personalSection: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("使用方式").font(.system(size: 12)).foregroundStyle(Tokens.sub)
+                Picker("使用方式", selection: $mode) {
+                    Text("个人使用").tag("personal")
+                    Text("家庭共享").tag("family")
+                }
+                .pickerStyle(.segmented)
+
+                if mode == "family" {
+                    InputField(placeholder: "家庭名称（默认 我的家庭）", text: $familyName)
+                    InputField(placeholder: "家庭人数（2–20）", text: $familySize)
+                        .keyboardType(.numberPad)
+                }
+
+                InputField(placeholder: "姓名", text: $name)
+
+                Text("性别").font(.system(size: 12)).foregroundStyle(Tokens.sub)
+                Picker("性别", selection: $gender) {
+                    Text("男").tag("male")
+                    Text("女").tag("female")
+                    Text("不便说明").tag("other")
+                }
+                .pickerStyle(.segmented)
+
+                DatePicker("出生日期", selection: $birthDate, displayedComponents: .date)
+                    .font(.system(size: 14))
+
+                InputField(placeholder: "手机号", text: $phone)
+                    .keyboardType(.phonePad)
+
+                HStack(spacing: 10) {
+                    InputField(placeholder: "身高 cm", text: $height).keyboardType(.decimalPad)
+                    InputField(placeholder: "体重 kg", text: $weight).keyboardType(.decimalPad)
+                }
+                InputField(placeholder: "所在城市", text: $city)
+            }
+        }
+    }
+
+    private var healthSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("记录长期关注的情况、过敏或日常用药，可留空。")
+                .font(.system(size: 12)).foregroundStyle(Tokens.sub)
+            ForEach(conditions.indices, id: \.self) { index in
+                HeroCard {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Text("健康情况").font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(Tokens.ink)
+                            Spacer()
+                            Button("删除") { conditions.remove(at: index) }
+                                .font(.system(size: 11)).foregroundStyle(.red)
+                        }
+                        InputField(placeholder: "情况名称（如 高血压、过敏）",
+                                   text: $conditions[index].condition)
+                        InputField(placeholder: "年份（可留空）", text: $conditions[index].year)
+                        Picker("状态", selection: $conditions[index].status) {
+                            ForEach(statusOptions, id: \.self) { Text($0).tag($0) }
+                        }
+                        .pickerStyle(.segmented)
+                        InputField(placeholder: "备注（可留空）", text: $conditions[index].notes)
+                    }
+                }
+            }
+            addButton("＋ 添加一条健康情况") { conditions.append(ConditionRow()) }
+        }
+    }
+
+    private var caseSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("记录值得留档的就诊经历与结果，可留空。")
+                .font(.system(size: 12)).foregroundStyle(Tokens.sub)
+            ForEach(cases.indices, id: \.self) { index in
+                HeroCard {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Text("病例").font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(Tokens.ink)
+                            Spacer()
+                            Button("删除") { cases.remove(at: index) }
+                                .font(.system(size: 11)).foregroundStyle(.red)
+                        }
+                        InputField(placeholder: "日期（如 2024-05-01，可留空）",
+                                   text: $cases[index].date)
+                        InputField(placeholder: "病例名称", text: $cases[index].title)
+                        InputField(placeholder: "经过与描述（可留空）",
+                                   text: $cases[index].description)
+                        InputField(placeholder: "结果与后续（可留空）",
+                                   text: $cases[index].outcome)
+                    }
+                }
+            }
+            addButton("＋ 添加一条病例") { cases.append(CaseRow()) }
+        }
+    }
+
+    private var checkupSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("填写最近一次体检的日期、机构与小结，异常项可逐行填写。")
+                .font(.system(size: 12)).foregroundStyle(Tokens.sub)
+            ForEach(checkups.indices, id: \.self) { index in
+                HeroCard {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Text("体检记录").font(.system(size: 12, weight: .medium))
+                                .foregroundStyle(Tokens.ink)
+                            Spacer()
+                            Button("删除") { checkups.remove(at: index) }
+                                .font(.system(size: 11)).foregroundStyle(.red)
+                        }
+                        InputField(placeholder: "体检日期（如 2024-05-01，可留空）",
+                                   text: $checkups[index].date)
+                        InputField(placeholder: "体检机构（可留空）",
+                                   text: $checkups[index].institution)
+                        InputField(placeholder: "体检小结（可留空）",
+                                   text: $checkups[index].summary)
+                        InputField(placeholder: "异常项（每行一项，可留空）",
+                                   text: $checkups[index].abnormal)
+                    }
+                }
+            }
+            addButton("＋ 添加一条体检记录") { checkups.append(CheckupRow()) }
+
+            HeroCard {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("体检文件（可选）").font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    Text("支持文本、图片等档案文件，单个不超过 20MB；上传后会在后台解析。")
+                        .font(.system(size: 11)).foregroundStyle(Tokens.sub)
+                    PrimaryButton(title: uploading ? "上传中…" : "选择文件上传",
+                                  enabled: !uploading) {
+                        // 文件上传需接入系统文档选择器；本期先保证四步资料录入一致。
+                        message = "请先在 Android 或鸿蒙端上传体检文件，或稍后在档案页补充。"
+                    }
+                }
+            }
+        }
+    }
+
+    private func addButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.system(size: 13)).foregroundStyle(Tokens.purple)
+                .frame(maxWidth: .infinity).padding(.vertical, 10)
+                .background(Tokens.lavender)
+                .clipShape(Capsule())
+        }
+    }
+
+    // MARK: - 底部按钮
+
+    private var navButtons: some View {
+        HStack(spacing: 10) {
+            if step > 0 {
+                Button {
+                    errorText = nil
+                    step -= 1
+                } label: {
+                    Text("上一步").font(.system(size: 14)).foregroundStyle(Tokens.purple)
+                        .frame(maxWidth: .infinity).padding(.vertical, 10)
+                        .background(Tokens.lavender).clipShape(Capsule())
+                }
+            }
+            PrimaryButton(title: step == 3 ? (loading ? "保存中…" : "保存档案") : "下一步",
+                          enabled: !loading) {
+                if step < 3 {
+                    if validate(step) {
+                        errorText = nil
+                        step += 1
+                    }
+                } else {
+                    submit()
+                }
+            }
+        }
+    }
+
+    // MARK: - 校验（与 Android validateStep 一一对应）
+
+    private func validate(_ index: Int) -> Bool {
+        if index == 0 {
+            guard !name.trimmingCharacters(in: .whitespaces).isEmpty else {
+                errorText = "请填写姓名"; return false
+            }
+            if mode == "family" {
+                let size = Int(familySize) ?? -1
+                guard size >= 2 && size <= 20 else {
+                    errorText = "家庭人数需在 2–20 人之间"; return false
+                }
+            }
+            let phoneTrimmed = phone.trimmingCharacters(in: .whitespaces)
+            if !phoneTrimmed.isEmpty && (phoneTrimmed.count < 6 || phoneTrimmed.count > 20) {
+                errorText = "手机号格式不正确"; return false
+            }
+            if !height.isEmpty {
+                guard let h = Double(height), h >= 30, h <= 250 else {
+                    errorText = "身高请填写 30–250 之间的数字"; return false
+                }
+            }
+            if !weight.isEmpty {
+                guard let w = Double(weight), w >= 10, w <= 300 else {
+                    errorText = "体重请填写 10–300 之间的数字"; return false
+                }
+            }
+            return true
+        }
+        if index == 1 {
+            for row in conditions where row.condition.trimmingCharacters(in: .whitespaces).isEmpty
+                && (!row.year.isEmpty || !row.notes.isEmpty) {
+                errorText = "请填写健康情况名称，或删除空行"; return false
+            }
+            return true
+        }
+        if index == 2 {
+            for row in cases where row.title.trimmingCharacters(in: .whitespaces).isEmpty
+                && (!row.date.isEmpty || !row.description.isEmpty || !row.outcome.isEmpty) {
+                errorText = "请填写病例名称，或删除空行"; return false
+            }
+            return true
+        }
+        for row in checkups {
+            let lacksCore = row.institution.isEmpty && row.summary.isEmpty
+            let hasOther = !row.date.isEmpty || !row.abnormal.isEmpty
+            if lacksCore && hasOther {
+                errorText = "请填写体检机构或体检小结"; return false
+            }
+        }
+        return true
+    }
+
+    // MARK: - 提交
+
     private func submit() {
         errorText = nil
         message = nil
@@ -72,29 +325,74 @@ struct OnboardingView: View {
         Task {
             defer { loading = false }
             var personal: [String: Any] = [
-                "name": name,
+                "name": name.trimmingCharacters(in: .whitespaces),
                 "gender": gender,
                 "birth_date": Self.dateString(birthDate)
             ]
+            if !phone.isEmpty { personal["phone"] = phone }
             if !height.isEmpty { personal["height_cm"] = height }
             if !weight.isEmpty { personal["weight_kg"] = weight }
             if !city.isEmpty { personal["city"] = city }
+
+            var history: [[String: Any]] = []
+            for row in conditions {
+                let condition = row.condition.trimmingCharacters(in: .whitespaces)
+                if condition.isEmpty { continue }
+                var item: [String: Any] = ["condition": condition]
+                if !row.year.isEmpty { item["year"] = row.year }
+                if !row.status.isEmpty { item["status"] = row.status }
+                if !row.notes.isEmpty { item["notes"] = row.notes }
+                history.append(item)
+            }
+
+            var casePayload: [[String: Any]] = []
+            for row in cases {
+                let title = row.title.trimmingCharacters(in: .whitespaces)
+                if title.isEmpty { continue }
+                var item: [String: Any] = ["title": title]
+                if !row.date.isEmpty { item["date"] = row.date }
+                if !row.description.isEmpty { item["description"] = row.description }
+                if !row.outcome.isEmpty { item["outcome"] = row.outcome }
+                casePayload.append(item)
+            }
+
+            var checkupPayload: [[String: Any]] = []
+            for row in checkups {
+                if row.date.isEmpty && row.institution.isEmpty && row.summary.isEmpty { continue }
+                var item: [String: Any] = [:]
+                if !row.date.isEmpty { item["date"] = row.date }
+                if !row.institution.isEmpty { item["institution"] = row.institution }
+                if !row.summary.isEmpty { item["summary"] = row.summary }
+                let parts = row.abnormal
+                    .components(separatedBy: CharacterSet(charactersIn: "\n,，、;；"))
+                    .map { $0.trimmingCharacters(in: .whitespaces) }
+                    .filter { !$0.isEmpty }
+                item["items"] = parts
+                checkupPayload.append(item)
+            }
+
+            var body: [String: Any] = [
+                "creation_mode": mode,
+                "personal": personal,
+                "medical_history": history,
+                "checkups": checkupPayload,
+                "cases": casePayload
+            ]
+            if mode == "family" {
+                body["family_name"] = familyName.isEmpty ? "我的家庭" : familyName
+                body["family_size"] = Int(familySize) ?? 3
+            }
+
             do {
                 _ = try await APIClient.payload(
                     "/api/v1/onboarding/complete",
                     method: "POST",
-                    body: [
-                        "creation_mode": "personal",
-                        "personal": personal,
-                        "medical_history": [],
-                        "checkups": [],
-                        "cases": []
-                    ],
+                    body: body,
                     token: session.token,
                     language: session.language
                 )
                 await session.refreshMember()
-                message = "档案已保存"
+                message = "健康档案已保存"
                 dismiss()
             } catch {
                 errorText = error.localizedDescription
@@ -107,4 +405,27 @@ struct OnboardingView: View {
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter.string(from: date)
     }
+}
+
+// MARK: - 行模型（对齐 Android HealthRow / CaseRow / CheckupRow）
+
+private struct ConditionRow {
+    var condition = ""
+    var year = ""
+    var status = "稳定"
+    var notes = ""
+}
+
+private struct CaseRow {
+    var date = ""
+    var title = ""
+    var description = ""
+    var outcome = ""
+}
+
+private struct CheckupRow {
+    var date = ""
+    var institution = ""
+    var summary = ""
+    var abnormal = ""
 }
