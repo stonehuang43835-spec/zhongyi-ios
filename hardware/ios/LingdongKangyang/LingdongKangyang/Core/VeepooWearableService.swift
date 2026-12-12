@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 #if canImport(VeepooBleSDK)
 import VeepooBleSDK
@@ -283,8 +283,8 @@ final class VeepooWearableService: WearableService {
         return await withCheckedContinuation { continuation in
             peripheral.veepooSDKReadDeviceBatteryInfo { isPercent, _, value in
                 flag.fire {
-                    let percent = isPercent ? Int(value) : min(Int(value) * 25, 100)
-                    continuation.resume(returning: percent)
+                    // WEAR-006：isPercent=false 是 0–4 格电量，不能乘 25 当百分比。
+                    continuation.resume(returning: isPercent ? Int(value) : nil)
                 }
             }
             DispatchQueue.global().asyncAfter(deadline: .now() + 5) {
