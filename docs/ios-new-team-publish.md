@@ -59,3 +59,8 @@
 - **build 30 已加入外部组，Beta 审核 `APPROVED`**，公共链接 https://testflight.apple.com/join/Qmspk3Tc 生效；
 - App Store 重新提交仍被旧 reviewSubmission `a01f9691` 占用（409 ITEM_PART_OF_ANOTHER_SUBMISSION），需网页 Resolution Center 回复后重新提交；
 - build 31（登录超时/502 自动重试）CI 构建中，通过后上传并加入同一外部组。
+## 2026-12-12 18:40：build 31 已进 TestFlight
+
+- build 31（登录超时/502 自动重试、5xx 友好提示）上传 `VALID`，已加入外部组，Beta 审核 `APPROVED`；
+- 已关联 App Store 版本 1.0，等待网页 Resolution Center 解除旧 submission 后重新提交；
+- 链接不变：https://testflight.apple.com/join/Qmspk3Tc
