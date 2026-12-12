@@ -2,10 +2,15 @@ import SwiftUI
 
 struct ServiceHubView: View {
     @EnvironmentObject private var session: SessionStore
+    /// 当前 tab（用于「我的康养」页内的「去问询」跳转；0=首页 1=记录 2=问询 3=我的）。
+    @State private var tab: Int = 0
 
     private var groups: [(String, [(String, String, AnyView)])] {
         [
             ("我的康养", [
+                // 2026-12-13：MyCareView 此前写好但全仓 0 引用（死页），
+                // 补入口后与 Android MyCareActivity 对齐。
+                ("我的康养", "heart.circle", AnyView(MyCareView(tab: $tab, onVoice: {}))),
                 ("健康状态", "heart.text.square", AnyView(HealthStatusLoaderView())),
                 ("完整档案", "archivebox", AnyView(HealthArchiveView())),
                 ("记录中心", "list.bullet.rectangle", AnyView(RecordsCenterView())),
