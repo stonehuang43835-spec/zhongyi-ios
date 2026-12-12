@@ -53,3 +53,9 @@
 - 穿戴后端按设备隔离缓存（修复多设备串号）；
 - 构建 1.0 (28) `VALID`，Beta 审核已提交（201）；
 - TestFlight 组加入仍 404；App Store 1.0 仍在 `WAITING_FOR_REVIEW`。
+## 2026-12-12 18:2x：TestFlight 解锁
+
+- App Store 1.0 被拒后状态回到 `PREPARE_FOR_SUBMISSION`，TestFlight 外部组恢复可加构建；
+- **build 30 已加入外部组，Beta 审核 `APPROVED`**，公共链接 https://testflight.apple.com/join/Qmspk3Tc 生效；
+- App Store 重新提交仍被旧 reviewSubmission `a01f9691` 占用（409 ITEM_PART_OF_ANOTHER_SUBMISSION），需网页 Resolution Center 回复后重新提交；
+- build 31（登录超时/502 自动重试）CI 构建中，通过后上传并加入同一外部组。
