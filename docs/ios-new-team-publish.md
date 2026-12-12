@@ -76,3 +76,8 @@
 - `POST reviewSubmissionItems` → 409 旧 submission `a01f9691` 占用；
 - `DELETE` 空 submission / 旧 item / 旧 submission 均 403/409，确认只能由账号持有人在网页 Resolution Center 处理；
 - TestFlight build 31 不受影响，可安装验证。
+## 2026-12-12 19:05：build 32（电量可信度）
+
+- Veepoo 电量严格按 SDK `isPercent`：0–4 格不再 ×25 冒充百分比；首页超过 30 分钟显示「旧值」；
+- build 32 已上传、加入 TestFlight 外部组、Beta 审核 `APPROVED`，并关联版本 1.0；
+- App Store 提交仍 409（旧 submission 未闭环），等待网页 Resolution Center。
