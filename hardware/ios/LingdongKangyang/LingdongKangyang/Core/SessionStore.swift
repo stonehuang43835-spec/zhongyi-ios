@@ -49,6 +49,31 @@ final class SessionStore: ObservableObject {
     }
 
     func login(phone: String, password: String) async throws {
+        var attempt = 0
+        while true {
+            do {
+                try await performLogin(phone: phone, password: password)
+                return
+            } catch let error as URLError where attempt < 2 && Self.retryableURLError(error) {
+                attempt += 1
+                try? await Task.sleep(nanoseconds: UInt64(attempt) * 1_200_000_000)
+            } catch let APIClient.Failure.http(code, _) where attempt < 2 && (502...504).contains(code) {
+                attempt += 1
+                try? await Task.sleep(nanoseconds: UInt64(attempt) * 1_200_000_000)
+            }
+        }
+    }
+
+    private static func retryableURLError(_ error: URLError) -> Bool {
+        switch error.code {
+        case .timedOut, .networkConnectionLost, .cannotConnectToHost, .notConnectedToInternet:
+            return true
+        default:
+            return false
+        }
+    }
+
+    private func performLogin(phone: String, password: String) async throws {
         let payload = try await APIClient.payload(
             "/api/v1/users/login",
             method: "POST",

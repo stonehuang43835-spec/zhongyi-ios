@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -735,7 +735,9 @@ struct HomeTabView: View {
             dossier = try await dossierData
             report = (try? await reportData) ?? [:]
             memberName = dossier.str("name") ?? dossier.obj("member").str("name") ?? ""
-            updatedAt = Self.timestamp(session.language)
+            // 用所有指标里最新的 latest_at 作为"数据更新时间"，而不是当前时刻。
+            let newestAt = metrics.values.compactMap { $0.latestAt }.max()
+            updatedAt = Self.timestamp(session.language, latestAt: newestAt)
             if let pct = UserDefaults.standard.object(forKey: "wearable_battery_pct") as? Int {
                 batteryText = "\(pct)%"
             } else {
@@ -774,9 +776,23 @@ struct HomeTabView: View {
         return String(format: "%.1f", value)
     }
 
-    private static func timestamp(_ language: String) -> String {
+    private static func timestamp(_ language: String, latestAt: Date?) -> String {
+        // 2026-12-12 用户强制规则：任何端口都不得把过期数据当当前数据展示。
+        // 旧实现直接用 Date()（当前时刻），等于永远显示「刚刚更新」，
+        // 把「设备从 16:43 起就失联」的事实掩盖掉了。
+        guard let latestAt else {
+            return "\(L10n.t("home.updated", language)) --"
+        }
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
-        return "\(L10n.t("home.updated", language)) \(formatter.string(from: Date()))"
+        let clock = formatter.string(from: latestAt)
+        let ageMinutes = Int(Date().timeIntervalSince(latestAt) / 60)
+        if ageMinutes > 5 {
+            // 超过 5 分钟硬规则：显式标过期 + 时长，超过 60 分钟按小时显示。
+            let age = ageMinutes >= 60 ? "\(ageMinutes / 60)h" : "\(max(1, ageMinutes))m"
+            let stale = L10n.t("home.stale", language)
+            return "\(L10n.t("home.updated", language)) \(clock) · \(stale)\(age)"
+        }
+        return "\(L10n.t("home.updated", language)) \(clock)"
     }
 }

@@ -79,12 +79,19 @@ struct DevicesView: View {
             set: { if !$0 { pendingUnbind = nil } }
         )) {
             Button("取消", role: .cancel) { pendingUnbind = nil }
-            Button("解绑", role: .destructive) {
-                if let id = pendingUnbind?.str("id") { Task { await unbind(id) } }
+            Button("仅解绑", role: .destructive) {
+                if let id = pendingUnbind?.str("id") { Task { await unbind(id, clearDeviceData: false) } }
+                pendingUnbind = nil
+            }
+            // 2026-12-12 新功能 2：清的是设备里的数据（恢复出厂），不是 App 记录
+            Button("解绑并清除设备数据", role: .destructive) {
+                if let id = pendingUnbind?.str("id") { Task { await unbind(id, clearDeviceData: true) } }
                 pendingUnbind = nil
             }
         } message: {
-            Text("解绑后将不再接收该设备同步的数据，可稍后重新配对。")
+            Text("「仅解绑」会保留 App 里的历史记录，设备端数据不动。\n"
+                 + "「解绑并清除设备数据」会同时清空设备里保存的健康历史（恢复出厂），"
+                 + "设备会自动关机；此操作不可撤销。")
         }
     }
 
@@ -482,19 +489,69 @@ struct DevicesView: View {
     }
 
     @MainActor
-    private func unbind(_ deviceId: String) async {
+    /// 解绑（2026-12-12 新功能 2：两段式 + 可选清除设备端数据）。
+    ///
+    /// - clearDeviceData=false：只解绑，App 记录保留，设备端不动。
+    /// - clearDeviceData=true ：额外下发“清空设备数据/恢复出厂”。
+    ///   iOS 侧能力：Veepoo `veepooSDKClearDeviceData()`（SDK 明确无回调）、CoolWear `CE_ClearDataCmd`；
+    ///   **玉成 YC 未集成 iOS SDK**，服务端会返回 clear_supported=false，这里如实按 unsupported 上报。
+    private func unbind(_ deviceId: String, clearDeviceData: Bool) async {
         guard let token = session.token else { return }
         unbinding = deviceId
         defer { unbinding = nil }
+        var clearToken = ""
+        var clearResult = "not_attempted"
         do {
-            _ = try await APIClient.payload(
-                "/api/v1/devices/\(deviceId)",
-                method: "PATCH",
-                body: ["status": "revoked"],
+            // 第 1 步：校验归属 + 拿能力判定/清除令牌
+            let prepareRaw = try await APIClient.payload(
+                "/api/v1/devices/unbind/prepare",
+                method: "POST",
+                body: ["device_id": deviceId,
+                       "clear_device_data": clearDeviceData,
+                       "ios": true],
                 token: token,
                 language: session.language
             )
-            message = "设备已解绑"
+            let prepareRoot = (prepareRaw as? [String: Any]) ?? [:]
+            let prepared = (prepareRoot["Data"] as? [String: Any]) ?? prepareRoot
+            if clearDeviceData {
+                let supported = (prepared["clear_supported"] as? Bool) ?? false
+                clearToken = (prepared["clear_token"] as? String) ?? ""
+                if !supported || clearToken.isEmpty {
+                    clearResult = DeviceFactoryReset.unsupported
+                } else {
+                    clearResult = DeviceFactoryReset.clear()
+                }
+            }
+            // 第 2 步：落审计并解绑
+            if clearDeviceData {
+                _ = try await APIClient.payload(
+                    "/api/v1/devices/unbind/confirm",
+                    method: "POST",
+                    body: ["device_id": deviceId,
+                           "clear_token": clearToken,
+                           "clear_result": clearResult,
+                           "clear_detail": ""],
+                    token: token,
+                    language: session.language
+                )
+            } else {
+                _ = try await APIClient.payload(
+                    "/api/v1/devices/unbind-external",
+                    method: "POST",
+                    body: ["external_id": pendingUnbind?.str("external_id") ?? "",
+                           "member_id": session.memberId ?? ""],
+                    token: token,
+                    language: session.language
+                )
+            }
+            switch clearResult {
+            case "cleared": message = "已解绑，设备数据已清除，设备已关机"
+            case "unsupported": message = "已解绑；该型号无法从 App 清除设备数据，可在设备菜单恢复出厂"
+            case "write_failed": message = "已解绑；设备数据未能清除，请重试"
+            case "no_response": message = "已解绑；清除指令已下发（系统无法确认结果）"
+            default: message = "设备已解绑"
+            }
             await load()
         } catch {
             errorText = error.localizedDescription
