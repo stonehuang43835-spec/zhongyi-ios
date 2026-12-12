@@ -776,17 +776,17 @@ struct HomeTabView: View {
         return String(format: "%.1f", value)
     }
 
-    private static func timestamp(_ language: String, latestAt: Date?) -> String {
+    private static func timestamp(_ language: String, latestAt: String?) -> String {
         // 2026-12-12 用户强制规则：任何端口都不得把过期数据当当前数据展示。
         // 旧实现直接用 Date()（当前时刻），等于永远显示「刚刚更新」，
         // 把「设备从 16:43 起就失联」的事实掩盖掉了。
-        guard let latestAt else {
+        guard let latestAt, let updated = Self.parseTimestamp(latestAt) else {
             return "\(L10n.t("home.updated", language)) --"
         }
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm"
-        let clock = formatter.string(from: latestAt)
-        let ageMinutes = Int(Date().timeIntervalSince(latestAt) / 60)
+        let clock = formatter.string(from: updated)
+        let ageMinutes = Int(Date().timeIntervalSince(updated) / 60)
         if ageMinutes > 5 {
             // 超过 5 分钟硬规则：显式标过期 + 时长，超过 60 分钟按小时显示。
             let age = ageMinutes >= 60 ? "\(ageMinutes / 60)h" : "\(max(1, ageMinutes))m"
@@ -794,5 +794,18 @@ struct HomeTabView: View {
             return "\(L10n.t("home.updated", language)) \(clock) · \(stale)\(age)"
         }
         return "\(L10n.t("home.updated", language)) \(clock)"
+    }
+
+    private static func parseTimestamp(_ text: String) -> Date? {
+        let iso = ISO8601DateFormatter()
+        iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let date = iso.date(from: text) { return date }
+        iso.formatOptions = [.withInternetDateTime]
+        if let date = iso.date(from: text) { return date }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = TimeZone(identifier: "UTC")
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss"
+        return formatter.date(from: text)
     }
 }
