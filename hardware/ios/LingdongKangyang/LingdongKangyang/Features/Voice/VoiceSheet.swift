@@ -5,6 +5,9 @@ import SwiftUI
 struct VoiceSheet: View {
     @EnvironmentObject private var session: SessionStore
     @StateObject private var voice = RealtimeVoiceClient()
+    /// 2026-12-12：语音主线走 Qwen Live，失败回退腾讯 RealtimeVoiceClient。
+    @StateObject private var qwen = QwenVoiceClient()
+    @State private var usingQwen = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -28,17 +31,17 @@ struct VoiceSheet: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
 
-            if !voice.partialText.isEmpty {
-                Text("识别中… \(voice.partialText)")
+            if !currentTranscript.isEmpty {
+                Text("识别中… \(currentTranscript)")
                     .font(.system(size: 15))
                     .foregroundStyle(Tokens.sub)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 24)
             }
 
-            if !voice.replyText.isEmpty {
+            if !currentReply.isEmpty {
                 ScrollView {
-                    Text("小安：\(voice.replyText)")
+                    Text("小安：\(currentReply)")
                         .font(.system(size: 16))
                         .foregroundStyle(Tokens.ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -50,7 +53,7 @@ struct VoiceSheet: View {
                 .padding(.horizontal, 20)
             }
 
-            if case .failed = voice.state {
+            if case .failed = currentState {
                 GhostButton(title: "重新连接", icon: "arrow.clockwise") {
                     voice.stop()
                     start()
@@ -85,7 +88,7 @@ struct VoiceSheet: View {
         .task {
             if voice.state == .idle, !DemoMode.isEnabled { start() }
         }
-        .onDisappear { voice.stop() }
+        .onDisappear { stopAll() }
     }
 
     private var header: some View {
@@ -117,12 +120,53 @@ struct VoiceSheet: View {
         .padding(.top, 22)
     }
 
+
+    // MARK: - 生效链路（Qwen 优先，腾讯兜底）
+
+    private var currentTranscript: String {
+        usingQwen ? qwen.transcript : voice.partialText
+    }
+
+    private var currentReply: String {
+        usingQwen ? qwen.replyText : voice.replyText
+    }
+
+    private var currentState: QwenVoiceClient.State {
+        if usingQwen { return qwen.state }
+        switch voice.state {
+        case .idle: return .idle
+        case .connecting: return .connecting
+        case .listening: return .listening
+        case .thinking: return .thinking
+        case .speaking: return .speaking
+        case .failed(let message): return .failed(message)
+        }
+    }
+
+    private func stopAll() {
+        if usingQwen { qwen.stop() }
+        voice.stop()
+        usingQwen = false
+    }
+
     private func start() {
-        voice.start(
-            token: session.token ?? "",
-            memberId: session.memberId ?? "",
-            language: session.language
-        )
+        // 2026-12-12 用户要求：主线先用 QWEN，腾讯 TTS 只做兜底。
+        Task { @MainActor in
+            let ok = await qwen.start(
+                token: session.token ?? "",
+                memberId: session.memberId ?? "",
+                language: session.language)
+            if ok {
+                usingQwen = true
+                return
+            }
+            usingQwen = false
+            voice.start(
+                token: session.token ?? "",
+                memberId: session.memberId ?? "",
+                language: session.language
+            )
+        }
     }
 
     private var stateTitle: String {

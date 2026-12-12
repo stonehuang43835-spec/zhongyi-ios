@@ -17,6 +17,8 @@ struct LingdongKangyangApp: App {
 @MainActor
 struct RootView: View {
     @EnvironmentObject private var session: SessionStore
+    /// 2026-12-11 全局强制：新装首启先引导配齐权限。
+    @State private var showPermissionSetup = !PermissionSetupState.isDone
 
     var body: some View {
         Group {
@@ -25,6 +27,9 @@ struct RootView: View {
             } else {
                 NavigationStack { LoginView() }
             }
+        }
+        .sheet(isPresented: $showPermissionSetup) {
+            PermissionSetupView()
         }
         .onAppear {
             if session.isLoggedIn { schedulePostLoginServices() }
@@ -48,6 +53,8 @@ struct RootView: View {
             guard session.isLoggedIn else { return }
             if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
             WearableAutoSync.shared.start()
+            // 2026-12-11 P0：未设设备密码时每 4 小时提醒一次
+            DevicePwdWatcher.shared.start()
             await restoreElderLocation()
         }
     }

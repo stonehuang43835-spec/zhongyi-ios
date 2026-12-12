@@ -122,6 +122,13 @@ enum L10n {
             "zh-CN": "更新于", "en": "Updated", "th": "อัปเดต", "vi": "Cập nhật", "id": "Diperbarui",
             "ms": "Dikemas kini", "fil": "Na-update", "km": "បានធ្វើបច្ចុប្បន្នភាព", "lo": "ອັບເດດ", "my": "မွမ်းမံ"
         ],
+        // 2026-12-12: 数据超过 5 分钟硬规则时标注"过期"，与 Android/Harmony 同口径。
+        "home.stale": [
+            "zh-CN": "数据过期 ", "en": "Stale ", "th": "ข้อมูลเก่า ", "vi": "Quá cũ ",
+            "id": "Kedaluwarsa ", "ms": "Lapuk ", "fil": "Luma na ", "km": "ចាស់ ",
+            "lo": "ເກົ່າ ", "my": "ဟောင်းနေသည် "
+        ],
+
         "archive.overview": [
             "zh-CN": "健康概览", "en": "Health overview", "th": "ภาพรวมสุขภาพ", "vi": "Tổng quan sức khỏe",
             "id": "Ringkasan kesehatan", "ms": "Gambaran kesihatan", "fil": "Pangkalahatang kalusugan",

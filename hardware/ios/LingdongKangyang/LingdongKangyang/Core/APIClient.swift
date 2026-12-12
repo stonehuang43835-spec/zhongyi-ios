@@ -13,10 +13,21 @@ struct APIClient {
         var errorDescription: String? {
             switch self {
             case .transport(let text): return "网络不可用：\(text)"
-            case .http(let code, let text): return "服务返回 \(code)：\(text.prefix(120))"
+            case .http(let code, let text):
+                if (500...599).contains(code) {
+                    return "服务暂时不可用（\(code)），请稍后重试"
+                }
+                return "服务返回 \(code)：\(Self.clean(text).prefix(120))"
             case .payload(let text): return text
             }
         }
+    }
+
+    /// 去掉 HTML 错误页标签，避免把 nginx 502 页面直接显示给用户。
+    static func clean(_ text: String) -> String {
+        text.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
+            .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     /// 原始请求，返回信封里的 payload（Data/data）。
