@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -739,7 +739,9 @@ struct HomeTabView: View {
             let newestAt = metrics.values.compactMap { $0.latestAt }.max()
             updatedAt = Self.timestamp(session.language, latestAt: newestAt)
             if let pct = UserDefaults.standard.object(forKey: "wearable_battery_pct") as? Int {
-                batteryText = "\(pct)%"
+                let at = UserDefaults.standard.double(forKey: "wearable_battery_at")
+                let age = at > 0 ? Date().timeIntervalSince1970 - at : Double.infinity
+                batteryText = age <= 1800 ? "\(pct)%" : "旧值 \(pct)%"
             } else {
                 batteryText = "--"
             }
