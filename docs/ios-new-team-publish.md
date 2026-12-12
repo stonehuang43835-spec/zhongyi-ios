@@ -70,3 +70,9 @@
 - API 提交仍 409：旧 submission `a01f9691` 占用 + “Version is not ready to be submitted yet”；
 - TestFlight 不受影响：build 31 已批准并可从 https://testflight.apple.com/join/Qmspk3Tc 安装；
 - 待账号持有人网页回复 2.1 材料（含真机录屏）后重新提交。
+## 2026-12-12 19:00：Apple 仍锁住版本创建/提交
+
+- `POST appStoreVersions` 1.0.1 → 409 `You cannot create a new version of the App in the current state`；
+- `POST reviewSubmissionItems` → 409 旧 submission `a01f9691` 占用；
+- `DELETE` 空 submission / 旧 item / 旧 submission 均 403/409，确认只能由账号持有人在网页 Resolution Center 处理；
+- TestFlight build 31 不受影响，可安装验证。
