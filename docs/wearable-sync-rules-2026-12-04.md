@@ -2,6 +2,21 @@
 
 > 目的：把 Android / IZ18、C16、玉成 YC、CoolWear K6 的同步节奏、存储、睡眠语义和验收口径固定下来，避免再次出现“首页不更新 / 午睡丢失 / 5 分钟和 10 分钟节奏被说成丢了”的重复排查。
 
+## 0. 数据口径（2026-12-12 起强制，WEAR-004）
+
+> 事故：用户「步数是不对」，设备连续三轮回「只给我最后一条 14 步和 180 条记录」。
+> 结论：数值不准多数不是采集问题，而是**取数口径**问题。详见 docs/wearable-metric-accuracy-2026-12-12.md。
+
+- **设备口径按物理 MAC 合并**：device_service.resolve_device_scope() 把同一台设备历次绑定行（含 revoked）视为一个范围；
+  不同 MAC 仍隔离。**禁止**再写「只取最新 active 设备」，否则解绑重绑后历史全丢（实测 38,272 → 1,940）。
+- **累计型指标跨天播合计**：steps/active_energy/distance 是每日增量高频写入；
+  跨天窗口必须 sum，单日才播最新值。**禁止**默认 latest 播步数。
+- **按天一律用本地自然日**：DB 是 naive UTC，统一走 service/local_time.py（local_date_of / local_day_key）；
+  days=N 窗口从**本地零点**起算（_local_day_window），不是滚动 N×24 小时。
+- **查询必须 desc + 足量扫描**（ROW_SCAN_LIMIT=20000）；截断时响应带 window_total/truncated，回答要说明，
+  不得把「最近 1 条」当成全量。
+- 回归：python zhongyi-agentic/backend/tests/test_wearable_metric_accuracy.py（55 项）。
+
 ## 1. 两条时间规则，互不替代
 
 | 规则 | 代码位置 | 行为 |

@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "updated_at": "2026-12-13 11:12",
+  "updated_at": "2026-12-13 11:55",
   "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
   "issues": [
     {
@@ -3649,6 +3649,54 @@
         "修复后真机：`DevicePwdGuard: device needs password setup mac=EA:53:FE:52:50:28` 连续触发",
         "修复后截图：停在「设置穿戴设备新密码」页（DEVICE SECURITY / 新密码 / 再输入一次 / 写入设备并保存）",
         "用户原话：「点连接，如果密码是0000，就默认连接成功，并且弹出新密码设置…如果默认密码不是0000，应该邀请输入绑定密码」"
+      ]
+    },
+    {
+      "id": "CACHE-001",
+      "title": "niginx 对 /downloads/ 下发 Cache-Control immutable + expires 1y，手机缓存旧 download-smart.js 一年，分流规则改了也不生效",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Web",
+        "Android",
+        "HarmonyOS"
+      ],
+      "symptom": "鸿蒙 4.2 手机扫家庭邀请二维码，页面仍提示「下载鸿蒙版」并下发 .hap（应为 .apk）。 线上 download-smart.js 已是最新（含 HARMONY_MIN_MAJOR/harmonyMajor）， 但手机执行的是缓存里的旧版本（旧规则只匹配 UA 关键字，鸿蒙 4.2 也会被判成鸿蒙）。",
+      "root_cause": "zhongyi-frontend 容器 nginx 配置中的静态资源规则：\n  location ~* \\.(js|css|png|jpg|...)$ { expires 1y; add_header Cache-Control \"public, immutable\"; }\n  /downloads/download-smart.js 命中该正则，被下发 `max-age=31536000, immutable`， 浏览器一年内不再回源，线上更新对已访问过的手机完全无效。",
+      "fix": "在 nginx 配置「# 静态资源缓存」之前插入更高优先级的 ^~ 前缀匹配：\n  location ^~ /downloads/ {\n      add_header Cache-Control \"no-store, no-cache, must-revalidate, max-age=0\" always;\n      add_header Pragma \"no-cache\" always;\n      expires off;\n  }\nnginx 的 ^~ 前缀匹配优先于正则 location，因此压过 expires 1y。 配置已备份为 default.conf.bak-downloads，nginx -t 通过后 reload。",
+      "regression": [
+        "curl -sI https://tend.ldityun.com/downloads/download-smart.js → cache-control: no-store, no-cache, must-revalidate, max-age=0",
+        "_scratch/verify_cache_clean.py —— 线上真浏览器 6/6：鸿蒙4.2/4.0/3.1→apk，鸿蒙5.0/6.0→hap，安卓→apk"
+      ],
+      "notes": "教训：凡是「改完前端却觉得没生效」的线上问题，先查 Cache-Control。 分流脚本、落地页这类必须实时生效的文件不得与静态资源共用 1 年缓存策略。",
+      "created_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "id": "REC-029",
+      "title": "穿戴设备身份跨厂商混淆（IZ18 被套上 QW800/玉成的名字与画像）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "用户指正：「IZ18怎么和玉成扯上关系了，每个穿戴设备，不要彼此混淆」。\n真机证据（shared_prefs/wearable_device_list.xml）：IZ18 的 MAC `EA:53:FE:52:50:28` 那条记录里 `display_name=\"QW800\"`、`profile_id=\"coolwear_k6\"`，即 IZ18 被套上了 K6 手环的名字与画像；界面因此显示「CoolWear K6 手环 · 已绑定 · EA:53:FE:52:50:28」。\n三层架构性混淆源：\n① **同一页面混装所有厂商**：`YuchengRingActivity` 同时渲染「按 MAC 连接设备」（Veepoo）与「按 MAC 连接玉成设备」（YC），且都用**单值字段** `connectingMac` 承载「当前要连的设备」——任何一条路径写它，其它路径都会读到。\n② **身份存储在全局单值**：`RingDeviceStore` / `RingConnectionState` / `k6_connection` 被 IZ18 / 玉成 YC / CoolWear K6 共用，切设备必然互相覆盖（审计：仅 `device_pwd`、`wearable_device_list` 是按 MAC 分槽的）。\n③ **`WearableDeviceList.capture()` 整份快照复制**：把当前 store 的全部内容（含 display_name / profile_id / device_id）原样存到新 MAC 名下；当 store 残留上一台设备身份时，新设备就被张冠李戴。\n④ 另一直接后果：玉成 YC / K6 没有 Veepoo 密码接口，却被套上 `confirmDevicePwd` 流程，失败后表现为「密码不对」，进一步加剧混淆。",
+      "fix": "① **新增身份门面 `DeviceIdentity`（Android / HarmonyOS / iOS 各一份）**：身份三元组 `{platform, profileId, name}` **必须按 MAC 分槽**存取，禁止再从全局单值推断「当前是哪台设备」。提供 `save/get/clear` 与 `requiresPassword(mac)`。\n② **`requiresPassword(mac)` 成为「要不要走密码流程」的唯一判定**：只有 `platform=veepoo` 才走 `confirmDevicePwd`；玉成/K6 直接跳过并走 `onVeepooPwdVerifiedWithoutPwd()` 收尾（仍进入统一「设置新密码」引导，但不调用 Veepoo 密码接口）。\n③ **`capture()` 防污染**：只有 store 自己记录的 mac 与目标 mac 一致时才沿用 profile_id/display_name；不一致则丢弃这些身份字段，改由连接流程显式写入；并优先保留列表里已有的更可靠身份。\n④ **身份读取收敛**：`EcgMeasureActivity` / `WearableAlertNotifier` 改用新增的 `WearableProfiles.currentDisplayName(context)`（按 MAC 优先、单值兜底），避免多设备切换时显示上一台的名字。\n⑤ **三端接入一致**：Veepoo 连接成功写 `platform=veepoo`、K6 写 `coolwear`、解绑时清该 MAC 身份；鸿蒙新增 `DeviceIdentity.ets` + `RingSdk.currentPlatform()/currentProfileId()`，并把脆弱的 `deviceName.indexOf('K6')` 判断替换为 `DeviceIdentity.requiresPassword()`；iOS 新增 `DeviceIdentity.swift`，`WearableNativeView.connect()` 写身份、校验前先判 `requiresPassword`。",
+      "regression": [
+        "Android `assembleDebug` → BUILD SUCCESSFUL",
+        "HarmonyOS `assembleHap` → BUILD SUCCESSFUL",
+        "iOS CI `ci-logs/last-build.log` → ** BUILD SUCCEEDED **（commit 4bf753d）",
+        "真机：`shared_prefs/device_pwd.xml` 已按 MAC 分槽（mac:42:57:60:00:6B:30=2580、mac:EA:53:FE:52:50:28=4383，互不覆盖）",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "污染证据：IZ18 的 MAC 下 display_name=QW800、profile_id=coolwear_k6",
+        "界面表现：我的设备显示「CoolWear K6 手环 · 已绑定 · EA:53:FE:52:50:28」",
+        "审计：RingDeviceStore/RingConnectionState/k6_connection 为单值槽位；仅 device_pwd/wearable_device_list 按 MAC 分槽",
+        "修复后三端均存在 DeviceIdentity（.java/.ets/.swift）",
+        "curl 无；部署无关（本次为客户端代码）"
       ]
     }
   ]

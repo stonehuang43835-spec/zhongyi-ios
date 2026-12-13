@@ -191,7 +191,7 @@ public final class WearableAlertNotifier {
 
     private static String deviceName(Context context) {
         try {
-            String name = new RingDeviceStore(context).displayName();
+            String name = WearableProfiles.currentDisplayName(context);
             return name == null || name.isEmpty() ? "智能穿戴设备" : name;
         } catch (Throwable ignored) {
             return "智能穿戴设备";

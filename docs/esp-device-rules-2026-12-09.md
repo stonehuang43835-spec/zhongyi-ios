@@ -26,8 +26,13 @@ ESP 是**“灵动康养云”的语音康养终端**，不是原厂小智聊天
 
 ### 1.3 唤醒与首响
 
-- 唤醒词：**“小安 / 你好小安”**；允许 ASR 把“小安”听成“小按/小爱/晓安/肖安”等近似词仍唤醒。
-- 唤醒后必须**立即有可听回应**，默认先播 **“我在”**；不能“唤醒后只进入聆听、没有任何声音”。
+- 唤醒词：**“小安 / 你好小安”**；允许 ASR 把“小安”听成近似词仍唤醒。
+  **当前实现（2026-12-12 复核）**：后端 `xiaozhi_gateway.py:573` 只认 `小安/嗨小安/喂小安/钛灵`，
+  **尚未覆盖 小按/小爱/晓安/肖安**——这是待补项，不得写成已支持。
+- 唤醒后必须**立即有可听回应**。
+  **当前实现（2026-12-12 用户选定“单语音模式”）**：设备本地只播极短提示音 `OGG_POPUP`
+  （`application.cc:1087-1092`），人声“我在”由网关 `xiaozhi_gateway.py:1309` 说出。
+  即“立即有可听回应”成立，但**不再是本地人声**；`Lang::Sounds::OGG_WOZAI` 仍在但无调用点。
 - “我在”只播一次；连续问话不得每轮重复“我在/我在听”，也不得重复不停说“我正在咨询 AI 康养师/大师”。
 - **官方 MCP 是 ESP 语音主线（优先渠道、常用渠道）**：唤醒后优先走小智官方 MCP，Qwen Live 次之，腾讯 TTS 最后兜底。
 - 本地 WakeNet/网关 `detect` 只负责“叫醒”；叫醒后必须把会话交给官方 MCP，不能因为本地唤醒可用就绕开官方 MCP、默认走 Qwen。
@@ -47,6 +52,11 @@ ESP 是**“灵动康养云”的语音康养终端**，不是原厂小智聊天
 - 模式通过 `care_mode` 上行到后端；后端必须消费该模式，不能只上报不使用。
 - 模式切换失败/未确认时，不能谎称已切换。
 - ESP设备默认先实现C模式，C模式OK后再根据用户要求实现A和B模式。
+- **现状（2026-12-12 复核，必须如实记录）**：设备端 `main/application.h:66` 的
+  `void SendCareModeToServer() {}` 仍是**空实现**，协议层也没有 `care_mode` 字段——
+  **A/B/C 目前只改本地 UI 和 NVS，从未上行**。后端接收侧已就绪
+  （`xiaozhi_gateway.py:1321-1333` 白名单校验后写入，`xiaozhi_mcp.py:944-947` 读取 `meta["careMode"]`），
+  只差固件补发送。修好前不得在验收里写“模式已同步到后端”。
 
 ### 1.5 康养分层与语气（跨端 P0，ESP 同样适用）
 
@@ -87,6 +97,20 @@ ESP 是**“灵动康养云”的语音康养终端**，不是原厂小智聊天
 
 ### 1.7 语音交互细节
 
+**等待垫句（2026-12-12 用户指定，方案 A，固件已实现）**
+
+- **任何问句**在等待服务端回答期间都不能静默：
+  - 记录类指令：**1.2 秒**未返回 → 播 `record_wait.ogg`（“稍等，我正在……”）；
+  - 其它问句（分析/数据/知识）：**3.0 秒**未返回 → 播同一音频，**只说一次**；
+  - 收到 `tts start` 立即取消垫句（不会抢答）。
+- 填充语（这个/那个/嗯/啊/喂/小安）与 ≤2 汉字噪声**不垫句**，避免环境噪声反复触发。
+- 实现：`main/application.cc` 的 `ScheduleRecordPad()` / `IsFillerUtterance()` / `RecordPadTimer()`。
+- 验收标志（串口日志）：`wait pad armed (record, 1200ms)` / `wait pad armed (query, 1500ms)`。
+  （2026-12-13 起其它类由 3.0s 改为 1.5s，源码 `application.cc:171`；`tts start` **或** `sentence_start` 任一到达即取消。）
+- **边界**：该垫句只解决“静默”，不缩短后端生成时间；后端另有 6 秒取数总预算
+  （`dialog_voice_bridge.CONTEXT_BUDGET_SECONDS`）。
+
+
 - 数据/天气/日期/记录/提醒/结束语：**不播“先思考一下”**，直接答。
 - 只有健康知识/知识库/大模型生成答案时，允许一次“我先思考下，请稍等”；只播一次。
 - 记录类指令 1.2 秒未返回，先播“稍等，我正在记录”，保存后播“好的，已帮您记录并存档”；保存失败不得谎称成功。
@@ -103,5 +127,37 @@ ESP 是**“灵动康养云”的语音康养终端**，不是原厂小智聊天
 - 重复问题必须登记 `docs/ISSUE_REGISTER.json`，并更新 `docs/ISSUE_REGISTER.md`；不能每次重新发明修法。
 - USB 调试期间只允许本地 `adb install`/`hdc install`/烧录验证；**禁止**上传 APK/HAP、禁止改线上 `app-version.json`，需用户明确确认后才发布。
 - 测试只用测试账号/测试家庭，不写真实用户数据。
+
+### 1.9 分区表与烧录地址（2026-12-12 修正，**此前文档错误**）
+
+以 `_scratch/MetalioClaw4/partitions/v1/32m_dual.csv` 与 `build/flasher_args.json` 为准：
+
+```text
+ota_0        0x200000   9M      ← 应用（只改代码时写这里）
+ota_1        0xB00000   4M      ← 第二 OTA 槽（**不是 resources**）
+resources    0xF00000   4M      ← 资源分区
+factory_test 0x1300000  600K
+emote 0x1360000(4M) / system / storage / coredump …
+```
+
+- **旧文档写的“resources 已改到 0xB00000”是错的**：0xB00000 是 `ota_1` 应用分区，
+  照旧文档写 `write_flash 0xB00000 resources.bin` 会**覆盖应用**。
+- 同时“地址+长度 < 0x1000000”这条约束在本分区表下**本就不成立**（resources 结束在 0x1300000），
+  实际约束是：`write_flash` 必须带 `--flash_size 32MB`，地址与长度之和不超过 32MB 闪存，且不得写进其他分区。
+- 只改代码：`write_flash 0x200000 build/xiaozhi.bin`；改分区表则必须整片擦除重烧并同步本文与 AGENTS.md。
+
+### 1.10 其他代码与文档不一致（2026-12-12 审计结果）
+
+| 项 | 文档要求 | 代码现状 | 状态 |
+|---|---|---|---|
+| OTA 默认地址 | 官方 `api.tenclass.net` 优先，失败才降级 | **已修（2026-12-12）**：`Start()` 默认写 `kOfficialOtaUrl`，NVS 残留自有网关**迁回官方**（日志 `OTA URL migrated to official mainline`）；降级分支 `switch to gateway` 保留在 `CheckNewVersion` | ✅ 已修，编译通过（未烧录）|
+| `care_mode` 上行 | A/B/C 必须上行，后端消费 | **已修（2026-12-12）**：`SendCareModeToServer()` 由空函数改为真实现；因 `Protocol::SendText` 是 **protected**（编译实测 application.cc:1382/1390 报错），新增 public `Protocol::SendCareMode(code)` 发 `{"type":"care_mode","mode":"A|B|C"}` | ✅ 已修，编译通过（未烧录）|
+| 发射功率 19dBm | `BOARD_WIFI_MAX_TX_POWER=76` 生效 | **已修（2026-12-12）**：`WifiBoard::StartNetwork()` 开头（WiFi 启动前）幂等写 NVS `wifi/max_tx_power`，`wifi_station` 在 `esp_wifi_start()` 后自行 `esp_wifi_set_max_tx_power` | ✅ 已修，编译通过（未烧录）|
+| OTA 快重试 | 3/6/12 秒 | 实际只有 3s、6s 两跳，第 3 次直接转缓存/30s，12s 从未等待 | ⚠️ 文档与代码仍不一致（不影响功能，属保守重试）|
+| 设备绑定页 | `DeviceBindingScreen` 已实现 | 当前分支 `p4-restore-53d1c11` **没有该文件**（只在 `main`/`s3-185b` 的 `1df7c7a`） | ⚠️ 该检出目录不成立 |
+
+> 2026-12-12 构建证据：`idf.py build` → **Project build complete**，`build/xiaozhi.bin` 8,567,040 B。
+> **未烧录**（COM4 真机未接），三项修复只到“编译通过”。
+
 
 ##

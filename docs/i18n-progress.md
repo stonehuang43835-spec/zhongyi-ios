@@ -5559,3 +5559,205 @@ ecords/cache.ts（localStorage 最近数据缓存）；RecordsHome/MemberDossier
 - iOS：新增 `ProfileSearchL10n.swift`，覆盖 28 个入口标题/副标题 + 5 个分类，10 语言；`ProfileSearchView` 接入，最近使用改存 entry id，切换语言后仍能定位。
 - 构建：Android `assembleDebug` 成功，APK 92,139,917 B，SHA256 `285B906C…D4D6`；emulator-5554 `adb install -r` Success，英文登录页已截图验证（`_scratch/android_i18n_login3.png`），弹窗/登录/语言入口均为英文；未逐页验收。
 - iOS 未编译（Windows 无 Xcode）；`ProfileSearchL10n.swift` 已按 `project.yml` 的源码目录自动纳入工程；tree-sitter Swift 语法解析 `ProfileSearchView/ProfileSearchL10n/WearableAutoSync` 等 7 个文件 **0 ERROR**，仅语法级，不等于类型检查/编译。
+
+## Round 492：首页穿戴数据卡排版优化 + 个人基线趋势（1.5.467 / versionCode 500）
+
+- 参考迦沃 B2B 后台的信息密度，首页「健康数据」卡在**标准模式**下改 4 列紧凑网格（长辈模式保持 2 列不变）；
+  窄屏（<380dp）自动降 3 列。
+- 单格：去掉 28dp 图标圈 → 左上角 3dp 状态点（绿=正常/橙=异常/灰=无数据）；单位从"数值下一行"挪到"数值右侧小字"；
+  单格高度约 110dp → 62dp。
+- 新增**状态 chip 行**（仅标准模式）：连接状态 / 同步新鲜度 / 设备估算，替代原先挤在标题右侧的电量与更新时间；
+  同时隐藏标题行里重复的「更新于 xx」（真机确认两个时间并存会造成困惑）。
+- 新增**异常汇总行**：复用 `AnomalyNotifier.fromSummary`，最多内联 2 条 + 「另有 N 项」，点击进指标详情页；无异常不占位。
+- 新增 **P1 个人基线趋势卡**（**默认展开**，可点标题行收起）：`血压 · 14 天基线 / 收起`；展开态首次渲染懒加载
+  `/api/v1/members/{id}/wearables/daily?metric_type=&days=14`（内存缓存，后续 5 分钟轮询复用，不重复请求），
+  绘制日均折线 + 基线带（基线 ±6%）+ 虚线预警线（血压 140 / 心率 110），统计行显示「基线 / 最近 / 预警线」，
+  底部注明"个人趋势参考，不替代临床测量"。新增控件 `BaselineSparkView`（自绘，`onDraw` 不分配对象）。
+- 资源：`home_metrics_strings.xml` × 11 个 values 目录，共 17 条 key。
+- **真机实测修掉 3 个问题**（R5CY92FPJMR）：
+  1. 状态 chip 重复渲染 3 次 —— tag 打在内层 chips 上导致只删掉内层行、外层 `HorizontalScrollView` 残留累积，改打在 scroller 上；
+  2. 血压 `152/102` 被裁成 `1…` —— 三星上 `singleLine + ellipsize` 让 autosize 失效，改为按长度分档字号（≥7 字用 13sp）+ 长值隐藏单位；
+  3. 同一张卡出现两个更新时间（「更新于 08:35」与「同步 更新于 09:03」）—— 标准模式隐藏旧 `tvMetricsUpdated`。
+- 构建：`assembleDebug` 成功；`lintDebug` 本轮新增代码/资源 0 error（既有 `FirstCheckActivity.java:729` 除外，
+  `BaselineSparkView` 的 DrawAllocation 已改为复用 Path）。
+- 图表可读性：阈值离数据过远时（如血压 110–120 配 140 阈值）**贴顶显示并在右上角标注 "140"**，
+  纵向范围只按数据计算——首版把阈值纳入范围导致折线被压成一条直线、占掉约 40% 高度，真机截图后改掉。
+- 截图：`docs/home-metrics-v2/01-grid-4col.png`、`docs/home-metrics-v2/02-baseline-expanded.png`
+- **仅本地 adb install，未发布**。
+
+
+Round 493：规则审计整改（AGENTS.md 压缩 + 门禁口径修正，2026-12-12）
+
+- `AGENTS.md` 从 **997 行 / 104,671 B** 压到 **120 行 / 29,945 B**（注入上限 65,142 B，此前第 630 行后被截断，四端一致性/长辈模式/睡眠语义等 39.5KB 规则新会话看不到）。
+- 修正 6 条与代码相反的规则：简短/详细已全局取消反问（默认 detailed）、ESP 分区 resources 实为 `0xF00000`（旧文档写 `0xB00000` 是 ota_1，照写会覆盖应用）、preanswer 实际分支顺序、`QWEN_VOICE_PILOT=false`、同步间隔 5 分钟（旧写 3 分钟）、鸿蒙预取已部分补齐。
+- 合并 7 组重复段（长辈模式 6 段→1 段、睡眠语义 3 处→1 处等），删除「未部署」残留。
+- 补齐 6 条只存在于 docs/登记册的新规则：默认详细、「分析」二分法、血压校准服务端唯一来源、离家提醒周期制、每日本地日界、设备密码 4 小时提醒。
+- 审计全文：`docs/RULES_AUDIT_2026-12-12.md`（32 条冲突 + 7 条 P0 实现差距 + 版本对不上）。
+
+
+Round 494：后端 P0 五项修复（2026-12-12）
+
+- **MCP-002**：`xiaozhi_mcp._identity` 不再用硬编码默认账号兜底；绑定表为空/多归属且缺 deviceId 一律拒答（此前会把 A 的数据答给 B）。预热同样不再借用默认账号。
+- **ESP-021**：症状兜底从 `return` 之后移到可达位置；`symptom_q` 不再是死变量；含「分析」的症状句空答时用 `build_symptom_answer` 兜底。
+- **ESP-020**：MCP 预查到的公共知识库真正注入 prompt；桥接新增 `_self_public_kb()`，**仅当调用方没给时才自查**，同一轮只检索一次。
+- **CHAT-021**：语音记录保存失败显式改写 `reply_text` 为「这次没有记录成功，请再说一次。」（此前失败仍播「已帮您记录并存档」）。
+- **DAILY-002**：新增 `daily_report_service.local_day_bounds()`，每日汇总的检查/文档/事件/问询/穿戴五处日界改为按 Asia/Shanghai 切日（旧实现用 naive UTC，本地 00:00–08:00 数据串到前一天）。
+- 回归：`zhongyi-agentic/backend/tests/test_rules_audit_fixes.py` **12/12**；`ISSUE_REGISTRY_GATE PASS (138)`、`CROSS_PORT_GATE PASS (22)`、`test_consultation_quality 21/21`、`test_bp_calibration_global 24/24`。
+- **未部署**（需重建 backend + worker/beat；`zhongyi-xiaozhi-mcp` 需 `--force-recreate`）。
+
+
+Round 495：新功能 1 家庭角色与家庭健康分析（2026-12-12）
+
+- 新表/新列：`family_members.relation_detail`（16 种角色 code，幂等 ALTER）、`family_analysis_subscriptions`（定时推送订阅）。
+- 新增 `service/family_roles.py`（角色/称谓/第三人称「您母亲」）、`service/family_analysis.py`（六段式家庭报告，确定性骨架 + 可选 LLM 深化，血压按个人校准、睡眠只取整夜）、`service/family_analysis_push.py`（每周/双周/每月推送，`previous_due_at` 与 `next_due_at` 分离，停服不补积压）、`service/family_analysis_chat.py`（对话框识别家人+时间窗）。
+- 接入 `chat_preanswer_service.preanswer`，位置在**定位之后、指标下钻/普通数据查询之前**（否则「我妈的血压」会被当成「我的血压」）；纯记录/纯数据句（吃什么、提醒、舌象、报告）不接管。
+- 接口 `/api/v1/family-care/*`（角色选项、设置角色、可分析家人、家人分析 GET/POST、订阅 CRUD + 立即推一次）；beat 新增 `family_analysis_push_task`（每天 08:10，`FAMILY_PUSH_HOUR/MINUTE` 可调）。
+- 回归：`tests/test_family_roles_analysis.py` **16/16**（角色推导、时间窗吸附、对话识别不误抓、调度周一/双周/每月/到期窗口/停用）。
+- ⚠️ 过程中曾误覆盖已存在的 `controller/family_controller.py`（家人好消息），已从备份恢复并 SHA256 核对一致；新控制器改用 `family_analysis_controller.py` + `/family-care` 前缀。
+- **未部署、四端 UI 待接**。
+
+
+Round 496：新功能 2 设备解绑与「解绑并清除历史数据」（2026-12-12）
+
+- 语义分离：**解绑**只释放账号↔设备绑定（App 记录保留）；**解绑并清除**额外下发「清空设备端数据/恢复出厂」（清的是设备里的数据，不是 App 记录）。
+- SDK 调研（javap/头文件实测）：Veepoo `VPOperateManager.clearDeviceData`、玉成 `YCBTClient.settingRestoreFactory`、K6 `sendClearData`、Harmony `deviceControlService.factoryReset()/clearData(ALL)`、iOS `veepooSDKClearDeviceData`/`CE_ClearDataCmd`；**iOS 无玉成 SDK** → 如实 unsupported。`resetDeviceData`/`CE_SyncResetCmd` 只复位不清数据，不当作清除。
+- 服务端两段式：`POST /devices/unbind/prepare`（校验归属 + 能力判定 + 一次性 clear_token，TTL 300s）→ `POST /devices/unbind/confirm`（校验/消费令牌、置 revoked、写审计）→ `GET /devices/unbind/audits`。新增表 `device_clear_tokens`、`device_unbind_audits`。
+- 客户端回执五档：cleared / write_failed / no_response / unsupported / not_attempted；**拿不到确认绝不报 cleared**。
+- 四端落地：Android `RingFactoryReset`（按平台调 SDK）+ DevicesActivity 双按钮 + YuchengRingActivity 两段式；Harmony `RingSdk.factoryReset()` + `Api.prepareUnbind/confirmUnbind` + ring 页「解绑并清除设备数据」；iOS `DeviceFactoryReset.swift` + DevicesView 三按钮；Web DevicesPanel「解绑并清除」+ `recordsApi.prepareUnbind/confirmUnbind`。
+- 菜单合并：Android `menuDevice` 隐藏（保留 View 防 NPE），统一入口「智能穿戴设备」；Harmony 本就是单入口。
+- 构建证据：Android `assembleDebug` SUCCESS（APK 93,021,635 B，SHA256 `77865DB8…02020`）；Harmony `assembleHap` SUCCESS（HAP 14,216,528 B，`70CB7158…5A9EB`）；Web 改动文件 tsc 0 error；iOS 仅语法级校验（Windows 无 Xcode）。
+- **全部未安装真机、未发布、未烧录。**
+
+
+Round 497：客户端零散缺口 + 固件三项（2026-12-12）
+
+- **UI-008 播报开关越界**：`ChatFragment.speakIfAllowed` 移除 `VoicePlaybackStore` 判断——该开关按规则只控制问候/提醒/资讯等被动播报（`ServerTts.speakPassive` 仍受控），问话回答是交互式语音，关掉播报后也必须出声。
+- **DEV-005 戒指页 ECG**：`YuchengRingActivity` 不再用 `RingCapabilities.ecgNativeAvailable` 决定「测一次心电图」显隐，改为只看 profile 能力位 `caps.supports("ecg")`；native 加载失败由 `EcgMeasureActivity` 明确报错，不再静默隐藏硬件能力。
+- **DATA-006 首页三餐串天**：`HomeFragment.loadHomeMealReview` 补 `?date=<手机本地 yyyy-MM-dd>`，服务端原本按 UTC 判“今天”，本地 00:00–08:00 会拿到昨天。
+- **UI-009 AI 卡片重复触发**：`insertCareGuidelinesCard` 请求前加 `AiSlotCache.isCurrentSlot(KIND_GUIDANCE)` 门禁，成功后 `markCurrent` 记录 slot；此前每次重建卡片都会再发一次 `/daily-guidance`，等于重复触发 AI 分析。
+- **UI-010 裸 optString**：`HomeFragment.showGuidanceMessage` 与 `HealthStatusActivity` 维度 label/detail 改为先过 `DisplayText.clean/paragraphs`，避免 null/原始 JSON 直出。
+- **ESP-019 / P0-6 OTA 回到官方主线**：`Application::Start()` 默认写 `https://api.tenclass.net/xiaozhi/ota/`，NVS 残留自有网关**迁回官方**（日志 `OTA URL migrated to official mainline`）；降级分支 `switch to gateway` 仍保留在 `CheckNewVersion`。旧代码把官方地址也算 need_fix 改写成自有网关，等于让官方 agent 永远收不到 tools/call。
+- **ESP-019 / P0-7 care_mode 真正上行**：`SendCareModeToServer()` 从空函数改为真实现。过程中编译报 `Protocol::SendText` 是 **protected**（application.cc:1382/1390），因此在 `Protocol` 新增 public `SendCareMode(code)`（内部用 protected SendText 发 `{"session_id":…,"type":"care_mode","mode":"A|B|C"}`），Application 走主线程调度调用。
+- **ESP-019 / P0-8 发射功率生效**：`BOARD_WIFI_MAX_TX_POWER=76` 原本全工程无引用；现在在 `WifiBoard::StartNetwork()` 开头（WiFi 启动前）幂等写入 NVS `wifi/max_tx_power`，`wifi_station` 在 `esp_wifi_start()` 后自行 `esp_wifi_set_max_tx_power`。
+- **构建证据**：Android `assembleDebug` SUCCESS（APK 93,021,587 B，SHA256 `97D4B02AA6C3D95692AAF0B97CA783EFC373C9B57126C93120771FF4B8C23D1F`）；Harmony `assembleHap` SUCCESS（HAP 14,216,528 B，`70CB7158…5A9EB`）；ESP `idf.py build` **Project build complete**（`build/xiaozhi.bin` 8,567,040 B）。
+- **门禁**：`ISSUE_REGISTRY_GATE PASS (138)`、`CROSS_PORT_GATE PASS (22)`、`test_rules_audit_fixes 12/12`、`test_family_roles_analysis 16/16`、`test_consultation_quality 21/21`、`test_bp_calibration_global 24/24`、后端 py 语法 0 错误。
+- **登记册**：新增 DEV-004（解绑清除五档回执）、UI-008、DATA-006、UI-009、UI-010、DEV-005；UI-011（长辈模式 GONE）按产品决策标 `accepted` 并写进 AGENTS 例外；ESP-019 追加三项实现证据。
+- **边界**：固件只做到“编译通过”，**未烧录**（COM4 真机未接）；APK/HAP **未安装真机、未发布**；后端**未部署**。玉成 `onDataResponse` 成功码、Veepoo/iOS 清除结果仍无法从 SDK 确认，代码一律按 `no_response` 上报，不得写成已验证。
+
+
+Round 498：非 P0 规则缺口收口（2026-12-12）
+
+- **CHAT-006 / local_tongue 未排除**：`chat_preanswer_service._DIALOG_EXCLUDED_QUERY_TYPES` 补 `local_tongue`——舌象纯数据查询是“查记录”的一次性答案，此前会被写进对话框历史。同时用单测锁死“不得把 health_daily/health_med/health_archive/health_tasks/data_local/voice_data 加回排除表”。
+- **C14 评分不得按条数抬分**：`records_service` 的 `monitoring_score = 25 + min(parsed_docs,6)*10 + min(event_count,15)*2` 改为 `60 if (parsed_docs or event_count) else 20` —— 有监测数据就给固定达标分，不再因为“多传几份文档”抬高综合分（与“风险优先、数据不足不虚高”口径一致）。
+- **C15 archive 缺 tone**：`archive_service` 新增 `_score_tone()`（≥80 good / ≥60 fair / 其余 attention）并在响应里输出 `tone`，与 health-overview 同源。
+- **C21 时间建议兜底只覆盖一条链**：新增 `_sanitize_time_text()` 并接到三个出口——`/chat/generate` 非流式返回前（content/reply 双字段）、ESP `xiaozhi_gateway.speak_text` 播报前、`voice_controller` 导出；清洗失败一律原样返回，**绝不因清洗丢答案**。
+- **C22 Agent 链路上下文过轻**：`chat_servcie` 改为**优先复用** `voice_controller._live_daily_context`（含时间/舌象/最近检查/公共+个人知识库），失败才退回轻量 `daily_status_context.build_live_daily_context`；因为该阶段拿不到问句，query 传空串（只有“按问题检索知识库”一段依赖 query，其余必需上下文与 query 无关）。
+- **Harmony 通知路由缺分支**：补 `sos → sos`、`family_analysis → familyAlerts`、`reminder/task_due → goals`，对齐 Android / iOS。此前紧急求助点通知会落到家庭预警页。
+- **回归**：`test_rules_audit_fixes.py` 扩到 **17 项**（新增 NonP0RulesTest 5 项）全通过；`test_family_roles_analysis 16/16`、`test_consultation_quality 21/21`、`test_bp_calibration_global 24/24`；`ISSUE_REGISTRY_GATE PASS (138)`、`CROSS_PORT_GATE PASS (22)`；后端 py 语法 0 错误。
+- **构建**：Android `assembleDebug` SUCCESS；Harmony `assembleHap` SUCCESS。
+- **边界**：以上全部**未部署、未发布、未装真机**；后端改动需重建 backend + worker/beat 才生效。
+
+
+Round 499：后端生产部署（Round 493–498 改动上线，2026-12-12）
+
+- **部署范围**（用户确认：只部署本轮改动）：22 个文件（含 4 个新模块 + 1 个新控制器）+ 1 次修正重传。备份目录 `/opt/zhongyi-agentic/backend/_backup_20261212_113601/`（逐文件 cp 原文件）。
+- **镜像**：`backend` / `worker` / `beat` 三个**独立镜像全部重建**。⚠️ 第一次只 build 了 backend，导致 `zhongyi-beat` 容器里 `tasks.py` 仍是 12-10 旧版本（`family_analysis_push_task` 缺失、beat 没有 `family-analysis-push`）。worker/beat 用的是自己的镜像，必须一起 `build` + `up -d --force-recreate`。
+- **新建表**：`family_analysis_subscriptions`、`device_clear_tokens`、`device_unbind_audits`；`family_members.relation_detail` 列已由启动期幂等 DDL 自动补齐。
+- **生产验证（全部通过）**：`/health` 200、`/api/v1/membership/plans` 200、`/api/v1/knowledge/health` 200、`/api/v1/family-care/roles` 200、`/api/v1/family-care/analysis-targets` 401、`/api/v1/family-care/subscriptions` 401、`/api/v1/devices/unbind/audits` 401；三容器 healthy；后端日志无致命错误；beat 已含 `family-analysis-push`。
+- **部署期修掉的两个真实缺陷**（都是本地测试测不出、只在生产暴露的）：
+-   ① `family_analysis_controller` 的 `APIRouter()` **没有 prefix**，路由挂到根路径（对照 `records_controller` 是 `/api/v1/records`）→ 四端按 `/api/v1/family-care/*` 调用会 404。已改为 `APIRouter(prefix="/api/v1/family-care")` 并去掉方法上的重复前缀。
+-   ② `_account()` 直接 `UUID(str(get_current_user_id()))`，而该函数未登录时返回**空串** → `ValueError: badly formed hexadecimal UUID string` → **500**。已改为与 `records_controller._account_id()` 同口径：未登录/异常抛 `RecordsAuthRequiredError` → 401。
+- **过程记录**：`plans:502` 出现在容器 `health: starting` 窗口，属正常重启期；等 `healthy` 后复测均为 200，未记录为故障。
+- **磁盘**：部署前生产已用 86%（剩 62G），执行 `docker builder prune -af` 回收 **256.4GB** 构建缓存，降至 31%（剩 296G）；未删除任何镜像、容器、卷。
+- **`zhongyi-xiaozhi-mcp` 已重建并生效**：它不在 compose 文件里（`no such service`），是独立 `docker run` 启动的。已按原配置（70 个环境变量 / 网络 `zhongyi-agentic_zhongyi-network` / `--restart unless-stopped` / cmd `python -m app.src.service.xiaozhi_mcp`）原样重建，旧容器改名保留为 `zhongyi-xiaozhi-mcp_old`。校验：容器内 `xiaozhi_mcp.py` 含新修复（grep=1）、`xiaozhi_mcp_healthcheck.py` 返回 `ok endpoints=2779051,2813568 manager_heartbeat=37s`、日志 `standalone runner starting` + KB 索引已加载。
+**未做**：未发布 APK/HAP、未改线上 `app-version.json`、未烧录固件。
+
+
+### 本轮部署踩到的坑（已修，写给下次）
+
+1. **`worker`/`beat` 是独立镜像**：只 `docker compose build backend` 时，
+   `zhongyi-agentic-worker` / `-beat` 仍是旧镜像（12-10），导致 beat 里**没有** `family-analysis-push`、
+   容器内 `grep -c family_analysis_push_task /app/app/src/worker/tasks.py` 返回 **0**（backend 是 3）。
+   必须 `build backend worker beat` + `up -d --force-recreate` 三者一起。
+2. **`APIRouter()` 忘写 prefix**：`family_analysis_controller` 的 router 没有前缀，路由挂到**根路径**，
+   `/api/v1/family-care/roles` 返回 404 而 `/family-care/roles` 返回 200。
+   对照 `records_controller` 是 `APIRouter(prefix="/api/v1/records")`。已改成
+   `APIRouter(prefix="/api/v1/family-care")` 并去掉方法上的重复前缀。
+3. **未登录时 `UUID('')` 抛 500**：`_account()` 直接 `UUID(str(get_current_user_id()))`，
+   而该函数未登录返回**空串** → `ValueError: badly formed hexadecimal UUID string` → 500。
+   已改为与 `records_controller._account_id()` 同口径：未登录抛 `RecordsAuthRequiredError` → 401。
+4. **重建独立容器时丢了 Healthcheck**：`zhongyi-xiaozhi-mcp` 不在 compose 里，用 `docker run` 重建时
+   只复制了 image/env/network/mounts，Docker 便套用了**镜像自带**的
+   `curl -f http://localhost:8000/health`（MCP 进程没有 HTTP 服务）→ 容器永远 unhealthy。
+   而且 `Healthcheck.Test` 是 `["CMD", "/app/.venv/bin/python", "/app/scripts/xxx.py"]`，
+   拼成 `--health-cmd "CMD /app/..."` 会被当成 `CMD-SHELL` 执行 → `/bin/sh: 1: CMD: not found`(127)。
+   **正确做法**：`--health-cmd "/app/.venv/bin/python /app/scripts/xiaozhi_mcp_healthcheck.py"`
+   （去掉 `CMD` 前缀），并一并带上 `--health-interval/timeout/start-period/retries`。
+   现在 `zhongyi-xiaozhi-mcp` 已 `healthy`，`xiaozhi_mcp_healthcheck.py` 返回
+   `ok endpoints=2779051,2813568 manager_heartbeat=…`。
+5. **Windows 上拼远端路径**：`os.path.join` / `os.path.dirname` 产出反斜杠，
+   `mkdir -p /opt/...\backend\app\src` 会在远端造出 `Cannot create directory` 或奇怪目录。
+   远端路径一律用**正斜杠或 `posixpath`**。
+
+### 遗留（需下次处理）
+
+- Android/Harmony APK/HAP 本轮只构建未发布；iOS 未编译。
+- `zhongyi-xiaozhi-mcp` 的旧容器保留为 `zhongyi-xiaozhi-mcp_old`，确认稳定后可 `docker rm zhongyi-xiaozhi-mcp_old`。
+
+
+Round 500：ESP 固件烧录真机验证（OTA/care_mode/tx power，2026-12-12）
+
+**烧录对象**：COM4 = `USB Serial Device` VID_303A（Espressif），ESP32-P4，MAC `80:f1:b2:d2:ec:a7`。
+**先备份再烧**：`read-flash 0x200000 0x900000` → `_backup/esp_fw_20261212_120610.bin`（9,437,184 B，SHA256 `C5849A94…F653F665`），可整段回滚。
+**烧录**：`esptool --chip esp32p4 -p COM4 -b 921600 write-flash --flash-size 32MB 0x200000 build/xiaozhi.bin`（8,567,040 B，压缩后 4,355,588 B，46.7s）。bin 结束地址 `0xA2B900` < `ota_1` 起点 `0xB00000`，**未越过 ota_0 边界**。
+**回读校验**：`read-flash 0x200000 0x82B900` 后比对 SHA256 —— 构建产物与设备内固件均为 `0DAD38FE58A290F22B32631FE77253A7786BB9976A6F5B21AF4A9A90A7C7D413`，**VERIFY PASS**。
+**启动日志确证（真机 COM4）**：
+  · App version `2.0.51`，`Compile time: Dec 12 2026 05:49:30`（本次构建），ESP-IDF v5.5.4。
+  · **OTA 修复 PASS**：`HttpClient: Established new connection to api.tenclass.net:443` → `mqtt endpoint from NVS: api.tenclass.net (official mainline kept)` → `MQTT: Connected to endpoint`。设备确实走官方主线，未被改写到自有网关。
+  · 唤醒模型 `wn9_nihaoxiaoan_tts2` 已加载，AFE 管线 AEC→VAD→WakeNet 正常，`CareRing: net status online=1`。
+**未能在本轮实证的两项（不得写成已验证）**：
+  · **tx power 19dBm**：实现是「NVS 值与目标不一致才写并打日志」，本次烧录后 NVS 已在上一轮写入相同值，幂等跳过是设计行为，因此日志里没有 `wifi max tx power set`。要实证需先 `erase-flash` 或改 NVS 再抓。
+  · **care_mode 上行**：该帧只在**点击/语音切换 A/B/C 模式**时才发送，抓 30s 空闲日志自然为 0。服务端接收侧已确认就绪（`xiaozhi_gateway.py:1343` `kind == "care_mode"` 解析并更新 `self.care_mode`，`xiaozhi_mcp.py:979` 读取 `meta["careMode"]`），但**端到端仍缺一次真人点按钮**。
+**附带发现（历史问题，非本轮引入）**：运行到 163s 后出现 `i2c.master: I2C transaction timeout` + 连续 `clear bus failed`（9 条）。查证：`cx25601n.cc`（触摸/IO 扩展）与 `bq27220_gauge.cc`（电量计）共享 I2C，12-09 已有提交 `5993946 fix(i2c): serialize touch and BQ27220 access on shared bus` 处理过同类竞争；本轮只改 `application.cc/.h`、`protocol.cc/.h`、`wifi_board.cc`，**未触碰任何 I2C 文件**，故该超时属既存问题，建议单独登记排查（本次仅在日志中记录，未做代码改动）。
+**操作提示**：烧录/校验期间 `_scratch/claw4_listen.py` 会抢占 COM4（`PermissionError(13)`），需要先结束该进程再操作；另 RTS 复位会让 USB CDC 重新枚举，抓启动日志必须**复位后重新打开串口**，否则旧句柄抛 `ClearCommError(995)` 丢掉启动段。
+
+
+Round 502：发布 Android 1.5.474 / 507 + HarmonyOS 1.2.61 / 1002061（2026-12-12）
+
+- **发布内容**：Android `1.5.474 / 507`（93,044,702 B，SHA256 `88A7BAEA…B376C`）；HarmonyOS `1.2.61 / 1002061`（10,129,736 B，SHA256 `3E38794C…FE13`）。线上原为 `1.5.469/502` + `1.2.57/1002057`。
+- **线上核验**：`/downloads/app-version.json` 已更新；实测下载 HAP 后逐字节比对 SHA256 → **完全一致**（size 10,129,736 与清单 `harmonySize` 相同）。
+- **本轮一致性对齐（用户要求「鸿蒙与已发布安卓 100% 一致」）**：
+  · 深度审计：`_scratch/rules_audit/parity_deep_audit.py` 比 `final_gate.py` 多查入口可达性/菜单/布局 → Android 82 Activity ↔ Harmony 99 view **映射缺口 0、不可达页面 0、硬编码中文 0**；唯一差距是「我的」页少 2 个分组。
+  · 修复：`Index.ets` 的 `meView()` 在「语音与设备」之后补入 **⑪ 家人与安全**（6 行：紧急求助→`sos`、老人外出定位→`elderLocation`、家人留言与节日→`familyCare`、报个平安→`checkIn`、照护话术卡→`caregiverScripts`、照护者状态→`burnout`）与 **⑫ 设置与帮助**（安全边界→`privacy`、隐私与授权→`consentPrivacy`、语言→`language`、关于→`about`、后台监测设置→`monitor`、退出登录）。
+  · i18n 新增 4 key × 10 语言 = 40 条：`me_group_safety` / `me_group_settings` / `me_bg_monitor` / `me_bg_monitor_sub`。复核：**1906 key × 10 语言，missing=0 extra=0 empty=0**。副标题只复用已有 key（`me_sub_safety`/`me_sub_location`/`fc_sub`/`cs_sub`/`bo_sub`/`me_sub_consent`），图标只用已有资源，不新造文案以免语义漂移。
+  · 对齐后「我的」页 = Harmony 8 组，含全部 5 个 Android 组（常用工具/健康档案与计划/语音与设备/家人与安全/设置与帮助）+ 其他/康养服务/关于。
+- **门禁全 PASS**：`ISSUE_REGISTRY_GATE PASS (138)`、`CROSS_PORT_GATE PASS (22)`、更新提示 `GATE PASS`、`VOICE_GATE PASS`（`appVersion=1.5.474`、TTS/ASR/静音均 200、wakeDetected=true、`VOICE_ROUTING PASS 11/11`）。
+- **排障记录（重要，避免误判）**：
+  · 首次跑语音门禁 **6/11**，3 项记录类失败。查后端日志：20 分钟内 **2721 次 `token expired`、1280 次 401**；App 的 `voice_robot_session.xml` 里存的是**另一个账号的过期 token**。逐层排查结论：**意图识别正确**（`record=true`），是保存接口 401 → 回落成「没听清」。补入测试账号 `19900000001` 的真实登录态（token + member_id + family_id）后重跑 → **11/11 PASS**。**不是代码缺陷，不要为它改业务逻辑**。
+  · 生产 TTS 一度被误判为 503 故障：实际是**无 token 调 `/voice/tts` 被 `get_current_account()` 拒绝**，再被 `except Exception` 统一包成 503。对照 `GET /voice/tts`（无 token）返回 **200 + 4464 字节音频**，证明 TTS 服务本身正常。**注意：该端点把 401 包装成 503，排查时不要只看状态码**。
+  · `publish_next.py` dry-run 发现 **1.2.61 的 HAP 是 1.2.60 旧包被重命名**（10,119,198 B / `3B4A9BD3`）。已用真实构建（10,129,736 B / `3E38794C`）覆盖，并校验包内 `resources.index` 确含 `me_group_safety`/`me_group_settings`/`me_bg_monitor` 三个新 key。**发版前必须核对 HAP 的 size+sha 与最新构建一致**。
+- **仍未解决**：iOS 本轮未动（用户决定下轮），线上 `iosVersion` 仍为空 = 从未发布。鸿蒙 `app_gallery` 证书不能 USB 直装（详见 AGENTS.md），已卸载真机上 1.2.54，用户将从应用市场升级到 1.2.61。
+
+
+Round 503：邀请/注册落地页增加 App 下载引导（2026-12-12）
+
+- **起因**：用户问「再次邀请是不是就用上最新代码了」。查证结论 **否** —— `invite_service.build_share_url()` 生成的是网页 `/register/user?invite=CODE`，用户在浏览器注册，拿不到 App；且线上前端产物里 `下载App/应用市场/扫码下载/安装包` 全部 **0 次命中**（早期把 `hap`/`apk` 判为命中是误报，实际命中的是 `shapeRendering` 与「舌」相关 i18n key）。→ 邀请只解决注册，不解决装新版。
+- **改动**：新增 `frontend/src/components/common/AppDownloadBanner.tsx`，插入 `PublicRegisterPage` 右侧表单滚动容器顶部。
+-   · 版本号与下载路径**全部读线上清单** `/downloads/app-version.json`（同源，无需 CORS），不在前端硬编码文件名，否则每次发版都要改前端。
+-   · UA 判定：`HarmonyOS|OpenHarmony`→鸿蒙、`iPhone|iPad|iPod`→iOS、`Android`→安卓；桌面浏览器则并列给出安卓+鸿蒙两个按钮。
+-   · iOS 未发布时**不显示假入口**，改为提示「iOS 版正在准备中」（`download.iosSoon`）。
+-   · 清单拉取失败则静默隐藏整条横幅（`return null`），不阻塞注册。
+- **i18n**：新增 6 个 key × 10 语言 = 60 条（`download.title/hint/android/harmony/ios/iosSoon`）。`node scripts/i18n_key_parity.cjs` → **PASS（10 语言 × 981 静态 key，非中文无 CJK 泄漏）**。
+- **编译**：`tsc --noEmit` 全量 898 个错误**全部集中在历史损坏文件 `test/a.ts`**；本次新增/改动的 `AppDownloadBanner.tsx`、`PublicRegisterPage.tsx`、`i18n/index.ts` **零错误**。
+- **部署**：`_scratch/deploy_frontend.py`（先 `cp -a src` 备份 → 同步 187 文件 → 服务器 build → `up -d --force-recreate frontend`）。容器 `Up (healthy)`，`home:200`、`manifest:200`。
+- **上线验证**：入口 JS 由 `index-DYFNEGjW.js` 换为 `index-m2l1wJ5L.js`；下载引导被代码分割进 `PublicRegisterPage-C00wgNr5.js`（14,992 B），实测含 `/downloads/app-version.json`(1)、`harmonyUrl`(4)、`HarmonyOS`(1)、`iPhone`(1)；清单字段 `Android 1.5.474 → .apk`、`Harmony 1.2.61 → .hap`、`iosUrl` 为空；两个下载链 `HEAD 200`（88.7 MB / 9.7 MB）。
+- **效果**：测试人员点邀请链接 → 浏览器完成注册，并在同页看到当前设备对应的安装按钮，一步拿到新版本。
+- **同类经验**：`deploy_frontend.py` 是**全量同步**（187 文件）。只传部分文件曾导致生产 `ModuleNotFoundError` 整站 502，故此处未走局部上传。
+## Round 2026-12-13：全面复核 + 三端在线更新（1.5.475 / 1.2.62 / iOS 1.0 build33）
+
+- **Android 1.5.475 / 508**：线上已更新。审计与修复见 docs/full-audit-2026-12-13.md。
+- **HarmonyOS 1.2.62 / 1002062**：线上已更新（血压校准上传、电量档位/上报/bound_at、出口清洗对齐）。
+- **iOS 1.0 (33)**：CI ** BUILD SUCCEEDED **（ci-logs 取证）；TestFlight 由 ios-release（tag ios-v1.0.51/52）上传；
+  App Store 正式版仍被旧 submission 01f9691 占用，需账号持有人网页处理。
+- 文案/规则同步：垫句其它类 3.0s → **1.5s**（pplication.cc:171）；唤醒近似词统一到 WAKE_ALIASES。
+- 本轮无新增语言；Android 可见中文覆盖 1518/1623（缺 105），Harmony/iOS 硬编码中文登记为 I18N-002。

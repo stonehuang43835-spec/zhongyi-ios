@@ -697,3 +697,97 @@
 
 - 全部项状态、证据与未做项见 [FINAL_AUDIT_2026-12-06.md](FINAL_AUDIT_2026-12-06.md)。
 - 真机项（今日首检相机流程、舌象照片、各新页面）因手机未连接/锁屏仍未验证，已列入该文档第五节。
+
+## 2026-12-12 四端一致性证据（Round 493-496）
+
+| 端 | 改动 | 证据 |
+|---|---|---|
+| Android | 规则整改 + P0 修复 + 家庭角色/分析入口 + 设备解绑两段式与「解绑并清除」 | assembleDebug SUCCESS，APK 93,021,635 B，SHA256 77865DB8EC25D54542647AEE524B2EC37562E9B4278E41FB49941E0475F02020（仅本地构建，未安装未发布） |
+| HarmonyOS | 同上 + RingSdk.factoryReset / Api.prepareUnbind+confirmUnbind / ring 页清除按钮 | assembleHap SUCCESS，HAP 14,216,528 B，SHA256 70CB7158451207D52D8248B5CDAE368A52A633E43EB21567383F36D561F5A9EB（未真机） |
+| iOS | DeviceFactoryReset.swift + DevicesView 三按钮（仅解绑 / 解绑并清除） | Windows 无 Xcode，仅语法级校验（括号平衡、调用点齐全）；未编译未验证 |
+| Web | recordsApi.prepareUnbind/confirmUnbind + DevicesPanel「解绑并清除」 | tsc --noEmit：改动文件 0 error（全仓 898 error 全在历史损坏的 test/a.ts，与本次无关） |
+
+门禁：ISSUE_REGISTRY_GATE PASS (138) / CROSS_PORT_GATE PASS (22) / test_consultation_quality 21/21 / test_bp_calibration_global 24/24 / test_rules_audit_fixes 12/12 / test_family_roles_analysis 16/16。
+
+> 边界：Android/Harmony 只到「构建通过」，**未安装真机、未发布、未烧录**；后端**未部署**；玉成 onDataResponse 成功码、Veepoo/iOS 清除结果均**无法从 SDK 确认**，代码里一律按 no_response 上报，不得写成已验证。
+
+## 2026-12-12 第二轮四端与固件证据（Round 497）
+
+| 端 | 本轮改动 | 证据 |
+|---|---|---|
+| Android | UI-008 播报开关不再拦问话 / DEV-005 ECG 不看 native / DATA-006 三餐带本地日期 / UI-009 AI 卡片 slot 门禁 / UI-010 文本清洗 | assembleDebug SUCCESS，APK 93,021,587 B，SHA256 97D4B02AA6C3D95692AAF0B97CA783EFC373C9B57126C93120771FF4B8C23D1F |
+| HarmonyOS | 与上一轮相同（解绑并清除 + 角色分析入口）| assembleHap SUCCESS，HAP 14,216,528 B，SHA256 70CB7158451207D52D8248B5CDAE368A52A633E43EB21567383F36D561F5A9EB |
+| iOS | 上一轮已改（DeviceFactoryReset + DevicesView 三按钮）| 未编译（Windows 无 Xcode），仅语法级校验 |
+| Web | 上一轮已改（prepare/confirm + DevicesPanel）| tsc 改动文件 0 error |
+| ESP 固件 | OTA 默认回官方 / care_mode 上行 / 19dBm 写 NVS | idf.py build Project build complete，build/xiaozhi.bin 8,567,040 B（**未烧录**）|
+
+> 编译期发现并修正的真实缺陷（不是猜的）：
+> 1. `Protocol::SendText` 是 protected，`Application` 直接调会被编译拒绝（`application.cc:1382/1390`）→ 新增 public `Protocol::SendCareMode`；
+> 2. 初版 `GetProtocol()` 不存在、`care_mode.h` 未 include → 改用 `protocol_` 成员并补 include；
+> 3. Android `DevicesActivity` 没有 `setLoading()` 方法 → 改用 toast；
+> 4. PowerShell heredoc 会展开 ArkTS 的 `${e}` 与 `$r(...)`，导致两处字符串被截断 → 改用 Python 按行修复并给 JSON.parse 结果加显式类型。
+
+## Round 2026-12-13-03:00 全面复核 + 三端在线更新（计划任务，仅一次）
+
+> 触发：用户 2026-12-12 22:40 指定的计划任务；本轮同时执行「全面复核」与用户追加授权的「三端发布」。
+> 详细审计：docs/full-audit-2026-12-13.md。
+
+### 规则复核结论
+
+- 复核 AGENTS.md 全量 + docs/RULES_AUDIT_2026-12-12.md 的 C1–C32 / §4.1 P0-1..P0-8 / §4.5 / §4.6。
+- **前人文档 13 处失真**（代码其实已修）：播报开关越界、stopWakeByVoice、AI 栏目 10 分钟判据、AI 卡片重复触发、
+  排除表缺 local_tongue、每日汇总 UTC 日界、MCP 默认账号兜底、症状兜底不可达、care_mode 未上行、19dBm 未生效、
+  评分按条数抬分、archive 缺 tone、每日档案 location 段（属 DAILY-001 已移出）。
+- docs/parity-per-page-2026-12-12.md 的 38 条「真实缺口」至少 9 条是字面比对误报（隐私导出/删除、解绑并清除、
+  GAD-7/PHQ-9、权限页、首检页等两端都有）。
+
+### 本轮修复（9 项，代码级）
+
+| 项 | 端 | 文件 |
+|---|---|---|
+| BP-002 血压校准四端统一（服务端唯一事实来源） | Harmony/iOS/Web | services/BpCalibration.ets、services/Api.ets、pages/Index.ets、Features/Metric/BpCalibration.swift、MetricDetailView.swift、pi/modules/records.ts、pi/types/records.types.ts、DevicesPanel.tsx |
+| WEAR-006a 鸿蒙电量：档位不再当百分比 | Harmony | services/RingSdk.ets（新增 atteryInfo()）、pages/Index.ets |
+| WEAR-006b 鸿蒙上报带 battery | Harmony | services/RingSync.ets、services/Api.ets（RingBatteryUpload） |
+| WEAR-006c 鸿蒙 ound_at：绑定前数据不报 | Harmony | services/RingSync.ets |
+| ESP-028 内部占位不进 TTS | 后端 | service/xiaozhi_gateway.py、service/xiaozhi_mcp.py |
+| ESP-035 唤醒近似词补齐并单一维护 | 后端 | service/xiaozhi_gateway.py（WAKE_ALIASES） |
+| ESP-036 时间建议兜底补齐 5 条链路 | 后端 | controller/voice_controller.py、service/xiaozhi_mcp.py |
+| ESP-037 官方 OTA 先走快重试再降级 | ESP | _scratch/MetalioClaw4/main/application.cc |
+| PAGE-001 iOS 三处死页补入口 + 性别默认值对齐 | iOS | DevicesView.swift、HomeTabView.swift、ServiceHubView.swift、OnboardingView.swift |
+
+### 新增回归
+
+- zhongyi-agentic/backend/tests/test_gateway_tts_guard.py（10 项）：锁定「占位只删片段不丢正常句」与「唤醒词单一维护」。
+- 问题登记册新增 11 条：WEAR-009/010、PAGE-002..008、I18N-002、TEXT-001（共 174 条）。
+
+### 门禁
+
+`	ext
+ISSUE_REGISTRY_GATE PASS (138 checks)
+CROSS_PORT_GATE PASS (22 checks)
+i18n_coverage: 1623 条 / 覆盖 1518 / 缺 105 / layout 硬编码 0
+test_gateway_tts_guard 10 OK；test_rules_audit_fixes 17 OK；test_esp_app_parity 51 passed；test_analysis_scope 29 passed
+VOICE_GATE PASS (1.5.475, emulator-5554)；VOICE_ROUTING PASS 11/11
+`
+
+### 发布（用户追加授权，覆盖 USB 调试期禁发）
+
+| 端 | 版本 | 结果 |
+|---|---|---|
+| Android | **1.5.475 / 508** | ✅ 线上（sha256=F2F4A927…4B6F，/downloads/lingdong-kangyang-1.5.475.apk） |
+| HarmonyOS | **1.2.62 / 1002062** | ✅ 线上（harmonySha256=D2EB69E7…6BA8） |
+| iOS | **1.0 (33)** | ⏳ CI ** BUILD SUCCEEDED **（run 取自 ci-logs）；TestFlight 上传由 ios-release 工作流（tag ios-v1.0.51/52）执行；App Store 正式版仍被旧 submission 01f9691 阻塞 |
+
+### 未完成 / 风险
+
+- ESP 固件**未烧录**（OTA 与垫句修复仅代码级），需下次烧录后抓 COM4 日志验收。
+- iOS 仅 CI 编译证据，未真机验证；TestFlight 安装需真机。
+- 本机无 Docker / 缺后端重依赖，110 个后端单测无法导入，未纳入结论。
+
+### 部署补正（08:0x）
+
+用户追问后核查发现：首次报告把「代码写入本地」当成「已上线」。实际 production 仍是旧代码。
+已补做：backend 重建（3 文件 sha256 校验一致）+ **xiaozhi-mcp 独立容器重建**（ESP 链路唯一出口，不在 compose）
++ MCP 健康检查改为「接入点 ready 才算健康」（此前探 localhost:8000 恒 unhealthy）。
+复核：backend/MCP 均 healthy，两个接入点 ready，线上冒烟 plans/kb_health/manifest 全 200。
+详见 docs/full-audit-2026-12-13.md §9。

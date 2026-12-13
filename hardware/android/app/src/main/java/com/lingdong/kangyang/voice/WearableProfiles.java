@@ -455,4 +455,33 @@ public final class WearableProfiles {
         return context.getApplicationContext()
                 .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
+
+    /**
+     * 当前设备的显示名（2026-12-13，REC-029）。
+     *
+     * <p>读取顺序：按 MAC 分槽的身份表 → 全局单值兜底。
+     * 这样多设备切换时不会把上一台的名字显示到当前设备上。</p>
+     */
+    public static String currentDisplayName(android.content.Context context) {
+        try {
+            WearableProfile profile = current(context);
+            String mac = "";
+            try {
+                mac = new RingDeviceStore(context).mac();
+            } catch (Throwable ignored) {
+            }
+            if (mac != null && !mac.isEmpty()) {
+                String fromIdentity = DeviceIdentity.name(context, mac);
+                if (fromIdentity != null && !fromIdentity.isEmpty()) {
+                    return fromIdentity;
+                }
+            }
+            String name = new RingDeviceStore(context).displayName();
+            if (name != null && !name.isEmpty()) return name;
+            return profile == null ? "智能穿戴设备" : profile.displayName;
+        } catch (Throwable e) {
+            return "智能穿戴设备";
+        }
+    }
+
 }

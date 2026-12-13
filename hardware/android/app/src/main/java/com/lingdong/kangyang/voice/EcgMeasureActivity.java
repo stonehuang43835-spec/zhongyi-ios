@@ -241,7 +241,7 @@ public class EcgMeasureActivity extends BaseActivity {
     private String currentDeviceLabel() {
         String name = "";
         try {
-            name = new RingDeviceStore(this).displayName();
+            name = WearableProfiles.currentDisplayName(this);
         } catch (Throwable ignored) {
         }
         if (name == null || name.trim().isEmpty()) {

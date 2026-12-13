@@ -1307,6 +1307,24 @@ public class YuchengRingActivity extends BaseActivity {
      * 用指定密码校验。失败时按序列回退：0000 → 本地缓存 → 邀请用户输入。
      */
     private void confirmVeepooPasswordWith(final String pwdToTry) {
+        // 2026-12-13（REC-029）：先确认这台设备**确实是 Veepoo**，再走密码流程。
+        // 玉成 YC / CoolWear K6 没有 Veepoo 密码接口，对它们调 confirmDevicePwd
+        // 只会得到莫名其妙的失败，并把两家的状态搅在一起（用户反馈"扯上关系"）。
+        boolean needsPwd = true;
+        try {
+            String knownPlatform = DeviceIdentity.platform(this, connectingMac);
+            if (!knownPlatform.isEmpty()) {
+                needsPwd = DeviceIdentity.requiresPassword(this, connectingMac);
+            }
+        } catch (Throwable ignored) {
+        }
+        if (!needsPwd) {
+            Log.i("YuchengRing", "skip veepoo pwd flow, platform="
+                    + DeviceIdentity.platform(this, connectingMac));
+            // 非 Veepoo 设备：不校验 Veepoo 密码，直接视为已连接
+            onVeepooPwdVerifiedWithoutPwd();
+            return;
+        }
         if (veepoo == null) return;
         final IPwdDataListener pwdListener = new IPwdDataListener() {
             @Override public void onPwdDataChange(PwdData pwdData) {
@@ -1508,6 +1526,27 @@ public class YuchengRingActivity extends BaseActivity {
                     doConnectVeepoo(mac);
                 })
                 .show();
+    }
+
+
+    /**
+     * 无密码机型（玉成 YC / CoolWear K6）连上后的统一收尾（REC-029）。
+     *
+     * <p>不调用 Veepoo 的 confirmDevicePwd，避免拿别家设备的密码语义去套。
+     * 仍然走"已连接 → 读数据 → 按能力引导设密"的统一流程。</p>
+     */
+    private void onVeepooPwdVerifiedWithoutPwd() {
+        final String mac = connectingMac;
+        RingConnectionState.setConnected(this, mac, RingConnectionState.deviceName());
+        bindJustCompleted = true;
+        runOnUiThread(() -> {
+            status.setText(getString(R.string.yc_connected));
+            Toast.makeText(this, "设备已连接", Toast.LENGTH_SHORT).show();
+            promptDevicePasswordOnce(mac, null);
+        });
+        if (veepoo != null) {
+            scanHandler.postDelayed(this::readAndSync, 500);
+        }
     }
 
     /** 首次绑定后强制设置设备新密码（2026-12-11 P0 安全）。 */
