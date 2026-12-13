@@ -246,7 +246,13 @@ struct WearableNativeView: View {
             // 是 0000 → 直接通过，随后引导设置新密码；
             // 不是 0000 → 邀请用户输入绑定密码（旧实现完全没校验，密码不对时读数静默失败）。
             let savedPwd = DevicePasswordStore.shared.password(for: device.id)
-            let pwdOk = await service.verifyPassword(savedPwd)
+            // 2026-12-13（REC-029）：没有密码能力的型号（K6/YC）不做密码校验，
+            // 否则会被误判成"密码错误"而永远连不上。
+            var pwdOk = true
+            if DeviceIdentity.shared.requiresPassword(mac: device.id)
+                || DeviceIdentity.shared.platform(mac: device.id).isEmpty {
+                pwdOk = await service.verifyPassword(savedPwd)
+            }
             if !pwdOk {
                 connected = nil
                 try? await service.disconnect()
@@ -258,6 +264,11 @@ struct WearableNativeView: View {
             }
             connected = device
             WearableAutoSync.shared.noteConnected(device)
+            // 2026-12-13（REC-029）：按 MAC 记录真实平台身份，避免多厂商互相覆盖。
+            DeviceIdentity.shared.save(mac: device.id,
+                                       platform: identityPlatform(for: device),
+                                       profileId: device.profileId,
+                                       name: device.name)
             status = "已连接 \(device.name)"
             // 2026-12-11 P0: first binding must set a 4-digit password,
             // otherwise factory 0000 lets any App connect this device.
@@ -302,6 +313,19 @@ struct WearableNativeView: View {
         } else {
             status = "密码已保存，请重新点连接"
         }
+    }
+
+
+    /// 推断设备的平台标识（REC-029）。
+    private func identityPlatform(for device: WearableDevice) -> String {
+        let lower = device.name.lowercased()
+        if device.profileId.hasPrefix("cool") || lower.contains("k6") || lower.contains("qw") {
+            return "coolwear"
+        }
+        if device.profileId.hasPrefix("yucheng") || lower.contains("yc") {
+            return "yucheng"
+        }
+        return "veepoo"
     }
 
     @MainActor

@@ -273,6 +273,45 @@ export class RingSdk {
   }
 
   /** 当前连接设备的广播名（用于 UI 显示 C16/IZ18 等具体名称）。 */
+
+  /**
+   * 当前连接设备的平台标识（2026-12-13，REC-029）。
+   *
+   * <p>用于按 MAC 记录身份，避免多厂商互相覆盖。
+   * 目前鸿蒙只接了 Veepoo SDK，CoolWear/玉成未接入，故默认 veepoo。</p>
+   */
+  static currentPlatform(): string {
+    try {
+      const dev = VPBleSDK.getInstance().getConnectedDevice();
+      if (dev === null) return '';
+      // 名称里带 K6 / QW / CoolWear 的按 coolwear 记（即使未来接入也无需改这里）
+      const label: string = dev.deviceName ?? '';
+      if (label.indexOf('K6') >= 0 || label.indexOf('QW') >= 0
+        || label.indexOf('CoolWear') >= 0) {
+        return 'coolwear';
+      }
+      return 'veepoo';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  /** 当前连接设备的画像 id（供身份表使用）。 */
+  static currentProfileId(): string {
+    const platform: string = RingSdk.currentPlatform();
+    if (platform === 'coolwear') return 'coolwear_k6';
+    try {
+      const dev = VPBleSDK.getInstance().getConnectedDevice();
+      const label: string = dev === null ? '' : (dev.deviceName ?? '');
+      if (label.toLowerCase().indexOf('c16') >= 0 || label.indexOf('手环') >= 0) {
+        return 'veepoo_c16';
+      }
+    } catch (e) {
+      // ignore
+    }
+    return 'veepoo_iz18';
+  }
+
   static currentName(): string {
     try {
       const device = VPBleSDK.getInstance().getConnectedDevice();

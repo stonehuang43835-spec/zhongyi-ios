@@ -38,7 +38,46 @@ public final class WearableDeviceList {
             JSONObject devices = devices(context);
             JSONObject snapshot = store.snapshotAll();
             snapshot.put("mac", mac);
-            if (store.profileId() != null) snapshot.put("profile_id", store.profileId());
+            // 2026-12-13（REC-028，真机实测严重缺陷）：**防止身份张冠李戴**。
+            //
+            // 旧实现把 store 的 profile_id / display_name 原样复制到当前 mac 名下。
+            // 当 RingDeviceStore 残留的是上一台设备（如 QW800 / coolwear_k6）的身份时，
+            // 新连接的 IZ18 就会在列表里显示成「CoolWear K6 手环」并套用 K6 画像，
+            // 导致后续按错误驱动读数、设密失败。
+            //
+            // 规则：快照里的身份字段只有在「store 自己记录的 mac 与目标 mac 一致」时才可信；
+            // 不一致就丢弃，由调用方（连接/绑定流程）显式写入正确身份。
+            String storeMac = store.mac();
+            boolean sameDevice = storeMac != null && !storeMac.isEmpty()
+                    && storeMac.trim().equalsIgnoreCase(mac.trim());
+            String profileId = store.profileId();
+            String displayName = snapshot.optString("display_name", "");
+            if (!sameDevice) {
+                snapshot.remove("profile_id");
+                snapshot.remove("display_name");
+                snapshot.remove("device_id");
+                snapshot.remove("ingest_token");
+                Log.i(TAG, "capture: dropped stale identity from " + storeMac + " for " + mac);
+            } else {
+                if (profileId != null) snapshot.put("profile_id", profileId);
+                if (displayName != null && !displayName.isEmpty()) {
+                    snapshot.put("display_name", displayName);
+                }
+            }
+            // 已有记录里更可靠的身份要保留（避免被空值覆盖）
+            JSONObject existingRecord = devices.optJSONObject(mac);
+            if (existingRecord != null) {
+                String keepName = existingRecord.optString("display_name", "");
+                String keepProfile = existingRecord.optString("profile_id", "");
+                if (keepName != null && !keepName.isEmpty()
+                        && snapshot.optString("display_name", "").isEmpty()) {
+                    snapshot.put("display_name", keepName);
+                }
+                if (keepProfile != null && !keepProfile.isEmpty()
+                        && snapshot.optString("profile_id", "").isEmpty()) {
+                    snapshot.put("profile_id", keepProfile);
+                }
+            }
             devices.put(mac, snapshot);
             prefs(context).edit()
                     .putString(KEY_DEVICES, devices.toString())

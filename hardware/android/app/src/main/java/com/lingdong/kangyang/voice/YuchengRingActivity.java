@@ -203,6 +203,8 @@ public class YuchengRingActivity extends BaseActivity {
     private boolean devicePwdPrompted;
     /** 2026-12-13（REC-022）：本次是否刚完成绑定（强制走设置新密码）。 */
     private boolean bindJustCompleted = false;
+    /** 2026-12-13（REC-026）：设置密码页已启动，避免重复拉起。 */
+    private boolean launchingPwdSetup = false;
     private boolean connectingYc;
     private boolean autoScanPending;
     private boolean autoConnectPrompted;
@@ -1183,6 +1185,10 @@ public class YuchengRingActivity extends BaseActivity {
                     WearableDeviceList.remove(YuchengRingActivity.this, mac);
                 } catch (Throwable ignored) {
                 }
+                try {
+                    DeviceIdentity.clear(YuchengRingActivity.this, mac);
+                } catch (Throwable ignored) {
+                }
                 renderSavedDevices();
                 if (status != null) status.setText(R.string.yc_disconnected);
                 String msg = "cleared".equals(clearResult)
@@ -1356,6 +1362,9 @@ public class YuchengRingActivity extends BaseActivity {
                     // 让后续读数用对驱动，避免残留 coolwear_k6 导致「K6 未连接」。
                     RingDeviceStore current = new RingDeviceStore(YuchengRingActivity.this);
                     current.saveProfileId(veepooProfileId(connectingMac));
+                    // 2026-12-13（REC-029）：身份按 MAC 分槽记录，避免跨厂商混淆。
+                    DeviceIdentity.save(YuchengRingActivity.this, connectingMac, "veepoo",
+                            veepooProfileId(connectingMac), connectedName);
                     if (connectedName != null && !connectedName.trim().isEmpty()) {
                         current.saveDisplayName(connectedName);
                     }
@@ -1371,16 +1380,20 @@ public class YuchengRingActivity extends BaseActivity {
                     ? "Veepoo" : scannedName);
         }
                 autoScanPending = false;
-                // 用 0000 通过 = 设备处于出厂状态（新设备/刚恢复出厂）→ 强制设密
-                bindJustCompleted = FACTORY_PWD_STR.equals(pwdToTry);
+                // 2026-12-13（REC-027，用户强调两次）：**只要成功连上就必须走设置新密码**。
+                // 之前只在"用 0000 校验通过"时置 true，导致用绑定密码连上时
+                // promptDevicePasswordOnce() 被 isConfigured() 短路 → 不弹框（用户实测）。
+                bindJustCompleted = true;
+                final String verifiedMac = connectingMac;
+                final boolean usedFactoryPwd = FACTORY_PWD_STR.equals(pwdToTry);
                 runOnUiThread(() -> {
                     status.setText(getString(R.string.yc_connected) + "（Veepoo）");
-                    Toast.makeText(YuchengRingActivity.this, "智能穿戴设备已连接", Toast.LENGTH_SHORT).show();
-                    // 2026-12-11 P0 安全：首次绑定必须设置 4 位新密码，
-                    // 否则出厂密码 0000 是公开值，别的 App 也能连上这台设备。
-                    // 2026-12-13（REC-018）：只有用出厂密码 0000 连上才主动弹；
-                    // 用户手动输入过密码的，说明该设备已有自定义密码，仍需强制改密（账号内首次）。
-                    promptDevicePasswordOnce();
+                    Toast.makeText(YuchengRingActivity.this,
+                            usedFactoryPwd ? "出厂密码已确认，设备已连接" : "密码验证通过，设备已连接",
+                            Toast.LENGTH_SHORT).show();
+                    // 无论用哪种密码连上，都要设置专属密码：
+                    // 出厂 0000 是公开值，其他 App 也能连；用户自有密码则按要求换成新密码。
+                    promptDevicePasswordOnce(verifiedMac, null);
                 });
                 // 厂商要求：密码校验/初始化完成后才读数据，且串行读取。
                 // 设备日期错一天会把今天午睡记成昨天，手动连接也先校时。
@@ -1531,8 +1544,11 @@ public class YuchengRingActivity extends BaseActivity {
         final String deviceName = name;
         status.postDelayed(() -> {
             try {
-                bindJustCompleted = false;
-                devicePwdPrompted = false;
+                // 2026-12-13（REC-026）：**不要在弹窗前复位标记**。
+                // 之前在这里写 devicePwdPrompted=false，导致从设置页返回后又会再弹一次
+                // （用户实测：设好一次后又跳出输入新密码，两次才成功）。
+                // 标记改由 onResume 里根据"是否已配置"决定是否复位。
+                launchingPwdSetup = true;
                 startActivity(DevicePwdSetupActivity.intent(
                         YuchengRingActivity.this, targetMac, deviceId, deviceName, true));
             } catch (Throwable ignored) {
@@ -2439,6 +2455,12 @@ public class YuchengRingActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // 2026-12-13（REC-026）：从设置密码页返回后复位引导标记。
+        if (launchingPwdSetup) {
+            launchingPwdSetup = false;
+            devicePwdPrompted = false;
+            bindJustCompleted = false;
+        }
         // 2026-12-12：设备页可见只做"短时让路"（进入页面后 90 秒内不抢 BLE），
         // 不再整体停摆自动同步。旧实现长时间停留本页会导致首页/后台数据停止更新，
         // 用户看到的就是"同步不及时"。
@@ -2624,6 +2646,8 @@ public class YuchengRingActivity extends BaseActivity {
                 try {
                     RingDeviceStore k6Store = new RingDeviceStore(YuchengRingActivity.this);
                     k6Store.saveProfileId("coolwear_k6");
+                    DeviceIdentity.save(YuchengRingActivity.this, mac, "coolwear",
+                            "coolwear_k6", name);
                     if (name != null && !name.trim().isEmpty()) {
                         k6Store.saveDisplayName(name);
                     }

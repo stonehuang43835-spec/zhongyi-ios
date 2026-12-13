@@ -15,6 +15,7 @@ import { BackBridge } from '../services/BackBridge';
 import { localizeError } from '../services/L10nErrors';
 import { RingSdk, RingFreeMetrics, RingSyncSnapshot, RingBattery } from '../services/RingSdk';
 import { RingSync, RingSyncResult } from '../services/RingSync';
+import { DeviceIdentity } from '../services/DeviceIdentity';
 import { Tts } from '../services/Tts';
 import { CloudVoice } from '../services/CloudVoice';
 import { ElderLocationTracker } from '../services/ElderLocationTracker';
@@ -16507,10 +16508,14 @@ onboardingView(): void {
     const targetMac: string = device.deviceId;
     // 2026-12-13（REC-018 修正）：K6 / 玉成 YC 等**没有密码机制**的型号，
     // verifyDevicePassword 必然失败，不能据此判定"密码错误"，否则用户永远连不上。
-    const deviceLabel: string = device.deviceName ?? '';
-    const noPwdDevice: boolean = deviceLabel.indexOf('K6') >= 0
-      || deviceLabel.indexOf('QW') >= 0
-      || deviceLabel.indexOf('CoolWear') >= 0;
+    // 2026-12-13（REC-029）：不再靠设备名猜厂商（脆弱且会混淆），
+    // 改查按 MAC 分槽的身份表；未知平台按"需要密码"处理（Veepoo 路径）。
+    let noPwdDevice: boolean = false;
+    try {
+      noPwdDevice = !(await DeviceIdentity.requiresPassword(this.context(), targetMac));
+    } catch (e) {
+      noPwdDevice = false;
+    }
     if (!noPwdDevice) {
       let savedPwd: string = '0000';
       try {
@@ -16533,6 +16538,14 @@ onboardingView(): void {
     this.ringConnected = RingSdk.isConnected();
     this.ringCurrentMac = RingSdk.currentMac();
     this.ringCurrentName = RingSdk.currentName();
+    // 2026-12-13（REC-029）：按 MAC 记录真实平台身份，避免多厂商互相覆盖。
+    try {
+      const platformTag: string = RingSdk.currentPlatform();
+      await DeviceIdentity.save(this.context(), this.ringCurrentMac,
+        platformTag, RingSdk.currentProfileId(), this.ringCurrentName);
+    } catch (e) {
+      console.warn(`[Index] save device identity failed err=${e}`);
+    }
     AppStorage.setOrCreate('ring_last_mac', this.ringCurrentMac);
     this.ringStatus = this.ringBattery >= 0
       ? getContext(this).resourceManager.getStringSync($r('app.string.ring_connected').id) + ' · ' + this.ringBattery + '%'
@@ -16680,6 +16693,12 @@ onboardingView(): void {
     } catch (e) {
       promptAction.showToast({ message: '解绑失败：' + String(e) });
       return;
+    }
+    try {
+      // 2026-12-13（REC-029）：解绑后清掉该设备的身份记录
+      await DeviceIdentity.clear(this.context(), this.ringCurrentMac);
+    } catch (e) {
+      // 身份清理失败不影响解绑
     }
     try {
       // 2026-12-13（REC-016）：把清除结果传下去，只有 cleared 才清本地密码缓存
