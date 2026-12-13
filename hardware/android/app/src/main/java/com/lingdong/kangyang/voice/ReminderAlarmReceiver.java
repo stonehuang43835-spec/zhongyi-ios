@@ -94,6 +94,11 @@ public class ReminderAlarmReceiver extends BroadcastReceiver {
         if ("sleep".equals(intent.getStringExtra("kind"))) {
             SleepGuard.onSleepReminderFired(context);
         }
+        // 用户自定义提醒：到点后按 repeat 规则排下一次（一次提醒自动停用）。
+        if (intent.getBooleanExtra("custom", false)
+                || "custom".equals(intent.getStringExtra("kind"))) {
+            CustomReminderScheduler.onFired(context, id);
+        }
     }
 
     private void postReminder(Context context, Intent intent, String id, int notificationId) {

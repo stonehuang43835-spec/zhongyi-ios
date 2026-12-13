@@ -47,6 +47,9 @@ public class CareFragment extends Fragment {
     private int uploadFailed;
     private final android.os.Handler progressHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private android.content.BroadcastReceiver ringSyncReceiver;
+    /** 统一刷新总线接收器（2026-12-12，与首页同一机制）。 */
+    private android.content.BroadcastReceiver refreshBusReceiver;
+    private long lastBusRefreshAt;
     /** 「正在分析」类提示统一组件（爱马仕橙 + 动态百分比）。 */
     private AnalysisProgress overviewProgress;
     private AnalysisProgress aiOverviewProgress;
@@ -77,6 +80,18 @@ public class CareFragment extends Fragment {
         androidx.core.content.ContextCompat.registerReceiver(requireContext(), ringSyncReceiver,
                 new android.content.IntentFilter(RingAutoSync.ACTION_RING_SYNCED),
                 androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
+        // 2026-12-12：档案页同样接入统一刷新总线（手动同步/后台同步都走同一入口）。
+        refreshBusReceiver = new android.content.BroadcastReceiver() {
+            @Override public void onReceive(android.content.Context context, android.content.Intent intent) {
+                if (WearableRefreshBus.shouldSkip(lastBusRefreshAt)) return;
+                lastBusRefreshAt = System.currentTimeMillis();
+                if (getView() != null && !careMemberId.isEmpty()) loadHealthOverview(getView());
+                loadCareWearable();
+            }
+        };
+        androidx.core.content.ContextCompat.registerReceiver(requireContext(), refreshBusReceiver,
+                new android.content.IntentFilter(WearableRefreshBus.ACTION_WEARABLE_DATA),
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     @Override
@@ -87,6 +102,13 @@ public class CareFragment extends Fragment {
             } catch (Throwable ignored) {
             }
             ringSyncReceiver = null;
+        }
+        if (refreshBusReceiver != null) {
+            try {
+                requireContext().unregisterReceiver(refreshBusReceiver);
+            } catch (Throwable ignored) {
+            }
+            refreshBusReceiver = null;
         }
         super.onStop();
     }
@@ -359,11 +381,15 @@ public class CareFragment extends Fragment {
                         .append(DisplayText.report(item.optString("detail", ""), 80));
             }
         }
-        if (dimensions != null) dimensions.setText(dims.toString());
-        if (strengths != null) strengths.setText(getString(R.string.care_overview_strengths) + "\n" + joinArray(data.optJSONArray("strengths"), "\n"));
-        if (weaknesses != null) weaknesses.setText(getString(R.string.care_overview_weaknesses) + "\n" + joinArray(data.optJSONArray("weaknesses"), "\n"));
-        if (recommendations != null) recommendations.setText(getString(R.string.care_overview_advice) + "\n" + joinArray(data.optJSONArray("recommendations"), "\n"));
-        if (disclaimer != null) disclaimer.setText(DisplayText.clean(data.optString("disclaimer", "")));
+        if (dimensions != null) dimensions.setText(DisplayText.paragraphs(dims.toString()));
+        if (strengths != null) strengths.setText(DisplayText.paragraphs(
+                getString(R.string.care_overview_strengths) + "\n" + joinArray(data.optJSONArray("strengths"), "\n")));
+        if (weaknesses != null) weaknesses.setText(DisplayText.paragraphs(
+                getString(R.string.care_overview_weaknesses) + "\n" + joinArray(data.optJSONArray("weaknesses"), "\n")));
+        if (recommendations != null) recommendations.setText(DisplayText.paragraphs(
+                getString(R.string.care_overview_advice) + "\n" + joinArray(data.optJSONArray("recommendations"), "\n")));
+        if (disclaimer != null) disclaimer.setText(DisplayText.paragraphs(
+                DisplayText.clean(data.optString("disclaimer", ""))));
     }
 
     private void loadHealthOverview(View root) {

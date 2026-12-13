@@ -82,7 +82,8 @@ public final class NativeUi {
     }
 
     public static TextView text(Context context, String value, float sizeSp, int color, boolean bold) {
-        value = DisplayText.clean(UiTranslator.tr(context, value));
+        // 2026-12-11：长文本统一按「空一行」分段，避免康养建议/解读挤成一坨。
+        value = DisplayText.paragraphs(DisplayText.clean(UiTranslator.tr(context, value)));
         TextView view = new TextView(context);
         view.setText(value);
         view.setTextSize(sizeSp);

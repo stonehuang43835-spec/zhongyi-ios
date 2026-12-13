@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">បានភ្ជាប់</string>
+    <string name="home_chip_disconnected">មិនបានភ្ជាប់</string>
+    <string name="home_chip_unbound">មិនទាន់ភ្ជាប់ឧបករណ៍</string>
+    <string name="home_chip_sync">ធ្វើសមកាលកម្ម %1$s</string>
+    <string name="home_chip_never">មិនទាន់សមកាល</string>
+    <string name="home_chip_optical">ការប៉ាន់ស្មានអុបទិក</string>
+    <string name="home_anomaly_line">%1$s %2$s · ត្រូវពិនិត្យ</string>
+    <string name="home_anomaly_more">ផ្សេងទៀត %1$d</string>
+    <string name="home_baseline_title">%1$s · មូលដ្ឋាន 14 ថ្ងៃ</string>
+    <string name="home_baseline_expand">បង្ហាញ</string>
+    <string name="home_baseline_collapse">លាក់</string>
+    <string name="home_baseline_loading">កំពុងផ្ទុកនិន្នាការ…</string>
+    <string name="home_baseline_empty">ទិន្នន័យ 14 ថ្ងៃចុងក្រោយមិនគ្រប់គ្រាន់</string>
+    <string name="home_baseline_stat_baseline">មូលដ្ឋាន %1$s</string>
+    <string name="home_baseline_stat_latest">ចុងក្រោយ %1$s</string>
+    <string name="home_baseline_stat_threshold">ខ្សែព្រមាន %1$s</string>
+    <string name="home_baseline_caveat">គ្រាន់តែជានិន្នាការផ្ទាល់ខ្លួន មិនជំនួសការវាស់វែងគ្លីនិក</string>
+    <string name="home_chip_stale">ចាស់ %1$s</string>
+    <string name="wearable_low_battery_10">ថ្មនៅសល់តែ %1$d%% សូមសាកថ្មជាបន្ទាន់</string>
+    <string name="wearable_battery_stale">ទិន្នន័យថ្មចាស់ ប្រហែលមិនមែនតម្លៃបច្ចុប្បន្ន</string>
+    <string name="wearable_stale_never">មិនទាន់មានទិន្នន័យឧបករណ៍ សូមប្រាកដថាបើកឧបករណ៍ និងនៅជិតទូរស័ព្ទ</string>
+    <string name="wearable_stale_minutes">គ្មានទិន្នន័យថ្មី %1$d នាទី ប្រហែលដាច់ ឬអស់ថ្ម</string>
+    <string name="wearable_stale_hours">គ្មានទិន្នន័យថ្មី %1$d ម៉ោង សូមពិនិត្យថ្ម ឬការពាក់</string>
+    <string name="wearable_stale_action">ធ្វើសមកាលកម្មឥឡូវ</string>
+    <string name="wearable_battery_label">ថ្ម</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · កំពុងសាក</string>
+    <string name="wearable_battery_aging_suffix"> · ចាស់ជាង</string>
+    <string name="wearable_battery_stale_fmt">ថ្ម %2$d%% (អាននៅ %3$s មិនមែនតម្លៃបច្ចុប្បន្ន)</string>
+    <string name="wearable_battery_suspect_fmt">ថ្ម %2$d%% · ការអានមិនគួរឱ្យទុកចិត្ត</string>
+    <string name="wearable_battery_unknown">មិនដឹងថ្ម</string>
+    <string name="wearable_battery_verify">សូមសាកឧបករណ៍ ហើយពិនិត្យម្តងទៀត។ ថ្មខ្ពស់ដែលមិនផ្លាស់ប្តូរ ជាធម្មតាមានន័យថាឧបករណ៍ដាច់ ឬអស់ថ្ម។</string>
+    <string name="wearable_sync_running">កំពុងធ្វើសមកាលកម្ម សូមរង់ចាំ…</string>
+    <string name="wearable_device_asleep_body">ឧបករណ៍មិនឆ្លើយតបយូរមកហើយ ជាធម្មតាវាកំពុងសម្រាក។ សូមដាក់លើឆ្នាំងសាក 10–15 វិនាទី រួចដកចេញ ដើម្បីឲ្យការធ្វើសមកាលកម្មត្រឡប់មកវិញ។</string>
+</resources>

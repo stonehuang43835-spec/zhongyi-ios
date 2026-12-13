@@ -767,8 +767,7 @@ public class RecordsCenterActivity extends BaseActivity {
 
         contentHost.addView(buildMemberSummaryCard(), cardLp());
         contentHost.addView(buildCompletenessCard(), cardLp());
-        contentHost.addView(buildCheckupsCard(), cardLp());
-        contentHost.addView(buildReportsCard(), cardLp());
+        contentHost.addView(buildAllCheckupsCard(), cardLp());
         contentHost.addView(buildDocumentsCard(), cardLp());
 
         MaterialButton uploadArchive = NativeUi.primaryButton(this, getString(R.string.records_upload_archive));
@@ -820,7 +819,9 @@ public class RecordsCenterActivity extends BaseActivity {
                 StringBuilder text = new StringBuilder();
                 text.append("邀请你加入灵动康养云家庭「").append(selectedFamily.name).append("」\n");
                 text.append("邀请码：").append(code).append("\n");
-                text.append("扫码或打开链接，下载最新版 App 并注册即可自动加入：\n").append(link).append("\n");
+                text.append("打开链接会自动匹配你手机该装的版本（鸿蒙 5.0 及以上装鸿蒙版，鸿蒙 4.x 和安卓装安卓版）：\n")
+                        .append(link).append("\n");
+                text.append("\n【重要】在微信里点开会拦下载，请点右上角「···」→「在浏览器打开」再下载。\n");
                 text.append("\n（家庭健康档案摘要分享，不构成医疗诊断）");
                 Bitmap card = QrShareCard.create(RecordsCenterActivity.this,
                         "邀请加入家庭", selectedFamily.name, code, link);
@@ -1146,6 +1147,38 @@ public class RecordsCenterActivity extends BaseActivity {
         }
     }
 
+
+    /**
+     * 2026-12-11：体检记录/检查报告不再分卡片，全部混合按日期倒序（最新在上）。
+     * 任何类型（体检/化验/影像/超声）都在同一张卡里排。
+     */
+    private MaterialCardView buildAllCheckupsCard() {
+        List<JSONObject> all = new ArrayList<>();
+        for (int i = 0; i < checkupsData.length(); i++) {
+            JSONObject item = checkupsData.optJSONObject(i);
+            if (item == null) continue;
+            all.add(item);
+        }
+        all.sort((a, b) -> {
+            String da = checkupSortDate(a);
+            String db = checkupSortDate(b);
+            boolean ea = da.isEmpty();
+            boolean eb = db.isEmpty();
+            if (ea != eb) return ea ? 1 : -1;
+            int byDate = db.compareTo(da);
+            if (byDate != 0) return byDate;
+            return checkupSortTime(b).compareTo(checkupSortTime(a));
+        });
+        return buildCheckupCategoryCard("检查记录", all,
+                "还没有体检或检查报告；上传时选择「体检报告」或「检查报告」会自动归档到这里。");
+    }
+
+    /** 同一天内按导入时间倒序。 */
+    private String checkupSortTime(JSONObject checkup) {
+        String created = str(checkup, "created_at");
+        return created == null ? "" : created;
+    }
+
     private MaterialCardView buildCheckupsCard() {
         return buildCheckupCategoryCard("体检记录", filterCheckups("exam"),
                 "还没有体检报告；上传时选择「体检报告」会自动归档到这里。");
@@ -1275,12 +1308,17 @@ public class RecordsCenterActivity extends BaseActivity {
             if (listRisk.isEmpty()) listRisk = str(checkup, "risk_level");
             String listRiskLabel = analysis != null ? analysis.optString("risk_label", "") : "";
             if (listRiskLabel.isEmpty()) listRiskLabel = str(checkup, "risk_label");
-            if (noItems && (listRisk.isEmpty() || "unknown".equals(listRisk)
-                    || listRiskLabel.isEmpty() || "待解读".equals(listRiskLabel))) {
-                header.addView(chip("未识别指标", R.color.care_sub, R.color.care_border));
-            } else if (!listRisk.isEmpty() || !listRiskLabel.isEmpty()) {
-                header.addView(riskChip(listRisk.isEmpty() ? "unknown" : listRisk,
-                        listRiskLabel.isEmpty() ? "待复核" : listRiskLabel));
+            boolean imagingOnly = hasImagingItems(checkupItems);
+            boolean unknownRisk = listRisk.isEmpty() || "unknown".equals(listRisk)
+                    || listRiskLabel.isEmpty() || "待解读".equals(listRiskLabel)
+                    || "待复核".equals(listRiskLabel);
+            if (imagingOnly && !noItems) {
+                // 影像/超声：已有「检查项目/影像诊断/影像所见」，不是"未识别"
+                header.addView(chip("影像描述", R.color.care_green, R.color.care_mint));
+            } else if (noItems && unknownRisk) {
+                header.addView(chip("无量化指标", R.color.care_sub, R.color.care_border));
+            } else if (!unknownRisk) {
+                header.addView(riskChip(listRisk, listRiskLabel));
             }
             item.addView(header);
 
@@ -1293,7 +1331,8 @@ public class RecordsCenterActivity extends BaseActivity {
 
             if (noItems) {
                 TextView tip = NativeUi.body(this,
-                        "这份报告没有提取到可解读的数值指标。可查看报告原文，或重新解析；超声/影像类报告通常以描述为主，需要结合医生结论阅读。");
+                        "这份报告没有可量化的数值指标（影像/超声类通常以描述为主）。"
+                                + "可查看完整报告原文，或点「重新解析」再试一次。");
                 tip.setTextColor(color(R.color.care_ink));
                 tip.setPadding(0, dp(6), 0, 0);
                 item.addView(tip);
@@ -1349,6 +1388,11 @@ public class RecordsCenterActivity extends BaseActivity {
                 item.addView(abnormalView);
             }
 
+            // 2026-12-11：指标明细必须直接展示（按检查分类分组），不能只给摘要。
+            if (!noItems) {
+                item.addView(buildCheckupItemsView(checkupItems));
+            }
+
             String reportText = "";
             JSONObject raw = checkup.optJSONObject("raw");
             if (raw != null) reportText = raw.optString("report_text", "");
@@ -1368,6 +1412,105 @@ public class RecordsCenterActivity extends BaseActivity {
         }
         card.addView(body);
         return card;
+    }
+
+
+    /**
+     * 检查指标明细：按分类（血常规/肝功能/血脂…）分组，每条显示
+     * 「指标名 值 单位（参考范围）」并给异常值着色。
+     */
+    private View buildCheckupItemsView(JSONArray items) {
+        LinearLayout box = NativeUi.column(this);
+        box.setPadding(0, dp(6), 0, 0);
+        // 按分类聚合，保持服务端返回顺序
+        java.util.LinkedHashMap<String, java.util.List<JSONObject>> groups =
+                new java.util.LinkedHashMap<>();
+        for (int i = 0; i < items.length(); i++) {
+            JSONObject item = items.optJSONObject(i);
+            if (item == null) continue;
+            String category = str(item, "category");
+            if (category.isEmpty()) category = "其他";
+            groups.computeIfAbsent(category, k -> new java.util.ArrayList<>()).add(item);
+        }
+        for (java.util.Map.Entry<String, java.util.List<JSONObject>> entry : groups.entrySet()) {
+            TextView head = NativeUi.text(this, entry.getKey(), 11,
+                    color(R.color.care_purple_deep), true);
+            head.setPadding(0, dp(8), 0, dp(2));
+            box.addView(head);
+            for (JSONObject item : entry.getValue()) {
+                box.addView(buildCheckupItemRow(item));
+            }
+        }
+        return box;
+    }
+
+    private View buildCheckupItemRow(JSONObject item) {
+        LinearLayout row = NativeUi.row(this);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(3), 0, dp(3));
+
+        String name = str(item, "item_name");
+        if (name.isEmpty()) name = "指标";
+        TextView nameView = NativeUi.text(this, name, 11, color(R.color.care_ink), false);
+        // 长指标名允许两行，不要省略成"细胞角蛋白…"
+        nameView.setMaxLines(2);
+        nameView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        row.addView(nameView, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.4f));
+
+        String value = str(item, "value_text");
+        if (value.isEmpty()) {
+            double number = item.optDouble("value_num", Double.NaN);
+            if (!Double.isNaN(number)) {
+                value = number == Math.floor(number) && Math.abs(number) < 1e6
+                        ? String.valueOf((long) number) : String.valueOf(number);
+            }
+        }
+        String unit = str(item, "unit");
+        String flag = str(item, "flag");
+        boolean abnormal = item.optBoolean("abnormal", false)
+                || "high".equals(flag) || "low".equals(flag) || "positive".equals(flag);
+        int valueColor = abnormal ? color(R.color.care_hermes_orange) : color(R.color.care_ink);
+        boolean longText = value.length() > 18;
+        TextView valueView = NativeUi.text(this,
+                value + (unit.isEmpty() ? "" : " " + unit), 11, valueColor, true);
+        if (longText) {
+            // 影像诊断这类长文本单独占一行，避免被压缩成省略号
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.addView(valueView, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else {
+            valueView.setSingleLine(true);
+            row.addView(valueView, new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+
+        String ref = str(item, "ref_text");
+        if (ref.isEmpty()) {
+            double low = item.optDouble("ref_low", Double.NaN);
+            double high = item.optDouble("ref_high", Double.NaN);
+            if (!Double.isNaN(low) && !Double.isNaN(high)) ref = trimNumber(low) + "-" + trimNumber(high);
+            else if (!Double.isNaN(high)) ref = "≤" + trimNumber(high);
+            else if (!Double.isNaN(low)) ref = "≥" + trimNumber(low);
+        }
+        if (!ref.isEmpty()) {
+            TextView refView = NativeUi.text(this, ref, 9, color(R.color.care_muted), false);
+            refView.setSingleLine(true);
+            row.addView(refView);
+        }
+        String arrow = "high".equals(flag) ? " ↑" : ("low".equals(flag) ? " ↓" : "");
+        if (!arrow.isEmpty()) {
+            row.addView(NativeUi.text(this, arrow, 11,
+                    color(R.color.care_hermes_orange), true));
+        }
+        return row;
+    }
+
+    private static String trimNumber(double value) {
+        if (value == Math.floor(value) && Math.abs(value) < 1e6) {
+            return String.valueOf((long) value);
+        }
+        return String.valueOf(value);
     }
 
     /** 重新解析已归档的报告：用于"未识别指标"或需要复核的报告。 */
@@ -1478,6 +1621,24 @@ public class RecordsCenterActivity extends BaseActivity {
 
         card.addView(body);
         return card;
+    }
+
+
+    /** 该报告的 items 是否全是影像检查类（检查项目/影像诊断/影像所见）。 */
+    private static boolean hasImagingItems(JSONArray items) {
+        if (items == null || items.length() == 0) return false;
+        int imaging = 0;
+        for (int i = 0; i < items.length(); i++) {
+            JSONObject item = items.optJSONObject(i);
+            if (item == null) continue;
+            String category = str(item, "category");
+            String name = str(item, "item_name");
+            if ("影像检查".equals(category) || "检查项目".equals(name)
+                    || "影像诊断".equals(name) || "影像所见".equals(name)) {
+                imaging++;
+            }
+        }
+        return imaging > 0 && imaging == items.length();
     }
 
     private TextView riskChip(String risk, String label) {

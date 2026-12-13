@@ -41,6 +41,9 @@ public class HealthStatusActivity extends BaseActivity {
     private TextView staleHint;
     /** task-30：设备数据同步完成后立即刷新评分与指标速览。 */
     private BroadcastReceiver ringSyncReceiver;
+    /** 统一刷新总线接收器（2026-12-12，与首页同一机制）。 */
+    private BroadcastReceiver refreshBusReceiver;
+    private long lastBusRefreshAt;
     private TextView generatedAt;
     private LinearLayout riskBox;
     private LinearLayout dimensionBox;
@@ -331,8 +334,11 @@ public class HealthStatusActivity extends BaseActivity {
             for (int i = 0; i < dims.length(); i++) {
                 JSONObject item = dims.optJSONObject(i);
                 if (item == null) continue;
-                addDimensionRow(dimensionBox, item.optString("label", "维度"),
-                        item.optInt("score", 0), item.optString("detail", ""));
+                // 2026-12-12（R9）：label/detail 是后端动态文本，先清洗再渲染（防 null/JSON 直出）。
+                addDimensionRow(dimensionBox,
+                        DisplayText.clean(item.optString("label", "维度")),
+                        item.optInt("score", 0),
+                        DisplayText.clean(item.optString("detail", "")));
             }
         }
         if (dimensionBox.getChildCount() == 0) dimensionBox.addView(mutedLine("暂无维度数据"));
@@ -778,6 +784,18 @@ public class HealthStatusActivity extends BaseActivity {
         };
         ContextCompat.registerReceiver(this, ringSyncReceiver,
                 new IntentFilter(RingAutoSync.ACTION_RING_SYNCED), ContextCompat.RECEIVER_NOT_EXPORTED);
+        // 2026-12-12：与其他页面共用同一个刷新总线（含手动同步/后台同步/页面返回）。
+        refreshBusReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context context, Intent intent) {
+                if (WearableRefreshBus.shouldSkip(lastBusRefreshAt)) return;
+                lastBusRefreshAt = System.currentTimeMillis();
+                loadOverview();
+                loadWearables();
+            }
+        };
+        ContextCompat.registerReceiver(this, refreshBusReceiver,
+                new IntentFilter(WearableRefreshBus.ACTION_WEARABLE_DATA),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     @Override
@@ -789,7 +807,23 @@ public class HealthStatusActivity extends BaseActivity {
             }
             ringSyncReceiver = null;
         }
+        if (refreshBusReceiver != null) {
+            try {
+                unregisterReceiver(refreshBusReceiver);
+            } catch (Throwable ignored) {
+            }
+            refreshBusReceiver = null;
+        }
         super.onStop();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // 回到页面：数据过期（>5 分钟或断连）就重新取数，不再等下一次广播。
+        if (lastBusRefreshAt <= 0 || WearableRefreshBus.needsRefresh(this, lastBusRefreshAt)) {
+            loadWearables();
+        }
     }
 
     @Override

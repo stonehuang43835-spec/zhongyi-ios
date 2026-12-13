@@ -165,6 +165,9 @@ public final class WearableDeviceList {
     public static synchronized void ensureActive(Context context) {
         if (context == null) return;
         try {
+            // P0（2026-12-11）：换账号时列表可能残留上一账号的设备（含 active_mac），
+            // 必须先按当前登录成员裁剪，否则新账号会把别人的 IZ18 显示成"当前设备"。
+            pruneByMember(context);
             RingDeviceStore store = new RingDeviceStore(context);
             String mac = store.mac();
             if (mac != null && !mac.isEmpty() && store.isBound()
@@ -177,6 +180,100 @@ public final class WearableDeviceList {
         } catch (Throwable e) {
             Log.w(TAG, "ensureActive failed: " + e.getMessage());
         }
+    }
+
+    /** 只保留属于当前登录成员的设备记录；不属于的连带清掉 active_mac。 */
+    public static synchronized void pruneByMember(Context context) {
+        if (context == null) return;
+        try {
+            String memberId = new SessionStore(context).memberId();
+            if (memberId == null || memberId.trim().isEmpty()) return;
+            JSONObject all = devices(context);
+            JSONObject kept = new JSONObject();
+            Iterator<String> keys = all.keys();
+            int dropped = 0;
+            while (keys.hasNext()) {
+                String mac = keys.next();
+                JSONObject record = all.optJSONObject(mac);
+                if (record == null) continue;
+                String owner = record.optString("member_id", "").trim();
+                // 没有 member_id 的旧记录无法判定归属，保留（由 binding-status 复核）。
+                if (!owner.isEmpty() && !owner.equals(memberId)) {
+                    dropped++;
+                    continue;
+                }
+                kept.put(mac, record);
+            }
+            String active = activeMac(context);
+            boolean activeDropped = false;
+            if (!active.isEmpty() && kept.optJSONObject(active) == null) activeDropped = true;
+            SharedPreferences.Editor editor = prefs(context).edit();
+            if (dropped > 0) editor.putString(KEY_DEVICES, kept.toString());
+            if (activeDropped) {
+                editor.remove(KEY_ACTIVE);
+                RingConnectionState.clear(context);
+            }
+            editor.apply();
+            if (dropped > 0 || activeDropped) {
+                Log.i(TAG, "prune devices for member=" + memberId
+                        + " dropped=" + dropped + " activeDropped=" + activeDropped);
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "prune failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 按 MAC 移除一台设备（2026-12-13，REC-014）。
+     *
+     * <p>解绑/解绑并清除后必须调用：旧实现只清当前槽，列表里这条记录还在，
+     * 于是「我的设备」里那台已解绑设备不会消失。</p>
+     *
+     * <p>若被移除的正是 active，把 active 改指向剩余第一台（没有就清空）。</p>
+     */
+    public static synchronized void remove(Context context, String mac) {
+        if (context == null || mac == null || mac.trim().isEmpty()) return;
+        String target = mac.trim().toUpperCase();
+        try {
+            JSONObject devices = devices(context);
+            String matchedKey = null;
+            Iterator<String> keys = devices.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
+                if (key != null && key.trim().equalsIgnoreCase(target)) {
+                    matchedKey = key;
+                    break;
+                }
+            }
+            if (matchedKey == null) return;
+            devices.remove(matchedKey);
+            String active = prefs(context).getString(KEY_ACTIVE, "");
+            String nextActive = active == null ? "" : active;
+            if (nextActive.trim().equalsIgnoreCase(target)) {
+                nextActive = "";
+                Iterator<String> remain = devices.keys();
+                if (remain.hasNext()) nextActive = remain.next();
+            }
+            prefs(context).edit()
+                    .putString(KEY_DEVICES, devices.toString())
+                    .putString(KEY_ACTIVE, nextActive)
+                    .apply();
+            Log.i(TAG, "removed device " + matchedKey + " nextActive=" + nextActive);
+        } catch (Throwable e) {
+            Log.w(TAG, "remove failed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * 是否已绑定到云端（决定能否出现在「我的设备」）。
+     *
+     * <p>2026-12-13（REC-014）：只有拿到 device_id（云端已建记录）才算「我的设备」；
+     * 仅蓝牙连上、未走绑定流程的设备（如刚连上的 K6）只能出现在「附近设备」。</p>
+     */
+    public static boolean isBound(JSONObject record) {
+        if (record == null) return false;
+        String deviceId = record.optString("device_id", "");
+        return deviceId != null && !deviceId.trim().isEmpty();
     }
 
     public static synchronized void clear(Context context) {

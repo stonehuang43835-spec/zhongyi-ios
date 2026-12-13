@@ -4518,7 +4518,7 @@
     },
     {
       "name": "hp_chat_welcome",
-      "value": "Hello, {0}.\nHow are your body and mood today? Describe at your own pace, or write down what you would like to know."
+      "value": "Hello, {0}.\nHow are your body and mood today? Describe at your own pace, and talk with me about care-related questions."
     },
     {
       "name": "hp_chat_hint",
@@ -5703,6 +5703,1938 @@
     {
       "name": "ia_entry_followup",
       "value": "Follow-up Plan"
+    },
+    {
+      "name": "network_reason",
+      "value": "Used to access Lingdong Kangyang Cloud services."
+    },
+    {
+      "name": "background_reason",
+      "value": "Used to sync health data in the background."
+    },
+    {
+      "name": "reminder_reason",
+      "value": "Used to deliver health reminders."
+    },
+    {
+      "name": "os_intro",
+      "value": "Less-used entries live here; common features stay on the Me screen."
+    },
+    {
+      "name": "os_group_care",
+      "value": "Care & Family"
+    },
+    {
+      "name": "os_group_health",
+      "value": "Health & Records"
+    },
+    {
+      "name": "os_group_voice",
+      "value": "Voice & Assist"
+    },
+    {
+      "name": "os_group_settings",
+      "value": "Settings & Permissions"
+    },
+    {
+      "name": "os_share_card",
+      "value": "Share health card"
+    },
+    {
+      "name": "os_share_card_sub",
+      "value": "Create a daily or weekly health card and share it with family."
+    },
+    {
+      "name": "os_child_mode",
+      "value": "Child mode"
+    },
+    {
+      "name": "os_child_on",
+      "value": "On · home uses a child-friendly name"
+    },
+    {
+      "name": "os_child_off",
+      "value": "For children at home (lite)"
+    },
+    {
+      "name": "os_safety_sub",
+      "value": "What the AI caregiver does and does not do"
+    },
+    {
+      "name": "os_consent_sub",
+      "value": "View, accept or withdraw consent"
+    },
+    {
+      "name": "os_monitor",
+      "value": "Background monitoring"
+    },
+    {
+      "name": "os_monitor_sub",
+      "value": "Keep-alive / monitoring / sync"
+    },
+    {
+      "name": "kb_intro",
+      "value": "Your private library is isolated per account; no other account can see it."
+    },
+    {
+      "name": "kb_ask_title",
+      "value": "Ask my library"
+    },
+    {
+      "name": "kb_ask_sub",
+      "value": "Searches only my library; answers cite [P#]."
+    },
+    {
+      "name": "kb_ask_hint",
+      "value": "e.g. What are my medication cautions?"
+    },
+    {
+      "name": "kb_ask_action",
+      "value": "Ask"
+    },
+    {
+      "name": "kb_asking",
+      "value": "Searching…"
+    },
+    {
+      "name": "kb_docs_empty",
+      "value": "No private documents yet. After uploading PDFs or images, answers cite only your own content."
+    },
+    {
+      "name": "kb_note_title",
+      "value": "Add a note"
+    },
+    {
+      "name": "kb_note_title_hint",
+      "value": "Title"
+    },
+    {
+      "name": "kb_note_content_hint",
+      "value": "Content"
+    },
+    {
+      "name": "kb_note_save",
+      "value": "Save to my library"
+    },
+    {
+      "name": "kb_enc_note",
+      "value": "The end-to-end encrypted vault (L2) and key management are Android-only; HarmonyOS supports library Q&A and notes."
+    },
+    {
+      "name": "cm_empty",
+      "value": "No conversations yet. Chat with the AI caregiver in Chat and it will appear here."
+    },
+    {
+      "name": "rb_device_title",
+      "value": "Lingdong voice device"
+    },
+    {
+      "name": "rb_hint",
+      "value": "Enter the device ID shown on the screen (or the 6-digit pairing code), then confirm on the device."
+    },
+    {
+      "name": "rb_hint_ph",
+      "value": "Device ID / pairing code"
+    },
+    {
+      "name": "rb_pair",
+      "value": "Create pairing confirmation"
+    },
+    {
+      "name": "rb_pairing",
+      "value": "Creating…"
+    },
+    {
+      "name": "rb_mine",
+      "value": "My Lingdong robots"
+    },
+    {
+      "name": "rb_empty",
+      "value": "No Lingdong robot bound yet."
+    },
+    {
+      "name": "ws_empty",
+      "value": "Nothing to summarize this week yet; record a few days first."
+    },
+    {
+      "name": "ws_tip",
+      "value": "One tip for next week"
+    },
+    {
+      "name": "fc_msg_ph",
+      "value": "Leave a message for family…"
+    },
+    {
+      "name": "fc_fest_title",
+      "value": "Coming up (within 45 days)"
+    },
+    {
+      "name": "fc_fest_empty",
+      "value": "No special holiday or birthday within 45 days."
+    },
+    {
+      "name": "cs_title",
+      "value": "Caregiver scripts"
+    },
+    {
+      "name": "cs_sub",
+      "value": "Refusing medicine, repeating questions, agitation, refusing to see a doctor — read these"
+    },
+    {
+      "name": "cs_empty",
+      "value": "Scripts did not load; tap refresh at the top right."
+    },
+    {
+      "name": "bo_title",
+      "value": "Caregiver state"
+    },
+    {
+      "name": "bo_sub",
+      "value": "6 questions to see how worn out you are"
+    },
+    {
+      "name": "bo_opt0",
+      "value": "Never"
+    },
+    {
+      "name": "bo_opt1",
+      "value": "Rarely"
+    },
+    {
+      "name": "bo_opt2",
+      "value": "Sometimes"
+    },
+    {
+      "name": "bo_opt3",
+      "value": "Often"
+    },
+    {
+      "name": "bo_opt4",
+      "value": "Always"
+    },
+    {
+      "name": "pv_title",
+      "value": "Privacy & permissions"
+    },
+    {
+      "name": "pv_sub",
+      "value": "See what is collected and withdraw anytime"
+    },
+    {
+      "name": "pv_reading",
+      "value": "Reading status…"
+    },
+    {
+      "name": "pv_loc_on",
+      "value": "On: reports location per settings"
+    },
+    {
+      "name": "pv_loc_off",
+      "value": "Off: not reported, no alerts"
+    },
+    {
+      "name": "pv_loc_off_action",
+      "value": "Turn off location"
+    },
+    {
+      "name": "pv_health_title",
+      "value": "Voice & health consultation"
+    },
+    {
+      "name": "pv_health_sub",
+      "value": "Consent recorded; can be withdrawn anytime"
+    },
+    {
+      "name": "pv_revoke",
+      "value": "Withdraw permission"
+    },
+    {
+      "name": "pv_mic_note",
+      "value": "Microphone permission is controlled by the system; disabling it also stops wake words. Change it in system settings."
+    },
+    {
+      "name": "mc_title",
+      "value": "Medication consult"
+    },
+    {
+      "name": "mc_intro",
+      "value": "Photograph the box or type the drug name and ask if it suits you. No prescribing, no changing orders; ask a doctor or pharmacist if unsure."
+    },
+    {
+      "name": "mc_hint",
+      "value": "e.g. Is this drug suitable for me? I take blood pressure medicine."
+    },
+    {
+      "name": "mc_action",
+      "value": "Start consult"
+    },
+    {
+      "name": "mc_busy",
+      "value": "Consulting…"
+    },
+    {
+      "name": "rp_title",
+      "value": "Referral sheet"
+    },
+    {
+      "name": "rp_intro",
+      "value": "Put chronic conditions, medication, key metrics and recent tests on one page for your doctor."
+    },
+    {
+      "name": "rp_empty",
+      "value": "Nothing to build yet; complete your profile, medication and test records first."
+    },
+    {
+      "name": "gf_title",
+      "value": "Multi-area geofence"
+    },
+    {
+      "name": "gf_intro",
+      "value": "Besides home, add fences for work, children's homes and more; entering or leaving notifies family."
+    },
+    {
+      "name": "gf_add_title",
+      "value": "Add geofence"
+    },
+    {
+      "name": "gf_name_ph",
+      "value": "Fence name, e.g. Son's home"
+    },
+    {
+      "name": "gf_radius_ph",
+      "value": "Radius (m, default 300)"
+    },
+    {
+      "name": "gf_add_action",
+      "value": "Add fence at current location"
+    },
+    {
+      "name": "gf_list_title",
+      "value": "Existing fences"
+    },
+    {
+      "name": "gf_empty",
+      "value": "No extra fences yet, only the home location."
+    },
+    {
+      "name": "fk_title",
+      "value": "Daily first check"
+    },
+    {
+      "name": "fk_result_title",
+      "value": "Today's first-check result"
+    },
+    {
+      "name": "fk_result_sub",
+      "value": "Generated after front and tongue photos; a first glance at today's state, not a diagnosis."
+    },
+    {
+      "name": "fk_history_empty",
+      "value": "No past first checks yet."
+    },
+    {
+      "name": "fk_face_done",
+      "value": "Front photo taken"
+    },
+    {
+      "name": "fk_tongue_done",
+      "value": "Tongue photo taken"
+    },
+    {
+      "name": "ss_sub",
+      "value": "Notify family with your location, or dial 120 in one tap"
+    },
+    {
+      "name": "ss_intro",
+      "value": "Notifies family and shares your location; it will not dial 120 automatically. For chest pain, breathing difficulty or confusion, call 120 now."
+    },
+    {
+      "name": "ss_notify",
+      "value": "Notify family (with location)"
+    },
+    {
+      "name": "ss_notifying",
+      "value": "Notifying…"
+    },
+    {
+      "name": "ss_call_120",
+      "value": "Call 120 in one tap"
+    },
+    {
+      "name": "ss_call_family",
+      "value": "Call family"
+    },
+    {
+      "name": "ss_note",
+      "value": "An SOS pushes a family alert; if the network fails, call directly and do not wait."
+    },
+    {
+      "name": "ss_manual_120",
+      "value": "Please dial 120 manually"
+    },
+    {
+      "name": "ci_sub",
+      "value": "Woke up / went out / came back — one tap tells the family"
+    },
+    {
+      "name": "dl_sub",
+      "value": "Mandarin / Cantonese / Sichuanese"
+    },
+    {
+      "name": "dl_note",
+      "value": "Dialect only affects voice playback and recognition, not text chat."
+    },
+    {
+      "name": "ct_title",
+      "value": "Constitution test"
+    },
+    {
+      "name": "ct_intro_title",
+      "value": "27-question quick constitution test"
+    },
+    {
+      "name": "ct_intro_body",
+      "value": "Answer based on the last 3 months. There are no right answers. Results are combined with wearable data and your health profile,"
+    },
+    {
+      "name": "ct_disclaimer",
+      "value": "For wellness reference only; not a national standard scale and not a diagnosis."
+    },
+    {
+      "name": "ct_opt0",
+      "value": "None"
+    },
+    {
+      "name": "ct_opt1",
+      "value": "Rarely"
+    },
+    {
+      "name": "ct_opt2",
+      "value": "Sometimes"
+    },
+    {
+      "name": "ct_opt3",
+      "value": "Often"
+    },
+    {
+      "name": "ct_opt4",
+      "value": "Always"
+    },
+    {
+      "name": "ct_submit",
+      "value": "Submit test"
+    },
+    {
+      "name": "ct_submitting",
+      "value": "Submitting…"
+    },
+    {
+      "name": "ct_note",
+      "value": "Results feed into Health Analysis with wearable data and your profile; for marked discomfort or medication questions, consult a doctor."
+    },
+    {
+      "name": "pc_meal_done",
+      "value": "Meals logged today; reminders will follow your profile."
+    },
+    {
+      "name": "pc_meal_todo",
+      "value": "After you log meals, reminders follow your profile automatically."
+    },
+    {
+      "name": "hr_subtitle",
+      "value": "Voice + notification at the time"
+    },
+    {
+      "name": "hr_hint",
+      "value": "Set a one-off time, or repeat daily / weekdays / weekends."
+    },
+    {
+      "name": "hr_empty",
+      "value": "No reminders yet. Set a one-off time, or repeat daily / weekdays / weekends."
+    },
+    {
+      "name": "hr_voice",
+      "value": "Say it by voice"
+    },
+    {
+      "name": "hr_manual",
+      "value": "Add manually"
+    },
+    {
+      "name": "rd_loading",
+      "value": "Loading…"
+    },
+    {
+      "name": "ws_sub",
+      "value": "One-line summary + how your week went"
+    },
+    {
+      "name": "kb_sub",
+      "value": "Upload your own documents · private RAG-Wiki · visible only to you"
+    },
+    {
+      "name": "cm_title",
+      "value": "Conversation log"
+    },
+    {
+      "name": "cm_sub",
+      "value": "All your Q&A with the AI caregiver lives here"
+    },
+    {
+      "name": "ci_note",
+      "value": "Check-in messages go to other family members and appear in family records."
+    },
+    {
+      "name": "rp_sub",
+      "value": "Chronic conditions, medication, metrics and tests compiled on one page for the doctor"
+    },
+    {
+      "name": "kb_title",
+      "value": "My knowledge base"
+    },
+    {
+      "name": "rb_sub",
+      "value": "Scan to bind; family voice devices"
+    },
+    {
+      "name": "rb_title",
+      "value": "Lingdong robot"
+    },
+    {
+      "name": "fk_sub",
+      "value": "Take front and tongue photos for a first look at today"
+    },
+    {
+      "name": "fc_sub",
+      "value": "Leave family a message; know birthdays and holidays ahead"
+    },
+    {
+      "name": "ct_lead",
+      "value": "Answer based on the last 3 months; there are no right answers. Results combine wearable data and your health profile,"
+    },
+    {
+      "name": "ci_hint",
+      "value": "One tap and your family gets the message — no call needed."
+    },
+    {
+      "name": "fc_title",
+      "value": "Family messages & dates"
+    },
+    {
+      "name": "me_sub_archive",
+      "value": "Overview / Trends / Records"
+    },
+    {
+      "name": "me_sub_records",
+      "value": "Reports / Documents / Timeline"
+    },
+    {
+      "name": "me_sub_disease",
+      "value": "Metrics / Follow-up / Red flags"
+    },
+    {
+      "name": "me_sub_followup",
+      "value": "Follow-up advice and timing"
+    },
+    {
+      "name": "me_sub_wake",
+      "value": "Custom wake word and end phrase"
+    },
+    {
+      "name": "me_sub_voice_robot",
+      "value": "Voice / Preview / Offline pack"
+    },
+    {
+      "name": "me_sub_devices",
+      "value": "Pairing / Capabilities / Sync"
+    },
+    {
+      "name": "me_sub_ring",
+      "value": "Connect / Battery / Sync"
+    },
+    {
+      "name": "me_sub_location",
+      "value": "Settings / Records / Alerts"
+    },
+    {
+      "name": "me_sub_safety",
+      "value": "What it can do"
+    },
+    {
+      "name": "me_sub_consent",
+      "value": "Health consultation consent"
+    },
+    {
+      "name": "me_sub_services",
+      "value": "Tools and entries"
+    },
+    {
+      "name": "me_sub_other",
+      "value": "Care / Privacy / Weekly / Dialect / Child mode / Knowledge"
+    },
+    {
+      "name": "me_val_on",
+      "value": "On"
+    },
+    {
+      "name": "me_val_off",
+      "value": "Off"
+    },
+    {
+      "name": "me_phone_prefix",
+      "value": "Phone {0}"
+    },
+    {
+      "name": "me_count_devices",
+      "value": "{0} devices"
+    },
+    {
+      "name": "mycare_eyebrow",
+      "value": "MY CARE"
+    },
+    {
+      "name": "mycare_title",
+      "value": "My Care"
+    },
+    {
+      "name": "mycare_todo",
+      "value": "To-do"
+    },
+    {
+      "name": "mycare_todo_empty",
+      "value": "No upcoming follow-ups; they appear here the afternoon before."
+    },
+    {
+      "name": "mycare_guidelines",
+      "value": "Daily care guidelines"
+    },
+    {
+      "name": "mycare_meals",
+      "value": "Meals"
+    },
+    {
+      "name": "mycare_meals_empty",
+      "value": "No meal suggestions yet; log what you ate and I will keep tuning them."
+    },
+    {
+      "name": "mycare_exercise",
+      "value": "Exercise"
+    },
+    {
+      "name": "mycare_other",
+      "value": "Other advice"
+    },
+    {
+      "name": "mycare_ai_action",
+      "value": "AI action for today"
+    },
+    {
+      "name": "mycare_ai_empty",
+      "value": "Today's AI action is unavailable; retry below or come back later."
+    },
+    {
+      "name": "mycare_retry",
+      "value": "Get AI advice again"
+    },
+    {
+      "name": "mycare_plan",
+      "value": "View today's plan"
+    },
+    {
+      "name": "mycare_meals_link",
+      "value": "Log or edit meals"
+    },
+    {
+      "name": "os_child_prefix",
+      "value": "Little one, "
+    },
+    {
+      "name": "elder_week_records",
+      "value": "Outdoor records (7 days)"
+    },
+    {
+      "name": "elder_week_empty",
+      "value": "No outdoor records in the past week."
+    },
+    {
+      "name": "elder_geo_entry",
+      "value": "Multi-area geofence (home / work / children)"
+    },
+    {
+      "name": "constitution_test_entry",
+      "value": "Take the 27-question test"
+    },
+    {
+      "name": "me_group_tools",
+      "value": "Common tools"
+    },
+    {
+      "name": "me_elder_off",
+      "value": "Adult mode"
+    },
+    {
+      "name": "me_language",
+      "value": "Language"
+    },
+    {
+      "name": "ui_age_unfilled",
+      "value": " · Age not set"
+    },
+    {
+      "name": "ui_soap_a",
+      "value": "A · Assessment"
+    },
+    {
+      "name": "ui_ai_ref",
+      "value": "AI reference"
+    },
+    {
+      "name": "ui_soap_o",
+      "value": "O · Objective"
+    },
+    {
+      "name": "ui_soap_p",
+      "value": "P · Plan"
+    },
+    {
+      "name": "ui_soap_s",
+      "value": "S · Subjective"
+    },
+    {
+      "name": "ui_token_center",
+      "value": "TOKEN Center"
+    },
+    {
+      "name": "ui_over_half",
+      "value": "More than half"
+    },
+    {
+      "name": "ui_normal_risk",
+      "value": "General"
+    },
+    {
+      "name": "ui_prev_step",
+      "value": "Back"
+    },
+    {
+      "name": "ui_uploading",
+      "value": "Uploading…"
+    },
+    {
+      "name": "ui_next_step",
+      "value": "Next"
+    },
+    {
+      "name": "ui_week_tip_prefix",
+      "value": "One tip for next week:"
+    },
+    {
+      "name": "ui_downloading",
+      "value": "Downloading…"
+    },
+    {
+      "name": "ui_download_offline",
+      "value": "Download offline pack"
+    },
+    {
+      "name": "ui_personal_info",
+      "value": "Personal info"
+    },
+    {
+      "name": "ui_personal_advice",
+      "value": "Personalized advice"
+    },
+    {
+      "name": "ui_tcm_constitution",
+      "value": "TCM constitution"
+    },
+    {
+      "name": "ui_organs",
+      "value": "Five organs and six bowels"
+    },
+    {
+      "name": "ui_relative",
+      "value": "Relative"
+    },
+    {
+      "name": "ui_today_plan",
+      "value": "Today's care plan"
+    },
+    {
+      "name": "ui_member_plans",
+      "value": "Membership plans"
+    },
+    {
+      "name": "ui_checkup_report",
+      "value": "Checkup / test report"
+    },
+    {
+      "name": "ui_checkup_report_only",
+      "value": "Checkup report"
+    },
+    {
+      "name": "ui_constitution_analysis",
+      "value": "Constitution analysis"
+    },
+    {
+      "name": "ui_wake_default",
+      "value": "Hello Xiao An"
+    },
+    {
+      "name": "ui_supplier",
+      "value": "Provider"
+    },
+    {
+      "name": "ui_save_checkup",
+      "value": "Save checkup"
+    },
+    {
+      "name": "ui_save_wake",
+      "value": "Save wake word"
+    },
+    {
+      "name": "ui_save_profile",
+      "value": "Save profile"
+    },
+    {
+      "name": "ui_save_model",
+      "value": "Save model"
+    },
+    {
+      "name": "ui_save_settings",
+      "value": "Save settings"
+    },
+    {
+      "name": "ui_stop_scan",
+      "value": "Stop scanning"
+    },
+    {
+      "name": "ui_health_history",
+      "value": "Health history"
+    },
+    {
+      "name": "ui_six_dim_radar",
+      "value": "Six-dimension health radar"
+    },
+    {
+      "name": "ui_key_findings",
+      "value": "Key findings"
+    },
+    {
+      "name": "ui_input_again",
+      "value": "Enter again"
+    },
+    {
+      "name": "ui_write_device",
+      "value": "Write to device and save"
+    },
+    {
+      "name": "ui_meditation",
+      "value": "Meditation"
+    },
+    {
+      "name": "ui_almost_daily",
+      "value": "Almost daily"
+    },
+    {
+      "name": "ui_a_few_days",
+      "value": "A few days"
+    },
+    {
+      "name": "ui_creating",
+      "value": "Creating…"
+    },
+    {
+      "name": "ui_create_supplier",
+      "value": "Create provider"
+    },
+    {
+      "name": "ui_create_family",
+      "value": "Create family"
+    },
+    {
+      "name": "ui_delete_my_data",
+      "value": "Delete my data"
+    },
+    {
+      "name": "ui_urgency",
+      "value": "Urgent"
+    },
+    {
+      "name": "ui_loading_dots",
+      "value": "Loading…"
+    },
+    {
+      "name": "ui_goto_family",
+      "value": "Go to family management"
+    },
+    {
+      "name": "ui_goto_checkups",
+      "value": "Go to checkups"
+    },
+    {
+      "name": "ui_send_reply",
+      "value": "Send reply"
+    },
+    {
+      "name": "ui_consent_privacy",
+      "value": "Consent & privacy"
+    },
+    {
+      "name": "ui_agree_continue",
+      "value": "Agree and continue"
+    },
+    {
+      "name": "ui_bg_wake",
+      "value": "Background wake word"
+    },
+    {
+      "name": "ui_breath",
+      "value": "Breathing"
+    },
+    {
+      "name": "ui_breath_exercise",
+      "value": "Breathing exercise"
+    },
+    {
+      "name": "ui_consult",
+      "value": "Consultation"
+    },
+    {
+      "name": "ui_reply_user",
+      "value": "Reply to user"
+    },
+    {
+      "name": "ui_final_advice_ph",
+      "value": "Enter final care advice"
+    },
+    {
+      "name": "ui_processing",
+      "value": "Processing…"
+    },
+    {
+      "name": "ui_outdoor_prefix",
+      "value": "Outdoor location:"
+    },
+    {
+      "name": "ui_failed",
+      "value": "Failed"
+    },
+    {
+      "name": "ui_child",
+      "value": "Child"
+    },
+    {
+      "name": "ui_never",
+      "value": "Not at all"
+    },
+    {
+      "name": "ui_complete_pairing",
+      "value": "Complete pairing"
+    },
+    {
+      "name": "ui_realtime_chat",
+      "value": "Live conversation"
+    },
+    {
+      "name": "ui_family_manage",
+      "value": "Family management"
+    },
+    {
+      "name": "ui_export_data",
+      "value": "Export de-identified data"
+    },
+    {
+      "name": "ui_xiaozhi_device",
+      "value": "Xiaozhi voice device"
+    },
+    {
+      "name": "ui_workbench_consult",
+      "value": "Workbench & consultations"
+    },
+    {
+      "name": "ui_tickets_open",
+      "value": "Open tickets"
+    },
+    {
+      "name": "ui_tickets_overdue",
+      "value": "Overdue tickets"
+    },
+    {
+      "name": "ui_archived",
+      "value": "Archived"
+    },
+    {
+      "name": "ui_parsed",
+      "value": "Parsed"
+    },
+    {
+      "name": "ui_verified",
+      "value": "Verified"
+    },
+    {
+      "name": "ui_configured",
+      "value": "Configured"
+    },
+    {
+      "name": "ui_min_age",
+      "value": "Minimum age (years)"
+    },
+    {
+      "name": "ui_care_consult",
+      "value": "Care consultation"
+    },
+    {
+      "name": "ui_coach_login_entry",
+      "value": "Caregiver login"
+    },
+    {
+      "name": "ui_care_nursing",
+      "value": "Care conditioning"
+    },
+    {
+      "name": "ui_abnormal_items",
+      "value": "Abnormal items"
+    },
+    {
+      "name": "ui_pending_consult",
+      "value": "Pending consultations"
+    },
+    {
+      "name": "ui_pending_confirm",
+      "value": "Pending confirmation"
+    },
+    {
+      "name": "ui_pending_parse",
+      "value": "Pending parse"
+    },
+    {
+      "name": "ui_organ_heart",
+      "value": "Heart"
+    },
+    {
+      "name": "ui_psych_crisis",
+      "value": "Psychological crisis"
+    },
+    {
+      "name": "ui_think_off",
+      "value": "Thinking off"
+    },
+    {
+      "name": "ui_think_on",
+      "value": "Thinking on"
+    },
+    {
+      "name": "ui_emergency",
+      "value": "Emergency"
+    },
+    {
+      "name": "ui_overall",
+      "value": "Overall assessment"
+    },
+    {
+      "name": "ui_reset_default",
+      "value": "Restore defaults"
+    },
+    {
+      "name": "ui_want_apply",
+      "value": "I want to apply"
+    },
+    {
+      "name": "ui_my_requests",
+      "value": "My help requests"
+    },
+    {
+      "name": "ui_my_devices",
+      "value": "My devices"
+    },
+    {
+      "name": "ui_scan",
+      "value": "Scan"
+    },
+    {
+      "name": "ui_report",
+      "value": "Report"
+    },
+    {
+      "name": "ui_stretch",
+      "value": "Stretching"
+    },
+    {
+      "name": "ui_submit_escalation",
+      "value": "Submit escalation"
+    },
+    {
+      "name": "ui_submit_consult",
+      "value": "Submit consultation"
+    },
+    {
+      "name": "ui_submit_calc",
+      "value": "Submit and calculate"
+    },
+    {
+      "name": "ui_submit_apply",
+      "value": "Submit application"
+    },
+    {
+      "name": "ui_radius_m",
+      "value": "Alert radius (m)"
+    },
+    {
+      "name": "ui_interrupt",
+      "value": "Interject"
+    },
+    {
+      "name": "ui_systolic",
+      "value": "Systolic"
+    },
+    {
+      "name": "ui_date_unknown",
+      "value": "Date unknown"
+    },
+    {
+      "name": "ui_time_unknown",
+      "value": "Time unknown"
+    },
+    {
+      "name": "ui_no_ai_ref",
+      "value": "No AI reference yet"
+    },
+    {
+      "name": "ui_no_personal_advice",
+      "value": "No personalized advice yet."
+    },
+    {
+      "name": "ui_no_content",
+      "value": "No content"
+    },
+    {
+      "name": "ui_no_summary",
+      "value": "No summary"
+    },
+    {
+      "name": "ui_no_messages",
+      "value": "No messages"
+    },
+    {
+      "name": "ui_recent_consults",
+      "value": "Recent consultations"
+    },
+    {
+      "name": "ui_med_advice",
+      "value": "4 digits other than 0000"
+    },
+    {
+      "name": "ui_ai_exclusive",
+      "value": "AI-only interpretation"
+    },
+    {
+      "name": "ui_ai_reading",
+      "value": "AI interpreting…"
+    },
+    {
+      "name": "ui_device_unified",
+      "value": "SMART WEARABLE · unified device page"
+    },
+    {
+      "name": "ui_token_center_arrow",
+      "value": "TOKEN Center ›"
+    },
+    {
+      "name": "ui_coating_color_prefix",
+      "value": " · Coating color "
+    },
+    {
+      "name": "ui_points_redeem",
+      "value": "· 1 point = ¥1 (redemption opens later)"
+    },
+    {
+      "name": "ui_points_once",
+      "value": "· Each new user counts once; self-referral and duplicate signups are not allowed"
+    },
+    {
+      "name": "ui_points_trial",
+      "value": "· New users get a 7-day trial, no family join or review needed"
+    },
+    {
+      "name": "ui_points_inviter",
+      "value": "· When a new user signs up, the referrer gets 10 points"
+    },
+    {
+      "name": "ui_upload_sample",
+      "value": "Upload a voice sample (≥5s)"
+    },
+    {
+      "name": "ui_checkup_follow_hint",
+      "value": "After uploading a report, the doctor's advised follow-up time and items appear here."
+    },
+    {
+      "name": "ui_offline_pack_desc",
+      "value": "Download common greetings, BP/SpO2 prompts, sedentary nudges and emergency hints; cached speech plays first offline, then falls back to the system voice."
+    },
+    {
+      "name": "ui_xiaozhi_bind_desc",
+      "value": "Generate a 6-digit pairing code for the Xiaozhi voice device; enter it on the device to bind to this family."
+    },
+    {
+      "name": "ui_cloud_tts_fallback",
+      "value": "If the cloud voice is unavailable it falls back to system TTS; the offline pack caches common phrases, not arbitrary full-text speech."
+    },
+    {
+      "name": "ui_elder_scope",
+      "value": "Only members meeting the age threshold can use this. Once on, it checks at the set interval; when the elder leaves home and moves, location is recorded and family is notified."
+    },
+    {
+      "name": "ui_care_disclaimer",
+      "value": "The above is wellness information and risk notice, not a diagnosis or prescription; medication and treatment follow the doctor's advice."
+    },
+    {
+      "name": "ui_member_sim_note",
+      "value": "Membership is yearly; once active you can see status, expiry and family seats here. During development, activation is simulated with no real charge."
+    },
+    {
+      "name": "ui_tcm_disclaimer",
+      "value": "Constitution and organ scores are TCM references, not a diagnosis; see a doctor if unwell."
+    },
+    {
+      "name": "ui_set_home_here",
+      "value": "Use current location as home"
+    },
+    {
+      "name": "ui_history_example",
+      "value": "e.g. Hypertension 10 years; penicillin allergy"
+    },
+    {
+      "name": "ui_tongue_weight",
+      "value": "Basis: tongue image weighs most, combined with daily reports, scales and wearables/profile; not a diagnosis."
+    },
+    {
+      "name": "ui_wake_sync_note",
+      "value": "Applies to this device's wake word immediately; service desk and other devices sync by account."
+    },
+    {
+      "name": "ui_health_status",
+      "value": "Health status"
+    },
+    {
+      "name": "ui_family_first_hint",
+      "value": "Create or join a family in family management, then come back to view family records."
+    },
+    {
+      "name": "ui_elder_off_note",
+      "value": "Turning off stops local tracking and family alerts; history remains. Location is used only for family care, not other purposes."
+    },
+    {
+      "name": "ui_device_pwd_desc",
+      "value": "The factory password 0000 is public and other apps can connect to your bound device. Set a 4-digit password only you know; we write it to the device and other apps can no longer connect with 0000."
+    },
+    {
+      "name": "ui_share_points",
+      "value": "Share the app with friends; when they sign up with your code you get 10 points, they get a 7-day trial."
+    },
+    {
+      "name": "ui_switch_coach",
+      "value": "Switch to caregiver workbench"
+    },
+    {
+      "name": "ui_switch_user",
+      "value": "Switch to user care space"
+    },
+    {
+      "name": "ui_tongue_shortcut",
+      "value": "Take a tongue photo / view history"
+    },
+    {
+      "name": "ui_privacy_desc",
+      "value": "You can export de-identified personal health data, or request deletion of health records, self-assessment records and consent records."
+    },
+    {
+      "name": "ui_consult_records",
+      "value": "Consultation records"
+    },
+    {
+      "name": "ui_consult_detail",
+      "value": "Consultation detail"
+    },
+    {
+      "name": "ui_home_addr",
+      "value": "Home address / community"
+    },
+    {
+      "name": "ui_revoked",
+      "value": "Revoked"
+    },
+    {
+      "name": "ui_selected",
+      "value": "Selected"
+    },
+    {
+      "name": "ui_coach_profile_auth",
+      "value": "Caregiver profile / verification"
+    },
+    {
+      "name": "ui_pending_interpret",
+      "value": "Pending interpretation"
+    },
+    {
+      "name": "ui_connect_by_mac",
+      "value": "Connect by MAC"
+    },
+    {
+      "name": "ui_new_pwd",
+      "value": "New password (4 digits)"
+    },
+    {
+      "name": "ui_date_unfilled",
+      "value": "Date not set"
+    },
+    {
+      "name": "ui_no_consult_records",
+      "value": "No consultation records"
+    },
+    {
+      "name": "ui_tongue_recorded",
+      "value": "Latest tongue image recorded"
+    },
+    {
+      "name": "ui_unnamed_event",
+      "value": "Unnamed event"
+    },
+    {
+      "name": "ui_unnamed_task",
+      "value": "Unnamed task"
+    },
+    {
+      "name": "ui_unnamed_member",
+      "value": "Unnamed member"
+    },
+    {
+      "name": "ui_unnamed_doc",
+      "value": "Unnamed document"
+    },
+    {
+      "name": "ui_unnamed_goal",
+      "value": "Unnamed goal"
+    },
+    {
+      "name": "ui_unnamed_record",
+      "value": "Unnamed record"
+    },
+    {
+      "name": "ui_unnamed_device",
+      "value": "Unnamed device"
+    },
+    {
+      "name": "ui_org_unmarked",
+      "value": "Institution not noted"
+    },
+    {
+      "name": "ui_unverified",
+      "value": "Unverified"
+    },
+    {
+      "name": "ui_disconnected",
+      "value": "Not connected"
+    },
+    {
+      "name": "ui_self",
+      "value": "Self"
+    },
+    {
+      "name": "ui_period_analysis",
+      "value": "Analysis and advice for this period"
+    },
+    {
+      "name": "ui_end_phrase",
+      "value": "End session"
+    },
+    {
+      "name": "ui_org_unfilled",
+      "value": "Institution not set"
+    },
+    {
+      "name": "ui_view_all_checkups",
+      "value": "View all checkups"
+    },
+    {
+      "name": "ui_view_all_checkup_records",
+      "value": "View all checkup records"
+    },
+    {
+      "name": "ui_view_all_docs",
+      "value": "View all documents"
+    },
+    {
+      "name": "ui_view_records",
+      "value": "View records"
+    },
+    {
+      "name": "ui_verify",
+      "value": "Verify"
+    },
+    {
+      "name": "ui_verifying",
+      "value": "Verifying…"
+    },
+    {
+      "name": "ui_profile_update_advice",
+      "value": "Profile update suggestions"
+    },
+    {
+      "name": "ui_per_min",
+      "value": "/min"
+    },
+    {
+      "name": "ui_writing_device",
+      "value": "Writing to device"
+    },
+    {
+      "name": "ui_loading_matrix",
+      "value": "Loading strategy matrix…"
+    },
+    {
+      "name": "ui_syncing_consult",
+      "value": "Syncing consultation"
+    },
+    {
+      "name": "ui_syncing_workbench",
+      "value": "Syncing caregiver workbench"
+    },
+    {
+      "name": "ui_generating_ref",
+      "value": "Generating reference…"
+    },
+    {
+      "name": "ui_reading",
+      "value": "Reading…"
+    },
+    {
+      "name": "ui_reading_members",
+      "value": "Reading member records…"
+    },
+    {
+      "name": "ui_reading_reports",
+      "value": "Reading recent reports…"
+    },
+    {
+      "name": "ui_reading_tongue",
+      "value": "Reading latest tongue image…"
+    },
+    {
+      "name": "ui_reading_voice",
+      "value": "Reading voice records…"
+    },
+    {
+      "name": "ui_daily_health_records",
+      "value": "Daily health records"
+    },
+    {
+      "name": "ui_foot_soak",
+      "value": "Foot soak"
+    },
+    {
+      "name": "ui_campaign_rules",
+      "value": "Campaign rules"
+    },
+    {
+      "name": "ui_measure_ecg_once",
+      "value": "Take one ECG"
+    },
+    {
+      "name": "ui_msg_records",
+      "value": "Message history"
+    },
+    {
+      "name": "ui_add_model",
+      "value": "Add model"
+    },
+    {
+      "name": "ui_ling",
+      "value": "Ling"
+    },
+    {
+      "name": "ui_parents",
+      "value": "Parents"
+    },
+    {
+      "name": "ui_soap_record",
+      "value": "Generate SOAP record"
+    },
+    {
+      "name": "ui_generating",
+      "value": "Generating…"
+    },
+    {
+      "name": "ui_gen_pair_code",
+      "value": "Generate pairing code"
+    },
+    {
+      "name": "ui_user_role",
+      "value": "User"
+    },
+    {
+      "name": "ui_user_login_entry",
+      "value": "User login"
+    },
+    {
+      "name": "ui_current_state",
+      "value": "Current situation"
+    },
+    {
+      "name": "ui_confirm_save",
+      "value": "Confirm and save"
+    },
+    {
+      "name": "ui_offline_off",
+      "value": "Offline priority: off"
+    },
+    {
+      "name": "ui_offline_on",
+      "value": "Offline priority: on"
+    },
+    {
+      "name": "ui_offline_pack",
+      "value": "Offline voice pack (common phrases)"
+    },
+    {
+      "name": "ui_wearable_device",
+      "value": "Wearable device"
+    },
+    {
+      "name": "ui_sys_default_model",
+      "value": "System default model"
+    },
+    {
+      "name": "ui_urgent",
+      "value": "Urgent"
+    },
+    {
+      "name": "ui_end",
+      "value": "End"
+    },
+    {
+      "name": "ui_end_consult_advice",
+      "value": "End consultation with advice"
+    },
+    {
+      "name": "ui_end_submit_advice",
+      "value": "End and submit advice"
+    },
+    {
+      "name": "ui_dimension",
+      "value": "Dimension"
+    },
+    {
+      "name": "ui_overall_score",
+      "value": "Overall health score"
+    },
+    {
+      "name": "ui_elder_location_short",
+      "value": "Elder location"
+    },
+    {
+      "name": "ui_organ_liver",
+      "value": "Liver"
+    },
+    {
+      "name": "ui_organ_lung",
+      "value": "Lung"
+    },
+    {
+      "name": "ui_organ_kidney",
+      "value": "Kidney"
+    },
+    {
+      "name": "ui_organ_gall",
+      "value": "Gallbladder"
+    },
+    {
+      "name": "ui_organ_spleen",
+      "value": "Spleen"
+    },
+    {
+      "name": "ui_custom_supplier",
+      "value": "Custom provider"
+    },
+    {
+      "name": "ui_custom_wake",
+      "value": "Custom wake word"
+    },
+    {
+      "name": "ui_custom_end",
+      "value": "Custom end phrase"
+    },
+    {
+      "name": "ui_tongue_constitution",
+      "value": "Tongue & constitution"
+    },
+    {
+      "name": "ui_diastolic",
+      "value": "Diastolic"
+    },
+    {
+      "name": "ui_action_advice",
+      "value": "Action suggestions"
+    },
+    {
+      "name": "ui_unbind",
+      "value": "Unbind"
+    },
+    {
+      "name": "ui_unbind_wearable",
+      "value": "Unbind wearable device"
+    },
+    {
+      "name": "ui_calculating",
+      "value": "Calculating…"
+    },
+    {
+      "name": "ui_record_notify_family",
+      "value": "Record and alert family"
+    },
+    {
+      "name": "ui_device_short",
+      "value": "Device"
+    },
+    {
+      "name": "ui_device_pwd_title",
+      "value": "Set a new wearable password"
+    },
+    {
+      "name": "ui_try_current_voice",
+      "value": "Preview current voice"
+    },
+    {
+      "name": "ui_try_offline_voice",
+      "value": "Preview offline phrases"
+    },
+    {
+      "name": "ui_voice_records",
+      "value": "Voice records"
+    },
+    {
+      "name": "ui_note",
+      "value": "Notes"
+    },
+    {
+      "name": "ui_set_device_pwd_first",
+      "value": "Please set the device password first"
+    },
+    {
+      "name": "ui_enter_name",
+      "value": "Please enter a name"
+    },
+    {
+      "name": "ui_confirm_info",
+      "value": "Please confirm the following"
+    },
+    {
+      "name": "ui_identity",
+      "value": "Identity"
+    },
+    {
+      "name": "ui_body_signal",
+      "value": "Body signals (wearable)"
+    },
+    {
+      "name": "ui_body_info",
+      "value": "Body information"
+    },
+    {
+      "name": "ui_body_state",
+      "value": "Body state"
+    },
+    {
+      "name": "ui_reply_ph",
+      "value": "Enter your reply"
+    },
+    {
+      "name": "ui_back_servicehub",
+      "value": "Back to all services"
+    },
+    {
+      "name": "ui_no_checkup_reports",
+      "value": "No checkup or test reports yet"
+    },
+    {
+      "name": "ui_no_family_members",
+      "value": "No family members yet"
+    },
+    {
+      "name": "ui_in_progress",
+      "value": "In progress"
+    },
+    {
+      "name": "ui_choose_elder",
+      "value": "Choose an elder"
+    },
+    {
+      "name": "ui_pass",
+      "value": "Pass"
+    },
+    {
+      "name": "ui_spouse",
+      "value": "Spouse"
+    },
+    {
+      "name": "ui_pairing",
+      "value": "Pairing…"
+    },
+    {
+      "name": "ui_verify_key",
+      "value": "Verify key"
+    },
+    {
+      "name": "ui_verifying_key",
+      "value": "Verifying…"
+    },
+    {
+      "name": "ui_high",
+      "value": "High"
+    },
+    {
+      "name": "ui_coating_prefix",
+      "value": "} · Coating "
+    },
+    {
+      "name": "ui_followup_disclaimer",
+      "value": "The follow-up plan is a care reminder only, not medical advice; go to a doctor immediately in an emergency."
+    },
+    {
+      "name": "ui_disease_empty_hint",
+      "value": "After filling in past history or chronic-condition tags, matching disease cards appear here; you can also check the general red flags below."
+    },
+    {
+      "name": "ui_home_pos_required",
+      "value": "Home location (required before enabling)"
+    },
+    {
+      "name": "ui_family_data_scope",
+      "value": "Family health data is shown per authorization scope; switching members syncs the account's default member."
+    },
+    {
+      "name": "ui_pwd_local_note",
+      "value": "The password is stored only on this device and your account, for restoring on a new phone."
+    },
+    {
+      "name": "ui_period_question",
+      "value": "My periods have been irregular lately; I'd like daily care tips and warning signs for seeing a doctor."
+    },
+    {
+      "name": "ui_ring_connected_ecg",
+      "value": "Ring connected; single-lead rhythm measurement is ready"
+    },
+    {
+      "name": "ui_ring_not_connected_ecg",
+      "value": "Ring not connected: connect IZ18 before measuring"
+    },
+    {
+      "name": "ui_coach_workbench_sub",
+      "value": "Follow up every consultation and catch every escalation."
+    },
+    {
+      "name": "ui_disease_matrix_intro",
+      "value": "Matched against the Chronic & Major Illness Care Strategy Matrix V1.0: key metrics, follow-up cadence, deterioration signals and communication boundaries."
+    },
+    {
+      "name": "ui_followup_from_reports",
+      "value": "Follow-up advice and plan compiled from your recent reports; exact timing and items follow the doctor's advice."
+    },
+    {
+      "name": "ui_coach_specialties",
+      "value": "Specialties, intro, verification status"
+    },
+    {
+      "name": "ui_coach_data_source",
+      "value": "Data from /professional/profile, /professional/consultations, /clinical/escalations/stats; visible only to professional accounts."
+    },
+    {
+      "name": "ui_one_voice_per_account",
+      "value": "One cloud voice per account; your choice syncs to the account immediately and all speech uses it."
+    },
+    {
+      "name": "ui_past_history_ph",
+      "value": "Past medical history (one per line, optional)"
+    },
+    {
+      "name": "ui_no_registered_device",
+      "value": "No registered device · scan to connect"
+    },
+    {
+      "name": "ui_no_daily_summary",
+      "value": "No daily summary yet; today's records appear after the 23:50 roll-up."
+    },
+    {
+      "name": "ui_no_voice_records",
+      "value": "No voice records yet; wake Xiao An and say something to see it here."
+    },
+    {
+      "name": "ui_no_daily_report",
+      "value": "No recent daily reports; recording symptoms, sleep feel and mood makes the constitution assessment closer to your current state."
+    },
+    {
+      "name": "ui_family_archive_hint",
+      "value": "View family members' health records, checkups and daily summaries; switching members opens the archive page."
+    },
+    {
+      "name": "ui_radar_basis",
+      "value": "Calculated from profile, checkups and wearable data; missing dimensions count as 0"
+    },
+    {
+      "name": "ui_no_constitution",
+      "value": "No constitution record yet; take the constitution test first."
+    },
+    {
+      "name": "ui_no_chronic_match",
+      "value": "No clear chronic diagnosis matched in your profile yet"
+    },
+    {
+      "name": "ui_wake_default_note",
+      "value": "Each account can set its own; defaults are \"Hello Xiao An\" / \"End session\"."
+    },
+    {
+      "name": "ui_morning_time_window",
+      "value": "When you first open the app between 05:00 and 11:00, the AI caregiver combines recent sleep, heart rate/SpO2 and upcoming follow-ups,"
+    },
+    {
+      "name": "ui_daily_data_evidence",
+      "value": "Daily health data (constitution evidence)"
+    },
+    {
+      "name": "ui_points_disclaimer",
+      "value": "Points and trials follow platform rules; final interpretation belongs to the platform."
+    },
+    {
+      "name": "ui_combined_basis",
+      "value": "Combined with profile, checkups and wearable data"
+    },
+    {
+      "name": "ui_morning_advice_tail",
+      "value": "delivers one professional focus and tip for today; spoken by default, and you can turn it off here."
+    },
+    {
+      "name": "ui_contact_ph",
+      "value": "Contact (phone / WeChat, optional)"
+    },
+    {
+      "name": "ui_organ_basis",
+      "value": "Organ scores are mapped from constitution tendency and current state; TCM reference only"
+    },
+    {
+      "name": "ui_parse_pending_hint",
+      "value": "The parsed text is not generated yet; tap \"Parse\" at the top right."
+    },
+    {
+      "name": "ui_record_interval",
+      "value": "Recording interval (min, 10–120)"
+    },
+    {
+      "name": "ui_device_name_ph",
+      "value": "Device name, e.g. Living-room Xiaozhi"
+    },
+    {
+      "name": "ui_device_caps_more",
+      "value": "Device capabilities / more"
+    },
+    {
+      "name": "ui_score_basis",
+      "value": "Score is based on recent health records and risk level; it does not replace a doctor's judgement"
+    },
+    {
+      "name": "ui_score_dynamic",
+      "value": "The score recalculates dynamically and refreshes every 10 minutes; history is for health-management reference only."
+    },
+    {
+      "name": "ui_report_no_followup",
+      "value": "This report gives no clear follow-up advice; if your doctor scheduled one, follow the doctor's instruction."
+    },
+    {
+      "name": "ui_no_checkup_in_filter",
+      "value": "No checkup or test reports under this filter"
+    },
+    {
+      "name": "ui_situation_ph",
+      "value": "Describe your situation (symptoms, timing, what you've tried)"
+    },
+    {
+      "name": "ui_escalation_intro",
+      "value": "Transfer to a caregiver, human support, or expedited handling. Describe your situation and the team will contact you soon."
+    },
+    {
+      "name": "ui_mac_ph",
+      "value": "Enter device MAC, e.g. E1:21:8C:AF:A4:5E"
+    },
+    {
+      "name": "ui_pair_code_ph",
+      "value": "Enter the 6-digit pairing code from the device"
+    },
+    {
+      "name": "ui_no_settable_family",
+      "value": "No family members available to configure"
+    },
+    {
+      "name": "ui_no_tongue_records",
+      "value": "No tongue records yet. Take a tongue photo for more accurate constitution and health analysis."
+    },
+    {
+      "name": "ui_not_diagnosis",
+      "value": "This is wellness information and does not replace a doctor's diagnosis, prescription or prognosis."
+    },
+    {
+      "name": "ui_ring_sync_desc",
+      "value": "After connecting, it reads and uploads heart rate/BP/SpO2/HRV/temperature/stress/MET/sleep/steps (cumulative types report today's increment only)"
+    },
+    {
+      "name": "ui_red_flag",
+      "value": "General red flags · see a doctor / call 120 now"
+    },
+    {
+      "name": "ui_partial_recent",
+      "value": "Some metrics are recent records, not real-time"
+    },
+    {
+      "name": "ui_bg_wake_note",
+      "value": "Works while locked or in the background; yields the microphone during live voice"
+    },
+    {
+      "name": "ui_default_300m",
+      "value": "Default 300 m; at most one record per configured interval."
+    },
+    {
+      "name": "tg_constitution_prefix",
+      "value": "Profile constitution: "
+    },
+    {
+      "name": "hp_wearable_stale",
+      "value": "Stale "
+    },
+    {
+      "name": "me_group_safety",
+      "value": "Family & Safety"
+    },
+    {
+      "name": "me_group_settings",
+      "value": "Settings & Help"
+    },
+    {
+      "name": "me_bg_monitor",
+      "value": "Background monitoring"
+    },
+    {
+      "name": "me_bg_monitor_sub",
+      "value": "Keep-alive / Monitor / Sync"
+    },
+    {
+      "name": "inv_qr_hint",
+      "value": "Scan to auto-download the build for your phone system"
+    },
+    {
+      "name": "inv_copy_link",
+      "value": "Copy invite link"
+    },
+    {
+      "name": "inv_share",
+      "value": "Share invite"
     }
   ]
 }

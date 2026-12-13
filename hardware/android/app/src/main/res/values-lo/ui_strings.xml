@@ -26,7 +26,7 @@
     <string name="voice_robot_uploading">Saving sample…</string>
     <string name="voice_robot_sample_failed">Sample upload failed: </string>
     <string name="voice_robot_sample_read_failed">Could not read sample: </string>
-    <string name="home_metrics_title">ຂໍ້ມູນສຸຂະພາບ</string>
+    <string name="home_metrics_title">ຂໍ້ມູນອຸປະກອນສວມໃສ່</string>
     <string name="care_score_unit">ຄະແນນ</string>
     <string name="elder_ai_title">ຄູສຸຂະພາບ AI</string>
     <string name="elder_ai_capability">ອ່ານລາຍງານ ແລະ ໃຫ້ຄຳແນະນຳດູແລຢູ່ເຮືອນ</string>

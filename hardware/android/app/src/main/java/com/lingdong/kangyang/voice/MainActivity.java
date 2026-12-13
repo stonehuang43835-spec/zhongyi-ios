@@ -29,6 +29,12 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // 2026-12-11 全局强制：新安装/首次启动先引导配齐权限
+        if (PermissionSetupActivity.needsSetup(this)) {
+            startActivity(PermissionSetupActivity.intent(this, true));
+            finish();
+            return;
+        }
         String referralCode = referralCodeFrom(getIntent());
         if (!referralCode.isEmpty()) {
             if (new SessionStore(this).token().trim().isEmpty()) {
@@ -343,6 +349,21 @@ public class MainActivity extends BaseActivity {
         WearableFrameworkSelfCheck.log(this);
         // task-57 P0：登录/回前台时校验本地智能穿戴设备绑定归属（账号切换/已绑其他账户则清除并断开）。
         RingSessionGuard.onLogin(this);
+        // 2026-12-11 P0：已绑定但未设置设备密码的设备，进入 App 就补设（防止其他 App 用 0000 连接）
+        // 2026-12-13 修复：更新提示优先级更高，提示显示期间 DevicePwdGuard 会让路；
+        // 提示关闭后再补设，避免设备密码页抢前台把更新弹窗盖住（UPD-001）。
+        DevicePwdGuard.check(this);
+        scheduleDevicePwdAfterUpdate();
+        // 2026-12-11 P0：未设设备密码时每 4 小时提醒一次
+        DevicePwdReminder.checkAndNotify(this);
+        // 2026-12-12 P0（用户强制）：血压个人校准必须对所有端口生效。
+        // 每次回前台把本地校准同步到服务端，换手机/重装/多端登录后 ESP 也能用同一偏移。
+        // 只在已校准时同步，避免新装设备用 0/0 覆盖掉服务端已有校准。
+        try {
+            BpCalibrationStore bpStore = new BpCalibrationStore(this);
+            if (bpStore.hasCalibration()) bpStore.syncToServer();
+        } catch (Throwable ignored) {
+        }
         // task-35：打开 App 视为活动，重置久坐计时并检查每日提醒。
         SedentaryReminder.onAppOpened(this);
         SedentaryReminder.check(this);
@@ -369,8 +390,14 @@ public class MainActivity extends BaseActivity {
                 RingAutoSync.maybeSync(MainActivity.this);
             });
         }, 1200);
+        // 2026-12-12：回前台即广播一次"穿戴数据可能已变"，让首页/下钻页按同一机制刷新
+        // （即使本轮 BLE 同步失败，页面也要重新判断新鲜度/过期横幅，而不是继续显示旧值）。
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(
+                () -> WearableRefreshBus.notifyChanged(MainActivity.this, "resume"), 1600);
         FamilyJoinNotifier.checkAll(this);
         ReminderScheduler.refresh(this);
+        // 用户自定义提醒（今日/我的康养页添加）：每次回前台按最新配置重排，防止杀后台后丢失。
+        CustomReminderScheduler.rescheduleAll(this);
         ReminderScheduler.scheduleDailyRefresh(this);
         SleepGuard.ensureStarted(this);
         maybePromptFamilyNotifications();
@@ -544,5 +571,37 @@ public class MainActivity extends BaseActivity {
         } else {
             showExitDialog();
         }
+    }
+
+    /**
+     * 更新提示优先于「设备密码补设」。
+     *
+     * <p>UpdateManager.check() 是异步的，启动瞬间还不知道有没有新版本；
+     * 这里轮询几次：只要检测到有提示在显示就继续等，等它关掉再补设设备密码。
+     * 最多等 60 秒，避免设备密码补设被无限延后。</p>
+     */
+    private void scheduleDevicePwdAfterUpdate() {
+        final android.os.Handler handler =
+                new android.os.Handler(android.os.Looper.getMainLooper());
+        final int[] attempts = {0};
+        Runnable tick = new Runnable() {
+            @Override
+            public void run() {
+                attempts[0]++;
+                if (UpdateManager.isPromptActive()) {
+                    if (attempts[0] < 30) {
+                        handler.postDelayed(this, 2000);
+                    }
+                    return;
+                }
+                // 提示未显示：先给 UpdateManager 的异步检查一点时间，再补设设备密码。
+                if (attempts[0] < 3) {
+                    handler.postDelayed(this, 2000);
+                    return;
+                }
+                DevicePwdGuard.retryAfterUpdatePrompt(MainActivity.this);
+            }
+        };
+        handler.postDelayed(tick, 3000);
     }
 }

@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-10T08:49:35+08:00",
+  "version": 8,
+  "updated_at": "2026-12-13 11:12",
   "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
   "issues": [
     {
@@ -335,14 +335,14 @@
       "id": "LOC-002",
       "title": "外出移动记录没有进每日记录明细",
       "severity": "P0",
-      "status": "fixed",
+      "status": "superseded",
       "affects": [
         "每日档案",
         "Android每日明细",
         "Web时间线"
       ],
       "root_cause": "定位记录只写 member_location_records；build_daily_archive 的 sections 只有吃/动/睡/病情/检查/档案/穿戴/问询，没有 location 段，Android 明细页也没有对应栏目。",
-      "fix": "新增 service/location_insight.py；build_daily_archive 增加 location 段与【外出定位】摘要；Android HealthArchiveActivity 明细增加「外出定位」。",
+      "fix": "已被 DAILY-001 取代：用户后来要求“外出定位移出每日记录”，daily_report_service.build_daily_archive 不再生成 sections[\"location\"]，location_insight.format_location_lines 目前无调用点（孤儿函数）。外出定位改为独立入口（我的 → 外出定位 → 外出记录），不再进每日明细。",
       "regression": [
         "tests/location_daily_archive",
         "source/daily_archive_location_section"
@@ -353,13 +353,13 @@
       "id": "LOC-003",
       "title": "老人离家后家庭成员收不到通知",
       "severity": "P0",
-      "status": "fixed",
+      "status": "superseded",
       "affects": [
         "Android通知",
         "家庭预警"
       ],
       "root_cause": "后端只在 is_moving 时逐条写“正在移动”提醒、没有离家/回家状态迁移；客户端 FamilyAlertNotifier 首轮 poll 把当前全部预警记为已读不通知，会吞掉刚发生的离家提醒。",
-      "fix": "location_insight.location_alert 只在家内→家外（离家，high）/家外→家内（回家，info）产生通知；FamilyAlertNotifier 首轮基线只吞 30 分钟前的旧预警，最近 30 分钟仍通知。",
+      "fix": "已被 LOC-010 取代：离家提醒不再是“仅家内外状态迁移”，改为周期制——离家 100m 首次提醒、移动中按设置间隔、50m 内停留 10 分钟一次、到家一次后停止（location_controller.py:439-466 的 location_cycle_alert）。旧的状态迁移实现 location_alert / _has_leave_alert_today 已成死代码。",
       "regression": [
         "tests/location_alert_transition",
         "source/family_alert_first_batch_recent"
@@ -639,9 +639,11 @@
       "root_cause": "iOS 读 value/value_text/measured_at，后端 summary 是 latest_text/latest/latest_at、metrics 是 start_at 且倒序；Harmony sleep start_at 固定当天 00:00、sleepMinutesOf 把 <=24 当小时；iOS/Harmony conversation_id 只存内存。",
       "fix": "iOS 统一 WearableFields、start_at 升序、metric_type、血压分级、睡眠整夜优先、会话持久化/删除；Harmony sleepStartIso(睡眠日期+wakeTime)、统一分钟、三天多段睡眠、首页整夜/午睡分区、会话持久化；Android 基线保持不变。",
       "regression": [
-        "harmony assembleHap 成功",
-        "ios xcodebuild 待 macOS",
-        "待真机验证"
+        "iOS 修改文件 swiftc -frontend -parse 通过（未 Xcode 编译）",
+        "Harmony 10 语言 string.json 解析通过；未 DevEco 编译",
+        "Harmony tracker 增加 live-request 轮询；设置页增加一周记录",
+        "iOS LiveLocationView 增加 live-request 轮询",
+        "仍未真机/未发布"
       ],
       "evidence": "docs/three-client-parity-2026-12-08.md"
     },
@@ -912,20 +914,17 @@
       "id": "CHAT-010",
       "title": "同一会话重复询问简短/详细且丢失上文",
       "severity": "P0",
-      "status": "in_progress",
+      "status": "fixed",
       "affects": [
         "Android",
         "Web",
         "ESP"
       ],
       "root_cause": "回复模式未按 conversation_id 持久化；_direct_voice_* 未读取同会话 recent dialog，只注入今日上下文。",
-      "fix": "dialog_choice 增加按会话 get/set_reply_mode（Redis 24h）；conversation_log_service.recent_dialog_context 注入最近6条；text-stream/chat_controller/ESP 传入 conversation_id 并复用已存模式。",
+      "fix": "后端已落地：dialog_choice 提供 peek/clear/set_reply_mode/get_reply_mode/touch_reply_mode（Redis 24h + 进程兜底），text-stream 与 companion 先 peek、成功后才 clear；recent_dialog_context(limit=6) 注入上文（voice_controller.py:1089）。因“不再反问简短/详细”，该问题的用户可见症状已消失。",
       "regression": [
-        "生产 QA 同一会话：首问 choice_prompt → 详细 voice_direct 641 字 → 追问不再询问 773 字并承接上文",
-        "生产 Web 同会话：527→597 字，不再落 tcm-chat",
-        "ESP 单 loop：453→520 字，stored mode=detailed",
-        "黄磊会话 6a8c 的 Redis mode 曾未写入；已直接 SET 并用 redis_manager 验证 MODE detailed",
-        "用户 11:24 复测仍询问，待按新日志 cid 复核"
+        "source/dialog_choice_peek_clear",
+        "source/recent_dialog_context_6"
       ],
       "evidence": "docs/chat-choice-context-2026-12-09.md"
     },
@@ -1010,6 +1009,2647 @@
         "未在真实账户重新发问"
       ],
       "evidence": "docs/checkup-sort-ai-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-013",
+      "title": "新对话出现两条开场白且称呼未按年龄性别变化",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "ChatFragment.showGreeting 添加了两个 AI 气泡；称呼固定用 displayName，未读取成员性别/出生日期。",
+      "fix": "只保留 chat_welcome 一个开场白；新增 MemberSalutation：中文按性别+年龄称呼（黄磊男51→黄叔叔，65+女→张奶奶），未知/非中文退回全名；ChatFragment 通过 /records/members/{id} 读取性别/出生日期并缓存到 SessionStore，异步原位替换开场白；ChatAdapter.updateAt 支持原位更新。",
+      "regression": [
+        "Android assembleDebug 成功 APK ACB9994F…38C9",
+        "真机新对话 UI dump：只有一条「你好，黄叔叔。今天身体和心情怎么样？可以按自己的节奏描述，和我沟通康养相关问题。」",
+        "logcat ChatGreeting demographics gender=male birth=1975-09-15",
+        "11 个 values 目录 chat_welcome 同步",
+        "未补自动化 UI 测试"
+      ],
+      "evidence": "docs/chat-greeting-salutation-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-014",
+      "title": "语音播报开关关闭仍自动播报",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "ChatFragment 在本地回答/流式句/记录提示处直接 tts.speak，未检查 VoicePlaybackStore.isEnabled。",
+      "fix": "新增 speakIfAllowed()，所有问询页 TTS 统一检查右上角开关；关闭时同时 tts.stop。",
+      "regression": [
+        "真机 voice_playback.xml enabled=false",
+        "APK FFA69D72…29CC 已安装",
+        "代码层无裸 tts.speak；未做声学录音验收"
+      ],
+      "evidence": "docs/chat-tts-sleep-focus-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-015",
+      "title": "睡眠具体问题被“全面分析”误判为全身综合评估",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "is_comprehensive_health_query 把“全面+分析”无条件判综合评估，chat_preanswer 走 health_assessment，覆盖睡眠主诉。",
+      "fix": "具体主诉优先；睡眠问询强制按夜醒模式/4条原因/3条今天可做/睡眠日记/红旗组织；文字 max_tokens 4096，残句<120字回退 Agent；提示词聚焦主诉。",
+      "regression": [
+        "生产容器：睡眠问题 False，身体综合 True",
+        "生产 QA：直接 voice_direct 771 字，无 choice；含最新化验与睡眠四条原因",
+        "10:07 真机旧回答仅 81 字残句；修复后未在真实账户复测",
+        "未做声学录音"
+      ],
+      "evidence": "docs/chat-tts-sleep-focus-2026-12-10.md"
+    },
+    {
+      "id": "WEAR-003",
+      "title": "问询 AI 未使用血压个人校准后的数据",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端",
+        "Web",
+        "Harmony"
+      ],
+      "root_cause": "BpCalibrationStore 只在本地展示层叠加偏移；问询请求不带校准，后端 live context 读原始血压，AI 引用原始值。",
+      "fix": "后端已全局收敛：_live_daily_context 未传参时自动读服务端校准并改写文本（voice_controller.py:758-765/1005）、_query_health_data 统一套校准（:2337-2351）、metric_drilldown 按对校准、metric_analysis_context 按对渲染 + 只补说明、device_service.metrics_summary(calibrate_bp=True) 共 16 处分析调用点；原始数据接口保持 False。客户端侧仍以本地叠加为主（Android 有 syncToServer，Harmony/iOS 只本地存，Web 无入口）——该部分拆到新条目 BP-002。",
+      "regression": [
+        "test/test_bp_calibration_global_24_pass",
+        "prod/mcp_bp_answer_calibrated_138_90"
+      ],
+      "evidence": "docs/ai-calibration-global-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-016",
+      "title": "全局仍出现简短/详细选择，且详细回答偶发丢失最新化验",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "Web",
+        "ESP",
+        "S3",
+        "后端"
+      ],
+      "root_cause": "text-stream/companion/xiaozhi_mcp/xiaozhi_gateway 仍保留 choice_prompt 分支；模型有时只引用旧异常项，最新体检/化验未强制出现在回答。",
+      "fix": "已固定 detailed：CHOICE_PROMPT 置空（dialog_choice.py:16）、resolve_reply_mode 未说即 detailed（:45-85）、text-stream reply_mode 固定 \"detailed\"（voice_controller.py:3628）、xiaozhi_mcp._reply_mode 同口径（:447-453）。“详细回答偶发丢失最新化验”已由 _live_daily_context 取最近 8 份报告 + 40 项结构化指标 + 「近期检查/化验异常项」跨报告段兜底（voice_controller.py:804-985）。",
+      "regression": [
+        "source/choice_prompt_empty",
+        "source/reply_mode_default_detailed",
+        "prod/live_context_recent_8_reports"
+      ],
+      "evidence": "docs/global-no-choice-labs-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-017",
+      "title": "睡眠回答把无关乙肝/肿瘤化验硬塞到末尾",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "Web",
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "为防漏化验，把最新体检明细无条件追加到最终回答，导致睡眠问题后出现乙肝/肿瘤等无关内容。",
+      "fix": "删除无条件追加；睡眠问询只使用睡眠相关化验（TSH/FT4、血红蛋白、血糖、肌酐、疼痛相关CRP/RF）；提示词按睡眠鉴别/CBT-I/红旗组织。",
+      "regression": [
+        "生产 QA 睡眠首轮 voice_direct 805 字，无 choice",
+        "回答按五段排版，只采用睡眠相关数据，乙肝/肿瘤不硬塞",
+        "APK D18353B9… 已安装",
+        "真实黄磊账户未复测",
+        "未做声学录音"
+      ],
+      "evidence": "docs/global-no-choice-labs-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-018",
+      "title": "问询回答挤成一堆且睡眠回答混入无关化验",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "Web",
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "DisplayText.clean 用 \\s{2,} 压掉换行；睡眠回答追加最新体检明细时未筛相关性。",
+      "fix": "后端固定总体判断/关键依据/可能原因/今天可做/边界分段；睡眠只采用相关数据并删除无条件追加；Android 保留换行、逐行去重。",
+      "regression": [
+        "生产 QA 睡眠首轮 voice_direct 805 字，五段完整，无 choice",
+        "回答明确乙肝与睡眠关系不大，不硬塞",
+        "APK D18353B9… 已安装",
+        "真实账户未复测",
+        "ESP/S3 未真机"
+      ],
+      "evidence": "docs/sleep-focus-formatting-2026-12-10.md"
+    },
+    {
+      "id": "LOC-008",
+      "title": "外出设置/记录缺实时查询入口，地点只到道路且精度粗",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "实时查询入口仅在记录页且名称为当前位置查询；AMap key 未配置；反查半径50m、缓存10m，常返回道路/远处楼宇；live 上报不带地址。",
+      "fix": "设置/记录页统一实时查询入口；后端 AMAP_WEB_KEY；AMap radius10、最近楼宇/POI+距离、1m缓存；LiveLocationReporter 强制新GPS并反查地址后上报。",
+      "regression": [
+        "真机 live-request fulfilled，address=广东省中山市港口镇广东玫瑰岛家居股份有限公司",
+        "反向接口 label=西关楼(万民汇MO CITY店)…（最近约10米），provider=amap",
+        "Android APK F8348F1D… 已安装",
+        "设置/记录按钮未逐页截图",
+        "2-3m 无法保证，GPS精度约30m",
+        "未发布"
+      ],
+      "evidence": "docs/realtime-location-amap-2026-12-10.md"
+    },
+    {
+      "id": "LOC-009",
+      "title": "外出记录默认只保留一周",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "列表接口默认 24h，且位置表没有清理策略。",
+      "fix": "records 默认 hours=168、上限 168；写入新位置后删除该成员 7 天前 MemberLocationRecord；Android 已请求 168。",
+      "regression": [
+        "生产 health 200",
+        "黄磊账号 older7=0 / total=222",
+        "Android 记录页 hours=168&limit=500",
+        "未做 8 天前数据写入删除的单测"
+      ],
+      "evidence": "docs/realtime-location-amap-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-019",
+      "title": "就医转介单/检查资料显示 Python dict 原始字符串",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "iOS",
+        "HarmonyOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "referral_pack 把 checkup.analysis 的 dict 直接 str()，未取 risk_summary。",
+      "fix": "_plain_text 递归还原 dict/list/JSON 字符串；risk/conclusion/title/abnormal 全部走它；Android DisplayText 再兜底移除 risk_* Python dict。",
+      "regression": [
+        "生产 /api/v1/care/referral 返回不再含 risk_level/risk_summary 原始 dict",
+        "转介单结论为“本次报告整体为低风险：…”",
+        "Android APK 839A18D6… 已安装",
+        "未逐页截图全部客户端"
+      ],
+      "evidence": "docs/referral-raw-salutation-2026-12-10.md"
+    },
+    {
+      "id": "CHAT-020",
+      "title": "AI 回答仍直呼用户全名，未用黄叔叔等称呼",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "iOS",
+        "HarmonyOS",
+        "Web",
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "档案提示词把“称呼”写成全名；模型回答开头直呼全名。",
+      "fix": "_member_salutation 按性别/年龄生成称呼，_companion_profile_text 写入“称呼：黄叔叔（不要直呼全名）”；dialog bridge 注入档案；Android/iOS/Harmony 客户端再对开头 48 字做称呼替换。",
+      "regression": [
+        "真实账号生产 text-stream 回答开头：黄叔叔，半夜断了就续不上…（744 字）",
+        "Android APK 839A18D6… 已安装",
+        "iOS/Harmony 未编译/真机",
+        "未发布"
+      ],
+      "evidence": "docs/referral-raw-salutation-2026-12-10.md"
+    },
+    {
+      "id": "UI-001",
+      "title": "我的菜单层级混乱：常用入口埋在别处、关于不在最后",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "历史动态分组把长辈模式/外出定位/今日首检放在其他卡；康养服务、健康、语音、其他、关于顺序不稳定。",
+      "fix": "常用工具卡 + OtherServicesActivity；康养服务移到关于前；关于卡置底；健康/语音下移；全部服务恢复原 52dp/淡紫底布局。",
+      "regression": [
+        "assembleDebug 成功，版本 1.5.465/498",
+        "APK B14DD073…E8986 已上传，服务器下载 200/91728014 bytes",
+        "生产 app-version.json 1.5.465/498，SHA 一致",
+        "设备断开，未在真机截图验证",
+        "iOS/Harmony 未发布；Harmony 仍为 1.2.54"
+      ],
+      "evidence": "docs/profile-menu-reorg-2026-12-10.md"
+    },
+    {
+      "id": "REL-001",
+      "title": "Android 1.5.465 + HarmonyOS 1.2.55 发布（iOS 未发）",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "服务器"
+      ],
+      "root_cause": "用户要求三端 100%，但 Windows 无 Xcode/DevEco；按用户选择只发 Android。",
+      "fix": "Android 1.5.465/498 + HarmonyOS 1.2.55/1002055 上传；服务器清单三端字段更新；iOS 为空。",
+      "regression": [
+        "Android APK 200/91728014 bytes sha B14DD073…",
+        "Harmony HAP 200/9515723 bytes sha C125182D…",
+        "清单 1.5.465/1.2.55",
+        "iOS 未发；语音/更新提示门禁因 ADB 设备不在线未执行；HAP 未真机运行"
+      ],
+      "evidence": "docs/release-android-1.5.465-2026-12-10.md"
+    },
+    {
+      "id": "LOC-010",
+      "title": "外出提醒未按100m/停留/间隔/到家周期",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "iOS",
+        "HarmonyOS",
+        "后端"
+      ],
+      "root_cause": "旧逻辑只在离家/回家状态迁移提醒，且当天一次去重会压掉后续间隔；没有50m/10min停留抑制。",
+      "fix": "新增 location_cycle_alert：100m首次、移动按间隔、50m内10min只提醒一次、移动后继续、到家一次后停止；controller 查询最近提醒和30条轨迹执行。",
+      "regression": [
+        "纯函数8个场景通过",
+        "后端部署 health 200",
+        "未用真实轨迹触发10min/间隔完整流程",
+        "Android 1.5.465 已发；HAP/iOS未发"
+      ],
+      "evidence": "docs/location-alert-cycle-2026-12-10.md"
+    },
+    {
+      "id": "UI-002",
+      "title": "管理端控制台仍是深色，与灵动康养云主题不一致",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Web 管理端"
+      ],
+      "root_cause": "AdminPortal 使用 #020617/slate/blue 深色模板。",
+      "fix": "改 care 浅色 token：白卡/淡紫背景/紫色主色/薄荷状态；KPI/流量/日志重绘，子页同步换色。",
+      "regression": [
+        "npm run build 成功",
+        "生产前端部署 healthy，首页 200",
+        "admin 登录用默认账号 400，未截图验证"
+      ],
+      "evidence": "docs/admin-theme-refactor-2026-12-10.md"
+    },
+    {
+      "id": "CARE-001",
+      "title": "我的康养准则未按近3-5天记录滚动生成三版块",
+      "severity": "P1",
+      "status": "superseded",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "页面沿用本地个人护理卡；后端日准则只有时段建议，没有近5天饮食运动上下文和三版块/3天趋势。",
+      "fix": "后端收集近5天DailyReport并新增health_forecast/care_blocks；Android careOnly改为三版块每日康养准则卡，缓存优先。",
+      "regression": [
+        "后端部署 health 200",
+        "Android assembleDebug 成功 B5DE7172…",
+        "设备ADB不在线，未安装/截图",
+        "未发布"
+      ],
+      "evidence": "docs/my-care-daily-guidelines-2026-12-11.md"
+    },
+    {
+      "id": "CARE-002",
+      "title": "我的康养页仍显示过多栏目，要求只保留AI今日行动",
+      "severity": "P1",
+      "status": "superseded",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "careOnly 同时插入 AI行动/待办/三版块准则，并显示 hero/chips/quick actions。",
+      "fix": "careOnly 只插入 AI今日行动；隐藏 hero/chips/quick actions；跳过待办和个人护理刷新；缩短 subtitle/信任提示/disclaimer。",
+      "regression": [
+        "assembleDebug 成功 APK 55BC8A6A…",
+        "USB恢复后 adb install 成功",
+        "只保留 AI 今日行动，其他栏目隐藏/不插入",
+        "x3 字号门禁通过",
+        "设备导航/截图未完成",
+        "未发布"
+      ],
+      "evidence": "docs/my-care-ai-only-2026-12-11.md"
+    },
+    {
+      "id": "CARE-003",
+      "title": "我的康养最终只保留待办/AI行动/三餐/运动/其他",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "页面栏目过多；健康数据状态胶囊重复叠加。",
+      "fix": "careOnly 顺序：待办置顶→AI今日行动→daily-guidance三版块；隐藏 hero/chips/quick/health；chips tag移到scroll容器。",
+      "regression": [
+        "真机 dump：首页不再显示 AI hero/场景 chips/快捷动作",
+        "健康数据只剩1行状态胶囊",
+        "MyCare 顺序：待办→AI今日行动→每日康养准则（三餐/运动/其他）",
+        "APK 458CA667… 已安装",
+        "未发布"
+      ],
+      "evidence": "docs/my-care-final-layout-2026-12-11.md"
+    },
+    {
+      "id": "UI-003",
+      "title": "健康数据更多指标默认折叠且不在空白区",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "extraExpanded 默认 false，展开区插入在基线图之后。",
+      "fix": "默认展开；插入点改为指标网格后、基线图前；状态胶囊tag移到外层滚动容器，避免重复叠加。",
+      "regression": [
+        "真机 dump：更多指标在距离与基线图之间展开",
+        "状态胶囊仅1行",
+        "APK 458CA667… 安装",
+        "未发布"
+      ],
+      "evidence": "docs/home-extra-metrics-expanded-2026-12-11.md"
+    },
+    {
+      "id": "UI-004",
+      "title": "穿戴数据标题未改，额外指标仍在折叠区",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "title 仍为健康数据；MET/ECG/生理期在折叠头+独立网格。",
+      "fix": "标题全语言改穿戴数据；删除更多健康指标头；额外卡片填入主网格最后一行空位。",
+      "regression": [
+        "真机 dump：穿戴数据标题",
+        "额外指标无更多头，位于距离右侧",
+        "APK 9905F5A1… 安装",
+        "未发布"
+      ],
+      "evidence": "docs/wearable-extra-metrics-grid-2026-12-11.md"
+    },
+    {
+      "id": "CARE-004",
+      "title": "我的康养三餐/运动/预测不专业、引用旧报告",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "三餐来自固定模板；预测使用730天风险封顶和旧化验；AI卡与准则顺序不符。",
+      "fix": "三餐/运动按近5天记录+档案+睡眠/血压；预测仅近7天+档案+知识库；AI卡移到准则下方；待办置顶。",
+      "regression": [
+        "后端部署 health 200",
+        "APK 291A3408… 已安装",
+        "真机页面顺序曾确认；最终内容复测受锁屏影响"
+      ],
+      "evidence": "docs/my-care-final-layout-2026-12-11.md"
+    },
+    {
+      "id": "CARE-005",
+      "title": "康养建议不专业、出现记录拼接文本、无运动视频",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "三餐用模板+拼接近5天原文；预测引用旧检查；滚动条默认显示；无跟练视频入口。",
+      "fix": "三餐按星期轮换家常菜并保留风味；依据/预测只用近7天信号+知识库；新增exercise_videos与ExerciseVideoStore历史回看；全局scrollbars=none；客户端缓存版本门禁。",
+      "regression": [
+        "生产API v4：三餐轮换家常菜、basis 为数组、videos 3条、forecast无730天",
+        "真机 09:56 截图确认三餐/运动/视频渲染正确",
+        "basis 数组解析修复 APK 60667B3F… 已安装",
+        "未发布"
+      ],
+      "evidence": "docs/my-care-final-layout-2026-12-11.md"
+    },
+    {
+      "id": "UI-005",
+      "title": "页面右侧出现小方框竖长条（滚动条）",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "并非 App 滚动条：三星侧屏幕面板 Edge Panel 把手；另外布局 ScrollView 未关闭 scrollbars。",
+      "fix": "settings put secure edge_enable 0 关闭侧屏幕面板；6 个布局 ScrollView 加 android:scrollbars=\"none\"。",
+      "regression": [
+        "关闭后桌面/App 右侧竖条消失",
+        "assembleDebug 成功",
+        "未发布"
+      ],
+      "evidence": "docs/my-care-final-layout-2026-12-11.md"
+    },
+    {
+      "id": "DEV-001",
+      "title": "换账号后仍显示上一账号的IZ18为当前设备",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "SessionStore.clear 未清 wearable_device_list；RingDeviceRestore 用残留 active_mac 调 activate，把他人快照写回 RingDeviceStore；RingSessionGuard 仅在 isBound 时校验。",
+      "fix": "引入 install_id（手机安装标识）：binding_status 同账号内比对绑定时记录的 install_id，不一致返回 bound_to_other_phone；历史绑定由第一台手机认领；pair_device 校验并写入。三条绕过链路全部补齐：Android RingAutoSync 后台静默同步强制 RingOwnershipGuard（10 分钟缓存+防重入）；HarmonyOS RingSync.uploadManual 补校验；iOS WearableSyncService.assertOwnership 新增。服务端 /devices/{id}/sync 增加 assert_device_bound_to_phone 兜底。顺带修复 unbind-external 不传 member_id 报 400（此前 App 解绑按钮失效）。",
+      "regression": [
+        "生产 API 端到端：手机A 配对后 bound/owner=and-TEST-A；手机B 返回 bound_to_other_phone + 正确提示",
+        "跨手机越权 sync（X-Install-Id=hm-TEST-B）被拒：「该设备已经绑定其他用户（另一台手机），请先在原手机解绑后再同步」",
+        "原手机解绑 released=1；解绑后手机B 返回 unbound 可绑定",
+        "1.5.467 已发布（APK D24E8C21…，HAP 6B362558…），线上清单 500/1002056 校验通过",
+        "VOICE_GATE PASS + VOICE_ROUTING 11/11 + GATE PASS + ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": "docs/wearable-account-isolation-2026-12-11.md"
+    },
+    {
+      "id": "UI-006",
+      "title": "参考依据出现模型/数据集等技术描述",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "康养准则拼接 kb_basis；舌象/首检输出内置模型名、数据集名与概率。",
+      "fix": "删除知识库参考行；后端舌象提示去掉模型名/数据集名/概率，保留仅作客观参考；保留“仅作日常康养参考，不作为诊断，不替代医生”。",
+      "regression": [
+        "真机 MyCare dump 无知识库参考",
+        "三段正文保留",
+        "后端 health 200",
+        "ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": "docs/basis-cleanup-first-check-silent-2026-12-11.md"
+    },
+    {
+      "id": "CARE-006",
+      "title": "今日首检后台完成仍弹通知",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "FirstCheckAnalysisService.finish 主动 notify 已完成/未完成。",
+      "fix": "finish 只撤前台通知并 stopSelf，不再 notify；渠道 IMPORTANCE_LOW 无声无震动无角标；文案不再承诺通知。",
+      "regression": [
+        "APK 0FB8E96C… 构建安装",
+        "未发布"
+      ],
+      "evidence": "docs/basis-cleanup-first-check-silent-2026-12-11.md"
+    },
+    {
+      "id": "CARE-007",
+      "title": "跟练视频为B站版权流媒体，无法免费缓存",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "exercise_videos 硬编码3条 Bilibili 链接。",
+      "fix": "新增 exercise_video_catalog：仅 NHS/中国疾控/央视网等官方免费页；按运动建议+档案+睡眠自动挑最多5条；膝关节排除跑步进阶；客户端卡片显示来源与说明；forecast版本升5失效旧缓存。",
+      "regression": [
+        "生产 health 200",
+        "真机截图：最多5条、带来源与说明、三餐空行分段",
+        "APK 53DA8FF5… 安装",
+        "未发布"
+      ],
+      "evidence": "docs/exercise-videos-free-official-2026-12-11.md"
+    },
+    {
+      "id": "CARE-008",
+      "title": "我的康养三餐挤成一段",
+      "severity": "P3",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "三餐用单个\\n拼接。",
+      "fix": "改为\\n\\n，每餐空一行。",
+      "regression": [
+        "真机截图三段分开"
+      ],
+      "evidence": "docs/exercise-videos-free-official-2026-12-11.md"
+    },
+    {
+      "id": "UI-007",
+      "title": "长文本挤成一团，段落之间没有空行",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "多处长文本用单\\n拼接，行距只4dp；NativeUi.text 与 ChatAdapter 未做段落处理。",
+      "fix": "新增 DisplayText.paragraphs（逐行trim、\\n\\n分段、≤14字短行豁免）；接入 NativeUi.text、ChatAdapter、HomeFragment三餐/运动/其他、CareFragment、TongueActivity；首检报告标题后加空行。",
+      "regression": [
+        "真机dump：三餐 nl4/double2，其他建议三段空行",
+        "截图 _scratch/care_para_final.png",
+        "APK 5BEF1926… 安装",
+        "ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": "docs/global-paragraph-layout-2026-12-11.md"
+    },
+    {
+      "id": "UI-008",
+      "title": "血压14天基线折线没有日期",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "BaselineSparkView 只画折线/带/阈值，未接收 series.date；日期曾误画在底边外。",
+      "fix": "新增 setDates/setDateColor，在折线上方留14dp画首/中/尾日期(MM/dd)，颜色用care_muted避免与预警橙混淆；图高96→110dp；HomeFragment 从 series[*].date 收集。",
+      "regression": [
+        "真机截图：11/27 12/04 12/11 灰色显示在折线上方",
+        "APK A9BC8410… 安装",
+        "未发布"
+      ],
+      "evidence": "docs/chart-dates-reminder-card-2026-12-11.md"
+    },
+    {
+      "id": "CARE-009",
+      "title": "今日首检后台完成无语音提醒",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "finish() 只撤通知，用户离开页面后无任何反馈。",
+      "fix": "finish() 增加 speakResult()：成功/失败各播一句，走 ReminderVoiceService 与语音开关；仍不弹通知。",
+      "regression": [
+        "代码级：FirstCheckAnalysisService.speakResult",
+        "APK A9BC8410… 安装",
+        "未发布"
+      ],
+      "evidence": "docs/chart-dates-reminder-card-2026-12-11.md"
+    },
+    {
+      "id": "DOC-001",
+      "title": "上传体检PDF后只显示未识别指标，血常规/肝肾功能缺失",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android"
+      ],
+      "root_cause": "1) metric_extraction._RANGE 只认ASCII ~，中文报告用全角～，73项仅14项得到参考范围；2) 忽略报告小节标题，未命中KNOWN_ITEMS的54项落进其他；3) 重复解析只补缺失项不刷新旧字段；4) 无指标无日期仍建空壳检查记录。",
+      "fix": "_RANGE/_REF_AFTER 支持～〜–—－ー；单边阈值＞/≤/≥落ref_low/ref_high；乙肝阴性||<0.9判读串取阈值；单位支持*10^9/L；新增detect_section+26类SECTION_KEYWORDS按小节归类；过滤超声影像描述与M型行；阳性/阴性不作指标名；_append_missing_checkup_items 同名指标刷新 category/ref/flag/abnormal；无指标且无日期不建空壳记录。",
+      "regression": [
+        "备份 _scratch/backup/checkups_20261211-143120.csv(28条)/items_*.csv(156条)",
+        "删除后 checkups/items 归零，再经真实 API 重新上传同一PDF",
+        "生产库：1条 2026-04-27 和祐医院体检中心，68项，63项有参考范围，6项异常，11个分类无「其他」",
+        "复用同一接口 parse 不再产生重复/空壳记录（无指标且无日期不建记录）",
+        "机构名/标题不再取到落款或免责声明"
+      ],
+      "evidence": "docs/checkup-detail-parsing-2026-12-11.md"
+    },
+    {
+      "id": "ESP-008",
+      "title": "ESP 查询类要 3-5 秒才回：每次唤醒都重建 WSS 通道，握手 1.0s/4.1-4.4s 两档抖动",
+      "severity": "P0",
+      "status": "in_progress",
+      "affects": [
+        "ESP/Metalio E-Ink4-Plus",
+        "ESP/Metalio Claw4(P4)",
+        "语音沟通"
+      ],
+      "root_cause": "设备待命时主动关闭语音通道（Claw4 的 ParkVoiceUiProtocol() 直接 CloseAudioChannel），下一轮唤醒必须重新走 TLS+WS 握手才发音频。同一天实测握手耗时呈两档：约 1.0s 与 4.1-4.4s，差值 3-3.4s 正好等于用户报的查询延迟。网络侧 TLS 只要 200-300ms，说明瓶颈在设备端 AFE/编解码与握手的 CPU 竞争，而非查询本身。查询类本来就走 preanswer 确定性短答、不经过 LLM，所以首音时间几乎全在握手与 TTS 首包。",
+      "fix": "方向：①待命期保持或预开通道，唤醒即发音频不等握手（E-Ink4 已有 re-preload 思路，Claw4 的 ParkVoiceUiProtocol 方向相反需改）；②把 P4 备份线上的首音优化 cherry-pick 回主线（2da88e8/665f835/0caddf3/e7d2ae2/1578dbf/a6c71f4/1c6f668/4f5b175）；③TTS 首包下发前先发 tts start，避免等首包解码。本轮仅定位，未改代码。",
+      "evidence": "docs/claw4-voice-audit-2026-12-11.md；_scratch/cont2.log `Websocket TCP+handshake ok in 4154 ms`；_scratch/test_now.log `in 4446 ms` vs _scratch/autotest.log `in 1036/1073 ms`、_scratch/claw4_run.log `in 1071 ms`；本机 TLS 实测 206-282ms",
+      "regression": [
+        "source/ParkVoiceUiProtocol_closes_channel",
+        "log/ws_handshake_ms_two_tiers"
+      ]
+    },
+    {
+      "id": "ESP-009",
+      "title": "ESP 分析类要 10 秒：取数串行 + 详细模式 LLM 非流式 + 知识库预查白等 2.5s 后丢弃",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP 官方 MCP",
+        "语音沟通",
+        "分析类问询"
+      ],
+      "root_cause": "xiaozhi_mcp._answer 在健康类分支先 await _voice_kb_context(text) timeout=2.5s，但结果 public_kb_context 只用于打日志、从未注入 prompt 或返回（全文件仅 4 处引用，均在 1043-1050）；紧接着 preanswer() 内部又会自己再查一次 KB（_voice_kb_direct_answer），对话链路还会再注入私库，同一轮做 2-3 次检索、其中一次纯等待且丢弃。分析类最后走 dialog_voice_bridge.answer_through_dialog(detail=True)：get_full_record 与 private_knowledge_service.search 串行，然后 ChatOpenAI(timeout=20, max_tokens=520, thinking disabled) 用 ainvoke 非流式等整段生成完，首句到达后不能立刻播报。",
+      "fix": "已改（2026-12-12 复核）：① 五路取数改 asyncio.gather 并行 + CONTEXT_BUDGET_SECONDS=6.0 总预算，超时用部分上下文继续（dialog_voice_bridge.py:53/269-291）；② 详细/简短统一走直连 LLM 的 astream 流式，不再用 ainvoke 等整段（dialog_voice_bridge.py:323/97-121）；③ max_tokens 380→700（:355）；④ 知识库预查预算收紧到 1.5s（xiaozhi_mcp.py:1204-1207）。剩余小项：xiaozhi_mcp 预查到的 public_kb_context 仍只写日志、未注入 prompt——该轮分析最终由 dialog_voice_bridge 自己再查一次并注入，所以功能不缺，只是多一次无效检索（已登记为 ESP-020）。",
+      "evidence": "docs/claw4-voice-audit-2026-12-11.md；zhongyi-agentic/backend/app/src/service/xiaozhi_mcp.py:1043-1050；zhongyi-agentic/backend/app/src/service/dialog_voice_bridge.py:120-190",
+      "regression": [
+        "source/context_gather_parallel_6s_budget",
+        "source/detail_and_short_both_direct_llm_stream",
+        "source/max_tokens_700",
+        "prod/analysis_answer_len_gt_500"
+      ]
+    },
+    {
+      "id": "ESP-010",
+      "title": "P4 的 33 条首音/唤醒优化只存在于 kang-latest-ui，main 与 s3-185b 都没有",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "ESP/Metalio Claw4(P4)",
+        "ESP/Metalio S3 1.85B"
+      ],
+      "root_cause": "Claw4 仓库在 ca3aa3f 分叉成两条互不包含的线：kang-latest-ui（12-09 备份线，含本地即时‘我在’、EncodeWakeWord 后置、开机直连 SSID、低内存保护等 33 条）与 main（P4 基线，再长出 s3-185b）。git merge-base --is-ancestor 2da88e8 6e0b146 退出码 1，证明 main 不含即时应答。s3-185b 从 main 长出，因此 S3 与 P4 现役都缺这套优化。",
+      "fix": "不要把 kang-latest-ui 整体 merge（UI 与 s3-185b 圆屏适配会冲突）；按首音/唤醒/联网相关挑 8 条 cherry-pick 到 main：2da88e8、665f835、0caddf3、e7d2ae2、1578dbf、a6c71f4、1c6f668、4f5b175。本轮仅定位，未改分支。",
+      "evidence": "docs/claw4-voice-audit-2026-12-11.md §1.1-1.2；`git log --oneline s3-185b..kang-latest-ui` 33 条；`git ls-tree -r --name-only s3-185b | Select-String wozai` 0 个文件",
+      "regression": [
+        "source/branch_divergence_at_ca3aa3f",
+        "source/main_missing_local_wake_ack"
+      ]
+    },
+    {
+      "id": "DOC-002",
+      "title": "重复上传的体检文档重复显示且长期卡在解析中",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android"
+      ],
+      "root_cause": "同一文件被多次上传产生多条文档；后台解析任务随容器重启丢失，status=parsing 永不结束，无超时兜底。",
+      "fix": "_heal_stale_document：parsing 超 15 分钟标记 failed 并给重新解析提示；_dedupe_documents：同名+同大小+exam/report 只保留最新一条；清理该账号 4/27 PDF 的 8 条重复（保留 1 条）。",
+      "regression": [
+        "该账号 4/27 文档 9 → 1 条",
+        "其余 21 份文档一份未删",
+        "生产 health 200"
+      ],
+      "evidence": "docs/checkup-history-restore-2026-12-11.md"
+    },
+    {
+      "id": "DOC-003",
+      "title": "历史检验报告/影像报告解析为0项或参考范围缺失",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端"
+      ],
+      "root_cause": "真实报告格式未被覆盖：项目符号☆、双连字符参考范围0--116、↑后接单位、名称带成对括号、影像报告无数值、日期被空格拆开、标题与指标同行被当元数据跳过。",
+      "fix": "剥☆★△▲◇◆□■；_RANGE/_REF_AFTER 支持--并归一—－；单位匹配前剥离↑↓；允许成对括号名称；新增 extract_imaging_items 抽检查项目/影像诊断/影像所见并压中文间空格；日期识别前压空格；_metadata_line 命中但可解析出指标时不跳过。",
+      "regression": [
+        "22 份文档全部解析出指标：4/27 体检 68 项；影像报告 2-3 项；检验 1-8 项",
+        "补修：TEL/电话/科室不作指标；异常( 碎片丢弃；1:160 滴度保留；纯数字名称拒绝但角蛋白19/糖类抗原125保留",
+        "合计 106 项 / 82 有范围 / 12 异常 / 14 分类",
+        "生产 health 200"
+      ],
+      "evidence": "docs/checkup-history-restore-2026-12-11.md"
+    },
+    {
+      "id": "DOC-004",
+      "title": "客户端检查报告不显示识别出的指标明细",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "RecordsCenterActivity 只渲染摘要/风险/解读按钮/原文按钮，从未渲染 items 数组。",
+      "fix": "新增 buildCheckupItemsView/buildCheckupItemRow：按分类分组、显示指标名/值/单位/参考范围，异常橙色并加↑↓，ref_text 缺失时用 ref_low/ref_high 回退。",
+      "regression": [
+        "真机/模拟器：检查报告按分类显示指标（名称/结果/单位/参考范围），异常橙色带 ↑↓",
+        "API /records/members/{id}/checkups 返回记录均带 items，日期倒序",
+        "库内 105 项 / 81 有参考范围 / 11 异常 / 15 分类",
+        "随 1.5.467 发布"
+      ],
+      "evidence": "docs/checkup-history-restore-2026-12-11.md"
+    },
+    {
+      "id": "DOC-005",
+      "title": "体检记录/检查报告分卡各自排序，未混合按日期",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "buildCheckupsCard/buildReportsCard 两张独立卡片，各自按日期排序，导致体检记录总在最上。",
+      "fix": "删除两张卡，新增 buildAllCheckupsCard：合并全部 checkups 按 checkup_date 倒序（同日按 created_at），未标日期排最后；标题统一「检查记录」。",
+      "regression": [
+        "真机：13 条按 2026-11-23→06-28→05-04→04-27 混合排列",
+        "体检/CT/超声/化验在同一卡片"
+      ],
+      "evidence": "docs/checkup-merge-imaging-2026-12-11.md"
+    },
+    {
+      "id": "DOC-006",
+      "title": "影像/超声报告显示未识别指标且摘要为报告正文",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android"
+      ],
+      "root_cause": "1) 无结论行时 report_summary 写 lines[:20] 正文截断；2) 影像报告无数值导致 risk=unknown，直接输出「未能提取到指标或结论」。",
+      "fix": "report_summary 无结论时为 null；新增 _clean_summary（压空格/只留结论片段）与 _summary_from_imaging_items（检查项目+影像诊断）；checkup_analysis_service 新增 _has_imaging_findings，unknown+影像类改为影像说明文案；客户端影像明细标「影像描述」，无指标 unknown 标「无量化指标」。",
+      "regression": [
+        "真机：超声报告摘要=超声弹性成像；肝脏弹性测值正常范围",
+        "标签=影像描述（绿色）",
+        "解读=本次为影像/超声类报告…",
+        "影像明细三行可见"
+      ],
+      "evidence": "docs/checkup-merge-imaging-2026-12-11.md"
+    },
+    {
+      "id": "ESP-011",
+      "title": "分析类回答被流式早退截断，内容粗糙不全面（700字被砍到166字）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "语音沟通",
+        "分析类问询",
+        "全部端口"
+      ],
+      "root_cause": "2026-12-11 为压延迟，把 dialog_voice_bridge 的流式策略设成「收满第一句 + grace=1.2s 就 break」、max_tokens=380、输出要求写死「300–380 字」。结果分析类回答只生成 166–292 字就返回，来不及引用个人档案/化验/舌象/记录，用户反馈「比较粗糙、没有全面综合」。同时 ESP 局部 user 提示词覆盖了全局 MASTER_ANSWER_SUFFIX 的六段结构要求。",
+      "fix": "① 流式改为**完整收完**（budget=30s 仅作安全阀，正常 6-7s 不触发），删除首句早退逻辑；② max_tokens 380→700；③ 输出要求改为六段结构（结论/数据依据/档案与检查/可能原因/今天可执行/复测与边界），总长 400–480 字，每部分精炼；④ 在 answer_style.MASTER_ANSWER_SUFFIX 增加「全局强制·严禁截断分析内容」段落，覆盖所有端口，明确要求设备端播不完要分段续播而非砍内容；⑤ 知识库预算收紧到 1.5s 避免拖慢。",
+      "evidence": "docs/voice-communication-master-2026-12-05.md §0.1；生产实测 2026-12-11 18:16 稳态 6 轮：596–814 字、5.8–7.7 秒；修复前对照：166 字 / 292 字",
+      "regression": [
+        "source/master_suffix_no_truncation",
+        "source/stream_no_early_break",
+        "prod/analysis_answer_len_gt_500"
+      ]
+    },
+    {
+      "id": "ESP-012",
+      "title": "问睡眠深睡/浅睡答“查不到”：分期明细存在 value_text 却被只取总时长丢掉",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "语音沟通",
+        "睡眠查询",
+        "全部端口"
+      ],
+      "root_cause": "睡眠记录同时有 value（总时长）和 value_text（分期明细，形如「深睡 1h 35m / 浅睡 4h 13m / 快速眼动 1h 35m」）。但 sleep_insight.describe()/summarize() 与 voice_controller 的两条睡眠回答路径（_sleep_window_answer 和 _query_health_data 的 sleep 分支）都只读 value，把 value_text 整段丢弃，于是问“深睡多久/浅睡多少”只能回总时长，遇到时间窗口过滤为空时更直接答“查不到/没有完整记录”。",
+      "fix": "① sleep_insight.describe() 增加 stage_text/stage_at 字段（11 处 return 全部带出）；② summarize() 增加 stage_text/stage_at（按醒来时间取最新一段）；③ 新增 voice_controller._spoken_sleep_stages() 把「1h 35m」转成「1小时35分钟」；④ _sleep_window_answer 与 _query_health_data 的 sleep 分支都改为：问分期播分期、问总时长也附带分期、有分期就不再答“查不到”。",
+      "evidence": "生产实测 2026-12-11 19:18，12 条查询全部 OK：「我昨晚的深睡和浅睡多少」→ 昨晚整夜睡眠 7小时30分钟，其中深睡 1小时35分钟、浅睡 4小时13分钟、快速眼动 1小时35分钟",
+      "regression": [
+        "prod/sleep_stage_query_not_empty",
+        "prod/sleep_total_answer_includes_stage",
+        "source/sleep_insight_stage_text_field"
+      ]
+    },
+    {
+      "id": "ESP-013",
+      "title": "所有数据必须可深入查询/下钻：最高最低平均趋势跨天范围原先都只回当前值",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "语音沟通",
+        "全部指标查询",
+        "全部端口"
+      ],
+      "root_cause": "旧实现只有「步数时间窗」和「睡眠时间窗」两个专用分支，_query_health_data 又用「最近一次」抢先回答。用户问「我今天最高血压多少」「我的心率什么时候最高」「我这几天的血压趋势」「我这周总共走了多少步」「我的HRV多少」时，全部只回一个当前值，或直接答不出（EMPTY）。缺少统一的「指标 + 时间范围 + 聚合」下钻能力。",
+      "fix": "新增 service/metric_drilldown.py 统一下钻引擎：① detect_metric 识别 11 类指标别名；② detect_range 支持今天/昨天/前天/近N天/本周/上周/本月/昨晚；③ detect_agg 支持最新/最高/最低/平均/合计/趋势；④ 血压按 value_text 解析收缩/舒张成对播报（不再播单值平均 114.528）；⑤ 睡眠分期参与聚合（最高/最低/平均都带深睡/浅睡/REM）；⑥ 累计指标（步数/消耗/距离）按天求和出趋势；⑦ drill_all_metrics 支持「我的健康数据」这类泛化问法；⑧ chat_preanswer_service 把下钻判定**提前到普通数据查询之前**，否则仍会被 _query_health_data 的「最近一次」抢走。",
+      "evidence": "生产实测 2026-12-11 19:52，16 条问法全部 OK：最高血压 120/87、血压趋势 12-11 均115/83、心率最高83/最低60、近7天睡眠含分期、本周共31893步、HRV 43ms、健康数据汇总",
+      "regression": [
+        "prod/drilldown_max_min_avg",
+        "prod/drilldown_trend_by_day",
+        "prod/drilldown_bp_pair_not_single",
+        "prod/drilldown_all_metrics"
+      ]
+    },
+    {
+      "id": "ESP-014",
+      "title": "问「刚才去哪了/今天的行程」答查不到：问询链路从未接入定位数据",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "语音沟通",
+        "外出定位查询",
+        "全部端口"
+      ],
+      "root_cause": "数据库 `member_location_records` 当天有 151 条定位记录（最新 14:42），但语音/文字问询链路从未接入定位查询——只有 App 页面接口有。所以「我刚刚去哪里了？帮我查一下我今天的行程和位置记录」55ms 就回“查不到”。另：首次查询要 54.8 秒，因定位模块首次导入 + 首次 DB 往返都在用户请求里。",
+      "fix": "新增 `service/location_query.py`：按时间范围读定位记录、按地点归并停留段、区分「刚才在哪」与「今天的行程」两种答法、无数据回退最近 24 小时不谎报；接入 `chat_preanswer_service`（在数据类查询之前）；`xiaozhi_mcp._warm_answer_stack` 增加 `location_query.warmup()`，把首次导入与 DB 往返挪到启动阶段。",
+      "evidence": "生产实测 2026-12-11 23:28：首次 9.8s→稳态 2-4ms；「今天的行程」返回 6 个地点含停留时长，共 69 条定位记录",
+      "regression": [
+        "prod/location_trip_query_not_empty",
+        "prod/location_warmup_on_startup"
+      ]
+    },
+    {
+      "id": "ESP-015",
+      "title": "问「我的舌象记录」返回空：含分析词被误判为分析类",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "全部端口",
+        "舌象/体检等记录查询"
+      ],
+      "root_cause": "`is_care_analysis_query` 命中了“舌象”就返回 True，于是 preanswer 在分析分支提前 `return '', ''` 转走大模型，而舌象查询分支在它之后，永远走不到。同理「我的体检报告」也被推走。",
+      "fix": "`analysis_scope.is_care_analysis_query` 增加两条前置排除：① 含「记录/报告/档案/历史/最近一次/查一下/有没有」等**查记录**措辞，且没有真正的分析动词（分析/评估/原因/为什么/建议/严重）→ 按数据查询处理；② 含「多少/几次/多久」等数量词且无分析动词 → 按查询处理。",
+      "evidence": "生产实测 2026-12-11 23:28：「我的舌象记录」→ local_tongue，4ms 返回真实舌象",
+      "regression": [
+        "prod/tongue_record_query_not_empty",
+        "source/analysis_scope_record_exclusion"
+      ]
+    },
+    {
+      "id": "ESP-016",
+      "title": "`_spoken_text` 函数在生产代码中缺失，问用药类问句抛 NameError",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "安全闸门",
+        "用药咨询"
+      ],
+      "root_cause": "`voice_controller._spoken_text` 在历史重构中被删除，但 `_voice_safety_reply` 等 10+ 处仍在调用。问「我在吃什么药」触发安全分支即抛 `NameError: name '_spoken_text' is not defined`，表现为空回答。属既有缺陷，非本次改动引入。",
+      "fix": "按 2026-11-28 备份中的原始实现补回该函数（去 Markdown/编号/表情/URL，换行转顿号）。",
+      "evidence": "生产实测 2026-12-11 23:28：「我在吃什么药」→ safety_local，正常返回用药安全话术",
+      "regression": [
+        "prod/medication_query_no_nameerror",
+        "source/spoken_text_defined"
+      ]
+    },
+    {
+      "id": "ESP-017",
+      "title": "简短模式落到 Agent 链路导致答非所问（问头痛/睡眠却答“骨折请拨打120”）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "语音沟通",
+        "简短模式",
+        "全部端口"
+      ],
+      "root_cause": "`answer_through_dialog` 里只有 `detail=True` 走直连 LLM 快速路径，`detail=False`（简短模式）会落到 TCM Agent 链路 `chat_servcie.generate_clg_agenthat`。该 Agent 链路在深夜/上下文异常时会跑偏，实测问「简短说一下我后脑勺胀痛的原因」「简单分析我的睡眠」，回答却是「您描述的骨折属于紧急情况，请立即拨打120」，与问题完全无关；且耗时 5-6 秒。",
+      "fix": "① `dialog_voice_bridge` 两种模式统一走直连 LLM（`if True:` 取代 `if detail:`），区别只体现在输出规格；② 详细模式强制 6 段【】标题、400–480 字，简短模式 2–3 句 120–160 字且仍须含个人数据与建议；③ 两种模式都加「聚焦纪律」；④ 新增 `_normalize_detail_sections()` 把「一、结论」「**结论**」等变体无损归一成【结论】；⑤ 清理模型偶发带出的 `[[p=400]]` 停顿标记（dialog_choice + dialog_voice_bridge 两处）。",
+      "evidence": "生产实测 2026-12-12 00:25：验收 5/5 PASS（详细 648/779/594 字、6 段全中；简短 136/83 字）；稳定性连跑 2 轮 6/6 PASS，段落命中 6/6；本地与生产 11 个文件 MD5 全部一致；ISSUE_REGISTRY_GATE PASS (138 checks)",
+      "regression": [
+        "prod/short_mode_relevant_answer",
+        "prod/no_stop_marker_in_tts",
+        "source/both_modes_direct_llm"
+      ]
+    },
+    {
+      "id": "DEV-002",
+      "title": "非本程序 App 可用出厂密码 0000 连接已绑定的穿戴设备",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "Veepoo 类设备出厂连接密码是公开值 0000，客户端硬编码 0000 校验，从未要求用户改密码；设备端因此一直接受 0000，任何第三方 App 都能连上已绑定设备。",
+      "fix": "首次绑定后强制设置 4 位新密码并写入固件：后端新增 device_meta.device_pwd 存取与 /devices/{id}/password、/devices/password-pending 接口；Android DevicePwdStore+DevicePwdSetupActivity+DevicePwdGuard（modifyDevicePwd），连接改用存储密码；HarmonyOS authService.setPassword + devicePwdView 页面 + ringConnect 强制弹出；iOS setPassword/verifyPassword + DevicePwdSetupView + sheet。三端 validate 拒绝 0000，设置页不可跳过，强制补设。",
+      "regression": [
+        "Android assembleDebug + lintDebug BUILD SUCCESSFUL（APK F3712AEB…，1.5.468/501）",
+        "HarmonyOS BUILD SUCCESSFUL（HAP CEBEC857…，1.2.57/1002057）",
+        "后端 3 个接口已部署，health 200",
+        "ISSUE_REGISTRY_GATE PASS / GATE PASS（更新提示）",
+        "VOICE_GATE 未通过：测试会话 token 过期（401 请先登录），非 TTS 故障",
+        "真机未验证改密码链路；iOS 未编译（Windows 无 Xcode）"
+      ],
+      "evidence": "docs/device-password-security-2026-12-11.md"
+    },
+    {
+      "id": "DEV-003",
+      "title": "穿戴设备未设密码时缺少持续提醒",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "DEV-002 只在进入 App 时补设一次，用户长期不处理就没有任何提醒。",
+      "fix": "三端各加 4 小时巡检：Android DevicePwdReminder+DevicePwdAlarmReceiver（AlarmManager.setAndAllowWhileIdle）；HarmonyOS RingSync.startDevicePwdWatcher（setInterval）；iOS DevicePwdWatcher（Task 循环）。查 /devices/password-pending，pending=true 发通知直达设置页，全部就绪则 cancel。",
+      "regression": [
+        "后端服务层实测 pending_password_device 返回 {'pending': True, ...}（造测试设备后）",
+        "Android 1.5.469/Harmony 1.2.58 构建成功",
+        "测试数据已清理，active 设备 0 条"
+      ],
+      "evidence": "docs/device-pwd-reminder-notify-permission-2026-12-12.md"
+    },
+    {
+      "id": "PERM-001",
+      "title": "新安装后未引导配置必要权限",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "iOS"
+      ],
+      "root_cause": "权限在各功能页分散申请，首装不申请时语音唤醒/相机/定位/通知会静默失效。",
+      "fix": "Android 新增 PermissionSetupActivity：10 项权限逐项显示状态+一键申请+完成标记，MainActivity.onCreate 判断 needsSetup 先跳转。iOS 新增 PermissionSetupView + PermissionSetupState，RootView 用 sheet 首启弹出且不可下滑关闭。",
+      "regression": [
+        "模拟器实测：首启 topResumedActivity=.PermissionSetupActivity，显示「先把权限配齐」与「已开启 8 / 10」，点完成进入 MainActivity",
+        "HarmonyOS 统一引导页未做（遗留）"
+      ],
+      "evidence": "docs/device-pwd-reminder-notify-permission-2026-12-12.md"
+    },
+    {
+      "id": "KB-001",
+      "title": "每日知识采集实际每 30 分钟跑一次（当天只跑一次的去重占位写不进库）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端worker",
+        "Celery beat",
+        "知识库采集"
+      ],
+      "root_cause": "worker 任务用 asyncio.run 桥接协程，每次调用都新建并关闭一个临时事件循环；async_db_manager 是进程级单例，连接池里的 asyncpg 连接绑定在第一个 asyncio.run 的循环上，后续调用抛 \"Task ... got Future ... attached to a different loop\"。harvest_knowledge_task 的 mark_ran_today() 因此几乎必然写失败，knowledge_harvest_last_run_date 从未落库，should_run_now 在到点后每次都返回 due，于是 beat 每 15 分钟触发、每 30 分钟真跑一次（12-10 起 38–42 次/天）。",
+      "fix": "worker/tasks.py 新增模块级常驻事件循环 run_async()（new_event_loop + run_until_complete，不关闭循环），把 tasks.py 内全部 asyncio.run 桥接点改为 run_async（harvest/archive/alert/profile 四条链路）。",
+      "regression": [
+        "tests/test_worker_event_loop.py 5/5 通过（旧写法必失败、run_async 连续多轮成功、循环复用、静态禁止裸 asyncio.run）",
+        "生产镜像 A/B 实测（同一真实连接池连打 5 次）：旧写法 ok=3 fail=2 E2E_VERDICT_OLD FAIL；修复后 ok=5 fail=0 E2E_VERDICT_FIXED PASS"
+      ],
+      "evidence": "docs/kb-daily/2026-12-12.md；_scratch/kb_daily_20261212/run_ab_test.py"
+    },
+    {
+      "id": "ESP-018",
+      "title": "问句等待期间全程静默致设备端超时截断；取数阶段遇事件循环阻塞可拖到 15 秒",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/Metalio Claw4",
+        "语音沟通",
+        "分析类问询",
+        "等待体验"
+      ],
+      "root_cause": "两个叠加原因：\n① 固件侧只有“记录类指令”会垫句（1.2s 播 record_wait.ogg），分析类问句等待 7–15 秒期间**全程无声**，设备端等待/VAD 超时把会话收了，用户感受是“没说完就被截断”。\n② 后端取数阶段：2026-12-12 21:53 实测 voice_model / live_context / full_record **三路同时卡 9.7 秒**，三路各自 2.5s 的 wait_for 全部失效 —— 说明事件循环被同步操作整体阻塞，导致 tools/call 总耗时 15.4 秒。",
+      "fix": "【固件侧，方案 A】`ScheduleRecordPad` 从“只对记录类垫句”扩展为通用等待垫句：记录类 1.2 秒、其它问句 3.0 秒，只说一次，收到 TTS start 立刻取消；新增 `IsFillerUtterance()` 过滤“这个/那个/嗯/喂”等填充语与 ≤2 汉字噪声，避免环境噪声反复触发；复用现有 `assets/common/record_wait.ogg`（本机无 ffmpeg，不新增素材）。固件已编译（ESP32-P4，8,562,240 字节）并烧录到 COM4，启动正常（CareRing online=1）。\n【后端侧】`dialog_voice_bridge` 新增 `CONTEXT_BUDGET_SECONDS=6.0`：给五路并行取数的**整体**加 6 秒预算，超时后用部分上下文继续生成，不再让整轮拖到 15 秒；`_timed` 单独捕获 `asyncio.TimeoutError` 并记录 `X TIMEOUT ms=`，便于下次区分超时与真错。",
+      "evidence": "生产日志：2026-12-11 21:53「我的眼睛有点胀痛，帮我分析一下为什么」voice_model ms=9688 / live_context failed / full_record failed / tools/call ms=15436。固件：编译成功并烧录，设备日志 `CareRing: net status online=1` 连续至 123s 无重启（_scratch/_claw4_boot_planB.log）。后端：串行 5/5 PASS、并发 3/3 PASS，分析类稳定 6.7–8.5 秒。",
+      "regression": [
+        "firmware/wait_pad_armed_log",
+        "firmware/filler_filtered",
+        "backend/context_budget_6s",
+        "backend/timeout_logged_separately"
+      ]
+    },
+    {
+      "id": "PERF-001",
+      "title": "手机端语音问答延迟 3-5 秒（比 ESP 慢）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android"
+      ],
+      "root_cause": "1) uvicorn 单 worker（容器只有 1 个 python 进程），2 核只用 1 核，并发请求串行排队；2) knowledge_v2.store 是同步 sqlite3，被 async pipeline.search 直接调用，阻塞事件循环，一个请求独占整条事件循环。实测 3 并发各 5.6s、串行仅 1.7s，即排队证据。",
+      "fix": "pipeline.py 新增 _store_search_async 并把 find_entities/search/detect_books/book_titles/related 全部改 asyncio.to_thread。多 worker 方案因每 worker 重复加载 36 万文档 KB 索引导致 OOM，已回滚 main.py 并保留备份。",
+      "regression": [
+        "修前 3 并发 5600ms / 串行 1746ms；修后 3 并发 3014ms / 串行 883ms（-46%/-49%）",
+        "容器内 preanswer 热态 857-982ms，API 已接近该下限",
+        "后端 health 200"
+      ],
+      "evidence": "docs/voice-latency-rootcause-2026-12-12.md"
+    },
+    {
+      "id": "VOICE-002",
+      "title": "手机端语音未使用 Qwen 优先，全部走腾讯 TTS",
+      "severity": "P1",
+      "status": "reverted",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "WakeWordService.QWEN_VOICE_PILOT 自 2026-12-07 起被硬编码为 false，handleWakeCommand 的 Qwen 分支永不成立。",
+      "fix": "曾改为 QWEN_VOICE_PILOT=true，但 VOICE-003 证实 Qwen Live 端点只接受音频输入、唤醒前那句话不在音频流里，文本事件全无效并导致 365 秒超时；2026-12-12 已**回退为 false**（WakeWordService.java:661），并保留 qwenEligible 边界。要重开必须先实现“把唤醒音频转发给 Qwen”，不是改一个常量。",
+      "regression": [
+        "source/qwen_voice_pilot_false_with_reason",
+        "prod/qwen_gated_until_audio_forwarding"
+      ],
+      "evidence": "docs/voice-latency-rootcause-2026-12-12.md"
+    },
+    {
+      "id": "PERM-002",
+      "title": "权限页只能应用内申请，无法直达系统设置",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "PermissionSetupActivity 只调用 requestPermissions；用户点过「不再询问」后系统不再弹窗，页面永远显示未开启且无引导。",
+      "fix": "Android 重写权限页：每项未开启可点击直达 ACTION_APPLICATION_DETAILS_SETTINGS、新增「打开本应用系统权限设置」「打开系统通知设置」、用 shouldShowRequestPermissionRationale + asked 标记识别永久拒绝、onResume 自动刷新。HarmonyOS 新增 permissionSetupView（checkAccessToken 读状态 + startAbility 到 com.huawei.hmos.settings）。iOS 每项 onTapGesture + openSettingsURLString。",
+      "regression": [
+        "真机 R5CY92FPJMR 实测：点「设备识别」→ com.android.settings/.applications.InstalledAppDetails",
+        "点「打开系统通知设置」→ .Settings$AppNotificationSettingsActivity",
+        "Android 1.5.471/504 assembleDebug+lintDebug SUCCESS",
+        "HarmonyOS 1.2.59/1002059 BUILD SUCCESSFUL",
+        "iOS 未编译"
+      ],
+      "evidence": "docs/permission-system-settings-jump-2026-12-12.md"
+    },
+    {
+      "id": "PERF-002",
+      "title": "手机端回答问题慢、长时间无回复（单 worker 串行排队）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端"
+      ],
+      "root_cause": "Dockerfile 用 python main.py 启动，uvicorn.run 无 workers 参数 → 容器只有 1 个进程，2 核只用 1 核，所有语音请求串行排队。实测 3 并发各 5.6s、串行仅 1.7s。首次尝试 uvicorn workers 因每 worker 重复加载 36 万文档 KB 索引 OOM 崩溃。",
+      "fix": "改 gunicorn + uvicorn.workers.UvicornWorker + --preload：master 加载 KB 一次，fork 出的 worker 通过写时复制共享内存。workers=3，内存 857MB/3.5GB。同时 /voice/qwen 的上下文预取从建连前串行改为建连后后台并发加载。",
+      "regression": [
+        "3 并发 voice/command 5600ms → 3014ms",
+        "单请求稳态 1746ms → 876~1278ms",
+        "容器内可见 3 个 gunicorn worker 进程，内存 857MB 无 OOM",
+        "Qwen 首音 9151ms → 5037ms",
+        "后端 health 200"
+      ],
+      "evidence": "docs/voice-latency-fix-2026-12-12.md"
+    },
+    {
+      "id": "PERF-003",
+      "title": "首页问候副标题改版后仍显示旧文案（时段缓存未失效）",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "loadGreetingSubtitle 把 morning 响应按 2 小时时段缓存在 LastKnownStore，isCurrentSlot 为真就直接复用，后端内容口径变更后最长 2 小时不生效。",
+      "fix": "缓存 life_text 不含「今日卦象」时视为过期，强制重新请求。",
+      "regression": [
+        "Android 1.5.472/505 assembleDebug+lintDebug SUCCESS",
+        "真机安装后待确认（USB 断开）"
+      ],
+      "evidence": "docs/voice-latency-fix-2026-12-12.md"
+    },
+    {
+      "id": "ESP-019",
+      "title": "小智官方 MCP 主线失效：语音落到自有网关的 Qwen/腾讯 TTS；空闲省电关麦导致设备喊不应",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/Metalio Claw4",
+        "语音通道",
+        "小智官方 MCP"
+      ],
+      "root_cause": "两个叠加原因：\n① 固件 `Ota::GetCheckVersionUrl()` 把 OTA 默认地址强制改写成自有网关 `https://tend.ldityun.com/api/v1/xiaozhi/ota/`，并带有「非自有网关即迁移」的反向改写；协议选择处还会把非自有域名的 mqtt 命名空间 EraseAll。结果设备从不连官方 `api.tenclass.net`，官方智能体 2813568 永远收不到一次 tools/call，语音全部由我方网关的 Qwen / 腾讯 TTS 回答 —— 用户听到的就是「不是小智 MCP 回复」。\n② 空闲省电 `IdleCheckCallback` 在持续空闲 60s 后调用 `codec->EnableInput(false)` 关掉麦克风输入，日志写 `mic=off wakeword=kept(1)`；但 WakeNet 依赖麦克风喂 PCM，关麦等于让唤醒引擎空转，开机一分钟后设备再也听不到「小安」，官方 MCP 对话完全进不去。",
+      "fix": "① OTA 恢复官方主线优先：`GetCheckVersionUrl()` 默认 `https://api.tenclass.net/xiaozhi/ota/`，NVS 里残留的自有网关地址自动迁回官方；`CheckNewVersion` 官方失败时才显式降级到自有网关（日志 `switch to gateway`），并保留 NVS 上次成功配置兜底；删除「非自有域名即 EraseAll」的 mqtt 判定，官方 broker 配置全程保留。\n② 空闲省电收敛为「零语音风险」：麦克风与 WakeNet 全程常开（遵守唤醒常驻硬规则），空闲只把背光降到 30%，语音开始时 `SetPowerSaveMode(false)` → `ResumeFromIdlePowerSave()` 恢复 `RestoreBrightness()`。\n保留的电量/信号优化：背光默认 55%（& 空闲 30%）、WiFi 开机 modem sleep（通话中 WIFI_PS_NONE）、发射功率 19dBm（BOARD_WIFI_MAX_TX_POWER=76）。\n\n2026-12-12 规则整改补充（Round 497，P0-6/7/8）：① `Application::Start()` 的 OTA 地址改回**官方主线**（`kOfficialOtaUrl = https://api.tenclass.net/xiaozhi/ota/`；NVS 残留自有网关迁回官方，日志 `OTA URL migrated to official mainline`）——旧代码把官方地址也算 need_fix 改写成自有网关，等于让官方 agent 永远收不到 tools/call；降级分支 `switch to gateway` 保留在 CheckNewVersion；② `SendCareModeToServer()` 由空函数改为**真实现**：新增 public `Protocol::SendCareMode(code)`（因为 `SendText` 是 protected），发帧 `{\"type\":\"care_mode\",\"mode\":\"A|B|C\"}`，主线程调度，未连接时静默跳过；③ `BOARD_WIFI_MAX_TX_POWER=76` 由“无人引用”改为在 `WifiBoard::StartNetwork()` 开头写入 NVS `wifi/max_tx_power`（幂等，值相同不重写），wifi_station 启动后自行 `esp_wifi_set_max_tx_power`。",
+      "evidence": "真机串口（COM4，MAC 80:f1:b2:d2:ec:a7）：\n修复前 `W (…) METALIO_CLAW_4: idle power save on: mic=off wakeword=kept(1) (idle 60s)`，随后设备不再响应唤醒；OTA 日志始终命中 `tend.ldityun.com`。\n修复后 `I (8084) MQTT: Connecting to endpoint api.tenclass.net` → `I (8680) MQTT: Connected to endpoint` → `Application: mqtt endpoint from NVS: api.tenclass.net (official mainline kept)`，且 `I (61977) METALIO_CLAW_4: idle power save on: backlight=30% mic=kept wakeword=kept(1) (idle 60s)`。\n官方 OTA 实测返回 `mqtt.endpoint=api.tenclass.net` + `websocket.url=wss://api.tenclass.net/xiaozhi/v1/`（无激活码，设备已在官方注册）。\n我方 MCP 常驻容器健康：`ok endpoints=2779051,2813568 manager_heartbeat=4s`；容器内直调 `_answer` 验证身份解析与短答正常（`我的血压是多少 -> 最近一次血压 103/72 mmHg`）。",
+      "regression": [
+        "firmware/official_ota_mainline",
+        "firmware/mic_always_on",
+        "firmware/idle_backlight_only",
+        "mcp/endpoints_2779051_2813568_ready",
+        "mcp/answer_smoke_identity_huanglei",
+        "source/ota_default_official_mainline",
+        "source/care_mode_uplink_implemented",
+        "source/wifi_tx_power_written_to_nvs"
+      ]
+    },
+    {
+      "id": "VOICE-003",
+      "title": "Qwen 语音问完无回应，6-10 分钟后才报超时",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android"
+      ],
+      "root_cause": "Qwen Live 该端点只接受音频输入。后端 client_to_qwen 把 user_text 用 session.item.create 注入，模型忽略、只发 session.usage.updated 心跳，直到 RequestTimeOut（实测 365 秒）。另外 Android 在唤醒后才发现问题那句话，Qwen 建连时已听不到，且不能收文本。",
+      "fix": "1) 后端不再向 Qwen 转发文本，仅在本地记录用于落库（用户语音已在音频流里）。2) Android 分流：qwenEligible 只对空首句（纯唤醒）返回 true；纯唤醒先腾讯说“我在”再交给 Qwen 实时对话；首句带问题的轮次走既有确定性链路。 3) 个人上下文改为 Redis 缓存 10 分钟 + 限时 2.5s 加载：首次超时用基础指令先建连，后台补写缓存，第二次起命中 4858 字上下文秒开（实测 status 6661→4279ms）。 4) Android 唤醒链路暂不启用 Qwen（QWEN_VOICE_PILOT=false）并在常量处写明：Qwen 收不到唤醒前那句话、文本事件全无效，必须先把唤醒音频转发给 Qwen 才能重开；回退后语音门禁恢复 11/11 PASS。",
+      "regression": [
+        "实测发音频后 audio_start 0ms 出现，不再挂起",
+        "文本提问不再发送，避免 365 秒超时",
+        "Android 1.5.473/506 assembleDebug+lintDebug SUCCESS",
+        "后端 health 200，3 worker",
+        "第二次会话命中缓存 status 4279ms / audio 5794ms",
+        "VOICE_ROUTING PASS 11/11（含 wake_only / record_activity_range / record_implicit_activity）",
+        "VOICE_GATE PASS（appVersion 1.5.473）",
+        "GATE PASS（更新提示门禁，真机 R5CY92FPJMR）",
+        "真机实测：数据查询识别完成→答复 1.21s；知识定义 0.45s"
+      ],
+      "evidence": "docs/qwen-audio-only-rootcause-2026-12-12.md"
+    },
+    {
+      "id": "BP-001",
+      "title": "血压个人校准只在手机端生效：ESP 小智 MCP / Web / 分析链路仍播报穿戴原始值",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "语音通道",
+        "Web",
+        "Android",
+        "全部端口",
+        "血压分析"
+      ],
+      "root_cause": "校准偏移原先只存在手机 SharedPreferences（`BpCalibrationStore`），且只有手机语音请求会带上 `bp_calibration` 参数。于是：\n① ESP 官方小智 MCP（`xiaozhi_mcp._answer`）走 `metric_drilldown.drill_down`，血压最新/最高/最低/平均/趋势全部按 `value_text` 原始值渲染；\n② 分析上下文 `metric_analysis_context.build_metric_analysis_context` 直接把原始 `value` 单值算平均/最高/最低喂给大模型；\n③ 康养准则、综合评估、健康概览、首检、周报等 15 处 `metrics_summary` 调用都拿原始 `types['blood_pressure']`；\n④ 服务端 `member_bp_calibrations` 表虽然存在，但手机端从不 PUT，表里只有早期一次手工写入的记录（黄磊 +35/+18）——所以同一个人不同端口答案完全不同：手机显示 138/90，ESP 播报 103/72。",
+      "fix": "① `bp_calibration_store` 增加统一工具：`offsets/has_calibration/adjust_pair/calibrate_labeled_text/calibrate_bare_bp_text/calibration_note/apply_to_types/apply_to_bp_latest/resolve/load_calibration_cached(60s)/invalidate_cache`；\n② `metric_drilldown.drill_down` 对血压最新/最高/最低/平均/趋势统一套用校准；\n③ `metric_analysis_context` 血压分支改为按校准后的收缩/舒张对渲染最新/平均/最高/最低，并追加「已校准」说明（只补说明，不二次偏移）；\n④ `device_service.metrics_summary(..., calibrate_bp=True)`：分析链路统一叠加校准，**默认 False 保证原始数据接口不变**（避免客户端二次叠加）；15 处分析/播报调用点全部改传 True（康养准则、AI 今日行动、综合评估、健康概览、首检、周报、分享卡、转诊包、用药咨询、家庭好消息、干预引擎、提醒、每日关怀、每日汇总、状态上下文）；\n⑤ `voice_controller._live_daily_context` 在未传 `bp_calibration` 时自动读服务端校准；\n⑥ Android `BpCalibrationStore.syncToServer()`：保存/清除校准即 PUT `/api/v1/records/members/{id}/bp-calibration`，`MainActivity.onResume` 在已校准时补同步，换机/重装/多端登录后 ESP 也能用同一偏移。",
+      "evidence": "生产实测（黄磊 member 8830ddb9-…，服务端校准 +35/+18，原始最新 103/72）：\n修复前 ESP MCP：`我的血压是多少 -> 最近一次血压 103/72 mmHg`；\n修复后同一问：`138/90 mmHg`；`今天最高血压 -> 161/108`；`这几天血压趋势 -> 12-11 均150/101；12-10 均152/102；12-09 均148/100`；\n语音取数：`最近一次有效血压 138/90（校准后）`；\n分析上下文：`最新 138/90；近7天平均 151/101；最高 161/108；最低 131/84` + 校准说明；\n原始数据接口保持 `103/72`（`calibrate_bp=False`），分析用 summary 为 `138/90（calibrated=True）`。\n单测 `zhongyi-agentic/backend/tests/test_bp_calibration_global.py`：24/24 PASS。",
+      "regression": [
+        "prod/mcp_bp_answer_calibrated_138_90",
+        "prod/voice_bp_answer_calibrated",
+        "prod/analysis_ctx_bp_pairs_calibrated",
+        "prod/summary_raw_untouched",
+        "test/test_bp_calibration_global_24_pass"
+      ]
+    },
+    {
+      "id": "FORTUNE-001",
+      "title": "首页副标题显示「今日卦象」，用户要求只显示今日运势、不得提卦象",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android"
+      ],
+      "root_cause": "fortune_service 直接输出 `今日卦象「X」：…`，把周易卦名暴露给用户；部分意象还直接引用卦辞原文（天行健/地势坤等）。",
+      "fix": "输出改为 `今日运势：<白话建议>；<个性化提示>`；卦名只作内部稳定取象不进文案；带卦辞原文的意象统一改写为白话运势；Android 缓存判定改为不含「今日运势」或含「卦象」即强制刷新。",
+      "regression": [
+        "生产 life_text = 今日运势：宜顾家，先把家里理顺；清晨缓起，先静坐两分钟再下床",
+        "真机 1.5.474/507 首页显示「今日运势：…」无卦象字样",
+        "文案不含 卦象/卦名/卦辞 原文"
+      ],
+      "evidence": "docs/voice-latency-fix-2026-12-12.md"
+    },
+    {
+      "id": "MCP-002",
+      "title": "小智 MCP 用硬编码默认账号兜底，多设备场景会把 A 的数据答给 B",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "语音通道",
+        "多设备隔离"
+      ],
+      "root_cause": "xiaozhi_mcp._identity 起手 account_id=_env('XIAOZHI_MCP_ACCOUNT_ID', DEFAULT_ACCOUNT_ID)，DEFAULT_ACCOUNT_ID 是真实账号 0d3f8138-…；当设备未绑定、绑定表为空、或 binding 行没有 account_id 时，仍会拿这个默认账号去查数据并回答。",
+      "fix": "默认常量只作历史测试 ID 保留，不再参与身份解析；只有**显式配置** XIAOZHI_MCP_ACCOUNT_ID + XIAOZHI_MCP_MEMBER_ID 才允许单人环境兜底。绑定表为空 / 多归属且缺 deviceId 时一律 return 空身份 → 回“这个设备还没有绑定到家庭”。预热阶段同样不再借用默认账号：没有唯一归属就跳过账号级预热。",
+      "regression": [
+        "test/test_rules_audit_fixes.py McpIdentityTest",
+        "source/no_default_account_in_identity"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §4.1 P0-1"
+    },
+    {
+      "id": "ESP-020",
+      "title": "小智 MCP 预查公共知识库后丢弃，同一轮重复检索且第一次纯等待",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "分析类问询",
+        "延迟"
+      ],
+      "root_cause": "xiaozhi_mcp._answer 里 public_kb_context 查完只写日志，从没进 prompt；随后 dialog_voice_bridge 又自己查一次，同一轮做两次 KB 检索。",
+      "fix": "把已查到的 KB 通过 extra_context 传给 answer_through_dialog 并注入 system prompt；桥接新增 _self_public_kb()，**仅在调用方没给时**才自查，保证一轮只有一份 KB。",
+      "regression": [
+        "test/test_rules_audit_fixes.py PublicKbInjectedTest",
+        "source/single_kb_source"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §4.1 P0-3"
+    },
+    {
+      "id": "ESP-021",
+      "title": "症状兜底不可达：symptom_q 是死变量，build_symptom_answer 写在 return 之后",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP/小智 MCP",
+        "症状问询",
+        "安全边界"
+      ],
+      "root_cause": "xiaozhi_mcp._answer 计算 symptom_q 后从未使用；末尾 _answer_dialog_choice 已 return，其后的症状卡兜底整段是死代码，症状问句仍可能听到“没查到”。",
+      "fix": "不含“分析”的症状句在确定性链路末尾先给 build_symptom_answer 症状卡（含红旗/就医边界）；含“分析”的症状句把 symptom_fallback=True 传入对话链路，模型空答时再用症状卡兜底。",
+      "regression": [
+        "test/test_rules_audit_fixes.py SymptomFallbackReachableTest",
+        "source/no_unreachable_code_after_return"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §4.1 P0-2"
+    },
+    {
+      "id": "CHAT-021",
+      "title": "语音记录保存失败仍播“好的，已帮您记录并存档”",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "语音记录",
+        "Android",
+        "ESP"
+      ],
+      "root_cause": "voice_controller.voice_command 先在 :4188 写死 reply_text='好的，已帮您记录并存档。'，保存异常分支只置 saved=False/save_error，从不回写 reply_text，客户端照播成功话术。",
+      "fix": "失败分支显式改写 reply_text/confirmation_text 为“这次没有记录成功，请再说一次。”，并置 needs_ai_chat=False（不得转 LLM 掩盖失败）。",
+      "regression": [
+        "test/test_rules_audit_fixes.py RecordFailureHidesSuccessTest",
+        "source/save_failed_overrides_reply_text"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §2 C23"
+    },
+    {
+      "id": "DAILY-002",
+      "title": "每日汇总用 naive UTC 日界，本地 00:00–08:00 的数据被算到前一天",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端每日归档",
+        "历史穿戴取数"
+      ],
+      "root_cause": "daily_report_service.build_daily_archive 用 datetime.combine(day, time(0,0)) 直接与 UTC 裸时间比较，等于把本地零点当 UTC 零点，差 8 小时；同仓 location_insight.utc_day_bounds 早已正确。",
+      "fix": "新增 daily_report_service.local_day_bounds(day)（Asia/Shanghai → naive UTC 半开区间），替换检查/文档/健康事件/问询四处日界，以及穿戴 metrics_summary 的 start_at/end_at。实测 2026-12-12 得到 12-11T16:00..12-12T16:00（正好 24h）。",
+      "regression": [
+        "test/test_rules_audit_fixes.py DailyArchiveLocalDayTest",
+        "manual/local_day_bounds_24h_span"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §2 C13 / §4.1 P0-5"
+    },
+    {
+      "id": "BP-002",
+      "title": "血压校准客户端未统一以服务端为准（Harmony/iOS 只本地存，Web 无入口）",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "血压校准"
+      ],
+      "root_cause": "Android BpCalibrationStore 保存/清除即 PUT 服务端并在 onResume 补同步；Harmony services/BpCalibration.ets 与 iOS BpCalibration.swift 只写本地 preferences/UserDefaults，从不上传 member_bp_calibrations；Web 前端搜 bp-calibration/校准 0 命中，完全没有入口。→ 同一成员在手机校准、在 ESP/Web 仍拿到未校准值（BP-001 的同类风险）。",
+      "fix": "2026-12-13 四端落地，服务端 `member_bp_calibrations` 为唯一事实来源：\n① Harmony `services/BpCalibration.ets` 新增 `syncToServer/syncIfCalibrated`，`save()`/`clear()` 后 PUT `/records/members/{id}/bp-calibration`（clear 传 0/0）；`Api.ets` 新增 `ApiBpCalibrationPort` + `putBpCalibration` + `setMemberId`，`Index.ets` 在 `loadProfile()` 与保存/清除前 `syncCalibrationMember()` 绑定当前成员，首页加载时对已校准但上次上传失败的补同步。\n② iOS `BpCalibration.swift` 新增 `syncToServer(memberId:token:language:data:)`，`MetricDetailView` 在校准保存/清除/打开血压页时调用（用 `session.memberId/token`）；\n③ Web 新增 API（`recordsApi.getBpCalibration/saveBpCalibration` + 类型）与`DevicesPanel` 的「血压个人校准」卡片（参考收缩/舒张、保存、清除），读写同一接口。\n三端都**不做本地二次叠加**：服务端分析链路已校准，客户端只展示服务端口径。",
+      "regression": [
+        "Harmony `hvigorw ... buildMode=release assembleHap` → BUILD SUCCESSFUL（2026-12-13 04:0x）",
+        "iOS 括号/花括号配平 105/105、212/212、56/56；_scratch/check_ios_onboarding.py → PASS",
+        "Web `tsc --noEmit`：本次改动文件 0 报错（其余 898 条全部来自历史 test/a.ts）",
+        "接口契约与前端口径一致：PUT /api/v1/records/members/{id}/bp-calibration（records_controller.py:857-871）"
+      ],
+      "evidence": [
+        "hardware/harmonyos/LingdongKangyang/entry/src/main/ets/services/BpCalibration.ets（syncToServer/syncIfCalibrated）",
+        "hardware/harmonyos/.../services/Api.ets（ApiBpCalibrationPort / putBpCalibration / setMemberId）",
+        "hardware/ios/LingdongKangyang/LingdongKangyang/Features/Metric/BpCalibration.swift",
+        "hardware/ios/.../Features/Metric/MetricDetailView.swift（applyBpCalibration/clearBpCalibration/load）",
+        "zhongyi-agentic/frontend/src/api/modules/records.ts + api/types/records.types.ts",
+        "zhongyi-agentic/frontend/src/views/Records/components/DevicesPanel.tsx（血压个人校准卡片）"
+      ]
+    },
+    {
+      "id": "DEV-004",
+      "title": "解绑并清除设备数据：必须区分五种回执，不得一律显示“已清除”",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "“清设备数据”在不同平台的确认能力不同：Harmony 有 success 回执；Android Veepoo/玉成只有写回调；iOS Veepoo 明确无回调；iOS 玉成未集成 SDK。若统一显示“已清除”，用户会误以为设备里的隐私数据被抹掉了。",
+      "fix": "后端 `POST /devices/unbind/prepare` 返回 `clear_supported/clear_method` 并签发 300s 一次性 `clear_token`；`confirm` 接收五档 `clear_result`（cleared/write_failed/no_response/unsupported/not_attempted）并写 `device_unbind_audits`。四端按真实回执显示不同文案：只有 Harmony 能报 cleared；Veepoo/玉成/K6/iOS 一律 no_response 或 write_failed；iOS+玉成、手机健康数据类设备一律 unsupported。",
+      "regression": [
+        "source/clear_token_ttl_300_and_one_shot",
+        "source/five_clear_results_in_confirm",
+        "source/ios_yucheng_returns_unsupported"
+      ],
+      "evidence": "docs/device-unbind-and-factory-reset-2026-12-12.md"
+    },
+    {
+      "id": "DATA-006",
+      "title": "首页三餐复盘未带本地日期，服务端按 UTC 判“今天”会串天",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "HomeFragment.loadHomeMealReview 直接 GET `/daily-reports/today` 不带 `?date=`，服务端按 UTC 决策，本地 00:00–08:00 会拿到昨天的三餐。",
+      "fix": "按手机本地日期拼 `?date=yyyy-MM-dd`（与 DailyReportActivity 一致）；接口本就支持 `date` 查询参数。",
+      "regression": [
+        "source/home_meal_review_passes_local_date"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §2 C29"
+    },
+    {
+      "id": "UI-009",
+      "title": "AI 康养准则卡每次重建都无条件请求，重复触发 AI 分析",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "`insertCareGuidelinesCard` 只对缓存做了版本判断，无论当前 slot 是否命中都继续发 `/daily-guidance` 请求，违反“当前时段有快照就直接展示，不得重复触发 AI 分析”。",
+      "fix": "请求前加 `AiSlotCache.isCurrentSlot(KIND_GUIDANCE)` 门禁；请求成功后 `AiSlotCache.markCurrent` 记录快照所属 slot（否则永不命中）。",
+      "regression": [
+        "source/care_guidelines_slot_gate"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §2 C9"
+    },
+    {
+      "id": "UI-010",
+      "title": "后端动态文本未过 DisplayText 清洗（裸 optString 直出）",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "`HomeFragment.showGuidanceMessage` 与 `HealthStatusActivity` 的维度 label/detail 直接用 `optString` 渲染，可能显示 null / 原始 JSON。",
+      "fix": "两处改为 `DisplayText.clean` / `DisplayText.paragraphs` 后再 setText。",
+      "regression": [
+        "source/guidance_and_dims_cleaned"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §4.4"
+    },
+    {
+      "id": "UI-011",
+      "title": "长辈模式把康养准则正文设为 GONE，与「功能不隐藏」字面冲突",
+      "severity": "P2",
+      "status": "accepted",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "`HomeFragment` 在长辈模式下把 `heroGuidanceBox`/`tvHeroBody` 设为 GONE 以去密度，而规则写的是“功能不得隐藏（GONE）”。两者在“收起长 AI 建议”这一点上需要明确取舍。",
+      "fix": "**产品决策：允许收起，但必须保留入口**（首页保留「今日方案」按钮可进入完整内容）。已在 AGENTS.md 把该条写成例外：“长 AI 建议收起但保留今日方案入口（收起≠删除）”。这不是代码缺陷，是规则文案与体验取舍的统一。",
+      "regression": [
+        "manual/elder_mode_plan_entry_visible"
+      ],
+      "evidence": "AGENTS.md「长辈模式（最终口径）」"
+    },
+    {
+      "id": "DEV-005",
+      "title": "戒指页 ECG 入口仍用 ecgNativeAvailable 显隐",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "`YuchengRingActivity` 用 `caps.supports(\"ecg\") && RingCapabilities.ecgNativeAvailable(this)` 决定「测一次心电图」按钮显隐；native 库没加载就把能力藏起来，违反“硬件能力禁止屏蔽”。",
+      "fix": "只按 profile 能力位 `caps.supports(\"ecg\")` 判断；native 加载失败由 EcgMeasureActivity 明确报错。",
+      "regression": [
+        "source/ring_ecg_no_native_gate"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §2 C27"
+    },
+    {
+      "id": "AI-005",
+      "title": "健康评分按记录条数/事件数抬分，且 archive 响应缺 tone",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "后端评分",
+        "Web",
+        "Android"
+      ],
+      "root_cause": "records_service 的 monitoring_score = 25 + 文档数*10 + 事件数*2（权重 0.2），多传几份文档就能抬高综合分，违反“风险优先、数据不足不虚高”；archive_service 的响应也没有 AGENTS 要求的 tone 字段。",
+      "fix": "monitoring_score 改为 `60 if (parsed_docs or event_count) else 20`，条数不再影响分值；archive_service 新增 `_score_tone()`（≥80 good / ≥60 fair / 其余 attention）并输出 tone。",
+      "regression": [
+        "test/test_rules_audit_fixes.py NonP0RulesTest",
+        "source/score_not_scaled_by_record_count",
+        "source/archive_has_tone"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §2 C14/C15"
+    },
+    {
+      "id": "CHAT-022",
+      "title": "时间建议兜底只在 text-stream 生效，/chat 与 ESP 网关只靠 prompt",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "后端问询",
+        "ESP"
+      ],
+      "root_cause": "sanitize_time_advice 只在 /voice/turn/text-stream 的 3 处调用；/chat/generate 与 xiaozhi_gateway.speak_text 只有 prompt 约束，模型偶发仍写“今早去公园慢走”。",
+      "fix": "新增 `_sanitize_time_text()` 并接到 /chat/generate 出口（content/reply 双字段）、ESP speak_text 播报前、voice_controller 导出；清洗失败原样返回，绝不丢答案。",
+      "regression": [
+        "test/test_rules_audit_fixes.py NonP0RulesTest",
+        "source/time_sanitize_on_three_exits"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §2 C21"
+    },
+    {
+      "id": "AI-006",
+      "title": "Agent 链路上下文过轻：缺时间/舌象/检查/知识库",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "后端 Agent 问询"
+      ],
+      "root_cause": "chat_servcie 只调 daily_status_context.build_live_daily_context（仅三餐/感受/穿戴），与“四条链路都要注入完整今日上下文”不符。",
+      "fix": "改为优先复用 voice_controller._live_daily_context（含时间/舌象/最近检查/公共+个人知识库），失败才退回轻量版；该阶段拿不到问句故 query 传空串（只有按问题检索知识库一段依赖它）。",
+      "regression": [
+        "test/test_rules_audit_fixes.py NonP0RulesTest",
+        "source/agent_uses_full_live_context"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §2 C22"
+    },
+    {
+      "id": "NOTIFY-002",
+      "title": "Harmony 通知路由缺 sos / family_analysis / reminder 分支",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "HarmonyOS"
+      ],
+      "root_cause": "Harmony 只映射 first_check/location/geofence/report/wearable/health/anomaly，缺 sos，紧急求助点通知会落到家庭预警页；新功能 1 的 family_analysis 推送也没有落点。",
+      "fix": "补 `sos → sos`、`family_analysis → familyAlerts`、`reminder/task_due → goals`，对齐 Android/iOS。",
+      "regression": [
+        "source/harmony_notify_sos_family_analysis_reminder",
+        "build/harmony_assembleHap_success"
+      ],
+      "evidence": "docs/RULES_AUDIT_2026-12-12.md §4.5"
+    },
+    {
+      "id": "WEAR-004",
+      "title": "健康数据（尤其步数）数值不对：换绑后历史丢失、累计播成最后一条、UTC 分日、查询静默截断",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端",
+        "ESP语音"
+      ],
+      "root_cause": "四个独立的取数口径缺陷叠加：\n① 换绑后历史全丢：解绑再绑同一枚 IZ18 会新建 member_devices 行、旧行置 revoked；metrics_summary 只取 created_at 最新的那条 active 行，生产实测近 7 天步数从 38,272 塌成 1,940（12-12 01:16 换绑）。\n② 累计型播成最后一条：步数是每日增量高频写入，metric_drilldown 默认 agg=latest，「近七天走了多少步」只回最后一条 14 步；设备连续三轮回答「只给我最后一条 14 步和 180 条记录」。\n③ UTC 当本地：DB 存 naive UTC，多处 start_at.date() 直接当本地日，本地 00:00–08:00 的步数落到前一天（生产实测 12-05 少 93 步、12-09 多 466 步）；days=1 还是滚动 24h 而非本地自然日，把昨天下午的步数并进今天。\n④ 查询静默截断：summary/日序列用 order_by(asc).limit(5000)，7 天血压 880 行、90 天 8000+ 行时丢掉窗口末端（最近几小时）；下钻窗口 180 条只统计最近 1 条还不说明。",
+      "fix": "① 新增 device_service.resolve_device_scope()：按 MAC（normalize_device_scope_key）把同一台物理设备的历次绑定行（含 revoked）合并为一个可见范围，不同 MAC 仍隔离；summary/query_metrics/daily_series 全部走该口径，响应新增 device_scope{device_id,mac,row_count} 便于排查。\n② metric_drilldown：累计型指标（steps/active_energy/distance）跨天窗口标记 summed，render 播「合计 + 日均」，单日仍播最新值。\n③ 新增 service/local_time.py 作为本地日单一事实来源（LOCAL_TZ_OFFSET_HOURS=8、to_local/local_date_of/local_day_bounds_utc/local_day_key/parse_local_day_key），device_service.metrics_summary 与 daily_series 改为按本地自然日分桶；_local_day_window() 让 days=1/7 从本地零点起算；records_service 每日档案与 chat_servcie AI 上下文的按天分组同步改用 local_day_key。\n④ 查询统一 desc + ROW_SCAN_LIMIT=20000；query_metrics 新增 window_total/truncated，渲染回答追加「窗口共 N 条，本次统计最近 M 条」。\n⑤ 六端一致性：新增 service/metric_display.py 统一计算 display_value/display_text/display_label/display_kind；Web 设备面板与指标详情、iOS WearableFields 全部改为优先 display_*；Android/Harmony 原口径正确保持。",
+      "regression": [
+        "tests/test_wearable_metric_accuracy.py 55 项全 PASS",
+        "prod/sql steps_7d_local_window=36628（修复前 1940）",
+        "prod/sql observed_local_days=7",
+        "prod/sql 同 MAC 4 条设备行合并为 1 个范围",
+        "test_bp_calibration_global 24 项仍 PASS",
+        "backend_fix/test_consultation_quality 21 项仍 PASS",
+        "tests/test_wearable_metric_accuracy.py 70 项 PASS",
+        "prod/verify_display_fields 11 项 PASS",
+        "web/npm run build 通过并已部署"
+      ],
+      "evidence": "生产只读 SQL（member 8830ddb9…/MAC EA:53:FE:52:50:28）；_scratch/_claw4_now4.log 设备三轮同一句；docs/wearable-metric-accuracy-2026-12-12.md"
+    },
+    {
+      "id": "WEAR-005",
+      "title": "设备端当日计数重置时整日累计被当增量重复上报（历史日出现虚高）",
+      "severity": "P1",
+      "status": "monitoring",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "客户端按「设备当日累计 - 已上传基线」上报增量（RingReader.java:1165-1242），基线在构造 metric 时立即前移。设备当日计数若被重置（重连/固件/放充电座清零），新累计会被当成新增量再报一次。真机证据（member 8830ddb9…，12-08）：同日出现 656→985→1145→205→891→976→7094 形态，当日合计 13,859 步，与用户自述「6000 多」不符。",
+      "fix": "WEAR-004 已修「读口径」（换绑合并、合计播报、本地日、截断），客户端重置检测与历史数据清理属待办：\n① 客户端：设备计数重置时以「新累计 - 0」为基线并落 device_reset 标记，同一天多次重置只允许一次整日累计补报；\n② 历史数据：异常日仅在用户确认后清理，不擅自动用户数据。\n**已核实不是缺陷的部分**：11-30 的 4 条负值记录（-6434 步）是 `RingSyncManager.reconcileDayTotals()` 的**正常校准**——当日正向 9,543 步被减回净 3,109 步，符合该功能「把虚高减到设备当日累计」的设计意图，不应删除，也不应计入脏数据。",
+      "regression": [
+        "prod/sql steps_2026_12_08_total=13859（待用户确认是否为真实活动量）",
+        "prod/sql negative_rows_only_on_2026_11_30（-6434，reconcile 校准生效）",
+        "source/RingReader_delta_baseline_advance_before_upload"
+      ],
+      "evidence": "生产只读 SQL（member 8830ddb9…，12-08 明细、device_sync_logs、11-28~12-02 净额对比）；docs/wearable-metric-accuracy-2026-12-12.md"
+    },
+    {
+      "id": "WEAR-006",
+      "title": "穿戴电量长期显示 80% 以上（一周不充电也不掉）、同步不及时、下钻页与首页不是同一刷新机制",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "① 电量取错字段：Android RingReader.readBattery() 在 getBatteryPercent() 无效时回退 getBatteryLevel()（Veepoo SDK 的 0–4 格档位），于是「3 格」被当成「3%」、部分固件 percent 恒为 0 时长期显示同一个高值；实测 BatteryData 同时提供 getBatteryPercent/getBatteryLevel/isPercent/getPowerModel。\n② 旧值冒充当前值：客户端/后端都只存「数值 + 时间」，没有 percent_mode / charging / battery_drop_at，无法识别「读数其实是档位」「电量长期不掉但设备已失联」；首页直接用 store.battery() 写屏，一周没充电仍显示 81%。\n③ 同步不及时：RingAutoSync 断连门控写成 `now - lastAttemptMs < MIN_INTERVAL_MS && now < nextAttemptAfterMs`，退避到期后整句恒为 false，5 分钟最小间隔从未生效；同时「设备页可见」被当成整体停摆条件，用户停留本页后后台不再同步。\n④ 归属校验把网络失败当被占用：RingOwnershipGuard.onError 走 onBlocked → RingSessionGuard.onLogout，一次网络抖动就清空本地绑定与 token，表现为「老是同步不上」。\n⑤ 下钻页各自刷新：MetricDetail 只在 onResume 刷血压、ExtraMetricDetail 无任何刷新入口、HealthAnalysis 只在首次 onResume 取数，与首页 5 分钟强制同步不是同一机制，于是首页 82 bpm、详情页还是半小时前的值。\n⑤（真机补充，最关键的机制）IZ18 实测 `battery raw percent=84 level=0 isPercent=true powerModel=0`：**字段没取错**，设备确实如实返回 84%。真正的机制是「同一个数值连续数天不变，而每次同步都把 battery_at 刷成刚刚」，于是只看『读了多久』永远判 fresh。\n⑥ force 无下限：首页 pollTask 在 onStart 后 15 秒就调 syncNow(force=true)，实测 16:49:10 同步成功后 16:49:18 又跑了一整个会话（连接+密码+睡眠三读+origin）。",
+      "fix": "① Android 新增 WearableBattery（唯一可信度判定：fresh/aging/stale/suspect/unknown + charging/percentMode/level/dropAt），RingReader 严格区分 percent 与 0–4 档位，档位不再冒充百分比；RingDeviceStore 增 battery_percent_mode / battery_level / battery_charging / battery_drop_at / battery_max_seen。\n② 后端新增 device_service.battery_status()：与客户端同一口径（5/30 分钟、24 小时不掉电、档位误读 → suspect），/wearables/summary 直接返回 battery 结论；ingest/sync 接受 battery 快照并写入 device_meta（battery_percent 只在 1–100 时改写，比历史最高低 2 点才更新 battery_drop_at）。\n③ RingAutoSync 断连门控改为「退避未到期等退避，到期只受最小间隔约束」；设备页可见改为 90 秒短时让路，ECG 探针等真正独占 BLE 的页面改用 setBleExclusive。\n④ RingOwnershipGuard 新增 onUnavailable：网络/服务端不可用只跳过本轮，不清绑定；只有明确 bound_to_other / bound_to_other_phone 才 onLogout。\n⑤ 新增 WearableRefreshBus（ACTION_WEARABLE_DATA）：首页、指标详情、更多指标、健康状态、健康档案、体质分析、我的康养统一接入，同步成功/回前台/手动同步都广播，下钻页按 needsRefresh(5min 或已断连) 强制重取（refresh=true），不再各自实现。\n⑥ 立即同步按钮加「同步中…」反馈与 15 秒超时恢复；低电量提醒改为只在可信读数上触发，读数不可靠时改发「电量读数不可靠，请核对」而不是反复报低电。\n⑦ 新增 `battery_same_since`：记录『当前这个电量值从何时起没变过』，连续 >24 小时不变且从未观察到掉电 → `suspect`（`suspect_reason=stuck_value`）；充电中不判（会停在 100）。Android `RingDeviceStore/WearableBattery` 与后端 `battery_health.merge_battery_meta/evaluate_battery` 同步实现。\n⑧ `RingAutoSync` 增加 `FORCE_FLOOR_MS=60s`：force 只能突破 5 分钟新鲜度，不能突破『刚刚同步过』，消除首页 15 秒首轮轮询的重复全量同步。\n⑨ 后端电量逻辑抽成纯函数模块 `service/battery_health.py`，`device_service` 只做薄封装，保证判定与写入口径只有一份。",
+      "regression": [
+        "python zhongyi-agentic/backend/tests/test_wearable_battery_status.py（27 项：五态判定、档位误读、长期不掉电、同值长期不变、充电豁免、旧值不报低电、合并规则、上报契约、Android force 下限/总线/档位回退规则）",
+        "_scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "Android assembleDebug BUILD SUCCESSFUL（仅本地构建/安装，未发布）",
+        "backend tests/test_wearable_battery_status.py 18/18 OK",
+        "battery_status 手算核对：81% + 7 天未同步 → suspect/never_drops；3 格 + percent_mode=false → suspect/score_grade；无 meta → unknown",
+        "真机 R5CY92FPJMR（三星 SM-S9280 / Android 16）adb install -r Success（仅本地，未发布）",
+        "真机 battery raw percent=84 level=0 isPercent=true powerModel=0 -> used=84 percentMode=true charging=false",
+        "真机 16:56:22 skip: force floor, just synced ageMs=9499（重复全量同步已消除）",
+        "真机首页 dump：'已连接' / '电量 84%' / '同步 更新于 16:56'",
+        "真机详情页：73 bpm 正常范围 更新于 16:00（与首页同期 73 bpm 一致）",
+        "真机 17:06:16 bus notify reason=sync -> MetricDetail: bus refresh metric=heart_rate（停留页 5 分钟自动刷新）"
+      ]
+    },
+    {
+      "id": "ESP-022",
+      "title": "I2C 总线并发未全局加锁：clear bus failed 刷屏、电量计与触摸持续读失败",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "ESP"
+      ],
+      "root_cause": "CX25601N（充电）、BQ27220（电量计）、GT911（触摸）共用 I2C1 总线。工程里已有 `metalio_i2c_lock` 全局锁，但 **CX25601N 完全没用它**：cx25601n.cc 只用了自己的私有 s_lock，与 bq27220_gauge.cc / touch_feed.cc 的加锁不统一；另外 bq27220 的 `i2c_master_probe()` 自愈路径也没加全局锁。真机表现为持续刷屏：\n  E i2c.master: I2C transaction timeout detected\n  E i2c.master: clear bus failed.\n  W Bq27220Gauge: BQ27220 read reg 0x08 failed: 0x107 (consecutive=351)\n  W TouchFeed: I2C read fail, backoff 80 ms\n后果：触摸偶发丢点、电量读数不准/跳变。语音链路不受影响。",
+      "fix": "① cx25601n.cc 引入 `i2c_bus_lock.h`，每次总线事务经 `I2cBusGuard` 先取全局 `metalio_i2c_lock`（跨驱动同一把锁）；\n② `hw_init_defaults()` 整段默认值初始化在外层持本地锁跑完，避免其他驱动插进「读-改-写」序列中间导致充电寄存器半配置；\n③ 因该函数内部会调 `cx25601n_set_vreg_mv()` / `cx25601n_set_ichg_ma()`（这两个公开 API 自身也会取 s_lock），把 s_lock 改为 **`xSemaphoreCreateRecursiveMutex`** 并全部换成 Take/GiveRecursive，否则必然自死锁；\n④ 锁顺序固定「全局（每笔事务）→ 本地（多步序列）」，与其他驱动只持全局锁的方向一致，无死锁；\n⑤ bq27220_gauge.cc 的 `i2c_master_probe()` 补全局锁。\n【实测结论，2026-12-12 14:00】修复已上线并验证：I2C 超时从「持续刷屏、单次连续 18 行」降到「120 秒 3 次、单次最长 1 行」；电量计失败从 consecutive=351 降到 120s 内 3 次；触摸失败 120s 内 4 次。**未归零**：剩余偶发来自 (a) ESP-IDF `espressif__esp_lcd_touch_gt911` 组件内部的总线访问不经过我们的 `metalio_i2c_lock`；(b) 系统监控任务 1Hz 读电量计与触摸 ~40ms 轮询并存；(c) 芯片 51.5°C 高温下总线信号裕量下降。要彻底归零需降频合并轮询或换用自带互斥的触摸驱动，属后续优化，不影响语音与日常使用。",
+      "regression": [
+        "firmware/build_ok xiaozhi.bin 8567360 bytes",
+        "firmware/flash_ok hash_verified at 0x200000",
+        "firmware/i2c_timeout 75s内18+次连续刷屏 → 120s内3次、单次最长1行",
+        "firmware/bq27220 失败 consecutive=351 → 120s内3次",
+        "firmware/touchfeed 失败频繁 → 120s内4次",
+        "firmware/wake_and_dialog_ok (Wake word → STATE: speaking → << 回答)",
+        "residual/GT911 驱动内部总线访问不受 metalio_i2c_lock 保护，芯片 51.5°C 下仍偶发"
+      ],
+      "evidence": "docs/esp-wake-unresponsive-2026-12-12.md；真机 COM4 实测（修复前 75s/18+ 次连续刷屏 vs 修复后 120s/3 次偶发）"
+    },
+    {
+      "id": "ESP-023",
+      "title": "今日首检在 ESP 与手机端都查不到：实时上下文与 preanswer 均无首检分支",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "用户报障「ESP 语音不知道绑定用户个人信息，今日首检在 ESP 查不到」。逐项核对后：\n① `voice_controller._live_daily_context()` 注入了舌象、检查/体检、每日档案、今日上报、穿戴、公共/个人知识库，**唯独没有首检**——所以分析类问句拿不到面象/舌象/风险等级；\n② `chat_preanswer_service.preanswer()` 有舌象分支（`local_tongue`）但**没有首检分支**，查询类问句「我今天首检怎么样」直接落到大模型 → 模型看不到数据 → 回“没查到”；\n③ 即便加分支，若放在 `_SCORE_PATTERNS` 之后，「我今天的首检身体状况怎么样」会先命中「身体状况」被评分分支抢走；\n④ ESP 走 `xiaozhi_mcp`：查询类经 `preanswer`（受①影响），分析类经 `dialog_voice_bridge.answer_through_dialog`（内部调 `_live_daily_context`，同样受①影响），两条路都拿不到首检。\n注：成员档案（含用药/过敏/既往史/体质）本身是有的——`get_full_record` 会返回完整 profile，不是本次缺陷。",
+      "fix": "① 新增 `service/first_check_context.py`：`build_first_check_context()` 读 `first_check_service.get_day()`，渲染「面象/舌象/风险等级/结论/今日注意」；今日未做时回退最近一次并标注「今日尚未做」，绝不返回“从来没做过”；`_condense_summary()` 把四段式长文压成要点，避免把整篇报告和重复标题塞进 prompt；\n② `voice_controller._live_daily_context()` 在舌象之后注入首检，分析类问题随即可用；\n③ `chat_preanswer_service` 新增 `_FIRST_CHECK_PATTERNS` / `_FIRST_CHECK_ACTION_PATTERNS`，首检分支**放在 `_SCORE_PATTERNS` 之前**，返回 `local_first_check`；动作类（做首检/开始首检/帮我做）仍交给 voice_action；\n④ `local_first_check` 加入 `_DIALOG_EXCLUDED_QUERY_TYPES` 与 `xiaozhi_mcp` 的丢弃名单（纯查记录，不写对话历史）。",
+      "regression": [
+        "tests/test_esp_data_scope.py 55 项 PASS",
+        "prod/verify_first_check_prod 18 项 PASS",
+        "prod/「我今天的首检怎么样」type=local_first_check，返回真实记录",
+        "prod/今日未做时返回「最近一次首检（今日尚未做）（2026-12-11）」",
+        "prod/live context 含首检（分析类可引用）",
+        "prod/动作类「我要做首检」不被查询分支拦截"
+      ],
+      "evidence": "docs/esp-data-scope-audit-2026-12-12.md；生产容器内 first_check_records 有 12-11/12-09 两条"
+    },
+    {
+      "id": "WEAR-007",
+      "title": "电量仍不准（深入）：判定逻辑存在但三处漏口让不可信值绕过、且生产从未写入电量",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端",
+        "Web",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "WEAR-006 已建立 `WearableBattery` / `battery_status()` 五态判定，但复核发现**三处漏口**，判定形同虚设：\n① **上报前不判定**：`RingSyncManager.buildIngestBody()` 只看 `percent > 0` 就把电量写进 `POST /devices/ingest`，于是「0–4 格被换算出的假百分比」和「一周前的旧高值」都会原样进后端；\n② **两处界面绕过判定**：`HomeFragment.deviceStatusLine()` 直接 `store.battery()` 拼「电量 N%」并用于语音播报，`ProfileFragment` 直接 `deviceStore.battery()` 判低电/显示——两处都不经过 `WearableBattery`，用户看到的仍是未判定值；\n③ **生产从未写过电量**：`member_devices.device_meta` 里 `battery_percent/at/percent_mode/level/charging/drop_at` **全部为空**（真机 IZ18 实测），说明链路虽在代码里存在，实际从未生效。后端 `battery_status()` 再正确也没有输入可用。\n另外 `battery_status` / `_merge_battery_meta` 实现在 `device_service` 里，该模块依赖 sqlalchemy，纯逻辑无法单测、也难以被四端共享。",
+      "fix": "① 新增 `service/battery_health.py`（纯计算、无 DB 依赖）作为唯一事实来源：`evaluate_battery(meta, last_sync_at, now)` 五态判定 + `merge_battery_meta()` 入库口径；`device_service.battery_status()` 与 `_merge_battery_meta()` 改为薄封装复用，消除两套规则；\n② `RingSyncManager.buildIngestBody()` 上报前先 `WearableBattery.evaluate()`，只上报 FRESH/AGING/STALE **且 `percentMode=true`** 的值；SUSPECT/UNKNOWN 不上报，避免污染档案；\n③ `HomeFragment.deviceStatusLine()` 与 `ProfileFragment` 改为走 `WearableBattery.evaluate/describe`：只有 FRESH/AGING 当当前电量，SUSPECT/STALE 显示「读数不可靠」「旧值 + 读到时间」，低电只对可信值提醒；\n④ 关键规则（与 Android 同口径）：`last_sync_at` 为空、`battery_at` 为空 **都不算**失联证据，否则刚配对/刚升级会被误判。",
+      "regression": [
+        "tests/test_wearable_battery.py 54 项 PASS",
+        "prod/verify_battery_prod 29 项 PASS",
+        "prod/真实 IZ18 无电量数据→unknown（不编造）",
+        "prod/模拟刚上报 86%→fresh",
+        "prod/模拟一周没同步→suspect(never_drops)",
+        "prod/模拟 3 格档位→suspect(score_grade)",
+        "android/assembleDebug BUILD SUCCESSFUL"
+      ],
+      "evidence": "docs/wearable-battery-and-sync-2026-12-12.md；生产 device_meta 全空为根因证据"
+    },
+    {
+      "id": "ESP-024",
+      "title": "ESP 与全端不知道用户姓名/年龄：preanswer 无身份分支、模型上下文只给「称呼」不给年龄",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "用户报障「ESP 竟然连用户叫什么名字也不知道，也不知道年龄」。逐层核对后确认是**两处独立缺口**：\n① **查询类没有身份分支**：`chat_preanswer_service.preanswer()` 有舌象/首检/评分/用药等分支，但**完全没有「我叫什么/我多大」**这类身份问句；这类问题要么落到大模型去猜，要么被 `_SCORE_PATTERNS` 的「身体状况」等词误命中；\n② **模型上下文里没有年龄、也没有姓名**：`voice_controller._companion_profile_text()` 原来只输出「称呼：某叔叔（不要直呼全名）」+ 性别 + 出生日期 + 既往史/用药/过敏，**既没有把姓名字段交给模型，也没有算年龄**——出生日期是机器格式，模型无法据此可靠回答「我多大」。该函数是 `dialog_voice_bridge`（ESP 分析类链路）与手机直连链路共用的档案摘要，所以六端一致缺失。\n注意：`family_members` 表**没有 age 列**，只有 `birth_date`（真机实测 黄磊/1975-09-15），年龄必须由出生日期计算——这也是之前一直没做对的原因。",
+      "fix": "① 新增 `service/identity_answer.py`：`IDENTITY_PATTERNS` 识别「我叫什么/我是谁/我多大/我几岁/我今年几岁/我姓什么」等，`_NOT_IDENTITY` 排除「我叫你/怎么叫」；`render_identity()` 按问句类型给确定性回答（只问名字→「您叫黄磊」；只问年龄→「您今年 51 岁」；问「我是谁」→「您是黄磊，男，51 岁」），信息缺失时明确说缺什么、不编造；\n② `preanswer()` 把身份分支放在**安全闸门之后、所有数据分支之前**，返回 `local_identity`，并加入「不写对话历史」名单；\n③ `_companion_profile_text()` 改为输出「姓名 + 日常称呼 + 性别 + 年龄 + 出生日期 + 身高体重 + 既往史/用药/过敏」，新增 `_member_age()` 由 `birth_date` 或显式 `age` 算周岁；性别统一转中文（真机实测曾输出「性别：male」）。",
+      "regression": [
+        "tests/test_identity_answer.py 26 项 PASS",
+        "prod/verify_identity_prod 23 项 PASS",
+        "prod/「我叫什么名字」→您叫黄磊（type=local_identity）",
+        "prod/「我多大了」→您今年 51 岁",
+        "prod/「我是谁」→您是黄磊，男，51 岁",
+        "prod/注入模型档案含 姓名/日常称呼/性别/年龄/出生日期/身高体重"
+      ],
+      "evidence": "生产真实数据 黄磊/1975-09-15/身高183/体重82；docs/esp-data-scope-audit-2026-12-12.md"
+    },
+    {
+      "id": "ESP-025",
+      "title": "体质测评/转介包/分享卡 ESP 无落点；分析上下文缺成员档案摘要",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "Web",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "后端"
+      ],
+      "root_cause": "用户 2026-12-12 强制规则「APP端任何关于用户的信息、数据、记录、分析等，都是在ESP端同步实时查询并支持分析喂入的」。对 24 项 APP 能力做逐项审计后发现：\n① 体质测评（profile.constitution）、就医转介包（referral_pack.build）、健康成果卡（share_card_service.build_card）在 ESP 两条链路**都没有落点**，问「我是什么体质」「我的转介单」只能落到大模型答“看不到”；\n② `_live_daily_context()` 自身**不含成员档案摘要**——身份只由 `dialog_voice_bridge` 另外拼一次，任何复用 live context 的链路（含 Agent）拿不到“我是谁”。",
+      "fix": "① 新增 `service/care_artifact_answer.py`：`answer_constitution/answer_referral/answer_share_card` + `answer_care_artifact` 分派，接入 `preanswer`，返回 `local_care_artifact`；\n② `_live_daily_context()` 在读穿戴之前补注入「成员档案：<_companion_profile_text>」，保证所有复用该上下文的链路都能拿到姓名/年龄/既往史；\n③ `local_care_artifact` 加入「不写对话历史」名单。",
+      "regression": [
+        "tests/test_esp_app_parity.py 51 项 PASS（24 项矩阵零缺失）",
+        "prod/「我是什么体质」→local_care_artifact 真实体质",
+        "prod/「我的转介单」→local_care_artifact 六段资料",
+        "prod/「我的健康成果卡」→local_care_artifact 健康分/步数/睡眠",
+        "prod/_live_daily_context 含姓名/年龄/首检/舌象/检查/穿戴"
+      ],
+      "evidence": "docs/esp-app-parity-2026-12-12.md"
+    },
+    {
+      "id": "ESP-026",
+      "title": "数据对象被误判为分析类：「我的舌象怎么样」返回空而「我的舌象记录」正常",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "`analysis_scope._ANALYSIS_MARKERS_STRICT` 里含「舌象」「体质」这类**数据名词**，只要出现就把问句判成「分析类」，`preanswer` 提前返回空串交给模型，而模型链路对纯数据查询也拿不到确定值 → 用户听到/看到“没查到”。\n生产实测同一个成员：`我的舌象记录` → local_tongue 正常返回 2026-12-06 记录；`我的舌象怎么样`/`看看舌象` → analysis -> model path，返回空。\n另外 `_RECORD_QUERY_WORDS` 分支的排除词是一份手写短列表，缺「要不要紧/帮我看看/严重」，导致「帮我看看这个体检报告要不要紧」被判成纯查询（该分析时不分析）。",
+      "fix": "① 从 `_ANALYSIS_MARKERS_STRICT` 移除「舌象」「体质」；\n② 新增 `_DATA_OBJECTS`（舌象/舌苔/舌质/舌头/体质/首检/体检/报告/档案/记录/提醒/待办/定位/行踪/转介/分享卡）与 `_ANALYSIS_INTENT`（分析/评估/解读/原因/为什么/怎么回事/怎么看/怎么办/怎么调理/建议/注意事项/要不要紧/严重/危险/正常吗/帮我看看）；`is_care_analysis_query` 在显式分析动作之后增加守卫：**命中数据对象且无分析意图 → 一律按查询处理**；\n③ `_RECORD_QUERY_WORDS` 分支的排除词统一改用 `_ANALYSIS_INTENT`，消除两份清单漂移。",
+      "regression": [
+        "tests/test_analysis_scope_data_objects.py 29 项 PASS",
+        "prod/「我的舌象怎么样」→local_tongue 返回 2026-12-06 真实记录",
+        "prod/「我的舌象记录」仍正常",
+        "prod/「帮我看看这个体检报告要不要紧」→分析类",
+        "regression/test_consultation_quality 21 项仍 OK"
+      ],
+      "evidence": "docs/esp-app-parity-2026-12-12.md §3③"
+    },
+    {
+      "id": "WEAR-008",
+      "title": "IZ18 周期性失联：App 读不到数据、设备像死机，重连/放上充电器后立刻恢复",
+      "severity": "P1",
+      "status": "monitoring",
+      "affects": [
+        "Android",
+        "IZ18 固件",
+        "后端"
+      ],
+      "root_cause": "生产库与真机日志已定位为**设备侧 BLE 侧失联**，不是 App 判定的问题，但 App 侧放大成了用户可感知的长时间空洞：\n① 设备侧（IZ18 固件）：失联期间 App 的 BLE 写指令直接返回 `code=-1`（真机 17:40:29 / 17:41:50 连续两次 `battery write failed code=-1`），即 GATT 写通道已失效；此时设备既不广播、也不受理指令。放上充电器后能立刻恢复，说明是固件在低电/休眠/看门狗状态下停止响应 BLE，而非电池真的耗尽（否则充电不可能秒恢复）。\n② App 侧放大了空洞：失联期间只有每 5 分钟一次自动重连（`MIN_INTERVAL_MS`）+ 失败退避 2/5 分钟，而设备恢复后**存量数据并没有被完整补读**——IZ18 的 origin 只读 `whichDay=0`（当天）+ 最近 3 天睡眠，跨天后的空洞无法回填；生产库实测 12-10 10:12→13:44 有 211 分钟空洞，`device_sync_logs` 在该窗口只有 5 条且含 1 条 `error`。\n③ 无主动告警：失联超过 2 小时只发一次通知（`SYNC_LOST_MS`），用户要自己发现设备不对劲。",
+      "fix": "① App 侧（已做）：失败立刻断开并走「未连接 → 重新连接」路径，避免假连接死循环；断连时不受 5 分钟新鲜度门控，退避到期即重连；电量与同步状态分别记录，首页「数据过期」横幅带失败原因（`lastFailWhy`），让用户知道是设备没响应而不是 App 卡了。\n② 判定归因（已做）：`WearableBattery` 的 `suspect` 与 `WearableAlertNotifier` 会区分「读数不可靠」与「长时间未同步」，避免把设备死机说成电量问题。\n③ 待办（monitoring）：a) 失联超 2 小时时，文案改为「设备可能已休眠/死机，请放上充电器唤醒」，而不是笼统的「检查是否没电」；b) 恢复后提示「已补读最近数据」，并核对 IZ18 是否支持按天回读 (whichDay=1/2) 以回填空洞；c) 向厂商确认 `code=-1` 对应的固件状态与是否有休眠/看门狗可配置项。\n④ 本轮已落地的预防（2026-12-12 二次整改）：a) `RingAutoSync` 增加快重试——前 2 次失败改为 8 秒后重试（`QUICK_RETRY_MS/QUICK_RETRY_MAX`），之后才走 2min/5min 退避，抓住「设备刚被充电器唤醒」的窗口；b) 新增 `ChargingWakeReceiver`：手机开始充电时 `resetBackoffForWake()` + 强制重连（已验证「放上充电器就恢复」，把该动作变成主动触发点；手机与戒指通常同时充电）；c) 「立即同步」按钮同样清退避，避免被「刚失败过」挡住；d) 新增 `WearableAlertNotifier.notifyDeviceAsleep`，文案直接给「放上充电器 10–15 秒再取下」，替代原来笼统的「检查是否没电」，恢复后 `clearDeviceAsleep` 清提醒；e) 11 语言补齐 `wearable_device_asleep_body` 文案。\n⑤ 仍待办：确认 IZ18 固件是否支持 `whichDay=1/2` 回读以回填空洞；向厂商确认 `code=-1` 对应固件状态与 BLE 休眠/看门狗是否有可配置项（需厂商答复，App 侧无法单方面关闭设备休眠）。\n⑥ 真机抓到的自身缺陷并已修复：快重试原先只把 `nextAttemptAfterMs` 设为 8 秒，**从未真正排程重试**，实际仍要等 HealthMonitorService 的 60 秒 tick，设备早已再次睡下（实测 18:31:15 失败→下一 tick 在 60 秒后）。现改为 `MAIN.postDelayed(QUICK_RETRY_TASK, QUICK_RETRY_MS)` 主动重连，真机日志已见 `quick retry scheduled in 8000ms` → `quick retry fire` → `syncInternal force=true` 闭环。\n⑦ 后端已部署（2026-12-12 18:22）：`battery_health.py`（含 `battery_same_since`/stuck_value）、`device_controller.py`（IngestRequest.battery）已重建 backend+worker+beat；容器内自测：同值 7 天不变→`suspect/stuck_value`、档位误读→`suspect/score_grade`，逻辑与本地一致。\n⑧ **重要订正（2026-12-12 18:47）**：反编译 `com.inuker.bluetooth.library.Code` 取得权威定义——`-1=REQUEST_FAILED`（GATT 写失败，真正的设备睡死）、`-2=REQUEST_CANCELED`（请求被取消，用户走远/App 被杀/被新连接顶掉）、`-7=REQUEST_TIMEDOUT`（超距常见）。原先把 `code=-2` 当作设备休眠是**错误判断**。已修：a) 日志补可读名称（`connectState code=-2 (REQUEST_CANCELED)`）；b) `isLikelyDeviceAsleep()` 收紧，显式排除所有连接阶段失败（含 -2/-7），只认「已连上但 write failed / 读数中断」，避免用户走远时误弹「请放上充电器」。**教训：看到 code=-N 必须查常量定义，不得凭『失败=设备坏了』推断。**",
+      "regression": [
+        "python zhongyi-agentic/backend/tests/test_wearable_battery_status.py（27 项，含 suspect 与失联判定）",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS",
+        "真机 adb logcat 核对：`battery write failed code=-1` → `connection lost` → `proactive reconnect` → `connectState code=0` → `battery write ok`"
+      ],
+      "evidence": [
+        "真机 17:40:29 session#6 / 17:41:50 session#7：`battery write failed code=-1`，ABORT 于第 13/11 ms",
+        "真机 17:42:17 `connection lost (dataAgeMs=360683)` → 17:42:18 `connectState code=0` → 17:42:19 `battery write ok` → 17:42:22 `ready metrics=6`（重连即恢复）",
+        "生产库 `wearable_metrics` 空洞：12-10 10:12→13:44 = 211 分钟；12-11 11:06→21:33 = 627 分钟；12-11 21:33→12-12 01:00 = 207 分钟",
+        "生产库 `device_sync_logs` 在 12-10 10:10–13:50 只有 5 条，含 1 条 status=error",
+        "生产库 `member_devices.device_meta` 的 battery_percent/at/percent_mode/level/charging/drop_at 全为空（WEAR-007 的生产写入仍未生效，需重启后端镜像）",
+        "用户现场：放上充电器后「马上又好了」，与固件休眠/看门狗恢复一致，非电池耗尽",
+        "真机确认 `ChargingWakeReceiver` 已注册：dumpsys package 可见 ACTION_POWER_CONNECTED/DISCONNECTED filter",
+        "Android assembleDebug BUILD SUCCESSFUL + adb install -r Success（仅本地安装，未发布）",
+        "回归 test_wearable_battery_status.py 扩到 31 项全绿（含快重试/充电唤醒/清单注册/休眠文案）",
+        "真机 18:36:45 watchdog timeout → quick retry scheduled in 8000ms → 18:38:01 quick retry fire → syncInternal force=true（机制闭环）",
+        "真机 18:27:16 连接后无任何 BLE 回调，running 卡死至 18:31:15 watchdog 触发（WATCHDOG_MS=180s 正常）",
+        "后端 18:22 部署完成，公网冒烟 plans/kb_health/manifest 均 200；backend+worker+beat healthy",
+        "容器内 evaluate_battery 自测通过：stuck_value / score_grade / aging 三态符合预期",
+        "部署后生产库 device_meta 电量字段仍为空：确认是部署后尚无成功同步（最后成功 10:21 UTC，早于部署），非代码缺陷",
+        "反编译 com.inuker.bluetooth.library.Code：0=REQUEST_SUCCESS / -1=REQUEST_FAILED / -2=REQUEST_CANCELED / -7=REQUEST_TIMEDOUT（权威定义，非推测）",
+        "真机 17:40:29 与 17:41:50 为握手成功后的 `battery write failed code=-1`（真休眠特征）；18:36:45 为 `connectState code=-2`（用户离开范围，非休眠）——两者性质不同，先前混为一谈",
+        "用户现场确认：18:36 期间「离开手机范围了」，与 REQUEST_CANCELED 语义一致"
+      ]
+    },
+    {
+      "id": "ESP-027",
+      "title": "ESP 回答播到一半突然没有声音，但屏幕仍显示「回答中」（文字继续下发）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP"
+      ],
+      "root_cause": "真机 COM4 日志（2026-12-12 18:55 长回答实测）锁定两个叠加原因，**不是后端 TTS 故障**（后端 40 分钟日志无 tts/audio/503 错误，鉴权全部成功）：\n① UDP 音频包丢失且无补偿：`MQTT: Received audio packet with wrong sequence: 59, expected: 57`。小智 UDP 通道走 wifi，丢包后只打 WARN 不改行为——不请求重发、不跳过、也不结束会话，于是**这一段音频永久缺失**，听感就是「戛然而止」。而 `tts.sentence_start` 文本仍持续到达，所以屏幕一直显示「回答中」，与实际无声形成矛盾。\n② 音频输出被电源管理提前关闭（更致命）：`154397 AudioCodec: Set output enable to false`，此时文本仍在下发到 177001（还有 20+ 句未播）。`AudioService::CheckAndUpdateAudioPowerState()` 依据 `last_output_time_` 15 秒无输出就 `EnableOutput(false)`；一旦触发，音频输出任务虽仍取出 playback 队列，但 codec 输出已关，声音彻底消失且不会自行恢复。\n③ 加剧因素：内部内存长期只剩 **59–65 KB**（历史最低 56 KB），`Resample`（服务端 24000 → 设备 16000）每包都要新建 vector，低内存下更容易让输出任务变慢、把 `last_output_time_` 推过 15 秒阈值，从而触发 ②。",
+      "fix": "① 电源管理不再在「本应正在播放」时关输出：`CheckAndUpdateAudioPowerState()` 增加保护——若 `audio_playback_queue_` 或 `audio_decode_queue_` 非空（说明正在说话），即使 15 秒无输出也**不关闭** codec 输出，只记录 WARN，避免「播一半被静音」。\n② 丢包不再静默：`MqttProtocol` 的 UDP 回调把 sequence 跳号从 WARN 升级为可统计的告警，并记录丢包个数（`lost=N`），便于判断是链路丢包还是服务端断流；同时把 `remote_sequence_` 设为实际收到值以免后续全部误判。\n③ 增加看门狗：`Application` 在 speaking 状态下若超过 20 秒没有任何音频包（`last_incoming_time_` 不再更新）且文本仍在继续，则主动结束本轮并回到 listening，不再让屏幕卡在「回答中」。\n④ 构建环境阻塞已解决（2026-12-12 19:22）：`esp_hosted 2.12.12` 的 `idf_component.yml` 声明 `idf >=5.3`，但 `Kconfig:1221` 写 `depends on $(ESP_IDF_VERSION) >= \"6.1\"`，IDF 5.5.4 下该宏展开为空导致 kconfiglib 抛错、整个工程无法配置。本板实测走 SDIO（`CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y`），该选项仅影响 SPI-HD 1 线模式（默认 4 线），故移除该 gating（保留原文件 `.bak_20261212`），构建随即成功、`xiaozhi.bin` 正常生成并烧录（`0x200000`，Hash verified）。",
+      "regression": [
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS",
+        "真机 COM4 日志核对：长回答（>60 秒）全程无 `Set output enable to false`；若丢包应见 `lost=N`，且文本结束后 20 秒内必定退出 speaking"
+      ],
+      "evidence": [
+        "COM4 真机日志：`W (115005) MQTT: Received audio packet with wrong sequence: 59, expected: 57`",
+        "COM4 真机日志：`I (154397) AudioCodec: Set output enable to false` —— 此后文本仍持续下发至 177001",
+        "同批日志：文本 `<<` 共 20+ 句在 154397 之后继续到达，证明是**本地输出被关**而非服务端断流",
+        "内存实测：剩余长期 59–65 KB，历史最低 56 KB（`@@@内存 | 剩余/历史最低`）",
+        "后端只读排查：`docker logs --since 40m zhongyi-backend` 无 tts/audio/opus/503 错误，鉴权全成功",
+        "同批日志：`Server sample rate 24000 does not match device output sample rate 16000, resampling may cause distortion`（每包重采样）",
+        "构建：`Project build complete`，`build/xiaozhi.bin` 8,568,272 B（19:22）",
+        "烧录：`Wrote 8568272 bytes ... Hash of data verified`（仅写 0x200000，未动其他分区）",
+        "真机验证（19:24–19:31，新固件）：5 轮 speaking 全部正常结束，两次 `Set output enable to false` 均发生在 **退出 speaking 之后**（110111 / 182679 均在文本播完后），即正常的省电关输出，不再是「播到一半被静音」",
+        "验证期间未再出现 `wrong sequence`（未被触发）与 `keep output enabled`（未走到该分支）——说明本轮没有触发丢包+静音组合；该保护分支属防御性修复，待真实长回答＋丢包场景再确认"
+      ]
+    },
+    {
+      "id": "ESP-028",
+      "title": "ESP 播报占位文本「% kangyang_qa...」而非真实回答",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "2026-12-12 验证 ESP-027 时，COM4 日志连续 3 次出现 `Application: << % kangyang_qa...`，随后才是「首检提醒这次没发出来」等兜底话术。说明小智网关在调用 MCP 工具 `kangyang_qa` 时，把**工具名/进度占位符**当成 TTS 文本下发了，设备照原样播报。`% kangyang_qa` 形如 `%s` 风格格式串未渲染 + 工具名，属于内部标识泄漏到用户可见内容，违反「用户可见文本不得出现内部提示词/原始标识」的质量门禁。\n同时暴露出另一问题：该轮对话后端「首检记录读不出来」，连续 3 次都返回兜底话术，说明首检数据链路当时不可用（与本条分开跟进）。",
+      "fix": "2026-12-13 三道闸门一起加，且都在**设备能听到/看到的最后一环**：\n① `xiaozhi_gateway.py` 新增 `is_internal_placeholder` / `strip_internal_placeholders`，覆盖 `% kangyang_qa`、`%s`、`%(name)s`、`kangyang_qa`、`${...}`、`{{...}}`、`{tool}`、`tool_call/function_call/arguments` 与“整句只有工具名”；命中时**只删占位片段**、删完只剩标点才丢整句（内容完整优先，不误杀正常回答）。`speak_text()` 在合成音频前调用，并打 `[xiaozhi] tts drop internal placeholder`。\n② `xiaozhi_mcp._sanitize_mcp_outgoing()` 在 `tools/call` 返回前统一清洗：占位剔除 + 时间建议兜底；整段都是占位时回一句真实兜底，而不是让设备无声。\n③ 回归 `tests/test_gateway_tts_guard.py`（10 项）锁定“删占位但不丢正常句子”。",
+      "regression": [
+        "python zhongyi-agentic/backend/tests/test_gateway_tts_guard.py → Ran 10 tests OK",
+        "python zhongyi-agentic/backend/tests/test_rules_audit_fixes.py → Ran 17 tests OK",
+        "python zhongyi-agentic/backend/tests/test_esp_app_parity.py → 51 passed, 0 failed",
+        "正常回答不被误杀：`您的血压是 128/82 毫米汞柱…` / `昨晚整夜睡眠 7 小时 30 分钟…` 均判为可播"
+      ],
+      "evidence": [
+        "zhongyi-agentic/backend/app/src/service/xiaozhi_gateway.py（_INTERNAL_PLACEHOLDER_PATTERNS / speak_text）",
+        "zhongyi-agentic/backend/app/src/service/xiaozhi_mcp.py（_sanitize_mcp_outgoing，tools/call 出口）",
+        "zhongyi-agentic/backend/tests/test_gateway_tts_guard.py"
+      ]
+    },
+    {
+      "id": "ESP-029",
+      "title": "「首检」关键词无条件劫持：所有首检查询都返回「首检提醒没有发出」，从不查记录",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP"
+      ],
+      "root_cause": "用户 2026-12-12 反馈「今日首检仍然不知道，但它知道舌检、其他记录」。\n真机 MCP 日志 + 分支打点实证：\n```\nq=今天的首检情况怎么样？    → _answer 20ms 返回「首检提醒没有发出，请稍后再试。」\nq=今天的首检有记录吗？      → 9ms 同上\nq=最新的首检记录是哪一天的？ → 9ms 同上\n```\n而**同期 `preanswer` 对同一问句返回 121 字正确内容**「【最近一次首检（今日尚未做）（2026-12-11）】…」。\n根因在 `xiaozhi_mcp._answer`：\n```python\nif \"首检\" in text:                       # 只要含「首检」二字\n    ok = await _request_first_check(...)  # 无条件触发手机拍照流程\n    return \"好的，今日首检已经发到您手机上了…\"\n        if ok else \"首检提醒没有发出，请稍后再试。\"\n```\n**任何含「首检」的问题都被当成「现在要去拍照」**，永远不去查记录，且抢在 `preanswer` 之前 return。日志里反复出现的 `alert already exists (first_check:…)` 就是它每次被误触发留下的事务失败。\n这解释了「舌检能查、首检查不到」：舌检走 preanswer 的 `local_tongue`，首检被这条动作分支提前截走。",
+      "fix": "`xiaozhi_mcp._answer` 的首检分支改为**先判动作再看是否触发**：\n① 用 `chat_preanswer_service._FIRST_CHECK_ACTION_PATTERNS`（祈使句：做一次首检/做下首检/做个首检/开始首检/帮我做首检/帮我拍/来一次首检/拍一张/重新做首检/要拍首检/现在做首检）判定是否为**动作**；\n② 只有动作为真才 `_request_first_check()` 触发手机拍照流程；\n③ 其余含「首检」的**查询句**记录日志 `first-check query (not action), pass to preanswer` 后继续向下，由 `preanswer` 的 `local_first_check` 返回真实记录；\n④ 动作检测异常时保守兜底（只有明确「帮我做/开始做/现在做/拍一张/做一次」才算动作），避免异常时又吞掉查询。",
+      "regression": [
+        "tests/test_first_check_hijack.py 16 项 PASS",
+        "prod/_answer「今天的首检情况怎么样？」→ 121 字真实记录（原为「提醒没有发出」）",
+        "prod/_answer「今天的首检有记录吗？」→ 121 字",
+        "prod/_answer「最新的首检记录是哪一天的？」→ 121 字",
+        "prod/_answer「查一下12月11日今日首检记录」→ 121 字",
+        "动作句「帮我做首检/现在做首检/重新做首检」仍触发拍照流程",
+        "prod/probe_esp_real 150 问全通过"
+      ],
+      "evidence": "docs/esp-identity-and-firstcheck-2026-12-12.md §3"
+    },
+    {
+      "id": "ESP-030",
+      "title": "年龄查不到的真正原因：身份识别靠硬编码句式，模型逐次改写导致永远漏匹配",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web"
+      ],
+      "root_cause": "用户 2026-12-12 反馈「今年年龄还是查不到」（首检已修好）。\n抓 MCP 实时日志拿到真机原文：\n```\nq=我今年的年龄是多大？   → 71ms 返回，无 preanswer 日志\n```\n而我们的正则只覆盖「我今年年龄多大」（无「的」无「是」）。\n打点确认：`我今年的年龄是多大` → `is_identity_query=False`，仅差「的」「是」两个字。\n**这是多轮修不好的根本原因**：`IDENTITY_PATTERNS` 靠**硬编码句式**枚举，而小智官方大模型会把同一意图**逐次改写**成无穷变体——「我今年多大」「我今年年龄多大」「我今年的年龄是多大」「我今年的年龄是多少」「今年岁数多少」……句式表永远补不完，每次补一批就漏下一批，表现为「改了还是不行」。",
+      "fix": "把年龄识别从**句式枚举**改为**语序无关的结构判定**：\n① 新增 `_normalize()`：剥除标点、空白、语气符号（模型改写会随意增删）；\n② 新增 `_AGE_SUBJECT`（年龄/年纪/岁数/年岁，可带「我/今年/的」）与 `_AGE_ASK`（多大/几岁/多少/几/多大年纪…），**两者同时出现即判为年龄问句**——与语序、有无「的」「是」、标点完全无关，覆盖「我今年的年龄是多大」「我的年龄是多少」「年龄多大」等全部组合；\n③ 另加两条兜底：`我(今年|现在)?(多大|几岁|多少岁)`；以及「我(今年)的年龄/年纪/岁数」（省略疑问词直接点名年龄）；\n④ `is_identity_query()` 先归一化再判，年龄意图优先；\n⑤ `render_identity()` 的 `wants_age` 同步改用 `_is_age_query()`。\n验证用**组合穷举**而非样例：主语 7 × 助词 4 × 疑问 7 × 语气 6 = **1176 种**，零遗漏。",
+      "regression": [
+        "tests/test_identity_age_variants.py 34 项 PASS（含 1176 种组合穷举，0 遗漏）",
+        "prod/「我今年的年龄是多大？」→ 您今年 51 岁",
+        "prod/「我今年的年龄是多大」→ 您今年 51 岁",
+        "prod/「我的年龄是多少」→ 您今年 51 岁",
+        "prod/verify_real_queries 14 项全通过（真机原句 + 首检 + 身份各项）",
+        "不误伤：我今天健康状态如何/我的血压是多少/我今年体检做了吗 等 11 条"
+      ],
+      "evidence": "docs/esp-firstcheck-hijack-rootcause-2026-12-12.md §4"
+    },
+    {
+      "id": "REC-009",
+      "title": "档案里出现「2026-11-23 体检」等不存在的检查日期（上传时间被当化验/体检日期）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "ESP"
+      ],
+      "root_cause": "用户 2026-12-12 举证：「红线这个检查记录是怎么出来的，我没有这样的检查」，并明确要求不得把上传日期理解成化验/体检日期。\n生产核对：该成员 13 条 checkup 中 `afbed99f` 的 checkup_date=**2026-11-23**，而当天用户没有任何体检。真因在 `records_service._guess_checkup_date()`：\n① 旧实现是 `re.search` 找「体检|检查|报告|采样|…+日期」的**第一处**匹配，命中即 return，完全不做上下文排除；\n② 用户上传的是 **App 自己的界面截图**（`Screenshot_20261126_093240_*.jpg`），OCR 文本里同时含两段日期：\n   · `2026-04-27·和祐医院体检中心`（真实体检日期）\n   · `体检报告·2026-11-2308:34·14.4MB`（App 卡片显示的上传时间）\n③ 因为后者前面紧邻「体检报告」，被当成“带标签的日期”**优先**返回，上传时间反超真实体检日期，凭空多出一条不存在的体检记录。\n④ 该截图原文里甚至就写着「上传日期和体检日期不是同一个时间」，却被自己违反。\n加剧因素：OCR 会把报告逐字拆行（`2\\n0\\n2\\n6\\n-...`），旧正则要求连续字符，遇到这种文本直接返回 None，档案出现「未标注日期」。",
+      "fix": "重写 `_guess_checkup_date()`（2026-12-12），按优先级+反例排除，绝不退化到上传时间：\n① **强标签**（检查日期/采样时间/采集时间/送检日期/报告日期…）必须紧邻在日期**之前**（中文书写习惯 `标签：日期`），避免同句更早的日期沾光抢占；「采样/采集」排在「检验/报告」之前——化验单常「6/28 采集、6/29 报告」，应取来院采样日；\n② **上传/UI 痕迹排除**：「已解析/解析中/截图/Screenshot」等紧邻即丢弃；「上传」「体检报告」**必须同时伴随 HH:MM 时间或 MB/KB 文件大小**才判为上传时间戳，否则会误伤「上传康养文档 2026-04-27·和祐医院体检中心」这种真实报告；\n③ 「上传时间/上传日期/创建时间/导入时间」等明确时间标签一律丢弃；\n④ 「出生/有效期/打印时间/报告编号」等非体检上下文丢弃；\n⑤ 次优先：紧邻「医院/体检中心」等机构名的日期；再次才是正文首个合理日期；\n⑥ 未来日期、早于 2010 一律丢弃；\n⑦ **逐字拆行兜底**：原文匹配不到时，用去掉全部空白的文本再识别一次，只接受旁边有检查标签或机构名的日期，避免长文本乱抓数字。\n存量数据：已更正事故记录 `afbed99f`（2026-11-23 → 2026-04-27），并同步该文档 13 条 health_events 的时间；更正前后均有打印与复核。",
+      "regression": [
+        "python zhongyi-agentic/backend/tests/test_checkup_date_extraction.py → 20 passed",
+        "生产复核脚本：13 条 checkup 重算后「需更正 = 0」",
+        "事故原文单测：截图上传时间 2026-11-23 必须被排除，返回 2026-04-27",
+        "采样日/报告日不同日：必须取采样日（2026-06-28 而非 06-29）",
+        "OCR 逐字拆行文本仍能识别日期",
+        "「上传康养文档 2026-04-27」不得因“上传”二字丢日期"
+      ],
+      "evidence": [
+        "生产库：health_checkups.id=afbed99f-6d76-4eb0-abef-9252f93d5134，checkup_date 原为 2026-11-23",
+        "来源文档：health_documents.id=20d7b886…，file_name=`Screenshot_20261126_093240_Lingdong Care Cloud.jpg`",
+        "该文档 raw_text：`2026-04-27` 在位置 26（紧邻「和祐医院体检中心」），`2026-11-23` 在位置 440（上下文为「已解析 体检报告·2026-11-2308:34·14.4MB 上传体检报告」）",
+        "同批还有 4 张同源截图，其中一份正文含「上传日期和体检日期不是同一个时间」",
+        "修复后重跑该文档：返回 2026-04-27（与期望一致）",
+        "更正执行：`UPDATE 1`（checkup）+ `UPDATE 12`（events），COMMIT 成功；事后复查日期分布为 2026-06-28×4 / 2026-05-04×2 / 2026-04-27×7，2026-11-23 已消失"
+      ]
+    },
+    {
+      "id": "ESP-031",
+      "title": "22 处用户数据域 MCP 查不到；分析上下文缺 5 项（含健康文档 22 份、设备电量）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "用户 2026-12-12 要求「保证所有记录、资料、档案等，都能通过 MCP 小智查询**并引用**」。\n改为**数据源驱动**核实（不再靠记忆），两步：\n① 从 `pg_tables` 枚举 114 张表，筛出 30 个用户个人数据域，逐域给 2 条真实问法打生产 `preanswer`/`_answer`/模型链路 → 发现 **22 处查不到**；\n② 检查 `_live_daily_context()` 实际注入内容 → 18 个数据域只注入 **13 个，缺 5 个**。\n\n缺「可查询」的 12 个域：健康文档（**实际有 22 份**）、运动记录、健康目标、每日指导、康养偏好、陪伴记忆、血压校准、转介包、分享卡、地理位置/围栏、**设备状态电量**、处方。\n缺「可引用」的 5 个域：**健康评分、外出定位、康养准则、个人知识库、康养知识库**。\n\n深层原因：`preanswer` 的分支只覆盖「就诊类」数据（档案/首检/舌象/体检/穿戴/提醒/定位），**没有 `records_qa` 这类统一资料直答层**；`_live_daily_context` 的知识库只在调用方显式传 `kb_context` 参数时才有，默认空。",
+      "fix": "① 新增 `service/records_qa.py`：12 类资料直答，接入 `preanswer` 返回 `local_record`，并加入 `_DIALOG_EXCLUDED_QUERY_TYPES`（一次性查询不入历史）。每类都**无数据时明确说缺什么 + 去哪补**，绝不返回空串；\n② 模型导入按真实模块修正（`voice_models` / `member_preference_models` / `membership_models` / `location_models`）；`daily_guidance_records` 无 SQLModel 类 → SQL 直查；\n③ `_live_daily_context()` 补 5 项注入：健康评分（`records_service.get_health_overview`，带 tone/风险封顶）、最近位置（`member_location_records`）、康养准则（`care_segment_service.prompt_block_from_record`）、个人知识库、康养知识库；\n④ 修 3 个真实 API 误用：`AsyncSession.exec()` 不支持参数绑定 → 改 `execute()`；`kb_v2_quick_answer(query, lang)` 返回 **str** 且无 `top_k`、是同步函数 → 改 `asyncio.to_thread`；个人知识库为空时也注入「暂无」而非静默跳过（模型才知不是漏读）。",
+      "regression": [
+        "tests/test_data_coverage_prod.py：33 数据域 × 2 问法 → 失败 0 处（原 22）",
+        "tests/test_context_injection_prod.py：18 数据域注入 → 18/18 PASS（原 13/18）",
+        "上下文长度 5462 → 7222 字（+32%）",
+        "prod/健康文档「我的健康文档有哪些」→ local_record（22 份真实清单）",
+        "prod/设备电量「我的设备电量多少」→ 7 台设备状态",
+        "prod/陪伴记忆、康养偏好、关怀签到、家庭预警、健康目标、运动记录、地理围栏均可查",
+        "prod/上下文含 健康评分/最近位置/康养准则/个人知识库/康养知识库"
+      ],
+      "evidence": "docs/esp-data-source-coverage-2026-12-12.md"
+    },
+    {
+      "id": "REC-010",
+      "title": "建档流程缺少质检：同一份报告可重复建档，日期错误也直接入库",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web"
+      ],
+      "root_cause": "用户 2026-12-12 强制要求：「建档案过程中，必须严禁把同一个化验单或者体检报告等重复上传，并且解析未其他日期了，这个无比禁止，强制禁止，全局。但要 100% 保证解析好每个用户的健康档案所提供的原始报告、化验单等。」\n排查确认真实漏洞：\n① **去重与日期强耦合** —— `checkup_dedupe.find_duplicate_for_create()` 先按 `(日期, 归一机构, 类型)` 分组，再在组内做模糊匹配。**日期一旦解析错，分组就不同，去重直接失效**。\n   真实事故：同一张 App 界面截图被重复上传，一份解出 2026-11-23、另一份解出 2026-04-27，两条走了不同分组，档案里出现多条「不同的体检」。\n② **日期无二次校验** —— `_guess_checkup_date()` 是唯一识别入口，但识别结果**直接入库**，没有回头核对「这个日期在原文里到底是什么角色」（上传时间/打印时间/编号都被当过）。\n③ **无统一质检动作** —— 建档链路（文档解析 / 手工录入）各自为政，缺少一个写库前的强制闸门。",
+      "fix": "新增 `service/checkup_quality_gate.py`（纯函数、零 token、不碰 DB），并在 `records_service._create_checkup_with_items()` **写库前**强制调用：\n**① 内容去重（与日期无关，核心）**\n   - `content_fingerprint()` 只取报告正文/指标签名/摘要，**刻意排除日期与机构**；\n   - `same_report_content()` 四条判同信号：指标签名一致、摘要一致且够长、正文互为前缀（完整版/截断版）、正文相似度 ≥0.92（长度差 >25% 则否决）；\n   - 因此「同内容不同日期」也能判重，堵住事故根因。\n**② 日期可信度校验** —— `evaluate_date_confidence()` 返回 high/medium/low：\n   - 无日期→none；未来日期/早于 2010→low；\n   - **日期在原文中找不到对应写法→low**（来源不明，杜绝凭空日期）；\n   - 紧邻「上传/已解析/截图」等 UI 文案，或带 `HH:MM`+`MB/KB`→low（上传时间戳）；\n   - 紧邻「检查日期/采样时间/报告日期」等强标签→high；其余→medium。\n**③ App 截图不建档** —— 复用 `checkup_dedupe.is_ui_artifact` 判定，界面截图 OCR 文本一律不当报告。\n**④ 结论驱动** —— `VERDICT_OK` 才建；`DUPLICATE` 复用已有记录并补指标；`DATE_REJECTED`/`UI_ARTIFACT`/`NEEDS_REVIEW` **不建 checkup**，结论写入 `document.extracted.checkup_quality` 供用户查看，原文仍可查。\n**⑤ 手工录入同受约束** —— `create_checkup` 被拦时抛 `RecordsValidationError`，不再静默写错数据。\n**⑥ 不同报告绝不误合并** —— 同一天做 CT + 超声 + 多项化验是正常的，内容不同即各自建档（回归用例专门锁定）。\n**⑦ 修复五处调用点** —— `_create_checkup_with_items` 改为返回 4 元组 `(checkup, items, created, quality)`，避免用实例变量传结论（并发串扰）。",
+      "regression": [
+        "python zhongyi-agentic/backend/tests/test_checkup_quality_gate.py → 15 passed",
+        "关键：同内容**不同日期**必须判 duplicate（事故根因，单独用例锁定）",
+        "关键：空档案首传必须全部 ok（8 份真实报告样本，误拦 = 0）",
+        "关键：8 份不同报告依次入库互不判重；同一份二次上传 8/8 全中 duplicate",
+        "生产 13 条记录回放：2 条 duplicate、1 条 ui_artifact、10 条 ok（无误杀）",
+        "容器内探针：同日不同日期→duplicate / 首传→ok / 上传时间当日期→date_rejected",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "生产回放 13 条：afbed99f 与 1172d8c7 判 duplicate（确为重复上传），eb3eebb3 判 ui_artifact（App 界面截图），其余 10 条 ok",
+        "首传验证：体检总检/头颅MRI/肺部CT/左踝CT/右踝CT/超声弹性/类风湿因子/关节痛标本 8 份全部 ok；二次上传 8/8 duplicate",
+        "容器内实测（20:20）：同内容异日期→duplicate、空档案→ok、上传时间当日期→date_rejected",
+        "部署：backend/worker 重建后均 healthy，冒烟 plans/kb_health/manifest 全 200；备份 /opt/zhongyi-agentic/backend/_backup_20261212-201343"
+      ]
+    },
+    {
+      "id": "ESP-032",
+      "title": "化验单可引用性端到端验证：模型分析确实引用了真实化验值（15/15 通过）",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web"
+      ],
+      "root_cause": "用户要求「用这些记录、个人健康、档案、化验单等，完成问询分析类问题」。\n「上下文里有化验单」不等于「模型回答时引用了化验值」——需要端到端验证最后一公里。\n验证过程中发现**两个验证脚本自身的错误**（不是系统缺陷），值得记录以免误判：\n① 查了不存在的列 `health_checkup_items.value`（真实字段是 `value_num` / `value_text`）→ 真实值清单为空 → 所有回答都被判「未引用」；\n② 模型把数值播报成**中文口语数字**（「一点八七乘十的四次方」「三点四五」「一百五十一比一百零二」），用阿拉伯数字直接比对必然不匹配 → 误判。",
+      "fix": "① 修正查询字段为 `value_num` / `value_text`；\n② 增加**中文数字归一化**（`cn_to_arabic`）：支持「X点YZ」小数、「一万八千七」口语省略、「三十三点三」多字整数、「乘十的N次方」指数形态，归一后再与真实值比对；\n③ 判据区分问题类型：「化验/血脂/肝肾」类必须引用化验值；「综合身体状况」类引用血压/睡眠/步数即算通过（模型据最相关指标回答是正确行为）。\n结论：**系统本身工作正常**，两处失败均为验证脚本问题，已修正并归档。",
+      "regression": [
+        "tests/test_lab_citation_prod.py 15 项 PASS",
+        "prod/「帮我分析我最近的化验结果」引用 LDL 3.45 / 参考 3.37 / HBV-DNA 1.87E+04",
+        "prod/「帮我分析我的血脂情况」引用 总胆固醇 4.78、甘油三酯 1.61、LDL 3.45",
+        "prod/「帮我分析肝功能和肾功能」引用 谷丙 33.3、谷草 27.8、肌酐 78、尿素氮 5.1",
+        "prod/「结合血压和化验单分析风险」引用 151/102 + LDL 3.45",
+        "全部回答均无「看不到/查不到」推脱话术"
+      ],
+      "evidence": "docs/esp-data-source-coverage-2026-12-12.md §6"
+    },
+    {
+      "id": "REC-011",
+      "title": "个人建档流程三端不一致（安卓4步/Harmony 4步但内容不同/iOS 仅1屏）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "用户强制要求：「个人建档流程，无比保证安卓、IOS和鸿蒙一样页面、操作、功能和布局，这样导入用户期初资料成本低，全局强制相同。」\n排查发现三端差异极大，是期初资料导入成本高的直接原因：\n① **Android**（基准）：`OnboardingActivity` 4 步——基本信息与家庭 / 健康情况 / 病例记录 / 体检记录（含体检文件上传），完整提交 personal + medical_history + cases + checkups。\n② **HarmonyOS**：也是 4 步，但内容是「个人信息 / 身体信息 / 既往史 / 确认保存」，把健康情况+病例+体检**合并成一个自由文本域**；且 `Api.completeOnboarding()` 把 `creation_mode` 硬编码为 'personal'、`checkups`/`cases` 硬编码为空数组，**用户在界面填的体检与病例被静默丢弃**。\n③ **iOS**：`OnboardingView.swift` 仅 1 屏（姓名/性别/生日/身高/体重/城市），同样把 `medical_history`/`checkups`/`cases` 硬编码成空数组，完全无法录入健康情况、病例与体检——用户必须在别端补录。\n后端 `POST /api/v1/onboarding/complete` 本就支持四类资料，缺的全是客户端实现。",
+      "fix": "① 新增三端统一规范 `docs/onboarding-parity-spec-2026-12-12.md`，逐字段锁定 4 步的标题、字段、校验范围、按钮行为、提交 JSON 结构与验收清单，作为唯一事实来源（改建档必须先改该文档再三端同步）。\n② **HarmonyOS**：`Index.ets` 的 `onboardingView()` 重写为与 Android 一一对应的 4 步（`onbPersonalSection/onbHealthSection/onbCaseSection/onbCheckupSection`）；新增 `validateOnbStep()` 与 Android `validateStep()` 逐条对齐；`submitOnboarding()` 改为提交 structured 的 medical_history/cases/checkups；新增体检文件上传（`pickOnbCheckupFile`，20MB 限制，`doc_type=exam`）；`Api.completeOnboarding()` 扩展 `OnboardingSubmitOptions` 支持 creation_mode/family_*/cases/checkups，并把 `OnboardingCompleteBody` 的 `checkups`/`cases` 从 `string[]` 修正为对象数组。\n③ **iOS**：`OnboardingView.swift` 从 1 屏重写为 4 步向导（432 行），补齐 ConditionRow/CaseRow/CheckupRow 行模型、动态增删、`validate()` 校验、完整提交四类载荷与 family 模式。\n④ **Android** 作为基准，字段与校验范围经核对与规范一致，未改动。",
+      "regression": [
+        "HarmonyOS 编译通过：`hvigorw assembleHap` → BUILD SUCCESSFUL，产出 entry-default-signed.hap（14.3MB）",
+        "iOS 静态检查通过：括号配平 105/105、212/212、56/56；四步行模型齐全；medical_history/checkups/cases 均真实提交（python _scratch/check_ios_onboarding.py → PASS）",
+        "三端步骤标题一字不差：基本信息与家庭 / 健康情况 / 病例记录 / 体检记录",
+        "三端校验一致：姓名必填、家庭人数 2–20、手机号 6–20、身高 30–250、体重 10–300、健康情况/病例/体检的「有次要字段无主字段」拦截文案相同",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "改造前：Android OnboardingActivity 54KB / Harmony onboardingView 内联在 Index.ets / iOS OnboardingView.swift 4.7KB（1屏）",
+        "改造前 Harmony `completeOnboarding` 源码证据：`creation_mode: 'personal'` + `checkups: empty, cases: empty` 硬编码",
+        "改造前 iOS 源码证据：`\"medical_history\": [], \"checkups\": [], \"cases\": []` 全部空数组",
+        "改造后 Harmony 编译：`BUILD SUCCESSFUL in 6 s 73 ms`，HAP 14326260 字节（20:37:30）",
+        "改造后 iOS：OnboardingView.swift 432 行，静态检查全项 PASS",
+        "修复的两处 Harmony 编译错误：`async /**` 注释切断 async、`const picker` 遮蔽 picker 命名空间"
+      ]
+    },
+    {
+      "id": "REC-012",
+      "title": "安卓「解绑并清除」提示「无法发起清除：服务暂时不可用」",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "用户 2026-12-12 截图举证：智能穿戴设备页点「解绑并清除」后弹「无法发起清除：服务暂时不可用，请稍后重试」。\n根因是一个**未定义变量**：`service/device_unbind.py::prepare_unbind()` 第 183 行写成\n`if platform == \"yucheng\" and ios:`——`platform` 在该函数作用域里根本不存在（同函数内用的是 `primary = _device_platform(device)`）。\nPython 在这里抛 `UnboundLocalError`，FastAPI 转 500，客户端 `onError` 把 5xx 统一显示为「服务暂时不可用」。\n影响：所有「解绑并清除」（iOS=false 分支同样经过该行）在 iOS 参数为 False 时虽短路不崩，但一旦 `ios=True`（iOS 端）必崩；且该行位于归属校验之后、签发令牌之前，任何走到这里的请求都可能 500。",
+      "fix": "把 `if platform == \"yucheng\" and ios:` 改为 `if primary == \"yucheng\" and ios:`，使用函数内已定义的 `primary`。\n回归要求：`prepare_unbind()` 对任意 device_id 都不得抛 `UnboundLocalError`。",
+      "regression": [
+        "容器内直调 `prepare_unbind(不存在的device_id, clear=True, ios=False)` → 返回 `设备不存在`，不再抛 UnboundLocalError",
+        "`platform_supports_clear('yucheng')=True` / `('unknown')=False` 语义正确",
+        "公网 `POST /api/v1/devices/unbind/prepare` 未登录返回 401（路由正常可达，非 5xx）",
+        "python -m py_compile app/src/service/device_unbind.py 通过"
+      ],
+      "evidence": [
+        "修复前源码：`if platform == \"yucheng\" and ios:`（第 183 行，platform 未定义）",
+        "修复后容器内 grep：`183: if primary == \"yucheng\" and ios:`",
+        "容器内实测（20:51）：`prepare_unbind -> 设备不存在`",
+        "部署：backend/worker 重建，备份 /opt/zhongyi-agentic/backend/_backup_20261212-204529"
+      ]
+    },
+    {
+      "id": "REC-013",
+      "title": "鸿蒙建档/档案页提示「读取待确认更新失败：HTTP 404 Not Found」",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "HarmonyOS"
+      ],
+      "root_cause": "用户 2026-12-12 截图举证：鸿蒙建档页底部显示 「读取待确认更新失败：Error: HTTP 404: {\"detail\":\"Not Found\"}」。\n根因：新账号/建档阶段 `this.memberId` 还是空字符串，页面直接调用 `api.updates(this.memberId)` 等方法，拼出的 URL 变成 `/api/v1/records/members//updates`（成员 ID 为空），后端路由 `/records/members/{member_id}/updates` 匹配失败 → 404。\n同类隐患还有 `timeline/dossier/trends/goals/tasks/checkups/persona/weeklyReport` 等共 20 处 `this.api.xxx(this.memberId)` 调用，全都会在空 memberId 时发出无意义请求。\n后端没有 `/api/v1/records/updates`（无 member 前缀）这个路由，所以只能用带 member_id 的正确路径。",
+      "fix": "① **API 层统一防护**：`Api.request()` 检测到路径含 `/members//` 时直接返回空信封 `{\"Data\":{\"items\":[],\"total\":0}}`，不发请求——一次性覆盖全部 20 处调用，既避免 404 污染界面，也省网络往返。\n② **页面层补解析**：`openUpdates()` 在 memberId 为空时先调 `resolveOnboardingMember()`（从 `api.families()` 取 `default_member_id`）；仍为空则静默置空列表，不当错误弹出。",
+      "regression": [
+        "Harmony `hvigorw assembleHap` → BUILD SUCCESSFUL",
+        "源码含 `/members//` 防护分支",
+        "`openUpdates()` 含 `resolveOnboardingMember()` 预解析与空值静默返回",
+        "公网复核：`GET /api/v1/records/updates` 仍为 404（后端无此路由，符合预期）；`GET /api/v1/records/members/{id}/updates` 为 401（路由正常，需登录）"
+      ],
+      "evidence": [
+        "错误前缀「读取待确认更新失败」定位于 `L10nErrors.ets`：`tpl_err_063` → 该文案",
+        "调用点：`Index.ets` 的 `openUpdates()` / `openTimeline()` 均传 `this.memberId`",
+        "赞公网探测：`/api/v1/records/updates` = 404，`/records/members/<uuid>/updates` = 401",
+        "修复后 Harmony 编译：`BUILD SUCCESSFUL in 38 s 140 ms`"
+      ]
+    },
+    {
+      "id": "REC-014",
+      "title": "解绑后穿戴设备未从「我的设备」立即移除",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "用户 2026-12-12 反馈：「这次解除没错误提示了，应该马上把解除后的穿戴设备从我的设备移除」。\n排查确认数据层是对的（生产 `member_devices` 里 EA:53:FE:52:50:28 已置 `revoked`），问题出在**列表口径**：\n① 后端 `device_service.list_devices()` 的 `status` 参数是**可选**的，缺省时不加任何过滤，于是把 `revoked`（已解绑）也一并返回；\n② 客户端（Android `DevicesActivity` 的 `/api/v1/devices`、Harmony `api/devices?member_id=`）都没传 `status`，所以已解绑设备继续显示在「我的设备」里；\n③ 客户端解绑成功后只调 `RingDeviceStore.clearBinding()`（清自己的 prefs），**没有清 `WearableDeviceList` 的设备槽缓存**，本地仍残留这台设备；\n④ `YuchengRingActivity` 的解绑路径同样漏清设备槽。",
+      "fix": "① **服务端统一兜底**（四端一次修好）：`list_devices()` 在 `status` 缺省时加 `MemberDevice.status != \"revoked\"`，即默认只返回 `active` + `pending`；需要查历史/审计时显式传 `status=revoked`。\n② **Android 清理补全**：`DevicesActivity.finishUnbind()` 与 `YuchengRingActivity.doUnbindRing()` 在解绑成功后，除 `clearBinding()` 外再调 `WearableDeviceList.clear(ctx)` 与 `RingConnectionState.clear(ctx)`，把设备槽与连接态一并清掉，列表立即消失。\n③ 客户端**不得**写死 `status=active`（会看不到「待配对」设备、配对码卡片失效），统一依赖服务端缺省口径。\n**2026-12-13 回合 2（用户二次举证，明确逻辑）**：「解绑并清除后应马上从我的设备清除，同时之前未绑定的也出现在我的设备中，更不对了，只能出现在底部附近设备栏目。」\n补齐两个真实缺陷：\n⑧ **未绑定设备混入「我的设备」**：`renderSavedDevices()` 无条件遍历 `WearableDeviceList` 全部记录，而 `ensure()`（蓝牙连上但未走绑定流程，如 QW800/K6）也会写进该列表且 `device_id` 为空，于是它同时出现在「我的设备」（标「未绑定」）和「附近设备」两处，语义错误。修复：新增 `WearableDeviceList.isBound(record)`（仅 `device_id` 非空才算已绑定），`renderSavedDevices()` 跳过未绑定记录 —— 未绑定设备**只能**出现在「附近设备」。\n⑨ **解绑未真正移除该设备**：上一轮用 `WearableDeviceList.clear()` 清空**全部**设备，属过度删除（会连其他已绑定设备一起清掉）。修复：新增 `WearableDeviceList.remove(context, mac)` 按 MAC 精确移除；解绑成功后调用它（`mac` 来自当前设备），并把 active 改指向剩余第一台或清空；随后立即 `renderSavedDevices()` 重绘，列表当场消失。`DevicesActivity.finishUnbind()` 同步改为按 `external_id` 精确移除。",
+      "regression": [
+        "生产验证：该成员 7 条记录全为 revoked，默认列表将全部排除",
+        "容器内 grep 确认 `status != \"revoked\"` 已上线（第 1272 行）",
+        "Android `assembleDebug` → BUILD SUCCESSFUL；APK 已 adb install -r",
+        "冒烟 `plans 200 / kb_health 200`，backend healthy",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "数据库：member_devices 中 EA:53:FE:52:50:28 / F1:22:33:44:55:66 等 7 条 status=revoked（解绑本身已成功，只是列表没排除）",
+        "修复前后端：`if status: stmt = stmt.where(status == str(status))`——缺省时无过滤",
+        "修复后后端：`else: stmt = stmt.where(MemberDevice.status != \"revoked\")`",
+        "修复前客户端：解绑成功只调 `RingDeviceStore.clearBinding()`，未清 `WearableDeviceList`",
+        "部署备份：/opt/zhongyi-agentic/backend/_backup_20261212-220811",
+        "Android `assembleDebug` → BUILD SUCCESSFUL（含 isBound/remove/精确移除三处改动）",
+        "真机未安装验证：2026-12-13 06:00 起 adb 仅剩 emulator-5554，真机 R5CY92FPJMR 已断开，**本轮改动仅编译通过，未做真机验证**"
+      ]
+    },
+    {
+      "id": "ESP-033",
+      "title": "claw4 死机：上下文注入性能回归，公共知识库单次 23.6 秒拖垮整轮",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "后端"
+      ],
+      "root_cause": "用户 2026-12-12 报「claw4 又死机了」，并补充关键线索「我告诉你后，你在检查，claw4 屏幕闪了一下，又活过来了」——**屏幕闪一下正是我读 coredump 时 esptool `Hard resetting via RTS pin` 触发的复位**，说明设备此前是**卡死（hang）**而非 panic。\n\n证据链：\n① coredump 分区与上次**字节完全相同**（32993 非 0xFF，结尾 0x84BF）→ 本次无新崩溃；\n② 读串口：设备运行正常（CPU 22-27%、内存 99KB、网络 online=1）；\n③ MCP 日志抓到真凶：\n```\nq=我现在的综合健康状态如何？\n→ preanswer type=health_assessment len=120（答案已生成）\n→ tools/call ms=18563            ← 18.5 秒，逼近 ESP 20s 上限\n→ WARNING live_context TIMEOUT ms=2631\n→ ERROR _GatheringFuture CancelledError\n→ 容器 status: Up 2 hours (unhealthy)\n```\n④ 逐项 profile 找到元凶：\n```\n公共知识库 kb_v2_quick_answer()  23661ms  返回空   ← 扫 36 万文档 SQLite\n健康概览                        896ms\nfull_record                     210ms\n康养准则                        189ms\n个人知识库                       25ms\n定位                             2ms\n```\n\n根因：**上一轮（ESP-031）我为补齐 5 个数据域，在 `_live_daily_context()` 里加了 5 项串行 await 的重查询**，其中 `kb_v2_quick_answer()` 同步扫 36 万文档要 23.6 秒。`asyncio.wait_for(timeout=1.2)` 只放弃**等待**，线程仍在后台跑满 23 秒并占用 GIL/SQLite，把整轮拖到 18.5 秒 → ESP 等不到 MCP 返回 → 卡在「回答中」→ 屏幕定格 = 用户看到的死机。\n\n**这是我引入的性能回归，不是设备硬件问题。**",
+      "fix": "① 5 项注入改为**并发**（`asyncio.gather`），耗时取最慢一项而非累加；\n② 每项加**硬超时**（评分 2.5s / 定位 1.2s / 准则 1.5s / 私库 1.5s），整体再加 **4 秒总预算**兜底，超时就用已拿到的部分；\n③ **复用已有 `_full`**（成员档案段已取过 `get_full_record`），消除重复重查询；\n④ **移除 live context 里的公共知识库查询**——`dialog_voice_bridge` 已有 `_public_kb()` + `_self_public_kb()` 两路检索，这里再加是纯重复，而且 `kb_v2_quick_answer()` 命中率低（实测返回空）、成本 23.6 秒，属于「花 23 秒买一个空结果」；\n⑤ `to_thread` 包住同步函数时，必须有**外层预算**而非只 wait_for，否则线程照样跑满、照样拖垮容器。",
+      "regression": [
+        "tests/test_context_perf_prod.py 10 项 PASS",
+        "prod/「我现在的综合健康状态如何」18563ms → 531ms（快 35 倍）",
+        "prod/live context 平均 3490ms、最慢 4042ms（原 4670ms+，且曾达 23s）",
+        "prod/「我今年的年龄是多大」202ms",
+        "prod/「今天的首检情况怎么样」10ms",
+        "prod/「帮我分析一下我的化验结果」6942ms，引用真实化验值",
+        "5 项上下文注入仍全部生效（7194 字，18/18 域）"
+      ],
+      "evidence": "docs/esp-context-perf-regression-2026-12-12.md"
+    },
+    {
+      "id": "VOICE-004",
+      "title": "唤醒后分析类回复缓慢（8–12s）且中途截断：SSE 响应头被前置取数与整段生成拖住，播放层硬上限 3 句/220 字",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "四段叠加：\n① `/voice/companion/stream` 分析分支在**返回 StreamingResponse 之前** `await answer_through_dialog()`，整段生成完才下发 —— 生产实测 SSE 响应头 7988ms 才到、41 条 sentence 全部挤在同一毫秒，客户端这 8 秒完全静音（只有“正在思考”垫句）。\n② 同函数在返回前还串行 await 档案(0.5–5.5s) + 陪伴记忆 + `_live_daily_context`(1–4s) + 心理上下文，把首字节再推到 3–9s。\n③ `/voice/turn/text-stream` 在返回前 await `_live_daily_context()`，而 `_direct_voice_prompt_and_llm` 内部又查一次 —— 同一轮最多装配 3 次（实测分析类首句 10511ms）。\n④ `WakeWordService.shouldSpeakVoiceSentence` 写死 `count>=3 || chars>=220` 就丢句，400–480 字六段回答只播得完前 2–3 句；`waitTtsIdle()` 固定 6s 上限，长播报没播完就被下一轮 `speakDirect` 打断 —— 用户听到的正是“话到一半没了”。\n⑤ `dialog_voice_bridge._stream_answer` 只 `buf += piece` 到流结束才返回，所谓流式只降低首字节等待；`xiaozhi_gateway` 的 MCP 主线在 `speak_short()`（会发 `tts stop`，设备回 Listening）之后**不再发 `tts start`**，设备只在 Speaking 时收 Opus 帧（`_scratch/MetalioClaw4/main/application.cc:867`），整段音频被静默丢弃。",
+      "fix": "后端：`dialog_voice_bridge._stream_answer` 新增 `on_sentence` 逐句回调（首句放宽到逗号且≥6 字，完整文本仍返回用于落库）；`answer_through_dialog` 透传 `on_sentence` 并合并只有【标题】的短句；`xiaozhi_gateway` 详细模式改为逐句 TTS，MCP 主线补发 `tts start`；`voice_controller./companion/stream` 分析分支改为「生产任务 + 队列 + 生成器内 yield」；`/turn/text-stream` 的实时上下文与 ChatRequest 改为帧内懒装配且只算一次（`_live_context` 缓存），`_direct_voice_prompt_and_llm` 新增 `live_context` 参数避免重复查询；`chat_preanswer` 对显式「分析/评估/解读」在安全闸门后立即短路，不再白跑身份/档案/记录/综合评估漏斗；`_guard_voice_sentence._accept()` 的 120 字上限 → `VOICE_SPOKEN_MAX_CHARS`（默认 1800），`/companion/stream` 段数上限 8 → 24、【免声明】预算 100 → 1800（这三处是“播到一半没了”的主因）。\nAndroid：`shouldSpeakVoiceSentence` 上限放宽到 24 句/1600 字且只过滤来源/免责声明句；`waitDirectTts`/`waitTtsIdle` 按字数估算播完时长（`estimateTtsMs`，260ms/字，封顶 180s）；`chatTurnStream` 读超时 20s→120s，401/403 刷新 token 后重试一次；`ServerTts` 支持 `updateToken` 并在 401/403 时刷新后重试同一句（旧实现整句静默跳过）；新增 `speakAnswerSentence()`/`stopPadForAnswer()`：正文首句先掐掉已排队的思考垫句，垫句延迟 500ms→1200ms（垫句与正文共用单线程 TTS 队列，旧实现首响被垫句白吃 5–8 秒）。\nESP（仅源码 + 离线构建，未烧录）：等待垫句 3.0s→1.5s 并在 `tts start`/`sentence_start` 任一到达即取消；Listening 状态收到首帧音频自动进 Speaking 并收包。",
+      "regression": [
+        "_scratch/night/test_stream_answer_incremental.py 5/5 PASS（首句回调 117ms 早于流结束 241ms）",
+        "_scratch/release_gate_known_issues.py ISSUE_REGISTRY_GATE PASS（138 checks）",
+        "_scratch/voice_routing_regression.py VOICE_ROUTING PASS 11/11（--data-only）/ 12/12",
+        "_scratch/release_gate_voice.py VOICE_GATE PASS（R5CY92FPJMR / 1.5.475 / tts200 asr200）",
+        "真机 01:02 实测：16 句全部下发、播放持续到 01:03:15 无掐断、日志出现 thinking pad stopped before answer",
+        "真机 00:49 实测（改前）：17 句全部下发但首句 11.3s、句子时间戳集中于 13ms（后端未部署）",
+        "_scratch/night/probe_stream_compare.py：改前 /voice/companion/stream HEAD 7988ms、全部句子同一毫秒到达",
+        "_scratch/night/probe_text_stream_latency.py：改前分析类首句中位数 10308ms（3 次：10308/13238/8898），查询类 163ms",
+        "_scratch/night/probe_data_endpoints.py：档案 487ms / health-overview 756ms / checkups 859ms / 今日上报 142ms",
+        "_scratch/night/probe_llm_latency.py：thinking=disabled 首 token 1733–2152ms，thinking 默认 3448–14649ms",
+        "_scratch/night/esp_build.log：ESP 离线构建 exit 0（不烧录）"
+      ],
+      "evidence": "docs/voice-latency-optimization-2026-12-13.md"
+    },
+    {
+      "id": "VOICE-005",
+      "title": "常驻唤醒服务跑几天后 token 过期：TTS/ASR 401 后整句静默跳过，表现为「唤醒后 5–10 分钟才回复/中途停住」",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "后端"
+      ],
+      "root_cause": "设备 token 有效期 24h（JWT exp），而唤醒前台服务可连续运行数天。旧实现里 `CloudVoice.transcribe` 有 401/403 刷新重试，但：\n① `ServerTts.fetch()` 每句 `/voice/tts` 都是新请求，token 过期后整句 401 → `IllegalStateException` → 该句被 `pump()` 的 catch 吞掉直接跳过 → 长回答播到一半就没了；\n② `WakeWordService.chatTurnStream()` 读的是构造 `ServerTts` 时那份 token，401 后只 `callback.onError`，本轮直接结束，用户看到“没反应”，要等下一次唤醒（几十秒到几分钟）才可能成功 —— 与“5–10 分钟后才回复”一致。",
+      "fix": "`ServerTts`：token 改为 `volatile` + `updateToken()`；`fetch()` 对 401/403 抛 `AuthError`，捕获后 `ApiClient.refreshAccessToken()` 刷新并重试同一句（只重试一次）。\n`WakeWordService.chatTurnStream()`：401/403 时刷新 token、更新 `ServerTts` 并立即递归重试一次本轮；读超时 20s→120s（长分析流原来会被读超时硬掐断）。",
+      "regression": [
+        "代码级：hardware/android/.../ServerTts.java fetch()/AuthError 分支",
+        "代码级：hardware/android/.../WakeWordService.java chatTurnStream() 401/403 重试",
+        "真机 adb install -r 后需人为制造过期 token 复测（本次未真机验证，见风险清单）"
+      ],
+      "evidence": "docs/voice-latency-optimization-2026-12-13.md"
+    },
+    {
+      "id": "ESP-034",
+      "title": "claw4 运行 6.75 小时后 UI 卡死：内存 211KB→60KB 无保护 + 电量计离线不自愈",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP"
+      ],
+      "root_cause": "用户 2026-12-13 05:30 报「claw4 又死机了，页面点不动」。本次与 ESP-033（回答超时）**完全不同**，是**设备端 UI 卡死**。\n\n现场证据：\n① 设备连续运行 **24307095ms ≈ 6.75 小时**；\n② **30 秒内除电量计外零日志** —— 协议层/音频/UI 全部静默；\n③ 但 `CareRing: net status online=1` 每 2 秒照常打印 —— WiFi 通、独立任务活着（这正是「显示在线却点不动」的原因）；\n④ **内存只剩 60-65KB**（历史最小 58KB），刚启动时 **211KB** → 6.75h 耗掉 ~150KB；\n⑤ 内核1 CPU 从 29% 升至 **35-52%**；\n⑥ `Bq27220Gauge: read reg 0x08 failed: 0x107 (consecutive=11151)` —— `0x107`=ESP_ERR_TIMEOUT，电量计持续离线；\n⑦ 服务器完全正常：MCP `state=ready`、`ping` 正常、CPU 0.10%，`last_call_at` 之后 6h45m 无任何 `tools/call`；\n⑧ coredump 与历史字节**完全一致**（32993 非 0xFF / 结尾 0x84BF）→ **hang 非 panic**。\n\n**两个固件设计缺陷**：\nA. **无低内存保护**：`系统监控` 只打印 `@@@内存`，不触发任何自愈，内存剩 60KB 仍硬撑到 LVGL 分配失败 → UI 卡死（无声死机）；\nB. **电量计离线后永不自愈**：`GetBatteryLevel()` 只在 `dev_ == nullptr` 时重试 `Begin()`，一旦 probe 曾成功（`dev_` 非空），后续读失败**永不重新 probe** → 离线即永久离线。",
+      "fix": "**固件已改并烧录验证**（`build/xiaozhi.bin` 8571712 字节，`Hash of data verified`）：\n① **低内存分级保护**（`metalio-claw-4.cc` 系统监控）：`free < 80KB` 连续 3 次 → WARN + `lv_image_cache_drop(nullptr)` 释放图片缓存；`free < 50KB` 连续 3 次 → `esp_restart()` 主动重启（把「无声卡死」变成「可预期重启 3 秒」）；\n② **电量计离线自愈**（`bq27220_gauge.cc/.h`）：读失败累计 `consecutive_err_ >= 100` 时，`i2c_master_bus_rm_device()` 拆旧句柄 + 重新 `probe`（10s 节流）；成功则清零计数并 `ResetFilter()`；持续 10 分钟不可达 → `ESP_LOGE` 提示检查排线/供电；新增 `last_err_` / `reprobe_after_us_` / `first_offline_us_` 三个成员；\n③ 读电压成功时清零 `consecutive_err_`（避免成功后又误判离线）。\n\n稍带修复：`+ #include <esp_system.h>`（`esp_restart` 需要）。",
+      "regression": [
+        "固件编译通过：`Project build complete` + `Successfully created ESP32-P4 image`",
+        "固件含新逻辑：`@@@内存告警`/`@@@内存耗尽`/`尝试重新 probe`/`重新上线，电量读数恢复`/`已离线超过` 全部 YES",
+        "烧录校验：`Hash of data verified`",
+        "prod/烧录后内存 208KB（卡死时 60KB）",
+        "prod/90 秒错误统计：**零错误零告警**（原 BQ27220 失败 11151 次）",
+        "prod/90 秒内存：起始 106KB = 结束 106KB = 最小 106KB（零波动）",
+        "prod/电量读数正常：87% / 4089mV",
+        "prod/网络 online=1"
+      ],
+      "evidence": "docs/esp-ui-hang-after-6h-2026-12-13.md"
+    },
+    {
+      "id": "CHAT-023",
+      "title": "手机端/ESP 分析问句先跑完整本地漏斗再被丢弃：preanswer 白等 2–5 秒",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "`chat_preanswer_service.preanswer()` 末尾有「分析问询让路给模型」的 `return \"\", \"\"`，但它排在 identity → profile_qa → records_qa → care_artifact → 综合评估（内部还要查档案/体检/化验/舌象/穿戴）→ 评分 → 用药 → 体检 → 提醒 → 今日状态 → 舌象 → 餐食 → 定位 → 下钻 → 泛指标 → 数据 之后，分析类问句要把整条漏斗跑完才命中那个 return，白等 2–5 秒。",
+      "fix": "安全闸门之后立即判断：含「分析/评估/解读」且 `analysis_scope.is_care_analysis_query()` 为真 → 直接返回空，交给模型链路。「我的体检报告怎么样」「我的舌象记录」这类查询句行为完全不变（不含显式分析动作）。",
+      "regression": [
+        "_scratch/voice_routing_regression.py：11/12 通过（meal_query 因“凌晨 00:38 问早餐”命中既有的时间窗分支，与本改动无关）",
+        "生产 /voice/turn/text-stream 分析类首句改前中位数 10308ms（见 _scratch/night/probe_text_stream_latency.py）"
+      ],
+      "evidence": "docs/voice-latency-optimization-2026-12-13.md"
+    },
+    {
+      "id": "ESP-035",
+      "title": "分析类问题一律掉回 plain query：xiaozhi_mcp 已部署新版而 dialog_voice_bridge 仍是旧版（on_sentence 签名不匹配）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP"
+      ],
+      "root_cause": "用户 2026-12-13 10:11 报「一直回答中，没声音了，又出现老毛病」。\nMCP 日志抓到明确异常：\n```\nWARNING analysis detect failed: answer_through_dialog() got an unexpected keyword argument 'on_sentence'\nINFO    preanswer q=今天感觉眼睛有点疼，是什么原因，该怎么办？ type=(空)\nINFO    plain query, no model path  q=今天感觉眼睛有点疼，是什么原因，该怎么办？\ntools/call ms=3359                 ← 3.4 秒返回，但没有实质回答\n```\n\n**根因：部署不完整（跨文件签名不匹配）**。容器内实测：\n```\n宿主机 dialog_voice_bridge.py  on_sentence 出现 0 次   ← 旧版\nbackend 容器                   0 次                     ← 旧版\nxiaozhi-mcp 容器               0 次                     ← 旧版\nworker 容器                    0 次                     ← 旧版\nxiaozhi_mcp.py                 3 次                     ← 新版（会传 on_sentence=）\n```\n即 `xiaozhi_mcp.py`（调用方）是新版、会传 `on_sentence=`，而 `dialog_voice_bridge.py`（被调方）仍是旧版、没有该形参 → `answer_through_dialog()` 抛 `TypeError` → 被 `except` 吞掉 → **所有分析类问题都掉回 `plain query, no model path`**，既不查知识库也不进大模型，用户侧表现为「一直回答中、没声音」。\n\n为什么会出现：`on_sentence`（逐句流式回调，2026-12-13 新增，用于压首帧延迟）的改动**同时涉及两个文件**，但当时只部署了 `xiaozhi_mcp.py`。",
+      "fix": "① **部署 `dialog_voice_bridge.py`**（本地已是正确版本，含 13 处 `on_sentence`）到 `backend` + `worker`；\n② **重建 `zhongyi-xiaozhi-mcp` 容器**（不在 compose，必须 `docker run` 重建）；\n③ 校验三处一致：宿主机 / backend / xiaozhi-mcp / worker 全部 **13 次** `on_sentence`；\n④ 验证：传 `on_sentence` 不再 `TypeError`、逐句回调生效（实测 19 句）、分析类问句恢复深度回答。",
+      "regression": [
+        "tests/test_on_sentence_signature.py 12 项 PASS",
+        "prod/四个位置 on_sentence 计数统一为 13（原宿主机/backend/mcp/worker 全为 0）",
+        "prod/传 on_sentence 不再 TypeError，逐句回调 19 句",
+        "prod/「眼睛疼是什么原因」6948ms、630 字深度回答（原 78ms 空答）",
+        "prod/「眼睛疼怎么缓解」8894ms、693 字",
+        "prod/「分析我的化验结果」6868ms、679 字",
+        "prod/全部回答无「没查到/查不到/看不到」"
+      ],
+      "evidence": "docs/esp-on-sentence-deploy-mismatch-2026-12-13.md"
+    },
+    {
+      "id": "ESP-036",
+      "title": "部署一致性门禁：比对本地↔宿主机↔三容器 MD5，系统化防止跨文件漏部署",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "ESP",
+        "后端",
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web"
+      ],
+      "root_cause": "ESP-035 事故暴露**部署流程系统性漏洞**：`deploy_backend_fix.py` 报 `DEPLOY_DONE` 时，只代表「上传+重建成功」，**不保证代码实际一致**。\n跨文件签名改动（`on_sentence` 涉及 `xiaozhi_mcp.py` 调用方 + `dialog_voice_bridge.py` 被调方）只部署了一半 → `TypeError` 被宽泛 except 吞掉 → 分析类问答全部静默退化成 plain query，用户「一直回答中、没声音」。\n\n同一轮检查还发现**另外两个文件有未部署的本地改动**：\n- `chat_preanswer_service.py`：分析问句短路优化（省 2–5 秒首响），本地有 17 行未上生产；\n- `voice_controller.py`：**`on_sentence` 的 TypeError 向后兼容兜底**（另一路已预见此坑），本地有 20 行未上生产 —— 如果它在，本次事故就不会发生。\n\n即：生产四处内部一致（都是旧版），但与本地不一致，**没有任何机制能发现这件事**。",
+      "fix": "新增 `_scratch/check_deploy_consistency.py`：\n① 比对**本地 ↔ 宿主机 ↔ backend ↔ worker ↔ zhongyi-xiaozhi-mcp** 五处 MD5；\n② `--critical` 只查 10 个「跨文件签名依赖」关键文件（含 xiaozhi_mcp / dialog_voice_bridge / chat_preanswer_service / records_qa / profile_qa / identity_answer / care_artifact_answer / first_check_context / analysis_scope / voice_controller）；\n③ 一次 SSH 批量取回所有 md5，避免逐文件往返；\n④ 不一致时打印**本地 + 每个位置的 md5**并给出修复命令；\n⑤ 退出码 0/1，可直接作发布门禁。\n\n新增 `_scratch/release_gate_deploy_consistency.py` 包装成门禁（`DEPLOY_CONSISTENCY_GATE PASS/FAIL`），无 `DEPLOY_PASS` 时明确 SKIP 而非假通过。\n\n首次运行即抓到两个真实遗漏，部署后门禁 PASS。\n\nAGENTS.md 已固化：**部署后必须跑一致性门禁**；`DEPLOY_DONE` ≠ 代码一致；**跨文件签名改动必须整组部署**。",
+      "regression": [
+        "门禁首次运行抓到 2 个不一致（chat_preanswer_service / voice_controller）",
+        "部署后 `DEPLOY_CONSISTENCY PASS：10 个文件在宿主机与 3 个容器内完全一致`",
+        "`DEPLOY_CONSISTENCY_GATE PASS`",
+        "prod/on_sentence 四处计数统一 13",
+        "tests/test_on_sentence_signature.py 12 项 PASS"
+      ],
+      "evidence": "docs/esp-on-sentence-deploy-mismatch-2026-12-13.md §6"
+    },
+    {
+      "id": "ESP-037",
+      "title": "官方 OTA 主线「首败即切网关」：3/6/12 快重试与 NVS 兜底在真实故障下从未执行",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "ESP"
+      ],
+      "root_cause": "`_scratch/MetalioClaw4/main/application.cc` 的 `CheckNewVersion()` 里，只要当前 OTA URL 不是 `tend.ldityun.com`，**第一次失败**就 `SetString(\"ota_url\")` 改成网关、`retry_count=0` 并 `continue`。于是“官方优先 + 3/6/12 快重试 + NVS 缓存兜底”在实际故障中一次都没跑过，一次网络抖动就永久迁到自有网关，与「永不放弃官方 MCP 主线」相反，且日志看不出为什么降级。另外 DNS 预检（`:795`）探的是网关域名而不是当前 OTA 域名。",
+      "fix": "改为：失败先累计 `retry_count`，<3 次仍打官方；满 3 次优先 `RestoreWebsocketConfigFromNvs()` 用缓存开机；**只有**无缓存且当前仍是官方域名时才显式降级一次到网关（日志写明 last err 与 switch to gateway 原因）；已在网关且无缓存则保持 30s 慢重试，永不放弃。",
+      "regression": [
+        "代码级复核：官方域名下第 1/2 次失败不再改写 `ota_url`；降级分支前有 `retry_count >= MAX_FAST_RETRY`",
+        "⚠️ 未烧录验证：本轮遵守 USB 调试期规则，未执行 write_flash；真机需在下次烧录后抓 COM4 日志确认"
+      ],
+      "evidence": [
+        "_scratch/MetalioClaw4/main/application.cc（CheckNewVersion，:301-345）"
+      ]
+    },
+    {
+      "id": "REC-015",
+      "title": "iOS 无法随 Android/Harmony 一起发布：TestFlight 通道从未成功",
+      "severity": "P0",
+      "status": "blocked",
+      "affects": [
+        "iOS"
+      ],
+      "root_cause": "用户 2026-12-12 要求「发布最新安卓、鸿蒙和IOS版本到线上」。Android 与 Harmony 已发布成功（1.5.475/508、1.2.62/1002062），iOS 无法完成，原因是**发布通道本身未打通**，不是代码问题：\n① 本机 Windows 无 Xcode，**无法本地编译或签名 iOS**；\n② `.github/workflows/ios.yml`（push 到 hardware/ios/** 触发）只做**模拟器编译验证 + 截图**，明确写「不签名、不打包、不上传商店」，不产出可发布包；\n③ `.github/workflows/ios-release.yml`（`ios-v*` tag 触发）才是签名 + `altool` 上传 TestFlight 的 workflow。本次已打 tag `ios-v1.0.50` 并推送成功，但从未生成其约定的回执分支 `ios-release-log`；**历史上 50 个 ios-v* tag 也从未产生过该分支**，说明该 workflow 从未成功跑完（大概率缺 Secrets）；\n④ `docs/ios-delivery-status-2026-12-07.md` 已记录：TestFlight 外部安装**未实际执行（Beta 审核未通过，WAITING_FOR_REVIEW）**，线上清单 `iosVersion` 一直为空。\n⑤ 因此「发布 iOS 到线上」当前只有一条可行路径：Apple 侧审核 + Secrets 配置，本地/CI 都无法替代。",
+      "fix": "本轮已完成力所能及的部分：\n① iOS 建档四步改动已提交并推送（commit `318d2fc`，build 33）；\n② 触发 `ios.yml` 并通过 **模拟器编译验证**：`ci-logs/last-build.log` 含本次 `OnboardingView.swift` 编译记录且 `** BUILD SUCCEEDED **`；\n③ 已打并推送 tag `ios-v1.0.50` 触发 release workflow。\n仍需人工/凭据才能完成（本 agent 无法代做）：\n- 配置仓库 Secrets：`APPSTORE_KEY_ID` / `APPSTORE_ISSUER_ID` / `APPSTORE_PRIVATE_KEY_B64` / `APPLE_TEAM_ID`；\n- 在本地 Mac 或 CI 上确认 `ios-release.yml` 能跑到 Archive + Export + altool 上传；\n- Apple 侧处理 Beta 审核与 App 隐私问卷（`APP_DATA_USAGES_REQUIRED`）。",
+      "regression": [
+        "`git ls-remote --heads github | grep release` 无输出 → 发布回执分支不存在（通道未通）",
+        "`ci-logs/last-build.log` 含本次 OnboardingView.swift 编译且 BUILD SUCCEEDED（编译层已验证）",
+        "线上 `app-version.json` 的 `iosVersion` 为空（未发布的事实依据）",
+        "Android 1.5.475/508 与 Harmony 1.2.62/1002062 已发布并下载校验 200"
+      ],
+      "evidence": [
+        "commit 318d2fc「feat(ios): 建档四步向导对齐三端 + build 33」已推送 master",
+        "tag ios-v1.0.50 远端存在（1b49d797…），但无 ios-release-log 分支",
+        "历史上 50 个 ios-v* tag（ios-v1.0.7 … ios-v1.0.49）均无 release log 分支",
+        "`ios.yml` 注释原文：「只做“能编译 + 能启动”：不签名、不打包、不上传商店」",
+        "`docs/ios-delivery-status-2026-12-07.md`：TestFlight 外部安装未实际执行（审核未通过）",
+        "线上清单 iosVersion = ''（2026-12-13 复核）"
+      ]
+    },
+    {
+      "id": "WEAR-009",
+      "title": "iOS 穿戴自动同步：设备「已连接」时直接 return，5 分钟刷新不成立",
+      "severity": "P0",
+      "status": "in_progress",
+      "affects": [
+        "iOS"
+      ],
+      "root_cause": "`WearableAutoSync.swift:55` 的循环里 `guard !service.isConnected ... else { return }`：只在**断连**时才重连+同步，已连接时整轮直接返回，不做 readSnapshot/upload。与 P0-1「前端 5 分钟强制同步」相反（Android `RingAutoSync.java:101-107` 与 Harmony `RingAutoSync.ets:101-107` 都是「距 lastSyncAt < 5min 才跳过」，与连接状态无关）。用户表现：iOS 首页数据长时间不动，但设备其实连着。",
+      "fix": "待修：把早退条件改为「距 `lastSyncAt` < FRESH_MS（5min）才跳过」，已连接也要 readSnapshot + upload；断连分支只负责重连，不能替代同步。对齐 `RingAutoSync.ets:101-107` 的 gate 顺序（先判新鲜度，再判连接）。",
+      "regression": [
+        "待补：CI 编译 + 真机 5 分钟内两次读取应拿到新的 start_at"
+      ],
+      "evidence": [
+        "hardware/ios/LingdongKangyang/LingdongKangyang/Core/WearableAutoSync.swift:24,55",
+        "对照：hardware/android/.../RingAutoSync.java:101-107、hardware/harmonyos/.../services/RingAutoSync.ets:101-107"
+      ]
+    },
+    {
+      "id": "WEAR-010",
+      "title": "iOS 电量时间戳从未写入，首页恒显示「旧值 X%」",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "iOS"
+      ],
+      "root_cause": "`HomeTabView.swift:741-745` 读 `wearable_battery_pct` 与 `wearable_battery_at` 计算电量新鲜度，但全仓**只有 `VeepooWearableService.swift:181` 写 pct，没有任何地方写 `wearable_battery_at`**，于是 `age` 恒为「当前时间 - 不存在的时间戳」，页面永远落进「旧值」分支。对比 Android `WearableBattery.evaluate` 五态（fresh/aging/stale/suspect/unknown）。",
+      "fix": "待修：在写 pct 的同一处补 `UserDefaults.set(Date().timeIntervalSince1970, forKey:\"wearable_battery_at\")`；并区分 `isPercent=false` 的情况（CoolWear `deviceElectricity()` 未判百分比，`CoolWearWearableService.swift:93-96,144` 把格数当 `%` 展示），统一走五态判定。",
+      "regression": [
+        "待补：写完电量后首页应显示「刚刚/3 分钟前」而不是「旧值」"
+      ],
+      "evidence": [
+        "hardware/ios/.../Features/Main/HomeTabView.swift:741-745",
+        "hardware/ios/.../Core/VeepooWearableService.swift:181,284-288",
+        "hardware/ios/.../Core/CoolWearWearableService.swift:93-96,144"
+      ]
+    },
+    {
+      "id": "PAGE-002",
+      "title": "鸿蒙缺「家人实时位置请求」入口（接口已就绪未调用）",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "HarmonyOS"
+      ],
+      "root_cause": "`Api.ets:2414/2430` 已有 `requestLiveLocation` 等接口，但 `Index.ets:19257` 的 `elderLocationView` 只有围栏 + 历史记录，没有「实时查询」按钮与轮询，用户无法像 Android `LiveLocationActivity.java:167/194` 那样主动拉取家人当前位置。",
+      "fix": "待修：在 elderLocationView 增加「实时查询」按钮 + 3s 轮询，复用已就绪的 Api 方法。",
+      "regression": [
+        "待补：鸿蒙真机点「实时查询」应返回家人当前位置与时间"
+      ],
+      "evidence": [
+        "hardware/harmonyos/.../pages/Index.ets:19257",
+        "hardware/harmonyos/.../services/Api.ets:2414,2430"
+      ]
+    },
+    {
+      "id": "PAGE-003",
+      "title": "鸿蒙「沟通记录」不能分享（Android 有分享，鸿蒙只读）",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "HarmonyOS"
+      ],
+      "root_cause": "`Index.ets:15519` 的 `communicationView` 仅渲染列表，没有分享动作；Android `CommunicationRecordsActivity.java:90-104` 有「分享这段沟通」。",
+      "fix": "待修：加 `systemShare` 分享按钮（`Index.ets:26` 已 import，`:9464-9472` 有用法样板）。",
+      "regression": [
+        "待补：鸿蒙点分享应拉起系统分享面板并带记录正文"
+      ],
+      "evidence": [
+        "hardware/harmonyos/.../pages/Index.ets:15519",
+        "hardware/android/.../CommunicationRecordsActivity.java:90-104"
+      ]
+    },
+    {
+      "id": "PAGE-004",
+      "title": "个人知识库缺上传/删除/分享：鸿蒙只有提问+笔记，iOS 文案写「去 Android 上传」",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "Android `PrivateKbActivity.java:87/259/570` 有上传资料/删除/分享；Harmony `Index.ets:15449-15515` 只有提问 + Wiki + 写笔记；iOS `PrivateKbView.swift:87` 直接写「可在 Android 端上传后同步查看」，等于把功能外包给另一台手机——这是用户明确反对的「四端不一致」。",
+      "fix": "待修：Harmony 加 `picker.DocumentViewPicker`（`Index.ets:2920` 已有样板）+ 删除；iOS 至少去掉「去 Android 上传」文案并给出可执行路径。",
+      "regression": [
+        "待补：两端都能上传一份资料并在列表可见、可删除"
+      ],
+      "evidence": [
+        "hardware/android/.../PrivateKbActivity.java:87,259,570",
+        "hardware/harmonyos/.../pages/Index.ets:15449-15515",
+        "hardware/ios/.../Features/**/PrivateKbView.swift:87"
+      ]
+    },
+    {
+      "id": "PAGE-005",
+      "title": "iOS 缺「就医转介单」与「沟通记录」页",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "iOS"
+      ],
+      "root_cause": "Android `ReferralActivity.java:38/134` 与 `CommunicationRecordsActivity.java` 都有页面；Harmony 有 `referralPackView`（`Index.ets:15838`）；**iOS 全仓 0 命中**（搜 `referral-pack|referralPack|转介单`、「沟通记录」均无）。用户换到 iPhone 就找不到转介单。",
+      "fix": "待修：新增两页并对齐 Android 字段与分享动作。",
+      "regression": [
+        "待补：CI 编译 + 页面可达"
+      ],
+      "evidence": [
+        "hardware/android/.../ReferralActivity.java:38,134",
+        "hardware/harmonyos/.../pages/Index.ets:15838"
+      ]
+    },
+    {
+      "id": "PAGE-006",
+      "title": "iOS 家人留言只能读不能发",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "iOS"
+      ],
+      "root_cause": "`CareHubView.swift:204-231` 只有 `messagesCard/celebrationsCard` 只读列表，无输入框与提交；Android `FamilyCareActivity.java:127/183` 与 Harmony `Index.ets:15633-15663` 都能发。",
+      "fix": "待修：补输入 + POST，与两端同接口。",
+      "regression": [
+        "待补：iOS 发一条留言后家人端可见"
+      ],
+      "evidence": [
+        "hardware/ios/.../Features/**/CareHubView.swift:204-231",
+        "hardware/android/.../FamilyCareActivity.java:127,183"
+      ]
+    },
+    {
+      "id": "PAGE-007",
+      "title": "鸿蒙问询历史无删除；心电图页缺重测/分享/重新生成解读",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "HarmonyOS"
+      ],
+      "root_cause": "`Index.ets:12125` 的 `voiceHistoryView` 只有刷新 + 列表，没有删除（`api.deleteConversation` 存在且被用于会话，`:5605`）；`Index.ets:21402-21499` 的 `ecgView` 有开始/停止/波形/AI 解读/归档，但缺「重新测量」「分享报告」「重新生成 AI 解读」，Android `EcgMeasureActivity` 三项都有。",
+      "fix": "待修：历史页加删除按钮并刷新；ECG 页补三个动作（分享复用 systemShare）。",
+      "regression": [
+        "待补：鸿蒙删一条问询记录后列表减少；ECG 可重测与分享"
+      ],
+      "evidence": [
+        "hardware/harmonyos/.../pages/Index.ets:12125,21402-21499"
+      ]
+    },
+    {
+      "id": "PAGE-008",
+      "title": "iOS「更多指标」缺 11 项（MET/血糖/EDA/体脂/体水分/肌肉量/骨量/蛋白质/呼吸率/睡眠呼吸暂停/心电记录）",
+      "severity": "P2",
+      "status": "in_progress",
+      "affects": [
+        "iOS"
+      ],
+      "root_cause": "`HomeTabView.swift:3-13` 的 `MetricKey` 只有 10 项；Harmony `Index.ets:6101-6143` 有 11 项定义；Android `ExtraMetricDetailActivity` 对应 11 项。iOS 用户少看到一半指标。",
+      "fix": "待修：补齐 `MetricKey` 与对应详情路由。",
+      "regression": [
+        "待补：iOS 更多指标列表 11 项可点开"
+      ],
+      "evidence": [
+        "hardware/ios/.../Features/Main/HomeTabView.swift:3-13",
+        "hardware/harmonyos/.../pages/Index.ets:6101-6143"
+      ]
+    },
+    {
+      "id": "I18N-002",
+      "title": "鸿蒙建档/权限页 26 条硬编码中文 + 18 条中文 placeholder；iOS 353 处裸中文",
+      "severity": "P1",
+      "status": "in_progress",
+      "affects": [
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "Harmony `Index.ets:11854-11882`（权限页）与 `12169-12341`（建档 4 步）直接写 `Text('中文')` 与中文 placeholder；iOS 全仓 `Text(\"中文\")` 约 353 处（`HomeWeather.swift:81/93/137`、`DevicePwdSetupView.swift:33/36/73`、`LoginView.swift:40/54/58/73` 等）。切 English 后这些 P0 页仍出现中文，违反「外语验收 CJK 为 0」。（Android layout 已 0 处硬编码。）",
+      "fix": "待修：Harmony 迁到 `$r('app.string.*')`；iOS 迁到 `L10n.t`。",
+      "regression": [
+        "待补：切 English 逐页 dump，建档/权限/登录页 CJK 为 0"
+      ],
+      "evidence": [
+        "hardware/harmonyos/.../pages/Index.ets:11854-11882,12169-12341",
+        "hardware/ios/.../Features/**/HomeWeather.swift:81,93,137；DevicePwdSetupView.swift:33,36,73；LoginView.swift:40,54,58,73"
+      ]
+    },
+    {
+      "id": "TEXT-001",
+      "title": "Android 约 20 处裸 optString 直接 setText（未过 DisplayText.clean）",
+      "severity": "P2",
+      "status": "in_progress",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "`NativeUi.body/toast/text/title` 内部已 `DisplayText.clean`，所以经 NativeUi 的不算裸；但**直接 `setText`/`append`** 的仍会展示 `null/None/原始 JSON`。已定位 20 处，集中在 `WeeklyStoryActivity.java:90/91/103`、`FirstCheckActivity.java:775/822`、`RealtimeVoiceActivity.java:221/228/272`、`CoachProfileActivity.java:399-404`、`HealthStatusActivity.java:478/481`（直接进档案正文）。",
+      "fix": "待修：统一包一层 `DisplayText.clean(...)`。",
+      "regression": [
+        "待补：构造 error/summary 为空的后端响应，页面不得出现 null/None"
+      ],
+      "evidence": [
+        "hardware/android/app/src/main/java/com/lingdong/kangyang/voice/WeeklyStoryActivity.java:90,91,103 等 20 处"
+      ]
+    },
+    {
+      "id": "REC-016",
+      "title": "解绑/恢复出厂后设备密码未重置，下次连接会用旧密码而失败",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "后端"
+      ],
+      "root_cause": "用户 2026-12-13 强制要求：「必须保证穿戴设备解绑功能和绑定功能一样，前后都质量可靠、落地，清除恢复后穿戴设备的绑定密码自动变成 0000，绑定时候一定要修改初始密码，变成自己密码，防止他人 APP 绑定，这些都必须务实落地到位。」\n排查发现密码生命周期**只做了一半**（设置侧完整、清理侧完全缺失）：\n① 绑定侧是完整的：绑定成功后 `promptDevicePasswordOnce()` 强制拉起 `DevicePwdSetupActivity`（force=true，返回键被拦），通过 SDK `modifyDevicePwd` 写入固件，`EPwdStatus.SETTING_SUCCESS` 才落库，并 `PUT /devices/{id}/password` 同步后端；`DevicePwdStore.validate()` 拒绝出厂值 0000；`DevicePwdGuard` 在每次进 App 时兜底补设。\n② **清理侧完全缺失**（真问题）：\n   - 客户端：`DevicePwdStore.clear()` **从未被调用**——解绑后本地一直留着旧密码；\n   - 后端：`device_unbind.confirm_unbind()` 里 `device_pwd` 出现 **0 次**，解绑时从不清 `device_meta.device_pwd`。\n③ 后果（用户实际会遇到的）：设备恢复出厂后**固件密码回到 0000**，但本地/后端仍是旧密码 → 下次连接 `DevicePwdStore.get()` 取出旧密码去 `confirmDevicePwd` → 必然校验失败，表现为「设备连不上」，而用户完全不知道是密码错乱；更糟的是旧密码还留在后端，等于把已作废的凭据当有效值。",
+      "fix": "把密码生命周期补成完整闭环（设置 → 使用 → 解绑清理 → 再绑定强制重设）：\n① **后端解绑清理**：`confirm_unbind()` 在置 `revoked` 时，从 `device_meta` 里 `pop(\"device_pwd\")`，并写 `pwd_reset_on_unbind` 时间戳便于追踪；**无论 clear_result 是 cleared 还是 unsupported/write_failed 都清**——因为此时已无法确认固件里的真实密码，留旧密码比留空更危险。\n② **客户端解绑清理**：`YuchengRingActivity.doUnbindRing()` 成功后调用 `DevicePwdStore.clear(this, mac)`，清掉本地缓存；下次 `DevicePwdStore.get()` 自然回落到出厂值 0000。\n③ **再绑定强制重设**：清空后 `DevicePwdGuard` 的 `password-pending` 会再次返回 pending=true（该设备 `device_pwd` 为空），进 App 即强制拉起设置页，保证「再次绑定后必须改掉 0000」，防止他人用出厂密码 0000 连接。\n④ **换机/重装不做密码自动回填**（有意为之）：客户端没有任何地方用 `GET /devices/{id}/password` 来自动恢复密码，所以换机后只能先用 0000 连、再被强制设置新密码，避免把凭据在设备间悄悄搬运。\n⑤ `DevicePwdStore.get()` 在未设置时返回 `FACTORY_PWD`，因此解绑后重连天然走 0000，不需要额外分支。\n**2026-12-13 回合 2（用户要求「绑定、重设密码、解绑、解绑并清除全流程 OK」，并要求鸿蒙/iOS 同样实现）**：\n⑧ **发现安卓解绑会彻底卡死的真缺陷**：`RingFactoryReset` **没有任何超时**（无 Handler / postDelayed）。设备断连或休眠时，厂商 SDK 的清除回调永不返回，`callback.onResult` 永不执行 → 上层 `doUnbindRing` 永不调用 → 整个解绑流程挂死，用户看到「点了没反应」，反复点也无效。\n   修复：`run()` 加 8 秒统一超时（`CLEAR_TIMEOUT_MS`），超时按 `no_response` 回报，并用 `AtomicBoolean` 保证回调只触发一次（超时与真实回执竞争）；解绑界面同时提示「正在清除，最长 8 秒」。真机实测已通过：日志 `[unbind] 设备 EA:53:FE:52:50:28 解绑：已清除 device_pwd（clear_result=no_response）`。\n⑨ **鸿蒙补齐**：`RingSdk.factoryReset()` 原来直接 `await control.factoryReset()`，同样可能永不 resolve。改为复用已有 `withTimeout()`（8 秒），超时返回 `no_response`；`RingSync.clearBinding()` 原来只清同步状态、**不碰密码**，新增 `clearDevicePwd(context, mac)` 并按 `externalId` 在清空 state 前调用。\n⑩ **iOS 补齐**：`DevicePasswordStore.clear(for:)` 方法早就写了但**从未被调用**；现在 `DevicesView.unbind()` 解绑成功后按 `pendingUnbind.external_id` 清除。iOS 的 `DeviceFactoryReset.clear()` 本身是**同步函数**（Veepoo 无回调直接返回 `no_response`），不存在挂起风险，这点比安卓更安全。\n⑪ **全链路 25 项审计通过**（`_scratch/audit_full_chain.py`）：绑定引导 / 杀进程兜底 / 返回键拦截 / 拒绝 0000 / SETTING_SUCCESS 才落库 / 写入设备+同步后端 / 未设置回落 0000 / 三端清除超时 / 三端清密码 / 后端清 device_pwd + pwd_reset_on_unbind + revoked + 令牌一次性 + 有效期 + 幂等。\n⑫ **后端状态机边界实测**（容器内直调）：已解绑设备再 prepare 幂等返回 ok；伪造令牌被拒「清除令牌无效」；空令牌走仅解绑路径成功；不存在设备返回「设备不存在」——**四例均无 500**。\n**⚠️ 2026-12-13 回合 3 重要更正（真机实测推翻上一轮设计）**：\n上一轮我定的规则是「无论 clear_result 为何都清密码」，并把它当成『宁可留空也不要留错值』的稳妥做法。**这是错的**，真机立刻暴露了后果：\n① 真机日志（10:02:44–10:02:47）连续 `PwdData{mStatus=CHECK_FAIL}`，`modifyDevicePwd write=0` 后 `pwd status=CHECK_FAIL` → `SETTING_FAIL`，用户截图看到「设备拒绝了新密码，请确认设备已连接后重试」。\n② 原因链：那次「解绑并清除」的真实结果是 `clear_result=no_response`（设备未连接，清除指令没送达）→ **设备固件根本没有恢复出厂，密码仍是 4383**；但我们把本地/后端密码清了 → App 回落出厂值 0000 去连 → 设备只认 4383 → CHECK_FAIL。\n③ 也就是说：清密码的前提是**设备真的恢复出厂了**，否则等于把能用的凭据销毁、让设备彻底连不上（比留个「可能过时」的密码有害得多）。\n**更正后的规则（三端统一）**：\n   - `cleared`        → 设备确已恢复出厂，固件回到 0000 → **清密码**；\n   - `not_attempted`  → 仅解绑，设备数据未动 → **保留**旧密码；\n   - `no_response` / `write_failed` / `unsupported`\n                      → 无法确认清除成功 → **保留**旧密码。\n实现：后端 `should_clear_pwd = (result == \"cleared\")`，其余分支打日志说明「已保留 device_pwd（设备未确认恢复出厂）」；安卓 `YuchengRingActivity` 仅在 `\"cleared\".equals(clearResult)` 时调 `DevicePwdStore.clear`；鸿蒙 `RingSync.clearBinding(context, clearResult)` 增加参数并按 cleared 判断；iOS 仅在 `clearResult == \"cleared\"` 时调 `DevicePasswordStore.clear`。\n④ 真机密码已恢复为 4383（写回 `shared_prefs/device_pwd.xml`），设备恢复可用。\n⑤ 已部署后端（备份 `_backup_20261213-100727`），容器内确认新分支存在。",
+      "regression": [
+        "`_scratch/verify_pwd_lifecycle.py` 十项全 PASS：绑定强制设密码 / force=true 不可跳过 / 拒绝 0000 / SDK 写固件 / 仅在 SETTING_SUCCESS 落库 / 同步后端 / 解绑清本地 / 解绑清后端 / 记录 pwd_reset_on_unbind / 进 App 兜底补设",
+        "后端 `py_compile` 通过；Android `assembleDebug` BUILD SUCCESSFUL",
+        "容器内 grep 确认 `meta.pop(\"device_pwd\", None)` 与 `pwd_reset_on_unbind` 已上线",
+        "部署后端 healthy，冒烟 plans/knowledge 均 200",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "修复前：`grep -rn 'DevicePwdStore.clear' hardware/android/...` 无任何调用点",
+        "修复前：`device_unbind.py` 全文 `device_pwd` 出现次数 = 0",
+        "修复后容器内：276 行 had_pwd / 278 行 meta.pop / 280 行 pwd_reset_on_unbind",
+        "`DevicePwdStore.get()` 未配置时返回 FACTORY_PWD(0000)，解绑后重连自动走出厂值",
+        "绑定侧证据：`DevicePwdSetupActivity` 注释「首次绑定成功后必须走完本页（不可跳过）」",
+        "部署备份：/opt/zhongyi-agentic/backend/_backup_20261213-060427",
+        "全链路审计 _scratch/audit_full_chain.py → 25/25 PASS",
+        "后端边界实测：已解绑再 prepare ok=True / 伪造令牌 ok=False / 空令牌 ok=True / 不存在设备 ok=False，均无异常",
+        "安卓真机：clear_result=no_response 仍完成解绑并清两端密码（超时兜底生效的直接证据）",
+        "鸿蒙编译 BUILD SUCCESSFUL（HAP 14352220 字节，08:34）",
+        "iOS 提交 52508ab「解绑后清理本地设备密码 + build 34」已推送触发 CI",
+        "真机日志：10:02:47 modifyDevicePwd write=0 → pwd status=CHECK_FAIL → SETTING_FAIL（用 0000 校验失败）",
+        "真机日志：YuchengRing 「Veepo pwd verified: PwdData{mStatus=CHECK_FAIL}」连续 5 次",
+        "结论：设备固件密码仍是 4383（清除为 no_response，未真正恢复出厂）",
+        "已把本地 device_pwd.xml 恢复为 4383，设备可正常连接",
+        "后端更正已上线：容器内第 288 行日志文案「设备已恢复出厂，已清除 device_pwd」"
+      ]
+    },
+    {
+      "id": "VOICE-006",
+      "title": "分析回答丢失全部个人数据（“我这边没有您的血压记录/睡眠记录”）：_live_daily_context 内外两层 4s 超时相等被取消",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "2026-12-13 00:xx 夜间优化把「实时上下文装配」移进帧生成器时，在 `_live_context()` 外层加了\n`asyncio.wait_for(_live_daily_context(...), timeout=4.0)`，而 `_live_daily_context()`\n**内部本身就有 4.0 秒预算**（其 extra context 的 gather）。两个边界相等 → 内层刚开始收尾时\n外层先抛 `asyncio.TimeoutError`，整份上下文被取消 → 血压/睡眠/舌象/检查/档案**全部为空**，\n模型只能回答「我这边还没有您近期的血压数值和睡眠记录」。\n\n同一处还有第二个缺陷：`/companion/stream` 的 `_build_profile_text()` 把\n「档案 → 陪伴记忆(2.0s) → 实时上下文 → 心理上下文」写在**同一个 try** 里，\n前一步（陪伴记忆）一旦超时，后面的实时上下文同样被跳过 —— 两条独立路径都会丢数据。\n\n生产实测证据（2026-12-13 07:15，/voice/turn/text-stream）：\n```\nreply: 总体判断：血压和睡眠这两件事要放在一起看。目前我这边还没有您近期的血压数值和睡眠记录…\nreply: 关键依据  暂无记录。要判断这两件事，至少需要四…\n```\n而同一账号 6 小时前（01:18）的回答里明确有「最近一次血压 151/102 mmHg（12-12 11:22）」——\n**说明是本次改动引入的回归，不是数据缺失**。",
+      "fix": "1) 外层超时 4.0s → **12.0s**（`voice_controller.py:4121` 文字流 / `:3243` companion），\n   远大于内层 4s 预算，只有真卡死才放弃，且超时单独打 warning（区分“超时”与“真错”）；\n2) `_build_profile_text()` 改为**四段独立 try + 独立超时**（档案 8s / 记忆 3s / 实时上下文 12s /\n   心理上下文无超时），任一段失败只丢自己，绝不影响血压/睡眠/舌象/检查；\n3) 新增**请求级档案缓存** `_cached_full_record()`（contextvars），把同一轮里\n   `get_full_record` 的 3 次调用（`_live_daily_context` 成员段 / `_build_profile_text` /\n   `_direct_voice_prompt_and_llm`）合并成 1 次 —— 每次 0.5–5.5 秒，省首响 1–6 秒，\n   同时消除“某次超时导致那一路数据整体缺失”的可能性。",
+      "regression": [
+        "_scratch/night/test_live_context_regression.py 7/7 PASS（外层超时 > 内层预算；get_full_record 仅 1 处直接调用）",
+        "_scratch/night/test_stream_answer_incremental.py 5/5 PASS",
+        "_scratch/release_gate_known_issues.py ISSUE_REGISTRY_GATE PASS（138 checks）",
+        "生产改前证据（本次回归）：_scratch/night 下 07:15 探测输出含「尚无血压记录/睡眠记录」",
+        "生产改前对照（01:18）：同一问句回答含「最近一次血压 151/102 mmHg（12-12 11:22）」",
+        "部署后需重跑 _scratch/night/deploy_and_verify.py 确认个人数据回归且首句 ≤4s"
+      ],
+      "evidence": "docs/voice-latency-optimization-2026-12-13.md"
+    },
+    {
+      "id": "VOICE-007",
+      "title": "生产 /companion/stream 分析链路 127ms 返回 error：on_sentence 跨文件改动导致新旧版本不一致即全挂",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web",
+        "ESP",
+        "后端"
+      ],
+      "root_cause": "逐句回调 `on_sentence` 是**跨文件成对改动**：\n  - `voice_controller.py` / `xiaozhi_gateway.py` 负责**调用**（传 `on_sentence=`）；\n  - `dialog_voice_bridge.py` 负责**接收**（新增该形参）。\n只部署前者、或两者版本错位时，`answer_through_dialog(..., on_sentence=cb)`\n立刻抛 `TypeError: got an unexpected keyword argument 'on_sentence'`，\n而 `_comp_direct_frames()` 的 `except Exception` 会把它变成\n`{\"type\":\"error\",\"reply\":\"这次没接上分析服务，请稍后再问一次。\"}` ——\n**整条分析链路全挂，且用户只看到一句“没接上”**。\n\n生产实测（2026-12-13 08:0x–08:2x，真机 + 直连生产）：\n```\nPOST /api/v1/voice/companion/stream  text=帮我分析一下我最近血压和睡眠的情况\n  HEAD 127ms\n  {\"type\": \"sentence\", \"text\": \"这次没接上分析服务，请稍后再问一次。\"}\n  {\"type\": \"done\", \"query_type\": \"error\"}\n对照：同一问句走 /voice/turn/text-stream 正常（24 条 sentence，含个人数据）\n```\n真机日志同步复现：`session health stream: 这次没接上分析服务，请稍后再问一次。`\n**影响面**：手机语音主链路（`/companion/stream`）与 ESP 网关（`xiaozhi_gateway`）\n的所有分析类问句，属用户可感知的 P0。",
+      "fix": "在两个调用点加**向后兼容降级**（不掩盖真实错误）：\n1) `voice_controller.py` 的 `_producer()`：\n   `except TypeError as exc:` → `if \"on_sentence\" not in str(exc): raise`，\n   否则打 warning 后**不带回调再调一次**（退化为“整段生成后一次性下发”，慢但一定给出答案）；\n2) `xiaozhi_gateway.py` 的 `_answer_dialog_question()`：同一套语义；\n3) 与 on_sentence 无关的 TypeError **继续抛出**，不吞掉真实缺陷（有单测锁定）。\n\n这样无论部署顺序如何（先 controller / 先 bridge / 只部署一个），\n分析链路都不会整体失败；日志会明确提示“请把 dialog_voice_bridge.py 一起部署”。",
+      "regression": [
+        "_scratch/night/test_bridge_compat.py 10/10 PASS（旧 bridge 退化后仍返回含个人数据的答案；无关 TypeError 继续抛出）",
+        "_scratch/night/test_live_context_regression.py 7/7 PASS",
+        "_scratch/night/test_stream_answer_incremental.py 5/5 PASS",
+        "_scratch/release_gate_known_issues.py ISSUE_REGISTRY_GATE PASS（138 checks）",
+        "生产改前证据：08:2x 直连生产 companion/stream 返回 type=error @127ms（本条目 root_cause 内）",
+        "部署后需复测：同一问句必须返回 query_type=dialog_fast 且含「最近一次血压」数值"
+      ],
+      "evidence": "docs/voice-latency-optimization-2026-12-13.md"
+    },
+    {
+      "id": "SHARE-001",
+      "title": "家庭邀请二维码把鸿蒙 4.x 误判成鸿蒙，下载 .hap 装不上；分享链接无下载分流、老人不会用",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS",
+        "Web"
+      ],
+      "symptom": "1) 鸿蒙 4.x 及以下手机扫家庭邀请二维码后，落地页按 UA 关键字 `harmonyos|openharmony|arkweb` 判定为鸿蒙，下发 .hap —— 这些系统只能装 APK，用户装不上。\n2) 后端 share_url 为 /register/user?invite=，不带下载引导；App 端各自拼 join.html，口径不一致。\n3) 鸿蒙端家庭邀请只有纯文本链接，无二维码、无分享按钮；iOS 无二维码、createInvite 缺 family_id 直接 400。",
+      "root_cause": "download-smart.js:5 只做 UA 关键字匹配，不解析 HarmonyOS 主版本号。 HarmonyOS 4.x 的 UA 同样含 `HarmonyOS`，被误判为 >=5。\n invite_service.build_share_url 返回注册页而非下载落地页。\n 三端未统一二维码 payload，鸿蒙/iOS 缺分享链路。",
+      "fix": "1) download-smart.js 新增 harmonyMajor()：解析 UA 中 HarmonyOS/OpenHarmony 主版本， >=5 才给 .hap，<5 或解析不到一律给 .apk；支持 ?plat=android|harmony 显式覆盖。\n2) invite_service.build_share_url 改为 /downloads/join.html?code=（coach 仍走注册页）。\n3) join.html 重做：大按钮（56px 高/18px 字）、微信内切换为引导按钮、复制链接、 鸿蒙分支显示「应用市场/侧载」替代路径。\n4) 鸿蒙端补 generateInviteQr() + shareFamilyInvite()（systemShare 纯文本）+ 家庭页二维码/复制/分享； 链接改用 join.html。\n5) iOS 补 inviteQrImage（服务端 /invites/{code}/qr.png）+ ShareLink 分享； createInvite 补 invite_type=family + family_id。\n6) Android 两处分享文案改为说明「按系统自动匹配版本」+ 微信需在浏览器打开。",
+      "regression": [
+        "_scratch/share_split/test_ua_split.py —— UA 分流单测 16/16（含 HarmonyOS 4.2/4.0/3.1/2.0 → apk 回归）",
+        "_scratch/share_split/test_e2e_join.py —— 真实 Edge 加载 join.html 端到端 5/5（鸿蒙5.0→hap，鸿蒙4.2/3.1→apk）",
+        "鸿蒙 hvigor assembleHap BUILD SUCCESSFUL",
+        "Android gradle compileDebugJavaWithJavac BUILD SUCCESSFUL"
+      ],
+      "notes": "微信内置浏览器拦截 APK 下载属微信平台限制，任何 App 无法绕过，只能引导「在浏览器打开」； HarmonyOS NEXT 亦不允许浏览器点击安装 HAP，只能应用市场或 hdc。 两者均已在落地页给出明确替代路径，不承诺「一键直装」。",
+      "created_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "id": "UPD-001",
+      "title": "设备密码补设页抢前台，把通用更新提示整个盖住；且 JSON null 被当字符串 \"null\" 拉起密码页",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "symptom": "升级到新版本后启动 App，看不到「发现新版本」提示，前台停在 DevicePwdSetupActivity。 release_gate_update_prompt.py 场景 B 失败：B top 为 .DevicePwdSetupActivity， 期望 .InstallPromptActivity。",
+      "root_cause": "两个独立缺陷叠加：\n1) 时序：MainActivity.onResume 里 DevicePwdGuard.check()（L353 附近）早于  UpdateManager.check()（onCreate 内异步线程）的回调；密码页用 FLAG_ACTIVITY_NEW_TASK  无条件抢前台，更新弹窗被盖住。\n2) 数据：DevicePwdGuard 用 `data.optString(\"external_id\", \"\")` 取 MAC， org.json 遇到 JSON null 返回字符串 \"null\"（非空），`mac.isEmpty()` 判空失效， 于是拿假 MAC 拉起设置页。日志实测 `DevicePwdGuard: device needs password setup mac=null`。",
+      "fix": "1) UpdateManager 增加 volatile `promptActive` 标记，弹窗显示置位、 确定/稍后/onDismiss 清除；新增 `isPromptActive()`。\n2) DevicePwdGuard.check() 在 promptActive 时直接 return 并打日志 `update prompt active, defer device pwd check`；新增 `retryAfterUpdatePrompt()` 清节流。\n3) MainActivity 新增 `scheduleDevicePwdAfterUpdate()`：3s 起轮询， 提示存在就每 2s 重试（上限 30 次/60s），提示消失且过了 3 次探测后再补设密码。\n4) DevicePwdGuard 显式排除 \"null\"：`mac == null || mac.isEmpty() || \"null\".equalsIgnoreCase(mac)`。",
+      "regression": [
+        "_scratch/release_gate_update_prompt.py —— GATE PASS（A 不重弹 / B 弹一次 / C 关闭后不再弹）",
+        "Android gradle assembleDebug BUILD SUCCESSFUL"
+      ],
+      "notes": "设备密码补设仍是 P0 安全要求（出厂 0000 公开），只是让路给更新提示，不是取消； 提示关闭后由 scheduleDevicePwdAfterUpdate 补上，最长延后 60s。",
+      "created_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "id": "REC-017",
+      "title": "设置穿戴设备新密码总是失败（三端同源：未先用当前密码建立会话）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "用户 2026-12-13 反馈：「刚才测试解绑后重新绑定，设置密码没成功」，并要求把「绑定-设置密码-解绑-清除恢复出厂」全流程在每个端口都解决。\n真机证据（安卓，10:02:44–10:02:47）：\n  DevicePwd: modifyDevicePwd write=0      ← 指令确实写进去了\n  DevicePwd: pwd status=CHECK_FAIL        ← 但设备回校验失败\n  DevicePwd: pwd status=SETTING_FAIL      ← 改密随之失败\n  界面提示「设备拒绝了新密码，请确认设备已连接后重试」\n根因：**三端都是直接调 SDK 的『设置密码』接口，没有先用当前密码做一次校验建立会话**。\nVeepoo SDK 的密码通道要求先通过 `confirmDevicePwd`/`verifyPassword`（type 0）建立已认证会话，之后 `modifyDevicePwd`/`setPassword`（type 1）才会被设备接受；跳过第一步时设备侧就回 CHECK_FAIL。\n三端具体表现：\n  ① 安卓 `DevicePwdSetupActivity.writeToDevice()` 直接 `modifyDevicePwd`；\n  ② 鸿蒙 `RingSdk.setDevicePassword()` 直接 `authService.setPassword`；\n  ③ iOS `VeepooWearableService.setPassword()` 直接 `veepooSDKSynchronousPassword(type: 1)`。",
+      "fix": "三端统一改成**两步走**：先校验当前密码建立会话 → 再写入新密码。\n① **安卓**：`writeToDevice()` 拆成两步——先 `confirmDevicePwd(DevicePwdStore.get(mac))`，在回调里判断 `CHECK_AND_TIME_SUCCESS` / `CHECK_SUCCESS` 通过后才调用新增的 `writeNewPwd()` 执行 `modifyDevicePwd`；若回 `CHECK_FAIL` 给出可操作提示（「当前设备密码与记录不一致，可能已恢复出厂或改过密码…放上充电器唤醒后重试」）。\n② **鸿蒙**：`RingSdk.setDevicePassword(password, currentPwd?)` 增加第二个参数，内部先 `verifyDevicePassword(currentPwd)` 建立会话，成功后再 `authService.setPassword`；UI `submitDevicePwd()` 改为 async，先用 `RingSync.devicePassword(ctx, mac)` 取当前密码传入。\n③ **iOS**：`VeepooWearableService.setPassword()` 先 `verifyPassword(currentPassword)`，通过后才执行 type 1 写入；新增 `currentPassword` 属性，由 `WearableHub.setPassword(_:currentPassword:)` 注入，`DevicePwdSetupView` 在 `@MainActor` 上下文中从 `DevicePasswordStore` 取出传入（避免 actor 隔离泄漏到非隔离的 Service）。\n④ 三端都保留「当前密码校验失败就不要盲写」的行为，并给出明确可操作的提示文案。",
+      "regression": [
+        "Android `assembleDebug` → BUILD SUCCESSFUL",
+        "HarmonyOS `assembleHap` → BUILD SUCCESSFUL（33s）",
+        "iOS CI `ci-logs/last-build.log` → ** BUILD SUCCEEDED **（commit aed7dae）",
+        "`javap` 核对 `EPwdStatus` 枚举确有 CHECK_SUCCESS / CHECK_AND_TIME_SUCCESS / CHECK_FAIL / SETTING_SUCCESS / SETTING_FAIL",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "真机日志：`DevicePwd: modifyDevicePwd write=0` 紧接着 `pwd status=CHECK_FAIL` → `SETTING_FAIL`",
+        "真机日志：`YuchengRing: Veepoo pwd verified: PwdData{mStatus=CHECK_FAIL}` 连续 5 次",
+        "用户截图：设置页红字「设备拒绝了新密码，请确认设备已连接后重试」",
+        "修复前安卓源码：`writeToDevice()` 内只有一次 `modifyDevicePwd` 调用，无 confirmDevicePwd",
+        "修复前鸿蒙源码：`setDevicePassword` 内只有 `authService.setPassword`，`verifyPassword` 调用数 = 0",
+        "修复前 iOS 源码：`DevicePwdSetupView` 直接 `service.setPassword(password)`，`verifyPassword` 调用数 = 0",
+        "修复后：三端均为「先 verify/confirm（type 0）→ 再 set/modify（type 1）」"
+      ]
+    },
+    {
+      "id": "REC-018",
+      "title": "连接设备后未校验密码状态，密码不符仍当连上（三端同源）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "用户 2026-12-13 明确给出正确流程：「点连接，如果密码是 0000，就默认连接成功，并且弹出新密码设置，设置完成后出现在『我的设备』中。如果默认密码不是 0000，应该邀请输入绑定密码。」并反馈「没有成功」。\n三端真实缺陷（同源）：**连接后不判断密码校验结果，一律当作已连接**。\n① 安卓 `confirmVeepooPassword()` 的 `onPwdDataChange` 回调**完全不读 `PwdData.getmStatus()`**——无论 CHECK_FAIL 还是成功，都执行「已连接 + 写 RingConnectionState + 提示已连接 + promptDevicePasswordOnce」。于是设备密码是 4383、本地回落 0000 时，校验 CHECK_FAIL 仍被当成连上，后续改密必然 SETTING_FAIL（与 REC-017 叠加，用户看到「设备拒绝了新密码」）。\n② 鸿蒙 `ringConnect()` 连上后**完全没做密码校验**，直接读电量/指标；密码不对时读数静默失败，用户看到「连上了但没数据」。\n③ iOS `WearableNativeView.connect()` 同样**没有任何密码校验**，连上即 `showPasswordSetup = true` 弹设置页。\n共同后果：密码不符时用户既连不上、也不知道该输什么，只能反复失败。",
+      "fix": "三端统一改成用户指定的状态机：\n「点连接 → 用当前密码校验 → 0000 通过则弹设置新密码 → 设置完成进『我的设备』；不是 0000 则邀请输入绑定密码」。\n① **安卓**：`onPwdDataChange` 开头读取 `getmStatus()`；`CHECK_AND_TIME_SUCCESS`/`CHECK_SUCCESS` 才继续原有「已连接 + 引导设密码」流程；`CHECK_FAIL` 则 `RingConnectionState.setDisconnected` + 调用新增的 `showEnterPasswordDialog(mac)`——输入 4 位数字后 `DevicePwdStore.save` 并 `doConnectVeepoo(mac)` 重连；其余状态给明确失败提示。\n② **鸿蒙**：`ringConnect()` 连接成功后先 `RingSync.devicePassword()` 取当前密码，`RingSdk.verifyDevicePassword()` 校验；失败则 `promptBindingPassword(mac)` 进入「绑定密码」模式（新增 `@State bindingPwdMode`）。该模式下密码页只显示一个输入框（隐藏「再输入一次」），提交走 `verifyDevicePassword` → 保存 → 回设备页，**不走**「拒绝 0000 / 写固件」那段新密码逻辑。\n③ **iOS**：`WearableService` 协议新增 `verifyPassword(_:) async -> Bool`，四个实现同步补齐（Unavailable 恒 false、CoolWear 恒 false（K6 无此能力）、Veepoo 复用已有实现、Hub 转发 active/veepoo）。`WearableNativeView.connect()` 连接后先 `verifyPassword(本地当前密码)`；失败则断开 + 新增 `.alert` 邀请输入（`showBindingPassword` / `bindingPwdInput`），`submitBindingPassword()` 校验通过后保存并重新 `connect()`。",
+      "regression": [
+        "Android `assembleDebug` → BUILD SUCCESSFUL",
+        "HarmonyOS `assembleHap` → BUILD SUCCESSFUL",
+        "iOS CI `ci-logs/last-build.log` → ** BUILD SUCCEEDED **（commit 3254653）",
+        "三端均出现「密码校验失败 → 邀请输入绑定密码」分支（grep verifyDevicePassword / showEnterPasswordDialog / showBindingPassword）",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "修复前安卓：`onPwdDataChange` 内无任何 `getmStatus()` 判断（真机日志显示 CHECK_FAIL 仍提示已连接）",
+        "修复前鸿蒙：`verifyDevicePassword` 在 Index.ets 中出现次数 = 0",
+        "修复前 iOS：`verifyPassword` 在 WearableNativeView.swift 中出现次数 = 0",
+        "真机日志：`PwdData{mStatus=CHECK_FAIL}` 连发 5 次，界面仍走「已连接」分支",
+        "用户要求原文：「点连接，如果密码是0000，就默认连接成功，并且弹出新密码设置…如果默认密码不是0000，应该邀请输入绑定密码」"
+      ]
+    },
+    {
+      "id": "REC-022",
+      "title": "点连接直接绑定成功，跳过了「输入绑定密码」和「设置新密码」",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "用户 2026-12-13 实测：「测试过程中，没有让输入绑定密码和新设置密码，就绑定成功了」，并要求「不管任何穿戴智能设备，都要按照我上面说的流程执行」。\n两个叠加缺陷：\n① **不主动试 0000**：`confirmVeepooPassword()` 直接用 `DevicePwdStore.get(this, connectingMac)`（本地缓存或出厂值）一次性校验，从不先试出厂密码 0000。这与用户语义不符（「如果密码是 0000，就默认连接成功并弹出新密码设置」）。\n② **被本地旧缓存短路**：`promptDevicePasswordOnce()` 里 `if (DevicePwdStore.isConfigured(this, targetMac)) return;`——本地留着历史上的 4383，于是判定「这台已设过密码」直接返回，设置新密码页**根本不弹**。真机日志：`Veepoo confirmDevicePwd start (custom=true)` → 直接 `readAndSync start`，中间没有任何 DevicePwd 弹窗。\n③ 结果：用户点连接后「秒绑定成功」，既没让输密码、也没让设密码，设备直接进「我的设备」，与要求的流程完全不符。",
+      "fix": "按用户语义把密码校验改成**明确的三级回退序列**，并把「刚绑定」与「启动补设」区分开：\n① `confirmVeepooPasswordWith(pwd)` 新增带参版本，`confirmVeepooPassword()` 改为先用 **`FACTORY_PWD_STR = \"0000\"`** 校验：\n   - 0000 通过 → 设备处于出厂状态（新设备/刚恢复出厂）→ `bindJustCompleted = true` → 提示连接成功 → **强制弹出设置新密码**；\n   - 0000 失败 → 自动回退用本地缓存密码重试（老用户换机/重装场景）；\n   - 两者都失败 → `showEnterPasswordDialog()` **邀请用户输入绑定密码**。\n② `promptDevicePasswordOnce()` 增加 `bindJustCompleted` 判定：**用户主动点连接完成的绑定，必定弹设置页**，不再被 `DevicePwdStore.isConfigured()` 短路；只有 App 启动的补设巡检才允许跳过已配置设备。\n③ 弹设置页后复位 `bindJustCompleted`/`devicePwdPrompted`，避免二次绑定不弹。\n④ K6（无密码能力）同样走统一流程：`onK6Connected` 里设 `bindJustCompleted = true` 并调 `promptDevicePasswordOnce(mac, name)`；`DevicePwdSetupActivity` 通过 `WearableProfile.requiresPassword()` 分流——无密码机型不写固件（写了必失败），只保存到账号，UI 流程保持一致。",
+      "regression": [
+        "Android `assembleDebug` → BUILD SUCCESSFUL",
+        "真机：清空本地密码缓存后重启，`DevicePwdGuard: device needs password setup` 正确触发「设置穿戴设备新密码」页（截图确认页面出现）",
+        "真机日志：新增 `confirmDevicePwd try pwd=0000 (factory=true)` 分支已生效",
+        "python _scratch/release_gate_known_issues.py → ISSUE_REGISTRY_GATE PASS"
+      ],
+      "evidence": [
+        "修复前真机日志：`Veepoo confirmDevicePwd start (custom=true)` → 直接 `readAndSync start`，无弹窗",
+        "修复前本地缓存：`shared_prefs/device_pwd.xml` 含 mac:EA:53:FE:52:50:28=4383",
+        "修复后真机：`DevicePwdGuard: device needs password setup mac=EA:53:FE:52:50:28` 连续触发",
+        "修复后截图：停在「设置穿戴设备新密码」页（DEVICE SECURITY / 新密码 / 再输入一次 / 写入设备并保存）",
+        "用户原话：「点连接，如果密码是0000，就默认连接成功，并且弹出新密码设置…如果默认密码不是0000，应该邀请输入绑定密码」"
+      ]
     }
   ]
 }

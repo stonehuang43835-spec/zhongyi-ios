@@ -26,14 +26,14 @@ public final class WearableProfiles {
             + "\"protocol\":\"veepoo\",\"match\":{\"manufacturer_ids\":[\"0xF8F8\"],"
             + "\"name_patterns\":[\"IZ18\",\"LZ18\",\"Veepoo\"],\"sdk_model_names\":[\"IZ18\"],"
             + "\"mac_known\":[\"EA:53:FE:52:50:28\"]},"
-            + "\"capabilities\":{\"battery\":true,\"heart_rate\":true,"
+            + "\"capabilities\":{\"device_password\":true,\"battery\":true,\"heart_rate\":true,"
             + "\"blood_pressure\":\"optical_estimate\",\"spo2\":true,\"hrv\":true,\"stress\":true,"
             + "\"temperature\":false,\"sleep\":true,\"steps\":true,\"distance\":true,"
             + "\"active_energy\":true,\"met\":true,\"ecg\":true}},"
             + "{\"id\":\"yucheng_ring\",\"driver_class\":\"com.lingdong.kangyang.voice.YuchengWearableDriver\",\"display_name\":\"玉成智能戒指\",\"type\":\"ring\","
             + "\"protocol\":\"yucheng\",\"match\":{\"name_patterns\":[\"YC\",\"Yucheng\",\"玉成\",\"Smart Ring\"],"
             + "\"sdk_model_names\":[\"YC\",\"Yucheng Ring\"],\"mac_known\":[]},"
-            + "\"capabilities\":{\"battery\":true,\"heart_rate\":true,\"blood_pressure\":true,"
+            + "\"capabilities\":{\"device_password\":false,\"battery\":true,\"heart_rate\":true,\"blood_pressure\":true,"
             + "\"spo2\":true,\"hrv\":true,\"stress\":true,\"temperature\":true,\"sleep\":true,"
             + "\"steps\":true,\"distance\":true,\"active_energy\":true,\"ecg\":true}},"
             + "{\"id\":\"veepoo_c16\",\"driver_class\":\"com.lingdong.kangyang.voice.VeepooWearableDriver\",\"display_name\":\"C16 智能手环\",\"type\":\"band\","
@@ -41,14 +41,14 @@ public final class WearableProfiles {
             + "\"name_patterns\":[\"C16\",\"Smart band\",\"SmartBand\"],"
             + "\"sdk_model_names\":[\"C16\",\"SMART BAND\"],"
             + "\"mac_known\":[\"41:42:1D:C0:9C:BA\"]},"
-            + "\"capabilities\":{\"battery\":true,\"heart_rate\":true,\"spo2\":true,"
+            + "\"capabilities\":{\"device_password\":true,\"battery\":true,\"heart_rate\":true,\"spo2\":true,"
             + "\"temperature\":true,\"sleep\":true,\"steps\":true,\"distance\":true,"
             + "\"active_energy\":true,\"women_health\":true,\"blood_pressure\":false,"
             + "\"hrv\":false,\"stress\":false,\"ecg\":false,\"met\":false}},"
             + "{\"id\":\"coolwear_k6\",\"driver_class\":\"com.lingdong.kangyang.voice.CoolWearWearableDriver\",\"display_name\":\"CoolWear K6 手环\",\"type\":\"band\","
             + "\"protocol\":\"coolwear\",\"match\":{\"name_patterns\":[\"K6\",\"CoolWear\",\"CENewBlue\",\"QW800\"],"
             + "\"sdk_model_names\":[\"K6\",\"CoolWear\"],\"mac_known\":[]},"
-            + "\"capabilities\":{\"battery\":true,\"heart_rate\":true,\"spo2\":true,"
+            + "\"capabilities\":{\"device_password\":false,\"battery\":true,\"heart_rate\":true,\"spo2\":true,"
             + "\"blood_pressure\":true,\"hrv\":true,\"stress\":true,\"temperature\":true,"
             + "\"sleep\":true,\"steps\":true,\"distance\":true,\"active_energy\":true,"
             + "\"women_health\":true,\"ecg\":true,\"met\":false}}"
@@ -273,6 +273,56 @@ public final class WearableProfiles {
             }
         }
         return profile == null ? WearableProfile.generic() : profile;
+    }
+
+
+    /**
+     * 当前设备是否是玉成（YC）设备 —— 必须"明确是"，不能靠"不是手环就当成 YC"推断。
+     *
+     * <p>2026-12-12 事故：黄磊账号戴的是 IZ18 戒指，心电图页却提示
+     * "玉成设备重连失败（code=1）"。根因是 EcgMeasureActivity 用
+     * {@code !isBandDevice()} 反推 YC，于是 IZ18 也被当成玉成设备走 YC SDK 重连。
+     *
+     * <p>这里改为正向判定：profile.protocol=yucheng / profile.id 含 yucheng /
+     * 设备名含 YC、玉成、Yucheng，任一成立才算 YC。
+     */
+    public static boolean isYuchengDevice(Context context) {
+        if (context == null) return false;
+        try {
+            WearableProfile profile = current(context);
+            if (profile != null && !profile.generic) {
+                if ("yucheng".equalsIgnoreCase(profile.protocol)) return true;
+                String id = profile.id == null ? ""
+                        : profile.id.toLowerCase(java.util.Locale.ROOT);
+                if (id.contains("yucheng")) return true;
+                // profile 明确是其它型号（IZ18/C16/K6）时直接否定，避免设备名误判。
+                String upperId = id.toUpperCase(java.util.Locale.ROOT);
+                if (upperId.contains("IZ18") || upperId.contains("C16")
+                        || upperId.contains("COOLWEAR") || upperId.contains("K6")) {
+                    return false;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        String name = deviceNameForProfile(context);
+        String upper = name.toUpperCase(java.util.Locale.ROOT);
+        return upper.contains("YC") || name.contains("玉成") || upper.contains("YUCHENG");
+    }
+
+    /** 当前设备展示名（store 优先，回退连接态），供型号判定复用。 */
+    private static String deviceNameForProfile(Context context) {
+        String name = "";
+        try {
+            name = new RingDeviceStore(context).displayName();
+        } catch (Throwable ignored) {
+        }
+        if (name == null || name.trim().isEmpty()) {
+            try {
+                name = RingConnectionState.deviceName();
+            } catch (Throwable ignored) {
+            }
+        }
+        return name == null ? "" : name;
     }
 
     /**

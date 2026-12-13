@@ -4518,7 +4518,7 @@
     },
     {
       "name": "hp_chat_welcome",
-      "value": "សួស្តី, {0}.\nតើរាងកាយ និងអារម្មណ៍របស់អ្នកថ្ងៃនេះយ៉ាងម៉េចខ្លះ? សូមពណ៌នាតាមល្បឿនផ្ទាល់ខ្លួនរបស់អ្នក ឬកត់ត្រានូវអ្វីដែលអ្នកចង់ដឹង។"
+      "value": "សួស្តី {0}។\nថ្ងៃនេះរាងកាយ និងអារម្មណ៍របស់អ្នកយ៉ាងណា? សូមរៀបរាប់តាមល្បឿនរបស់អ្នក ហើយនិយាយជាមួយខ្ញុំអំពីសំណួរពាក់ព័ន្ធនឹងការថែទាំ។"
     },
     {
       "name": "hp_chat_hint",
@@ -5695,6 +5695,1946 @@
     {
       "name": "ia_entry_followup",
       "value": "ផែនការតាមដាន"
+    },
+    {
+      "name": "network_reason",
+      "value": "ប្រើសម្រាប់ចូលប្រើសេវា Lingdong Kangyang Cloud។"
+    },
+    {
+      "name": "background_reason",
+      "value": "ប្រើសម្រាប់ធ្វើសមកាលកម្មទិន្នន័យសុខភាពនៅផ្ទៃខាងក្រោយ។"
+    },
+    {
+      "name": "reminder_reason",
+      "value": "ប្រើសម្រាប់ផ្ញើការរំលឹកសុខភាព។"
+    },
+    {
+      "name": "hp_my_care_title",
+      "value": "ការថែទាំរបស់ខ្ញុំ"
+    },
+    {
+      "name": "hp_my_care_sub",
+      "value": "អ្នកថែទាំ AI · សកម្មភាព និងផែនការថ្ងៃនេះ"
+    },
+    {
+      "name": "os_intro",
+      "value": "ធាតុដែលប្រើតិចនៅទីនេះ មុខងារប្រើញឹកញាប់នៅលើអេក្រង់ \"ខ្ញុំ\"។"
+    },
+    {
+      "name": "os_group_care",
+      "value": "ការថែទាំ និងគ្រួសារ"
+    },
+    {
+      "name": "os_group_health",
+      "value": "សុខភាព និងកំណត់ត្រា"
+    },
+    {
+      "name": "os_group_voice",
+      "value": "សំឡេង និងជំនួយ"
+    },
+    {
+      "name": "os_group_settings",
+      "value": "ការកំណត់ និងការអនុញ្ញាត"
+    },
+    {
+      "name": "os_share_card",
+      "value": "ចែករំលែកកាតសុខភាព"
+    },
+    {
+      "name": "os_share_card_sub",
+      "value": "បង្កើតកាតសុខភាពប្រចាំថ្ងៃ/សប្តាហ៍ ហើយចែករំលែកជាមួយគ្រួសារ។"
+    },
+    {
+      "name": "os_child_mode",
+      "value": "របៀបកុមារ"
+    },
+    {
+      "name": "os_child_on",
+      "value": "បើកហើយ · ទំព័រដើមប្រើការហៅសម្រាប់កុមារ"
+    },
+    {
+      "name": "os_child_off",
+      "value": "សម្រាប់កុមារក្នុងផ្ទះ (សាមញ្ញ)"
+    },
+    {
+      "name": "os_safety_sub",
+      "value": "អ្នកថែទាំ AI ធ្វើអ្វី និងមិនធ្វើអ្វី"
+    },
+    {
+      "name": "os_consent_sub",
+      "value": "មើល ទទួលយក ឬដកការយល់ព្រម"
+    },
+    {
+      "name": "os_monitor",
+      "value": "ការត្រួតពិនិត្យផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "os_monitor_sub",
+      "value": "រក្សាដំណើរការ / ត្រួតពិនិត្យ / ធ្វើសមកាល"
+    },
+    {
+      "name": "kb_intro",
+      "value": "បណ្ណាល័យឯកជនបែងចែកតាមគណនី គណនីផ្សេងមិនឃើញឡើយ។"
+    },
+    {
+      "name": "kb_ask_title",
+      "value": "សួរបណ្ណាល័យរបស់ខ្ញុំ"
+    },
+    {
+      "name": "kb_ask_sub",
+      "value": "ស្វែងរកតែក្នុងបណ្ណាល័យរបស់ខ្ញុំ ចម្លើយមានការយោង [P#]។"
+    },
+    {
+      "name": "kb_ask_hint",
+      "value": "ឧ.: ឱសថរបស់ខ្ញុំមានចំណុចហាមឃាត់អ្វី?"
+    },
+    {
+      "name": "kb_ask_action",
+      "value": "សួរ"
+    },
+    {
+      "name": "kb_asking",
+      "value": "កំពុងស្វែងរក…"
+    },
+    {
+      "name": "kb_docs_empty",
+      "value": "មិនទាន់មានឯកសារឯកជន។ បន្ទាប់ពីផ្ទុកឡើង PDF/រូបភាព ចម្លើយនឹងយោងតែខ្លឹមសាររបស់អ្នក។"
+    },
+    {
+      "name": "kb_note_title",
+      "value": "បន្ថែមកំណត់ត្រា"
+    },
+    {
+      "name": "kb_note_title_hint",
+      "value": "ចំណងជើង"
+    },
+    {
+      "name": "kb_note_content_hint",
+      "value": "ខ្លឹមសារ"
+    },
+    {
+      "name": "kb_note_save",
+      "value": "រក្សាទុកទៅបណ្ណាល័យរបស់ខ្ញុំ"
+    },
+    {
+      "name": "kb_enc_note",
+      "value": "ឃ្លាំងអ៊ិនគ្រីបពីចុងដល់ចុង (L2) និងការគ្រប់គ្រងសោមានតែលើ Android។ HarmonyOS គាំទ្រតែសំណួរចម្លើយ និងកំណត់ត្រា។"
+    },
+    {
+      "name": "cm_empty",
+      "value": "មិនទាន់មានកំណត់ត្រាសន្ទនា។ សន្ទនាជាមួយអ្នកថែទាំ AI ក្នុង \"សួរ\" ហើយវានឹងបង្ហាញនៅទីនេះ។"
+    },
+    {
+      "name": "rb_device_title",
+      "value": "ឧបករណ៍សំឡេង Lingdong"
+    },
+    {
+      "name": "rb_hint",
+      "value": "បញ្ចូលលេខសម្គាល់ឧបករណ៍នៅលើអេក្រង់ (ឬកូដភ្ជាប់ 6 ខ្ទង់) បន្ទាប់មកបញ្ជាក់លើឧបករណ៍។"
+    },
+    {
+      "name": "rb_hint_ph",
+      "value": "លេខឧបករណ៍ / កូដភ្ជាប់"
+    },
+    {
+      "name": "rb_pair",
+      "value": "បង្កើតការបញ្ជាក់ភ្ជាប់"
+    },
+    {
+      "name": "rb_pairing",
+      "value": "កំពុងបង្កើត…"
+    },
+    {
+      "name": "rb_mine",
+      "value": "រូបយន្ត Lingdong របស់ខ្ញុំ"
+    },
+    {
+      "name": "rb_empty",
+      "value": "មិនទាន់ភ្ជាប់រូបយន្ត Lingdong ទេ។"
+    },
+    {
+      "name": "ws_empty",
+      "value": "សប្តាហ៍នេះមិនទាន់មានអ្វីសង្ខេបទេ។ កត់ត្រាពីរបីថ្ងៃសិន។"
+    },
+    {
+      "name": "ws_tip",
+      "value": "អនុសាសន៍មួយសម្រាប់សប្តាហ៍ក្រោយ"
+    },
+    {
+      "name": "fc_msg_ph",
+      "value": "ទុកសារជូនគ្រួសារ…"
+    },
+    {
+      "name": "fc_fest_title",
+      "value": "នឹងមកដល់ (ក្នុង 45 ថ្ងៃ)"
+    },
+    {
+      "name": "fc_fest_empty",
+      "value": "គ្មានថ្ងៃឈប់សម្រាក ឬថ្ងៃកំណើតពិសេសក្នុង 45 ថ្ងៃ។"
+    },
+    {
+      "name": "cs_title",
+      "value": "កាតពាក្យសម្រាប់អ្នកថែទាំ"
+    },
+    {
+      "name": "cs_sub",
+      "value": "មិនព្រមលេបថ្នាំ / សួរម្តងហើយម្តងទៀត / រំភើបចិត្ត / មិនព្រមទៅពេទ្យ — និយាយតាមនេះ"
+    },
+    {
+      "name": "cs_empty",
+      "value": "មិនអាចផ្ទុកបានទេ។ ចុចផ្ទុកឡើងវិញនៅខាងស្តាំលើ។"
+    },
+    {
+      "name": "bo_title",
+      "value": "ស្ថានភាពអ្នកថែទាំ"
+    },
+    {
+      "name": "bo_sub",
+      "value": "សំណួរ 6 ដើម្បីមើលថាអ្នកនឿយហត់ប៉ុណ្ណា"
+    },
+    {
+      "name": "bo_opt0",
+      "value": "មិនដែល"
+    },
+    {
+      "name": "bo_opt1",
+      "value": "កម្រ"
+    },
+    {
+      "name": "bo_opt2",
+      "value": "ពេលខ្លះ"
+    },
+    {
+      "name": "bo_opt3",
+      "value": "ញឹកញាប់"
+    },
+    {
+      "name": "bo_opt4",
+      "value": "ជានិច្ច"
+    },
+    {
+      "name": "pv_title",
+      "value": "ភាពឯកជន និងការអនុញ្ញាត"
+    },
+    {
+      "name": "pv_sub",
+      "value": "មើលថាទិន្នន័យណាត្រូវបានប្រមូល ហើយដកវិញបានពេលណាក៏បាន"
+    },
+    {
+      "name": "pv_reading",
+      "value": "កំពុងអានស្ថានភាព…"
+    },
+    {
+      "name": "pv_loc_on",
+      "value": "បើកហើយ៖ រាយការណ៍ទីតាំងតាមការកំណត់"
+    },
+    {
+      "name": "pv_loc_off",
+      "value": "បិទហើយ៖ មិនរាយការណ៍ មិនជូនដំណឹង"
+    },
+    {
+      "name": "pv_loc_off_action",
+      "value": "បិទទីតាំង"
+    },
+    {
+      "name": "pv_health_title",
+      "value": "ការប្រឹក្សាសំឡេង និងសុខភាព"
+    },
+    {
+      "name": "pv_health_sub",
+      "value": "បានកត់ត្រាការយល់ព្រម អាចដកវិញបានពេលណាក៏បាន"
+    },
+    {
+      "name": "pv_revoke",
+      "value": "ដកការអនុញ្ញាត"
+    },
+    {
+      "name": "pv_mic_note",
+      "value": "សិទ្ធិមីក្រូហ្វូនគ្រប់គ្រងដោយប្រព័ន្ធ។ បិទហើយពាក្យដាស់ក៏ឈប់ដែរ។ កែក្នុងការកំណត់ប្រព័ន្ធ។"
+    },
+    {
+      "name": "mc_title",
+      "value": "ការប្រឹក្សាឱសថ"
+    },
+    {
+      "name": "mc_intro",
+      "value": "ថតប្រអប់ថ្នាំ ឬវាយឈ្មោះថ្នាំ ហើយសួរថាតើសមនឹងអ្នកឬអត់។ មិនចេញវេជ្ជបញ្ជា មិនកែបញ្ជា។ សួរគ្រូពេទ្យ ឬឱសថការី។"
+    },
+    {
+      "name": "mc_hint",
+      "value": "ឧ.: ថ្នាំនេះសមនឹងខ្ញុំទេ? ខ្ញុំកំពុងលេបថ្នាំសម្ពាធឈាម។"
+    },
+    {
+      "name": "mc_action",
+      "value": "ចាប់ផ្តើមប្រឹក្សា"
+    },
+    {
+      "name": "mc_busy",
+      "value": "កំពុងប្រឹក្សា…"
+    },
+    {
+      "name": "rp_title",
+      "value": "សន្លឹកបញ្ជូនពេទ្យ"
+    },
+    {
+      "name": "rp_intro",
+      "value": "បង្ហាញជំងឺរាងរាំង ឱសថ សូចនាករសំខាន់ និងការពិនិត្យថ្មីៗក្នុងទំព័រមួយសម្រាប់គ្រូពេទ្យ។"
+    },
+    {
+      "name": "rp_empty",
+      "value": "មិនទាន់មានខ្លឹមសារ។ បំពេញប្រវត្តិ ឱសថ និងការពិនិត្យសិន។"
+    },
+    {
+      "name": "gf_title",
+      "value": "របងពហុតំបន់"
+    },
+    {
+      "name": "gf_intro",
+      "value": "ក្រៅពីផ្ទះ អាចបន្ថែមរបងនៅកន្លែងធ្វើការ ផ្ទះកូន ។ល។ ចូល ឬចេញនឹងជូនដំណឹងគ្រួសារ។"
+    },
+    {
+      "name": "gf_add_title",
+      "value": "បន្ថែមរបង"
+    },
+    {
+      "name": "gf_name_ph",
+      "value": "ឈ្មោះរបង ឧ. ផ្ទះកូនប្រុស"
+    },
+    {
+      "name": "gf_radius_ph",
+      "value": "កាំ (ម៉ែត្រ លំនាំដើម 300)"
+    },
+    {
+      "name": "gf_add_action",
+      "value": "បន្ថែមរបងនៅទីតាំងបច្ចុប្បន្ន"
+    },
+    {
+      "name": "gf_list_title",
+      "value": "របងដែលមានស្រាប់"
+    },
+    {
+      "name": "gf_empty",
+      "value": "មិនទាន់មានរបងបន្ថែម មានតែទីតាំងផ្ទះ។"
+    },
+    {
+      "name": "fk_title",
+      "value": "ការពិនិត្យដំបូងថ្ងៃនេះ"
+    },
+    {
+      "name": "fk_result_title",
+      "value": "លទ្ធផលពិនិត្យដំបូងថ្ងៃនេះ"
+    },
+    {
+      "name": "fk_result_sub",
+      "value": "បង្កើតបន្ទាប់ពីថតរូបមុខ និងអណ្តាត ដើម្បីមើលស្ថានភាពថ្ងៃនេះជាបឋម មិនមែនជាការធ្វើរោគវិនិច្ឆ័យ។"
+    },
+    {
+      "name": "fk_history_empty",
+      "value": "មិនទាន់មានប្រវត្តិពិនិត្យដំបូង។"
+    },
+    {
+      "name": "fk_face_done",
+      "value": "បានថតរូបមុខហើយ"
+    },
+    {
+      "name": "fk_tongue_done",
+      "value": "បានថតរូបអណ្តាតហើយ"
+    },
+    {
+      "name": "ss_sub",
+      "value": "ជូនដំណឹងគ្រួសារជាមួយទីតាំង ឬហៅ 120 ដោយចុចតែម្តង"
+    },
+    {
+      "name": "ss_intro",
+      "value": "ជូនដំណឹងគ្រួសារ និងចែករំលែកទីតាំង។ មិនហៅ 120 ដោយស្វ័យប្រវត្តិ។ បើឈឺទ្រូង ដកដង្ហើមខ្លី ឬវង្វេង សូមហៅ 120 ភ្លាម។"
+    },
+    {
+      "name": "ss_notify",
+      "value": "ជូនដំណឹងគ្រួសារ (ជាមួយទីតាំង)"
+    },
+    {
+      "name": "ss_notifying",
+      "value": "កំពុងជូនដំណឹង…"
+    },
+    {
+      "name": "ss_call_120",
+      "value": "ហៅ 120 ដោយចុចតែម្តង"
+    },
+    {
+      "name": "ss_call_family",
+      "value": "ហៅគ្រួសារ"
+    },
+    {
+      "name": "ss_note",
+      "value": "SOS បញ្ជូនការជូនដំណឹងក្នុងគ្រួសារ។ បើបណ្តាញខូច សូមហៅផ្ទាល់ កុំរង់ចាំ។"
+    },
+    {
+      "name": "ss_manual_120",
+      "value": "សូមហៅ 120 ដោយដៃ"
+    },
+    {
+      "name": "ci_sub",
+      "value": "ក្រោកហើយ / ចេញហើយ / ត្រឡប់មកវិញហើយ — ចុចតែម្តងជូនដំណឹងគ្រួសារ"
+    },
+    {
+      "name": "dl_sub",
+      "value": "ចិនកណ្តាល / កាតាំង / ស៊ីឈួន"
+    },
+    {
+      "name": "dl_note",
+      "value": "គ្រាមភាសាប៉ះពាល់តែការអាន និងការស្គាល់សំឡេង មិនប៉ះពាល់ការសួរជាអក្សរ។"
+    },
+    {
+      "name": "ct_title",
+      "value": "ការធ្វើតេស្តរាងកាយ"
+    },
+    {
+      "name": "ct_intro_title",
+      "value": "ការធ្វើតេស្តរាងកាយរហ័ស 27 សំណួរ"
+    },
+    {
+      "name": "ct_intro_body",
+      "value": "ឆ្លើយតាមអារម្មណ៍ពិត 3 ខែចុងក្រោយ។ គ្មានត្រូវខុស។ លទ្ធផលនឹងរួមបញ្ចូលទិន្នន័យឧបករណ៍ និងប្រវត្តិសុខភាព។"
+    },
+    {
+      "name": "ct_disclaimer",
+      "value": "សម្រាប់ជាឯកសារយោងតែប៉ុណ្ណោះ មិនមែនជាមាត្រដ្ឋានជាតិ និងមិនមែនជាការធ្វើរោគវិនិច្ឆ័យ។"
+    },
+    {
+      "name": "ct_opt0",
+      "value": "គ្មាន"
+    },
+    {
+      "name": "ct_opt1",
+      "value": "កម្រ"
+    },
+    {
+      "name": "ct_opt2",
+      "value": "ពេលខ្លះ"
+    },
+    {
+      "name": "ct_opt3",
+      "value": "ញឹកញាប់"
+    },
+    {
+      "name": "ct_opt4",
+      "value": "ជានិច្ច"
+    },
+    {
+      "name": "ct_submit",
+      "value": "ដាក់ស្នើការធ្វើតេស្ត"
+    },
+    {
+      "name": "ct_submitting",
+      "value": "កំពុងដាក់ស្នើ…"
+    },
+    {
+      "name": "ct_note",
+      "value": "លទ្ធផលប្រើក្នុង \"ការវិភាគសុខភាព\" ជាមួយទិន្នន័យឧបករណ៍ និងប្រវត្តិ។ បើមិនស្រួលខ្លាំង ឬមានសំណួរឱសថ សូមពិគ្រោះគ្រូពេទ្យ។"
+    },
+    {
+      "name": "pc_meal_done",
+      "value": "បានកត់ត្រាអាហារ 3 ពេលថ្ងៃនេះហើយ ការរំលឹកនឹងតាមប្រវត្តិ។"
+    },
+    {
+      "name": "pc_meal_todo",
+      "value": "បន្ទាប់ពីកត់ត្រាអាហារ ការរំលឹកនឹងតាមប្រវត្តិរបស់អ្នក។"
+    },
+    {
+      "name": "hr_subtitle",
+      "value": "សំឡេង + ការជូនដំណឹងតាមពេលវេលា"
+    },
+    {
+      "name": "hr_hint",
+      "value": "កំណត់ម្តង ឬធ្វើម្តងទៀតរៀងរាល់ថ្ងៃ / ថ្ងៃធ្វើការ / ចុងសប្តាហ៍។"
+    },
+    {
+      "name": "hr_empty",
+      "value": "មិនទាន់មានការរំលឹក។ កំណត់ម្តង ឬធ្វើម្តងទៀតរៀងរាល់ថ្ងៃ / ថ្ងៃធ្វើការ / ចុងសប្តាហ៍។"
+    },
+    {
+      "name": "hr_voice",
+      "value": "និយាយដោយសំឡេង"
+    },
+    {
+      "name": "hr_manual",
+      "value": "បន្ថែមដោយដៃ"
+    },
+    {
+      "name": "rd_loading",
+      "value": "កំពុងអាន…"
+    },
+    {
+      "name": "ws_sub",
+      "value": "សេចក្តីសង្ខេបមួយបន្ទាត់ + សប្តាហ៍នេះយ៉ាងណា"
+    },
+    {
+      "name": "kb_sub",
+      "value": "ផ្ទុកឡើងឯកសាររបស់អ្នក · RAG-Wiki ឯកជន · មានតែអ្នកឃើញ"
+    },
+    {
+      "name": "cm_title",
+      "value": "កំណត់ត្រាសន្ទនា"
+    },
+    {
+      "name": "cm_sub",
+      "value": "សំណួរ-ចម្លើយទាំងអស់ជាមួយអ្នកថែទាំ AI នៅទីនេះ"
+    },
+    {
+      "name": "ci_note",
+      "value": "សារប្រາບប្រាស់នឹងផ្ញើទៅសមាជិកគ្រួសារផ្សេង និងបង្ហាញក្នុងកំណត់ត្រាគ្រួសារ។"
+    },
+    {
+      "name": "rp_sub",
+      "value": "ជំងឺរាងរាំង / ឱសថ / សូចនាករ / ការពិនិត្យ បង្ហាញក្នុងទំព័រមួយសម្រាប់គ្រូពេទ្យ"
+    },
+    {
+      "name": "kb_title",
+      "value": "មូលដ្ឋានចំណេះដឹងរបស់ខ្ញុំ"
+    },
+    {
+      "name": "rb_sub",
+      "value": "ស្កេនដើម្បីភ្ជាប់ ឧបករណ៍សំឡេងគ្រួសារ"
+    },
+    {
+      "name": "rb_title",
+      "value": "រូបយន្ត Lingdong"
+    },
+    {
+      "name": "fk_sub",
+      "value": "ថតរូបមុខ និងអណ្តាត ដើម្បីមើលស្ថានភាពថ្ងៃនេះ"
+    },
+    {
+      "name": "fc_sub",
+      "value": "ទុកសារជូនគ្រួសារ ដឹងថ្ងៃកំណើត និងថ្ងៃឈប់សម្រាកជាមុន"
+    },
+    {
+      "name": "ct_lead",
+      "value": "ឆ្លើយតាមអារម្មណ៍ពិត 3 ខែចុងក្រោយ គ្មានត្រូវខុស។ លទ្ធផលរួមបញ្ចូលទិន្នន័យឧបករណ៍ និងប្រវត្តិសុខភាព។"
+    },
+    {
+      "name": "ci_hint",
+      "value": "ចុចតែម្តង គ្រួសារនឹងទទួលសារ មិនចាំបាច់ហៅទូរស័ព្ទ។"
+    },
+    {
+      "name": "fc_title",
+      "value": "សារគ្រួសារ និងថ្ងៃសំខាន់"
+    },
+    {
+      "name": "me_sub_archive",
+      "value": "ទិដ្ឋភាពរួម / និន្នាការ / កំណត់ត្រា"
+    },
+    {
+      "name": "me_sub_records",
+      "value": "របាយការណ៍ / ឯកសារ / ពេលវេលា"
+    },
+    {
+      "name": "me_sub_disease",
+      "value": "សូចនាករ / តាមដាន / សញ្ញាគ្រោះថ្នាក់"
+    },
+    {
+      "name": "me_sub_followup",
+      "value": "អនុសាសន៍ និងពេលពិនិត្យឡើងវិញ"
+    },
+    {
+      "name": "me_sub_wake",
+      "value": "ពាក្យដាស់ និងពាក្យបញ្ចប់ផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "me_sub_voice_robot",
+      "value": "សំឡេង / ស្តាប់សាក / កញ្ចប់អុហ្វឡាញ"
+    },
+    {
+      "name": "me_sub_devices",
+      "value": "ភ្ជាប់ / សមត្ថភាព / ធ្វើសមកាល"
+    },
+    {
+      "name": "me_sub_ring",
+      "value": "ភ្ជាប់ / ថ្ម / ធ្វើសមកាល"
+    },
+    {
+      "name": "me_sub_location",
+      "value": "ការកំណត់ / កំណត់ត្រា / ការជូនដំណឹង"
+    },
+    {
+      "name": "me_sub_safety",
+      "value": "ដែនកំណត់សមត្ថភាព"
+    },
+    {
+      "name": "me_sub_consent",
+      "value": "ការអនុញ្ញាតប្រឹក្សាសុខភាព"
+    },
+    {
+      "name": "me_sub_services",
+      "value": "ឧបករណ៍ និងច្រកចូល"
+    },
+    {
+      "name": "me_sub_other",
+      "value": "ការថែទាំ / ឯកជនភាព / សប្តាហ៍ / គ្រាមភាសា / កុមារ / ចំណេះដឹង"
+    },
+    {
+      "name": "me_val_on",
+      "value": "បើក"
+    },
+    {
+      "name": "me_val_off",
+      "value": "បិទ"
+    },
+    {
+      "name": "me_phone_prefix",
+      "value": "ទូរស័ព្ទ {0}"
+    },
+    {
+      "name": "me_count_devices",
+      "value": "{0} គ្រឿង"
+    },
+    {
+      "name": "mycare_eyebrow",
+      "value": "MY CARE"
+    },
+    {
+      "name": "mycare_title",
+      "value": "ការថែទាំរបស់ខ្ញុំ"
+    },
+    {
+      "name": "mycare_todo",
+      "value": "កិច្ចការ"
+    },
+    {
+      "name": "mycare_todo_empty",
+      "value": "មិនទាន់មានការតាមដាន នឹងបង្ហាញនៅរសៀលមុនថ្ងៃ។"
+    },
+    {
+      "name": "mycare_guidelines",
+      "value": "គោលការណ៍ថែទាំប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "mycare_meals",
+      "value": "អាហារ"
+    },
+    {
+      "name": "mycare_meals_empty",
+      "value": "មិនទាន់មានអនុសាសន៍អាហារ។ កត់ត្រាអ្វីដែលអ្នកបានញ៉ាំ ខ្ញុំនឹងកែសម្រួល។"
+    },
+    {
+      "name": "mycare_exercise",
+      "value": "ការហាត់ប្រាណ"
+    },
+    {
+      "name": "mycare_other",
+      "value": "អនុសាសន៍ផ្សេង"
+    },
+    {
+      "name": "mycare_ai_action",
+      "value": "សកម្មភាព AI ថ្ងៃនេះ"
+    },
+    {
+      "name": "mycare_ai_empty",
+      "value": "មិនទាន់មានអនុសាសន៍ AI ថ្ងៃនេះ។ ព្យាយាមម្តងទៀតខាងក្រោម ឬត្រឡប់មកវិញពេលក្រោយ។"
+    },
+    {
+      "name": "mycare_retry",
+      "value": "ទាញយកអនុសាសន៍ AI ម្តងទៀត"
+    },
+    {
+      "name": "mycare_plan",
+      "value": "មើលផែនការថ្ងៃនេះ"
+    },
+    {
+      "name": "mycare_meals_link",
+      "value": "កត់ត្រា / កែអាហារ"
+    },
+    {
+      "name": "os_child_prefix",
+      "value": "កូនតូច, "
+    },
+    {
+      "name": "elder_week_records",
+      "value": "កំណត់ត្រាចេញក្រៅ (7 ថ្ងៃ)"
+    },
+    {
+      "name": "elder_week_empty",
+      "value": "គ្មានកំណត់ត្រាចេញក្រៅក្នុងសប្តាហ៍មុន។"
+    },
+    {
+      "name": "elder_geo_entry",
+      "value": "របងពហុតំបន់ (ផ្ទះ / ការិយាល័យ / ផ្ទះកូន)"
+    },
+    {
+      "name": "constitution_test_entry",
+      "value": "ធ្វើតេស្ត 27 សំណួរ"
+    },
+    {
+      "name": "me_group_tools",
+      "value": "ឧបករណ៍ទូទៅ"
+    },
+    {
+      "name": "me_elder_off",
+      "value": "របៀបមនុស្សពេញវ័យ"
+    },
+    {
+      "name": "me_language",
+      "value": "ភាសា"
+    },
+    {
+      "name": "ui_age_unfilled",
+      "value": " · មិនទាន់បំពេញអាយុ"
+    },
+    {
+      "name": "ui_soap_a",
+      "value": "A · ការវាយតម្លៃ"
+    },
+    {
+      "name": "ui_ai_ref",
+      "value": "ឯកសារយោង AI"
+    },
+    {
+      "name": "ui_soap_o",
+      "value": "O · វត្ថុវិស័យ"
+    },
+    {
+      "name": "ui_soap_p",
+      "value": "P · ផែនការ"
+    },
+    {
+      "name": "ui_soap_s",
+      "value": "S · អត្តនោម័ត"
+    },
+    {
+      "name": "ui_token_center",
+      "value": "មជ្ឈមណ្ឌល TOKEN"
+    },
+    {
+      "name": "ui_over_half",
+      "value": "លើសពីពាក់កណ្តាល"
+    },
+    {
+      "name": "ui_normal_risk",
+      "value": "ទូទៅ"
+    },
+    {
+      "name": "ui_prev_step",
+      "value": "ថយក្រោយ"
+    },
+    {
+      "name": "ui_uploading",
+      "value": "កំពុងផ្ទុកឡើង…"
+    },
+    {
+      "name": "ui_next_step",
+      "value": "បន្ទាប់"
+    },
+    {
+      "name": "ui_week_tip_prefix",
+      "value": "អនុសាសន៍មួយសប្តាហ៍ក្រោយ៖"
+    },
+    {
+      "name": "ui_downloading",
+      "value": "កំពុងទាញយក…"
+    },
+    {
+      "name": "ui_download_offline",
+      "value": "ទាញយកកញ្ចប់អុហ្វឡាញ"
+    },
+    {
+      "name": "ui_personal_info",
+      "value": "ព័ត៌មានផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "ui_personal_advice",
+      "value": "អនុសាសន៍ផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "ui_tcm_constitution",
+      "value": "រាងកាយតាមវេជ្ជសាស្ត្រចិន"
+    },
+    {
+      "name": "ui_organs",
+      "value": "សរីរាង្គខាងក្នុង"
+    },
+    {
+      "name": "ui_relative",
+      "value": "សាច់ញាតិ"
+    },
+    {
+      "name": "ui_today_plan",
+      "value": "ផែនការថែទាំថ្ងៃនេះ"
+    },
+    {
+      "name": "ui_member_plans",
+      "value": "កញ្ចប់សមាជិក"
+    },
+    {
+      "name": "ui_checkup_report",
+      "value": "របាយការណ៍ពិនិត្យសុខភាព"
+    },
+    {
+      "name": "ui_checkup_report_only",
+      "value": "របាយការណ៍ពិនិត្យសុខភាព"
+    },
+    {
+      "name": "ui_constitution_analysis",
+      "value": "វិភាគរាងកាយ"
+    },
+    {
+      "name": "ui_wake_default",
+      "value": "សួស្តីសៀវអាន"
+    },
+    {
+      "name": "ui_supplier",
+      "value": "អ្នកផ្តល់សេវា"
+    },
+    {
+      "name": "ui_save_checkup",
+      "value": "រក្សាទុកការពិនិត្យ"
+    },
+    {
+      "name": "ui_save_wake",
+      "value": "រក្សាទុកពាក្យដាស់"
+    },
+    {
+      "name": "ui_save_profile",
+      "value": "រក្សាទុកប្រវត្តិ"
+    },
+    {
+      "name": "ui_save_model",
+      "value": "រក្សាទុកម៉ូដែល"
+    },
+    {
+      "name": "ui_save_settings",
+      "value": "រក្សាទុកការកំណត់"
+    },
+    {
+      "name": "ui_stop_scan",
+      "value": "ឈប់ស្កេន"
+    },
+    {
+      "name": "ui_health_history",
+      "value": "ប្រវត្តិសុខភាព"
+    },
+    {
+      "name": "ui_six_dim_radar",
+      "value": "រ៉ាដាសុខភាព 6 វិមាត្រ"
+    },
+    {
+      "name": "ui_key_findings",
+      "value": "ការរកឃើញសំខាន់"
+    },
+    {
+      "name": "ui_input_again",
+      "value": "បញ្ចូលម្តងទៀត"
+    },
+    {
+      "name": "ui_write_device",
+      "value": "សរសេរទៅឧបករណ៍ និងរក្សាទុក"
+    },
+    {
+      "name": "ui_meditation",
+      "value": "សមាធិ"
+    },
+    {
+      "name": "ui_almost_daily",
+      "value": "ស្ទើរតែរាល់ថ្ងៃ"
+    },
+    {
+      "name": "ui_a_few_days",
+      "value": "ពីរបីថ្ងៃ"
+    },
+    {
+      "name": "ui_creating",
+      "value": "កំពុងបង្កើត…"
+    },
+    {
+      "name": "ui_create_supplier",
+      "value": "បង្កើតអ្នកផ្តល់សេវា"
+    },
+    {
+      "name": "ui_create_family",
+      "value": "បង្កើតគ្រួសារ"
+    },
+    {
+      "name": "ui_delete_my_data",
+      "value": "លុបទិន្នន័យរបស់ខ្ញុំ"
+    },
+    {
+      "name": "ui_urgency",
+      "value": "បន្ទាន់"
+    },
+    {
+      "name": "ui_loading_dots",
+      "value": "កំពុងផ្ទុក…"
+    },
+    {
+      "name": "ui_goto_family",
+      "value": "ទៅការគ្រប់គ្រងគ្រួសារ"
+    },
+    {
+      "name": "ui_goto_checkups",
+      "value": "ទៅការពិនិត្យ"
+    },
+    {
+      "name": "ui_send_reply",
+      "value": "ផ្ញើចម្លើយ"
+    },
+    {
+      "name": "ui_consent_privacy",
+      "value": "ការយល់ព្រម និងឯកជនភាព"
+    },
+    {
+      "name": "ui_agree_continue",
+      "value": "យល់ព្រម និងបន្ត"
+    },
+    {
+      "name": "ui_bg_wake",
+      "value": "ពាក្យដាស់ផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "ui_breath",
+      "value": "ដង្ហើម"
+    },
+    {
+      "name": "ui_breath_exercise",
+      "value": "លំហាត់ដង្ហើម"
+    },
+    {
+      "name": "ui_consult",
+      "value": "ការប្រឹក្សា"
+    },
+    {
+      "name": "ui_reply_user",
+      "value": "ឆ្លើយតបអ្នកប្រើ"
+    },
+    {
+      "name": "ui_final_advice_ph",
+      "value": "បញ្ចូលការណែនាំថែទាំចុងក្រោយ"
+    },
+    {
+      "name": "ui_processing",
+      "value": "កំពុងដំណើរការ…"
+    },
+    {
+      "name": "ui_outdoor_prefix",
+      "value": "ទីតាំងខាងក្រៅ៖"
+    },
+    {
+      "name": "ui_failed",
+      "value": "បរាជ័យ"
+    },
+    {
+      "name": "ui_child",
+      "value": "កូន"
+    },
+    {
+      "name": "ui_never",
+      "value": "មិនធ្លាប់"
+    },
+    {
+      "name": "ui_complete_pairing",
+      "value": "បញ្ចប់ការភ្ជាប់"
+    },
+    {
+      "name": "ui_realtime_chat",
+      "value": "សន្ទនាផ្ទាល់"
+    },
+    {
+      "name": "ui_family_manage",
+      "value": "ការគ្រប់គ្រងគ្រួសារ"
+    },
+    {
+      "name": "ui_export_data",
+      "value": "នាំចេញទិន្នន័យដកអត្តសញ្ញាណ"
+    },
+    {
+      "name": "ui_xiaozhi_device",
+      "value": "ឧបករណ៍សំឡេងសៀវជឺ"
+    },
+    {
+      "name": "ui_workbench_consult",
+      "value": "ផ្ទាំងការងារ និងការប្រឹក្សា"
+    },
+    {
+      "name": "ui_tickets_open",
+      "value": "សំបុត្ររង់ចាំ"
+    },
+    {
+      "name": "ui_tickets_overdue",
+      "value": "សំបុត្រហួសកំណត់"
+    },
+    {
+      "name": "ui_archived",
+      "value": "បានរក្សាទុក"
+    },
+    {
+      "name": "ui_parsed",
+      "value": "បានវិភាគ"
+    },
+    {
+      "name": "ui_verified",
+      "value": "បានផ្ទៀងផ្ទាត់"
+    },
+    {
+      "name": "ui_configured",
+      "value": "បានកំណត់"
+    },
+    {
+      "name": "ui_min_age",
+      "value": "កម្រិតអាយុ (ឆ្នាំ)"
+    },
+    {
+      "name": "ui_care_consult",
+      "value": "ការប្រឹក្សាថែទាំ"
+    },
+    {
+      "name": "ui_coach_login_entry",
+      "value": "ចូលអ្នកថែទាំ"
+    },
+    {
+      "name": "ui_care_nursing",
+      "value": "ការថែទាំបង្គ្រប់"
+    },
+    {
+      "name": "ui_abnormal_items",
+      "value": "ធាតុមិនប្រក្រតី"
+    },
+    {
+      "name": "ui_pending_consult",
+      "value": "ការប្រឹក្សារង់ចាំ"
+    },
+    {
+      "name": "ui_pending_confirm",
+      "value": "រង់ចាំបញ្ជាក់"
+    },
+    {
+      "name": "ui_pending_parse",
+      "value": "រង់ចាំវិភាគ"
+    },
+    {
+      "name": "ui_organ_heart",
+      "value": "ចិត្ត"
+    },
+    {
+      "name": "ui_psych_crisis",
+      "value": "វិបត្តិផ្លូវចិត្ត"
+    },
+    {
+      "name": "ui_think_off",
+      "value": "បិទការគិត"
+    },
+    {
+      "name": "ui_think_on",
+      "value": "បើកការគិត"
+    },
+    {
+      "name": "ui_emergency",
+      "value": "អាសន្ន"
+    },
+    {
+      "name": "ui_overall",
+      "value": "ការវាយតម្លៃរួម"
+    },
+    {
+      "name": "ui_reset_default",
+      "value": "ស្តារលំនាំដើម"
+    },
+    {
+      "name": "ui_want_apply",
+      "value": "ខ្ញុំចង់ដាក់ពាក្យ"
+    },
+    {
+      "name": "ui_my_requests",
+      "value": "សំណើជំនួយរបស់ខ្ញុំ"
+    },
+    {
+      "name": "ui_my_devices",
+      "value": "ឧបករណ៍របស់ខ្ញុំ"
+    },
+    {
+      "name": "ui_scan",
+      "value": "ស្កេន"
+    },
+    {
+      "name": "ui_report",
+      "value": "របាយការណ៍"
+    },
+    {
+      "name": "ui_stretch",
+      "value": "ការលាតសន្ធឹង"
+    },
+    {
+      "name": "ui_submit_escalation",
+      "value": "ដាក់ស្នើការលើកកម្រិត"
+    },
+    {
+      "name": "ui_submit_consult",
+      "value": "ដាក់ស្នើការប្រឹក្សា"
+    },
+    {
+      "name": "ui_submit_calc",
+      "value": "ដាក់ស្នើ និងគណនា"
+    },
+    {
+      "name": "ui_submit_apply",
+      "value": "ដាក់ស្នើពាក្យសុំ"
+    },
+    {
+      "name": "ui_radius_m",
+      "value": "កាំជូនដំណឹង (ម)"
+    },
+    {
+      "name": "ui_interrupt",
+      "value": "និយាយស្ទាក់"
+    },
+    {
+      "name": "ui_systolic",
+      "value": "សម្ពាធខ្ពស់"
+    },
+    {
+      "name": "ui_date_unknown",
+      "value": "មិនដឹងកាលបរិច្ឆេទ"
+    },
+    {
+      "name": "ui_time_unknown",
+      "value": "មិនដឹងពេលវេលា"
+    },
+    {
+      "name": "ui_no_ai_ref",
+      "value": "មិនទាន់មានឯកសារយោង AI"
+    },
+    {
+      "name": "ui_no_personal_advice",
+      "value": "មិនទាន់មានអនុសាសន៍ផ្ទាល់ខ្លួន។"
+    },
+    {
+      "name": "ui_no_content",
+      "value": "គ្មានខ្លឹមសារ"
+    },
+    {
+      "name": "ui_no_summary",
+      "value": "គ្មានសេចក្តីសង្ខេប"
+    },
+    {
+      "name": "ui_no_messages",
+      "value": "គ្មានសារ"
+    },
+    {
+      "name": "ui_recent_consults",
+      "value": "ការប្រឹក្សាថ្មីៗ"
+    },
+    {
+      "name": "ui_med_advice",
+      "value": "4 ខ្ទង់ក្រៅពី 0000"
+    },
+    {
+      "name": "ui_ai_exclusive",
+      "value": "ការបកស្រាយដោយ AI"
+    },
+    {
+      "name": "ui_ai_reading",
+      "value": "AI កំពុងបកស្រាយ…"
+    },
+    {
+      "name": "ui_device_unified",
+      "value": "SMART WEARABLE · ទំព័រឧបករណ៍រួម"
+    },
+    {
+      "name": "ui_token_center_arrow",
+      "value": "មជ្ឈមណ្ឌល TOKEN ›"
+    },
+    {
+      "name": "ui_coating_color_prefix",
+      "value": " · ពណ៌ស្រោបអណ្តាត "
+    },
+    {
+      "name": "ui_points_redeem",
+      "value": "· 1 ពិន្ទុ = 1 យន់ (បើកក្រោយ)"
+    },
+    {
+      "name": "ui_points_once",
+      "value": "· អ្នកប្រើថ្មីនីមួយៗគិតតែម្តង ហាមណែនាំខ្លួនឯង និងចុះឈ្មោះស្ទួន"
+    },
+    {
+      "name": "ui_points_trial",
+      "value": "· អ្នកប្រើថ្មីទទួលបានសាកល្បង 7 ថ្ងៃ មិនចាំបាច់ចូលគ្រួសារ ឬរង់ចាំពិនិត្យ"
+    },
+    {
+      "name": "ui_points_inviter",
+      "value": "· នៅពេលអ្នកប្រើថ្មីចុះឈ្មោះ អ្នកណែនាំទទួលបាន 10 ពិន្ទុ"
+    },
+    {
+      "name": "ui_upload_sample",
+      "value": "ផ្ទុកឡើងគំរូសំឡេង (≥5 វិនាទី)"
+    },
+    {
+      "name": "ui_checkup_follow_hint",
+      "value": "បន្ទាប់ពីផ្ទុករបាយការណ៍ ពេលវេលា និងធាតុតាមដានដែលគ្រូពេទ្យណែនាំ នឹងបង្ហាញនៅទីនេះ។"
+    },
+    {
+      "name": "ui_offline_pack_desc",
+      "value": "ទាញយកការស្វាគមន៍ ការរំលឹកវាស់សម្ពាធ/SpO2 ការរំលឹកអង្គុយយូរ និងការជូនដំណឹងអាសន្ន។ ពេលគ្មានបណ្តាញ នឹងលេងឃ្លាំងសិន រួចប្រើសំឡេងប្រព័ន្ធ។"
+    },
+    {
+      "name": "ui_xiaozhi_bind_desc",
+      "value": "បង្កើតកូដភ្ជាប់ 6 ខ្ទង់សម្រាប់ឧបករណ៍សំឡេងសៀវជឺ បន្ទាប់មកបញ្ចូលលើឧបករណ៍ ដើម្បីភ្ជាប់នឹងគ្រួសារនេះ។"
+    },
+    {
+      "name": "ui_cloud_tts_fallback",
+      "value": "បើសំឡេងពពកមិនអាចប្រើ នឹងប្រើ TTS ប្រព័ន្ធ។ កញ្ចប់អុហ្វឡាញគឺឃ្លាំងឃ្លាប្រើញឹកញាប់ មិនមែនម៉ូដែលសំយោគអត្ថបទពេញលេញ។"
+    },
+    {
+      "name": "ui_elder_scope",
+      "value": "សម្រាប់តែសមាជិកដែលដល់កម្រិតអាយុ។ ពេលបើក នឹងពិនិត្យតាមចន្លោះដែលកំណត់។ ពេលចេញពីផ្ទះ និងផ្លាស់ទី នឹងកត់ត្រាទីតាំង និងជូនដំណឹងគ្រួសារ។"
+    },
+    {
+      "name": "ui_care_disclaimer",
+      "value": "ខាងលើជាព័ត៌មានថែទាំ និងការជូនដំណឹងហានិភ័យ មិនមែនជាការធ្វើរោគវិនិច្ឆ័យ ឬវេជ្ជបញ្ជាទេ។ ការប្រើថ្នាំ និងការព្យាបាល តាមគ្រូពេទ្យ។"
+    },
+    {
+      "name": "ui_member_sim_note",
+      "value": "សមាជិកភាពមានសុពលភាពប្រចាំឆ្នាំ។ ពេលបើក អាចមើលស្ថានភាព ថ្ងៃផុតកំណត់ និងកៅអីគ្រួសារនៅទីនេះ។ ក្នុងដំណាក់កាលអភិវឌ្ឍន៍ ជាការសាកល្បង មិនកាត់ប្រាក់ពិត។"
+    },
+    {
+      "name": "ui_tcm_disclaimer",
+      "value": "រាងកាយ និងសរីរាង្គជាឯកសារយោងវេជ្ជសាស្ត្រចិន មិនមែនការធ្វើរោគវិនិច្ឆ័យទេ។ បើមិនស្រួល សូមទៅពេទ្យ។"
+    },
+    {
+      "name": "ui_set_home_here",
+      "value": "ប្រើទីតាំងបច្ចុប្បន្នជាផ្ទះ"
+    },
+    {
+      "name": "ui_history_example",
+      "value": "ឧ.: សម្ពាធឈាមខ្ពស់ 10 ឆ្នាំ អាឡែស៊ី penicillin"
+    },
+    {
+      "name": "ui_tongue_weight",
+      "value": "មូលដ្ឋាន៖ រូបភាពអណ្តាតមានទម្ងន់ខ្ពស់បំផុត រួមនឹងរបាយការណ៍ប្រចាំថ្ងៃ មាត្រដ្ឋាន និងឧបករណ៍/ប្រវត្តិ។ មិនមែនការធ្វើរោគវិនិច្ឆ័យទេ។"
+    },
+    {
+      "name": "ui_wake_sync_note",
+      "value": "ប្រើភ្លាមសម្រាប់ឧបករណ៍នេះ។ ឧបករណ៍ផ្សេងទៀតធ្វើសមកាលតាមគណនី។"
+    },
+    {
+      "name": "ui_health_status",
+      "value": "ស្ថានភាពសុខភាព"
+    },
+    {
+      "name": "ui_family_first_hint",
+      "value": "បង្កើត ឬចូលរួមគ្រួសារនៅការគ្រប់គ្រងគ្រួសារ បន្ទាប់មកត្រឡប់មកមើលកំណត់ត្រាគ្រួសារ។"
+    },
+    {
+      "name": "ui_elder_off_note",
+      "value": "បិទហើយ នឹងឈប់កត់ត្រា និងជូនដំណឹងគ្រួសារ។ ប្រវត្តិនៅដដែល។ ទីតាំងប្រើសម្រាប់ការថែទាំគ្រួសារប៉ុណ្ណោះ។"
+    },
+    {
+      "name": "ui_device_pwd_desc",
+      "value": "ពាក្យសម្ងាត់ពីរោងចក្រ 0000 ជាសាធារណៈ ហើយ app ផ្សេងអាចភ្ជាប់ឧបករណ៍ដែលបានភ្ជាប់រួច។ សូមកំណត់ពាក្យសម្ងាត់ 4 ខ្ទង់ដែលមានតែអ្នកដឹង។ ប្រព័ន្ធនឹងសរសេរទៅឧបករណ៍ ហើយ app ផ្សេងនឹងប្រើ 0000 មិនបានទៀត។"
+    },
+    {
+      "name": "ui_share_points",
+      "value": "ចែករំលែក app ទៅមិត្តភក្ដិ។ ពេលពួកគេចុះឈ្មោះដោយកូដរបស់អ្នក អ្នកទទួលបាន 10 ពិន្ទុ ហើយពួកគេបានសាកល្បង 7 ថ្ងៃ។"
+    },
+    {
+      "name": "ui_switch_coach",
+      "value": "ប្តូរទៅផ្ទាំងការងារអ្នកថែទាំ"
+    },
+    {
+      "name": "ui_switch_user",
+      "value": "ប្តូរទៅកន្លែងថែទាំអ្នកប្រើ"
+    },
+    {
+      "name": "ui_tongue_shortcut",
+      "value": "ថតរូបអណ្តាត / មើលប្រវត្តិ"
+    },
+    {
+      "name": "ui_privacy_desc",
+      "value": "អាចនាំចេញទិន្នន័យសុខភាពផ្ទាល់ខ្លួនដកអត្តសញ្ញាណ ឬស្នើលុបកំណត់ត្រាសុខភាព កំណត់ត្រាវាយតម្លៃខ្លួនឯង និងកំណត់ត្រាការយល់ព្រម។"
+    },
+    {
+      "name": "ui_consult_records",
+      "value": "កំណត់ត្រាប្រឹក្សា"
+    },
+    {
+      "name": "ui_consult_detail",
+      "value": "ព័ត៌មានប្រឹក្សា"
+    },
+    {
+      "name": "ui_home_addr",
+      "value": "អាសយដ្ឋានផ្ទះ / ឈ្មោះសហគមន៍"
+    },
+    {
+      "name": "ui_revoked",
+      "value": "បានដក"
+    },
+    {
+      "name": "ui_selected",
+      "value": "បានជ្រើស"
+    },
+    {
+      "name": "ui_coach_profile_auth",
+      "value": "ប្រវត្តិអ្នកថែទាំ / ការផ្ទៀងផ្ទាត់"
+    },
+    {
+      "name": "ui_pending_interpret",
+      "value": "រង់ចាំបកស្រាយ"
+    },
+    {
+      "name": "ui_connect_by_mac",
+      "value": "ភ្ជាប់តាម MAC"
+    },
+    {
+      "name": "ui_new_pwd",
+      "value": "ពាក្យសម្ងាត់ថ្មី (4 ខ្ទង់)"
+    },
+    {
+      "name": "ui_date_unfilled",
+      "value": "មិនទាន់បំពេញកាលបរិច្ឆេទ"
+    },
+    {
+      "name": "ui_no_consult_records",
+      "value": "មិនទាន់មានកំណត់ត្រាប្រឹក្សា"
+    },
+    {
+      "name": "ui_tongue_recorded",
+      "value": "បានកត់ត្រារូបអណ្តាតចុងក្រោយ"
+    },
+    {
+      "name": "ui_unnamed_event",
+      "value": "ព្រឹត្តិការណ៍គ្មានឈ្មោះ"
+    },
+    {
+      "name": "ui_unnamed_task",
+      "value": "កិច្ចការគ្មានឈ្មោះ"
+    },
+    {
+      "name": "ui_unnamed_member",
+      "value": "សមាជិកគ្មានឈ្មោះ"
+    },
+    {
+      "name": "ui_unnamed_doc",
+      "value": "ឯកសារគ្មានឈ្មោះ"
+    },
+    {
+      "name": "ui_unnamed_goal",
+      "value": "គោលដៅគ្មានឈ្មោះ"
+    },
+    {
+      "name": "ui_unnamed_record",
+      "value": "កំណត់ត្រាគ្មានឈ្មោះ"
+    },
+    {
+      "name": "ui_unnamed_device",
+      "value": "ឧបករណ៍គ្មានឈ្មោះ"
+    },
+    {
+      "name": "ui_org_unmarked",
+      "value": "មិនបានសម្គាល់ស្ថាប័ន"
+    },
+    {
+      "name": "ui_unverified",
+      "value": "មិនទាន់ផ្ទៀងផ្ទាត់"
+    },
+    {
+      "name": "ui_disconnected",
+      "value": "មិនទាន់ភ្ជាប់"
+    },
+    {
+      "name": "ui_self",
+      "value": "ខ្លួនឯង"
+    },
+    {
+      "name": "ui_period_analysis",
+      "value": "ការវិភាគ និងអនុសាសន៍រយៈពេលនេះ"
+    },
+    {
+      "name": "ui_end_phrase",
+      "value": "បញ្ចប់វគ្គនេះ"
+    },
+    {
+      "name": "ui_org_unfilled",
+      "value": "មិនទាន់បំពេញស្ថាប័ន"
+    },
+    {
+      "name": "ui_view_all_checkups",
+      "value": "មើលការពិនិត្យទាំងអស់"
+    },
+    {
+      "name": "ui_view_all_checkup_records",
+      "value": "មើលកំណត់ត្រាពិនិត្យទាំងអស់"
+    },
+    {
+      "name": "ui_view_all_docs",
+      "value": "មើលឯកសារទាំងអស់"
+    },
+    {
+      "name": "ui_view_records",
+      "value": "មើលកំណត់ត្រា"
+    },
+    {
+      "name": "ui_verify",
+      "value": "ផ្ទៀងផ្ទាត់"
+    },
+    {
+      "name": "ui_verifying",
+      "value": "កំពុងផ្ទៀងផ្ទាត់…"
+    },
+    {
+      "name": "ui_profile_update_advice",
+      "value": "អនុសាសន៍ធ្វើបច្ចុប្បន្នភាពប្រវត្តិ"
+    },
+    {
+      "name": "ui_per_min",
+      "value": "/នាទី"
+    },
+    {
+      "name": "ui_writing_device",
+      "value": "កំពុងសរសេរទៅឧបករណ៍"
+    },
+    {
+      "name": "ui_loading_matrix",
+      "value": "កំពុងផ្ទុកម៉ាទ្រីសយុទ្ធសាស្ត្រ…"
+    },
+    {
+      "name": "ui_syncing_consult",
+      "value": "កំពុងធ្វើសមកាលការប្រឹក្សា"
+    },
+    {
+      "name": "ui_syncing_workbench",
+      "value": "កំពុងធ្វើសមកាលផ្ទាំងការងារ"
+    },
+    {
+      "name": "ui_generating_ref",
+      "value": "កំពុងបង្កើតឯកសារយោង…"
+    },
+    {
+      "name": "ui_reading",
+      "value": "កំពុងអាន…"
+    },
+    {
+      "name": "ui_reading_members",
+      "value": "កំពុងអានកំណត់ត្រាសមាជិក…"
+    },
+    {
+      "name": "ui_reading_reports",
+      "value": "កំពុងអានរបាយការណ៍ថ្មីៗ…"
+    },
+    {
+      "name": "ui_reading_tongue",
+      "value": "កំពុងអានរូបអណ្តាតថ្មីៗ…"
+    },
+    {
+      "name": "ui_reading_voice",
+      "value": "កំពុងអានកំណត់ត្រាសំឡេង…"
+    },
+    {
+      "name": "ui_daily_health_records",
+      "value": "កំណត់ត្រាសុខភាពប្រចាំថ្ងៃ"
+    },
+    {
+      "name": "ui_foot_soak",
+      "value": "ត្រាំជើង"
+    },
+    {
+      "name": "ui_campaign_rules",
+      "value": "ច្បាប់កម្មវិធី"
+    },
+    {
+      "name": "ui_measure_ecg_once",
+      "value": "វាស់ ECG ម្តង"
+    },
+    {
+      "name": "ui_msg_records",
+      "value": "ប្រវត្តិសារ"
+    },
+    {
+      "name": "ui_add_model",
+      "value": "បន្ថែមម៉ូដែល"
+    },
+    {
+      "name": "ui_ling",
+      "value": "លីង"
+    },
+    {
+      "name": "ui_parents",
+      "value": "ឪពុកម្តាយ"
+    },
+    {
+      "name": "ui_soap_record",
+      "value": "បង្កើតកំណត់ត្រា SOAP"
+    },
+    {
+      "name": "ui_generating",
+      "value": "កំពុងបង្កើត…"
+    },
+    {
+      "name": "ui_gen_pair_code",
+      "value": "បង្កើតកូដភ្ជាប់"
+    },
+    {
+      "name": "ui_user_role",
+      "value": "អ្នកប្រើ"
+    },
+    {
+      "name": "ui_user_login_entry",
+      "value": "ចូលអ្នកប្រើ"
+    },
+    {
+      "name": "ui_current_state",
+      "value": "ស្ថានភាពបច្ចុប្បន្ន"
+    },
+    {
+      "name": "ui_confirm_save",
+      "value": "បញ្ជាក់ និងរក្សាទុក"
+    },
+    {
+      "name": "ui_offline_off",
+      "value": "អុហ្វឡាញជាអាទិភាព៖ បិទ"
+    },
+    {
+      "name": "ui_offline_on",
+      "value": "អុហ្វឡាញជាអាទិភាព៖ បើក"
+    },
+    {
+      "name": "ui_offline_pack",
+      "value": "កញ្ចប់សំឡេងអុហ្វឡាញ (ឃ្លាប្រើញឹកញាប់)"
+    },
+    {
+      "name": "ui_wearable_device",
+      "value": "ឧបករណ៍ពាក់"
+    },
+    {
+      "name": "ui_sys_default_model",
+      "value": "ម៉ូដែលលំនាំដើមប្រព័ន្ធ"
+    },
+    {
+      "name": "ui_urgent",
+      "value": "បន្ទាន់"
+    },
+    {
+      "name": "ui_end",
+      "value": "បញ្ចប់"
+    },
+    {
+      "name": "ui_end_consult_advice",
+      "value": "បញ្ចប់ការប្រឹក្សា និងផ្តល់អនុសាសន៍"
+    },
+    {
+      "name": "ui_end_submit_advice",
+      "value": "បញ្ចប់ និងដាក់ស្នើអនុសាសន៍"
+    },
+    {
+      "name": "ui_dimension",
+      "value": "វិមាត្រ"
+    },
+    {
+      "name": "ui_overall_score",
+      "value": "ពិន្ទុសុខភាពរួម"
+    },
+    {
+      "name": "ui_elder_location_short",
+      "value": "ទីតាំងមនុស្សចាស់"
+    },
+    {
+      "name": "ui_organ_liver",
+      "value": "ថ្លើម"
+    },
+    {
+      "name": "ui_organ_lung",
+      "value": "សួត"
+    },
+    {
+      "name": "ui_organ_kidney",
+      "value": "តម្រងនោម"
+    },
+    {
+      "name": "ui_organ_gall",
+      "value": "ថង់ទឹកប្រមាត់"
+    },
+    {
+      "name": "ui_organ_spleen",
+      "value": "ពោះវៀន"
+    },
+    {
+      "name": "ui_custom_supplier",
+      "value": "អ្នកផ្តល់សេវាផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "ui_custom_wake",
+      "value": "ពាក្យដាស់ផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "ui_custom_end",
+      "value": "ពាក្យបញ្ចប់ផ្ទាល់ខ្លួន"
+    },
+    {
+      "name": "ui_tongue_constitution",
+      "value": "អណ្តាត និងរាងកាយ"
+    },
+    {
+      "name": "ui_diastolic",
+      "value": "សម្ពាធទាប"
+    },
+    {
+      "name": "ui_action_advice",
+      "value": "អនុសាសន៍សកម្មភាព"
+    },
+    {
+      "name": "ui_unbind",
+      "value": "ដោះភ្ជាប់"
+    },
+    {
+      "name": "ui_unbind_wearable",
+      "value": "ដោះភ្ជាប់ឧបករណ៍ពាក់"
+    },
+    {
+      "name": "ui_calculating",
+      "value": "កំពុងគណនា…"
+    },
+    {
+      "name": "ui_record_notify_family",
+      "value": "កត់ត្រា និងជូនដំណឹងគ្រួសារ"
+    },
+    {
+      "name": "ui_device_short",
+      "value": "ឧបករណ៍"
+    },
+    {
+      "name": "ui_device_pwd_title",
+      "value": "កំណត់ពាក្យសម្ងាត់ឧបករណ៍ពាក់ថ្មី"
+    },
+    {
+      "name": "ui_try_current_voice",
+      "value": "ស្តាប់សាកសំឡេងបច្ចុប្បន្ន"
+    },
+    {
+      "name": "ui_try_offline_voice",
+      "value": "ស្តាប់សាកឃ្លាអុហ្វឡាញ"
+    },
+    {
+      "name": "ui_voice_records",
+      "value": "កំណត់ត្រាសំឡេង"
+    },
+    {
+      "name": "ui_note",
+      "value": "កំណត់ចំណាំ"
+    },
+    {
+      "name": "ui_set_device_pwd_first",
+      "value": "សូមកំណត់ពាក្យសម្ងាត់ឧបករណ៍ជាមុន"
+    },
+    {
+      "name": "ui_enter_name",
+      "value": "សូមបំពេញឈ្មោះ"
+    },
+    {
+      "name": "ui_confirm_info",
+      "value": "សូមបញ្ជាក់ព័ត៌មានខាងក្រោម"
+    },
+    {
+      "name": "ui_identity",
+      "value": "អត្តសញ្ញាណ"
+    },
+    {
+      "name": "ui_body_signal",
+      "value": "សញ្ញារាងកាយ (ឧបករណ៍ពាក់)"
+    },
+    {
+      "name": "ui_body_info",
+      "value": "ព័ត៌មានរាងកាយ"
+    },
+    {
+      "name": "ui_body_state",
+      "value": "ស្ថានភាពរាងកាយ"
+    },
+    {
+      "name": "ui_reply_ph",
+      "value": "បញ្ចូលចម្លើយ"
+    },
+    {
+      "name": "ui_back_servicehub",
+      "value": "ត្រឡប់ទៅសេវាទាំងអស់"
+    },
+    {
+      "name": "ui_no_checkup_reports",
+      "value": "មិនទាន់មានរបាយការណ៍ពិនិត្យ"
+    },
+    {
+      "name": "ui_no_family_members",
+      "value": "មិនទាន់មានសមាជិកគ្រួសារ"
+    },
+    {
+      "name": "ui_in_progress",
+      "value": "កំពុងដំណើរការ"
+    },
+    {
+      "name": "ui_choose_elder",
+      "value": "ជ្រើសមនុស្សចាស់"
+    },
+    {
+      "name": "ui_pass",
+      "value": "ឆ្លងកាត់"
+    },
+    {
+      "name": "ui_spouse",
+      "value": "ប្តី/ប្រពន្ធ"
+    },
+    {
+      "name": "ui_pairing",
+      "value": "កំពុងភ្ជាប់…"
+    },
+    {
+      "name": "ui_verify_key",
+      "value": "ផ្ទៀងផ្ទាត់ Key"
+    },
+    {
+      "name": "ui_verifying_key",
+      "value": "កំពុងផ្ទៀងផ្ទាត់…"
+    },
+    {
+      "name": "ui_high",
+      "value": "ខ្ពស់"
+    },
+    {
+      "name": "ui_coating_prefix",
+      "value": "} · ស្រោប "
+    },
+    {
+      "name": "ui_followup_disclaimer",
+      "value": "ផែនការតាមដានគ្រាន់តែជាការរំលឹកថែទាំ មិនជំនួសយោបល់គ្រូពេទ្យទេ។ បើមានអាសន្ន សូមទៅពេទ្យភ្លាម។"
+    },
+    {
+      "name": "ui_disease_empty_hint",
+      "value": "បន្ទាប់ពីបំពេញប្រវត្តិ ឬស្លាកជំងឺរាងរាំង កាតជំងឺដែលត្រូវគ្នានឹងបង្ហាញនៅទីនេះ។ អាចមើលសញ្ញាគ្រោះថ្នាក់ទូទៅខាងក្រោមផងដែរ។"
+    },
+    {
+      "name": "ui_home_pos_required",
+      "value": "ទីតាំងផ្ទះ (ត្រូវកំណត់មុនបើក)"
+    },
+    {
+      "name": "ui_family_data_scope",
+      "value": "ទិន្នន័យសុខភាពគ្រួសារបង្ហាញតាមវិសាលភាពអនុញ្ញាត។ ការប្តូរសមាជិកនឹងធ្វើសមកាលសមាជិកលំនាំដើមរបស់គណនី។"
+    },
+    {
+      "name": "ui_pwd_local_note",
+      "value": "ពាក្យសម្ងាត់រក្សាទុកតែលើឧបករណ៍នេះ និងគណនីរបស់អ្នក សម្រាប់ស្តារនៅពេលប្តូរទូរស័ព្ទ។"
+    },
+    {
+      "name": "ui_period_question",
+      "value": "រដូវរបស់ខ្ញុំមិនទៀងទាត់ថ្មីៗនេះ។ ខ្ញុំចង់ដឹងពីការថែទាំប្រចាំថ្ងៃ និងសញ្ញាដែលត្រូវទៅពេទ្យ។"
+    },
+    {
+      "name": "ui_ring_connected_ecg",
+      "value": "ចិញ្ចៀនបានភ្ជាប់ អាចវាស់ចង្វាក់បេះដូង"
+    },
+    {
+      "name": "ui_ring_not_connected_ecg",
+      "value": "ចិញ្ចៀនមិនទាន់ភ្ជាប់៖ ភ្ជាប់ IZ18 មុនវាស់"
+    },
+    {
+      "name": "ui_coach_workbench_sub",
+      "value": "តាមដានការប្រឹក្សាគ្រប់ករណី និងទទួលការលើកកម្រិតគ្រប់ករណី។"
+    },
+    {
+      "name": "ui_disease_matrix_intro",
+      "value": "ផ្គូផ្គងតាមម៉ាទ្រីសយុទ្ធសាស្ត្រថែទាំជំងឺរាងរាំង និងធ្ងន់ធ្ងរ V1.0៖ សូចនាករសំខាន់ ចង្វាក់តាមដាន សញ្ញាកាន់តែធ្ងន់ និងព្រំដែនទំនាក់ទំនង។"
+    },
+    {
+      "name": "ui_followup_from_reports",
+      "value": "អនុសាសន៍ និងផែនការតាមដានពីរបាយការណ៍ថ្មីៗ។ ពេលវេលា និងធាតុពិតប្រាកដ តាមគ្រូពេទ្យ។"
+    },
+    {
+      "name": "ui_coach_specialties",
+      "value": "ជំនាញ ការណែនាំ ស្ថានភាពផ្ទៀងផ្ទាត់"
+    },
+    {
+      "name": "ui_coach_data_source",
+      "value": "ទិន្នន័យពី /professional/profile /professional/consultations /clinical/escalations/stats។ មានតែគណនីអ្នកជំនាញឃើញ។"
+    },
+    {
+      "name": "ui_one_voice_per_account",
+      "value": "មួយគណនីប្រើសំឡេងពពកតែមួយ។ ពេលជ្រើសហើយ ធ្វើសមកាលភ្លាម ហើយការបញ្ចេញសំឡេងទាំងអស់ប្រើវា។"
+    },
+    {
+      "name": "ui_past_history_ph",
+      "value": "ប្រវត្តិជំងឺ (មួយបន្ទាត់មួយ អាចទុកទទេ)"
+    },
+    {
+      "name": "ui_no_registered_device",
+      "value": "មិនទាន់មានឧបករណ៍ចុះបញ្ជី · ស្កេនដើម្បីភ្ជាប់"
+    },
+    {
+      "name": "ui_no_daily_summary",
+      "value": "មិនទាន់មានសេចក្តីសង្ខេបប្រចាំថ្ងៃ។ កំណត់ត្រាថ្ងៃនេះនឹងបង្ហាញបន្ទាប់ពីសង្ខេបម៉ោង 23:50។"
+    },
+    {
+      "name": "ui_no_voice_records",
+      "value": "មិនទាន់មានកំណត់ត្រាសំឡេង។ ដាស់សៀវអាន ហើយនិយាយមួយប្រយោគ នឹងបង្ហាញនៅទីនេះ។"
+    },
+    {
+      "name": "ui_no_daily_report",
+      "value": "មិនទាន់មានរបាយការណ៍ប្រចាំថ្ងៃថ្មីៗ។ ការកត់ត្រារោគសញ្ញា អារម្មណ៍គេង និងអារម្មណ៍ នឹងធ្វើឱ្យការវាយតម្លៃរាងកាយកាន់តែត្រូវ។"
+    },
+    {
+      "name": "ui_family_archive_hint",
+      "value": "មើលកំណត់ត្រាសុខភាព ការពិនិត្យ និងសង្ខេបប្រចាំថ្ងៃរបស់សមាជិក។ ការប្តូរសមាជិកនឹងបើកទំព័រកំណត់ត្រា។"
+    },
+    {
+      "name": "ui_radar_basis",
+      "value": "គណនាពីប្រវត្តិ ការពិនិត្យ និងទិន្នន័យឧបករណ៍។ វិមាត្រដែលខ្វះគិតជា 0"
+    },
+    {
+      "name": "ui_no_constitution",
+      "value": "មិនទាន់មានកំណត់ត្រារាងកាយ។ គួរធ្វើតេស្តរាងកាយសិន។"
+    },
+    {
+      "name": "ui_no_chronic_match",
+      "value": "មិនទាន់ផ្គូផ្គងការធ្វើរោគវិនិច្ឆ័យជំងឺរាងរាំងច្បាស់លាស់ក្នុងប្រវត្តិ"
+    },
+    {
+      "name": "ui_wake_default_note",
+      "value": "គណនីនីមួយៗអាចកំណត់ដោយខ្លួនឯង។ លំនាំដើម \"សួស្តីសៀវអាន\" / \"បញ្ចប់វគ្គនេះ\"។"
+    },
+    {
+      "name": "ui_morning_time_window",
+      "value": "នៅពេលបើក app ដំបូងរវាង 05:00–11:00 អ្នកថែទាំ AI នឹងរួមបញ្ចូលការគេងថ្មីៗ ចង្វាក់បេះដូង/SpO2 និងការតាមដានខាងមុខ។"
+    },
+    {
+      "name": "ui_daily_data_evidence",
+      "value": "ទិន្នន័យសុខភាពប្រចាំថ្ងៃ (ភស្តុតាងរាងកាយ)"
+    },
+    {
+      "name": "ui_points_disclaimer",
+      "value": "ពិន្ទុ និងការសាកល្បង តាមច្បាប់វេទិកា។ សិទ្ធិបកស្រាយចុងក្រោយជារបស់វេទិកា។"
+    },
+    {
+      "name": "ui_combined_basis",
+      "value": "រួមនឹងប្រវត្តិ ការពិនិត្យ និងឧបករណ៍"
+    },
+    {
+      "name": "ui_morning_advice_tail",
+      "value": "ផ្តល់ចំណុចសំខាន់ និងអនុសាសន៍មួយសម្រាប់ថ្ងៃនេះ។ លំនាំដើមមានការអាន អាចបិទនៅទីនេះ។"
+    },
+    {
+      "name": "ui_contact_ph",
+      "value": "ទំនាក់ទំនង (ទូរស័ព្ទ / WeChat ស្រេច)"
+    },
+    {
+      "name": "ui_organ_basis",
+      "value": "ពិន្ទុសរីរាង្គមកពីទំនោររាងកាយ និងស្ថានភាពបច្ចុប្បន្ន។ ជាឯកសារយោងវេជ្ជសាស្ត្រចិនតែប៉ុណ្ណោះ"
+    },
+    {
+      "name": "ui_parse_pending_hint",
+      "value": "មិនទាន់បង្កើតអត្ថបទវិភាគ។ ចុច \"វិភាគ\" នៅខាងស្តាំលើ។"
+    },
+    {
+      "name": "ui_record_interval",
+      "value": "ចន្លោះកត់ត្រា (នាទី 10–120)"
+    },
+    {
+      "name": "ui_device_name_ph",
+      "value": "ឈ្មោះឧបករណ៍ ឧ. សៀវជឺបន្ទប់ទទួលភ្ញៀវ"
+    },
+    {
+      "name": "ui_device_caps_more",
+      "value": "សមត្ថភាពឧបករណ៍ / មើលបន្ថែម"
+    },
+    {
+      "name": "ui_score_basis",
+      "value": "ពិន្ទុគណនាពីកំណត់ត្រាសុខភាពថ្មីៗ និងកម្រិតហានិភ័យ។ មិនជំនួសការវិនិច្ឆ័យគ្រូពេទ្យទេ"
+    },
+    {
+      "name": "ui_score_dynamic",
+      "value": "ពិន្ទុគណនាឡើងវិញរៀងរាល់ 10 នាទី។ ប្រវត្តិសម្រាប់ការគ្រប់គ្រងសុខភាពតែប៉ុណ្ណោះ។"
+    },
+    {
+      "name": "ui_report_no_followup",
+      "value": "របាយការណ៍នេះមិនផ្តល់អនុសាសន៍តាមដានច្បាស់លាស់។ បើគ្រូពេទ្យបានកំណត់ សូមធ្វើតាម។"
+    },
+    {
+      "name": "ui_no_checkup_in_filter",
+      "value": "គ្មានរបាយការណ៍ពិនិត្យក្នុងតម្រងនេះ"
+    },
+    {
+      "name": "ui_situation_ph",
+      "value": "ពិពណ៌នាស្ថានភាព (រោគសញ្ញា ពេលវេលា អ្វីដែលបានធ្វើ)"
+    },
+    {
+      "name": "ui_escalation_intro",
+      "value": "បញ្ជូនទៅអ្នកថែទាំ ការគាំទ្រមនុស្ស ឬការដោះស្រាយបន្ទាន់។ ពិពណ៌នាស្ថានភាព ហើយក្រុមនឹងទាក់ទងឆាប់ៗ។"
+    },
+    {
+      "name": "ui_mac_ph",
+      "value": "បញ្ចូល MAC ឧបករណ៍ ឧ. E1:21:8C:AF:A4:5E"
+    },
+    {
+      "name": "ui_pair_code_ph",
+      "value": "បញ្ចូលកូដភ្ជាប់ 6 ខ្ទង់ពីឧបករណ៍"
+    },
+    {
+      "name": "ui_no_settable_family",
+      "value": "មិនទាន់មានសមាជិកដែលអាចកំណត់"
+    },
+    {
+      "name": "ui_no_tongue_records",
+      "value": "មិនទាន់មានកំណត់ត្រាអណ្តាត។ ថតរូបអណ្តាត ដើម្បីវិភាគរាងកាយកាន់តែត្រូវ។"
+    },
+    {
+      "name": "ui_not_diagnosis",
+      "value": "នេះជាព័ត៌មានថែទាំ មិនជំនួសការធ្វើរោគវិនិច្ឆ័យ វេជ្ជបញ្ជា ឬការព្យាករណ៍របស់គ្រូពេទ្យទេ។"
+    },
+    {
+      "name": "ui_ring_sync_desc",
+      "value": "បន្ទាប់ពីភ្ជាប់ នឹងអាន និងបញ្ជូនចង្វាក់បេះដូង/សម្ពាធ/SpO2/HRV/សីតុណ្ហភាព/ស្ត្រេស/MET/ការគេង/ជំហាន (ប្រភេទបូកបន្ថែម បញ្ជូនតែការកើនថ្ងៃនេះ)"
+    },
+    {
+      "name": "ui_red_flag",
+      "value": "សញ្ញាគ្រោះថ្នាក់ទូទៅ · ទៅពេទ្យ/ហៅ 120 ភ្លាម"
+    },
+    {
+      "name": "ui_partial_recent",
+      "value": "សូចនាករខ្លះជាកំណត់ត្រាថ្មីៗ មិនមែនពេលវេលាពិតទេ"
+    },
+    {
+      "name": "ui_bg_wake_note",
+      "value": "ដំណើរការពេលចាក់សោ ឬផ្ទៃខាងក្រោយ។ បញ្ចេញមីក្រូពេលសំឡេងផ្ទាល់។"
+    },
+    {
+      "name": "ui_default_300m",
+      "value": "លំនាំដើម 300 ម៉ែត្រ កត់ត្រាច្រើនបំផុតមួយក្នុងចន្លោះដែលកំណត់។"
+    },
+    {
+      "name": "tg_constitution_prefix",
+      "value": "រាងកាយក្នុងប្រវត្តិ៖ "
+    },
+    {
+      "name": "hp_wearable_stale",
+      "value": "ចាស់ "
+    },
+    {
+      "name": "me_group_safety",
+      "value": "គ្រួសារ និងសុវត្ថិភាព"
+    },
+    {
+      "name": "me_group_settings",
+      "value": "ការកំណត់ និងជំនួយ"
+    },
+    {
+      "name": "me_bg_monitor",
+      "value": "ការត្រួតពិនិត្យផ្ទៃខាងក្រោយ"
+    },
+    {
+      "name": "me_bg_monitor_sub",
+      "value": "រក្សាដំណើរការ / ត្រួតពិនិត្យ / ធ្វើសមកាលកម្ម"
+    },
+    {
+      "name": "inv_qr_hint",
+      "value": "ស្កេន ហើយនឹងទាញយកកំណែដែលត្រូវនឹងប្រព័ន្ធទូរស័ព្ទ"
+    },
+    {
+      "name": "inv_copy_link",
+      "value": "ចម្លងតំណអញ្ជើញ"
+    },
+    {
+      "name": "inv_share",
+      "value": "ចែករំលែកការអញ្ជើញ"
     }
   ]
 }

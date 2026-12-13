@@ -98,6 +98,15 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         notifyItemChanged(data.size() - 1);
     }
 
+    /** 成员年龄/性别异步读取后，原位替换问询称呼，不新增气泡。 */
+    public void updateAt(int position, String text) {
+        if (position < 0 || position >= data.size()) return;
+        Message item = data.get(position);
+        item.thinking = false;
+        item.text = text;
+        notifyItemChanged(position);
+    }
+
     /** 趋势图异步数据回来后原位更新，不新增气泡、不打断 AI 流式回答。 */
     public void updateChart(int position, float[] values, String[] labels, String note) {
         if (position < 0 || position >= data.size()) return;
@@ -197,7 +206,8 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public static String sanitizeForDisplay(String text) {
         if (text == null || text.isEmpty()) return text;
         // 2026-11-30 V2.0：统一交 DisplayText 清洗（null/JSON/内部提示词），命中内部指令整条隐藏。
-        return DisplayText.clean(text);
+        // 2026-12-11：长回答按段落空行排版，避免整段推理挤在一起。
+        return DisplayText.paragraphs(DisplayText.clean(text));
     }
 
     @Override

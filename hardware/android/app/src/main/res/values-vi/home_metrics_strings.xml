@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">Đã kết nối</string>
+    <string name="home_chip_disconnected">Chưa kết nối</string>
+    <string name="home_chip_unbound">Chưa liên kết thiết bị</string>
+    <string name="home_chip_sync">Đồng bộ %1$s</string>
+    <string name="home_chip_never">Chưa đồng bộ</string>
+    <string name="home_chip_optical">Ước tính quang học</string>
+    <string name="home_anomaly_line">%1$s %2$s · cần xem lại</string>
+    <string name="home_anomaly_more">thêm %1$d mục</string>
+    <string name="home_baseline_title">%1$s · nền 14 ngày</string>
+    <string name="home_baseline_expand">Xem</string>
+    <string name="home_baseline_collapse">Ẩn</string>
+    <string name="home_baseline_loading">Đang tải xu hướng…</string>
+    <string name="home_baseline_empty">Chưa đủ dữ liệu 14 ngày</string>
+    <string name="home_baseline_stat_baseline">Nền %1$s</string>
+    <string name="home_baseline_stat_latest">Gần nhất %1$s</string>
+    <string name="home_baseline_stat_threshold">Ngưỡng cảnh báo %1$s</string>
+    <string name="home_baseline_caveat">Chỉ là xu hướng cá nhân, không thay thế đo lâm sàng</string>
+    <string name="home_chip_stale">Quá cũ %1$s</string>
+    <string name="wearable_low_battery_10">Pin chỉ còn %1$d%%, vui lòng sạc ngay</string>
+    <string name="wearable_battery_stale">Dữ liệu pin đã cũ, có thể không phải giá trị hiện tại</string>
+    <string name="wearable_stale_never">Chưa có dữ liệu thiết bị. Hãy kiểm tra thiết bị đã bật và ở gần điện thoại</string>
+    <string name="wearable_stale_minutes">Không có dữ liệu mới %1$d phút, có thể đã ngắt kết nối hoặc hết pin</string>
+    <string name="wearable_stale_hours">Không có dữ liệu mới %1$d giờ, hãy kiểm tra pin hoặc đeo thiết bị</string>
+    <string name="wearable_stale_action">Đồng bộ ngay</string>
+    <string name="wearable_battery_label">Pin</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · Đang sạc</string>
+    <string name="wearable_battery_aging_suffix"> · Cũ hơn</string>
+    <string name="wearable_battery_stale_fmt">Pin %2$d%% (đọc lúc %3$s, không phải giá trị hiện tại)</string>
+    <string name="wearable_battery_suspect_fmt">Pin %2$d%% · số đọc không đáng tin</string>
+    <string name="wearable_battery_unknown">Chưa rõ pin</string>
+    <string name="wearable_battery_verify">Vui lòng sạc thiết bị rồi xem lại. Pin cao mà không thay đổi thường có nghĩa là thiết bị mất kết nối hoặc hết pin.</string>
+    <string name="wearable_sync_running">Đang đồng bộ, vui lòng chờ…</string>
+    <string name="wearable_device_asleep_body">Thiết bị không phản hồi đã lâu, thường là đang ngủ. Hãy đặt lên bộ sạc 10–15 giây rồi tháo ra để đồng bộ trở lại.</string>
+</resources>

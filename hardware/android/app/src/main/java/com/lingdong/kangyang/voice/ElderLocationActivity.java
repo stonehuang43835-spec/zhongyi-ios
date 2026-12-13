@@ -73,6 +73,12 @@ public class ElderLocationActivity extends BaseActivity {
         titles.addView(NativeUi.title(this, "外出设置"));
         header.addView(titles, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        // 外出设置页也提供实时查询：急事时不必再去记录页找入口。
+        com.google.android.material.button.MaterialButton live =
+                NativeUi.ghostButton(this, "实时查询");
+        live.setOnClickListener(v -> startActivity(
+                new android.content.Intent(this, LiveLocationActivity.class)));
+        header.addView(live);
         root.addView(header);
 
         root.addView(NativeUi.body(this,

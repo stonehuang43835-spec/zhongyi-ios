@@ -4518,7 +4518,7 @@
     },
     {
       "name": "hp_chat_welcome",
-      "value": "ສະບາຍດີ, {0}.\nມື້ນີ້ຮ່າງກາຍແລະອາລົມຂອງທ່ານເປັນແນວໃດ? ບອກຕາມຈັງຫວະຂອງທ່ານເອງ, ຫຼືຂຽນສິ່ງທີ່ທ່ານຢາກຮູ້."
+      "value": "ສະບາຍດີ, {0}.\nມື້ນີ້ຮ່າງກາຍ ແລະ ອາລົມຂອງທ່ານເປັນແນວໃດ? ເລົ່າຕາມຈັງຫວະຂອງທ່ານ ແລະ ລົມກັບຂ້ອຍກ່ຽວກັບຄຳຖາມການດູແລ."
     },
     {
       "name": "hp_chat_hint",
@@ -5695,6 +5695,1946 @@
     {
       "name": "ia_entry_followup",
       "value": "ແຜນຕິດຕາມ"
+    },
+    {
+      "name": "network_reason",
+      "value": "ໃຊ້ສຳລັບເຂົ້າເຖິງບໍລິການ Lingdong Kangyang Cloud."
+    },
+    {
+      "name": "background_reason",
+      "value": "ໃຊ້ສຳລັບຊິງຂໍ້ມູນສຸຂະພາບຢູ່ພື້ນຫຼັງ."
+    },
+    {
+      "name": "reminder_reason",
+      "value": "ໃຊ້ສຳລັບສົ່ງການແຈ້ງເຕືອນສຸຂະພາບ."
+    },
+    {
+      "name": "hp_my_care_title",
+      "value": "ການດູແລຂອງຂ້ອຍ"
+    },
+    {
+      "name": "hp_my_care_sub",
+      "value": "ຜູ້ດູແລ AI · ການກະທຳ ແລະ ແຜນວັນນີ້"
+    },
+    {
+      "name": "os_intro",
+      "value": "ລາຍການທີ່ໃຊ້ໜ້ອຍຢູ່ນີ້ ຟັງຊັນທີ່ໃຊ້ເລື້ອຍໆຢູ່ໜ້າ \"ຂ້ອຍ\"။"
+    },
+    {
+      "name": "os_group_care",
+      "value": "ການດູແລ ແລະ ຄອບຄົວ"
+    },
+    {
+      "name": "os_group_health",
+      "value": "ສຸຂະພາບ ແລະ ບັນທຶກ"
+    },
+    {
+      "name": "os_group_voice",
+      "value": "ສຽງ ແລະ ຕົວຊ່ວຍ"
+    },
+    {
+      "name": "os_group_settings",
+      "value": "ການຕັ້ງຄ່າ ແລະ ການອະນຸຍາດ"
+    },
+    {
+      "name": "os_share_card",
+      "value": "ແບ່ງປັນບັດສຸຂະພາບ"
+    },
+    {
+      "name": "os_share_card_sub",
+      "value": "ສ້າງບັດສຸຂະພາບປະຈຳວັນ/ອາທິດ ແລ້ວແບ່ງປັນໃຫ້ຄອບຄົວ."
+    },
+    {
+      "name": "os_child_mode",
+      "value": "ໂໝດເດັກ"
+    },
+    {
+      "name": "os_child_on",
+      "value": "ເປີດແລ້ວ · ໜ້າຫຼັກໃຊ້ຄຳເອີ້ນສຳລັບເດັກ"
+    },
+    {
+      "name": "os_child_off",
+      "value": "ສຳລັບເດັກໃນບ້ານ (ແບບງ່າຍ)"
+    },
+    {
+      "name": "os_safety_sub",
+      "value": "ຜູ້ດູແລ AI ເຮັດຫຍັງ ແລະ ບໍ່ເຮັດຫຍັງ"
+    },
+    {
+      "name": "os_consent_sub",
+      "value": "ເບິ່ງ ຍອມຮັບ ຫຼື ຖອນການຍິນຍອມ"
+    },
+    {
+      "name": "os_monitor",
+      "value": "ການຕິດຕາມພື້ນຫຼັງ"
+    },
+    {
+      "name": "os_monitor_sub",
+      "value": "ຮັກສາການເຮັດວຽກ / ຕິດຕາມ / ຊິງ"
+    },
+    {
+      "name": "kb_intro",
+      "value": "ຫ້ອງສະໝຸດສ່ວນຕົວແຍກຕາມບັນຊີ ບັນຊີອື່ນເຫັນບໍ່ໄດ້."
+    },
+    {
+      "name": "kb_ask_title",
+      "value": "ຖາມຫ້ອງສະໝຸດຂອງຂ້ອຍ"
+    },
+    {
+      "name": "kb_ask_sub",
+      "value": "ຄົ້ນຫາສະເພາະຫ້ອງສະໝຸດຂອງຂ້ອຍ ຄຳຕອບມີການອ້າງອີງ [P#]."
+    },
+    {
+      "name": "kb_ask_hint",
+      "value": "ຕົວຢ່າງ: ຢາຂອງຂ້ອຍມີຂໍ້ຫ້າມຫຍັງ?"
+    },
+    {
+      "name": "kb_ask_action",
+      "value": "ຖາມ"
+    },
+    {
+      "name": "kb_asking",
+      "value": "ກຳລັງຄົ້ນຫາ…"
+    },
+    {
+      "name": "kb_docs_empty",
+      "value": "ຍັງບໍ່ມີເອກະສານສ່ວນຕົວ. ຫຼັງຈາກອັບໂຫຼດ PDF/ຮູບ ຄຳຕອບຈະອ້າງອີງພຽງເນື້ອຫາຂອງທ່ານ."
+    },
+    {
+      "name": "kb_note_title",
+      "value": "ເພີ່ມບັນທຶກ"
+    },
+    {
+      "name": "kb_note_title_hint",
+      "value": "ຫົວຂໍ້"
+    },
+    {
+      "name": "kb_note_content_hint",
+      "value": "ເນື້ອຫາ"
+    },
+    {
+      "name": "kb_note_save",
+      "value": "ບັນທຶກໃສ່ຫ້ອງສະໝຸດຂອງຂ້ອຍ"
+    },
+    {
+      "name": "kb_enc_note",
+      "value": "ຫ້ອງເຂົ້າລະຫັດແບບຕົ້ນທາງຮອດປາຍທາງ (L2) ແລະ ການຈັດການກະແຈມີສະເພາະ Android; HarmonyOS ຮອງຮັບພຽງຖາມ-ຕອບ ແລະ ບັນທຶກ."
+    },
+    {
+      "name": "cm_empty",
+      "value": "ຍັງບໍ່ມີບັນທຶກການສົນທະນາ. ສົນທະນາກັບຜູ້ດູແລ AI ໃນ \"ຖາມ\" ແລ້ວຈະສະແດງຢູ່ນີ້."
+    },
+    {
+      "name": "rb_device_title",
+      "value": "ອຸປະກອນສຽງ Lingdong"
+    },
+    {
+      "name": "rb_hint",
+      "value": "ໃສ່ໝາຍເລກອຸປະກອນເທິງໜ້າຈໍ (ຫຼືລະຫັດຈັບຄູ່ 6 ຫຼັກ) ແລ້ວຢືນຢັນເທິງອຸປະກອນ."
+    },
+    {
+      "name": "rb_hint_ph",
+      "value": "ໝາຍເລກອຸປະກອນ / ລະຫັດຈັບຄູ່"
+    },
+    {
+      "name": "rb_pair",
+      "value": "ສ້າງການຢືນຢັນຈັບຄູ່"
+    },
+    {
+      "name": "rb_pairing",
+      "value": "ກຳລັງສ້າງ…"
+    },
+    {
+      "name": "rb_mine",
+      "value": "ຫຸ່ນຍົນ Lingdong ຂອງຂ້ອຍ"
+    },
+    {
+      "name": "rb_empty",
+      "value": "ຍັງບໍ່ໄດ້ຜູກຫຸ່ນຍົນ Lingdong."
+    },
+    {
+      "name": "ws_empty",
+      "value": "ອາທິດນີ້ຍັງບໍ່ມີຂໍ້ມູນສະຫຼຸບ. ບັນທຶກສອງສາມມື້ກ່ອນ."
+    },
+    {
+      "name": "ws_tip",
+      "value": "ຄຳແນະນຳໜຶ່ງຢ່າງສຳລັບອາທິດໜ້າ"
+    },
+    {
+      "name": "fc_msg_ph",
+      "value": "ຝາກຂໍ້ຄວາມເຖິງຄອບຄົວ…"
+    },
+    {
+      "name": "fc_fest_title",
+      "value": "ກຳລັງຈະມາ (ພາຍໃນ 45 ວັນ)"
+    },
+    {
+      "name": "fc_fest_empty",
+      "value": "ບໍ່ມີວັນພັກ ຫຼື ວັນເກີດພິເສດໃນ 45 ວັນ."
+    },
+    {
+      "name": "cs_title",
+      "value": "ບັດຄຳເວົ້າສຳລັບຜູ້ດູແລ"
+    },
+    {
+      "name": "cs_sub",
+      "value": "ບໍ່ຍອມກິນຢາ / ຖາມຊ້ຳ / ອາລົມເຮັດ / ບໍ່ຍອມໄປຫາໝໍ — ເວົ້າຕາມນີ້"
+    },
+    {
+      "name": "cs_empty",
+      "value": "ໂຫຼດບໍ່ໄດ້. ກົດໂຫຼດຄືນຢູ່ມຸມຂວາເທິງ."
+    },
+    {
+      "name": "bo_title",
+      "value": "ສະພາບຜູ້ດູແລ"
+    },
+    {
+      "name": "bo_sub",
+      "value": "6 ຄຳຖາມ ເພື່ອເບິ່ງວ່າທ່ານເມື່ອຍປານໃດ"
+    },
+    {
+      "name": "bo_opt0",
+      "value": "ບໍ່ເຄີຍ"
+    },
+    {
+      "name": "bo_opt1",
+      "value": "ບາງຄັ້ງ"
+    },
+    {
+      "name": "bo_opt2",
+      "value": "ບາງເທື່ອ"
+    },
+    {
+      "name": "bo_opt3",
+      "value": "ເລື້ອຍໆ"
+    },
+    {
+      "name": "bo_opt4",
+      "value": "ສະເໝີ"
+    },
+    {
+      "name": "pv_title",
+      "value": "ຄວາມເປັນສ່ວນຕົວ ແລະ ການອະນຸຍາດ"
+    },
+    {
+      "name": "pv_sub",
+      "value": "ເບິ່ງວ່າເກັບຂໍ້ມູນຫຍັງ ແລະ ຖອນໄດ້ທຸກເວລາ"
+    },
+    {
+      "name": "pv_reading",
+      "value": "ກຳລັງອ່ານສະຖານະ…"
+    },
+    {
+      "name": "pv_loc_on",
+      "value": "ເປີດແລ້ວ: ລາຍງານຕຳແໜ່ງຕາມການຕັ້ງຄ່າ"
+    },
+    {
+      "name": "pv_loc_off",
+      "value": "ປິດແລ້ວ: ບໍ່ລາຍງານ ບໍ່ແຈ້ງເຕືອນ"
+    },
+    {
+      "name": "pv_loc_off_action",
+      "value": "ປິດຕຳແໜ່ງ"
+    },
+    {
+      "name": "pv_health_title",
+      "value": "ການປຶກສາສຽງ ແລະ ສຸຂະພາບ"
+    },
+    {
+      "name": "pv_health_sub",
+      "value": "ບັນທຶກການຍິນຍອມແລ້ວ ຖອນໄດ້ທຸກເວລາ"
+    },
+    {
+      "name": "pv_revoke",
+      "value": "ຖອນການອະນຸຍາດ"
+    },
+    {
+      "name": "pv_mic_note",
+      "value": "ສິດໄມໂຄຣໂຟນຄວບຄຸມໂດຍລະບົບ. ປິດແລ້ວຄຳປຸກກໍຢຸດ. ແກ້ໃນການຕັ້ງຄ່າລະບົບ."
+    },
+    {
+      "name": "mc_title",
+      "value": "ການປຶກສາການໃຊ້ຢາ"
+    },
+    {
+      "name": "mc_intro",
+      "value": "ຖ່າຍກ່ອງຢາ ຫຼື ພິມຊື່ຢາ ແລ້ວຖາມວ່າເໝາະກັບທ່ານບໍ່. ບໍ່ສັ່ງຢາ ບໍ່ແກ້ຄຳສັ່ງໝໍ. ຖາມໝໍ ຫຼື ເພສັດຊະກອນ."
+    },
+    {
+      "name": "mc_hint",
+      "value": "ຕົວຢ່າງ: ຢານີ້ເໝາະກັບຂ້ອຍບໍ່? ຂ້ອຍກຳລັງກິນຢາຄວບຄຸມຄວາມດັນ."
+    },
+    {
+      "name": "mc_action",
+      "value": "ເລີ່ມປຶກສາ"
+    },
+    {
+      "name": "mc_busy",
+      "value": "ກຳລັງປຶກສາ…"
+    },
+    {
+      "name": "rp_title",
+      "value": "ໃບສົ່ງຕໍ່ໝໍ"
+    },
+    {
+      "name": "rp_intro",
+      "value": "ສະຫຼຸບພະຍາດຮື້ຮັ້ງ ຢາ ຕົວຊີ້ວັດສຳຄັນ ແລະ ການກວດຫຼ້າສຸດໃນໜ້າດຽວສຳລັບໝໍ."
+    },
+    {
+      "name": "rp_empty",
+      "value": "ຍັງບໍ່ມີເນື້ອຫາ. ຕື່ມໂປຣໄຟລ໌ ຢາ ແລະ ການກວດກ່ອນ."
+    },
+    {
+      "name": "gf_title",
+      "value": "ຮົ້ວຫຼາຍພື້ນທີ່"
+    },
+    {
+      "name": "gf_intro",
+      "value": "ນອກຈາກເຮືອນ ເພີ່ມຮົ້ວທີ່ບ່ອນເຮັດວຽກ ເຮືອນລູກ ໆລ. ເຂົ້າ ຫຼື ອອກຈະແຈ້ງຄອບຄົວ."
+    },
+    {
+      "name": "gf_add_title",
+      "value": "ເພີ່ມຮົ້ວ"
+    },
+    {
+      "name": "gf_name_ph",
+      "value": "ຊື່ຮົ້ວ ຕົວຢ່າງ ເຮືອນລູກຊາຍ"
+    },
+    {
+      "name": "gf_radius_ph",
+      "value": "ລັດສະໝີ (ແມັດ ຄ່າເລີ່ມ 300)"
+    },
+    {
+      "name": "gf_add_action",
+      "value": "ເພີ່ມຮົ້ວຢູ່ຕຳແໜ່ງປັດຈຸບັນ"
+    },
+    {
+      "name": "gf_list_title",
+      "value": "ຮົ້ວທີ່ມີຢູ່"
+    },
+    {
+      "name": "gf_empty",
+      "value": "ຍັງບໍ່ມີຮົ້ວເພີ່ມ ມີພຽງຕຳແໜ່ງເຮືອນ."
+    },
+    {
+      "name": "fk_title",
+      "value": "ກວດຄັ້ງທຳອິດຂອງມື້"
+    },
+    {
+      "name": "fk_result_title",
+      "value": "ຜົນກວດຄັ້ງທຳອິດ"
+    },
+    {
+      "name": "fk_result_sub",
+      "value": "ສ້າງຫຼັງຖ່າຍຮູບໜ້າ ແລະ ລີ້ນ ເພື່ອເບິ່ງສະພາບມື້ນີ້ເບື້ອງຕົ້ນ ບໍ່ແມ່ນການວິນິດໄສ."
+    },
+    {
+      "name": "fk_history_empty",
+      "value": "ຍັງບໍ່ມີປະຫວັດກວດຄັ້ງທຳອິດ."
+    },
+    {
+      "name": "fk_face_done",
+      "value": "ຖ່າຍຮູບໜ້າແລ້ວ"
+    },
+    {
+      "name": "fk_tongue_done",
+      "value": "ຖ່າຍຮູບລີ້ນແລ້ວ"
+    },
+    {
+      "name": "ss_sub",
+      "value": "ແຈ້ງຄອບຄົວພ້ອມຕຳແໜ່ງ ຫຼື ໂທ 120 ດ້ວຍການແຕະດຽວ"
+    },
+    {
+      "name": "ss_intro",
+      "value": "ແຈ້ງຄອບຄົວ ແລະ ແບ່ງປັນຕຳແໜ່ງ. ບໍ່ໂທ 120 ອັດຕະໂນມັດ. ຖ້າເຈັບໜ້າເອິກ ຫາຍໃຈຍາກ ຫຼື ສະຕິຫຼຸດ ໃຫ້ໂທ 120 ທັນທີ."
+    },
+    {
+      "name": "ss_notify",
+      "value": "ແຈ້ງຄອບຄົວ (ພ້ອມຕຳແໜ່ງ)"
+    },
+    {
+      "name": "ss_notifying",
+      "value": "ກຳລັງແຈ້ງ…"
+    },
+    {
+      "name": "ss_call_120",
+      "value": "ໂທ 120 ດ້ວຍການແຕະດຽວ"
+    },
+    {
+      "name": "ss_call_family",
+      "value": "ໂທຫາຄອບຄົວ"
+    },
+    {
+      "name": "ss_note",
+      "value": "SOS ຈະສົ່ງການແຈ້ງເຕືອນໃນຄອບຄົວ. ຖ້າເຄືອຂ່າຍຂັດຂ້ອງ ໃຫ້ໂທໂດຍກົງ ຢ່າລໍຖ້າ."
+    },
+    {
+      "name": "ss_manual_120",
+      "value": "ກະລຸນາໂທ 120 ດ້ວຍຕົນເອງ"
+    },
+    {
+      "name": "ci_sub",
+      "value": "ຕື່ນແລ້ວ / ອອກແລ້ວ / ກັບມາແລ້ວ — ແຕະດຽວແຈ້ງຄອບຄົວ"
+    },
+    {
+      "name": "dl_sub",
+      "value": "ຈີນກາງ / ກວາງຕຸ້ງ / ເສສວນ"
+    },
+    {
+      "name": "dl_note",
+      "value": "ພາສາຖິ່ນມີຜົນຕໍ່ການອ່ານ ແລະ ການຮັບຮູ້ສຽງເທົ່ານັ້ນ ບໍ່ກະທົບການຖາມເປັນຂໍ້ຄວາມ."
+    },
+    {
+      "name": "ct_title",
+      "value": "ການທົດສອບທາດຮ່າງກາຍ"
+    },
+    {
+      "name": "ct_intro_title",
+      "value": "ແບບທົດສອບທາດຮ່າງກາຍດ່ວນ 27 ຂໍ້"
+    },
+    {
+      "name": "ct_intro_body",
+      "value": "ຕອບຕາມຄວາມຮູ້ສຶກຈິງ 3 ເດືອນຫຼ້າສຸດ. ບໍ່ມີຖືກຜິດ. ຜົນຈະລວມກັບຂໍ້ມູນອຸປະກອນ ແລະ ໂປຣໄຟລ໌ສຸຂະພາບ."
+    },
+    {
+      "name": "ct_disclaimer",
+      "value": "ສຳລັບອ້າງອີງເທົ່ານັ້ນ ບໍ່ແມ່ນມາດຕະຖານແຫ່ງຊາດ ແລະ ບໍ່ແມ່ນການວິນິດໄສ."
+    },
+    {
+      "name": "ct_opt0",
+      "value": "ບໍ່ມີ"
+    },
+    {
+      "name": "ct_opt1",
+      "value": "ໜ້ອຍຫຼາຍ"
+    },
+    {
+      "name": "ct_opt2",
+      "value": "ບາງເທື່ອ"
+    },
+    {
+      "name": "ct_opt3",
+      "value": "ເລື້ອຍໆ"
+    },
+    {
+      "name": "ct_opt4",
+      "value": "ສະເໝີ"
+    },
+    {
+      "name": "ct_submit",
+      "value": "ສົ່ງແບບທົດສອບ"
+    },
+    {
+      "name": "ct_submitting",
+      "value": "ກຳລັງສົ່ງ…"
+    },
+    {
+      "name": "ct_note",
+      "value": "ຜົນຈະໃຊ້ໃນ \"ການວິເຄາະສຸຂະພາບ\" ກັບຂໍ້ມູນອຸປະກອນ ແລະ ໂປຣໄຟລ໌. ຖ້າບໍ່ສະບາຍຫຼາຍ ຫຼື ມີຄຳຖາມເລື່ອງຢາ ໃຫ້ປຶກສາໝໍ."
+    },
+    {
+      "name": "pc_meal_done",
+      "value": "ບັນທຶກອາຫານ 3 ເວລາແລ້ວ ການເຕືອນຈະຕາມໂປຣໄຟລ໌."
+    },
+    {
+      "name": "pc_meal_todo",
+      "value": "ຫຼັງບັນທຶກອາຫານ ການເຕືອນຈະຕາມໂປຣໄຟລ໌ຂອງທ່ານ."
+    },
+    {
+      "name": "hr_subtitle",
+      "value": "ສຽງ + ແຈ້ງເຕືອນຕາມເວລາ"
+    },
+    {
+      "name": "hr_hint",
+      "value": "ຕັ້ງຄັ້ງດຽວ ຫຼື ເຮັດຊ້ຳທຸກວັນ / ວັນເຮັດວຽກ / ທ້າຍອາທິດ."
+    },
+    {
+      "name": "hr_empty",
+      "value": "ຍັງບໍ່ມີການເຕືອນ. ຕັ້ງຄັ້ງດຽວ ຫຼື ເຮັດຊ້ຳທຸກວັນ / ວັນເຮັດວຽກ / ທ້າຍອາທິດ."
+    },
+    {
+      "name": "hr_voice",
+      "value": "ເວົ້າດ້ວຍສຽງ"
+    },
+    {
+      "name": "hr_manual",
+      "value": "ເພີ່ມດ້ວຍຕົນເອງ"
+    },
+    {
+      "name": "rd_loading",
+      "value": "ກຳລັງອ່ານ…"
+    },
+    {
+      "name": "ws_sub",
+      "value": "ສະຫຼຸບໜຶ່ງແຖວ + ອາທິດນີ້ເປັນແນວໃດ"
+    },
+    {
+      "name": "kb_sub",
+      "value": "ອັບໂຫຼດເອກະສານຂອງທ່ານ · RAG-Wiki ສ່ວນຕົວ · ມີພຽງທ່ານທີ່ເຫັນ"
+    },
+    {
+      "name": "cm_title",
+      "value": "ບັນທຶກການສົນທະນາ"
+    },
+    {
+      "name": "cm_sub",
+      "value": "ຄຳຖາມ-ຄຳຕອບທັງໝົດກັບຜູ້ດູແລ AI ຢູ່ນີ້"
+    },
+    {
+      "name": "ci_note",
+      "value": "ຂໍ້ຄວາມປອດໄພຈະສົ່ງໄປຫາສະມາຊິກຄອບຄົວອື່ນ ແລະ ສະແດງໃນບັນທຶກຄອບຄົວ."
+    },
+    {
+      "name": "rp_sub",
+      "value": "ພະຍາດຮື້ຮັ້ງ / ຢາ / ຕົວຊີ້ວັດ / ການກວດ ໃນໜ້າດຽວສຳລັບໝໍ"
+    },
+    {
+      "name": "kb_title",
+      "value": "ຖານຄວາມຮູ້ຂອງຂ້ອຍ"
+    },
+    {
+      "name": "rb_sub",
+      "value": "ສະແກນເພື່ອຜູກ ອຸປະກອນສຽງຄອບຄົວ"
+    },
+    {
+      "name": "rb_title",
+      "value": "ຫຸ່ນຍົນ Lingdong"
+    },
+    {
+      "name": "fk_sub",
+      "value": "ຖ່າຍຮູບໜ້າ ແລະ ລີ້ນ ເພື່ອເບິ່ງສະພາບມື້ນີ້"
+    },
+    {
+      "name": "fc_sub",
+      "value": "ຝາກຂໍ້ຄວາມເຖິງຄອບຄົວ ຮູ້ວັນເກີດ ແລະ ວັນພັກລ່ວງໜ້າ"
+    },
+    {
+      "name": "ct_lead",
+      "value": "ຕອບຕາມຄວາມຮູ້ສຶກຈິງ 3 ເດືອນຫຼ້າສຸດ ບໍ່ມີຖືກຜິດ. ຜົນລວມຂໍ້ມູນອຸປະກອນ ແລະ ໂປຣໄຟລ໌ສຸຂະພາບ."
+    },
+    {
+      "name": "ci_hint",
+      "value": "ແຕະດຽວ ຄອບຄົວຈະໄດ້ຮັບຂໍ້ຄວາມ ບໍ່ຕ້ອງໂທ."
+    },
+    {
+      "name": "fc_title",
+      "value": "ຂໍ້ຄວາມຄອບຄົວ ແລະ ວັນສຳຄັນ"
+    },
+    {
+      "name": "me_sub_archive",
+      "value": "ພາບລວມ / แนวໂນ້ມ / ບັນທຶກ"
+    },
+    {
+      "name": "me_sub_records",
+      "value": "ລາຍງານ / ເອກະສານ / ໄທມ໌ລາຍ"
+    },
+    {
+      "name": "me_sub_disease",
+      "value": "ຕົວຊີ້ວັດ / ຕິດຕາມ / ສັນຍານອັນຕະລາຍ"
+    },
+    {
+      "name": "me_sub_followup",
+      "value": "ຄຳແນະນຳ ແລະ ເວລາກວດຄືນ"
+    },
+    {
+      "name": "me_sub_wake",
+      "value": "ຄຳປຸກ ແລະ ຄຳປິດກຳນົດເອງ"
+    },
+    {
+      "name": "me_sub_voice_robot",
+      "value": "ສຽງ / ຟັງຕົວຢ່າງ / ຊຸດອອບລາຍ"
+    },
+    {
+      "name": "me_sub_devices",
+      "value": "ຈັບຄູ່ / ຄວາມສາມາດ / ຊິງ"
+    },
+    {
+      "name": "me_sub_ring",
+      "value": "ເຊື່ອມຕໍ່ / ແບັດເຕີຣີ / ຊິງ"
+    },
+    {
+      "name": "me_sub_location",
+      "value": "ການຕັ້ງຄ່າ / ບັນທຶກ / ການແຈ້ງເຕືອນ"
+    },
+    {
+      "name": "me_sub_safety",
+      "value": "ຂອບເຂດຄວາມສາມາດ"
+    },
+    {
+      "name": "me_sub_consent",
+      "value": "ການອະນຸຍາດປຶກສາສຸຂະພາບ"
+    },
+    {
+      "name": "me_sub_services",
+      "value": "ເຄື່ອງມື ແລະ ທາງເຂົ້າ"
+    },
+    {
+      "name": "me_sub_other",
+      "value": "ການດູແລ / ຄວາມເປັນສ່ວນຕົວ / ອາທິດ / ພາສາຖິ່ນ / ເດັກ / ຄວາມຮູ້"
+    },
+    {
+      "name": "me_val_on",
+      "value": "ເປີດ"
+    },
+    {
+      "name": "me_val_off",
+      "value": "ປິດ"
+    },
+    {
+      "name": "me_phone_prefix",
+      "value": "ໂທ {0}"
+    },
+    {
+      "name": "me_count_devices",
+      "value": "{0} ເຄື່ອງ"
+    },
+    {
+      "name": "mycare_eyebrow",
+      "value": "MY CARE"
+    },
+    {
+      "name": "mycare_title",
+      "value": "ການດູແລຂອງຂ້ອຍ"
+    },
+    {
+      "name": "mycare_todo",
+      "value": "ໜ້າວຽກ"
+    },
+    {
+      "name": "mycare_todo_empty",
+      "value": "ຍັງບໍ່ມີການຕິດຕາມ ຈະສະແດງຕອນບ່າຍກ່ອນມື້."
+    },
+    {
+      "name": "mycare_guidelines",
+      "value": "ແນວທາງດູແລປະຈຳວັນ"
+    },
+    {
+      "name": "mycare_meals",
+      "value": "ອາຫານ"
+    },
+    {
+      "name": "mycare_meals_empty",
+      "value": "ຍັງບໍ່ມີຄຳແນະນຳອາຫານ. ບັນທຶກສິ່ງທີ່ກິນ ຂ້ອຍຈະປັບໃຫ້."
+    },
+    {
+      "name": "mycare_exercise",
+      "value": "ການອອກກຳລັງກາຍ"
+    },
+    {
+      "name": "mycare_other",
+      "value": "ຄຳແນະນຳອື່ນ"
+    },
+    {
+      "name": "mycare_ai_action",
+      "value": "ການກະທຳ AI ມື້ນີ້"
+    },
+    {
+      "name": "mycare_ai_empty",
+      "value": "ຍັງບໍ່ມີຄຳແນະນຳ AI ມື້ນີ້. ລອງໃໝ່ຂ້າງລຸ່ມ ຫຼື ກັບມາພາຍຫຼັງ."
+    },
+    {
+      "name": "mycare_retry",
+      "value": "ເອົາຄຳແນະນຳ AI ຄືນ"
+    },
+    {
+      "name": "mycare_plan",
+      "value": "ເບິ່ງແຜນມື້ນີ້"
+    },
+    {
+      "name": "mycare_meals_link",
+      "value": "ບັນທຶກ / ແກ້ອາຫານ"
+    },
+    {
+      "name": "os_child_prefix",
+      "value": "ນ້ອງນ້ອຍ, "
+    },
+    {
+      "name": "elder_week_records",
+      "value": "ບັນທຶກອອກນອກ (7 ວັນ)"
+    },
+    {
+      "name": "elder_week_empty",
+      "value": "ບໍ່ມີບັນທຶກອອກນອກໃນອາທິດຜ່ານມາ."
+    },
+    {
+      "name": "elder_geo_entry",
+      "value": "ຮົ້ວຫຼາຍພື້ນທີ່ (ເຮືອນ / ຫ້ອງການ / ເຮືອນລູກ)"
+    },
+    {
+      "name": "constitution_test_entry",
+      "value": "ເຮັດແບບທົດສອບ 27 ຂໍ້"
+    },
+    {
+      "name": "me_group_tools",
+      "value": "ເຄື່ອງມືທົ່ວໄປ"
+    },
+    {
+      "name": "me_elder_off",
+      "value": "ໂໝດຜູ້ໃຫຍ່"
+    },
+    {
+      "name": "me_language",
+      "value": "ພາສາ"
+    },
+    {
+      "name": "ui_age_unfilled",
+      "value": " · ຍັງບໍ່ໃສ່ອາຍຸ"
+    },
+    {
+      "name": "ui_soap_a",
+      "value": "A · ການປະເມີນ"
+    },
+    {
+      "name": "ui_ai_ref",
+      "value": "ຂໍ້ອ້າງອີງ AI"
+    },
+    {
+      "name": "ui_soap_o",
+      "value": "O · ພາວະວິໄສ"
+    },
+    {
+      "name": "ui_soap_p",
+      "value": "P · ແຜນ"
+    },
+    {
+      "name": "ui_soap_s",
+      "value": "S · ອັດຕະວິໄສ"
+    },
+    {
+      "name": "ui_token_center",
+      "value": "ສູນ TOKEN"
+    },
+    {
+      "name": "ui_over_half",
+      "value": "ເກີນເຄິ່ງ"
+    },
+    {
+      "name": "ui_normal_risk",
+      "value": "ທົ່ວໄປ"
+    },
+    {
+      "name": "ui_prev_step",
+      "value": "ກ່ອນໜ້າ"
+    },
+    {
+      "name": "ui_uploading",
+      "value": "ກຳລັງອັບໂຫຼດ…"
+    },
+    {
+      "name": "ui_next_step",
+      "value": "ຕໍ່ໄປ"
+    },
+    {
+      "name": "ui_week_tip_prefix",
+      "value": "ຄຳແນະນຳໜຶ່ງອາທິດໜ້າ:"
+    },
+    {
+      "name": "ui_downloading",
+      "value": "ກຳລັງດາວໂຫຼດ…"
+    },
+    {
+      "name": "ui_download_offline",
+      "value": "ດາວໂຫຼດຊຸດອອບລາຍ"
+    },
+    {
+      "name": "ui_personal_info",
+      "value": "ຂໍ້ມູນສ່ວນຕົວ"
+    },
+    {
+      "name": "ui_personal_advice",
+      "value": "ຄຳແນະນຳສ່ວນຕົວ"
+    },
+    {
+      "name": "ui_tcm_constitution",
+      "value": "ທາດຮ່າງກາຍຈີນ"
+    },
+    {
+      "name": "ui_organs",
+      "value": "ອະໄວຍະວະພາຍໃນ"
+    },
+    {
+      "name": "ui_relative",
+      "value": "ຍາດພີ່ນ້ອງ"
+    },
+    {
+      "name": "ui_today_plan",
+      "value": "ແຜນດູແລມື້ນີ້"
+    },
+    {
+      "name": "ui_member_plans",
+      "value": "ແພັກເກດສະມາຊິກ"
+    },
+    {
+      "name": "ui_checkup_report",
+      "value": "ລາຍງານກວດສຸຂະພາບ"
+    },
+    {
+      "name": "ui_checkup_report_only",
+      "value": "ລາຍງານກວດສຸຂະພາບ"
+    },
+    {
+      "name": "ui_constitution_analysis",
+      "value": "ວິເຄາະທາດຮ່າງກາຍ"
+    },
+    {
+      "name": "ui_wake_default",
+      "value": "ສະບາຍດີສ່ຽວອານ"
+    },
+    {
+      "name": "ui_supplier",
+      "value": "ຜູ້ໃຫ້ບໍລິການ"
+    },
+    {
+      "name": "ui_save_checkup",
+      "value": "ບັນທຶກການກວດ"
+    },
+    {
+      "name": "ui_save_wake",
+      "value": "ບັນທຶກຄຳປຸກ"
+    },
+    {
+      "name": "ui_save_profile",
+      "value": "ບັນທຶກໂປຣໄຟລ໌"
+    },
+    {
+      "name": "ui_save_model",
+      "value": "ບັນທຶກໂມເດລ"
+    },
+    {
+      "name": "ui_save_settings",
+      "value": "ບັນທຶກການຕັ້ງຄ່າ"
+    },
+    {
+      "name": "ui_stop_scan",
+      "value": "ຢຸດສະແກນ"
+    },
+    {
+      "name": "ui_health_history",
+      "value": "ປະຫວັດສຸຂະພາບ"
+    },
+    {
+      "name": "ui_six_dim_radar",
+      "value": "ເຣດາສຸຂະພາບ 6 ມິຕິ"
+    },
+    {
+      "name": "ui_key_findings",
+      "value": "ສິ່ງຄົ້ນພົບສຳຄັນ"
+    },
+    {
+      "name": "ui_input_again",
+      "value": "ໃສ່ອີກຄັ້ງ"
+    },
+    {
+      "name": "ui_write_device",
+      "value": "ຂຽນລົງອຸປະກອນ ແລະ ບັນທຶກ"
+    },
+    {
+      "name": "ui_meditation",
+      "value": "ສະມາທິ"
+    },
+    {
+      "name": "ui_almost_daily",
+      "value": "ເກືອບທຸກມື້"
+    },
+    {
+      "name": "ui_a_few_days",
+      "value": "ສອງສາມມື້"
+    },
+    {
+      "name": "ui_creating",
+      "value": "ກຳລັງສ້າງ…"
+    },
+    {
+      "name": "ui_create_supplier",
+      "value": "ສ້າງຜູ້ໃຫ້ບໍລິການ"
+    },
+    {
+      "name": "ui_create_family",
+      "value": "ສ້າງຄອບຄົວ"
+    },
+    {
+      "name": "ui_delete_my_data",
+      "value": "ລຶບຂໍ້ມູນຂອງຂ້ອຍ"
+    },
+    {
+      "name": "ui_urgency",
+      "value": "ຮີບດ່ວນ"
+    },
+    {
+      "name": "ui_loading_dots",
+      "value": "ກຳລັງໂຫຼດ…"
+    },
+    {
+      "name": "ui_goto_family",
+      "value": "ໄປການຈັດການຄອບຄົວ"
+    },
+    {
+      "name": "ui_goto_checkups",
+      "value": "ໄປບັນທຶກການກວດ"
+    },
+    {
+      "name": "ui_send_reply",
+      "value": "ສົ່ງຄຳຕອບ"
+    },
+    {
+      "name": "ui_consent_privacy",
+      "value": "ການຍິນຍອມ ແລະ ຄວາມເປັນສ່ວນຕົວ"
+    },
+    {
+      "name": "ui_agree_continue",
+      "value": "ຍິນຍອມ ແລະ ສືບຕໍ່"
+    },
+    {
+      "name": "ui_bg_wake",
+      "value": "ຄຳປຸກພື້ນຫຼັງ"
+    },
+    {
+      "name": "ui_breath",
+      "value": "ລົມຫາຍໃຈ"
+    },
+    {
+      "name": "ui_breath_exercise",
+      "value": "ແບບຝຶກຫາຍໃຈ"
+    },
+    {
+      "name": "ui_consult",
+      "value": "ການປຶກສາ"
+    },
+    {
+      "name": "ui_reply_user",
+      "value": "ຕອບຜູ້ໃຊ້"
+    },
+    {
+      "name": "ui_final_advice_ph",
+      "value": "ໃສ່ຄຳແນະນຳດູແລສຸດທ້າຍ"
+    },
+    {
+      "name": "ui_processing",
+      "value": "ກຳລັງປະມວນຜົນ…"
+    },
+    {
+      "name": "ui_outdoor_prefix",
+      "value": "ຕຳແໜ່ງພາຍນອກ:"
+    },
+    {
+      "name": "ui_failed",
+      "value": "ລົ້ມເຫລວ"
+    },
+    {
+      "name": "ui_child",
+      "value": "ລູກ"
+    },
+    {
+      "name": "ui_never",
+      "value": "ບໍ່ເລີຍ"
+    },
+    {
+      "name": "ui_complete_pairing",
+      "value": "ສຳເລັດການຈັບຄູ່"
+    },
+    {
+      "name": "ui_realtime_chat",
+      "value": "ສົນທະນາແບບທັນທີ"
+    },
+    {
+      "name": "ui_family_manage",
+      "value": "ການຈັດການຄອບຄົວ"
+    },
+    {
+      "name": "ui_export_data",
+      "value": "ສົ່ງອອກຂໍ້ມູນທີ່ປົກປິດ"
+    },
+    {
+      "name": "ui_xiaozhi_device",
+      "value": "ອຸປະກອນສຽງສ່ຽວຈື້"
+    },
+    {
+      "name": "ui_workbench_consult",
+      "value": "ໂຕະເຮັດວຽກ ແລະ ການປຶກສາ"
+    },
+    {
+      "name": "ui_tickets_open",
+      "value": "ໃບງານລໍຖ້າ"
+    },
+    {
+      "name": "ui_tickets_overdue",
+      "value": "ໃບງານເກີນກຳນົດ"
+    },
+    {
+      "name": "ui_archived",
+      "value": "ເກັບຖາວອນແລ້ວ"
+    },
+    {
+      "name": "ui_parsed",
+      "value": "ແຍກວິເຄາະແລ້ວ"
+    },
+    {
+      "name": "ui_verified",
+      "value": "ຢືນຢັນແລ້ວ"
+    },
+    {
+      "name": "ui_configured",
+      "value": "ຕັ້ງຄ່າແລ້ວ"
+    },
+    {
+      "name": "ui_min_age",
+      "value": "ເກນອາຍຸ (ປີ)"
+    },
+    {
+      "name": "ui_care_consult",
+      "value": "ການປຶກສາດູແລ"
+    },
+    {
+      "name": "ui_coach_login_entry",
+      "value": "ເຂົ້າສູ່ຜູ້ດູແລ"
+    },
+    {
+      "name": "ui_care_nursing",
+      "value": "ການດູແລປັບສົມດຸນ"
+    },
+    {
+      "name": "ui_abnormal_items",
+      "value": "ລາຍການຜິດປົກກະຕິ"
+    },
+    {
+      "name": "ui_pending_consult",
+      "value": "ການປຶກສາລໍຖ້າ"
+    },
+    {
+      "name": "ui_pending_confirm",
+      "value": "ລໍຖ້າຢືນຢັນ"
+    },
+    {
+      "name": "ui_pending_parse",
+      "value": "ລໍຖ້າແຍກວິເຄາະ"
+    },
+    {
+      "name": "ui_organ_heart",
+      "value": "ຫົວໃຈ"
+    },
+    {
+      "name": "ui_psych_crisis",
+      "value": "ວິກິດຈິດໃຈ"
+    },
+    {
+      "name": "ui_think_off",
+      "value": "ປິດການຄິດ"
+    },
+    {
+      "name": "ui_think_on",
+      "value": "ເປີດການຄິດ"
+    },
+    {
+      "name": "ui_emergency",
+      "value": "ສຸກເສີນ"
+    },
+    {
+      "name": "ui_overall",
+      "value": "ການປະເມີນລວມ"
+    },
+    {
+      "name": "ui_reset_default",
+      "value": "ຄືນຄ່າເລີ່ມຕົ້ນ"
+    },
+    {
+      "name": "ui_want_apply",
+      "value": "ຂ້ອຍຕ້ອງການສະໝັກ"
+    },
+    {
+      "name": "ui_my_requests",
+      "value": "ຄຳຮ້ອງຂໍຄວາມຊ່ວຍ"
+    },
+    {
+      "name": "ui_my_devices",
+      "value": "ອຸປະກອນຂອງຂ້ອຍ"
+    },
+    {
+      "name": "ui_scan",
+      "value": "ສະແກນ"
+    },
+    {
+      "name": "ui_report",
+      "value": "ລາຍງານ"
+    },
+    {
+      "name": "ui_stretch",
+      "value": "ການຍືດກ້າມ"
+    },
+    {
+      "name": "ui_submit_escalation",
+      "value": "ສົ່ງຄຳຮ້ອງຍົກລະດັບ"
+    },
+    {
+      "name": "ui_submit_consult",
+      "value": "ສົ່ງການປຶກສາ"
+    },
+    {
+      "name": "ui_submit_calc",
+      "value": "ສົ່ງ ແລະ ຄຳນວນ"
+    },
+    {
+      "name": "ui_submit_apply",
+      "value": "ສົ່ງຄຳຮ້ອງ"
+    },
+    {
+      "name": "ui_radius_m",
+      "value": "ລັດສະໝີແຈ້ງເຕືອນ (ມ)"
+    },
+    {
+      "name": "ui_interrupt",
+      "value": "ຂັດຈັງຫວະ"
+    },
+    {
+      "name": "ui_systolic",
+      "value": "ຄວາມດັນເທິງ"
+    },
+    {
+      "name": "ui_date_unknown",
+      "value": "ບໍ່ຮູ້ວັນທີ"
+    },
+    {
+      "name": "ui_time_unknown",
+      "value": "ບໍ່ຮູ້ເວລາ"
+    },
+    {
+      "name": "ui_no_ai_ref",
+      "value": "ຍັງບໍ່ມີຂໍ້ອ້າງອີງ AI"
+    },
+    {
+      "name": "ui_no_personal_advice",
+      "value": "ຍັງບໍ່ມີຄຳແນະນຳສ່ວນຕົວ."
+    },
+    {
+      "name": "ui_no_content",
+      "value": "ບໍ່ມີເນື້ອຫາ"
+    },
+    {
+      "name": "ui_no_summary",
+      "value": "ບໍ່ມີສະຫຼຸບ"
+    },
+    {
+      "name": "ui_no_messages",
+      "value": "ບໍ່ມີຂໍ້ຄວາມ"
+    },
+    {
+      "name": "ui_recent_consults",
+      "value": "ການປຶກສາຫຼ້າສຸດ"
+    },
+    {
+      "name": "ui_med_advice",
+      "value": "4 ຫຼັກທີ່ບໍ່ແມ່ນ 0000"
+    },
+    {
+      "name": "ui_ai_exclusive",
+      "value": "ການຕີຄວາມໂດຍ AI"
+    },
+    {
+      "name": "ui_ai_reading",
+      "value": "AI ກຳລັງຕີຄວາມ…"
+    },
+    {
+      "name": "ui_device_unified",
+      "value": "SMART WEARABLE · ໜ້າອຸປະກອນລວມ"
+    },
+    {
+      "name": "ui_token_center_arrow",
+      "value": "ສູນ TOKEN ›"
+    },
+    {
+      "name": "ui_coating_color_prefix",
+      "value": " · ສີເຄືອບລີ້ນ "
+    },
+    {
+      "name": "ui_points_redeem",
+      "value": "· 1 ຄະແນນ = 1 ຢວນ (ເປີດພາຍຫຼັງ)"
+    },
+    {
+      "name": "ui_points_once",
+      "value": "· ຜູ້ໃຊ້ໃໝ່ແຕ່ລະຄົນນັບຄັ້ງດຽວ ຫ້າມແນະນຳຕົນເອງ ແລະ ລົງທະບຽນຊ້ຳ"
+    },
+    {
+      "name": "ui_points_trial",
+      "value": "· ຜູ້ໃຊ້ໃໝ່ໄດ້ທົດລອງ 7 ວັນ ບໍ່ຕ້ອງເຂົ້າຄອບຄົວ ຫຼື ລໍຖ້າກວດ"
+    },
+    {
+      "name": "ui_points_inviter",
+      "value": "· ເມື່ອຜູ້ໃຊ້ໃໝ່ລົງທະບຽນ ຜູ້ແນະນຳໄດ້ 10 ຄະແນນ"
+    },
+    {
+      "name": "ui_upload_sample",
+      "value": "ອັບໂຫຼດຕົວຢ່າງສຽງ (≥5 ວິນາທີ)"
+    },
+    {
+      "name": "ui_checkup_follow_hint",
+      "value": "ຫຼັງອັບໂຫຼດລາຍງານ ເວລາ ແລະ ລາຍການຕິດຕາມທີ່ໝໍແນະນຳ ຈະສະແດງຢູ່ນີ້."
+    },
+    {
+      "name": "ui_offline_pack_desc",
+      "value": "ດາວໂຫຼດຄຳທັກທາຍ ການເຕືອນວັດຄວາມດັນ/SpO2 ການເຕືອນນັ່ງດົນ ແລະ ການແຈ້ງສຸກເສີນ. ເມື່ອອອບລາຍ ຈະຫຼິ້ນແຄຊກ່ອນ ແລ້ວຈຶ່ງໃຊ້ສຽງລະບົບ."
+    },
+    {
+      "name": "ui_xiaozhi_bind_desc",
+      "value": "ສ້າງລະຫັດຈັບຄູ່ 6 ຫຼັກສຳລັບອຸປະກອນສຽງສ່ຽວຈື້ ແລ້ວໃສ່ໃນອຸປະກອນ ເພື່ອຜູກກັບຄອບຄົວນີ້."
+    },
+    {
+      "name": "ui_cloud_tts_fallback",
+      "value": "ຖ້າສຽງຄລາວໃຊ້ບໍ່ໄດ້ ຈະໃຊ້ TTS ລະບົບ. ຊຸດອອບລາຍເກັບພຽງປະໂຫຍກທີ່ໃຊ້ເລື້ອຍໆ ບໍ່ແມ່ນໂມເດລສັງເຄາະຂໍ້ຄວາມເຕັມ."
+    },
+    {
+      "name": "ui_elder_scope",
+      "value": "ສຳລັບສະມາຊິກທີ່ຮອດເກນອາຍຸເທົ່ານັ້ນ. ເມື່ອເປີດ ຈະກວດຕາມໄລຍະທີ່ຕັ້ງໄວ້. ເມື່ອອອກຈາກເຮືອນ ແລະ ເຄື່ອນຍ້າຍ ຈະບັນທຶກຕຳແໜ່ງ ແລະ ແຈ້ງຄອບຄົວ."
+    },
+    {
+      "name": "ui_care_disclaimer",
+      "value": "ຂ້າງເທິງແມ່ນຂໍ້ມູນດູແລ ແລະ ການແຈ້ງຄວາມສ່ຽງ ບໍ່ແມ່ນການວິນິດໄສ ຫຼື ໃບສັ່ງຢາ. ການໃຊ້ຢາ ແລະ ການປິ່ນປົວ ໃຫ້ຕາມໝໍ."
+    },
+    {
+      "name": "ui_member_sim_note",
+      "value": "ສະມາຊິກມີຜົນປະຈຳປີ. ເມື່ອເປີດແລ້ວ ສາມາດເບິ່ງສະຖານະ ວັນໝົດອາຍຸ ແລະ ບ່ອນນັ່ງຄອບຄົວຢູ່ນີ້. ໃນໄລຍະພັດທະນາ ເປັນການຈຳລອງ ບໍ່ຕັດເງິນຈິງ."
+    },
+    {
+      "name": "ui_tcm_disclaimer",
+      "value": "ທາດຮ່າງກາຍ ແລະ ອະໄວຍະວະ ເປັນຂໍ້ອ້າງອີງແພດຈີນ ບໍ່ແມ່ນການວິນິດໄສ. ຖ້າບໍ່ສະບາຍ ໃຫ້ໄປຫາໝໍ."
+    },
+    {
+      "name": "ui_set_home_here",
+      "value": "ໃຊ້ຕຳແໜ່ງປັດຈຸບັນເປັນເຮືອນ"
+    },
+    {
+      "name": "ui_history_example",
+      "value": "ຕົວຢ່າງ: ຄວາມດັນສູງ 10 ປີ ແພ້ penicillin"
+    },
+    {
+      "name": "ui_tongue_weight",
+      "value": "ພື້ນຖານ: ຮູບລີ້ນມີນ້ຳໜັກສູງສຸດ ຮ່ວມກັບລາຍງານປະຈຳວັນ ມາດຕະຖານ ແລະ ອຸປະກອນ/ໂປຣໄຟລ໌. ບໍ່ແມ່ນການວິນິດໄສ."
+    },
+    {
+      "name": "ui_wake_sync_note",
+      "value": "ໃຊ້ທັນທີກັບອຸປະກອນນີ້. ອຸປະກອນອື່ນຊິງຕາມບັນຊີ."
+    },
+    {
+      "name": "ui_health_status",
+      "value": "ສະຖານະສຸຂະພາບ"
+    },
+    {
+      "name": "ui_family_first_hint",
+      "value": "ສ້າງ ຫຼື ເຂົ້າຮ່ວມຄອບຄົວໃນການຈັດການຄອບຄົວ ແລ້ວກັບມາເບິ່ງບັນທຶກຄອບຄົວ."
+    },
+    {
+      "name": "ui_elder_off_note",
+      "value": "ປິດແລ້ວ ຈະຢຸດບັນທຶກ ແລະ ແຈ້ງຄອບຄົວ. ປະຫວັດຍັງຢູ່. ຕຳແໜ່ງໃຊ້ສຳລັບການດູແລຄອບຄົວເທົ່ານັ້ນ."
+    },
+    {
+      "name": "ui_device_pwd_desc",
+      "value": "ລະຫັດຈາກໂຮງງານ 0000 ເປັນສາທາລະນະ ແລະ app ອື່ນອາດເຊື່ອມຕໍ່ອຸປະກອນທີ່ຜູກແລ້ວໄດ້. ກະລຸນາຕັ້ງລະຫັດ 4 ຫຼັກທີ່ມີພຽງທ່ານຮູ້. ລະບົບຈະຂຽນລົງອຸປະກອນ ແລ້ວ app ອື່ນຈະໃຊ້ 0000 ບໍ່ໄດ້ອີກ."
+    },
+    {
+      "name": "ui_share_points",
+      "value": "ແບ່ງປັນ app ໃຫ້ໝູ່. ເມື່ອພວກເຂົາລົງທະບຽນດ້ວຍລະຫັດຂອງທ່ານ ທ່ານໄດ້ 10 ຄະແນນ ແລະ ພວກເຂົາໄດ້ທົດລອງ 7 ວັນ."
+    },
+    {
+      "name": "ui_switch_coach",
+      "value": "ສະຫຼັບໄປໂຕະເຮັດວຽກຜູ້ດູແລ"
+    },
+    {
+      "name": "ui_switch_user",
+      "value": "ສະຫຼັບໄປພື້ນທີ່ດູແລຜູ້ໃຊ້"
+    },
+    {
+      "name": "ui_tongue_shortcut",
+      "value": "ຖ່າຍຮູບລີ້ນ / ເບິ່ງປະຫວັດ"
+    },
+    {
+      "name": "ui_privacy_desc",
+      "value": "ສາມາດສົ່ງອອກຂໍ້ມູນສຸຂະພາບສ່ວນຕົວທີ່ປົກປິດຕົວຕົນ ຫຼື ຂໍລຶບບັນທຶກສຸຂະພາບ ບັນທຶກປະເມີນຕົນເອງ ແລະ ບັນທຶກການຍິນຍອມ."
+    },
+    {
+      "name": "ui_consult_records",
+      "value": "ບັນທຶກການປຶກສາ"
+    },
+    {
+      "name": "ui_consult_detail",
+      "value": "ລາຍລະອຽດການປຶກສາ"
+    },
+    {
+      "name": "ui_home_addr",
+      "value": "ທີ່ຢູ່ເຮືອນ / ຊື່ຊຸມຊົນ"
+    },
+    {
+      "name": "ui_revoked",
+      "value": "ຖອນແລ້ວ"
+    },
+    {
+      "name": "ui_selected",
+      "value": "ເລືອກແລ້ວ"
+    },
+    {
+      "name": "ui_coach_profile_auth",
+      "value": "ໂປຣໄຟລ໌ຜູ້ດູແລ / ການຢືນຢັນ"
+    },
+    {
+      "name": "ui_pending_interpret",
+      "value": "ລໍຖ້າຕີຄວາມ"
+    },
+    {
+      "name": "ui_connect_by_mac",
+      "value": "ເຊື່ອມຕໍ່ຕາມ MAC"
+    },
+    {
+      "name": "ui_new_pwd",
+      "value": "ລະຫັດໃໝ່ (4 ຫຼັກ)"
+    },
+    {
+      "name": "ui_date_unfilled",
+      "value": "ຍັງບໍ່ໃສ່ວັນທີ"
+    },
+    {
+      "name": "ui_no_consult_records",
+      "value": "ຍັງບໍ່ມີບັນທຶກການປຶກສາ"
+    },
+    {
+      "name": "ui_tongue_recorded",
+      "value": "ບັນທຶກຮູບລີ້ນຫຼ້າສຸດແລ້ວ"
+    },
+    {
+      "name": "ui_unnamed_event",
+      "value": "ເຫດການບໍ່ມີຊື່"
+    },
+    {
+      "name": "ui_unnamed_task",
+      "value": "ໜ້າວຽກບໍ່ມີຊື່"
+    },
+    {
+      "name": "ui_unnamed_member",
+      "value": "ສະມາຊິກບໍ່ມີຊື່"
+    },
+    {
+      "name": "ui_unnamed_doc",
+      "value": "ເອກະສານບໍ່ມີຊື່"
+    },
+    {
+      "name": "ui_unnamed_goal",
+      "value": "ເປົ້າໝາຍບໍ່ມີຊື່"
+    },
+    {
+      "name": "ui_unnamed_record",
+      "value": "ບັນທຶກບໍ່ມີຊື່"
+    },
+    {
+      "name": "ui_unnamed_device",
+      "value": "ອຸປະກອນບໍ່ມີຊື່"
+    },
+    {
+      "name": "ui_org_unmarked",
+      "value": "ບໍ່ໄດ້ລະບຸສະຖາບັນ"
+    },
+    {
+      "name": "ui_unverified",
+      "value": "ຍັງບໍ່ຢືນຢັນ"
+    },
+    {
+      "name": "ui_disconnected",
+      "value": "ຍັງບໍ່ເຊື່ອມຕໍ່"
+    },
+    {
+      "name": "ui_self",
+      "value": "ຕົນເອງ"
+    },
+    {
+      "name": "ui_period_analysis",
+      "value": "ການວິເຄາະ ແລະ ຄຳແນະນຳໄລຍະນີ້"
+    },
+    {
+      "name": "ui_end_phrase",
+      "value": "ສິ້ນສຸດຮອບນີ້"
+    },
+    {
+      "name": "ui_org_unfilled",
+      "value": "ຍັງບໍ່ໃສ່ສະຖາບັນ"
+    },
+    {
+      "name": "ui_view_all_checkups",
+      "value": "ເບິ່ງການກວດທັງໝົດ"
+    },
+    {
+      "name": "ui_view_all_checkup_records",
+      "value": "ເບິ່ງບັນທຶກກວດທັງໝົດ"
+    },
+    {
+      "name": "ui_view_all_docs",
+      "value": "ເບິ່ງເອກະສານທັງໝົດ"
+    },
+    {
+      "name": "ui_view_records",
+      "value": "ເບິ່ງບັນທຶກ"
+    },
+    {
+      "name": "ui_verify",
+      "value": "ກວດສອບ"
+    },
+    {
+      "name": "ui_verifying",
+      "value": "ກຳລັງກວດສອບ…"
+    },
+    {
+      "name": "ui_profile_update_advice",
+      "value": "ຄຳແນະນຳອັບເດດໂປຣໄຟລ໌"
+    },
+    {
+      "name": "ui_per_min",
+      "value": "/ນາທີ"
+    },
+    {
+      "name": "ui_writing_device",
+      "value": "ກຳລັງຂຽນລົງອຸປະກອນ"
+    },
+    {
+      "name": "ui_loading_matrix",
+      "value": "ກຳລັງໂຫຼດມາຕຣິກຍຸດທະສາດ…"
+    },
+    {
+      "name": "ui_syncing_consult",
+      "value": "ກຳລັງຊິງການປຶກສາ"
+    },
+    {
+      "name": "ui_syncing_workbench",
+      "value": "ກຳລັງຊິງໂຕະເຮັດວຽກ"
+    },
+    {
+      "name": "ui_generating_ref",
+      "value": "ກຳລັງສ້າງຂໍ້ອ້າງອີງ…"
+    },
+    {
+      "name": "ui_reading",
+      "value": "ກຳລັງອ່ານ…"
+    },
+    {
+      "name": "ui_reading_members",
+      "value": "ກຳລັງອ່ານບັນທຶກສະມາຊິກ…"
+    },
+    {
+      "name": "ui_reading_reports",
+      "value": "ກຳລັງອ່ານລາຍງານຫຼ້າສຸດ…"
+    },
+    {
+      "name": "ui_reading_tongue",
+      "value": "ກຳລັງອ່ານຮູບລີ້ນຫຼ້າສຸດ…"
+    },
+    {
+      "name": "ui_reading_voice",
+      "value": "ກຳລັງອ່ານບັນທຶກສຽງ…"
+    },
+    {
+      "name": "ui_daily_health_records",
+      "value": "ບັນທຶກສຸຂະພາບປະຈຳວັນ"
+    },
+    {
+      "name": "ui_foot_soak",
+      "value": "ແຊ່ຕີນ"
+    },
+    {
+      "name": "ui_campaign_rules",
+      "value": "ກົດການແຄມເປນ"
+    },
+    {
+      "name": "ui_measure_ecg_once",
+      "value": "ວັດ ECG ໜຶ່ງຄັ້ງ"
+    },
+    {
+      "name": "ui_msg_records",
+      "value": "ປະຫວັດຂໍ້ຄວາມ"
+    },
+    {
+      "name": "ui_add_model",
+      "value": "ເພີ່ມໂມເດລ"
+    },
+    {
+      "name": "ui_ling",
+      "value": "ລິງ"
+    },
+    {
+      "name": "ui_parents",
+      "value": "ພໍ່ແມ່"
+    },
+    {
+      "name": "ui_soap_record",
+      "value": "ສ້າງບັນທຶກ SOAP"
+    },
+    {
+      "name": "ui_generating",
+      "value": "ກຳລັງສ້າງ…"
+    },
+    {
+      "name": "ui_gen_pair_code",
+      "value": "ສ້າງລະຫັດຈັບຄູ່"
+    },
+    {
+      "name": "ui_user_role",
+      "value": "ຜູ້ໃຊ້"
+    },
+    {
+      "name": "ui_user_login_entry",
+      "value": "ເຂົ້າຜູ້ໃຊ້"
+    },
+    {
+      "name": "ui_current_state",
+      "value": "ສະຖານະການປັດຈຸບັນ"
+    },
+    {
+      "name": "ui_confirm_save",
+      "value": "ຢືນຢັນ ແລະ ບັນທຶກ"
+    },
+    {
+      "name": "ui_offline_off",
+      "value": "ອອບລາຍກ່ອນ: ປິດ"
+    },
+    {
+      "name": "ui_offline_on",
+      "value": "ອອບລາຍກ່ອນ: ເປີດ"
+    },
+    {
+      "name": "ui_offline_pack",
+      "value": "ຊຸດສຽງອອບລາຍ (ປະໂຫຍກທົ່ວໄປ)"
+    },
+    {
+      "name": "ui_wearable_device",
+      "value": "ອຸປະກອນໃສ່"
+    },
+    {
+      "name": "ui_sys_default_model",
+      "value": "ໂມເດລເລີ່ມຕົ້ນລະບົບ"
+    },
+    {
+      "name": "ui_urgent",
+      "value": "ຮີບດ່ວນ"
+    },
+    {
+      "name": "ui_end",
+      "value": "ສິ້ນສຸດ"
+    },
+    {
+      "name": "ui_end_consult_advice",
+      "value": "ສິ້ນສຸດການປຶກສາ ແລະ ໃຫ້ຄຳແນະນຳ"
+    },
+    {
+      "name": "ui_end_submit_advice",
+      "value": "ສິ້ນສຸດ ແລະ ສົ່ງຄຳແນະນຳ"
+    },
+    {
+      "name": "ui_dimension",
+      "value": "ມິຕິ"
+    },
+    {
+      "name": "ui_overall_score",
+      "value": "ຄະແນນສຸຂະພາບລວມ"
+    },
+    {
+      "name": "ui_elder_location_short",
+      "value": "ຕຳແໜ່ງຜູ້ສູງອາຍຸ"
+    },
+    {
+      "name": "ui_organ_liver",
+      "value": "ຕັບ"
+    },
+    {
+      "name": "ui_organ_lung",
+      "value": "ປອດ"
+    },
+    {
+      "name": "ui_organ_kidney",
+      "value": "ໝາກໄຂ່ຫຼັງ"
+    },
+    {
+      "name": "ui_organ_gall",
+      "value": "ຖົງນ້ຳດີ"
+    },
+    {
+      "name": "ui_organ_spleen",
+      "value": "ມ້າມ"
+    },
+    {
+      "name": "ui_custom_supplier",
+      "value": "ຜູ້ໃຫ້ບໍລິການກຳນົດເອງ"
+    },
+    {
+      "name": "ui_custom_wake",
+      "value": "ຄຳປຸກກຳນົດເອງ"
+    },
+    {
+      "name": "ui_custom_end",
+      "value": "ຄຳປິດກຳນົດເອງ"
+    },
+    {
+      "name": "ui_tongue_constitution",
+      "value": "ລີ້ນ ແລະ ທາດຮ່າງກາຍ"
+    },
+    {
+      "name": "ui_diastolic",
+      "value": "ຄວາມດັນລຸ່ມ"
+    },
+    {
+      "name": "ui_action_advice",
+      "value": "ຄຳແນະນຳການກະທຳ"
+    },
+    {
+      "name": "ui_unbind",
+      "value": "ຖອດຜູກ"
+    },
+    {
+      "name": "ui_unbind_wearable",
+      "value": "ຖອດຜູກອຸປະກອນໃສ່"
+    },
+    {
+      "name": "ui_calculating",
+      "value": "ກຳລັງຄຳນວນ…"
+    },
+    {
+      "name": "ui_record_notify_family",
+      "value": "ບັນທຶກ ແລະ ແຈ້ງຄອບຄົວ"
+    },
+    {
+      "name": "ui_device_short",
+      "value": "ອຸປະກອນ"
+    },
+    {
+      "name": "ui_device_pwd_title",
+      "value": "ຕັ້ງລະຫັດອຸປະກອນໃສ່ໃໝ່"
+    },
+    {
+      "name": "ui_try_current_voice",
+      "value": "ຟັງຕົວຢ່າງສຽງປັດຈຸບັນ"
+    },
+    {
+      "name": "ui_try_offline_voice",
+      "value": "ຟັງຕົວຢ່າງປະໂຫຍກອອບລາຍ"
+    },
+    {
+      "name": "ui_voice_records",
+      "value": "ບັນທຶກສຽງ"
+    },
+    {
+      "name": "ui_note",
+      "value": "ໝາຍເຫດ"
+    },
+    {
+      "name": "ui_set_device_pwd_first",
+      "value": "ກະລຸນາຕັ້ງລະຫັດອຸປະກອນກ່ອນ"
+    },
+    {
+      "name": "ui_enter_name",
+      "value": "ກະລຸນາໃສ່ຊື່"
+    },
+    {
+      "name": "ui_confirm_info",
+      "value": "ກະລຸນາຢືນຢັນຂໍ້ມູນຕໍ່ໄປນີ້"
+    },
+    {
+      "name": "ui_identity",
+      "value": "ຕົວຕົນ"
+    },
+    {
+      "name": "ui_body_signal",
+      "value": "ສັນຍານຮ່າງກາຍ (ອຸປະກອນໃສ່)"
+    },
+    {
+      "name": "ui_body_info",
+      "value": "ຂໍ້ມູນຮ່າງກາຍ"
+    },
+    {
+      "name": "ui_body_state",
+      "value": "ສະພາບຮ່າງກາຍ"
+    },
+    {
+      "name": "ui_reply_ph",
+      "value": "ໃສ່ຄຳຕອບ"
+    },
+    {
+      "name": "ui_back_servicehub",
+      "value": "ກັບໄປບໍລິການທັງໝົດ"
+    },
+    {
+      "name": "ui_no_checkup_reports",
+      "value": "ຍັງບໍ່ມີລາຍງານກວດ"
+    },
+    {
+      "name": "ui_no_family_members",
+      "value": "ຍັງບໍ່ມີສະມາຊິກຄອບຄົວ"
+    },
+    {
+      "name": "ui_in_progress",
+      "value": "ກຳລັງດຳເນີນ"
+    },
+    {
+      "name": "ui_choose_elder",
+      "value": "ເລືອກຜູ້ສູງອາຍຸ"
+    },
+    {
+      "name": "ui_pass",
+      "value": "ຜ່ານ"
+    },
+    {
+      "name": "ui_spouse",
+      "value": "ຄູ່ສົມລົດ"
+    },
+    {
+      "name": "ui_pairing",
+      "value": "ກຳລັງຈັບຄູ່…"
+    },
+    {
+      "name": "ui_verify_key",
+      "value": "ກວດສອບ Key"
+    },
+    {
+      "name": "ui_verifying_key",
+      "value": "ກຳລັງກວດສອບ…"
+    },
+    {
+      "name": "ui_high",
+      "value": "ສູງ"
+    },
+    {
+      "name": "ui_coating_prefix",
+      "value": "} · ເຄືອບ "
+    },
+    {
+      "name": "ui_followup_disclaimer",
+      "value": "ແຜນຕິດຕາມເປັນພຽງການເຕືອນດູແລ ບໍ່ແທນຄຳເຫັນໝໍ. ຖ້າສຸກເສີນ ໃຫ້ໄປຫາໝໍທັນທີ."
+    },
+    {
+      "name": "ui_disease_empty_hint",
+      "value": "ຫຼັງຕື່ມປະຫວັດ ຫຼື ແທັກພະຍາດຮື້ຮັ້ງ ກາດພະຍາດທີ່ກົງກັນຈະສະແດງຢູ່ນີ້. ອາດເບິ່ງສັນຍານອັນຕະລາຍທົ່ວໄປຂ້າງລຸ່ມນຳ."
+    },
+    {
+      "name": "ui_home_pos_required",
+      "value": "ຕຳແໜ່ງເຮືອນ (ຕ້ອງຕັ້ງກ່ອນເປີດ)"
+    },
+    {
+      "name": "ui_family_data_scope",
+      "value": "ຂໍ້ມູນສຸຂະພາບຄອບຄົວສະແດງຕາມຂອບເຂດທີ່ອະນຸຍາດ. ການປ່ຽນສະມາຊິກຈະຊິງສະມາຊິກເລີ່ມຕົ້ນຂອງບັນຊີ."
+    },
+    {
+      "name": "ui_pwd_local_note",
+      "value": "ລະຫັດເກັບໄວ້ພຽງເຄື່ອງນີ້ ແລະ ບັນຊີຂອງທ່ານ ສຳລັບການກູ້ຄືນເມື່ອປ່ຽນເຄື່ອງ."
+    },
+    {
+      "name": "ui_period_question",
+      "value": "ປະຈຳເດືອນຂອງຂ້ອຍບໍ່ສະໝໍ່າສະເໝີໄລຍະນີ້. ຂ້ອຍຢາກຮູ້ວິທີດູແລປະຈຳວັນ ແລະ ສັນຍານທີ່ຕ້ອງໄປຫາໝໍ."
+    },
+    {
+      "name": "ui_ring_connected_ecg",
+      "value": "ແຫວນເຊື່ອມຕໍ່ແລ້ວ ສາມາດວັດຈັງຫວະຫົວໃຈ"
+    },
+    {
+      "name": "ui_ring_not_connected_ecg",
+      "value": "ແຫວນຍັງບໍ່ເຊື່ອມຕໍ່: ເຊື່ອມຕໍ່ IZ18 ກ່ອນວັດ"
+    },
+    {
+      "name": "ui_coach_workbench_sub",
+      "value": "ຕິດຕາມທຸກການປຶກສາ ແລະ ຮັບທຸກການຍົກລະດັບ."
+    },
+    {
+      "name": "ui_disease_matrix_intro",
+      "value": "ຈັບຄູ່ຕາມມາຕຣິກຍຸດທະສາດດູແລພະຍາດຮື້ຮັ້ງ ແລະ ຮ້າຍແຮງ V1.0: ຕົວຊີ້ວັດສຳຄັນ ຈັງຫວະຕິດຕາມ ສັນຍານຮ້າຍແຮງຂຶ້ນ ແລະ ຂອບເຂດການສື່ສານ."
+    },
+    {
+      "name": "ui_followup_from_reports",
+      "value": "ຄຳແນະນຳ ແລະ ແຜນຕິດຕາມຈາກລາຍງານຫຼ້າສຸດ. ເວລາ ແລະ ລາຍການທີ່ແນ່ນອນ ຕາມໝໍ."
+    },
+    {
+      "name": "ui_coach_specialties",
+      "value": "ຄວາມຊ່ຽວຊານ ແນະນຳ ສະຖານະຢືນຢັນ"
+    },
+    {
+      "name": "ui_coach_data_source",
+      "value": "ຂໍ້ມູນຈາກ /professional/profile /professional/consultations /clinical/escalations/stats. ມີພຽງບັນຊີຜູ້ຊ່ຽວຊານເຫັນ."
+    },
+    {
+      "name": "ui_one_voice_per_account",
+      "value": "ໜຶ່ງບັນຊີໃຊ້ສຽງຄລາວດຽວ. ເມື່ອເລືອກແລ້ວ ຊິງທັນທີ ແລະ ການອ່ານທັງໝົດໃຊ້ຮ່ວມກັນ."
+    },
+    {
+      "name": "ui_past_history_ph",
+      "value": "ປະຫວັດພະຍາດ (ໜຶ່ງແຖວໜຶ່ງລາຍການ ປະຫວ່າງໄດ້)"
+    },
+    {
+      "name": "ui_no_registered_device",
+      "value": "ຍັງບໍ່ມີອຸປະກອນລົງທະບຽນ · ສະແກນເພື່ອເຊື່ອມຕໍ່"
+    },
+    {
+      "name": "ui_no_daily_summary",
+      "value": "ຍັງບໍ່ມີສະຫຼຸບປະຈຳວັນ. ບັນທຶກມື້ນີ້ຈະສະແດງຫຼັງສະຫຼຸບເວລາ 23:50."
+    },
+    {
+      "name": "ui_no_voice_records",
+      "value": "ຍັງບໍ່ມີບັນທຶກສຽງ. ປຸກສ່ຽວອານແລ້ວເວົ້າໜຶ່ງປະໂຫຍກ ຈະສະແດງຢູ່ນີ້."
+    },
+    {
+      "name": "ui_no_daily_report",
+      "value": "ຍັງບໍ່ມີລາຍງານປະຈຳວັນຫຼ້າສຸດ. ການບັນທຶກອາການ ຄວາມຮູ້ສຶກເວລານອນ ແລະ ອາລົມ ຈະເຮັດໃຫ້ການປະເມີນທາດຮ່າງກາຍຖືກຕ້ອງຂຶ້ນ."
+    },
+    {
+      "name": "ui_family_archive_hint",
+      "value": "ເບິ່ງບັນທຶກສຸຂະພາບ ການກວດ ແລະ ສະຫຼຸບປະຈຳວັນຂອງສະມາຊິກ. ການປ່ຽນສະມາຊິກຈະເປີດໜ້າບັນທຶກ."
+    },
+    {
+      "name": "ui_radar_basis",
+      "value": "ຄຳນວນຈາກໂປຣໄຟລ໌ ການກວດ ແລະ ຂໍ້ມູນອຸປະກອນ. ມິຕິທີ່ຂາດຄິດເປັນ 0"
+    },
+    {
+      "name": "ui_no_constitution",
+      "value": "ຍັງບໍ່ມີບັນທຶກທາດຮ່າງກາຍ. ຄວນເຮັດແບບທົດສອບກ່ອນ."
+    },
+    {
+      "name": "ui_no_chronic_match",
+      "value": "ຍັງບໍ່ພົບການວິນິດໄສພະຍາດຮື້ຮັ້ງທີ່ຊັດເຈນໃນໂປຣໄຟລ໌"
+    },
+    {
+      "name": "ui_wake_default_note",
+      "value": "ແຕ່ລະບັນຊີຕັ້ງເອງໄດ້. ຄ່າເລີ່ມຕົ້ນ \"ສະບາຍດີສ່ຽວອານ\" / \"ສິ້ນສຸດຮອບນີ້\"."
+    },
+    {
+      "name": "ui_morning_time_window",
+      "value": "ເມື່ອເປີດ app ຄັ້ງທຳອິດລະຫວ່າງ 05:00–11:00 ຜູ້ດູແລ AI ຈະລວມການນອນຫຼ້າສຸດ ຫົວໃຈ/SpO2 ແລະ ການຕິດຕາມຂ້າງໜ້າເຂົ້າກັນ."
+    },
+    {
+      "name": "ui_daily_data_evidence",
+      "value": "ຂໍ້ມູນສຸຂະພາບປະຈຳວັນ (ຫຼັກຖານທາດຮ່າງກາຍ)"
+    },
+    {
+      "name": "ui_points_disclaimer",
+      "value": "ຄະແນນ ແລະ ການທົດລອງ ຕາມກົດຂອງແພລດຟອມ. ສິດຕີຄວາມສຸດທ້າຍເປັນຂອງແພລດຟອມ."
+    },
+    {
+      "name": "ui_combined_basis",
+      "value": "ຮ່ວມກັບໂປຣໄຟລ໌ ການກວດ ແລະ ອຸປະກອນ"
+    },
+    {
+      "name": "ui_morning_advice_tail",
+      "value": "ໃຫ້ຈຸດເນັ້ນ ແລະ ຄຳແນະນຳໜຶ່ງສຳລັບມື້ນີ້. ລຳນຳດີມີການອ່ານ ປິດໄດ້ຢູ່ນີ້."
+    },
+    {
+      "name": "ui_contact_ph",
+      "value": "ຕິດຕໍ່ (ໂທ / WeChat ຕາມໃຈ)"
+    },
+    {
+      "name": "ui_organ_basis",
+      "value": "ຄະແນນອະໄວຍະວະມາຈາກແນວໂນ້ມທາດຮ່າງກາຍ ແລະ ສະພາບປັດຈຸບັນ. ເປັນຂໍ້ອ້າງອີງແພດຈີນເທົ່ານັ້ນ"
+    },
+    {
+      "name": "ui_parse_pending_hint",
+      "value": "ຍັງບໍ່ໄດ້ສ້າງຂໍ້ຄວາມວິເຄາະ. ກົດ \"ວິເຄາະ\" ມຸມຂວາເທິງ."
+    },
+    {
+      "name": "ui_record_interval",
+      "value": "ໄລຍະບັນທຶກ (ນາທີ 10–120)"
+    },
+    {
+      "name": "ui_device_name_ph",
+      "value": "ຊື່ອຸປະກອນ ຕົວຢ່າງ ສ່ຽວຈື້ຫ້ອງຮັບແຂກ"
+    },
+    {
+      "name": "ui_device_caps_more",
+      "value": "ຄວາມສາມາດອຸປະກອນ / ເບິ່ງເພີ່ມ"
+    },
+    {
+      "name": "ui_score_basis",
+      "value": "ຄະແນນຄຳນວນຈາກບັນທຶກສຸຂະພາບຫຼ້າສຸດ ແລະ ລະດັບຄວາມສ່ຽງ. ບໍ່ແທນການຕັດສິນຂອງໝໍ"
+    },
+    {
+      "name": "ui_score_dynamic",
+      "value": "ຄະແນນຄຳນວນຄືນທຸກ 10 ນາທີ. ປະຫວັດສຳລັບການຈັດການສຸຂະພາບເທົ່ານັ້ນ."
+    },
+    {
+      "name": "ui_report_no_followup",
+      "value": "ລາຍງານນີ້ບໍ່ໃຫ້ຄຳແນະນຳຕິດຕາມທີ່ຊັດເຈນ. ຖ້າໝໍນັດແລ້ວ ໃຫ້ຕາມໝໍ."
+    },
+    {
+      "name": "ui_no_checkup_in_filter",
+      "value": "ບໍ່ມີລາຍງານກວດໃນຕົວກອງນີ້"
+    },
+    {
+      "name": "ui_situation_ph",
+      "value": "ອະທິບາຍສະຖານະການ (ອາການ ເວລາ ສິ່ງທີ່ເຮັດແລ້ວ)"
+    },
+    {
+      "name": "ui_escalation_intro",
+      "value": "ໂອນໄປຫາຜູ້ດູແລ ຝ່າຍສະໜັບສະໜູນ ຫຼື ການດຳເນີນການຮີບດ່ວນ. ອະທິບາຍສະຖານະການ ແລ້ວທີມຈະຕິດຕໍ່."
+    },
+    {
+      "name": "ui_mac_ph",
+      "value": "ໃສ່ MAC ອຸປະກອນ ຕົວຢ່າງ E1:21:8C:AF:A4:5E"
+    },
+    {
+      "name": "ui_pair_code_ph",
+      "value": "ໃສ່ລະຫັດຈັບຄູ່ 6 ຫຼັກຈາກອຸປະກອນ"
+    },
+    {
+      "name": "ui_no_settable_family",
+      "value": "ຍັງບໍ່ມີສະມາຊິກທີ່ຕັ້ງຄ່າໄດ້"
+    },
+    {
+      "name": "ui_no_tongue_records",
+      "value": "ຍັງບໍ່ມີບັນທຶກລີ້ນ. ຖ່າຍຮູບລີ້ນ ເພື່ອການວິເຄາະຖືກຕ້ອງຂຶ້ນ."
+    },
+    {
+      "name": "ui_not_diagnosis",
+      "value": "ນີ້ແມ່ນຂໍ້ມູນດູແລ ບໍ່ແທນການວິນິດໄສ ໃບສັ່ງຢາ ຫຼື ການພະຍາກອນຂອງໝໍ."
+    },
+    {
+      "name": "ui_ring_sync_desc",
+      "value": "ຫຼັງເຊື່ອມຕໍ່ ຈະອ່ານ ແລະ ສົ່ງຫົວໃຈ/ຄວາມດັນ/SpO2/HRV/ອຸນຫະພູມ/ຄວາມຄຽດ/MET/ການນອນ/ກ້າວ (ປະເພດສະສົມ ສົ່ງພຽງສ່ວນເພີ່ມມື້ນີ້)"
+    },
+    {
+      "name": "ui_red_flag",
+      "value": "ສັນຍານອັນຕະລາຍທົ່ວໄປ · ໄປຫາໝໍ/ໂທ 120 ທັນທີ"
+    },
+    {
+      "name": "ui_partial_recent",
+      "value": "ຕົວຊີ້ວັດບາງອັນເປັນບັນທຶກຫຼ້າສຸດ ບໍ່ແມ່ນເວລາຈິງ"
+    },
+    {
+      "name": "ui_bg_wake_note",
+      "value": "ເຮັດວຽກເມື່ອລັອກ ຫຼື ພື້ນຫຼັງ. ປ່ອຍໄມໂຄຣເວລາສຽງສົດ."
+    },
+    {
+      "name": "ui_default_300m",
+      "value": "ຄ່າເລີ່ມຕົ້ນ 300 ແມັດ ບັນທຶກສູງສຸດໜຶ່ງລາຍການຕໍ່ໄລຍະທີ່ຕັ້ງ"
+    },
+    {
+      "name": "tg_constitution_prefix",
+      "value": "ທາດຮ່າງກາຍໃນໂປຣໄຟລ໌: "
+    },
+    {
+      "name": "hp_wearable_stale",
+      "value": "ເກົ່າ "
+    },
+    {
+      "name": "me_group_safety",
+      "value": "ຄອບຄົວ ແລະ ຄວາມປອດໄພ"
+    },
+    {
+      "name": "me_group_settings",
+      "value": "ການຕັ້ງຄ່າ ແລະ ຊ່ວຍເຫຼືອ"
+    },
+    {
+      "name": "me_bg_monitor",
+      "value": "ການຕິດຕາມເບື້ອງຫຼັງ"
+    },
+    {
+      "name": "me_bg_monitor_sub",
+      "value": "ຮັກສາການເຮັດວຽກ / ຕິດຕາມ / ຊິງຄ໌"
+    },
+    {
+      "name": "inv_qr_hint",
+      "value": "ສະແກນແລ້ວຈະດາວໂຫຼດເວີຊັນທີ່ກົງກັບລະບົບໂທລະສັບ"
+    },
+    {
+      "name": "inv_copy_link",
+      "value": "ຄັດລອກລິ້ງເຊີນ"
+    },
+    {
+      "name": "inv_share",
+      "value": "ແບ່ງປັນຄຳເຊີນ"
     }
   ]
 }

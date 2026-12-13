@@ -41,6 +41,19 @@ public class SessionStore {
 
     public String memberId() { return clean(prefs.getString("member_id", "")); }
 
+    /** 问询称呼需按年龄/性别变化；由成员档案接口成功后缓存。 */
+    public void saveMemberDemographics(String gender, String birthDate) {
+        prefs.edit()
+                .putString("member_gender", clean(gender))
+                .putString("member_birth_date", clean(birthDate))
+                .apply();
+    }
+
+    public String memberGender() { return clean(prefs.getString("member_gender", "")); }
+
+    public String memberBirthDate() { return clean(prefs.getString("member_birth_date", "")); }
+
+
     public String conversationId() { return clean(prefs.getString("conversation_id", "")); }
 
     public String refreshToken() { return clean(prefs.getString("refresh_token", "")); }
@@ -83,9 +96,13 @@ public class SessionStore {
     public void clear() {
         prefs.edit().clear().apply();
         // 换账号必须清除智能穿戴设备绑定，否则新账号可能复用旧账号的 ingest token。
+        // P0（2026-12-11）：多设备列表 wearable_device_list 也必须清，否则它保存的
+        // active_mac/快照会被 ensureActive 恢复成"当前设备"，把别家的 IZ18 显示到新账号上。
         try {
             appContext.getSharedPreferences("ring_device", Context.MODE_PRIVATE).edit().clear().apply();
             appContext.getSharedPreferences("ring_connection", Context.MODE_PRIVATE).edit().clear().apply();
+            appContext.getSharedPreferences("wearable_device_list", Context.MODE_PRIVATE)
+                    .edit().clear().apply();
         } catch (Throwable ignored) {
         }
     }

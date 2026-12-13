@@ -18,7 +18,7 @@
     <string name="voice_robot_uploading">Saving sample…</string>
     <string name="voice_robot_sample_failed">Sample upload failed: </string>
     <string name="voice_robot_sample_read_failed">Could not read sample: </string>
-    <string name="home_metrics_title">Dữ liệu sức khỏe</string>
+    <string name="home_metrics_title">Dữ liệu thiết bị đeo</string>
     <string name="care_score_unit">điểm</string>
     <string name="elder_ai_title">Huấn luyện viên sức khỏe AI</string>
     <string name="elder_ai_capability">Hiểu báo cáo và đưa lời khuyên chăm sóc tại nhà</string>

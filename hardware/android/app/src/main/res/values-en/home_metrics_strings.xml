@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">Connected</string>
+    <string name="home_chip_disconnected">Disconnected</string>
+    <string name="home_chip_unbound">No device</string>
+    <string name="home_chip_sync">Synced %1$s</string>
+    <string name="home_chip_never">Not synced yet</string>
+    <string name="home_chip_optical">Optical estimate</string>
+    <string name="home_anomaly_line">%1$s %2$s · needs review</string>
+    <string name="home_anomaly_more">%1$d more</string>
+    <string name="home_baseline_title">%1$s · 14-day baseline</string>
+    <string name="home_baseline_expand">Show</string>
+    <string name="home_baseline_collapse">Hide</string>
+    <string name="home_baseline_loading">Loading trend…</string>
+    <string name="home_baseline_empty">Not enough data in the last 14 days</string>
+    <string name="home_baseline_stat_baseline">Baseline %1$s</string>
+    <string name="home_baseline_stat_latest">Latest %1$s</string>
+    <string name="home_baseline_stat_threshold">Alert line %1$s</string>
+    <string name="home_baseline_caveat">Personal trend only, not a clinical measurement</string>
+    <string name="home_chip_stale">Stale %1$s</string>
+    <string name="wearable_low_battery_10">Device battery is only %1$d%%, please charge soon</string>
+    <string name="wearable_battery_stale">Battery reading is old and may be outdated</string>
+    <string name="wearable_stale_never">No device data yet. Make sure the device is on and near the phone</string>
+    <string name="wearable_stale_minutes">No device update for %1$d min; it may be disconnected or out of battery</string>
+    <string name="wearable_stale_hours">No device update for %1$d h; check battery or whether it is worn</string>
+    <string name="wearable_stale_action">Sync now</string>
+    <string name="wearable_battery_label">Battery</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · Charging</string>
+    <string name="wearable_battery_aging_suffix"> · Older reading</string>
+    <string name="wearable_battery_stale_fmt">%1$s %2$d%% (read at %3$s, not current)</string>
+    <string name="wearable_battery_suspect_fmt">%1$s %2$d%% · reading unreliable</string>
+    <string name="wearable_battery_unknown">Battery unknown</string>
+    <string name="wearable_battery_verify">Charge the device and check again. A high battery that never changes usually means the device is disconnected or out of power.</string>
+    <string name="wearable_sync_running">Syncing, please wait…</string>
+    <string name="wearable_device_asleep_body">The device has not responded for a while, which usually means it is asleep. Put it on the charger for 10–15 seconds, then take it off to resume syncing.</string>
+</resources>

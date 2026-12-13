@@ -4518,7 +4518,7 @@
     },
     {
       "name": "hp_chat_welcome",
-      "value": "สวัสดี {0}\nวันนี้ร่างกายและใจเป็นอย่างไรบ้าง เล่าได้ตามจังหวะของคุณ หรือเขียนสิ่งที่อยากรู้ลงไป"
+      "value": "สวัสดี {0}\nวันนี้ร่างกายและใจเป็นอย่างไรบ้าง เล่าได้ตามจังหวะของคุณ และพูดคุยคำถามเกี่ยวกับการดูแลกับฉัน"
     },
     {
       "name": "hp_chat_hint",
@@ -5695,6 +5695,1946 @@
     {
       "name": "ia_entry_followup",
       "value": "แผนติดตามผล"
+    },
+    {
+      "name": "network_reason",
+      "value": "ใช้สำหรับเข้าถึงบริการ Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "background_reason",
+      "value": "ใช้สำหรับซิงค์ข้อมูลสุขภาพเบื้องหลัง"
+    },
+    {
+      "name": "reminder_reason",
+      "value": "ใช้สำหรับส่งการแจ้งเตือนสุขภาพ"
+    },
+    {
+      "name": "hp_my_care_title",
+      "value": "การดูแลของฉัน"
+    },
+    {
+      "name": "hp_my_care_sub",
+      "value": "ผู้ดูแล AI · การดำเนินการและแผนวันนี้"
+    },
+    {
+      "name": "os_intro",
+      "value": "รายการที่ใช้น้อยจะอยู่ที่นี่ ฟีเจอร์ที่ใช้บ่อยยังอยู่ในหน้า \"ของฉัน\""
+    },
+    {
+      "name": "os_group_care",
+      "value": "การดูแลและครอบครัว"
+    },
+    {
+      "name": "os_group_health",
+      "value": "สุขภาพและบันทึก"
+    },
+    {
+      "name": "os_group_voice",
+      "value": "เสียงและตัวช่วย"
+    },
+    {
+      "name": "os_group_settings",
+      "value": "การตั้งค่าและการอนุญาต"
+    },
+    {
+      "name": "os_share_card",
+      "value": "แชร์การ์ดสุขภาพ"
+    },
+    {
+      "name": "os_share_card_sub",
+      "value": "สร้างการ์ดสุขภาพรายวัน/รายสัปดาห์ แล้วแชร์ให้ครอบครัว"
+    },
+    {
+      "name": "os_child_mode",
+      "value": "โหมดเด็ก"
+    },
+    {
+      "name": "os_child_on",
+      "value": "เปิดแล้ว · หน้าแรกใช้คำเรียกแบบเด็ก"
+    },
+    {
+      "name": "os_child_off",
+      "value": "สำหรับเด็กในบ้าน (แบบเบา)"
+    },
+    {
+      "name": "os_safety_sub",
+      "value": "AI ผู้ดูแลทำอะไรได้และไม่ได้"
+    },
+    {
+      "name": "os_consent_sub",
+      "value": "ดู ยอมรับ หรือเพิกถอนความยินยอม"
+    },
+    {
+      "name": "os_monitor",
+      "value": "การตรวจสอบเบื้องหลัง"
+    },
+    {
+      "name": "os_monitor_sub",
+      "value": "คงการทำงาน / ตรวจสอบ / ซิงค์"
+    },
+    {
+      "name": "kb_intro",
+      "value": "คลังส่วนตัวแยกตามบัญชี บัญชีอื่นมองไม่เห็น"
+    },
+    {
+      "name": "kb_ask_title",
+      "value": "ถามคลังของฉัน"
+    },
+    {
+      "name": "kb_ask_sub",
+      "value": "ค้นเฉพาะคลังของฉัน คำตอบอ้างอิง [P#]"
+    },
+    {
+      "name": "kb_ask_hint",
+      "value": "เช่น ยาของฉันมีข้อห้ามอะไรบ้าง?"
+    },
+    {
+      "name": "kb_ask_action",
+      "value": "ถาม"
+    },
+    {
+      "name": "kb_asking",
+      "value": "กำลังค้นหา…"
+    },
+    {
+      "name": "kb_docs_empty",
+      "value": "ยังไม่มีเอกสารส่วนตัว อัปโหลด PDF/รูป แล้วคำตอบจะอ้างอิงเฉพาะเนื้อหาของคุณ"
+    },
+    {
+      "name": "kb_note_title",
+      "value": "เพิ่มบันทึก"
+    },
+    {
+      "name": "kb_note_title_hint",
+      "value": "หัวข้อ"
+    },
+    {
+      "name": "kb_note_content_hint",
+      "value": "เนื้อหา"
+    },
+    {
+      "name": "kb_note_save",
+      "value": "บันทึกไปยังคลังของฉัน"
+    },
+    {
+      "name": "kb_enc_note",
+      "value": "คลังเข้ารหัสตั้งแต่ต้นทางถึงปลายทาง (L2) และการจัดการกุญแจมีเฉพาะ Android; HarmonyOS รองรับเฉพาะถาม-ตอบและบันทึก"
+    },
+    {
+      "name": "cm_empty",
+      "value": "ยังไม่มีบันทึกการสนทนา ไปคุยกับ AI ผู้ดูแลใน \"สอบถาม\" แล้วจะปรากฏที่นี่"
+    },
+    {
+      "name": "rb_device_title",
+      "value": "อุปกรณ์เสียง Lingdong"
+    },
+    {
+      "name": "rb_hint",
+      "value": "กรอกหมายเลขอุปกรณ์บนหน้าจอ (หรือรหัสจับคู่ 6 หลัก) แล้วยืนยันบนอุปกรณ์"
+    },
+    {
+      "name": "rb_hint_ph",
+      "value": "หมายเลขอุปกรณ์ / รหัสจับคู่"
+    },
+    {
+      "name": "rb_pair",
+      "value": "สร้างการยืนยันจับคู่"
+    },
+    {
+      "name": "rb_pairing",
+      "value": "กำลังสร้าง…"
+    },
+    {
+      "name": "rb_mine",
+      "value": "หุ่นยนต์ Lingdong ของฉัน"
+    },
+    {
+      "name": "rb_empty",
+      "value": "ยังไม่ได้ผูกหุ่นยนต์ Lingdong"
+    },
+    {
+      "name": "ws_empty",
+      "value": "สัปดาห์นี้ยังไม่มีข้อมูลให้สรุป บันทึกต่อเนื่องสัก 2-3 วันแล้วกลับมาดู"
+    },
+    {
+      "name": "ws_tip",
+      "value": "คำแนะนำหนึ่งข้อสำหรับสัปดาห์หน้า"
+    },
+    {
+      "name": "fc_msg_ph",
+      "value": "ฝากข้อความถึงครอบครัว…"
+    },
+    {
+      "name": "fc_fest_title",
+      "value": "กำลังจะมาถึง (ภายใน 45 วัน)"
+    },
+    {
+      "name": "fc_fest_empty",
+      "value": "ไม่มีวันหยุดหรือวันเกิดพิเศษภายใน 45 วัน"
+    },
+    {
+      "name": "cs_title",
+      "value": "บัตรคำพูดสำหรับผู้ดูแล"
+    },
+    {
+      "name": "cs_sub",
+      "value": "ไม่กินยา / ถามซ้ำ / อารมณ์แปรปรวน / ไม่ยอมพบแพทย์ พูดตามนี้"
+    },
+    {
+      "name": "cs_empty",
+      "value": "โหลดคำพูดไม่สำเร็จ กดรีเฟรชมุมขวาบน"
+    },
+    {
+      "name": "bo_title",
+      "value": "สภาวะผู้ดูแล"
+    },
+    {
+      "name": "bo_sub",
+      "value": "6 คำถาม ดูว่าคุณเหนื่อยแค่ไหน"
+    },
+    {
+      "name": "bo_opt0",
+      "value": "ไม่เคย"
+    },
+    {
+      "name": "bo_opt1",
+      "value": "นานๆ ครั้ง"
+    },
+    {
+      "name": "bo_opt2",
+      "value": "บางครั้ง"
+    },
+    {
+      "name": "bo_opt3",
+      "value": "บ่อย"
+    },
+    {
+      "name": "bo_opt4",
+      "value": "เสมอ"
+    },
+    {
+      "name": "pv_title",
+      "value": "ความเป็นส่วนตัวและการอนุญาต"
+    },
+    {
+      "name": "pv_sub",
+      "value": "ดูว่ามีการเก็บอะไรบ้าง และเพิกถอนได้ทุกเมื่อ"
+    },
+    {
+      "name": "pv_reading",
+      "value": "กำลังอ่านสถานะ…"
+    },
+    {
+      "name": "pv_loc_on",
+      "value": "เปิดแล้ว: รายงานตำแหน่งตามการตั้งค่า"
+    },
+    {
+      "name": "pv_loc_off",
+      "value": "ปิดแล้ว: ไม่รายงาน ไม่แจ้งเตือน"
+    },
+    {
+      "name": "pv_loc_off_action",
+      "value": "ปิดตำแหน่ง"
+    },
+    {
+      "name": "pv_health_title",
+      "value": "เสียงและการปรึกษาสุขภาพ"
+    },
+    {
+      "name": "pv_health_sub",
+      "value": "บันทึกความยินยอมแล้ว เพิกถอนได้ทุกเมื่อ"
+    },
+    {
+      "name": "pv_revoke",
+      "value": "เพิกถอนการอนุญาต"
+    },
+    {
+      "name": "pv_mic_note",
+      "value": "สิทธิ์ไมโครโฟนควบคุมโดยระบบ ปิดแล้วคำปลุกจะหยุดด้วย แก้ไขได้ในการตั้งค่าระบบ"
+    },
+    {
+      "name": "mc_title",
+      "value": "ปรึกษาการใช้ยา"
+    },
+    {
+      "name": "mc_intro",
+      "value": "ถ่ายกล่องยาหรือพิมพ์ชื่อยา แล้วถามว่าเหมาะกับคุณไหม ไม่สั่งยา ไม่แก้คำสั่งแพทย์ สงสัยให้ปรึกษาแพทย์หรือเภสัชกร"
+    },
+    {
+      "name": "mc_hint",
+      "value": "เช่น ยานี้เหมาะกับฉันไหม? ฉันกินยาลดความดันอยู่"
+    },
+    {
+      "name": "mc_action",
+      "value": "เริ่มปรึกษา"
+    },
+    {
+      "name": "mc_busy",
+      "value": "กำลังปรึกษา…"
+    },
+    {
+      "name": "rp_title",
+      "value": "ใบส่งต่อแพทย์"
+    },
+    {
+      "name": "rp_intro",
+      "value": "รวมโรคเรื้อรัง ยา ตัวชี้วัดสำคัญ และผลตรวจล่าสุดไว้ในหน้าเดียวให้แพทย์ดู"
+    },
+    {
+      "name": "rp_empty",
+      "value": "ยังไม่มีข้อมูลสร้างใบส่งต่อ กรอกโปรไฟล์ ยา และผลตรวจก่อน"
+    },
+    {
+      "name": "gf_title",
+      "value": "รั้วหลายพื้นที่"
+    },
+    {
+      "name": "gf_intro",
+      "value": "นอกจากบ้าน เพิ่มรั้วที่ทำงาน บ้านลูก ฯลฯ เข้า-ออกจะแจ้งครอบครัว"
+    },
+    {
+      "name": "gf_add_title",
+      "value": "เพิ่มรั้ว"
+    },
+    {
+      "name": "gf_name_ph",
+      "value": "ชื่อรั้ว เช่น บ้านลูกชาย"
+    },
+    {
+      "name": "gf_radius_ph",
+      "value": "รัศมี (ม. ค่าเริ่มต้น 300)"
+    },
+    {
+      "name": "gf_add_action",
+      "value": "เพิ่มรั้วที่ตำแหน่งปัจจุบัน"
+    },
+    {
+      "name": "gf_list_title",
+      "value": "รั้วที่มีอยู่"
+    },
+    {
+      "name": "gf_empty",
+      "value": "ยังไม่มีรั้วเพิ่มเติม มีเฉพาะตำแหน่งบ้าน"
+    },
+    {
+      "name": "fk_title",
+      "value": "ตรวจแรกประจำวัน"
+    },
+    {
+      "name": "fk_result_title",
+      "value": "ผลตรวจแรกวันนี้"
+    },
+    {
+      "name": "fk_result_sub",
+      "value": "สร้างหลังถ่ายรูปหน้าและลิ้น เพื่อดูสภาพวันนี้แบบแรก ไม่ใช่การวินิจฉัย"
+    },
+    {
+      "name": "fk_history_empty",
+      "value": "ยังไม่มีประวัติตรวจแรก"
+    },
+    {
+      "name": "fk_face_done",
+      "value": "ถ่ายรูปหน้าแล้ว"
+    },
+    {
+      "name": "fk_tongue_done",
+      "value": "ถ่ายรูปลิ้นแล้ว"
+    },
+    {
+      "name": "ss_sub",
+      "value": "แจ้งครอบครัวพร้อมตำแหน่ง หรือโทร 120 ในแตะเดียว"
+    },
+    {
+      "name": "ss_intro",
+      "value": "แจ้งครอบครัวและแชร์ตำแหน่ง ไม่โทร 120 อัตโนมัติ หากเจ็บหน้าอก หายใจลำบาก รู้สึกตัวน้อย ให้โทร 120 ทันที"
+    },
+    {
+      "name": "ss_notify",
+      "value": "แจ้งครอบครัว (พร้อมตำแหน่ง)"
+    },
+    {
+      "name": "ss_notifying",
+      "value": "กำลังแจ้ง…"
+    },
+    {
+      "name": "ss_call_120",
+      "value": "โทร 120 แตะเดียว"
+    },
+    {
+      "name": "ss_call_family",
+      "value": "โทรหาครอบครัว"
+    },
+    {
+      "name": "ss_note",
+      "value": "SOS จะแจ้งเตือนในครอบครัว หากเครือข่ายผิดปกติให้โทรตรง อย่ารอ"
+    },
+    {
+      "name": "ss_manual_120",
+      "value": "กรุณาโทร 120 ด้วยตนเอง"
+    },
+    {
+      "name": "ci_sub",
+      "value": "ตื่นแล้ว / ออกไปแล้ว / กลับมาแล้ว แตะเดียวบอกครอบครัว"
+    },
+    {
+      "name": "dl_sub",
+      "value": "จีนกลาง / กวางตุ้ง / เสฉวน"
+    },
+    {
+      "name": "dl_note",
+      "value": "ภาษาถิ่นมีผลเฉพาะการอ่านออกเสียงและการรู้จำเสียง ไม่กระทบการพิมพ์ถาม"
+    },
+    {
+      "name": "ct_title",
+      "value": "ทดสอบธาตุร่างกาย"
+    },
+    {
+      "name": "ct_intro_title",
+      "value": "แบบทดสอบธาตุร่างกาย 27 ข้อ"
+    },
+    {
+      "name": "ct_intro_body",
+      "value": "ตอบตามความรู้สึกจริง 3 เดือนล่าสุด ไม่มีถูกผิด ผลจะรวมกับข้อมูลอุปกรณ์และโปรไฟล์สุขภาพ"
+    },
+    {
+      "name": "ct_disclaimer",
+      "value": "ใช้เพื่ออ้างอิงสุขภาพเท่านั้น ไม่ใช่แบบมาตรฐานแห่งชาติ และไม่ใช่การวินิจฉัย"
+    },
+    {
+      "name": "ct_opt0",
+      "value": "ไม่มี"
+    },
+    {
+      "name": "ct_opt1",
+      "value": "นานๆ ครั้ง"
+    },
+    {
+      "name": "ct_opt2",
+      "value": "บางครั้ง"
+    },
+    {
+      "name": "ct_opt3",
+      "value": "บ่อย"
+    },
+    {
+      "name": "ct_opt4",
+      "value": "เสมอ"
+    },
+    {
+      "name": "ct_submit",
+      "value": "ส่งแบบทดสอบ"
+    },
+    {
+      "name": "ct_submitting",
+      "value": "กำลังส่ง…"
+    },
+    {
+      "name": "ct_note",
+      "value": "ผลจะใช้ใน \"วิเคราะห์สุขภาพ\" ร่วมกับข้อมูลอุปกรณ์และโปรไฟล์ หากไม่สบายหรือมีคำถามเรื่องยา ปรึกษาแพทย์"
+    },
+    {
+      "name": "pc_meal_done",
+      "value": "บันทึกสามมื้อวันนี้แล้ว จะแจ้งเตือนตามโปรไฟล์"
+    },
+    {
+      "name": "pc_meal_todo",
+      "value": "หลังบันทึกสามมื้อ ระบบจะแจ้งเตือนตามโปรไฟล์"
+    },
+    {
+      "name": "hr_subtitle",
+      "value": "เสียง + แจ้งเตือนตามเวลา"
+    },
+    {
+      "name": "hr_hint",
+      "value": "ตั้งเวลาครั้งเดียว หรือทำซ้ำทุกวัน / วันทำงาน / วันหยุด"
+    },
+    {
+      "name": "hr_empty",
+      "value": "ยังไม่มีการเตือน ตั้งเวลาครั้งเดียว หรือทำซ้ำทุกวัน / วันทำงาน / วันหยุด"
+    },
+    {
+      "name": "hr_voice",
+      "value": "พูดด้วยเสียง"
+    },
+    {
+      "name": "hr_manual",
+      "value": "เพิ่มด้วยตัวเอง"
+    },
+    {
+      "name": "rd_loading",
+      "value": "กำลังอ่าน…"
+    },
+    {
+      "name": "ws_sub",
+      "value": "สรุปหนึ่งบรรทัด + สัปดาห์นี้เป็นอย่างไร"
+    },
+    {
+      "name": "kb_sub",
+      "value": "อัปโหลดเอกสารของคุณ · RAG-Wiki ส่วนตัว · เห็นเฉพาะคุณ"
+    },
+    {
+      "name": "cm_title",
+      "value": "บันทึกการสนทนา"
+    },
+    {
+      "name": "cm_sub",
+      "value": "ถาม-ตอบกับ AI ผู้ดูแลอยู่ที่นี่ทั้งหมด"
+    },
+    {
+      "name": "ci_note",
+      "value": "ข้อความแจ้งปลอดภัยจะส่งถึงสมาชิกครอบครัวคนอื่น และดูได้ในแฟ้มครอบครัว"
+    },
+    {
+      "name": "rp_sub",
+      "value": "รวมโรคเรื้อรัง / ยา / ตัวชี้วัด / ผลตรวจ ไว้หน้าเดียวให้แพทย์"
+    },
+    {
+      "name": "kb_title",
+      "value": "คลังความรู้ของฉัน"
+    },
+    {
+      "name": "rb_sub",
+      "value": "สแกนเพื่อผูก / อุปกรณ์เสียงครอบครัว"
+    },
+    {
+      "name": "rb_title",
+      "value": "หุ่นยนต์ Lingdong"
+    },
+    {
+      "name": "fk_sub",
+      "value": "ถ่ายรูปหน้าและลิ้น เพื่อดูสภาพวันนี้แบบแรก"
+    },
+    {
+      "name": "fc_sub",
+      "value": "ฝากข้อความถึงครอบครัว รู้วันเกิดและวันหยุดล่วงหน้า"
+    },
+    {
+      "name": "ct_lead",
+      "value": "ตอบตามความรู้สึกจริง 3 เดือนล่าสุด ไม่มีถูกผิด ผลจะรวมข้อมูลอุปกรณ์และโปรไฟล์สุขภาพ"
+    },
+    {
+      "name": "ci_hint",
+      "value": "แตะครั้งเดียว ครอบครัวจะได้รับข้อความ ไม่ต้องโทร"
+    },
+    {
+      "name": "fc_title",
+      "value": "ข้อความและวันสำคัญครอบครัว"
+    },
+    {
+      "name": "me_sub_archive",
+      "value": "ภาพรวม / แนวโน้ม / บันทึก"
+    },
+    {
+      "name": "me_sub_records",
+      "value": "รายงาน / เอกสาร / ไทม์ไลน์"
+    },
+    {
+      "name": "me_sub_disease",
+      "value": "ตัวชี้วัด / ติดตาม / สัญญาณอันตราย"
+    },
+    {
+      "name": "me_sub_followup",
+      "value": "คำแนะนำและเวลาตรวจซ้ำ"
+    },
+    {
+      "name": "me_sub_wake",
+      "value": "กำหนดคำปลุกและคำปิดเอง"
+    },
+    {
+      "name": "me_sub_voice_robot",
+      "value": "เสียง / ฟังตัวอย่าง / แพ็กออฟไลน์"
+    },
+    {
+      "name": "me_sub_devices",
+      "value": "จับคู่ / ความสามารถ / ซิงค์"
+    },
+    {
+      "name": "me_sub_ring",
+      "value": "เชื่อมต่อ / แบตเตอรี่ / ซิงค์"
+    },
+    {
+      "name": "me_sub_location",
+      "value": "ตั้งค่า / บันทึก / แจ้งเตือน"
+    },
+    {
+      "name": "me_sub_safety",
+      "value": "ขอบเขตความสามารถ"
+    },
+    {
+      "name": "me_sub_consent",
+      "value": "การอนุญาตปรึกษาสุขภาพ"
+    },
+    {
+      "name": "me_sub_services",
+      "value": "เครื่องมือและทางเข้า"
+    },
+    {
+      "name": "me_sub_other",
+      "value": "การดูแล / ความเป็นส่วนตัว / สรุปสัปดาห์ / ภาษาถิ่น / โหมดเด็ก / คลังความรู้"
+    },
+    {
+      "name": "me_val_on",
+      "value": "เปิด"
+    },
+    {
+      "name": "me_val_off",
+      "value": "ปิด"
+    },
+    {
+      "name": "me_phone_prefix",
+      "value": "เบอร์โทร {0}"
+    },
+    {
+      "name": "me_count_devices",
+      "value": "{0} เครื่อง"
+    },
+    {
+      "name": "mycare_eyebrow",
+      "value": "MY CARE"
+    },
+    {
+      "name": "mycare_title",
+      "value": "การดูแลของฉัน"
+    },
+    {
+      "name": "mycare_todo",
+      "value": "สิ่งที่ต้องทำ"
+    },
+    {
+      "name": "mycare_todo_empty",
+      "value": "ไม่มีการติดตามที่ใกล้เข้ามา จะปรากฏที่นี่บ่ายวันก่อน"
+    },
+    {
+      "name": "mycare_guidelines",
+      "value": "แนวทางดูแลประจำวัน"
+    },
+    {
+      "name": "mycare_meals",
+      "value": "มื้ออาหาร"
+    },
+    {
+      "name": "mycare_meals_empty",
+      "value": "ยังไม่มีคำแนะนำมื้ออาหาร บันทึกว่ากินอะไร แล้วระบบจะปรับให้"
+    },
+    {
+      "name": "mycare_exercise",
+      "value": "การออกกำลัง"
+    },
+    {
+      "name": "mycare_other",
+      "value": "คำแนะนำอื่น"
+    },
+    {
+      "name": "mycare_ai_action",
+      "value": "การดำเนินการ AI วันนี้"
+    },
+    {
+      "name": "mycare_ai_empty",
+      "value": "ยังไม่ได้คำแนะนำ AI วันนี้ กดลองใหม่ด้านล่าง หรือกลับมาทีหลัง"
+    },
+    {
+      "name": "mycare_retry",
+      "value": "รับคำแนะนำ AI อีกครั้ง"
+    },
+    {
+      "name": "mycare_plan",
+      "value": "ดูแผนวันนี้"
+    },
+    {
+      "name": "mycare_meals_link",
+      "value": "บันทึก / แก้ไขมื้ออาหาร"
+    },
+    {
+      "name": "os_child_prefix",
+      "value": "หนูน้อย, "
+    },
+    {
+      "name": "elder_week_records",
+      "value": "บันทึกออกนอกบ้าน (7 วัน)"
+    },
+    {
+      "name": "elder_week_empty",
+      "value": "ไม่มีบันทึกออกนอกบ้านในสัปดาห์ที่ผ่านมา"
+    },
+    {
+      "name": "elder_geo_entry",
+      "value": "รั้วหลายพื้นที่ (บ้าน / ที่ทำงาน / บ้านลูก)"
+    },
+    {
+      "name": "constitution_test_entry",
+      "value": "ทำแบบทดสอบ 27 ข้อ"
+    },
+    {
+      "name": "me_group_tools",
+      "value": "เครื่องมือทั่วไป"
+    },
+    {
+      "name": "me_elder_off",
+      "value": "โหมดผู้ใหญ่"
+    },
+    {
+      "name": "me_language",
+      "value": "ภาษา"
+    },
+    {
+      "name": "ui_age_unfilled",
+      "value": " · ยังไม่ระบุอายุ"
+    },
+    {
+      "name": "ui_soap_a",
+      "value": "A · การประเมิน"
+    },
+    {
+      "name": "ui_ai_ref",
+      "value": "ข้อมูลอ้างอิง AI"
+    },
+    {
+      "name": "ui_soap_o",
+      "value": "O · ข้อมูลภววิสัย"
+    },
+    {
+      "name": "ui_soap_p",
+      "value": "P · แผน"
+    },
+    {
+      "name": "ui_soap_s",
+      "value": "S · อัตวิสัย"
+    },
+    {
+      "name": "ui_token_center",
+      "value": "ศูนย์ TOKEN"
+    },
+    {
+      "name": "ui_over_half",
+      "value": "มากกว่าครึ่ง"
+    },
+    {
+      "name": "ui_normal_risk",
+      "value": "ทั่วไป"
+    },
+    {
+      "name": "ui_prev_step",
+      "value": "ก่อนหน้า"
+    },
+    {
+      "name": "ui_uploading",
+      "value": "กำลังอัปโหลด…"
+    },
+    {
+      "name": "ui_next_step",
+      "value": "ถัดไป"
+    },
+    {
+      "name": "ui_week_tip_prefix",
+      "value": "คำแนะนำหนึ่งข้อสัปดาห์หน้า:"
+    },
+    {
+      "name": "ui_downloading",
+      "value": "กำลังดาวน์โหลด…"
+    },
+    {
+      "name": "ui_download_offline",
+      "value": "ดาวน์โหลดแพ็กออฟไลน์"
+    },
+    {
+      "name": "ui_personal_info",
+      "value": "ข้อมูลส่วนตัว"
+    },
+    {
+      "name": "ui_personal_advice",
+      "value": "คำแนะนำเฉพาะบุคคล"
+    },
+    {
+      "name": "ui_tcm_constitution",
+      "value": "ธาตุร่างกายจีน"
+    },
+    {
+      "name": "ui_organs",
+      "value": "อวัยวะภายใน"
+    },
+    {
+      "name": "ui_relative",
+      "value": "ญาติ"
+    },
+    {
+      "name": "ui_today_plan",
+      "value": "แผนดูแลวันนี้"
+    },
+    {
+      "name": "ui_member_plans",
+      "value": "แพ็กเกจสมาชิก"
+    },
+    {
+      "name": "ui_checkup_report",
+      "value": "รายงานตรวจสุขภาพ/ตรวจ"
+    },
+    {
+      "name": "ui_checkup_report_only",
+      "value": "รายงานตรวจสุขภาพ"
+    },
+    {
+      "name": "ui_constitution_analysis",
+      "value": "วิเคราะห์ธาตุร่างกาย"
+    },
+    {
+      "name": "ui_wake_default",
+      "value": "สวัสดีเสี่ยวอัน"
+    },
+    {
+      "name": "ui_supplier",
+      "value": "ผู้ให้บริการ"
+    },
+    {
+      "name": "ui_save_checkup",
+      "value": "บันทึกการตรวจสุขภาพ"
+    },
+    {
+      "name": "ui_save_wake",
+      "value": "บันทึกคำปลุก"
+    },
+    {
+      "name": "ui_save_profile",
+      "value": "บันทึกโปรไฟล์"
+    },
+    {
+      "name": "ui_save_model",
+      "value": "บันทึกโมเดล"
+    },
+    {
+      "name": "ui_save_settings",
+      "value": "บันทึกการตั้งค่า"
+    },
+    {
+      "name": "ui_stop_scan",
+      "value": "หยุดสแกน"
+    },
+    {
+      "name": "ui_health_history",
+      "value": "ประวัติสุขภาพ"
+    },
+    {
+      "name": "ui_six_dim_radar",
+      "value": "เรดาร์สุขภาพ 6 มิติ"
+    },
+    {
+      "name": "ui_key_findings",
+      "value": "ข้อค้นพบสำคัญ"
+    },
+    {
+      "name": "ui_input_again",
+      "value": "กรอกอีกครั้ง"
+    },
+    {
+      "name": "ui_write_device",
+      "value": "เขียนลงอุปกรณ์และบันทึก"
+    },
+    {
+      "name": "ui_meditation",
+      "value": "นั่งสมาธิ"
+    },
+    {
+      "name": "ui_almost_daily",
+      "value": "เกือบทุกวัน"
+    },
+    {
+      "name": "ui_a_few_days",
+      "value": "ไม่กี่วัน"
+    },
+    {
+      "name": "ui_creating",
+      "value": "กำลังสร้าง…"
+    },
+    {
+      "name": "ui_create_supplier",
+      "value": "สร้างผู้ให้บริการ"
+    },
+    {
+      "name": "ui_create_family",
+      "value": "สร้างครอบครัว"
+    },
+    {
+      "name": "ui_delete_my_data",
+      "value": "ลบข้อมูลของฉัน"
+    },
+    {
+      "name": "ui_urgency",
+      "value": "เร่งด่วน"
+    },
+    {
+      "name": "ui_loading_dots",
+      "value": "กำลังโหลด…"
+    },
+    {
+      "name": "ui_goto_family",
+      "value": "ไปที่การจัดการครอบครัว"
+    },
+    {
+      "name": "ui_goto_checkups",
+      "value": "ไปที่บันทึกการตรวจ"
+    },
+    {
+      "name": "ui_send_reply",
+      "value": "ส่งคำตอบ"
+    },
+    {
+      "name": "ui_consent_privacy",
+      "value": "ความยินยอมและความเป็นส่วนตัว"
+    },
+    {
+      "name": "ui_agree_continue",
+      "value": "ยอมรับและดำเนินการต่อ"
+    },
+    {
+      "name": "ui_bg_wake",
+      "value": "คำปลุกเบื้องหลัง"
+    },
+    {
+      "name": "ui_breath",
+      "value": "การหายใจ"
+    },
+    {
+      "name": "ui_breath_exercise",
+      "value": "ฝึกหายใจ"
+    },
+    {
+      "name": "ui_consult",
+      "value": "การปรึกษา"
+    },
+    {
+      "name": "ui_reply_user",
+      "value": "ตอบกลับผู้ใช้"
+    },
+    {
+      "name": "ui_final_advice_ph",
+      "value": "กรอกคำแนะนำการดูแลสุดท้าย"
+    },
+    {
+      "name": "ui_processing",
+      "value": "กำลังประมวลผล…"
+    },
+    {
+      "name": "ui_outdoor_prefix",
+      "value": "ตำแหน่งนอกบ้าน:"
+    },
+    {
+      "name": "ui_failed",
+      "value": "ล้มเหลว"
+    },
+    {
+      "name": "ui_child",
+      "value": "บุตร"
+    },
+    {
+      "name": "ui_never",
+      "value": "ไม่เลย"
+    },
+    {
+      "name": "ui_complete_pairing",
+      "value": "จับคู่เสร็จ"
+    },
+    {
+      "name": "ui_realtime_chat",
+      "value": "สนทนาเรียลไทม์"
+    },
+    {
+      "name": "ui_family_manage",
+      "value": "การจัดการครอบครัว"
+    },
+    {
+      "name": "ui_export_data",
+      "value": "ส่งออกข้อมูลที่ปิดบังตัวตน"
+    },
+    {
+      "name": "ui_xiaozhi_device",
+      "value": "อุปกรณ์เสียงเสี่ยวจื้อ"
+    },
+    {
+      "name": "ui_workbench_consult",
+      "value": "เวิร์กเบนช์และให้คำปรึกษา"
+    },
+    {
+      "name": "ui_tickets_open",
+      "value": "ใบงานรอดำเนินการ"
+    },
+    {
+      "name": "ui_tickets_overdue",
+      "value": "ใบงานเกินกำหนด"
+    },
+    {
+      "name": "ui_archived",
+      "value": "เก็บถาวรแล้ว"
+    },
+    {
+      "name": "ui_parsed",
+      "value": "วิเคราะห์แล้ว"
+    },
+    {
+      "name": "ui_verified",
+      "value": "ยืนยันแล้ว"
+    },
+    {
+      "name": "ui_configured",
+      "value": "ตั้งค่าแล้ว"
+    },
+    {
+      "name": "ui_min_age",
+      "value": "เกณฑ์อายุ (ปี)"
+    },
+    {
+      "name": "ui_care_consult",
+      "value": "ให้คำปรึกษาการดูแล"
+    },
+    {
+      "name": "ui_coach_login_entry",
+      "value": "ทางเข้าผู้ดูแล"
+    },
+    {
+      "name": "ui_care_nursing",
+      "value": "การปรับสมดุล"
+    },
+    {
+      "name": "ui_abnormal_items",
+      "value": "รายการผิดปกติ"
+    },
+    {
+      "name": "ui_pending_consult",
+      "value": "รอรับคำปรึกษา"
+    },
+    {
+      "name": "ui_pending_confirm",
+      "value": "รอยืนยัน"
+    },
+    {
+      "name": "ui_pending_parse",
+      "value": "รอวิเคราะห์"
+    },
+    {
+      "name": "ui_organ_heart",
+      "value": "หัวใจ"
+    },
+    {
+      "name": "ui_psych_crisis",
+      "value": "วิกฤตจิตใจ"
+    },
+    {
+      "name": "ui_think_off",
+      "value": "ปิดการคิด"
+    },
+    {
+      "name": "ui_think_on",
+      "value": "เปิดการคิด"
+    },
+    {
+      "name": "ui_emergency",
+      "value": "ฉุกเฉิน"
+    },
+    {
+      "name": "ui_overall",
+      "value": "การประเมินโดยรวม"
+    },
+    {
+      "name": "ui_reset_default",
+      "value": "คืนค่าเริ่มต้น"
+    },
+    {
+      "name": "ui_want_apply",
+      "value": "ฉันต้องการยื่นคำขอ"
+    },
+    {
+      "name": "ui_my_requests",
+      "value": "บันทึกการขอความช่วยเหลือ"
+    },
+    {
+      "name": "ui_my_devices",
+      "value": "อุปกรณ์ของฉัน"
+    },
+    {
+      "name": "ui_scan",
+      "value": "สแกน"
+    },
+    {
+      "name": "ui_report",
+      "value": "รายงาน"
+    },
+    {
+      "name": "ui_stretch",
+      "value": "ยืดกล้ามเนื้อ"
+    },
+    {
+      "name": "ui_submit_escalation",
+      "value": "ส่งคำขอเลื่อนระดับ"
+    },
+    {
+      "name": "ui_submit_consult",
+      "value": "ส่งคำปรึกษา"
+    },
+    {
+      "name": "ui_submit_calc",
+      "value": "ส่งและคำนวณ"
+    },
+    {
+      "name": "ui_submit_apply",
+      "value": "ส่งใบสมัคร"
+    },
+    {
+      "name": "ui_radius_m",
+      "value": "รัศมีแจ้งเตือน (ม.)"
+    },
+    {
+      "name": "ui_interrupt",
+      "value": "ขัดจังหวะ"
+    },
+    {
+      "name": "ui_systolic",
+      "value": "ความดันตัวบน"
+    },
+    {
+      "name": "ui_date_unknown",
+      "value": "ไม่ทราบวันที่"
+    },
+    {
+      "name": "ui_time_unknown",
+      "value": "ไม่ทราบเวลา"
+    },
+    {
+      "name": "ui_no_ai_ref",
+      "value": "ยังไม่มีข้อมูลอ้างอิง AI"
+    },
+    {
+      "name": "ui_no_personal_advice",
+      "value": "ยังไม่มีคำแนะนำเฉพาะบุคคล"
+    },
+    {
+      "name": "ui_no_content",
+      "value": "ไม่มีเนื้อหา"
+    },
+    {
+      "name": "ui_no_summary",
+      "value": "ไม่มีบทสรุป"
+    },
+    {
+      "name": "ui_no_messages",
+      "value": "ไม่มีข้อความ"
+    },
+    {
+      "name": "ui_recent_consults",
+      "value": "การปรึกษาล่าสุด"
+    },
+    {
+      "name": "ui_med_advice",
+      "value": "ตัวเลข 4 หลักที่ไม่ใช่ 0000"
+    },
+    {
+      "name": "ui_ai_exclusive",
+      "value": "การตีความโดย AI"
+    },
+    {
+      "name": "ui_ai_reading",
+      "value": "AI กำลังตีความ…"
+    },
+    {
+      "name": "ui_device_unified",
+      "value": "SMART WEARABLE · หน้าอุปกรณ์รวม"
+    },
+    {
+      "name": "ui_token_center_arrow",
+      "value": "ศูนย์ TOKEN ›"
+    },
+    {
+      "name": "ui_coating_color_prefix",
+      "value": " · สีคราบลิ้น "
+    },
+    {
+      "name": "ui_points_redeem",
+      "value": "· 1 คะแนน = 1 หยวน (เปิดใช้ภายหลัง)"
+    },
+    {
+      "name": "ui_points_once",
+      "value": "· ผู้ใช้ใหม่นับครั้งเดียว ห้ามแนะนำตัวเองและสมัครซ้ำ"
+    },
+    {
+      "name": "ui_points_trial",
+      "value": "· ผู้ใช้ใหม่ได้ทดลอง 7 วัน ไม่ต้องเข้าร่วมครอบครัวหรือรออนุมัติ"
+    },
+    {
+      "name": "ui_points_inviter",
+      "value": "· เมื่อผู้ใช้ใหม่สมัครสำเร็จ ผู้แนะนำได้ 10 คะแนน"
+    },
+    {
+      "name": "ui_upload_sample",
+      "value": "อัปโหลดตัวอย่างเสียง (≥5 วินาที)"
+    },
+    {
+      "name": "ui_checkup_follow_hint",
+      "value": "หลังอัปโหลดรายงาน เวลาและรายการตรวจซ้ำที่แพทย์แนะนำจะแสดงที่นี่"
+    },
+    {
+      "name": "ui_offline_pack_desc",
+      "value": "ดาวน์โหลดคำทักทาย คำเตือนวัดความดัน/ออกซิเจน เตือนนั่งนาน และแจ้งฉุกเฉิน ออฟไลน์จะเล่นแคชก่อน แล้วจึงใช้เสียงระบบ"
+    },
+    {
+      "name": "ui_xiaozhi_bind_desc",
+      "value": "สร้างรหัสจับคู่ 6 หลักสำหรับอุปกรณ์เสียงเสี่ยวจื้อ แล้วกรอกบนอุปกรณ์เพื่อผูกกับครอบครัวนี้"
+    },
+    {
+      "name": "ui_cloud_tts_fallback",
+      "value": "หากเสียงคลาวด์ไม่พร้อม จะใช้ TTS ของระบบแทน แพ็กออฟไลน์เก็บเฉพาะวลีที่ใช้บ่อย ไม่ใช่สังเคราะห์ข้อความใด ๆ แบบออฟไลน์"
+    },
+    {
+      "name": "ui_elder_scope",
+      "value": "ใช้ได้เฉพาะสมาชิกที่ถึงเกณฑ์อายุ เมื่อเปิดแล้วจะตรวจตามช่วงเวลาที่ตั้งไว้ เมื่อออกจากบ้านและเคลื่อนที่ ระบบจะบันทึกตำแหน่งและแจ้งครอบครัว"
+    },
+    {
+      "name": "ui_care_disclaimer",
+      "value": "ข้อมูลข้างต้นเป็นข้อมูลดูแลสุขภาพและคำเตือนความเสี่ยง ไม่ใช่การวินิจฉัยหรือใบสั่งยา การใช้ยาและการรักษาให้เป็นไปตามแพทย์"
+    },
+    {
+      "name": "ui_member_sim_note",
+      "value": "สมาชิกมีผลรายปี เมื่อเปิดใช้แล้วดูสถานะ วันหมดอายุ และที่นั่งครอบครัวได้ที่นี่ ช่วงพัฒนาจะจำลอง ไม่มีการเรียกเก็บจริง"
+    },
+    {
+      "name": "ui_tcm_disclaimer",
+      "value": "ธาตุร่างกายและอวัยวะเป็นข้อมูลอ้างอิงแพทย์จีน ไม่ใช่การวินิจฉัย หากไม่สบายโปรดพบแพทย์"
+    },
+    {
+      "name": "ui_set_home_here",
+      "value": "ใช้ตำแหน่งปัจจุบันเป็นบ้าน"
+    },
+    {
+      "name": "ui_history_example",
+      "value": "เช่น ความดันสูง 10 ปี แพ้เพนิซิลลิน"
+    },
+    {
+      "name": "ui_tongue_weight",
+      "value": "อ้างอิง: ภาพลิ้นมีน้ำหนักสูงสุด ร่วมกับรายงานประจำวัน แบบประเมิน และอุปกรณ์/โปรไฟล์ ไม่ใช่การวินิจฉัย"
+    },
+    {
+      "name": "ui_wake_sync_note",
+      "value": "ใช้กับคำปลุกเครื่องนี้ทันที ส่วนอื่น ๆ ซิงค์ตามบัญชี"
+    },
+    {
+      "name": "ui_health_status",
+      "value": "สภาวะสุขภาพ"
+    },
+    {
+      "name": "ui_family_first_hint",
+      "value": "สร้าง/เข้าร่วมครอบครัวในการจัดการครอบครัว แล้วกลับมาดูแฟ้มครอบครัว"
+    },
+    {
+      "name": "ui_elder_off_note",
+      "value": "ปิดแล้วจะหยุดบันทึกและแจ้งครอบครัว ประวัติยังคงอยู่ ตำแหน่งใช้เพื่อการดูแลครอบครัวเท่านั้น"
+    },
+    {
+      "name": "ui_device_pwd_desc",
+      "value": "รหัสจากโรงงาน 0000 เป็นสาธารณะ แอปอื่นอาจเชื่อมต่ออุปกรณ์ที่ผูกแล้วได้ ตั้งรหัส 4 หลักที่รู้เฉพาะคุณ ระบบจะเขียนลงอุปกรณ์ หลังจากนั้นแอปอื่นใช้ 0000 จะเชื่อมต่อไม่ได้"
+    },
+    {
+      "name": "ui_share_points",
+      "value": "แชร์แอปให้เพื่อน เมื่อเพื่อนสมัครด้วยรหัสคุณ คุณได้ 10 คะแนน เพื่อนได้ทดลอง 7 วัน"
+    },
+    {
+      "name": "ui_switch_coach",
+      "value": "สลับไปเวิร์กเบนช์ผู้ดูแล"
+    },
+    {
+      "name": "ui_switch_user",
+      "value": "สลับไปพื้นที่ดูแลผู้ใช้"
+    },
+    {
+      "name": "ui_tongue_shortcut",
+      "value": "ถ่ายรูปลิ้น / ดูประวัติ"
+    },
+    {
+      "name": "ui_privacy_desc",
+      "value": "สามารถส่งออกข้อมูลสุขภาพส่วนบุคคลที่ปิดบังตัวตน หรือขอลบแฟ้มสุขภาพ บันทึกประเมินตนเอง และบันทึกความยินยอมได้"
+    },
+    {
+      "name": "ui_consult_records",
+      "value": "บันทึกการปรึกษา"
+    },
+    {
+      "name": "ui_consult_detail",
+      "value": "รายละเอียดการปรึกษา"
+    },
+    {
+      "name": "ui_home_addr",
+      "value": "ที่อยู่บ้าน/ชื่อหมู่บ้าน"
+    },
+    {
+      "name": "ui_revoked",
+      "value": "เพิกถอนแล้ว"
+    },
+    {
+      "name": "ui_selected",
+      "value": "เลือกแล้ว"
+    },
+    {
+      "name": "ui_coach_profile_auth",
+      "value": "ข้อมูลผู้ดูแล / การยืนยัน"
+    },
+    {
+      "name": "ui_pending_interpret",
+      "value": "รอตีความ"
+    },
+    {
+      "name": "ui_connect_by_mac",
+      "value": "เชื่อมต่อตาม MAC"
+    },
+    {
+      "name": "ui_new_pwd",
+      "value": "รหัสใหม่ (4 หลัก)"
+    },
+    {
+      "name": "ui_date_unfilled",
+      "value": "ยังไม่ระบุวันที่"
+    },
+    {
+      "name": "ui_no_consult_records",
+      "value": "ยังไม่มีบันทึกการปรึกษา"
+    },
+    {
+      "name": "ui_tongue_recorded",
+      "value": "บันทึกลิ้นล่าสุดแล้ว"
+    },
+    {
+      "name": "ui_unnamed_event",
+      "value": "เหตุการณ์ไม่มีชื่อ"
+    },
+    {
+      "name": "ui_unnamed_task",
+      "value": "งานไม่มีชื่อ"
+    },
+    {
+      "name": "ui_unnamed_member",
+      "value": "สมาชิกไม่มีชื่อ"
+    },
+    {
+      "name": "ui_unnamed_doc",
+      "value": "เอกสารไม่มีชื่อ"
+    },
+    {
+      "name": "ui_unnamed_goal",
+      "value": "เป้าหมายไม่มีชื่อ"
+    },
+    {
+      "name": "ui_unnamed_record",
+      "value": "บันทึกไม่มีชื่อ"
+    },
+    {
+      "name": "ui_unnamed_device",
+      "value": "อุปกรณ์ไม่มีชื่อ"
+    },
+    {
+      "name": "ui_org_unmarked",
+      "value": "ไม่ได้ระบุสถานพยาบาล"
+    },
+    {
+      "name": "ui_unverified",
+      "value": "ยังไม่ยืนยัน"
+    },
+    {
+      "name": "ui_disconnected",
+      "value": "ยังไม่เชื่อมต่อ"
+    },
+    {
+      "name": "ui_self",
+      "value": "ตัวเอง"
+    },
+    {
+      "name": "ui_period_analysis",
+      "value": "การวิเคราะห์และคำแนะนำรอบนี้"
+    },
+    {
+      "name": "ui_end_phrase",
+      "value": "จบรอบนี้"
+    },
+    {
+      "name": "ui_org_unfilled",
+      "value": "ยังไม่ระบุสถานพยาบาล"
+    },
+    {
+      "name": "ui_view_all_checkups",
+      "value": "ดูการตรวจทั้งหมด"
+    },
+    {
+      "name": "ui_view_all_checkup_records",
+      "value": "ดูบันทึกการตรวจทั้งหมด"
+    },
+    {
+      "name": "ui_view_all_docs",
+      "value": "ดูเอกสารทั้งหมด"
+    },
+    {
+      "name": "ui_view_records",
+      "value": "ดูบันทึก"
+    },
+    {
+      "name": "ui_verify",
+      "value": "ตรวจสอบ"
+    },
+    {
+      "name": "ui_verifying",
+      "value": "กำลังตรวจสอบ…"
+    },
+    {
+      "name": "ui_profile_update_advice",
+      "value": "คำแนะนำอัปเดตโปรไฟล์"
+    },
+    {
+      "name": "ui_per_min",
+      "value": "ครั้ง/นาที"
+    },
+    {
+      "name": "ui_writing_device",
+      "value": "กำลังเขียนลงอุปกรณ์"
+    },
+    {
+      "name": "ui_loading_matrix",
+      "value": "กำลังโหลดเมทริกซ์กลยุทธ์…"
+    },
+    {
+      "name": "ui_syncing_consult",
+      "value": "กำลังซิงค์การปรึกษา"
+    },
+    {
+      "name": "ui_syncing_workbench",
+      "value": "กำลังซิงค์เวิร์กเบนช์ผู้ดูแล"
+    },
+    {
+      "name": "ui_generating_ref",
+      "value": "กำลังสร้างข้อมูลอ้างอิง…"
+    },
+    {
+      "name": "ui_reading",
+      "value": "กำลังอ่าน…"
+    },
+    {
+      "name": "ui_reading_members",
+      "value": "กำลังอ่านบันทึกสมาชิก…"
+    },
+    {
+      "name": "ui_reading_reports",
+      "value": "กำลังอ่านรายงานล่าสุด…"
+    },
+    {
+      "name": "ui_reading_tongue",
+      "value": "กำลังอ่านภาพลิ้นล่าสุด…"
+    },
+    {
+      "name": "ui_reading_voice",
+      "value": "กำลังอ่านบันทึกเสียง…"
+    },
+    {
+      "name": "ui_daily_health_records",
+      "value": "บันทึกสุขภาพประจำวัน"
+    },
+    {
+      "name": "ui_foot_soak",
+      "value": "แช่เท้า"
+    },
+    {
+      "name": "ui_campaign_rules",
+      "value": "กติกากิจกรรม"
+    },
+    {
+      "name": "ui_measure_ecg_once",
+      "value": "วัดคลื่นหัวใจหนึ่งครั้ง"
+    },
+    {
+      "name": "ui_msg_records",
+      "value": "ประวัติข้อความ"
+    },
+    {
+      "name": "ui_add_model",
+      "value": "เพิ่มโมเดล"
+    },
+    {
+      "name": "ui_ling",
+      "value": "หลิง"
+    },
+    {
+      "name": "ui_parents",
+      "value": "พ่อแม่"
+    },
+    {
+      "name": "ui_soap_record",
+      "value": "สร้างบันทึก SOAP"
+    },
+    {
+      "name": "ui_generating",
+      "value": "กำลังสร้าง…"
+    },
+    {
+      "name": "ui_gen_pair_code",
+      "value": "สร้างรหัสจับคู่"
+    },
+    {
+      "name": "ui_user_role",
+      "value": "ผู้ใช้"
+    },
+    {
+      "name": "ui_user_login_entry",
+      "value": "ทางเข้าผู้ใช้"
+    },
+    {
+      "name": "ui_current_state",
+      "value": "สถานการณ์ปัจจุบัน"
+    },
+    {
+      "name": "ui_confirm_save",
+      "value": "ยืนยันและบันทึก"
+    },
+    {
+      "name": "ui_offline_off",
+      "value": "ออฟไลน์ก่อน: ปิด"
+    },
+    {
+      "name": "ui_offline_on",
+      "value": "ออฟไลน์ก่อน: เปิด"
+    },
+    {
+      "name": "ui_offline_pack",
+      "value": "แพ็กเสียงออฟไลน์ (วลีทั่วไป)"
+    },
+    {
+      "name": "ui_wearable_device",
+      "value": "อุปกรณ์สวมใส่"
+    },
+    {
+      "name": "ui_sys_default_model",
+      "value": "โมเดลเริ่มต้นของระบบ"
+    },
+    {
+      "name": "ui_urgent",
+      "value": "เร่งด่วน"
+    },
+    {
+      "name": "ui_end",
+      "value": "จบ"
+    },
+    {
+      "name": "ui_end_consult_advice",
+      "value": "จบการปรึกษาพร้อมคำแนะนำ"
+    },
+    {
+      "name": "ui_end_submit_advice",
+      "value": "จบและส่งคำแนะนำ"
+    },
+    {
+      "name": "ui_dimension",
+      "value": "มิติ"
+    },
+    {
+      "name": "ui_overall_score",
+      "value": "คะแนนสุขภาพรวม"
+    },
+    {
+      "name": "ui_elder_location_short",
+      "value": "ตำแหน่งผู้สูงอายุ"
+    },
+    {
+      "name": "ui_organ_liver",
+      "value": "ตับ"
+    },
+    {
+      "name": "ui_organ_lung",
+      "value": "ปอด"
+    },
+    {
+      "name": "ui_organ_kidney",
+      "value": "ไต"
+    },
+    {
+      "name": "ui_organ_gall",
+      "value": "ถุงน้ำดี"
+    },
+    {
+      "name": "ui_organ_spleen",
+      "value": "ม้าม"
+    },
+    {
+      "name": "ui_custom_supplier",
+      "value": "ผู้ให้บริการกำหนดเอง"
+    },
+    {
+      "name": "ui_custom_wake",
+      "value": "คำปลุกกำหนดเอง"
+    },
+    {
+      "name": "ui_custom_end",
+      "value": "คำปิดกำหนดเอง"
+    },
+    {
+      "name": "ui_tongue_constitution",
+      "value": "ลิ้นและธาตุร่างกาย"
+    },
+    {
+      "name": "ui_diastolic",
+      "value": "ความดันตัวล่าง"
+    },
+    {
+      "name": "ui_action_advice",
+      "value": "คำแนะนำการปฏิบัติ"
+    },
+    {
+      "name": "ui_unbind",
+      "value": "ยกเลิกผูก"
+    },
+    {
+      "name": "ui_unbind_wearable",
+      "value": "ยกเลิกผูกอุปกรณ์สวมใส่"
+    },
+    {
+      "name": "ui_calculating",
+      "value": "กำลังคำนวณ…"
+    },
+    {
+      "name": "ui_record_notify_family",
+      "value": "บันทึกและแจ้งครอบครัว"
+    },
+    {
+      "name": "ui_device_short",
+      "value": "อุปกรณ์"
+    },
+    {
+      "name": "ui_device_pwd_title",
+      "value": "ตั้งรหัสอุปกรณ์สวมใส่ใหม่"
+    },
+    {
+      "name": "ui_try_current_voice",
+      "value": "ฟังเสียงปัจจุบัน"
+    },
+    {
+      "name": "ui_try_offline_voice",
+      "value": "ฟังวลีออฟไลน์"
+    },
+    {
+      "name": "ui_voice_records",
+      "value": "บันทึกเสียง"
+    },
+    {
+      "name": "ui_note",
+      "value": "หมายเหตุ"
+    },
+    {
+      "name": "ui_set_device_pwd_first",
+      "value": "กรุณาตั้งรหัสอุปกรณ์ก่อน"
+    },
+    {
+      "name": "ui_enter_name",
+      "value": "กรุณากรอกชื่อ"
+    },
+    {
+      "name": "ui_confirm_info",
+      "value": "กรุณายืนยันข้อมูลต่อไปนี้"
+    },
+    {
+      "name": "ui_identity",
+      "value": "ตัวตน"
+    },
+    {
+      "name": "ui_body_signal",
+      "value": "สัญญาณร่างกาย (อุปกรณ์สวมใส่)"
+    },
+    {
+      "name": "ui_body_info",
+      "value": "ข้อมูลร่างกาย"
+    },
+    {
+      "name": "ui_body_state",
+      "value": "สภาวะร่างกาย"
+    },
+    {
+      "name": "ui_reply_ph",
+      "value": "กรอกคำตอบ"
+    },
+    {
+      "name": "ui_back_servicehub",
+      "value": "กลับไปบริการทั้งหมด"
+    },
+    {
+      "name": "ui_no_checkup_reports",
+      "value": "ยังไม่มีรายงานตรวจสุขภาพ/ตรวจ"
+    },
+    {
+      "name": "ui_no_family_members",
+      "value": "ยังไม่มีสมาชิกครอบครัว"
+    },
+    {
+      "name": "ui_in_progress",
+      "value": "กำลังดำเนินการ"
+    },
+    {
+      "name": "ui_choose_elder",
+      "value": "เลือกผู้สูงอายุ"
+    },
+    {
+      "name": "ui_pass",
+      "value": "ผ่าน"
+    },
+    {
+      "name": "ui_spouse",
+      "value": "คู่สมรส"
+    },
+    {
+      "name": "ui_pairing",
+      "value": "กำลังจับคู่…"
+    },
+    {
+      "name": "ui_verify_key",
+      "value": "ตรวจสอบ Key"
+    },
+    {
+      "name": "ui_verifying_key",
+      "value": "กำลังตรวจสอบ…"
+    },
+    {
+      "name": "ui_high",
+      "value": "สูง"
+    },
+    {
+      "name": "ui_coating_prefix",
+      "value": "} · สีคราบ "
+    },
+    {
+      "name": "ui_followup_disclaimer",
+      "value": "แผนตรวจซ้ำเป็นเพียงการเตือนเพื่อการดูแล ไม่แทนความเห็นแพทย์ หากมีภาวะฉุกเฉินให้ไปพบแพทย์ทันที"
+    },
+    {
+      "name": "ui_disease_empty_hint",
+      "value": "หลังกรอกประวัติหรือแท็กโรคเรื้อรัง การ์ดโรคที่ตรงกันจะแสดงที่นี่ หรือดูสัญญาณอันตรายทั่วไปด้านล่าง"
+    },
+    {
+      "name": "ui_home_pos_required",
+      "value": "ตำแหน่งบ้าน (ต้องตั้งก่อนเปิด)"
+    },
+    {
+      "name": "ui_family_data_scope",
+      "value": "ข้อมูลสุขภาพครอบครัวแสดงตามขอบเขตที่อนุญาต การสลับสมาชิกจะซิงค์สมาชิกเริ่มต้นของบัญชี"
+    },
+    {
+      "name": "ui_pwd_local_note",
+      "value": "รหัสเก็บไว้เฉพาะเครื่องนี้และบัญชีของคุณ เพื่อกู้คืนเมื่อเปลี่ยนเครื่อง"
+    },
+    {
+      "name": "ui_period_question",
+      "value": "ประจำเดือนไม่ค่อยสม่ำเสมอ อยากทราบวิธีดูแลประจำวันและสัญญาณที่ควรพบแพทย์"
+    },
+    {
+      "name": "ui_ring_connected_ecg",
+      "value": "แหวนเชื่อมต่อแล้ว เริ่มวัดจังหวะหัวใจแบบลีดเดี่ยวได้"
+    },
+    {
+      "name": "ui_ring_not_connected_ecg",
+      "value": "แหวนยังไม่เชื่อมต่อ: เชื่อมต่อ IZ18 ก่อนวัด"
+    },
+    {
+      "name": "ui_coach_workbench_sub",
+      "value": "ติดตามทุกการปรึกษาและรับทุกการเลื่อนระดับ"
+    },
+    {
+      "name": "ui_disease_matrix_intro",
+      "value": "จับคู่ตามเมทริกซ์กลยุทธ์ดูแลโรคเรื้อรังและโรคร้ายแรง V1.0: ตัวชี้วัดสำคัญ จังหวะตรวจซ้ำ สัญญาณแย่ลง และขอบเขตการสื่อสาร"
+    },
+    {
+      "name": "ui_followup_from_reports",
+      "value": "คำแนะนำและแผนตรวจซ้ำจากรายงานล่าสุด เวลาและรายการที่แน่นอนเป็นไปตามแพทย์"
+    },
+    {
+      "name": "ui_coach_specialties",
+      "value": "ความถนัด แนะนำ สถานะการยืนยัน"
+    },
+    {
+      "name": "ui_coach_data_source",
+      "value": "ข้อมูลจาก /professional/profile, /professional/consultations, /clinical/escalations/stats เฉพาะบัญชีผู้ดูแล"
+    },
+    {
+      "name": "ui_one_voice_per_account",
+      "value": "ทั้งบัญชีใช้เสียงคลาวด์เดียว เมื่อเลือกแล้วจะซิงค์ทันทีและเสียงทั้งหมดใช้ร่วมกัน"
+    },
+    {
+      "name": "ui_past_history_ph",
+      "value": "ประวัติการเจ็บป่วย (บรรทัดละหนึ่งรายการ เว้นว่างได้)"
+    },
+    {
+      "name": "ui_no_registered_device",
+      "value": "ยังไม่มีอุปกรณ์ลงทะเบียน · สแกนเพื่อเชื่อมต่อ"
+    },
+    {
+      "name": "ui_no_daily_summary",
+      "value": "ยังไม่มีสรุปประจำวัน บันทึกวันนี้จะแสดงหลังสรุปเวลา 23:50"
+    },
+    {
+      "name": "ui_no_voice_records",
+      "value": "ยังไม่มีบันทึกเสียง ปลุกเสี่ยวอันแล้วพูดหนึ่งประโยคจะแสดงที่นี่"
+    },
+    {
+      "name": "ui_no_daily_report",
+      "value": "ยังไม่มีรายงานประจำวันล่าสุด บันทึกอาการ การนอน และอารมณ์ จะทำให้ประเมินธาตุร่างกายตรงขึ้น"
+    },
+    {
+      "name": "ui_family_archive_hint",
+      "value": "ดูแฟ้มสุขภาพ การตรวจ และสรุปประจำวันของสมาชิก เมื่อสลับสมาชิกจะเข้าหน้าแฟ้ม"
+    },
+    {
+      "name": "ui_radar_basis",
+      "value": "คำนวณจากโปรไฟล์ การตรวจ และข้อมูลอุปกรณ์ มิติที่ขาดคิดเป็น 0"
+    },
+    {
+      "name": "ui_no_constitution",
+      "value": "ยังไม่มีบันทึกธาตุร่างกาย แนะนำทำแบบทดสอบก่อน"
+    },
+    {
+      "name": "ui_no_chronic_match",
+      "value": "ยังไม่พบการวินิจฉัยโรคเรื้อรังที่ชัดเจนในโปรไฟล์"
+    },
+    {
+      "name": "ui_wake_default_note",
+      "value": "แต่ละบัญชีตั้งเองได้ ค่าเริ่มต้น \"สวัสดีเสี่ยวอัน\" / \"จบรอบนี้\""
+    },
+    {
+      "name": "ui_morning_time_window",
+      "value": "เมื่อเปิดแอปครั้งแรกระหว่าง 05:00–11:00 AI ผู้ดูแลจะรวมการนอนล่าสุด หัวใจ/ออกซิเจน และกำหนดตรวจซ้ำ"
+    },
+    {
+      "name": "ui_daily_data_evidence",
+      "value": "ข้อมูลสุขภาพประจำวัน (หลักฐานธาตุร่างกาย)"
+    },
+    {
+      "name": "ui_points_disclaimer",
+      "value": "คะแนนและการทดลองเป็นไปตามกติกาแพลตฟอร์ม สิทธิ์ตีความสุดท้ายเป็นของแพลตฟอร์ม"
+    },
+    {
+      "name": "ui_combined_basis",
+      "value": "ร่วมกับโปรไฟล์ การตรวจ และข้อมูลอุปกรณ์"
+    },
+    {
+      "name": "ui_morning_advice_tail",
+      "value": "ให้จุดเน้นและคำแนะนำวันนี้หนึ่งประโยค อ่านออกเสียงโดยค่าเริ่มต้น ปิดได้ที่นี่"
+    },
+    {
+      "name": "ui_contact_ph",
+      "value": "ช่องทางติดต่อ (โทร / WeChat ไม่บังคับ)"
+    },
+    {
+      "name": "ui_organ_basis",
+      "value": "คะแนนอวัยวะมาจากแนวโน้มธาตุร่างกายและสภาวะปัจจุบัน เป็นข้อมูลอ้างอิงแพทย์จีนเท่านั้น"
+    },
+    {
+      "name": "ui_parse_pending_hint",
+      "value": "ยังไม่ได้สร้างข้อความวิเคราะห์ กด \"วิเคราะห์\" มุมขวาบน"
+    },
+    {
+      "name": "ui_record_interval",
+      "value": "ช่วงบันทึก (นาที 10–120)"
+    },
+    {
+      "name": "ui_device_name_ph",
+      "value": "ชื่ออุปกรณ์ เช่น เสี่ยวจื้อห้องนั่งเล่น"
+    },
+    {
+      "name": "ui_device_caps_more",
+      "value": "ความสามารถอุปกรณ์ / ดูเพิ่ม"
+    },
+    {
+      "name": "ui_score_basis",
+      "value": "คะแนนคำนวณจากบันทึกสุขภาพล่าสุดและระดับความเสี่ยง ไม่แทนการวินิจฉัยแพทย์"
+    },
+    {
+      "name": "ui_score_dynamic",
+      "value": "คะแนนคำนวณใหม่ทุก 10 นาที ประวัติใช้เพื่อการจัดการสุขภาพเท่านั้น"
+    },
+    {
+      "name": "ui_report_no_followup",
+      "value": "รายงานนี้ไม่มีคำแนะนำตรวจซ้ำชัดเจน หากแพทย์นัดแล้วให้ทำตามแพทย์"
+    },
+    {
+      "name": "ui_no_checkup_in_filter",
+      "value": "ไม่มีรายงานตรวจสุขภาพ/ตรวจในตัวกรองนี้"
+    },
+    {
+      "name": "ui_situation_ph",
+      "value": "อธิบายสถานการณ์ (อาการ เวลา สิ่งที่ทำแล้ว)"
+    },
+    {
+      "name": "ui_escalation_intro",
+      "value": "โอนไปยังผู้ดูแล ฝ่ายบริการ หรือดำเนินการเร่งด่วน อธิบายสถานการณ์แล้วทีมจะติดต่อกลับ"
+    },
+    {
+      "name": "ui_mac_ph",
+      "value": "กรอก MAC อุปกรณ์ เช่น E1:21:8C:AF:A4:5E"
+    },
+    {
+      "name": "ui_pair_code_ph",
+      "value": "กรอกรหัสจับคู่ 6 หลักจากอุปกรณ์"
+    },
+    {
+      "name": "ui_no_settable_family",
+      "value": "ยังไม่มีสมาชิกที่ตั้งค่าได้"
+    },
+    {
+      "name": "ui_no_tongue_records",
+      "value": "ยังไม่มีบันทึกลิ้น ถ่ายรูปลิ้นเพื่อการวิเคราะห์ที่แม่นขึ้น"
+    },
+    {
+      "name": "ui_not_diagnosis",
+      "value": "นี่คือข้อมูลดูแลสุขภาพ ไม่แทนการวินิจฉัย ใบสั่งยา หรือการพยากรณ์โรคของแพทย์"
+    },
+    {
+      "name": "ui_ring_sync_desc",
+      "value": "หลังเชื่อมต่อจะอ่านและอัปโหลดหัวใจ/ความดัน/ออกซิเจน/HRV/อุณหภูมิ/ความเครียด/MET/การนอน/ก้าว (สะสมส่งเฉพาะส่วนเพิ่มวันนี้)"
+    },
+    {
+      "name": "ui_red_flag",
+      "value": "สัญญาณอันตรายทั่วไป · พบแพทย์/โทร 120 ทันที"
+    },
+    {
+      "name": "ui_partial_recent",
+      "value": "ตัวชี้วัดบางส่วนเป็นบันทึกล่าสุด ไม่ใช่เรียลไทม์"
+    },
+    {
+      "name": "ui_bg_wake_note",
+      "value": "ใช้งานได้ตอนล็อกหรือเบื้องหลัง และปล่อยไมค์ระหว่างเสียงเรียลไทม์"
+    },
+    {
+      "name": "ui_default_300m",
+      "value": "ค่าเริ่มต้น 300 ม. บันทึกสูงสุดหนึ่งรายการต่อช่วงที่ตั้งไว้"
+    },
+    {
+      "name": "tg_constitution_prefix",
+      "value": "ธาตุร่างกายในแฟ้ม: "
+    },
+    {
+      "name": "hp_wearable_stale",
+      "value": "ข้อมูลเก่า "
+    },
+    {
+      "name": "me_group_safety",
+      "value": "ครอบครัวและความปลอดภัย"
+    },
+    {
+      "name": "me_group_settings",
+      "value": "การตั้งค่าและช่วยเหลือ"
+    },
+    {
+      "name": "me_bg_monitor",
+      "value": "การตรวจสอบเบื้องหลัง"
+    },
+    {
+      "name": "me_bg_monitor_sub",
+      "value": "คงการทำงาน / ตรวจสอบ / ซิงค์"
+    },
+    {
+      "name": "inv_qr_hint",
+      "value": "สแกนแล้วจะดาวน์โหลดเวอร์ชันที่ตรงกับระบบมือถือ"
+    },
+    {
+      "name": "inv_copy_link",
+      "value": "คัดลอกลิงก์เชิญ"
+    },
+    {
+      "name": "inv_share",
+      "value": "แชร์คำเชิญ"
     }
   ]
 }

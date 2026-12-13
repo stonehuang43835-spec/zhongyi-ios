@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">ချိတ်ဆက်ပြီး</string>
+    <string name="home_chip_disconnected">မချိတ်ဆက်ရသေးပါ</string>
+    <string name="home_chip_unbound">စက်မချိတ်ဆက်ရသေးပါ</string>
+    <string name="home_chip_sync">စင့်ခ်ချိန် %1$s</string>
+    <string name="home_chip_never">စင့်ခ်မချရသေးပါ</string>
+    <string name="home_chip_optical">အလင်းဖြင့်ခန့်မှန်း</string>
+    <string name="home_anomaly_line">%1$s %2$s · ပြန်စစ်ရန်</string>
+    <string name="home_anomaly_more">နောက်ထပ် %1$d</string>
+    <string name="home_baseline_title">%1$s · ၁၄ ရက် အခြေခံ</string>
+    <string name="home_baseline_expand">ပြသရန်</string>
+    <string name="home_baseline_collapse">ဖျောက်ရန်</string>
+    <string name="home_baseline_loading">လမ်းကြောင်း ဖွင့်နေသည်…</string>
+    <string name="home_baseline_empty">၁၄ ရက် ဒေတာ မလုံလောက်ပါ</string>
+    <string name="home_baseline_stat_baseline">အခြေခံ %1$s</string>
+    <string name="home_baseline_stat_latest">နောက်ဆုံး %1$s</string>
+    <string name="home_baseline_stat_threshold">သတိပေးမျဉ်း %1$s</string>
+    <string name="home_baseline_caveat">ကိုယ်ပိုင် လမ်းကြောင်းသာ ဖြစ်သည်၊ ဆေးခန်း တိုင်းတာမှု မဟုတ်ပါ</string>
+    <string name="home_chip_stale">ဟောင်းနေသည် %1$s</string>
+    <string name="wearable_low_battery_10">ဘက်ထရီ %1$d%% သာကျန်သည် ချက်ချင်းအားသွင်းပါ</string>
+    <string name="wearable_battery_stale">ဘက်ထရီဒေတာ ဟောင်းနေသည် လက်ရှိတန်ဖိုး မဟုတ်နိုင်ပါ</string>
+    <string name="wearable_stale_never">စက်ပစ္စည်းဒေတာ မရှိသေးပါ စက်ဖွင့်ထားပြီး ဖုန်းအနီးတွင် ရှိကြောင်းစစ်ပါ</string>
+    <string name="wearable_stale_minutes">မိနစ် %1$d အတွင်း ဒေတာအသစ်မရှိပါ ချိတ်ဆက်မှုပြတ် သို့မဟုတ် ဘက်ထရီကုန်နိုင်</string>
+    <string name="wearable_stale_hours">နာရီ %1$d အတွင်း ဒေတာအသစ်မရှိပါ ဘက်ထရီ သို့မဟုတ် ဝတ်ဆင်မှုစစ်ပါ</string>
+    <string name="wearable_stale_action">ယခု စင့်ခ်လုပ်မည်</string>
+    <string name="wearable_battery_label">ဘက်ထရီ</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · အားသွင်းနေသည်</string>
+    <string name="wearable_battery_aging_suffix"> · ပိုဟောင်း</string>
+    <string name="wearable_battery_stale_fmt">ဘက်ထရီ %2$d%% (%3$s တွင် ဖတ်ခဲ့သည်၊ လက်ရှိတန်ဖိုး မဟုတ်ပါ)</string>
+    <string name="wearable_battery_suspect_fmt">ဘက်ထရီ %2$d%% · ဖတ်ချက်မယုံကြည်ရပါ</string>
+    <string name="wearable_battery_unknown">ဘက်ထရီ မသိ</string>
+    <string name="wearable_battery_verify">စက်ကို အားသွင်းပြီး ပြန်စစ်ပါ။ မြင့်သော ဘက်ထရီတန်ဖိုး မပြောင်းလဲခြင်းသည် များသောအားဖြင့် ချိတ်ဆက်မှုပြတ် သို့မဟုတ် အားကုန်နေခြင်း ဖြစ်သည်။</string>
+    <string name="wearable_sync_running">စင့်ခ်လုပ်နေသည်၊ ခဏစောင့်ပါ…</string>
+    <string name="wearable_device_asleep_body">စက်ပစ္စည်းသည် အချိန်အတော်ကြာ တုံ့ပြန်မှုမရှိပါ၊ များသောအားဖြင့် အိပ်ပျော်နေသည်။ အားသွင်းကိရိယာပေါ်တွင် စက္ကန့် ၁၀–၁၅ ထားပြီး ပြန်ဖြုတ်ပါ။</string>
+</resources>

@@ -196,25 +196,29 @@ public class EcgMeasureActivity extends BaseActivity {
         autoReconnectYcIfNeeded();
     }
 
-    /** 页面打开时 YC 可能已被系统回收 BLE 连接：按已绑定 MAC 静默重连，避免误报“设备未连接”。 */
+    /**
+     * 页面打开时若当前设备确实是玉成（YC），才按已绑定 MAC 静默重连。
+     *
+     * <p>2026-12-12 事故修复：原实现用 {@code !isBandDevice()} 反推 YC，
+     * 只要不是手环就当成玉成设备。黄磊账号戴的是 IZ18 戒指，于是本页去走
+     * YC SDK 重连，必然报「玉成设备重连失败（code=1）」，属于典型的张冠李戴。
+     *
+     * <p>现在必须 {@link WearableProfiles#isYuchengDevice} 明确为真才重连，
+     * 且文案不再写死"玉成"，改用当前设备真实名称。
+     */
     private void autoReconnectYcIfNeeded() {
-        boolean ycProfile = false;
-        try {
-            WearableProfile p = WearableProfiles.current(this);
-            ycProfile = p != null && "yucheng".equalsIgnoreCase(p.protocol);
-        } catch (Throwable ignored) { }
-        if (!ycProfile) {
-            // 老版本绑定可能把 YC 画像写成 generic_wearable；只要不是手环且已保存 MAC，仍按 YC 尝试重连。
-            final String bindMac = new RingDeviceStore(this).mac();
-            if (bindMac == null || bindMac.isEmpty() || WearableProfiles.isBandDevice(this)) return;
-            ycProfile = true;
+        if (!WearableProfiles.isYuchengDevice(this)) {
+            // 非玉成设备（IZ18/C16/K6 等）一律不走 YC SDK。
+            return;
         }
         try {
             if (YCBTClient.connectState() == Constants.BLEState.ReadWriteOK) return;
         } catch (Throwable ignored) { }
         final String mac = new RingDeviceStore(this).mac();
         if (mac == null || mac.isEmpty()) return;
-        status.setText(UiTranslator.tr(EcgMeasureActivity.this, "正在重新连接玉成设备…"));
+        final String deviceName = currentDeviceLabel();
+        status.setText(UiTranslator.tr(EcgMeasureActivity.this,
+                "正在重新连接" + deviceName + "…"));
         try {
             YCBTClient.reconnectDevice(mac, new BleConnectResponse() {
                 @Override public void onConnectResponse(int code) {
@@ -222,15 +226,31 @@ public class EcgMeasureActivity extends BaseActivity {
                         if (code == Constants.BLEState.ReadWriteOK) {
                             status.setText(UiTranslator.tr(EcgMeasureActivity.this, "设备已连接，可以开始测量。"));
                         } else {
-                            status.setText("玉成设备重连失败（code=" + code + "），请回设备页重连。");
+                            status.setText(deviceName + "重连失败（code=" + code + "），请回设备页重连。");
                         }
                         updateButtons();
                     });
                 }
             });
         } catch (Throwable e) {
-            status.setText("玉成设备重连失败：" + e.getClass().getSimpleName());
+            status.setText(deviceName + "重连失败：" + e.getClass().getSimpleName());
         }
+    }
+
+    /** 当前绑定设备的展示名（不写死型号，符合「设备归属禁止张冠李戴」规则）。 */
+    private String currentDeviceLabel() {
+        String name = "";
+        try {
+            name = new RingDeviceStore(this).displayName();
+        } catch (Throwable ignored) {
+        }
+        if (name == null || name.trim().isEmpty()) {
+            try {
+                name = RingConnectionState.deviceName();
+            } catch (Throwable ignored) {
+            }
+        }
+        return name == null || name.trim().isEmpty() ? "智能穿戴设备" : name.trim();
     }
 
     private LinearLayout.LayoutParams topLp(int dp) {
@@ -720,7 +740,7 @@ public class EcgMeasureActivity extends BaseActivity {
                                          com.veepoo.protocol.model.datas.EcgDiagnosis diagnosis) {
         JSONObject payload = new JSONObject();
         try {
-            payload.put("device", "Veepoo 灵动设备");
+            payload.put("device", currentDeviceLabel());
             payload.put("metric_name", "静息节律记录");
             if (hr > 0) payload.put("hr", hr);
             if (hrv > 0) payload.put("hrv", hrv);
@@ -777,7 +797,7 @@ public class EcgMeasureActivity extends BaseActivity {
     private void requestYcAiInterpretation(int hr, int hrv, int qrsType, boolean afib) {
         JSONObject payload = new JSONObject();
         try {
-            payload.put("device", "可穿戴设备");
+            payload.put("device", currentDeviceLabel());
             payload.put("metric_name", qrsType == 14 ? "单导联心电（信号噪声较大）" : "单导联心电（YC AI）");
             if (hr > 0) payload.put("hr", hr);
             if (hrv > 0) payload.put("hrv", hrv);
@@ -815,7 +835,12 @@ public class EcgMeasureActivity extends BaseActivity {
     private void startMeasure() {
         if (measuring) return;
         boolean ycReady = false;
-        try { ycReady = YCBTClient.connectState() == Constants.BLEState.ReadWriteOK; } catch (Throwable ignored) { }
+        // 2026-12-12：只有"当前设备确实是玉成"才允许走 YC 链路。
+        // 否则 IZ18/C16 只要残留过 YC 连接态就会被误派到 YC SDK，
+        // 表现就是用户看到的「玉成设备重连失败（code=1）」。
+        if (WearableProfiles.isYuchengDevice(this)) {
+            try { ycReady = YCBTClient.connectState() == Constants.BLEState.ReadWriteOK; } catch (Throwable ignored) { }
+        }
         if (!RingConnectionState.isConnected() && !ycReady) {
             status.setText(UiTranslator.tr(this, "设备未连接或 SDK 未初始化，无法测量。"));
             return;
@@ -893,7 +918,7 @@ public class EcgMeasureActivity extends BaseActivity {
                     if (!measuring) return;
                     if (waveform != null && adc.length > 0) waveform.append(adc);
                     ycSamples += adc.length;
-                    waveTitle.setText("实时心电图波形（采样 " + ycSamples + " 点 · 玉成 ECG）");
+                    waveTitle.setText("实时心电图波形（采样 " + ycSamples + " 点 · " + currentDeviceLabel() + "）");
                     if (ycSamples >= 3000) stopMeasure("采集完成（" + ycSamples + " 点）");
                 });
             }
@@ -922,8 +947,10 @@ public class EcgMeasureActivity extends BaseActivity {
     private void startYcEcg() {
         ycEcg = true;
         ycSamples = 0;
-        status.setText(UiTranslator.tr(EcgMeasureActivity.this, "正在测玉成心电，请把戒指戴在手指上，另一只手指按住外侧金属电极…"));
-        live.setText(UiTranslator.tr(EcgMeasureActivity.this, "等待玉成设备 ECG 数据…"));
+        final String name = currentDeviceLabel();
+        status.setText(UiTranslator.tr(EcgMeasureActivity.this,
+                "正在测" + name + "心电，请把设备戴在手指上，另一只手指按住外侧金属电极…"));
+        live.setText(UiTranslator.tr(EcgMeasureActivity.this, "等待" + name + " ECG 数据…"));
         try {
             // 厂商 Demo 强制要求：开始 ECG 前必须先清空命令队列，否则设备会继续发
             // 上一次会话的 End/Start 命令，实时波形回调不触发（实测 WaveUpload 只有 BLE 日志）。
@@ -935,7 +962,7 @@ public class EcgMeasureActivity extends BaseActivity {
                 @Override public void onDataResponse(int code, float ratio, HashMap resultMap) {
                     android.util.Log.i("EcgYc", "start code=" + code + " ratio=" + ratio + " map=" + resultMap);
                     if (code != Constants.CODE.Code_OK) {
-                        runOnUiThread(() -> stopMeasure("玉成 ECG 启动失败 code=" + code));
+                        runOnUiThread(() -> stopMeasure(currentDeviceLabel() + " ECG 启动失败 code=" + code));
                     }
                 }
             }, new BleRealDataResponse() {
@@ -944,7 +971,7 @@ public class EcgMeasureActivity extends BaseActivity {
                 }
             });
         } catch (Throwable e) {
-            stopMeasure("玉成 ECG 启动失败：" + e.getClass().getSimpleName());
+            stopMeasure(currentDeviceLabel() + " ECG 启动失败：" + e.getClass().getSimpleName());
         }
     }
 
@@ -1079,13 +1106,16 @@ public class EcgMeasureActivity extends BaseActivity {
     protected void onResume() {
         super.onResume();
         // 心电测量期间禁止 RingAutoSync 后台连设备/发命令，避免打断 ECG 实时波形。
-        RingAutoSync.setRingPageVisible(true);
+        // 2026-12-12：这里必须是"独占 BLE"而不是普通页面可见——ECG 有实时音频流/波形回调，
+        // 期间任何并发 BLE 指令都会丢帧；而普通设备页只做 90 秒短时让路。
+        RingAutoSync.setBleExclusive(true);
         updateButtons();
     }
 
     @Override
     protected void onPause() {
-        RingAutoSync.setRingPageVisible(false);
+        // 释放独占：离开心电页后自动同步必须立即恢复，否则用户一整天不同步。
+        RingAutoSync.setBleExclusive(false);
         super.onPause();
     }
 

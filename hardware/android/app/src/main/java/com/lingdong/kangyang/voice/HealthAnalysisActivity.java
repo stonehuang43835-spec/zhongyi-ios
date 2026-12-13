@@ -1,6 +1,9 @@
 package com.lingdong.kangyang.voice;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -8,6 +11,8 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.card.MaterialCardView;
 
@@ -70,6 +75,9 @@ public class HealthAnalysisActivity extends BaseActivity {
     private LinearLayout regimenBox;
     private TextView regimenBasis;
     private boolean firstResume = true;
+    /** 统一刷新总线接收器（2026-12-12，与首页同一机制）。 */
+    private BroadcastReceiver refreshBusReceiver;
+    private long lastBusRefreshAt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -109,15 +117,43 @@ public class HealthAnalysisActivity extends BaseActivity {
         super.onResume();
         if (firstResume) {
             firstResume = false;
-            return;
         }
-        // 从「测体质」回来时档案/量表可能已更新，重新读一次。
+        // 2026-12-12：体质分析同样与首页共用同一刷新机制——穿戴数据变了就重算，
+        // 不再只在「从测体质返回」时才刷新（旧实现导致首页步数/睡眠更新后这里仍是旧值）。
         scaleScores = ConstitutionStore.scores(this, memberId);
         renderConstitution();
         loadContext();
         loadAi();
         loadTongue();
         loadDailyReports();
+        if (lastBusRefreshAt <= 0 || WearableRefreshBus.needsRefresh(this, lastBusRefreshAt)) {
+            loadWearables();
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        refreshBusReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context context, Intent intent) {
+                if (WearableRefreshBus.shouldSkip(lastBusRefreshAt)) return;
+                lastBusRefreshAt = System.currentTimeMillis();
+                loadWearables();
+                loadOverview();
+            }
+        };
+        ContextCompat.registerReceiver(this, refreshBusReceiver,
+                new IntentFilter(WearableRefreshBus.ACTION_WEARABLE_DATA),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
+    }
+
+    @Override
+    protected void onStop() {
+        if (refreshBusReceiver != null) {
+            try { unregisterReceiver(refreshBusReceiver); } catch (Throwable ignored) { }
+            refreshBusReceiver = null;
+        }
+        super.onStop();
     }
 
     private LinearLayout buildHeader() {
@@ -731,7 +767,9 @@ public class HealthAnalysisActivity extends BaseActivity {
 
     private void loadWearables() {
         if (memberId.isEmpty()) return;
-        new ApiClient(this).get("/api/v1/members/" + memberId + "/wearables/summary?days=1",
+        lastBusRefreshAt = System.currentTimeMillis();
+        RingAutoSync.maybeSync(this);
+        new ApiClient(this).get("/api/v1/members/" + memberId + "/wearables/summary?days=1&refresh=true",
                 new ApiClient.JsonCallback() {
                     @Override public void onSuccess(JSONObject data) {
                         summary = data;

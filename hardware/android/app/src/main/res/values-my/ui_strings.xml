@@ -26,7 +26,7 @@
     <string name="voice_robot_uploading">Saving sample…</string>
     <string name="voice_robot_sample_failed">Sample upload failed: </string>
     <string name="voice_robot_sample_read_failed">Could not read sample: </string>
-    <string name="home_metrics_title">ကျန်းမာရေးဒေတာ</string>
+    <string name="home_metrics_title">ဝတ်ဆင်ကိရိယာ ဒေတာ</string>
     <string name="care_score_unit">ရမှတ်</string>
     <string name="elder_ai_title">AI ကျန်းမာရေးလမ်းညွှန်</string>
     <string name="elder_ai_capability">အစီရင်ခံစာများကို နားလည်ပြီး အိမ်တွင်းစောင့်ရှောက်မှု အကြံပြုချက်ပေးသည်</string>

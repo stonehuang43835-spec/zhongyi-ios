@@ -1,5 +1,6 @@
 import { preferences } from '@kit.ArkData';
 import { common } from '@kit.AbilityKit';
+import { ApiBpCalibrationPort } from './Api';
 
 const STORE_NAME: string = 'bp_calibration';
 
@@ -49,7 +50,8 @@ export class BpCalibration {
     }
   }
 
-  static async save(context: common.UIAbilityContext, data: BpCalibrationData): Promise<boolean> {
+  static async save(context: common.UIAbilityContext, data: BpCalibrationData,
+    port: ApiBpCalibrationPort | null = null): Promise<boolean> {
     try {
       const store = await preferences.getPreferences(context, STORE_NAME);
       await store.put('sys_offset', data.sysOffset);
@@ -61,13 +63,51 @@ export class BpCalibration {
       await store.put('samples', data.samples);
       await store.put('at', data.at);
       await store.flush();
+      // 2026-12-13（BP-002）：校准是全局规则，唯一事实来源是服务端
+      // `member_bp_calibrations`。原先这里只写本地 preferences，导致鸿蒙上
+      // 校准过血压后，ESP/小智、Web、综合评估仍拿原始穿戴值，同一句
+      // “我的血压是多少”在不同端口答案不一致（BP-001 事故形态）。
+      await BpCalibration.syncToServer(data, port);
       return true;
     } catch (e) {
       return false;
     }
   }
 
-  static async clear(context: common.UIAbilityContext): Promise<void> {
+  /** 把本地校准上传服务端；data 为 null 时上传 0/0，让服务端不再套用旧偏移。 */
+  static async syncToServer(data: BpCalibrationData | null,
+    port: ApiBpCalibrationPort | null): Promise<boolean> {
+    if (port === null) return false;
+    try {
+      const memberId: string = port.calibrationMemberId();
+      if (memberId.length === 0) return false;
+      await port.putBpCalibration(memberId, data === null
+        ? { sys_offset: 0, dia_offset: 0, samples: 0 }
+        : {
+          sys_offset: data.sysOffset,
+          dia_offset: data.diaOffset,
+          ref_sys: data.refSys,
+          ref_dia: data.refDia,
+          samples: data.samples
+        });
+      return true;
+    } catch (e) {
+      // 同步失败不影响本地展示；下次保存/回前台会再试。
+      return false;
+    }
+  }
+
+  /** 回前台补同步：已校准却因网络失败没传上去时兜底一次。 */
+  static async syncIfCalibrated(context: common.UIAbilityContext,
+    port: ApiBpCalibrationPort | null): Promise<void> {
+    if (port === null) return;
+    const data = await BpCalibration.load(context);
+    if (data === null) return;
+    await BpCalibration.syncToServer(data, port);
+  }
+
+  static async clear(context: common.UIAbilityContext,
+    port: ApiBpCalibrationPort | null = null): Promise<void> {
     try {
       const store = await preferences.getPreferences(context, STORE_NAME);
       await store.clear();
@@ -75,6 +115,8 @@ export class BpCalibration {
     } catch (e) {
       // ignore
     }
+    // 清除后同步 0/0，让服务端也不再套用旧偏移（与 Android clear() 一致）。
+    await BpCalibration.syncToServer(null, port);
   }
 
   /** 把偏移应用到戒指值并 clamp 到合理范围。 */

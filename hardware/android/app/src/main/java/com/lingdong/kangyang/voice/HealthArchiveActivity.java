@@ -30,6 +30,9 @@ public class HealthArchiveActivity extends BaseActivity {
     private TextView staleHint;
     /** task-30：设备同步完成后立即刷新档案页。 */
     private BroadcastReceiver ringSyncReceiver;
+    /** 统一刷新总线接收器（2026-12-12，与首页同一机制）。 */
+    private BroadcastReceiver refreshBusReceiver;
+    private long lastBusRefreshAt;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable refresh = new Runnable() {
         @Override public void run() {
@@ -402,6 +405,17 @@ public class HealthArchiveActivity extends BaseActivity {
         };
         ContextCompat.registerReceiver(this, ringSyncReceiver,
                 new IntentFilter(RingAutoSync.ACTION_RING_SYNCED), ContextCompat.RECEIVER_NOT_EXPORTED);
+        // 2026-12-12：与首页共用同一刷新总线（手动同步/后台同步/补同步都走这里）。
+        refreshBusReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context context, Intent intent) {
+                if (WearableRefreshBus.shouldSkip(lastBusRefreshAt)) return;
+                lastBusRefreshAt = System.currentTimeMillis();
+                load();
+            }
+        };
+        ContextCompat.registerReceiver(this, refreshBusReceiver,
+                new IntentFilter(WearableRefreshBus.ACTION_WEARABLE_DATA),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     @Override protected void onStop() {
@@ -411,6 +425,13 @@ public class HealthArchiveActivity extends BaseActivity {
             } catch (Throwable ignored) {
             }
             ringSyncReceiver = null;
+        }
+        if (refreshBusReceiver != null) {
+            try {
+                unregisterReceiver(refreshBusReceiver);
+            } catch (Throwable ignored) {
+            }
+            refreshBusReceiver = null;
         }
         super.onStop();
     }

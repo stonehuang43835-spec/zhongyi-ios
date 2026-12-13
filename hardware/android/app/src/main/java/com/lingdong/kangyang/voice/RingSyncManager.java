@@ -423,13 +423,7 @@ public final class RingSyncManager {
 
     private static void ingest(Context app, RingDeviceStore store, JSONArray metrics,
                                Callback callback, boolean retried) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("metrics", metrics);
-            body.put("source", "app");
-            body.put("data_type", syncDataType(app));
-        } catch (Exception ignored) {
-        }
+        JSONObject body = buildIngestBody(app, metrics);
         Map<String, String> headers = new HashMap<>();
         headers.put("X-Device-Token", store.ingestToken());
         new ApiClient(app).postWithHeaders("/api/v1/devices/ingest", body, headers,
@@ -471,17 +465,11 @@ public final class RingSyncManager {
                 });
     }
 
-    /** 兜底：登录态直接往已有设备 /devices/{id}/sync 上报（token 丢失时无需重新配对）。 */
+    /** 登录态直接往已有设备 /devices/{id}/sync 上报（token 丢失时无需重新配对）。 */
     private static void syncViaBearer(Context app, RingDeviceStore store, String deviceId,
                                       JSONArray metrics, Callback callback) {
         Log.i(TAG, "fallback sync via bearer device_id=" + deviceId);
-        JSONObject body = new JSONObject();
-        try {
-            body.put("metrics", metrics);
-            body.put("source", "app");
-            body.put("data_type", syncDataType(app));
-        } catch (Exception ignored) {
-        }
+        JSONObject body = buildIngestBody(app, metrics);
         new ApiClient(app).post("/api/v1/devices/" + deviceId + "/sync", body,
                 new ApiClient.JsonCallback() {
                     @Override public void onSuccess(JSONObject data) {
@@ -515,6 +503,57 @@ public final class RingSyncManager {
         if (upper.contains("IZ18")) return "IZ18";
         if (upper.contains("SMART BAND") || upper.contains("SMARTBAND")) return "C16";
         return value.isEmpty() ? "IZ18" : value;
+    }
+
+    /**
+     * 统一构造上报 body（含电量快照）。
+     *
+     * <p>2026-12-12：电量必须随上报一起送到后端。否则后端只有"多久没同步"，
+     * 没有"电量读数是几点读到的"，就无法判断"设备已失联 6 小时却仍显示 81%"这类
+     * 用户现场问题。电量字段缺失时**不带**该键，后端不会覆盖已有值。</p>
+     */
+    private static JSONObject buildIngestBody(Context app, JSONArray metrics) {
+        JSONObject body = new JSONObject();
+        try {
+            body.put("metrics", metrics);
+            body.put("source", "app");
+            body.put("data_type", syncDataType(app));
+        } catch (Exception ignored) {
+        }
+        try {
+            RingDeviceStore store = new RingDeviceStore(app);
+            int percent = store.battery();
+            // 2026-12-12（WEAR-006 补漏）：上报前必须过一遍可信度判定。
+            // 旧实现只看 `percent > 0`，于是「厂商只给 0–4 格被换算成的假百分比」
+            // 和「一周前的旧高值」都会原样写进后端 device_meta，
+            // 后端 battery_status() 再正确也没有正确输入可用。
+            WearableBattery.Snapshot snap = WearableBattery.snapshot(app);
+            WearableBattery.Verdict verdict = WearableBattery.evaluate(
+                    snap, store.lastSyncAt(), store.batteryDropAt());
+            // 只上报「确实是百分比、且不是长期不动的高值」；STALE 仍上报（带真实时间，
+            // 后端会据此判 stale），SUSPECT/UNKNOWN 不上报，避免污染档案。
+            boolean reportable = verdict.level == WearableBattery.Level.FRESH
+                    || verdict.level == WearableBattery.Level.AGING
+                    || verdict.level == WearableBattery.Level.STALE;
+            if (reportable && snap.percentMode && percent > 0 && percent <= 100) {
+                JSONObject battery = new JSONObject();
+                battery.put("percent", percent);
+                battery.put("percent_mode", store.batteryPercentMode());
+                battery.put("level", store.batteryLevel());
+                battery.put("charging", store.batteryCharging());
+                long at = store.batteryAt();
+                if (at > 0) {
+                    battery.put("at", java.time.OffsetDateTime.ofInstant(
+                            java.time.Instant.ofEpochMilli(at),
+                            java.time.ZoneId.systemDefault())
+                            .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME));
+                }
+                body.put("battery", battery);
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "battery snapshot attach failed: " + e.getMessage());
+        }
+        return body;
     }
 
     private static void finishError(Context app, String message, Callback callback) {        syncing = false;

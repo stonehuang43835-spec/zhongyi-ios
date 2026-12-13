@@ -1,15 +1,17 @@
 import { preferences } from '@kit.ArkData';
+import { notificationManager } from '@kit.NotificationKit';
 import { common } from '@kit.AbilityKit';
 import {
   ApiClient,
   DeviceInfo,
+  DevicePasswordPendingData,
   RingDeviceCreateData,
   RingIngestMetric,
   RingIngestPayload,
   RingIngestResult,
   RingPairData
 } from './Api';
-import { RingSyncSnapshot } from './RingSdk';
+import { RingSyncSnapshot, RingBattery, RingSdk } from './RingSdk';
 
 const STORE_NAME: string = 'lingdong_ring_sync';
 const PLATFORM: string = 'veepoo';
@@ -29,6 +31,8 @@ export interface RingSyncState {
   lastSleepDate: string;
   lastSleepMinutes: number;
   lastSyncMs: number;
+  /** 绑定时刻（ms，0=未知）。绑定之前的设备累计一律不报（对齐 Android bound_at）。 */
+  boundAtMs: number;
 }
 
 export interface RingSyncResult {
@@ -75,7 +79,8 @@ export class RingSync {
       distanceBase: await store.get('distance_base', 0) as number,
       lastSleepDate: await store.get('sleep_date', '') as string,
       lastSleepMinutes: await store.get('sleep_minutes', 0) as number,
-      lastSyncMs: await store.get('last_sync_ms', 0) as number
+      lastSyncMs: await store.get('last_sync_ms', 0) as number,
+      boundAtMs: await store.get('bound_at_ms', 0) as number
     };
     return state;
   }
@@ -93,12 +98,45 @@ export class RingSync {
     await store.put('sleep_date', state.lastSleepDate);
     await store.put('sleep_minutes', state.lastSleepMinutes);
     await store.put('last_sync_ms', state.lastSyncMs);
+    await store.put('bound_at_ms', state.boundAtMs);
     await store.flush();
   }
 
   /** 清空本地绑定（解绑后不再复用旧 device_id/token）。 */
-  static async clearBinding(context: common.UIAbilityContext): Promise<void> {
+  /**
+   * 清空指定 MAC 的设备密码缓存（2026-12-13，REC-016）。
+   *
+   * <p>解绑/解绑并清除后必须调用：设备恢复出厂后固件密码回到 0000，
+   * 本地若仍留着旧密码，下次连接会用旧密码校验 → 必然失败，
+   * 用户看到的是「设备连不上」。清掉后下次自动回落到出厂值 0000，
+   * 绑定成功后再强制设置新密码（防止他人用 0000 连接）。</p>
+   */
+  static async clearDevicePwd(context: common.UIAbilityContext, mac: string): Promise<void> {
+    try {
+      const pref = await preferences.getPreferences(context, 'device_pwd');
+      const key: string = `mac:${(mac ?? '').toUpperCase()}`;
+      await pref.delete(key);
+      await pref.flush();
+    } catch (e) {
+      // 密码清理失败不影响解绑结果
+    }
+  }
+
+  /**
+   * 解绑后清理本地绑定状态。
+   *
+   * <p>2026-12-13（REC-016，真机教训）：密码清理必须**按清除结果分情况**——
+   * 设备实际没恢复出厂时（no_response / write_failed），固件里仍是旧密码，
+   * 清掉本地缓存会让下次用出厂值 0000 去连 → 全程 CHECK_FAIL（连不上、改密也失败）。
+   * 只有 clearResult === 'cleared' 才清密码。</p>
+   */
+  static async clearBinding(context: common.UIAbilityContext,
+    clearResult: string = 'not_attempted'): Promise<void> {
     const state = await RingSync.load(context);
+    const previousMac: string = state.externalId ?? '';
+    if (clearResult === 'cleared' && previousMac.length > 0) {
+      await RingSync.clearDevicePwd(context, previousMac);
+    }
     state.deviceId = '';
     state.ingestToken = '';
     state.externalId = '';
@@ -114,6 +152,16 @@ export class RingSync {
   }
 
   /** 上次同步时间戳（毫秒），UI 显示用。 */
+  /** 2026-12-12 新功能 2：当前已绑定设备的 device_id（服务端解绑/清除需要）。 */
+  static async boundDeviceId(context: common.UIAbilityContext): Promise<string> {
+    try {
+      const state: RingSyncState = await RingSync.load(context);
+      return state.deviceId ?? '';
+    } catch (e) {
+      return '';
+    }
+  }
+
   static async lastSyncMs(context: common.UIAbilityContext): Promise<number> {
     try {
       const state = await RingSync.load(context);
@@ -121,6 +169,140 @@ export class RingSync {
     } catch (e) {
       return 0;
     }
+  }
+
+  /**
+   * 手机安装标识（2026-12-11 硬规则）：一台穿戴设备只能绑定一台手机。
+   * 首次调用生成并持久化；卸载重装会重新生成，属于换机场景需原机解绑。
+   */
+
+  /** 出厂密码；未改密码的设备用它连接（2026-12-11 P0 安全）。 */
+  private static readonly FACTORY_PWD: string = '0000';
+
+  /**
+   * 读取该设备的连接密码。未设置过返回 0000（保持向后兼容）。
+   *
+   * <p>出厂密码是公开值，任何 App 都能连上已绑定设备；绑定后必须让用户设置新密码，
+   * 由 {@link RingSdk.setDevicePassword} 写入固件。</p>
+   */
+  static async devicePassword(context: common.UIAbilityContext, mac: string): Promise<string> {
+    const pref = await preferences.getPreferences(context, 'device_pwd');
+    const value = String(await pref.get(`mac:${(mac ?? '').toUpperCase()}`, ''));
+    return /^\d{4}$/.test(value) ? value : RingSync.FACTORY_PWD;
+  }
+
+  /** 是否已完成「非出厂密码」设置。 */
+  static async devicePasswordConfigured(context: common.UIAbilityContext,
+                                        mac: string): Promise<boolean> {
+    const value = await RingSync.devicePassword(context, mac);
+    return value !== RingSync.FACTORY_PWD;
+  }
+
+  static async saveDevicePassword(context: common.UIAbilityContext, mac: string,
+                                  password: string): Promise<void> {
+    if (!/^\d{4}$/.test(password) || password === RingSync.FACTORY_PWD) return;
+    const pref = await preferences.getPreferences(context, 'device_pwd');
+    await pref.put(`mac:${(mac ?? '').toUpperCase()}`, password);
+    await pref.flush();
+  }
+
+  /** 校验输入的 4 位密码；返回空字符串表示通过。 */
+  static validateDevicePassword(password: string): string {
+    if (!/^\d{4}$/.test(password ?? '')) return '密码必须是 4 位数字';
+    if (password === RingSync.FACTORY_PWD) return '不能使用出厂密码 0000，请设置其他 4 位数字';
+    return '';
+  }
+
+  /**
+   * 是否还有「已绑定但未设置密码」的设备（用于登录后强制补设）。
+   */
+  static async pendingPasswordDevice(context: common.UIAbilityContext,
+                                     api: ApiClient, memberId: string): Promise<boolean> {
+    if (memberId.length === 0) return false;
+    try {
+      const data = await api.devicePasswordPending(memberId);
+      return data.pending === true;
+    } catch (e) {
+      console.warn(`[RingSync] pendingPasswordDevice failed err=${e}`);
+      return false;
+    }
+  }
+
+
+  /** 设备密码 4 小时巡检间隔（2026-12-11 P0 安全）。 */
+  static readonly DEVICE_PWD_INTERVAL_MS: number = 4 * 60 * 60 * 1000;
+  private static devicePwdTimer: number = -1;
+
+  /**
+   * 启动设备密码巡检：只要有「已绑定但未设新密码」的设备，每 4 小时提醒一次。
+   * 出厂密码 0000 是公开值，不设新密码等于设备对任何 App 敞开。
+   */
+  static startDevicePwdWatcher(context: common.UIAbilityContext,
+                               api: ApiClient, memberId: string): void {
+    RingSync.stopDevicePwdWatcher();
+    const tick = async (): Promise<void> => {
+      if (memberId.length === 0) return;
+      try {
+        const data = await api.devicePasswordPending(memberId);
+        if (data.pending === true) {
+          await RingSync.notifyDevicePwd(context, data);
+        }
+      } catch (e) {
+        console.warn(`[RingSync] device pwd check failed err=${e}`);
+      }
+    };
+    tick();
+    RingSync.devicePwdTimer = setInterval(() => { tick(); },
+      RingSync.DEVICE_PWD_INTERVAL_MS);
+  }
+
+  static stopDevicePwdWatcher(): void {
+    if (RingSync.devicePwdTimer >= 0) {
+      clearInterval(RingSync.devicePwdTimer);
+      RingSync.devicePwdTimer = -1;
+    }
+  }
+
+  /** 发一条可点击直达「设备密码设置页」的系统通知。 */
+  private static async notifyDevicePwd(context: common.UIAbilityContext,
+                                       data: DevicePasswordPendingData): Promise<void> {
+    try {
+      const params: notificationManager.NotificationRequest = {
+        id: 9421,
+        content: {
+          notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
+          normal: {
+            title: '为穿戴设备设置专属密码',
+            text: '出厂密码 0000 是公开的，其他 App 也能连上你的设备。点此设置 4 位新密码。',
+            additionalText: data.name ?? ''
+          }
+        },
+        wantAgent: {
+          pkgName: 'com.lingdong.kangyang.voice',
+          abilityName: 'EntryAbility',
+          parameters: {
+            'dshPage': 'devicePwd',
+            'deviceMac': data.external_id ?? '',
+            'deviceId': data.device_id ?? '',
+            'deviceName': data.name ?? ''
+          }
+        }
+      };
+      await notificationManager.publish(params);
+    } catch (e) {
+      console.warn(`[RingSync] publish device pwd notification failed err=${e}`);
+    }
+  }
+
+  static async installId(context: common.UIAbilityContext): Promise<string> {
+    const pref = await preferences.getPreferences(context, 'install_identity');
+    let value = String(await pref.get('install_id', ''));
+    if (value.length === 0) {
+      value = 'hm-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      await pref.put('install_id', value);
+      await pref.flush();
+    }
+    return value;
   }
 
   private static normalizeMac(mac: string): string {
@@ -210,12 +392,36 @@ export class RingSync {
     return outcome;
   }
 
-  private static buildUploadPayload(metrics: RingIngestMetric[]): RingIngestPayload {
+  /** 读电量：失败返回 null，绝不让“读不到电量”阻断整轮数据上报。 */
+  private static async readBatterySafely(): Promise<RingBattery | null> {
+    try {
+      const info = await RingSdk.batteryInfo();
+      if (info.at <= 0) return null;
+      return info;
+    } catch (e) {
+      console.warn(`[RingSync] battery read failed: ${e}`);
+      return null;
+    }
+  }
+
+  private static buildUploadPayload(metrics: RingIngestMetric[],
+    battery: RingBattery | null = null): RingIngestPayload {
     const payload: RingIngestPayload = {
       source: 'app',
       data_type: 'iz18',
       metrics: metrics
     };
+    // 2026-12-13（WEAR-006）：电量必须随上报走，否则服务端 device_meta.battery_*
+    // 永远是空，五态判定对鸿蒙恒为 unknown，用户看到的是「未同步」。
+    if (battery !== null && battery.at > 0) {
+      payload.battery = {
+        percent: battery.percent,
+        percent_mode: battery.percentMode,
+        level: battery.level,
+        charging: battery.charging,
+        at: new Date(battery.at).toISOString()
+      };
+    }
     return payload;
   }
 
@@ -263,10 +469,32 @@ export class RingSync {
     const metrics: RingIngestMetric[] = [];
     const now = RingSync.nowIso();
     const isNewDay = state.counterDate !== today;
-    const stepsDelta = isNewDay ? snapshot.steps : Math.max(0, snapshot.steps - state.stepsBase);
-    const kcalDelta = isNewDay ? snapshot.kcal : Math.max(0, snapshot.kcal - state.kcalBase);
-    const distanceDelta = isNewDay ? snapshot.distanceKm :
-      Math.max(0, snapshot.distanceKm - state.distanceBase);
+    // 2026-12-13（P0，bound_at）：绑定之前的数据一律不报。
+    //
+    // 旧实现首次绑定当天 `counterDate=''`、`stepsBase=0`，`isNewDay=true` 分支直接把设备
+    // **当天全天累计**当增量上报——把绑定前（甚至别人戴的）时段也算给用户，
+    // 与 Android `RingReader.java:964`（`slotEpochMs >= boundAtMs` 才收）相反。
+    // 现在的口径：
+    //   · 绑定时（`beginBaseline`）就把当时累计写成基线，因此首轮只报“绑定之后”的增量；
+    //   · 跨天由设备自身清零，基线归零；
+    //   · 没有绑定时刻（老数据）时退回旧口径，但不会负值。
+    const boundAtMs = state.boundAtMs;
+    const boundToday = boundAtMs > 0 && RingSync.dateKeyOf(boundAtMs) === today;
+    let baseSteps = state.stepsBase;
+    let baseKcal = state.kcalBase;
+    let baseDistance = state.distanceBase;
+    if (isNewDay) {
+      // 新的一天：设备当日累计从 0 起，基线也归零；
+      // 但若当天才绑定，基线保留绑定时刻的累计（绑定时已写入 stepsBase）。
+      if (!boundToday) {
+        baseSteps = 0;
+        baseKcal = 0;
+        baseDistance = 0;
+      }
+    }
+    const stepsDelta = Math.max(0, snapshot.steps - baseSteps);
+    const kcalDelta = Math.max(0, snapshot.kcal - baseKcal);
+    const distanceDelta = Math.max(0, snapshot.distanceKm - baseDistance);
     if (stepsDelta > 0) {
       const metric: RingIngestMetric = {
         metric_type: 'steps',
@@ -395,6 +623,11 @@ export class RingSync {
     return metrics;
   }
 
+  private static dateKeyOf(ms: number): string {
+    const d = new Date(ms);
+    return `${d.getFullYear()}-${`0${d.getMonth() + 1}`.slice(-2)}-${`0${d.getDate()}`.slice(-2)}`;
+  }
+
   private static successOf(result: RingIngestResult): boolean {
     const status = result.status ?? '';
     const invalid = result.invalid ?? 0;
@@ -458,6 +691,8 @@ export class RingSync {
       state.lastSleepDate = '';
       state.lastSleepMinutes = 0;
       state.lastSyncMs = 0;
+      // 换绑后重新记绑定时刻：旧设备的历史不能被当成新设备的。
+      state.boundAtMs = 0;
     }
     if (state.memberId.length > 0 && state.memberId !== memberId) {
       // 切换成员后旧绑定属于别人，重置
@@ -468,15 +703,28 @@ export class RingSync {
       state.kcalBase = 0;
       state.distanceBase = 0;
       state.lastSyncMs = 0;
+      state.boundAtMs = 0;
+    }
+    // 首次绑定/换绑：记下绑定时刻并把它写成当日基线，
+    // 这样第一轮上报只算「绑定之后」的增量（对齐 Android bound_at 口径）。
+    if (state.boundAtMs <= 0) {
+      state.boundAtMs = Date.now();
+      state.counterDate = RingSync.localDayKey();
+      state.stepsBase = snapshot.steps;
+      state.kcalBase = snapshot.kcal;
+      state.distanceBase = snapshot.distanceKm;
+      console.info(`[RingSync] bound_at set steps_base=${state.stepsBase} ` +
+        `kcal_base=${RingSync.round(state.kcalBase, 1)}`);
     }
     state.memberId = memberId;
     state.externalId = mac;
     console.info(`[RingSync] upload start member=${memberId} actualMac=${actualMac} oldMac=${oldMac} deviceId=${state.deviceId}`);
     // 绑定归属前置校验：已绑定其他账号的设备禁止连接/绑定/上报
     try {
-      const bindStatus = await api.deviceBindingStatus(actualMac);
+      const installId: string = await RingSync.installId(context);
+      const bindStatus = await api.deviceBindingStatus(actualMac, installId);
       console.info(`[RingSync] binding-status mac=${actualMac} status=${bindStatus.status ?? ''} mine=${bindStatus.mine ?? false}`);
-      if (bindStatus.status === 'bound_to_other') {
+      if (bindStatus.status === 'bound_to_other' || bindStatus.status === 'bound_to_other_phone') {
         result.message = bindStatus.message && bindStatus.message.length > 0 ? bindStatus.message :
           '该设备已绑定其他账号，请先在原账号解绑后再连接';
         result.code = 'bound_to_other';
@@ -503,7 +751,7 @@ export class RingSync {
         }
         if (state.ingestToken.length === 0 && binding.pairingCode.length > 0 && mac.length > 0) {
           try {
-            const pair: RingPairData = await api.pairRingDevice(binding.pairingCode, mac);
+            const pair: RingPairData = await api.pairRingDevice(binding.pairingCode, mac, await RingSync.installId(context));
             console.info(`[RingSync] pair result token=${(pair.ingest_token ?? '').length > 0} deviceId=${pair.device_id ?? ''}`);
             if ((pair.ingest_token ?? '').length > 0) {
               state.ingestToken = pair.ingest_token ?? '';
@@ -520,7 +768,7 @@ export class RingSync {
         // 创建设备失败也不阻塞：有 deviceId 时仍可走 /sync，否则报错
       }
     }
-    const payload = RingSync.buildUploadPayload(metrics);
+    const payload = RingSync.buildUploadPayload(metrics, await RingSync.readBatterySafely());
     const outcome = await RingSync.post(context, api, state, payload);
     if (!outcome.ok) {
       result.message = `上报失败：${outcome.error.length > 0 ? outcome.error : '未绑定设备或网络异常'}`;
@@ -563,6 +811,24 @@ export class RingSync {
       result.code = memberId.length === 0 ? 'no_member' : 'no_new';
       return result;
     }
+    // 2026-12-11 硬规则：手动点测上报同样必须过归属校验，
+    // 否则另一台手机可以在未绑定的情况下把数据写进别人账号。
+    try {
+      const actualMac = RingSync.normalizeMac(mac);
+      const installId: string = await RingSync.installId(context);
+      const bindStatus = await api.deviceBindingStatus(actualMac, installId);
+      if (bindStatus.status === 'bound_to_other' || bindStatus.status === 'bound_to_other_phone') {
+        result.message = bindStatus.message && bindStatus.message.length > 0 ? bindStatus.message :
+          '该设备已经绑定其他用户（另一台手机），请先在原手机的设备页解绑后再连接';
+        result.code = 'bound_to_other';
+        return result;
+      }
+    } catch (e) {
+      console.warn(`[RingSync] uploadManual binding-status failed err=${e}`);
+      result.message = '无法校验设备归属，请检查网络后重试';
+      result.code = 'guard_unavailable';
+      return result;
+    }
     const state = await RingSync.load(context);
     if (state.memberId.length > 0 && state.memberId !== memberId) {
       state.deviceId = '';
@@ -576,7 +842,7 @@ export class RingSync {
         if (binding.deviceId.length > 0) state.deviceId = binding.deviceId;
         if (state.ingestToken.length === 0 && binding.pairingCode.length > 0 && mac.length > 0) {
           try {
-            const pair: RingPairData = await api.pairRingDevice(binding.pairingCode, mac);
+            const pair: RingPairData = await api.pairRingDevice(binding.pairingCode, mac, await RingSync.installId(context));
             if ((pair.ingest_token ?? '').length > 0) {
               state.ingestToken = pair.ingest_token ?? '';
               if ((pair.device_id ?? '').length > 0) state.deviceId = pair.device_id ?? '';
@@ -590,7 +856,8 @@ export class RingSync {
         // ignore
       }
     }
-    const outcome = await RingSync.post(context, api, state, RingSync.buildUploadPayload(metrics));
+    const outcome = await RingSync.post(context, api, state,
+      RingSync.buildUploadPayload(metrics, await RingSync.readBatterySafely()));
     if (!outcome.ok) {
       result.message = `上报失败：${outcome.error.length > 0 ? outcome.error : '未绑定设备或网络异常'}`;
       result.code = 'failed';

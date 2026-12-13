@@ -66,7 +66,10 @@ public final class AnomalyNotifier {
         }
         if (memberId == null || memberId.isEmpty()) return;
         final String finalMember = memberId;
-        new ApiClient(context).get("/api/v1/records/members/" + memberId + "/wearables/summary?days=1",
+        // 2026-12-12：这里原来写成 /api/v1/records/members/.../wearables/summary，
+        // 该路由不存在（后端返回 404），导致每次穿戴同步后的异常提醒从未触发过。
+        // 正确路径与首页/档案页一致：/api/v1/members/{id}/wearables/summary。
+        new ApiClient(context).get("/api/v1/members/" + memberId + "/wearables/summary?days=1",
                 new ApiClient.JsonCallback() {
                     @Override public void onSuccess(JSONObject data) {
                         List<Anomaly> anomalies = fromSummary(data);

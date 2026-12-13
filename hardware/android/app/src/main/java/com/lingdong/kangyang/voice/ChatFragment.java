@@ -56,6 +56,8 @@ public class ChatFragment extends Fragment {
     private SessionStore store;
     private String conversationId = "";
     private String memberId = "";
+    private int greetingIndex = -1;
+    private boolean demographicsLoading;
     private boolean sending;
     private boolean restoring;
     private long lastResumeRefreshAt;
@@ -102,6 +104,10 @@ public class ChatFragment extends Fragment {
         client.setToken(store.token());
         client.setLanguage(store.language());
         client.setRefreshToken(store.refreshToken());
+        // 问询上下文里的血压必须与 App 展示口径一致：有个人校准就带上偏移，
+        // 后端只用于 prompt/上下文，不写回原始 metric。
+        org.json.JSONObject bpCalibration = new BpCalibrationStore(requireContext()).data();
+        if (bpCalibration != null) client.setBpCalibration(bpCalibration);
         client.setTokenRefreshListener(token -> {
             store.save(store.server(), store.email(), token, store.displayName());
             store.saveRefreshToken(client.getRefreshToken());
@@ -193,13 +199,77 @@ public class ChatFragment extends Fragment {
 
     private void showGreeting() {
         String name = store == null ? "康养用户" : store.displayName();
-        String hello = getString(R.string.chat_welcome, name);
+        String salutation = MemberSalutation.of(name,
+                store == null ? "" : store.memberGender(),
+                store == null ? "" : store.memberBirthDate(),
+                store == null ? "zh-CN" : store.language());
+        String hello = getString(R.string.chat_welcome, salutation);
         adapter.add(new ChatAdapter.Message(ChatAdapter.TYPE_AI, hello));
-        // 规范 V2.0 S1：身份、能做什么、怎么配合、边界四句在一个气泡内说清。
-        adapter.add(new ChatAdapter.Message(ChatAdapter.TYPE_AI,
-                UiTranslator.tr(requireContext(),
-                        "我是您的 AI 康养师。您可以直接说身体哪里不舒服、报告看不懂，或者只是想找人说说；"
-                                + "我会耐心听，您随时可以打断我。我不开药、不下诊断，关键判断听医生的；急症请拨 120。")));
+        greetingIndex = adapter.getItemCount() - 1;
+        loadMemberDemographics();
+    }
+
+    /** 读取成员性别/出生日期，把首次问询称呼改成“黄叔叔/张奶奶”等。 */
+    private void loadMemberDemographics() {
+        if (store == null || memberId == null || memberId.isEmpty()) return;
+        if (!store.memberGender().isEmpty() && !store.memberBirthDate().isEmpty()) return;
+        if (demographicsLoading) return;
+        demographicsLoading = true;
+        android.util.Log.i("ChatGreeting", "load demographics member=" + memberId);
+        new ApiClient(requireContext()).get("/api/v1/records/members/" + memberId,
+                new ApiClient.JsonCallback() {
+                    @Override public void onSuccess(org.json.JSONObject data) {
+                        try {
+                            // ApiClient.unwrap 已剥掉外层 envelope：回调里通常直接是
+                            // {member, family, profile}，兼容旧式 Data 包装。
+                            org.json.JSONObject payload = data;
+                            if (payload != null && payload.optJSONObject("member") == null
+                                    && payload.optJSONObject("Data") != null) {
+                                payload = payload.optJSONObject("Data");
+                            }
+                            org.json.JSONObject member = payload == null ? null : payload.optJSONObject("member");
+                            org.json.JSONObject profile = payload == null ? null : payload.optJSONObject("profile");
+                            org.json.JSONObject basic = profile == null ? null : profile.optJSONObject("basic_info");
+                            String gender = member == null ? "" : member.optString("gender", "");
+                            String birth = member == null ? "" : member.optString("birth_date", "");
+                            if (gender.isEmpty() && basic != null) gender = basic.optString("gender", "");
+                            if (birth.isEmpty() && basic != null) birth = basic.optString("birth_date", "");
+                            android.util.Log.i("ChatGreeting", "demographics gender=" + gender + " birth=" + birth);
+                            if (store != null) store.saveMemberDemographics(gender, birth);
+                            String next = MemberSalutation.of(store == null ? "" : store.displayName(),
+                                    gender, birth, store == null ? "zh-CN" : store.language());
+                            final String text = getString(R.string.chat_welcome, next);
+                            runUiThread(() -> {
+                                if (adapter != null && greetingIndex >= 0) {
+                                    adapter.updateAt(greetingIndex, text);
+                                }
+                            });
+                        } catch (Exception exc) {
+                            android.util.Log.w("ChatGreeting", "demographics parse failed", exc);
+                        } finally {
+                            demographicsLoading = false;
+                        }
+                    }
+
+                    @Override public void onError(String message) {
+                        android.util.Log.w("ChatGreeting", "demographics request failed: " + message);
+                        demographicsLoading = false;
+                    }
+                });
+    }
+
+    /** 模型偶尔在回答开头直呼全名；问询称呼全局统一为“黄叔叔/张奶奶”等。 */
+    private String withSalutation(String text) {
+        if (text == null || text.isEmpty() || store == null) return text;
+        String name = store.displayName();
+        if (name == null || name.isEmpty()) return text;
+        String salutation = MemberSalutation.of(name, store.memberGender(),
+                store.memberBirthDate(), store.language());
+        if (salutation == null || salutation.isEmpty() || salutation.equals(name)) return text;
+        int limit = Math.min(text.length(), 48);
+        String head = text.substring(0, limit);
+        if (!head.contains(name)) return text;
+        return head.replace(name, salutation) + text.substring(limit);
     }
 
     private void bindScenarioChip(View root, int chipId, String label, String prompt) {
@@ -598,7 +668,7 @@ public class ChatFragment extends Fragment {
         if (!recordCommand) return;
         recordPadRunnable = () -> {
             if (sending && !responseStarted && tts != null && isAdded()) {
-                tts.speak(UiTranslator.tr(requireContext(), "稍等，我正在记录"));
+                speakIfAllowed(UiTranslator.tr(requireContext(), "稍等，我正在记录"));
             }
         };
         recordPadHandler.postDelayed(recordPadRunnable, 1200);
@@ -763,6 +833,19 @@ public class ChatFragment extends Fragment {
         return new HeartRateChart(values, recentLabels.toArray(new String[0]), note);
     }
 
+    /**
+     * 播放「问话回答」的语音。
+     *
+     * 2026-12-12 规则修正：`VoicePlaybackStore`（语音播报开关）**只控制被动播报**
+     * （问候/提醒/资讯，见 `ServerTts.speakPassive`）；问话回答、实时语音属于交互式语音，
+     * 必须始终可播。旧实现这里也检查了该开关，导致用户关掉播报后文字问询不再出声，
+     * 与「不得因该开关静音语音沟通」的 P0 规则冲突。
+     */
+    private void speakIfAllowed(String text) {
+        if (tts == null || text == null || text.trim().isEmpty()) return;
+        tts.speak(text);
+    }
+
     private void startStream(final String text) {
         // 对话框与语音共用同一套前置规则：天气/日期/时间先本地确定性回答，
         // 不交给大模型改写；安全/真实数据/知识库由后端 /voice/turn/text-stream 统一前置。
@@ -771,7 +854,7 @@ public class ChatFragment extends Fragment {
             responseStarted = true;
             cancelRecordPad();
             adapter.updateLast(local);
-            if (tts != null) tts.speak(local);
+            if (tts != null) speakIfAllowed(local);
             // 本地天气/日期属于一次性查询，不进入对话框历史；只有知识库/LLM 的康养问答由后端落库。
             sending = false;
             scrollToBottom();
@@ -790,11 +873,12 @@ public class ChatFragment extends Fragment {
                 cancelRecordPad();
                 if (sentence == null || sentence.isEmpty()) return;
                 appendSentence(answer, sentence, paragraph);
+                final String spoken = withSalutation(answer.toString());
                 runUiThread(() -> {
-                    adapter.updateLast(answer.toString());
+                    adapter.updateLast(spoken);
                     scrollToBottom();
                 });
-                if (tts != null) tts.speak(sentence);
+                speakIfAllowed(withSalutation(sentence));
             }
 
             @Override
@@ -811,7 +895,7 @@ public class ChatFragment extends Fragment {
                     answer.setLength(0);
                     answer.append(fullReply);
                 }
-                final String archiveAnswer = answer.toString();
+                final String archiveAnswer = withSalutation(answer.toString());
                 if (!archiveAnswer.isEmpty()) {
                     HealthArchiveAuto.save(requireContext(), "conversation",
                             "康养问询：" + (lastStreamText.length() > 60 ? lastStreamText.substring(0, 60) : lastStreamText),
@@ -828,7 +912,7 @@ public class ChatFragment extends Fragment {
                     if (answer.length() == 0) {
                         adapter.updateLast(getString(R.string.chat_no_answer));
                     } else {
-                        adapter.updateLast(answer.toString());
+                        adapter.updateLast(withSalutation(answer.toString()));
                     }
                     scrollToBottom();
                 });
@@ -875,7 +959,7 @@ public class ChatFragment extends Fragment {
                     scrollToBottom();
                     if (recordCommand && tts != null) {
                         recordCommand = false;
-                        tts.speak(UiTranslator.tr(requireContext(), "这次没有记录成功，请再说一次"));
+                        speakIfAllowed(UiTranslator.tr(requireContext(), "这次没有记录成功，请再说一次"));
                     }
                 });
             }

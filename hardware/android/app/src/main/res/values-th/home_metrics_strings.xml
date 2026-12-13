@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">เชื่อมต่อแล้ว</string>
+    <string name="home_chip_disconnected">ไม่ได้เชื่อมต่อ</string>
+    <string name="home_chip_unbound">ยังไม่ได้ผูกอุปกรณ์</string>
+    <string name="home_chip_sync">ซิงค์ %1$s</string>
+    <string name="home_chip_never">ยังไม่ซิงค์</string>
+    <string name="home_chip_optical">ประมาณด้วยแสง</string>
+    <string name="home_anomaly_line">%1$s %2$s · รอตรวจสอบ</string>
+    <string name="home_anomaly_more">อีก %1$d รายการ</string>
+    <string name="home_baseline_title">%1$s · ค่าฐาน 14 วัน</string>
+    <string name="home_baseline_expand">แสดง</string>
+    <string name="home_baseline_collapse">ซ่อน</string>
+    <string name="home_baseline_loading">กำลังโหลดแนวโน้ม…</string>
+    <string name="home_baseline_empty">ข้อมูล 14 วันล่าสุดไม่พอ</string>
+    <string name="home_baseline_stat_baseline">ค่าฐาน %1$s</string>
+    <string name="home_baseline_stat_latest">ล่าสุด %1$s</string>
+    <string name="home_baseline_stat_threshold">เส้นเตือน %1$s</string>
+    <string name="home_baseline_caveat">แนวโน้มส่วนตัวเท่านั้น ไม่ใช่การวัดทางคลินิก</string>
+    <string name="home_chip_stale">ข้อมูลเก่า %1$s</string>
+    <string name="wearable_low_battery_10">แบตเตอรี่เหลือเพียง %1$d%% โปรดชาร์จโดยเร็ว</string>
+    <string name="wearable_battery_stale">ข้อมูลแบตเตอรี่เก่า อาจไม่ใช่ค่าปัจจุบัน</string>
+    <string name="wearable_stale_never">ยังไม่มีข้อมูลอุปกรณ์ โปรดตรวจสอบว่าเปิดเครื่องและอยู่ใกล้โทรศัพท์</string>
+    <string name="wearable_stale_minutes">ไม่มีข้อมูลใหม่ %1$d นาที อาจขาดการเชื่อมต่อหรือแบตหมด</string>
+    <string name="wearable_stale_hours">ไม่มีข้อมูลใหม่ %1$d ชั่วโมง โปรดตรวจแบตเตอรี่หรือการสวมใส่</string>
+    <string name="wearable_stale_action">ซิงค์เลย</string>
+    <string name="wearable_battery_label">แบตเตอรี่</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · กำลังชาร์จ</string>
+    <string name="wearable_battery_aging_suffix"> · เก่ากว่า</string>
+    <string name="wearable_battery_stale_fmt">แบตเตอรี่ %2$d%% (อ่านเมื่อ %3$s ไม่ใช่ค่าปัจจุบัน)</string>
+    <string name="wearable_battery_suspect_fmt">แบตเตอรี่ %2$d%% · ค่าที่อ่านไม่น่าเชื่อถือ</string>
+    <string name="wearable_battery_unknown">ไม่ทราบแบตเตอรี่</string>
+    <string name="wearable_battery_verify">กรุณาชาร์จอุปกรณ์แล้วดูอีกครั้ง แบตเตอรี่สูงที่ไม่เปลี่ยนมักหมายถึงอุปกรณ์ขาดการเชื่อมต่อหรือแบตหมด</string>
+    <string name="wearable_sync_running">กำลังซิงค์ กรุณารอสักครู่…</string>
+    <string name="wearable_device_asleep_body">อุปกรณ์ไม่ตอบสนองมาเป็นเวลานาน มักหมายถึงกำลังพักอยู่ กรุณาวางบนแท่นชาร์จ 10–15 วินาที แล้วนำออกเพื่อให้ซิงค์กลับมา</string>
+</resources>

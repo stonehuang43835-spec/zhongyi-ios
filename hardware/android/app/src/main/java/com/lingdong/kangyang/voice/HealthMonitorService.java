@@ -57,6 +57,10 @@ public class HealthMonitorService extends Service {
                 }
                 // 2) 静默同步智能穿戴设备数据（task-11：已连接时也按 FRESH_MS 新鲜度门控，避免每 60s 全量读）
                 RingAutoSync.maybeSync(getApplicationContext());
+                // 2.5) 低电量 / 长时间未同步提醒（2026-12-12）：
+                //      用户实测设备从 16:43 起失联，首页却一直显示 6 小时前的「电量 81%」，
+                //      没有任何提示。这里每分钟巡检一次，≤10% 提醒充电、>2h 无数据提醒检查设备。
+                WearableAlertNotifier.check(getApplicationContext());
                 // 3) 拉取最新 summary 检查异常并实时通知
                 AnomalyNotifier.checkFromBackend(getApplicationContext(), "");
                 // 4) 久坐判定 + 每日个性化提醒（task-35）

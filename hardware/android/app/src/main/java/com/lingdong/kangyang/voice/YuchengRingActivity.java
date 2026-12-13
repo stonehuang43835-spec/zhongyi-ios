@@ -199,6 +199,10 @@ public class YuchengRingActivity extends BaseActivity {
     private VPOperateManager veepoo;
     private boolean veepooScanning;
     private String connectingMac;
+    /** 本次会话是否已弹过设备密码设置页，避免重复弹。 */
+    private boolean devicePwdPrompted;
+    /** 2026-12-13（REC-022）：本次是否刚完成绑定（强制走设置新密码）。 */
+    private boolean bindJustCompleted = false;
     private boolean connectingYc;
     private boolean autoScanPending;
     private boolean autoConnectPrompted;
@@ -477,8 +481,10 @@ public class YuchengRingActivity extends BaseActivity {
         womenButton.setOnClickListener(v -> startActivity(new Intent(this, WomenHealthActivity.class)));
         ecgButton = NativeUi.ghostButton(this, "测一次心电图");
         ecgButton.setOnClickListener(v -> startActivity(new Intent(this, EcgMeasureActivity.class)));
-        boolean ecgSupported = caps.supports("ecg") && RingCapabilities.ecgNativeAvailable(this);
-        if (isYuchengProfile()) ecgSupported = ecgSupported || RingCapabilities.ecgNativeAvailable(this);
+        // 2026-12-12 规则修正：不得用 ecgNativeAvailable（native 库是否加载）决定入口显隐。
+        // IZ18 的 ECG 已在前后端 profile 恢复为 true；native 加载失败应由 EcgMeasureActivity 明确报错，
+        // 而不是把「测一次心电图」按钮藏掉（隐藏能力违反 P0「硬件能力禁止屏蔽」）。
+        boolean ecgSupported = caps.supports("ecg");
         android.util.Log.i("RingCaps", "ecg button build: known=" + RingCapabilities.known
                 + " fn=" + RingCapabilities.hasFunction("ecg")
                 + " native=" + RingCapabilities.ecgNativeAvailable(this)
@@ -545,10 +551,17 @@ public class YuchengRingActivity extends BaseActivity {
             status.setText(UiTranslator.tr(YuchengRingActivity.this, "正在自动同步智能穿戴设备数据…"));
         } else if (RingConnectionState.isConnected() && boundDeviceMatchesTarget()) {
             String name = new RingDeviceStore(getApplicationContext()).displayName();
-            int battery = new RingDeviceStore(getApplicationContext()).battery();
-            status.setText(battery > 0
-                    ? getString(R.string.wearable_connected_battery, name.isEmpty() ? getString(R.string.wearable_connected_generic) : name, battery)
-                    : getString(R.string.wearable_connected_battery_unknown, name.isEmpty() ? getString(R.string.wearable_connected_generic) : name));
+            // 2026-12-12：电量统一走可信度判定，不再直接读 store.battery() 拼文案。
+            // 旧实现在档位误读/旧值时会显示「已连接 · 电量 80%」，而设备其实早已失联或没电。
+            WearableBattery.Verdict verdict = WearableBattery.evaluate(this);
+            String nameText = name.isEmpty() ? getString(R.string.wearable_connected_generic) : name;
+            if (verdict.level == WearableBattery.Level.UNKNOWN) {
+                status.setText(getString(R.string.wearable_connected_battery_unknown, nameText));
+            } else {
+                status.setText(getString(R.string.wearable_connected_battery, nameText, verdict.percent)
+                        + (verdict.current ? "" : " · ")
+                        + (verdict.current ? "" : batteryLevelHint(verdict)));
+            }
             // 已连接：进入页面自动读一次并同步（去重由后端保证）。
             scanHandler.postDelayed(this::readAndSync, 800);
         } else if (RingConnectionState.isConnected()) {
@@ -583,6 +596,21 @@ public class YuchengRingActivity extends BaseActivity {
             }
             startScan();
         }, 1500);
+    }
+
+    /** 电量非新鲜时的补充说明（旧值/不可靠），避免把旧值当成当前电量。 */
+    private String batteryLevelHint(WearableBattery.Verdict verdict) {
+        if (verdict == null) return "";
+        switch (verdict.level) {
+            case AGING:
+                return getString(R.string.wearable_battery_aging_suffix).replace(" · ", "");
+            case STALE:
+                return getString(R.string.wearable_battery_stale);
+            case SUSPECT:
+                return getString(R.string.wearable_battery_verify);
+            default:
+                return "";
+        }
     }
 
     private LinearLayout.LayoutParams cardLp() {
@@ -634,6 +662,8 @@ public class YuchengRingActivity extends BaseActivity {
     private void renderSavedDevices() {
         if (savedDevicesBox == null) return;
         savedDevicesBox.removeAllViews();
+        // P0（2026-12-11）：先按当前登录成员裁剪，避免换账号后把上一账号的 IZ18 显示成「当前设备」。
+        WearableDeviceList.pruneByMember(this);
         JSONArray devices = WearableDeviceList.list(this);
         String active = WearableDeviceList.activeMac(this);
         if (active == null || active.isEmpty()) {
@@ -642,6 +672,7 @@ public class YuchengRingActivity extends BaseActivity {
             } catch (Throwable ignored) {
             }
         }
+        final String currentMember = new SessionStore(this).memberId();
         if (devices.length() == 0) {
             if (savedDevicesTitle != null) savedDevicesTitle.setVisibility(View.GONE);
             savedDevicesBox.setVisibility(View.GONE);
@@ -652,6 +683,10 @@ public class YuchengRingActivity extends BaseActivity {
         for (int i = 0; i < devices.length(); i++) {
             JSONObject record = devices.optJSONObject(i);
             if (record == null) continue;
+            // 2026-12-13（REC-014）：只有**已绑定到云端**的设备才进「我的设备」。
+            // 旧实现把仅蓝牙连过、还没绑定的设备（device_id 为空，如刚连上的 K6/QW800）
+            // 也列在这里并标「未绑定」，与下方「附近设备」重复且语义错误。
+            if (!WearableDeviceList.isBound(record)) continue;
             String mac = record.optString("mac", "");
             String profile = record.optString("profile_id", "");
             String name = record.optString("display_name", "");
@@ -1010,22 +1045,105 @@ public class YuchengRingActivity extends BaseActivity {
             return;
         }
         final String targetMac = mac;
+        // 2026-12-12 新功能 2：合并「设备与数据同步」后，解绑在这里同时提供两个动作。
         new androidx.appcompat.app.AlertDialog.Builder(this)
                 .setTitle("解绑智能穿戴设备")
-                .setMessage("解绑后本机将清除该智能穿戴设备的绑定信息，其他账户才能绑定使用。确定解绑 " + targetMac + " 吗？")
+                .setMessage("解绑后本机将清除该设备的绑定信息，其他账户才能绑定使用。\n\n"
+                        + "「解绑并清除历史数据」会同时清空设备里保存的健康历史（恢复出厂），"
+                        + "设备会自动关机；清除的是设备里的数据，不是 App 记录。")
+                .setNeutralButton("解绑并清除", (d, w) -> confirmClearDeviceData(targetMac))
                 .setNegativeButton("取消", null)
-                .setPositiveButton("解绑", (d, w) -> doUnbindRing(targetMac))
+                .setPositiveButton("仅解绑", (d, w) -> doUnbindRing(targetMac, false, "", "not_attempted"))
                 .show();
     }
 
-    private void doUnbindRing(final String mac) {
+    /** 「解绑并清除」二次确认：不可恢复，必须写清后果。 */
+    private void confirmClearDeviceData(final String mac) {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("确认清除设备数据？")
+                .setMessage("将清空设备（" + mac + "）里保存的健康历史并恢复出厂，设备会自动关机并断开。\n\n"
+                        + "此操作不可撤销；App 里的历史记录会保留。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("确认清除", (d, w) -> startClearDeviceData(mac))
+                .show();
+    }
+
+    /** 第 1 步：向服务端申请清除令牌并拿到能力判定，再按平台下发 SDK 指令。 */
+    private void startClearDeviceData(final String mac) {
         JSONObject body = new JSONObject();
+        String deviceId = "";
         try {
-            body.put("external_id", mac);
-            body.put("member_id", new SessionStore(this).memberId());
+            deviceId = new RingDeviceStore(getApplicationContext()).deviceId();
+        } catch (Throwable ignored) {
+        }
+        if (deviceId == null || deviceId.isEmpty()) {
+            NativeUi.toast(this, "这台设备还没有完成云端绑定，无法记录清除动作；请先在设备页完成绑定");
+            return;
+        }
+        try {
+            body.put("device_id", deviceId);
+            body.put("clear_device_data", true);
+            body.put("ios", false);
         } catch (Exception ignored) {
         }
-        new ApiClient(this).post("/api/v1/devices/unbind-external", body, new ApiClient.JsonCallback() {
+        new ApiClient(this).post("/api/v1/devices/unbind/prepare", body, new ApiClient.JsonCallback() {
+            @Override public void onSuccess(JSONObject data) {
+                if (!data.optBoolean("ok", false)) {
+                    NativeUi.toast(YuchengRingActivity.this,
+                            data.optString("message", "无法发起清除，请稍后再试"));
+                    return;
+                }
+                boolean supported = data.optBoolean("clear_supported", false);
+                final String token = data.optString("clear_token", "");
+                JSONObject device = data.optJSONObject("device");
+                String platform = device == null ? "unknown" : device.optString("platform", "unknown");
+                if (!supported || token.isEmpty()) {
+                    NativeUi.toast(YuchengRingActivity.this,
+                            "这个型号无法从 App 清除设备数据，已为你解绑；可在设备菜单里恢复出厂");
+                    doUnbindRing(mac, true, "", "unsupported");
+                    return;
+                }
+                // 2026-12-13（REC-016）：清除指令依赖 BLE，设备断连时回执不会来。
+                // RingFactoryReset 内部已有 8 秒超时兜底（回 no_response），
+                // 这里同时给出界面反馈，避免用户以为点了没反应而反复点。
+                if (status != null) status.setText("正在向设备下发清除指令，请保持设备靠近…");
+                NativeUi.toast(YuchengRingActivity.this, "正在清除设备数据，请稍候（最长 8 秒）");
+                RingFactoryReset.run(YuchengRingActivity.this, platform,
+                        (result, detail) -> doUnbindRing(mac, true, token, result));
+            }
+
+            @Override public void onError(String message) {
+                NativeUi.toast(YuchengRingActivity.this, "无法发起清除：" + NativeUi.prettyError(message));
+            }
+        });
+    }
+
+    /** 第 2 步：确认解绑（带清除回执），成功后断连并清本地绑定。 */
+    private void doUnbindRing(final String mac, final boolean clearRequested,
+                              final String clearToken, final String clearResult) {
+        String deviceId = "";
+        try {
+            deviceId = new RingDeviceStore(getApplicationContext()).deviceId();
+        } catch (Throwable ignored) {
+        }
+        final boolean viaPrepare = clearRequested && deviceId != null && !deviceId.isEmpty();
+        JSONObject body = new JSONObject();
+        try {
+            if (viaPrepare) {
+                // 走两段式确认：服务端校验一次性令牌并落审计
+                body.put("device_id", deviceId);
+                body.put("clear_token", clearToken == null ? "" : clearToken);
+                body.put("clear_result", clearResult == null ? "not_attempted" : clearResult);
+                body.put("clear_detail", "");
+            } else {
+                // 仅解绑：保持原来的 MAC 解绑接口
+                body.put("external_id", mac);
+                body.put("member_id", new SessionStore(this).memberId());
+            }
+        } catch (Exception ignored) {
+        }
+        String path = viaPrepare ? "/api/v1/devices/unbind/confirm" : "/api/v1/devices/unbind-external";
+        new ApiClient(this).post(path, body, new ApiClient.JsonCallback() {
             @Override public void onSuccess(JSONObject data) {
                 try {
                     if (veepoo != null) {
@@ -1041,8 +1159,40 @@ public class YuchengRingActivity extends BaseActivity {
                 }
                 RingConnectionState.clear(YuchengRingActivity.this);
                 new RingDeviceStore(YuchengRingActivity.this).clearBinding();
+                // 2026-12-13（REC-016，真机教训）：本地密码清理必须**按清除结果分情况**。
+                //
+                // 上一版"解绑就清密码"是错的：设备实际没恢复出厂时（no_response / write_failed），
+                // 固件里仍是旧密码，此时清掉本地缓存 → App 用出厂值 0000 去连 → 全程 CHECK_FAIL，
+                // 用户看到"设备连不上、改密码也失败"（真机实测就是这个现象）。
+                //
+                // 规则：只有设备**确认已恢复出厂**（cleared）才清；其余保留旧密码。
+                try {
+                    if ("cleared".equals(clearResult)) {
+                        DevicePwdStore.clear(YuchengRingActivity.this, mac);
+                    } else {
+                        android.util.Log.i("YuchengRing",
+                                "保留设备密码缓存（clearResult=" + clearResult
+                                        + "，设备未确认恢复出厂）");
+                    }
+                } catch (Throwable ignored) {
+                }
+                // 2026-12-13（REC-014）：按 MAC **精确移除**这台设备。
+                // 之前用 clear() 会连其他已绑定设备一起清掉，属于过度删除；
+                // 而只清 RingDeviceStore 又会让这台已解绑设备继续留在「我的设备」里。
+                try {
+                    WearableDeviceList.remove(YuchengRingActivity.this, mac);
+                } catch (Throwable ignored) {
+                }
+                renderSavedDevices();
                 if (status != null) status.setText(R.string.yc_disconnected);
-                NativeUi.toast(YuchengRingActivity.this, "智能穿戴设备已解绑，其他账户现在可以绑定使用");
+                String msg = "cleared".equals(clearResult)
+                        ? "已解绑，设备数据已清除，设备已关机"
+                        : "no_response".equals(clearResult)
+                        ? "已解绑；清除指令已下发（系统无法确认结果）"
+                        : "write_failed".equals(clearResult)
+                        ? "已解绑；设备数据未能清除，请重试或在设备菜单恢复出厂"
+                        : "智能穿戴设备已解绑，其他账户现在可以绑定使用";
+                NativeUi.toast(YuchengRingActivity.this, msg);
             }
 
             @Override public void onError(String message) {
@@ -1092,11 +1242,26 @@ public class YuchengRingActivity extends BaseActivity {
         } catch (Throwable e) {
             Log.e("YuchengRing", "Veepoo stopScan failed", e);
         }
+        // 2026-12-13（REC-019）：连接超时兜底。
+        // 设备休眠/关机时 SDK 不返回任何 connectState，界面会永远停在「正在连接…」。
+        final Runnable connectTimeout = () -> {
+            if (mac.equals(connectingMac) && !isConnectedTo(mac)) {
+                Log.w("YuchengRing", "connect timeout, no callback mac=" + mac);
+                RingConnectionState.setDisconnected(YuchengRingActivity.this);
+                runOnUiThread(() -> {
+                    status.setText("设备无响应：请把设备放上充电器 10–15 秒唤醒后重试");
+                    Toast.makeText(YuchengRingActivity.this,
+                            "连接超时，设备可能已休眠", Toast.LENGTH_LONG).show();
+                });
+            }
+        };
+        scanHandler.postDelayed(connectTimeout, 20_000);
         try {
         veepoo.connectDevice(mac, "IZ18", new IConnectResponse() {
             @Override public void connectState(int code, BleGattProfile profile, boolean isOadModel) {
                 Log.i("YuchengRing", "Veepoo connectState code=" + code + " oad=" + isOadModel);
                 if (code == Code.REQUEST_SUCCESS) {
+                    scanHandler.removeCallbacks(connectTimeout);
                     runOnUiThread(() -> status.setText(UiTranslator.tr(YuchengRingActivity.this, "已连接，正在校验密码…")));
                 } else {
                     RingConnectionState.setDisconnected(YuchengRingActivity.this);
@@ -1125,11 +1290,55 @@ public class YuchengRingActivity extends BaseActivity {
         }
     }
 
+    /** 密码校验尝试序列（2026-12-13，REC-023）：先 0000，再本地缓存。 */
     private void confirmVeepooPassword() {
+        confirmVeepooPasswordWith(FACTORY_PWD_STR);
+    }
+
+    private static final String FACTORY_PWD_STR = "0000";
+
+    /**
+     * 用指定密码校验。失败时按序列回退：0000 → 本地缓存 → 邀请用户输入。
+     */
+    private void confirmVeepooPasswordWith(final String pwdToTry) {
         if (veepoo == null) return;
         final IPwdDataListener pwdListener = new IPwdDataListener() {
             @Override public void onPwdDataChange(PwdData pwdData) {
                 Log.i("YuchengRing", "Veepoo pwd verified (onPwdDataChange): " + pwdData);
+                // 2026-12-13（REC-018，用户指定流程）：必须按密码校验结果分支，
+                // 不能"收到回调就当连上"。旧实现忽略 getmStatus()，导致设备密码不是 0000 时
+                // 仍进入「已连接 + 弹设置新密码」，后续改密必然 SETTING_FAIL。
+                com.veepoo.protocol.model.enums.EPwdStatus pwdStatus =
+                        pwdData == null ? null : pwdData.getmStatus();
+                boolean pwdOk = pwdStatus == com.veepoo.protocol.model.enums.EPwdStatus.CHECK_AND_TIME_SUCCESS
+                        || pwdStatus == com.veepoo.protocol.model.enums.EPwdStatus.CHECK_SUCCESS;
+                if (!pwdOk) {
+                    RingConnectionState.setDisconnected(YuchengRingActivity.this);
+                    if (pwdStatus == com.veepoo.protocol.model.enums.EPwdStatus.CHECK_FAIL) {
+                        // REC-023 回退序列：0000 失败 → 试本地缓存；再失败 → 邀请用户输入
+                        final String cached = DevicePwdStore.get(YuchengRingActivity.this, connectingMac);
+                        if (FACTORY_PWD_STR.equals(pwdToTry) && !FACTORY_PWD_STR.equals(cached)) {
+                            Log.i("YuchengRing", "0000 rejected, retry with cached pwd");
+                            runOnUiThread(() -> {
+                                status.setText(UiTranslator.tr(YuchengRingActivity.this,
+                                        "正在用已记录的密码重试…"));
+                                confirmVeepooPasswordWith(cached);
+                            });
+                        } else {
+                            Log.i("YuchengRing", "pwd check failed, ask user");
+                            runOnUiThread(() -> {
+                                status.setText(UiTranslator.tr(YuchengRingActivity.this,
+                                        "设备密码不正确，请输入绑定密码"));
+                                showEnterPasswordDialog(connectingMac);
+                            });
+                        }
+                    } else {
+                        runOnUiThread(() -> status.setText(
+                                UiTranslator.tr(YuchengRingActivity.this, "密码校验失败，请重试")));
+                    }
+                    return;
+                }
+                Log.i("YuchengRing", "pwd status ok=" + pwdStatus);
                 // 2026-11-30：连接名不能用写死的 IZ18（C16 等同协议设备会被错误标记为 IZ18）。
                 String connectedName = deviceNames.get(connectingMac);
                 if (connectedName == null || connectedName.trim().isEmpty()) {
@@ -1139,6 +1348,20 @@ public class YuchengRingActivity extends BaseActivity {
                     connectedName = "Veepoo";
                 }
                 RingConnectionState.setConnected(YuchengRingActivity.this, connectingMac, connectedName);
+                // 2026-12-13（REC-020）：把「当前设备」切到刚连上的这台。
+                // 否则 RingDeviceStore 的 profileId 会残留上一台（如 coolwear_k6），
+                // 导致读数按错误驱动执行 → 「读数失败：K6 未连接」（真机实测）。
+                try {
+                    // 注意：这里不动 deviceId/ingestToken（属于绑定流程），只纠正"当前设备画像"，
+                    // 让后续读数用对驱动，避免残留 coolwear_k6 导致「K6 未连接」。
+                    RingDeviceStore current = new RingDeviceStore(YuchengRingActivity.this);
+                    current.saveProfileId(veepooProfileId(connectingMac));
+                    if (connectedName != null && !connectedName.trim().isEmpty()) {
+                        current.saveDisplayName(connectedName);
+                    }
+                    WearableDeviceList.activate(YuchengRingActivity.this, connectingMac);
+                } catch (Throwable ignored) {
+                }
         RingDeviceStore deviceStore = new RingDeviceStore(getApplicationContext());
         String scannedName = deviceNames.get(connectingMac);
         // 已有后端/恢复的显示名（如「C16 智能手环」/「IZ18 智能戒指」）优先保留，不被扫描名覆盖。
@@ -1148,9 +1371,16 @@ public class YuchengRingActivity extends BaseActivity {
                     ? "Veepoo" : scannedName);
         }
                 autoScanPending = false;
+                // 用 0000 通过 = 设备处于出厂状态（新设备/刚恢复出厂）→ 强制设密
+                bindJustCompleted = FACTORY_PWD_STR.equals(pwdToTry);
                 runOnUiThread(() -> {
                     status.setText(getString(R.string.yc_connected) + "（Veepoo）");
                     Toast.makeText(YuchengRingActivity.this, "智能穿戴设备已连接", Toast.LENGTH_SHORT).show();
+                    // 2026-12-11 P0 安全：首次绑定必须设置 4 位新密码，
+                    // 否则出厂密码 0000 是公开值，别的 App 也能连上这台设备。
+                    // 2026-12-13（REC-018）：只有用出厂密码 0000 连上才主动弹；
+                    // 用户手动输入过密码的，说明该设备已有自定义密码，仍需强制改密（账号内首次）。
+                    promptDevicePasswordOnce();
                 });
                 // 厂商要求：密码校验/初始化完成后才读数据，且串行读取。
                 // 设备日期错一天会把今天午睡记成昨天，手动连接也先校时。
@@ -1187,16 +1417,129 @@ public class YuchengRingActivity extends BaseActivity {
             }
         };
         try {
-            Log.i("YuchengRing", "Veepoo confirmDevicePwd start (pwd=0000)");
-            veepoo.confirmDevicePwd(writeResponse, pwdListener, functionListener, socialListener, "0000", true);
-            status.setText(UiTranslator.tr(YuchengRingActivity.this, "正在校验密码（默认 0000）…"));
+            Log.i("YuchengRing", "Veepoo confirmDevicePwd try pwd=" + pwdToTry
+                    + " (factory=" + FACTORY_PWD_STR.equals(pwdToTry) + ")");
+        veepoo.confirmDevicePwd(writeResponse, pwdListener, functionListener, socialListener,
+                pwdToTry, true);
+            status.setText(UiTranslator.tr(YuchengRingActivity.this, "正在校验设备密码…"));
         } catch (Throwable e) {
             Log.e("YuchengRing", "Veepoo confirmDevicePwd failed", e);
             status.setText("密码校验失败：" + e.getMessage());
         }
     }
 
+
+
+    /**
+     * 推断这台 Veepoo 设备的 profile（REC-020）。
+     * C16 手环 → veepoo_c16；其余（IZ18 戒指等）→ veepoo_iz18。
+     */
+    private String veepooProfileId(String mac) {
+        try {
+            String name = deviceNames.get(mac);
+            if (name != null) {
+                String lower = name.toLowerCase();
+                if (lower.contains("c16") || lower.contains("band") || lower.contains("手环")) {
+                    return "veepoo_c16";
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return "veepoo_iz18";
+    }
+
+    /** 是否已与该 MAC 建立连接（超时兜底判断用）。 */
+    private boolean isConnectedTo(String mac) {
+        try {
+            String last = RingConnectionState.lastMac(this);
+            return last != null && last.equalsIgnoreCase(mac)
+                    && RingConnectionState.isConnected();
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
     /** 密码校验完成后读取真实数据并上报后端（绑定/上报见 RingSyncManager）。 */
+
+
+    /**
+     * 邀请用户输入设备**绑定密码**（REC-018）。
+     *
+     * <p>触发条件：设备返回 {@code CHECK_FAIL}，说明固件里的密码与本地记录不一致
+     * （设备曾用别的手机改过密码，或已恢复出厂变成 0000）。
+     * 用户输入正确密码后保存到本地，并用它重新走一次校验；
+     * 校验通过即进入「已连接 → 若尚未设置自定义密码则弹设置页」。</p>
+     */
+    private void showEnterPasswordDialog(final String mac) {
+        if (isFinishing()) return;
+        final android.widget.EditText input = new android.widget.EditText(this);
+        input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        input.setHint("4 位数字密码（出厂为 0000）");
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(4)});
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("输入设备绑定密码")
+                .setMessage("这台设备已有密码，请输入当初设置的 4 位数字密码。\n"
+                        + "如果忘记了，可在设备菜单里恢复出厂后再连接（密码会变回 0000）。")
+                .setView(input)
+                .setNegativeButton("取消", (d, w) -> status.setText(
+                        UiTranslator.tr(YuchengRingActivity.this, "已取消连接")))
+                .setPositiveButton("确定", (d, w) -> {
+                    String typed = input.getText() == null ? "" : input.getText().toString().trim();
+                    if (!typed.matches("\\d{4}")) {
+                        NativeUi.toast(this, "请输入 4 位数字密码");
+                        return;
+                    }
+                    // 记下用户输入的密码，再重连校验
+                    DevicePwdStore.save(this, mac, typed);
+                    NativeUi.toast(this, "正在用该密码重新校验…");
+                    doConnectVeepoo(mac);
+                })
+                .show();
+    }
+
+    /** 首次绑定后强制设置设备新密码（2026-12-11 P0 安全）。 */
+    private void promptDevicePasswordOnce() {
+        promptDevicePasswordOnce(connectingMac, null);
+    }
+
+    /**
+     * 弹出「设置穿戴设备新密码」（REC-021：任何穿戴设备统一走这个流程）。
+     *
+     * @param rawMac      目标设备 MAC
+     * @param explicitName 设备名（K6 等非 Veepoo 设备由调用方给出）
+     */
+    private void promptDevicePasswordOnce(String rawMac, String explicitName) {
+        final String targetMac = rawMac == null ? "" : rawMac.trim().toUpperCase();
+        if (targetMac.isEmpty()) return;
+        // 2026-12-13（REC-022）：**用户主动点连接完成绑定**时，必须走完"设置新密码"，
+        // 不能被本地缓存里的旧密码短路（用户实测：直接绑定成功、没让设密码）。
+        // 只有 App 启动补设巡检（bindJustCompleted=false）才允许跳过已配置设备。
+        if (!bindJustCompleted && DevicePwdStore.isConfigured(this, targetMac)) return;
+        if (devicePwdPrompted) return;
+        devicePwdPrompted = true;
+        String storeDeviceId = "";
+        try {
+            storeDeviceId = new RingDeviceStore(getApplicationContext()).deviceId();
+        } catch (Throwable ignored) {
+        }
+        final String deviceId = storeDeviceId == null ? "" : storeDeviceId;
+        String name = explicitName;
+        if (name == null || name.trim().isEmpty()) {
+            name = deviceNames.get(targetMac);
+        }
+        if (name == null || name.trim().isEmpty()) name = "穿戴设备";
+        final String deviceName = name;
+        status.postDelayed(() -> {
+            try {
+                bindJustCompleted = false;
+                devicePwdPrompted = false;
+                startActivity(DevicePwdSetupActivity.intent(
+                        YuchengRingActivity.this, targetMac, deviceId, deviceName, true));
+            } catch (Throwable ignored) {
+            }
+        }, 600);
+    }
+
     /** 能力回调后再校正入口显示：未上报支持的能力不展示。 */
     private void refreshCareButtons() {
         if (womenButton != null && RingCapabilities.known && !RingCapabilities.hasFunction("women")) {
@@ -1205,6 +1548,7 @@ public class YuchengRingActivity extends BaseActivity {
         android.util.Log.i("RingCaps", "refreshCareButtons known=" + RingCapabilities.known
                 + " fn=" + RingCapabilities.hasFunction("ecg")
                 + " native=" + RingCapabilities.ecgNativeAvailable(this));
+        // 2026-12-12：ECG 入口只看 profile 能力位，不看 native 是否加载（隐藏能力违反 P0）。
         if (ecgButton != null && !isYuchengProfile() && !WearableProfiles.supports(this, "ecg")) {
             ecgButton.setVisibility(View.GONE);
         }
@@ -1302,7 +1646,7 @@ public class YuchengRingActivity extends BaseActivity {
                         .setTitle("已绑定其他智能设备")
                         .setMessage("当前已绑定 " + (boundMac.isEmpty() ? "另一台设备" : boundMac)
                                 + "。请先解绑旧设备，再绑定 " + mac + "，否则步数/睡眠会混算。")
-                        .setPositiveButton("解绑旧设备", (d, w) -> doUnbindRing(oldMac))
+                        .setPositiveButton("解绑旧设备", (d, w) -> doUnbindRing(oldMac, false, "", "not_attempted"))
                         .setNegativeButton("取消", null)
                         .show();
             }
@@ -1343,7 +1687,11 @@ public class YuchengRingActivity extends BaseActivity {
         }
         driver.read(this, WearableDriver.ReadMode.MANUAL, new WearableDriver.Callback() {
             @Override public void onBattery(int percent) {
-                new RingDeviceStore(getApplicationContext()).saveBattery(percent);
+                // 手动读数走同一条可信度链路：percentMode 由驱动层 SDK 决定，
+                // 未知时按百分比处理（YC SDK getDeviceBatteryValue 就是百分比）。
+                if (percent > 0 && percent <= 100) {
+                    new RingDeviceStore(getApplicationContext()).saveBattery(percent, true, -1, false);
+                }
             }
 
             @Override public void onStatus(String message) {
@@ -1584,7 +1932,20 @@ public class YuchengRingActivity extends BaseActivity {
             return "";
         }
         int battery = store.battery();
-        if (battery > 0 && battery <= 100) appendPart(sb, "电量 " + battery + "%");
+        if (battery > 0 && battery <= 100) {
+            // 电量按可信度展示：旧值/档位误读不再显示成「电量 80%」的当前值。
+            WearableBattery.Verdict verdict = WearableBattery.evaluate(this);
+            if (verdict.level == WearableBattery.Level.FRESH
+                    || verdict.level == WearableBattery.Level.AGING) {
+                appendPart(sb, "电量 " + verdict.percent + "%"
+                        + (verdict.charging ? "（充电中）" : ""));
+            } else if (verdict.level == WearableBattery.Level.STALE) {
+                appendPart(sb, "电量 " + verdict.percent + "%（"
+                        + WearableFreshness.format(verdict.atMillis) + " 读到）");
+            } else {
+                appendPart(sb, "电量读数不可靠");
+            }
+        }
         return sb.length() <= "设备最新：".length() ? "" : sb.toString();
     }
 
@@ -2078,6 +2439,9 @@ public class YuchengRingActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // 2026-12-12：设备页可见只做"短时让路"（进入页面后 90 秒内不抢 BLE），
+        // 不再整体停摆自动同步。旧实现长时间停留本页会导致首页/后台数据停止更新，
+        // 用户看到的就是"同步不及时"。
         RingAutoSync.setRingPageVisible(true);
         updateK6Fallback();
         renderSavedDevices();
@@ -2254,6 +2618,26 @@ public class YuchengRingActivity extends BaseActivity {
                 renderSavedDevices();
                 updateK6Fallback();
                 if (syncStatus != null) syncStatus.setText(UiTranslator.tr(YuchengRingActivity.this, "K6 已连接，正在接收实时数据…"));
+                // 2026-12-13（REC-021，用户强制）：任何穿戴设备都走同一套绑定流程。
+                // K6 的 SDK 没有密码接口（物理上无密码），等价于「密码是 0000」，
+                // 因此这里与 Veepoo 一致：提示连接成功 → 弹出设置新密码。
+                try {
+                    RingDeviceStore k6Store = new RingDeviceStore(YuchengRingActivity.this);
+                    k6Store.saveProfileId("coolwear_k6");
+                    if (name != null && !name.trim().isEmpty()) {
+                        k6Store.saveDisplayName(name);
+                    }
+                    WearableDeviceList.activate(YuchengRingActivity.this, mac);
+                } catch (Throwable ignored) {
+                }
+                bindJustCompleted = true;
+                final String bindMac = mac;
+                final String bindName = name == null || name.isEmpty() ? "CoolWear K6 手环" : name;
+                runOnUiThread(() -> {
+                    Toast.makeText(YuchengRingActivity.this,
+                            "设备已连接", Toast.LENGTH_SHORT).show();
+                    promptDevicePasswordOnce(bindMac, bindName);
+                });
                 scheduleK6Sync(5000);
             }
 

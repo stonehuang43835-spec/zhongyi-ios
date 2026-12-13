@@ -43,7 +43,12 @@ public class HomeFragment extends Fragment {
     private boolean syncingMemberContext;
 
 
-    private boolean extraExpanded;
+    // 2026-12-11：更多健康指标默认展开，并放到指标网格后的空白区。
+    private boolean extraExpanded = true;
+    // 2026-12-11：个人基线趋势卡（默认展开；展开态首次渲染拉一次日序列，后续复用内存缓存）
+    private boolean baselineExpanded = true;
+    private JSONObject baselineCache;
+    private String baselineCacheMetric;
     public static boolean pendingExpandExtra;
     /** true=「我的康养」聚合页模式；false=首页。两处复用同一套卡片逻辑，按模式显隐。 */
     private static final String ARG_CARE_ONLY = "care_only";
@@ -114,6 +119,11 @@ public class HomeFragment extends Fragment {
         }
     };
     private BroadcastReceiver ringSyncReceiver;
+    /** 同步失败广播接收器（2026-12-12）：失败时立即刷新「数据过期」提示。 */
+    private BroadcastReceiver syncFailReceiver;
+    /** 统一刷新总线接收器：下钻/后台/手动同步成功后按同一机制刷新首页。 */
+    private BroadcastReceiver refreshBusReceiver;
+    private long lastBusRefreshAt;
     /** task-35：今日上报保存后刷新首页卡片。 */
     private BroadcastReceiver dailyReportReceiver;
     private BroadcastReceiver dataSyncReceiver;
@@ -179,12 +189,44 @@ public class HomeFragment extends Fragment {
         };
         ContextCompat.registerReceiver(requireContext(), ringSyncReceiver,
                 new IntentFilter(RingAutoSync.ACTION_RING_SYNCED), ContextCompat.RECEIVER_NOT_EXPORTED);
+        // 同步失败也要立即刷新首页：否则用户只能在「一直不更新」里猜发生了什么（2026-12-12）。
+        syncFailReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context context, Intent intent) {
+                View root = getView();
+                if (root != null) {
+                    renderWearableStaleBanner(root);
+                    updateRingBattery(root);
+                    renderMetricsStatusChips(root, null);
+                }
+            }
+        };
+        ContextCompat.registerReceiver(requireContext(), syncFailReceiver,
+                new IntentFilter(RingAutoSync.ACTION_RING_SYNC_FAILED),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
+        // 统一刷新总线：首页与所有下钻页共用同一个"穿戴数据已变"信号。
+        refreshBusReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context context, Intent intent) {
+                if (WearableRefreshBus.shouldSkip(lastBusRefreshAt)) return;
+                lastBusRefreshAt = System.currentTimeMillis();
+                View root = getView();
+                if (root == null) return;
+                updateRingBattery(root);
+                loadHomeMetrics(root, true);
+                renderWearableStaleBanner(root);
+                Log.i("HomeMetrics", "bus refresh reason="
+                        + (intent == null ? "" : intent.getStringExtra("reason")));
+            }
+        };
+        ContextCompat.registerReceiver(requireContext(), refreshBusReceiver,
+                new IntentFilter(WearableRefreshBus.ACTION_WEARABLE_DATA),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
         dailyReportReceiver = new BroadcastReceiver() {
             @Override public void onReceive(Context context, Intent intent) {
                 View root = getView();
                 refreshDailyReportCard(root);
                 insertHomeTodoCard(root);
-                insertPersonalCareCard(root);
+                if (!careOnly) refreshCarePlanCard(root);
+                if (careOnly) moveCareCardToTop(root, "home_todo_card");
                 android.widget.TextView hero = root == null ? null : root.findViewById(R.id.tvHeroBody);
                 if (hero != null) loadDailyGuidance(hero, false);
             }
@@ -202,7 +244,8 @@ public class HomeFragment extends Fragment {
                 if (root == null) return;
                 refreshDailyReportCard(root);
                 insertHomeTodoCard(root);
-                insertPersonalCareCard(root);
+                if (!careOnly) refreshCarePlanCard(root);
+                if (careOnly) moveCareCardToTop(root, "home_todo_card");
                 loadHomeMetrics(root, true);
                 loadHomeAvatar(root);
                 loadGreetingSubtitle();
@@ -238,6 +281,20 @@ public class HomeFragment extends Fragment {
             } catch (Throwable ignored) {
             }
             ringSyncReceiver = null;
+        }
+        if (syncFailReceiver != null) {
+            try {
+                requireContext().unregisterReceiver(syncFailReceiver);
+            } catch (Throwable ignored) {
+            }
+            syncFailReceiver = null;
+        }
+        if (refreshBusReceiver != null) {
+            try {
+                requireContext().unregisterReceiver(refreshBusReceiver);
+            } catch (Throwable ignored) {
+            }
+            refreshBusReceiver = null;
         }
         if (dailyReportReceiver != null) {
             try {
@@ -354,10 +411,12 @@ public class HomeFragment extends Fragment {
                     new Intent(requireContext(), HealthAnalysisActivity.class)));
         }
         if (careOnly) {
-            // 我的康养：AI 康养师 + 场景入口 + AI 今日行动 + 待办 + 三餐。
-            insertInterventionCard(view);
+            // 我的康养：待办置顶 → 每日康养准则 → AI 今日行动。
             insertHomeTodoCard(view);
-            insertPersonalCareCard(view);
+            insertCareGuidelinesCard(view);
+            insertInterventionCard(view);
+            moveCareCardToTop(view, "home_todo_card");
+            moveCareCardAfter(view, "ai_action_card", "care_guidelines_card");
         } else {
             // 首页：只保留今日仪表盘与「我的康养」入口。
             insertHomeSosEntry(view);
@@ -446,7 +505,8 @@ public class HomeFragment extends Fragment {
             if (!careOnly) HomeWeather.bind(requireContext(), root);
             refreshDailyReportCard(root);
             insertHomeTodoCard(root);
-            insertPersonalCareCard(root);
+            if (!careOnly) refreshCarePlanCard(root);
+            if (careOnly) moveCareCardToTop(root, "home_todo_card");
             // 回到首页即强制刷新一次健康数据，避免打开后才取数。
             loadHomeMetrics(root, true);
             loadHomeAvatar(root);
@@ -456,6 +516,10 @@ public class HomeFragment extends Fragment {
             if (heroBody != null) loadDailyGuidance(heroBody);
             insertInterventionCard(root);
             loadInterventionToday(root);
+            if (careOnly) {
+                moveCareCardToTop(root, "home_todo_card");
+                moveCareCardAfter(root, "ai_action_card", "care_guidelines_card");
+            }
             refreshGuidanceIfSlotChanged(heroBody);
             startGuidanceTicker();
             applyElderMode(root);
@@ -591,9 +655,9 @@ public class HomeFragment extends Fragment {
         setVisible(root, R.id.cardHomeWeather, !careOnly);
         setVisible(root, R.id.cardHomeMetrics, !careOnly);
         setVisible(root, R.id.btnHealthDetail, !careOnly);
-        setVisible(root, R.id.heroCard, careOnly);
-        setVisible(root, R.id.scenarioChips, careOnly);
-        setVisible(root, R.id.quickActions, careOnly);
+        setVisible(root, R.id.heroCard, false);
+        setVisible(root, R.id.scenarioChips, false);
+        setVisible(root, R.id.quickActions, false);
         View entry = root.findViewWithTag("my_care_entry");
         if (entry != null) entry.setVisibility(careOnly ? View.GONE : View.VISIBLE);
     }
@@ -635,27 +699,331 @@ public class HomeFragment extends Fragment {
         parent.addView(card, parent.indexOfChild(anchor), lp);
     }
 
-    /** 今日页“家人与设备”状态入口，避免家庭/设备只能去“我的”找。 */
+    /**
+     * 今日页「提醒时间」卡（2026-12-11 替换原「家人与设备」）：
+     * 语音或手工添加一次性/周期提醒，到点通知 + 语音播报。
+     */
     private void insertFamilyDeviceCard(View root) {
         View anchor = root.findViewById(R.id.tvHomeDisclaimer);
         if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        ViewGroup parent = (ViewGroup) anchor.getParent();
-        if (root.findViewWithTag("home_family_device_card") != null) return;
+        final ViewGroup parent = (ViewGroup) anchor.getParent();
+        View old = root.findViewWithTag("home_reminder_card");
+        if (old != null && old.getParent() instanceof ViewGroup) {
+            ((ViewGroup) old.getParent()).removeView(old);
+        }
         com.google.android.material.card.MaterialCardView card = NativeUi.card(requireContext());
-        card.setTag("home_family_device_card");
+        card.setTag("home_reminder_card");
         LinearLayout content = NativeUi.column(requireContext());
-        content.setPadding(dp(16), dp(14), dp(16), dp(10));
-        content.addView(NativeUi.sectionTitle(requireContext(), "家人与设备"));
-        content.addView(homeFamilyDeviceRow(R.drawable.ic_family, "家庭空间", "家人 / 邀请 / 健康档案",
-                v -> startActivity(new Intent(requireContext(), RecordsCenterActivity.class))));
-        content.addView(NativeUi.divider(requireContext()));
-        content.addView(homeFamilyDeviceRow(R.drawable.ic_watch, "设备与数据", deviceStatusLine(),
-                v -> startActivity(new Intent(requireContext(), DevicesActivity.class))));
+        content.setPadding(dp(16), dp(14), dp(16), dp(12));
+
+        LinearLayout head = NativeUi.row(requireContext());
+        head.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        head.addView(NativeUi.text(requireContext(), "提醒时间", 15,
+                        NativeUi.color(requireContext(), R.color.care_ink), true),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        head.addView(NativeUi.text(requireContext(), "到点语音播报", 9,
+                NativeUi.color(requireContext(), R.color.care_muted), false));
+        content.addView(head);
+        TextView hint = NativeUi.text(requireContext(),
+                "说一句「每天八点提醒我吃降压药」，或点下面手工添加。", 10,
+                NativeUi.color(requireContext(), R.color.care_sub), false);
+        hint.setPadding(0, dp(4), 0, dp(4));
+        content.addView(hint);
+
+        LinearLayout list = NativeUi.column(requireContext());
+        final JSONArray items = CustomReminderStore.all(requireContext());
+        if (items.length() == 0) {
+            list.addView(NativeUi.text(requireContext(),
+                    "还没有提醒。可以定时某刻，也可以设成每天/工作日/周末。", 10,
+                    NativeUi.color(requireContext(), R.color.care_muted), false));
+        } else {
+            for (int i = 0; i < items.length(); i++) {
+                JSONObject item = items.optJSONObject(i);
+                if (item == null) continue;
+                list.addView(customReminderRow(item));
+            }
+        }
+        content.addView(list);
+
+        LinearLayout actions = NativeUi.row(requireContext());
+        MaterialButton voice = NativeUi.primaryButton(requireContext(), "语音说一句");
+        voice.setTextSize(11);
+        voice.setOnClickListener(v -> startVoiceReminderCapture());
+        MaterialButton manual = NativeUi.ghostButton(requireContext(), "手工添加");
+        manual.setTextSize(11);
+        manual.setOnClickListener(v -> showAddReminderDialog(null));
+        LinearLayout.LayoutParams leftLp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        actions.addView(voice, leftLp);
+        LinearLayout.LayoutParams rightLp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        rightLp.leftMargin = dp(8);
+        actions.addView(manual, rightLp);
+        LinearLayout.LayoutParams actionsLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        actionsLp.topMargin = dp(10);
+        content.addView(actions, actionsLp);
+
         card.addView(content);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(12);
         parent.addView(card, parent.indexOfChild(anchor), lp);
+    }
+
+    /** 单条自定义提醒行：时间 + 内容 + 周期，点删除。 */
+    private LinearLayout customReminderRow(final JSONObject item) {
+        LinearLayout row = NativeUi.row(requireContext());
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setPadding(0, dp(7), 0, dp(7));
+        row.addView(NativeUi.text(requireContext(),
+                        CustomReminderStore.normalizeTime(item.optString("time", "")), 14,
+                        NativeUi.color(requireContext(), R.color.care_purple_deep), true),
+                new LinearLayout.LayoutParams(dp(58), ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout texts = NativeUi.column(requireContext());
+        texts.addView(NativeUi.text(requireContext(), item.optString("title", "康养提醒"), 12,
+                NativeUi.color(requireContext(), R.color.care_ink), false));
+        String repeat = CustomReminderStore.repeatLabel(item.optString("repeat", "daily"));
+        boolean enabled = item.optBoolean("enabled", true);
+        texts.addView(NativeUi.text(requireContext(),
+                repeat + (enabled ? " · 已开启" : " · 已关闭"), 9,
+                NativeUi.color(requireContext(), enabled ? R.color.care_sub : R.color.care_muted), false));
+        row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView del = NativeUi.text(requireContext(), "删除", 10,
+                NativeUi.color(requireContext(), R.color.care_muted), false);
+        del.setPadding(dp(8), dp(4), 0, dp(4));
+        final String id = item.optString("id", "");
+        del.setOnClickListener(v -> {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("删除这条提醒？")
+                    .setMessage(item.optString("time", "") + " " + item.optString("title", ""))
+                    .setNegativeButton("取消", null)
+                    .setPositiveButton("删除", (d, w) -> {
+                        CustomReminderStore.remove(requireContext(), id);
+                        CustomReminderScheduler.rescheduleAll(requireContext());
+                        insertFamilyDeviceCard(getView());
+                    })
+                    .show();
+        });
+        row.addView(del);
+        return row;
+    }
+
+    /** 手工添加/编辑提醒：时间 + 内容 + 周期。 */
+    private void showAddReminderDialog(final String presetText) {
+        android.content.Context ctx = requireContext();
+        LinearLayout box = NativeUi.column(ctx);
+        box.setPadding(dp(18), dp(8), dp(18), 0);
+
+        box.addView(NativeUi.text(ctx, "提醒内容", 10,
+                NativeUi.color(ctx, R.color.care_sub), false));
+        final android.widget.EditText titleInput = NativeUi.input(ctx, "", false);
+        titleInput.setHint("例如：吃降压药 / 喝水 / 去散步");
+        titleInput.setText(presetText == null ? "" : presetText);
+        box.addView(titleInput);
+
+        box.addView(NativeUi.text(ctx, "提醒时间（24 小时制，如 08:00）", 10,
+                NativeUi.color(ctx, R.color.care_sub), false));
+        final android.widget.EditText timeInput = NativeUi.input(ctx, "", false);
+        timeInput.setHint("08:00");
+        timeInput.setText("08:00");
+        timeInput.setInputType(android.text.InputType.TYPE_CLASS_DATETIME);
+        box.addView(timeInput);
+
+        box.addView(NativeUi.text(ctx, "重复方式", 10,
+                NativeUi.color(ctx, R.color.care_sub), false));
+        final String[] repeats = {"每天", "工作日", "周末", "仅一次"};
+        final String[] repeatKeys = {"daily", "weekdays", "weekend", "once"};
+        final int[] picked = {0};
+        LinearLayout chips = NativeUi.row(ctx);
+        for (int i = 0; i < repeats.length; i++) {
+            final int index = i;
+            MaterialButton chip = NativeUi.ghostButton(ctx, repeats[i]);
+            chip.setTextSize(10);
+            chip.setOnClickListener(v -> {
+                picked[0] = index;
+                for (int k = 0; k < chips.getChildCount(); k++) {
+                    View child = chips.getChildAt(k);
+                    if (child instanceof MaterialButton) {
+                        ((MaterialButton) child).setBackgroundTintList(
+                                android.content.res.ColorStateList.valueOf(NativeUi.color(ctx,
+                                        k == index ? R.color.care_purple : R.color.care_lavender)));
+                    }
+                }
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            if (i > 0) lp.leftMargin = dp(6);
+            chips.addView(chip, lp);
+        }
+        LinearLayout.LayoutParams chipsLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        chipsLp.topMargin = dp(4);
+        box.addView(chips, chipsLp);
+
+        new androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle("添加提醒")
+                .setView(box)
+                .setNegativeButton("取消", null)
+                .setPositiveButton("保存", (d, w) -> {
+                    String title = titleInput.getText() == null
+                            ? "" : titleInput.getText().toString().trim();
+                    if (title.isEmpty()) title = "康养提醒";
+                    String time = CustomReminderStore.normalizeTime(
+                            timeInput.getText() == null ? "" : timeInput.getText().toString());
+                    String repeat = repeatKeys[picked[0]];
+                    String date = "once".equals(repeat) ? CustomReminderStore.today() : "";
+                    final String finalTitle = title;
+                    CustomReminderStore.add(ctx, title, time, repeat, date, true);
+                    CustomReminderScheduler.rescheduleAll(ctx);
+                    insertFamilyDeviceCard(getView());
+                    NativeUi.toast(ctx, "已添加：" + time + " " + finalTitle);
+                })
+                .show();
+    }
+
+    /** 语音添加提醒：系统 SpeechRecognizer 识别一句话后解析时间/内容。 */
+    private void startVoiceReminderCapture() {
+        if (getActivity() == null) return;
+        if (androidx.core.content.ContextCompat.checkSelfPermission(requireContext(),
+                android.Manifest.permission.RECORD_AUDIO)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            NativeUi.toast(requireContext(), "需要麦克风权限才能语音添加");
+            return;
+        }
+        if (!android.speech.SpeechRecognizer.isRecognitionAvailable(requireContext())) {
+            NativeUi.toast(requireContext(), "这台手机没有语音识别，请用手工添加");
+            showAddReminderDialog(null);
+            return;
+        }
+        final android.speech.SpeechRecognizer recognizer =
+                android.speech.SpeechRecognizer.createSpeechRecognizer(requireContext());
+        final boolean[] handled = {false};
+        recognizer.setRecognitionListener(new android.speech.RecognitionListener() {
+            @Override public void onReadyForSpeech(android.os.Bundle params) {
+                NativeUi.toast(requireContext(), "请说：每天八点提醒我吃降压药");
+            }
+            @Override public void onBeginningOfSpeech() { }
+            @Override public void onRmsChanged(float rmsdB) { }
+            @Override public void onBufferReceived(byte[] buffer) { }
+            @Override public void onEndOfSpeech() { }
+            @Override public void onError(int error) {
+                if (handled[0]) return;
+                handled[0] = true;
+                try { recognizer.destroy(); } catch (Throwable ignored) { }
+                if (isAdded()) {
+                    NativeUi.toast(requireContext(), "没听清，请手工添加");
+                    showAddReminderDialog(null);
+                }
+            }
+            @Override public void onResults(android.os.Bundle results) {
+                if (handled[0]) return;
+                handled[0] = true;
+                try { recognizer.destroy(); } catch (Throwable ignored) { }
+                if (!isAdded()) return;
+                java.util.ArrayList<String> list = results == null ? null
+                        : results.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+                String spoken = list == null || list.isEmpty() ? "" : list.get(0);
+                if (spoken.isEmpty()) {
+                    NativeUi.toast(requireContext(), "没听清，请手工添加");
+                    showAddReminderDialog(null);
+                    return;
+                }
+                applySpokenReminder(spoken);
+            }
+            @Override public void onPartialResults(android.os.Bundle partialResults) { }
+            @Override public void onEvent(int eventType, android.os.Bundle params) { }
+        });
+        android.content.Intent intent = new android.content.Intent(
+                android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                        android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, "zh-CN")
+                .putExtra(android.speech.RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
+        try {
+            recognizer.startListening(intent);
+        } catch (Throwable exc) {
+            NativeUi.toast(requireContext(), "语音识别启动失败，请手工添加");
+            showAddReminderDialog(null);
+        }
+    }
+
+    /**
+     * 解析「每天八点提醒我吃降压药」：抽出周期、时间、内容，预览确认后保存。
+     */
+    private void applySpokenReminder(String spoken) {
+        String text = spoken == null ? "" : spoken.trim();
+        String repeat = CustomReminderStore.normalizeRepeat(text);
+        String time = extractSpokenTime(text);
+        String title = text
+                .replaceAll("每天|每日|工作日|周末|一次", "")
+                .replaceAll("(上午|早上|早晨|中午|下午|傍晚|晚上|夜里|凌晨)", "")
+                .replaceAll("\\d{1,2}\\s*[点:：时]\\s*\\d{0,2}\\s*分?", "")
+                .replaceAll("提醒我|提醒一下|提醒|帮我记着|记得|设置|添加|设个|设一个", "")
+                .replaceAll("^[，,。\\s]+", "")
+                .trim();
+        if (title.isEmpty()) title = "康养提醒";
+        final String finalTitle = title;
+        final String finalTime = time;
+        final String finalRepeat = repeat;
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                .setTitle("确认提醒")
+                .setMessage("时间：" + time + "\n内容：" + title
+                        + "\n重复：" + CustomReminderStore.repeatLabel(repeat))
+                .setNegativeButton("取消", null)
+                .setPositiveButton("保存", (d, w) -> {
+                    String date = "once".equals(finalRepeat) ? CustomReminderStore.today() : "";
+                    CustomReminderStore.add(requireContext(), finalTitle, finalTime, finalRepeat, date, true);
+                    CustomReminderScheduler.rescheduleAll(requireContext());
+                    insertFamilyDeviceCard(getView());
+                    NativeUi.toast(requireContext(), "已添加：" + finalTime + " " + finalTitle);
+                })
+                .show();
+    }
+
+    /** 从口语句子里抽 HH:mm（支持「八点/8点/八点半/下午3点/20:30」）。 */
+    private String extractSpokenTime(String spoken) {
+        String text = spoken == null ? "" : spoken;
+        java.util.regex.Matcher colon = java.util.regex.Pattern
+                .compile("(\\d{1,2})\\s*[:：]\\s*(\\d{1,2})").matcher(text);
+        if (colon.find()) {
+            return CustomReminderStore.normalizeTime(colon.group(1) + ":" + colon.group(2));
+        }
+        boolean afternoon = text.contains("下午") || text.contains("傍晚") || text.contains("晚上")
+                || text.contains("夜里");
+        java.util.regex.Matcher cn = java.util.regex.Pattern
+                .compile("([一二三四五六七八九十两]{1,3}|\\d{1,2})\\s*[点时]\\s*(半|[一二三四五六七八九十]{1,2}|\\d{1,2})?")
+                .matcher(text);
+        if (!cn.find()) return "08:00";
+        int hour = chineseNumber(cn.group(1));
+        int minute = 0;
+        String minuteText = cn.group(2);
+        if (minuteText != null) {
+            minute = "半".equals(minuteText) ? 30 : chineseNumber(minuteText);
+        }
+        if (afternoon && hour < 12) hour += 12;
+        return CustomReminderStore.normalizeTime(hour + ":" + minute);
+    }
+
+    private int chineseNumber(String raw) {
+        if (raw == null || raw.trim().isEmpty()) return 0;
+        String text = raw.trim();
+        if (text.matches("\\d+")) {
+            try { return Integer.parseInt(text); } catch (NumberFormatException e) { return 0; }
+        }
+        String digits = "零一二三四五六七八九";
+        if (text.length() == 1) {
+            int index = digits.indexOf(text.charAt(0));
+            return index >= 0 ? index : 0;
+        }
+        if (text.startsWith("十")) {
+            int rest = text.length() > 1 ? digits.indexOf(text.charAt(1)) : 0;
+            return 10 + Math.max(0, rest);
+        }
+        int tens = digits.indexOf(text.charAt(0));
+        int ones = text.length() > 1 ? digits.indexOf(text.charAt(1)) : 0;
+        if (tens < 0) return 0;
+        return tens * 10 + Math.max(0, ones);
     }
 
     private String deviceStatusLine() {
@@ -664,10 +1032,16 @@ public class HomeFragment extends Fragment {
         if (!RingConnectionState.isConnected()) {
             return "未连接 · 5 分钟内自动重连";
         }
-        int battery = store.battery();
+        // 2026-12-12（WEAR-006 补漏）：这里原来直接 store.battery() 拼"N%"，
+        // 绕过了唯一可信度判定，于是"1 格→1%"或一周前的旧高值会被播报给用户。
+        // 统一走 WearableBattery：只有 FRESH/AGING 才当当前电量，其余明确说不可靠/旧值。
+        WearableBattery.Verdict verdict = WearableBattery.evaluate(requireContext());
         long at = store.lastSyncAt();
         StringBuilder line = new StringBuilder();
-        if (battery >= 0) line.append(UiTranslator.tr(requireContext(), "电量")).append(" ").append(battery).append("%");
+        if (verdict.level != WearableBattery.Level.UNKNOWN) {
+            line.append(WearableBattery.describe(requireContext(), verdict,
+                    UiTranslator.tr(requireContext(), "电量")));
+        }
         if (at > 0) {
             if (line.length() > 0) line.append(" · ");
             line.append(UiTranslator.tr(requireContext(), "最近同步")).append(" ").append(WearableFreshness.updatedLabel(at));
@@ -1295,8 +1669,19 @@ public class HomeFragment extends Fragment {
                 String.valueOf(slot));
         final JSONObject cachedMorning = LastKnownStore.get(requireContext(), morningKey);
         if (cachedMorning != null) renderMorningSubtitle(sub, cachedMorning);
+        // 2026-12-12：副标题内容口径变更（改为「AI 今日运势」）后，
+        // 旧缓存会继续显示 2 小时「昨天您提到…」。旧格式一律视为过期，强制刷新。
+        // 口径再变更（去掉“卦象”字样）时同样按旧缓存处理。
+        final String cachedLifeText = cachedMorning == null ? ""
+                : cachedMorning.optString("life_text", "");
+        final boolean cachedOutdated = cachedMorning != null
+                && (!cachedLifeText.contains("今日运势") || cachedLifeText.contains("卦象"));
+        if (cachedOutdated) {
+            Log.i("HomeMorning", "cached subtitle is old format, force refresh");
+        }
         // 用户强制规则：问候内容按 2 小时时段预取；当前时段已有快照就不再重复请求。
-        if (cachedMorning != null && AiSlotCache.isCurrentSlot(requireContext(), memberId,
+        if (!cachedOutdated && cachedMorning != null
+                && AiSlotCache.isCurrentSlot(requireContext(), memberId,
                 AiSlotCache.KIND_MORNING)) {
             Log.i("HomeMorning", "slot prefetch fresh, skip refresh slot=" + slot);
             return;
@@ -2244,7 +2629,8 @@ public class HomeFragment extends Fragment {
 
     private void showGuidanceMessage(TextView body, String message) {
         body.setVisibility(android.view.View.VISIBLE);
-        body.setText(message);
+        // 2026-12-12（R9）：动态文本统一过 DisplayText.clean，避免把 null / 原始 JSON 直接显示出来。
+        body.setText(DisplayText.paragraphs(DisplayText.clean(message)));
     }
 
     private void openHealthStatus() {
@@ -2705,6 +3091,346 @@ public class HomeFragment extends Fragment {
      * 首页「适合你的活动与三餐」：按体质/慢病档案给主动方案，并显示今日三餐自动评估。
      * 不依赖后端新增接口；记录保存后通过广播原地刷新。
      */
+    /** careOnly 只保留 AI 今日行动；首页保留原个人护理卡。 */
+    private void refreshCarePlanCard(View root) {
+        if (careOnly) insertCareGuidelinesCard(root);
+        else insertPersonalCareCard(root);
+    }
+
+    /**
+     * 「我的康养」每日康养准则：只显示三块——
+     * 每日三餐、每日运动、其他康养建议（含未来 3 天趋势/内在风险观察）。
+     * 数据来自 daily-guidance（档案 + 近 5 天记录 + 昨天睡眠 + 今日状态）。
+     */
+    private void insertCareGuidelinesCard(View root) {
+        if (!careOnly || root == null || !isAdded()) return;
+        View old = root.findViewWithTag("care_guidelines_card");
+        if (old != null && old.getParent() instanceof ViewGroup) {
+            ((ViewGroup) old.getParent()).removeView(old);
+        }
+        View oldPersonal = root.findViewWithTag("personal_care_card");
+        if (oldPersonal != null && oldPersonal.getParent() instanceof ViewGroup) {
+            ((ViewGroup) oldPersonal.getParent()).removeView(oldPersonal);
+        }
+        View metricsCard = root.findViewById(R.id.cardHomeMetrics);
+        if (metricsCard == null || !(metricsCard.getParent() instanceof ViewGroup)) return;
+
+        MaterialCardView card = NativeUi.card(requireContext());
+        card.setTag("care_guidelines_card");
+        LinearLayout body = NativeUi.column(requireContext());
+        body.setPadding(dp(16), dp(14), dp(16), dp(14));
+        LinearLayout titleRow = NativeUi.row(requireContext());
+        titleRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        titleRow.addView(NativeUi.text(requireContext(), "每日康养准则", 15,
+                        NativeUi.color(requireContext(), R.color.care_ink), true),
+                new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        titleRow.addView(NativeUi.text(requireContext(), "持续校准", 9,
+                NativeUi.color(requireContext(), R.color.care_purple), true));
+        body.addView(titleRow);
+        TextView basis = NativeUi.text(requireContext(),
+                "依据近 5 天饮食、运动、睡眠与身体档案生成", 9,
+                NativeUi.color(requireContext(), R.color.care_muted), false);
+        basis.setPadding(0, dp(3), 0, dp(8));
+        body.addView(basis);
+
+        body.addView(sectionTitle("1 · 每日三餐"));
+        final TextView meals = NativeUi.text(requireContext(), "正在读取…", 11,
+                NativeUi.color(requireContext(), R.color.care_ink), false);
+        meals.setLineSpacing(dp(2), 1.05f);
+        body.addView(meals);
+
+        body.addView(NativeUi.divider(requireContext()));
+        body.addView(sectionTitle("2 · 每日运动"));
+        final TextView exercise = NativeUi.text(requireContext(), "正在读取…", 11,
+                NativeUi.color(requireContext(), R.color.care_ink), false);
+        exercise.setLineSpacing(dp(2), 1.05f);
+        body.addView(exercise);
+        final LinearLayout videosBox = NativeUi.column(requireContext());
+        body.addView(videosBox);
+
+        body.addView(NativeUi.divider(requireContext()));
+        body.addView(sectionTitle("3 · 其他康养建议"));
+        final TextView other = NativeUi.text(requireContext(), "正在读取…", 11,
+                NativeUi.color(requireContext(), R.color.care_sub), false);
+        other.setLineSpacing(dp(2), 1.05f);
+        body.addView(other);
+
+        LinearLayout buttons = NativeUi.row(requireContext());
+        MaterialButton record = NativeUi.ghostButton(requireContext(), "记录/修改三餐");
+        record.setOnClickListener(v -> requireContext().startActivity(
+                new Intent(requireContext(), DailyReportActivity.class)));
+        MaterialButton plan = NativeUi.ghostButton(requireContext(), "查看今日方案");
+        plan.setOnClickListener(v -> requireContext().startActivity(
+                new Intent(requireContext(), DailyGuidanceActivity.class)));
+        buttons.addView(record, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        buttons.addView(plan, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams buttonsLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        buttonsLp.topMargin = dp(10);
+        body.addView(buttons, buttonsLp);
+
+        card.addView(body);
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardLp.topMargin = dp(12);
+        ViewGroup parent = (ViewGroup) metricsCard.getParent();
+        parent.addView(card, parent.indexOfChild(metricsCard), cardLp);
+
+        String memberId = new SessionStore(requireContext()).memberId();
+        JSONObject cached = DailyGuidanceCache.get(requireContext(), memberId);
+        if (cached != null) {
+            JSONObject cachedForecast = cached.optJSONObject("health_forecast");
+            int cachedVersion = cachedForecast == null ? 0 : cachedForecast.optInt("version", 0);
+            if (cachedVersion >= 5) {
+                renderCareGuidelines(requireContext(), cached, meals, exercise, other, basis, videosBox);
+            }
+        }
+        final String mid = memberId == null ? "" : memberId;
+        if (mid.isEmpty()) return;
+        // 2026-12-12（C8/C9）：AI 栏目按 2 小时 slot 预取，**当前 slot 已有快照就直接展示**，
+        // 不得每次重建卡片都再请求一次 `/daily-guidance`（那等于重复触发 AI 分析）。
+        // 旧实现只在前面对 cached 做了一次版本判断，无论 slot 是否命中都会往下走网络请求。
+        if (cached != null
+                && AiSlotCache.isCurrentSlot(requireContext(), mid, AiSlotCache.KIND_GUIDANCE)) {
+            Log.i("HomeCare", "current slot snapshot hit, skip request member=" + mid);
+            return;
+        }
+        int slot = GuidanceSlot.indexNow();
+        String lang = new SessionStore(requireContext()).language();
+        String url = "/api/v1/daily-guidance/members/" + mid + "?slot=" + slot
+                + "&lang=" + (lang == null || lang.isEmpty() ? "zh-CN" : lang);
+        new ApiClient(requireContext()).get(url, new ApiClient.JsonCallback() {
+            @Override public void onSuccess(JSONObject data) {
+                if (!isAdded() || data == null) return;
+                DailyGuidanceCache.save(requireContext(), mid, data);
+                // 记下快照所属 slot/日期，供下一次 isCurrentSlot 判断（否则永远不命中，会反复请求）
+                AiSlotCache.markCurrent(requireContext(), mid, AiSlotCache.KIND_GUIDANCE);
+                renderCareGuidelines(requireContext(), data, meals, exercise, other, basis, videosBox);
+            }
+
+            @Override public void onError(String message) {
+                if (!isAdded()) return;
+                if (cached == null) {
+                    basis.setText("暂时没读取到最新方案，稍后会自动重试");
+                }
+            }
+        });
+    }
+
+    private void moveCareCardToTop(View root, String tag) {
+        View card = root == null ? null : root.findViewWithTag(tag);
+        if (card == null || !(card.getParent() instanceof LinearLayout)) return;
+        LinearLayout parent = (LinearLayout) card.getParent();
+        if (parent.indexOfChild(card) == 0) return;
+        ViewGroup.LayoutParams lp = card.getLayoutParams();
+        parent.removeView(card);
+        parent.addView(card, 0, lp);
+    }
+
+    private void moveCareCardAfter(View root, String tag, String anchorTag) {
+        View card = root == null ? null : root.findViewWithTag(tag);
+        View anchor = root == null ? null : root.findViewWithTag(anchorTag);
+        if (card == null || anchor == null || card == anchor
+                || !(card.getParent() instanceof LinearLayout)
+                || card.getParent() != anchor.getParent()) return;
+        LinearLayout parent = (LinearLayout) card.getParent();
+        if (parent.indexOfChild(card) == parent.indexOfChild(anchor) + 1) return;
+        ViewGroup.LayoutParams lp = card.getLayoutParams();
+        int index = parent.indexOfChild(anchor);
+        parent.removeView(card);
+        parent.addView(card, Math.min(index + 1, parent.getChildCount()), lp);
+    }
+
+    private TextView sectionTitle(String text) {
+        TextView view = NativeUi.text(requireContext(), text, 12,
+                NativeUi.color(requireContext(), R.color.care_purple_deep), true);
+        view.setPadding(0, dp(8), 0, dp(4));
+        return view;
+    }
+
+    private void renderCareGuidelines(Context context, JSONObject data,
+                                      TextView mealsView, TextView exerciseView,
+                                      TextView otherView, TextView basisView,
+                                      LinearLayout videosView) {
+        if (data == null) return;
+        JSONObject blocks = data.optJSONObject("care_blocks");
+        JSONObject meals = blocks == null ? null : blocks.optJSONObject("meals");
+        if (meals == null) meals = data.optJSONObject("meals");
+        String mealText = "";
+        if (meals != null) {
+            // 每餐之间空一行，避免三顿挤成一段。
+            mealText = "早餐：" + meals.optString("breakfast", "") + "\n\n"
+                    + "午餐：" + meals.optString("lunch", "") + "\n\n"
+                    + "晚餐：" + meals.optString("dinner", "");
+        }
+        if (mealText.replace("早餐：", "").replace("午餐：", "").replace("晚餐：", "").trim().isEmpty()) {
+            mealsView.setText("今天还没有匹配的三餐建议，先记录昨天/今天吃了什么，我会持续校准。");
+        } else {
+            mealsView.setText(DisplayText.paragraphs(mealText.trim()));
+        }
+
+        String exercise = blocks == null ? "" : blocks.optString("exercise", "");
+        if (exercise.isEmpty()) exercise = data.optString("exercise", "");
+        exerciseView.setText(DisplayText.paragraphs(exercise.isEmpty()
+                ? "暂无运动建议；先按身体感受散步 10–20 分钟。" : exercise));
+        renderExerciseVideos(context, data, videosView);
+
+        StringBuilder other = new StringBuilder();
+        JSONObject forecast = data.optJSONObject("health_forecast");
+        if (forecast == null && blocks != null) {
+            forecast = blocks.optJSONObject("other") == null
+                    ? null : blocks.optJSONObject("other").optJSONObject("forecast");
+        }
+        if (forecast != null) {
+            String trend = forecast.optString("trend", "");
+            if (!trend.isEmpty()) other.append("趋势：").append(trend).append("\n");
+            JSONArray watch = forecast.optJSONArray("watch");
+            if (watch != null && watch.length() > 0) {
+                other.append("未来 3 天重点观察：");
+                for (int i = 0; i < Math.min(3, watch.length()); i++) {
+                    if (i > 0) other.append("；");
+                    other.append(watch.optString(i));
+                }
+                other.append("\n");
+            }
+            String internal = forecast.optString("internal_risk", "");
+            if (!internal.isEmpty()) other.append("内在风险观察：").append(internal).append("\n");
+            // 2026-12-11 用户要求：不再展示「知识库参考 / 内置模型 / 样本库」这类技术性据来源描述。
+        }
+        String headline = data.optString("headline", "");
+        if (other.length() == 0 && !headline.isEmpty()) other.append(headline);
+        String suggestions = data.optString("suggestions", "");
+        if (other.length() == 0 && !suggestions.isEmpty()) other.append(suggestions);
+        if (other.length() == 0) other.append("暂无足够数据生成趋势预测，继续记录几天后会自动更新。");
+        otherView.setText(DisplayText.paragraphs(other.toString().trim()));
+
+        // 后端 basis 是数组，必须先按 JSONArray 读；直接 optString 会拿到 "[]" 之类。
+        JSONArray basisArray = data.optJSONArray("basis");
+        String basis = "";
+        if (basisArray != null) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < basisArray.length(); i++) {
+                String item = basisArray.optString(i, "").trim();
+                if (item.isEmpty() || "[]".equals(item)) continue;
+                if (sb.length() > 0) sb.append("；");
+                sb.append(item);
+            }
+            basis = sb.toString();
+        }
+        if (basis.isEmpty()) basis = data.optString("basis", "").trim();
+        if (basis.startsWith("[") || "[]".equals(basis)) basis = "";
+        if (!basis.isEmpty()) basisView.setText("依据：" + DisplayText.brief(basis, 70));
+        else basisView.setText("依据：近 5 天饮食/运动记录、健康档案与体质、最近睡眠与血压");
+    }
+
+    private void renderExerciseVideos(Context context, JSONObject data, LinearLayout container) {
+        if (container == null) return;
+        container.removeAllViews();
+        JSONArray videos = data == null ? null : data.optJSONArray("exercise_videos");
+        if (videos == null || videos.length() == 0) return;
+        container.addView(NativeUi.text(context, "免费跟练视频（最多 5 条）", 10,
+                NativeUi.color(context, R.color.care_purple_deep), true),
+                marginLp(10));
+        // 每条：标题 + 来源/时长 + 一句说明，点整行打开浏览器。
+        for (int i = 0; i < Math.min(5, videos.length()); i++) {
+            JSONObject video = videos.optJSONObject(i);
+            if (video == null) continue;
+            String title = video.optString("title", "跟练视频");
+            String duration = video.optString("duration", "");
+            String url = video.optString("url", "");
+            String source = video.optString("source", "");
+            String desc = video.optString("desc", "");
+            if (url.isEmpty()) continue;
+            LinearLayout rowBox = NativeUi.column(context);
+            rowBox.setBackground(NativeUi.rounded(context,
+                    NativeUi.color(context, R.color.care_lavender), 14));
+            rowBox.setPadding(dp(12), dp(9), dp(12), dp(9));
+            rowBox.setClickable(true);
+            TextView titleView = NativeUi.text(context, "▶ " + title, 11,
+                    NativeUi.color(context, R.color.care_ink), true);
+            titleView.setLineSpacing(dp(2), 1.05f);
+            rowBox.addView(titleView);
+            StringBuilder meta = new StringBuilder();
+            if (!source.isEmpty()) meta.append(source);
+            if (!duration.isEmpty()) {
+                if (meta.length() > 0) meta.append(" · ");
+                meta.append(duration);
+            }
+            if (meta.length() > 0) {
+                TextView metaView = NativeUi.text(context, meta.toString(), 9,
+                        NativeUi.color(context, R.color.care_purple), false);
+                metaView.setPadding(0, dp(2), 0, 0);
+                rowBox.addView(metaView);
+            }
+            if (!desc.isEmpty()) {
+                TextView descView = NativeUi.text(context, desc, 9,
+                        NativeUi.color(context, R.color.care_sub), false);
+                descView.setLineSpacing(dp(2), 1.05f);
+                descView.setPadding(0, dp(3), 0, 0);
+                rowBox.addView(descView);
+            }
+            rowBox.setOnClickListener(v -> openExerciseVideo(context, title, url));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = dp(6);
+            container.addView(rowBox, lp);
+        }
+        JSONArray history = ExerciseVideoStore.history(context);
+        if (history.length() > 0) {
+            TextView historyButton = NativeUi.text(context, "历史跟练视频（" + history.length() + "）", 10,
+                    NativeUi.color(context, R.color.care_purple), true);
+            historyButton.setPadding(0, dp(10), 0, dp(2));
+            historyButton.setOnClickListener(v -> showExerciseVideoHistory(context));
+            container.addView(historyButton);
+        }
+    }
+
+    private void openExerciseVideo(Context context, String title, String url) {
+        try {
+            ExerciseVideoStore.record(context, title, url);
+            if (url.toLowerCase(java.util.Locale.ROOT).endsWith(".mp4")) {
+                android.app.DownloadManager dm =
+                        (android.app.DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
+                if (dm != null) {
+                    android.app.DownloadManager.Request request =
+                            new android.app.DownloadManager.Request(android.net.Uri.parse(url));
+                    request.setTitle(title);
+                    request.setDescription("康养跟练视频");
+                    request.setNotificationVisibility(
+                            android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                    dm.enqueue(request);
+                    NativeUi.toast(context, "已开始缓存视频，可在历史跟练中回看");
+                    return;
+                }
+            }
+            context.startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+            NativeUi.toast(context, "已加入跟练历史，视频将在浏览器打开");
+        } catch (Throwable exc) {
+            NativeUi.toast(context, "暂时无法打开视频链接");
+        }
+    }
+
+    private void showExerciseVideoHistory(Context context) {
+        JSONArray history = ExerciseVideoStore.history(context);
+        if (history.length() == 0) return;
+        String[] titles = new String[history.length()];
+        String[] urls = new String[history.length()];
+        for (int i = 0; i < history.length(); i++) {
+            JSONObject item = history.optJSONObject(i);
+            titles[i] = item == null ? "跟练视频" : item.optString("title", "跟练视频");
+            urls[i] = item == null ? "" : item.optString("url", "");
+        }
+        new androidx.appcompat.app.AlertDialog.Builder(context)
+                .setTitle("历史跟练视频")
+                .setItems(titles, (dialog, which) -> {
+                    if (which >= 0 && which < urls.length && !urls[which].isEmpty()) {
+                        openExerciseVideo(context, titles[which], urls[which]);
+                    }
+                })
+                .setNegativeButton("关闭", null)
+                .show();
+    }
+
     private void insertPersonalCareCard(View root) {
         if (!careOnly) return;
         if (root == null || !isAdded()) return;
@@ -2823,7 +3549,12 @@ public class HomeFragment extends Fragment {
     private void loadHomeMealReview(TextView review, HealthContext ctx) {
         String memberId = new SessionStore(requireContext()).memberId();
         if (memberId == null || memberId.isEmpty()) return;
-        new ApiClient(requireContext()).get("/api/v1/records/members/" + memberId + "/daily-reports/today",
+        // 2026-12-12（R8）：必须带本地日期。服务端按 UTC 判“今天”，
+        // 本地 00:00–08:00 会拿到昨天的三餐，首页饮食复盘就会串天。
+        String today = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.CHINA)
+                .format(new java.util.Date());
+        new ApiClient(requireContext()).get("/api/v1/records/members/" + memberId
+                        + "/daily-reports/today?date=" + today,
                 new ApiClient.JsonCallback() {
                     @Override public void onSuccess(JSONObject data) {
                         if (!isAdded()) return;
@@ -3129,29 +3860,87 @@ public class HomeFragment extends Fragment {
         renderHomeMetrics(root, data, null, java.util.Collections.<String, WearableLatest.Record>emptyMap());
     }
 
-    /** 手环/智能穿戴设备电量：优先本地数据表最后记录；无数据时显示 "--"。 */
+    /**
+     * 手环/智能穿戴设备电量：优先本地数据表最后记录；无数据时显示 "--"。
+     *
+     * <p>2026-12-12 用户反馈：23:53 首页仍显示「电量 81%」，而设备实际从 16:43 就没上报过，
+     * 那个 81% 是 6 小时前的旧值 —— 用户据此误判"设备有电只是没同步"。
+     * 现在必须区分两种状态：
+     * <ul>
+     *   <li>电量读取时间在 5 分钟硬规则内 → 正常显示；</li>
+     *   <li>电量是旧值 → 数字后标注「(旧)」并用橙色，且低于 10% 时叠加充电提醒。</li>
+     * </ul>
+     */
     private void updateRingBattery(View root) {
         if (root == null) return;
         TextView battery = root.findViewById(R.id.tvRingBattery);
         if (battery == null) return;
         String memberId = new SessionStore(requireContext()).memberId();
-        int percent = new RingDeviceStore(requireContext()).battery();
-        JSONObject stored = LocalDataDb.get(requireContext()).getAiData(memberId, "ring_battery");
-        if (percent > 0) {
+        RingDeviceStore ringStore = new RingDeviceStore(requireContext());
+        // 2026-12-12（用户强制）：电量必须走唯一可信度判定，页面不再自己拼"电量 N%"。
+        // 旧实现直接把 store.battery() 写屏，于是"一周没充电仍是 81%"这类旧值/档位误读
+        // 会一直被当成当前电量展示，用户据此误判成"设备有电、只是同步坏了"。
+        WearableBattery.Snapshot snapshot = WearableBattery.snapshot(requireContext());
+        if (!snapshot.hasValue()) {
+            // 本地没有读数时，才允许用 AI 数据表里上一次"可信"电量兜底，且必须仍是新鲜值。
+            snapshot = cloudBatteryFallback(memberId);
+        }
+        WearableBattery.Verdict verdict = WearableBattery.evaluate(snapshot,
+                ringStore.lastSyncAt(), ringStore.batteryDropAt(), ringStore.batterySameSince());
+        // AI 数据表仍记录当前可信值，供其他页面/分析复用（不存旧值）。
+        if (verdict.current && verdict.percent > 0) {
             try {
                 JSONObject payload = new JSONObject();
-                payload.put("percent", percent);
-                payload.put("at", System.currentTimeMillis());
+                payload.put("percent", verdict.percent);
+                payload.put("at", verdict.atMillis);
+                payload.put("charging", verdict.charging);
                 LocalDataDb.get(requireContext()).putAiData(memberId, "ring_battery", payload,
                         System.currentTimeMillis());
             } catch (Exception ignored) {
             }
-        } else if (stored != null) {
-            percent = stored.optInt("percent", 0);
         }
-        battery.setText(percent > 0
-                ? getString(R.string.home_battery_label, percent)
-                : getString(R.string.home_battery_none));
+        if (verdict.level == WearableBattery.Level.UNKNOWN) {
+            battery.setText(WearableBattery.unknownText(requireContext()));
+            battery.setTextColor(NativeUi.color(requireContext(), R.color.care_muted));
+            return;
+        }
+        // 低于 10% 且读数可信 → 明确提醒充电（用户强制要求）。
+        if (WearableBattery.shouldWarnLow(verdict)) {
+            battery.setText(getString(R.string.wearable_low_battery_10, verdict.percent));
+            battery.setTextColor(NativeUi.color(requireContext(), R.color.care_sos));
+            return;
+        }
+        String text = WearableBattery.describe(requireContext(), verdict,
+                getString(R.string.wearable_battery_label));
+        battery.setText(text);
+        int color;
+        switch (verdict.level) {
+            case FRESH:
+                color = R.color.care_purple_deep;
+                break;
+            case AGING:
+            case STALE:
+            case SUSPECT:
+                color = R.color.care_hermes_orange;
+                break;
+            default:
+                color = R.color.care_muted;
+                break;
+        }
+        battery.setTextColor(NativeUi.color(requireContext(), color));
+    }
+
+    /** 本地完全没有电量读数时，才允许用数据表里上一次记录兜底（仍按新鲜度判定）。 */
+    private WearableBattery.Snapshot cloudBatteryFallback(String memberId) {
+        if (memberId == null || memberId.isEmpty()) {
+            return WearableBattery.of(-1, 0L, false);
+        }
+        JSONObject stored = LocalDataDb.get(requireContext()).getAiData(memberId, "ring_battery");
+        if (stored == null) return WearableBattery.of(-1, 0L, false);
+        int percent = stored.optInt("percent", -1);
+        long at = stored.optLong("at", 0L);
+        if (percent <= 0 || percent > 100 || at <= 0) return WearableBattery.of(-1, 0L, false);
+        return WearableBattery.of(percent, at, stored.optBoolean("charging", false));
     }
 
     private void renderHomeMetrics(View root, JSONObject data, JSONObject metricsData,
@@ -3395,30 +4184,44 @@ public class HomeFragment extends Fragment {
         metrics.add(new Metric("距离", distanceValue, "km",
                 R.drawable.ic_watch, R.color.care_green, R.color.care_mint, distanceTime));
 
+        java.util.List<AnomalyNotifier.Anomaly> anomalies = AnomalyNotifier.fromSummary(data);
         java.util.Set<String> abnormalMetrics = new java.util.HashSet<>();
-        for (AnomalyNotifier.Anomaly a : AnomalyNotifier.fromSummary(data)) abnormalMetrics.add(a.metric);
+        for (AnomalyNotifier.Anomaly a : anomalies) abnormalMetrics.add(a.metric);
         grid.removeAllViews();
         int any = 0;
         for (Metric m : metrics) if (!"--".equals(m.value)) any++;
-        int rows = (metrics.size() + 1) / 2;
+        // 2026-12-11：标准模式改 4 列紧凑网格（参考 B2B 运营后台的信息密度），
+        // 单格高度从 ~110dp 降到 ~62dp，首屏能多露出两个栏目；
+        // 长辈模式保持 2 列大字号不变（ElderMode 的可读性优先于密度）。
+        // 窄屏（<380dp）降为 3 列：360dp 机器上 4 列每格仅 ~58dp，"116/84 mmHg" 会放不下。
+        boolean compact = !ElderMode.isEnabled(requireContext());
+        int widthDp = getResources().getConfiguration().screenWidthDp;
+        int columns = compact ? (widthDp >= 380 ? 4 : 3) : 2;
+        int rows = (metrics.size() + columns - 1) / columns;
         for (int r = 0; r < rows; r++) {
             LinearLayout rowView = NativeUi.row(requireContext());
             LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (r > 0) rowLp.topMargin = NativeUi.dp(requireContext(), 8);
-            for (int c = 0; c < 2; c++) {
-                int idx = r * 2 + c;
+            if (r > 0) rowLp.topMargin = NativeUi.dp(requireContext(), compact ? 6 : 8);
+            for (int c = 0; c < columns; c++) {
+                int idx = r * columns + c;
+                boolean abnormal = idx < metrics.size()
+                        && abnormalMetrics.contains(metricKeyForLabel(metrics.get(idx).label));
                 View cell = idx < metrics.size()
-                        ? buildMetricCell(metrics.get(idx),
-                        abnormalMetrics.contains(metricKeyForLabel(metrics.get(idx).label)))
+                        ? (compact ? buildCompactMetricCell(metrics.get(idx), abnormal)
+                        : buildMetricCell(metrics.get(idx), abnormal))
                         : new View(requireContext());
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                         0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                if (c == 1) lp.leftMargin = NativeUi.dp(requireContext(), 8);
+                if (c > 0) lp.leftMargin = NativeUi.dp(requireContext(), compact ? 6 : 8);
                 rowView.addView(cell, lp);
             }
             grid.addView(rowView, rowLp);
         }
+        renderMetricsStatusChips(root, data);
+        renderMetricAnomalyRows(root, anomalies);
+        renderBaselineEntry(root, data);
+        renderWearableStaleBanner(root);
         if (updated != null) {
             if (recentCount > 0) {
                 updated.setText(getString(R.string.fb_partial_recent_hint));
@@ -3449,15 +4252,17 @@ public class HomeFragment extends Fragment {
         renderExtraMetrics(data, gridParent);
     }
 
-    /** 首页「更多健康指标数据」：折叠头 + 展开后的常规卡片，样式与上排指标一致。 */
+    /**
+     * 把额外指标（MET/心电图/生理期等）直接填进主指标网格最后一行的空位，
+     * 不再显示「更多健康指标数据」折叠头。
+     */
     private void renderExtraMetrics(JSONObject data, ViewGroup parent) {
         try {
+            if (parent == null) return;
             View old = parent.findViewWithTag("home_extra_metrics");
             if (old != null) parent.removeView(old);
             JSONObject types = data == null ? null : data.optJSONObject("types");
-            if (parent == null) return;
             boolean band = WearableProfiles.isBandDevice(requireContext());
-
             java.util.Set<String> known = new java.util.HashSet<>(java.util.Arrays.asList(
                     "heart_rate", "blood_pressure", "spo2", "hrv", "temperature",
                     "stress", "sleep", "steps", "active_energy", "distance"));
@@ -3467,7 +4272,6 @@ public class HomeFragment extends Fragment {
                 while (keys.hasNext()) {
                     String type = keys.next();
                     if (known.contains(type)) continue;
-                    // 手环（C16）：产品能力不支持的额外指标（MET/ECG/血糖等）不展示。
                     if (band && !WearableProfiles.supports(requireContext(), type)) continue;
                     JSONObject item = types.optJSONObject(type);
                     if (item == null) continue;
@@ -3478,8 +4282,7 @@ public class HomeFragment extends Fragment {
                             metricTime(types, type)});
                 }
             }
-            boolean ecgSupported = !band && WearableProfiles.supports(requireContext(), "ecg");
-            if (ecgSupported) {
+            if (!band && WearableProfiles.supports(requireContext(), "ecg")) {
                 cards.add(new String[]{"ecg_button", "心电图", "可测量", "", "点击去测试"});
             }
             if (RingCapabilities.hasFunction("women")) {
@@ -3487,110 +4290,74 @@ public class HomeFragment extends Fragment {
             }
             if (cards.isEmpty()) return;
 
-            LinearLayout wrap = NativeUi.column(requireContext());
-            wrap.setTag("home_extra_metrics");
-            LinearLayout header = NativeUi.row(requireContext());
-            header.setGravity(android.view.Gravity.CENTER_VERTICAL);
-            header.setMinimumHeight(NativeUi.dp(requireContext(), 52));
-            header.setPadding(NativeUi.dp(requireContext(), 8), 0,
-                    NativeUi.dp(requireContext(), 8), 0);
-            header.setBackground(NativeUi.rounded(requireContext(),
-                    NativeUi.color(requireContext(), R.color.care_lavender), 16));
-            LinearLayout.LayoutParams headerLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            headerLp.topMargin = NativeUi.dp(requireContext(), 10);
-            LinearLayout.LayoutParams headerTextLp = new LinearLayout.LayoutParams(
-                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            header.addView(NativeUi.text(requireContext(), "更多健康指标数据", 12,
-                    NativeUi.color(requireContext(), R.color.care_ink), true), headerTextLp);
-            final TextView toggle = NativeUi.text(requireContext(), extraExpanded ? "收起" : "更多",
-                    12, NativeUi.color(requireContext(), R.color.care_purple_deep), true);
-            toggle.setGravity(android.view.Gravity.CENTER);
-            toggle.setMinHeight(NativeUi.dp(requireContext(), 44));
-            toggle.setMinimumWidth(NativeUi.dp(requireContext(), 64));
-            toggle.setPadding(NativeUi.dp(requireContext(), 14), NativeUi.dp(requireContext(), 10),
-                    NativeUi.dp(requireContext(), 6), NativeUi.dp(requireContext(), 10));
-            header.addView(toggle);
-            wrap.addView(header, headerLp);
-
-            LinearLayout gridBox = NativeUi.column(requireContext());
-            gridBox.setVisibility(extraExpanded ? View.VISIBLE : View.GONE);
-            for (int r = 0; r * 2 < cards.size(); r++) {
-                LinearLayout row = NativeUi.row(requireContext());
-                LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                if (r > 0) rowLp.topMargin = NativeUi.dp(requireContext(), 8);
-                for (int c = 0; c < 2; c++) {
-                    int idx = r * 2 + c;
-                    View cell = idx < cards.size()
-                            ? buildExtraCard(cards.get(idx)) : new View(requireContext());
+            View gridView = parent.findViewById(R.id.homeMetricsGrid);
+            if (!(gridView instanceof LinearLayout)) return;
+            LinearLayout grid = (LinearLayout) gridView;
+            int cardIndex = 0;
+            for (int r = 0; r < grid.getChildCount() && cardIndex < cards.size(); r++) {
+                View rowView = grid.getChildAt(r);
+                if (!(rowView instanceof LinearLayout)) continue;
+                LinearLayout row = (LinearLayout) rowView;
+                for (int c = 0; c < row.getChildCount() && cardIndex < cards.size(); c++) {
+                    View child = row.getChildAt(c);
+                    if (child == null || child.getClass() != View.class) continue;
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                             0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                    if (c == 1) lp.leftMargin = NativeUi.dp(requireContext(), 8);
-                    row.addView(cell, lp);
+                    if (c > 0) lp.leftMargin = NativeUi.dp(requireContext(), 6);
+                    row.removeViewAt(c);
+                    row.addView(buildExtraCard(cards.get(cardIndex)), c, lp);
+                    cardIndex++;
                 }
-                gridBox.addView(row, rowLp);
             }
-            wrap.addView(gridBox);
-            toggle.setOnClickListener(v -> {
-                extraExpanded = !extraExpanded;
-                gridBox.setVisibility(extraExpanded ? View.VISIBLE : View.GONE);
-                toggle.setText(com.lingdong.kangyang.voice.UiTranslator.tr(requireContext(),
-                        extraExpanded ? "收起" : "更多"));
-            });
-            header.setOnClickListener(v -> toggle.performClick());
-
-            View healthBtn = parent.findViewById(R.id.btnHealthDetail);
-            int index = healthBtn == null ? -1 : parent.indexOfChild(healthBtn);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.topMargin = NativeUi.dp(requireContext(), 6);
-            if (index >= 0) parent.addView(wrap, index, lp);
-            else parent.addView(wrap, lp);
         } catch (Throwable ignored) {
         }
     }
 
+    /** 额外指标卡：与相邻 4 列紧凑指标卡同尺寸/同字号，避免竖排换行。 */
     private View buildExtraCard(String[] card) {
         Context ctx = requireContext();
         String type = card[0];
-        LinearLayout cell = new LinearLayout(ctx);
-        cell.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout cell = NativeUi.column(ctx);
         cell.setBackgroundResource(R.drawable.bg_metric);
-        int pad = NativeUi.dp(ctx, 12);
-        cell.setPadding(pad, pad, pad, pad);
         cell.setClickable(true);
         cell.setOnClickListener(v -> openExtraCard(type, card[1], card[3]));
+        int pad = NativeUi.dp(ctx, 9);
+        cell.setPadding(pad, NativeUi.dp(ctx, 8), pad, NativeUi.dp(ctx, 8));
+
         LinearLayout head = NativeUi.row(ctx);
-        head.addView(NativeUi.iconCircle(ctx, extraIcon(type), R.color.care_purple, R.color.care_lavender),
-                new LinearLayout.LayoutParams(NativeUi.dp(ctx, 26), NativeUi.dp(ctx, 26)));
+        head.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        View dot = new View(ctx);
+        dot.setBackground(NativeUi.rounded(ctx, NativeUi.color(ctx, R.color.care_green), 3));
+        head.addView(dot, new LinearLayout.LayoutParams(NativeUi.dp(ctx, 6), NativeUi.dp(ctx, 6)));
+        TextView label = NativeUi.text(ctx, card[1], 10,
+                NativeUi.color(ctx, R.color.care_sub), false);
+        label.setSingleLine(true);
+        label.setEllipsize(android.text.TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        labelLp.leftMargin = NativeUi.dp(ctx, 8);
-        head.addView(NativeUi.text(ctx, card[1], 10, NativeUi.color(ctx, R.color.care_sub), false), labelLp);
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        labelLp.leftMargin = NativeUi.dp(ctx, 4);
+        head.addView(label, labelLp);
         cell.addView(head);
+
         LinearLayout valueRow = NativeUi.row(ctx);
-        LinearLayout.LayoutParams valueLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        valueLp.topMargin = NativeUi.dp(ctx, 8);
-        boolean abnormal = !"ecg_button".equals(type) && !"women_button".equals(type)
-                && AnomalyNotifier.isAbnormalDisplay(type, card[2]);
-        valueRow.addView(NativeUi.text(ctx, card[2], 18,
-                NativeUi.color(ctx, abnormal ? R.color.care_hermes_orange : R.color.care_ink), true));
+        valueRow.setGravity(android.view.Gravity.BOTTOM);
+        TextView value = NativeUi.text(ctx, card[2], 16,
+                NativeUi.color(ctx, R.color.care_ink), true);
+        value.setSingleLine(true);
+        value.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        valueRow.addView(value, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (card[3] != null && !card[3].isEmpty()) {
             LinearLayout.LayoutParams unitLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            unitLp.leftMargin = NativeUi.dp(ctx, 3);
+            unitLp.leftMargin = NativeUi.dp(ctx, 2);
             valueRow.addView(NativeUi.text(ctx, card[3], 9,
                     NativeUi.color(ctx, R.color.care_muted), false), unitLp);
         }
+        LinearLayout.LayoutParams valueLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        valueLp.topMargin = NativeUi.dp(ctx, 4);
         cell.addView(valueRow, valueLp);
-        if (card[4] != null && !card[4].isEmpty()) {
-            LinearLayout.LayoutParams timeLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            timeLp.topMargin = NativeUi.dp(ctx, 3);
-            cell.addView(NativeUi.text(ctx, card[4], 9, NativeUi.color(ctx, R.color.care_muted), false), timeLp);
-        }
         return cell;
     }
 
@@ -3794,6 +4561,559 @@ public class HomeFragment extends Fragment {
             timeLp.topMargin = NativeUi.dp(ctx, 3);
             cell.addView(NativeUi.text(ctx, m.time, 9, NativeUi.color(ctx, R.color.care_muted), false), timeLp);
         }
+        return cell;
+    }
+
+    /**
+     * 首页健康数据卡的「状态 chip 行」：连接 / 同步新鲜度 / 数据性质。
+     *
+     * <p>对应参考设计顶部那排「App 同步 · 小程序 · WiFi 网关」——让用户一眼知道数据从哪来、
+     * 新不新。原先电量和更新时间挤在标题右侧，长辈模式放大字号后会把标题挤没
+     * （见 524-533 行的历史补丁），拆成独立一行后两个问题一起解决。
+     * 长辈模式不插入 chip 行，保持原有标题布局。
+     */
+    private void renderMetricsStatusChips(View root, JSONObject data) {
+        try {
+            LinearLayout grid = root.findViewById(R.id.homeMetricsGrid);
+            if (grid == null || !(grid.getParent() instanceof LinearLayout)) return;
+            LinearLayout parent = (LinearLayout) grid.getParent();
+            View old = parent.findViewWithTag("home_metrics_chips");
+            if (old != null) parent.removeView(old);
+            if (ElderMode.isEnabled(requireContext())) return;
+
+            RingDeviceStore store = new RingDeviceStore(requireContext());
+            boolean bound = store.isBound();
+            boolean connected = bound && RingConnectionState.isConnected();
+
+            LinearLayout chips = NativeUi.row(requireContext());
+            chips.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            // 注意：tag 必须挂在直接子 View（scroller）上；挂在 chips 上会导致
+            // parent.findViewWithTag 找不到直接子节点，每次刷新重复叠加一排状态胶囊。
+            chips.addView(metricsChip(connected ? getString(R.string.home_chip_connected)
+                            : (bound ? getString(R.string.home_chip_disconnected)
+                            : getString(R.string.home_chip_unbound)),
+                    connected ? NativeUi.color(requireContext(), R.color.care_green)
+                            : NativeUi.color(requireContext(), R.color.care_muted)));
+
+            // 设备本地没有同步记录时，用后端 summary 的 latest_at 兜底，避免永远显示"未同步"。
+            long at = store.lastSyncAt();
+            if (at <= 0 && data != null) {
+                JSONObject types = data.optJSONObject("types");
+                if (types != null) {
+                    java.util.Iterator<String> keys = types.keys();
+                    while (keys.hasNext()) {
+                        JSONObject item = types.optJSONObject(keys.next());
+                        if (item == null) continue;
+                        at = Math.max(at, parseServerUtcMs(item.optString("latest_at", "")));
+                    }
+                }
+            }
+            String syncText = at > 0
+                    ? getString(R.string.home_chip_sync, WearableFreshness.updatedLabel(at))
+                    : getString(R.string.home_chip_sync, getString(R.string.home_chip_never));
+            // 硬规则：前端穿戴数据不得超过 5 分钟。超过就必须显式标为过期，
+            // 不能让「同步 更新于 19:06」在 23:53 看起来像正常（2026-12-12 用户反馈）。
+            int syncColor = NativeUi.color(requireContext(),
+                    at > 0 ? R.color.care_purple : R.color.care_muted);
+            if (WearableFreshness.isStale(at)) {
+                long ageMin = WearableFreshness.ageMinutes(at);
+                syncText = getString(R.string.home_chip_stale, ageMin / 60 > 0
+                        ? (ageMin / 60) + "h" + (ageMin % 60) + "m"
+                        : ageMin + "m");
+                syncColor = NativeUi.color(requireContext(), R.color.care_hermes_orange);
+            } else if (at > 0 && !WearableFreshness.isFresh(at)) {
+                syncColor = NativeUi.color(requireContext(), R.color.care_hermes_orange);
+            }
+            addChipWithGap(chips, metricsChip(syncText, syncColor));
+            addChipWithGap(chips, metricsChip(getString(R.string.home_chip_optical),
+                    NativeUi.color(requireContext(), R.color.care_muted)));
+
+            // 小屏可能放不下三个 chip：套一层横向滚动，避免被裁掉。
+            android.widget.HorizontalScrollView scroller =
+                    new android.widget.HorizontalScrollView(requireContext());
+            scroller.setHorizontalScrollBarEnabled(false);
+            scroller.setTag("home_metrics_chips");
+            scroller.addView(chips);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = NativeUi.dp(requireContext(), 8);
+            parent.addView(scroller, parent.indexOfChild(grid), lp);
+
+            // 标准模式下新鲜度由 chips 承担，隐藏标题行里的旧「更新于 xx」，
+            // 否则同一张卡会同时显示两个时间（实测：更新于 08:35 与 同步 更新于 09:03）。
+            TextView legacyUpdated = root.findViewById(R.id.tvMetricsUpdated);
+            if (legacyUpdated != null) legacyUpdated.setVisibility(View.GONE);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 穿戴数据过期横幅（2026-12-12 用户强制要求）。
+     *
+     * <p>事故现场：23:53 首页仍显示「同步 更新于 19:06」与「电量 81%」，
+     * 而设备从 16:43 起就没有任何上报。用户看不到任何异常提示，以为一切正常。
+     *
+     * <p>硬规则是「前端数据不得超过 5 分钟」，所以只要超过阈值就必须在卡片里
+     * 明确告诉用户「数据已过期 + 设备可能没电/断开」，不能只留一行旧时间。
+     */
+    private void renderWearableStaleBanner(View root) {
+        try {
+            LinearLayout grid = root.findViewById(R.id.homeMetricsGrid);
+            if (grid == null || !(grid.getParent() instanceof LinearLayout)) return;
+            LinearLayout parent = (LinearLayout) grid.getParent();
+            View old = parent.findViewWithTag("home_wearable_stale");
+            if (old != null) parent.removeView(old);
+
+            RingDeviceStore store = new RingDeviceStore(requireContext());
+            if (!store.isBound()) return;
+            long at = store.lastSyncAt();
+            // 5 分钟内视为正常，不打扰用户。
+            if (at > 0 && WearableFreshness.isFresh(at)) return;
+
+            long ageMin = WearableFreshness.ageMinutes(at);
+            String text;
+            if (at <= 0) {
+                text = getString(R.string.wearable_stale_never);
+            } else if (ageMin >= 60) {
+                text = getString(R.string.wearable_stale_hours, ageMin / 60);
+            } else {
+                text = getString(R.string.wearable_stale_minutes, Math.max(1, ageMin));
+            }
+            // 若最近确实在反复失败，把原因也带上，避免用户以为是 App 卡了。
+            long failAt = store.lastFailAt();
+            if (failAt > 0 && WearableFreshness.ageMinutes(failAt) < 60) {
+                String why = store.lastFailWhy();
+                if (why != null && !why.isEmpty()) {
+                    text = text + "\n" + why;
+                }
+            }
+
+            LinearLayout box = NativeUi.row(requireContext());
+            box.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            box.setTag("home_wearable_stale");
+            box.setBackground(NativeUi.rounded(requireContext(),
+                    NativeUi.color(requireContext(), R.color.care_peach), 12));
+            box.setPadding(NativeUi.dp(requireContext(), 10), NativeUi.dp(requireContext(), 8),
+                    NativeUi.dp(requireContext(), 10), NativeUi.dp(requireContext(), 8));
+            TextView tv = NativeUi.text(requireContext(), "⚠ " + text, 10,
+                    NativeUi.color(requireContext(), R.color.care_hermes_orange), false);
+            box.addView(tv, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            TextView action = NativeUi.text(requireContext(),
+                    getString(R.string.wearable_stale_action), 10,
+                    NativeUi.color(requireContext(), R.color.care_purple_deep), true);
+            box.addView(action);
+            box.setClickable(true);
+            box.setOnClickListener(v -> {
+                // 立即强制同步一次，不做 5 分钟门控（用户主动点就是要最新）。
+                // 2026-12-12：点完必须有反馈——旧实现点下去可能只打一条日志，
+                // 用户以为按钮坏了。这里先改文案为「同步中…」再触发。
+                if (action.getText() != null
+                        && !getString(R.string.wearable_stale_action).contentEquals(action.getText())) {
+                    return;
+                }
+                action.setText(R.string.wearable_sync_running);
+                tv.setText("⏳ " + getString(R.string.wearable_sync_running));
+                // 用户主动点「立即同步」= 明确的唤醒意图，清掉失败退避再重连
+                // （WEAR-008：设备休眠时第一次必然 code=-1，不清退避会被自己挡住）。
+                RingAutoSync.resetBackoffForWake();
+                RingAutoSync.maybeSync(requireContext(), true);
+                // 15 秒内没收到成功广播，就把按钮恢复到可再点的状态并提示可能的原因。
+                pollHandler.postDelayed(() -> {
+                    View current = getView();
+                    if (current != null) renderWearableStaleBanner(current);
+                }, 15_000L);
+            });
+
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = NativeUi.dp(requireContext(), 8);
+            // 插到 chip 行下方（chip 行是 grid 的前一个兄弟），再退一格保证顺序稳定。
+            int index = parent.indexOfChild(grid);
+            parent.addView(box, Math.max(0, index), lp);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void addChipWithGap(LinearLayout row, View chip) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = NativeUi.dp(requireContext(), 6);
+        row.addView(chip, lp);
+    }
+
+    /** 圆角小胶囊：左侧状态点 + 9sp 文本。 */
+    private View metricsChip(String text, int dotColor) {
+        Context ctx = requireContext();
+        LinearLayout chip = NativeUi.row(ctx);
+        chip.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        chip.setBackground(NativeUi.rounded(ctx, NativeUi.color(ctx, R.color.care_lavender), 10));
+        chip.setPadding(NativeUi.dp(ctx, 8), NativeUi.dp(ctx, 3),
+                NativeUi.dp(ctx, 8), NativeUi.dp(ctx, 3));
+        View dot = new View(ctx);
+        dot.setBackground(NativeUi.rounded(ctx, dotColor, 3));
+        chip.addView(dot, new LinearLayout.LayoutParams(NativeUi.dp(ctx, 5), NativeUi.dp(ctx, 5)));
+        TextView label = NativeUi.text(ctx, text, 9, NativeUi.color(ctx, R.color.care_sub), false);
+        label.setSingleLine(true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.leftMargin = NativeUi.dp(ctx, 4);
+        chip.addView(label, lp);
+        return chip;
+    }
+
+    /**
+     * 异常汇总行：把 {@link AnomalyNotifier} 已算出的异常内联到卡片底部（最多 2 条）。
+     *
+     * <p>对应参考设计的「指标待复核 / 数据中断」。有异常才出现，无异常不占位。
+     * 点击进入对应指标详情页；只做展示与跳转，不做任何自动干预（合规边界）。
+     */
+    private void renderMetricAnomalyRows(View root, java.util.List<AnomalyNotifier.Anomaly> anomalies) {
+        try {
+            LinearLayout grid = root.findViewById(R.id.homeMetricsGrid);
+            if (grid == null || !(grid.getParent() instanceof LinearLayout)) return;
+            LinearLayout parent = (LinearLayout) grid.getParent();
+            View old = parent.findViewWithTag("home_metrics_anomaly");
+            if (old != null) parent.removeView(old);
+            if (anomalies == null || anomalies.isEmpty()) return;
+
+            LinearLayout box = NativeUi.column(requireContext());
+            box.setTag("home_metrics_anomaly");
+            int shown = Math.min(2, anomalies.size());
+            for (int i = 0; i < shown; i++) {
+                AnomalyNotifier.Anomaly a = anomalies.get(i);
+                // AnomalyNotifier 的 label 是中文硬编码（它同时用于通知栏），
+                // 展示到首页前先过一遍运行期词典，避免外语界面里冒中文。
+                String label = UiTranslator.tr(requireContext(),
+                        a.label == null ? "" : a.label);
+                box.addView(anomalyRow(
+                        getString(R.string.home_anomaly_line, label,
+                                a.valueText == null ? "" : a.valueText), a.metric),
+                        i == 0 ? marginLp(0) : marginLp(6));
+            }
+            if (anomalies.size() > shown) {
+                box.addView(NativeUi.text(requireContext(),
+                        getString(R.string.home_anomaly_more, anomalies.size() - shown), 9,
+                        NativeUi.color(requireContext(), R.color.care_muted), false), marginLp(4));
+            }
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = NativeUi.dp(requireContext(), 8);
+            parent.addView(box, parent.indexOfChild(grid) + 1, lp);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 个人基线趋势卡（P1，2026-12-11）：默认展开，可点标题行收起。
+     *
+     * <p>指标选择：优先取 {@link AnomalyNotifier} 已判出的异常项（血压 / 心率）；
+     * 没有异常时取设备支持的首选指标（血压优先，其次心率）。
+     * 只在标准模式展示，长辈模式保持原有布局。
+     *
+     * <p>日序列请求做了内存缓存（{@code baselineCache}）：默认展开后首次渲染拉一次，
+     * 之后的 5 分钟轮询、回前台重渲染都复用缓存；只有收起再展开且指标变化时才重新请求，
+     * 避免把日序列接口打成高频接口。
+     */
+    private void renderBaselineEntry(View root, JSONObject data) {
+        try {
+            LinearLayout grid = root.findViewById(R.id.homeMetricsGrid);
+            if (grid == null || !(grid.getParent() instanceof LinearLayout)) return;
+            LinearLayout parent = (LinearLayout) grid.getParent();
+            View old = parent.findViewWithTag("home_baseline_entry");
+            if (old != null) parent.removeView(old);
+            if (ElderMode.isEnabled(requireContext())) return;
+
+            final String metric = pickBaselineMetric(data);
+            if (metric == null) return;
+            final String metricLabel = UiTranslator.tr(requireContext(),
+                    "blood_pressure".equals(metric) ? "血压" : "心率");
+
+            LinearLayout box = NativeUi.column(requireContext());
+            box.setTag("home_baseline_entry");
+
+            final LinearLayout body = NativeUi.column(requireContext());
+            final TextView toggle = NativeUi.text(requireContext(),
+                    baselineExpanded ? getString(R.string.home_baseline_collapse)
+                            : getString(R.string.home_baseline_expand),
+                    10, NativeUi.color(requireContext(), R.color.care_purple_deep), true);
+
+            LinearLayout header = NativeUi.row(requireContext());
+            header.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            header.setBackground(NativeUi.rounded(requireContext(),
+                    NativeUi.color(requireContext(), R.color.care_lavender), 14));
+            header.setPadding(dp(12), dp(9), dp(10), dp(9));
+            TextView title = NativeUi.text(requireContext(),
+                    getString(R.string.home_baseline_title, metricLabel), 11,
+                    NativeUi.color(requireContext(), R.color.care_ink), true);
+            header.addView(title, new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            header.addView(toggle);
+            box.addView(header);
+            box.addView(body, marginLp(0));
+            body.setVisibility(baselineExpanded ? View.VISIBLE : View.GONE);
+            if (baselineExpanded) ensureBaselineBody(body, metric);
+
+            header.setOnClickListener(v -> {
+                baselineExpanded = !baselineExpanded;
+                body.setVisibility(baselineExpanded ? View.VISIBLE : View.GONE);
+                toggle.setText(baselineExpanded
+                        ? getString(R.string.home_baseline_collapse)
+                        : getString(R.string.home_baseline_expand));
+                if (baselineExpanded) ensureBaselineBody(body, metric);
+            });
+
+            int index = parent.indexOfChild(grid) + 1;
+            View anomalyBox = parent.findViewWithTag("home_metrics_anomaly");
+            if (anomalyBox != null && anomalyBox.getParent() == parent) {
+                index = parent.indexOfChild(anomalyBox) + 1;
+            }
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = dp(8);
+            parent.addView(box, index, lp);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 基线卡要画哪个指标：先看异常，再看设备能力。 */
+    private String pickBaselineMetric(JSONObject data) {
+        for (AnomalyNotifier.Anomaly a : AnomalyNotifier.fromSummary(data)) {
+            if ("blood_pressure".equals(a.metric) || "heart_rate".equals(a.metric)) {
+                return a.metric;
+            }
+        }
+        return WearableProfiles.supports(requireContext(), "blood_pressure")
+                ? "blood_pressure" : "heart_rate";
+    }
+
+    /** 有缓存就直接画，否则先占位再拉日序列。 */
+    private void ensureBaselineBody(final LinearLayout body, final String metric) {
+        if (metric.equals(baselineCacheMetric) && baselineCache != null) {
+            renderBaselineBody(body, baselineCache, metric);
+            return;
+        }
+        body.removeAllViews();
+        body.addView(NativeUi.text(requireContext(), getString(R.string.home_baseline_loading), 9,
+                NativeUi.color(requireContext(), R.color.care_muted), false), marginLp(8));
+        String memberId = new SessionStore(requireContext()).memberId();
+        if (memberId == null || memberId.isEmpty()) {
+            body.removeAllViews();
+            return;
+        }
+        String url = "/api/v1/members/" + memberId + "/wearables/daily?metric_type="
+                + android.net.Uri.encode(metric) + "&days=14";
+        new ApiClient(requireContext()).get(url, new ApiClient.JsonCallback() {
+            @Override
+            public void onSuccess(JSONObject data) {
+                baselineCache = data;
+                baselineCacheMetric = metric;
+                renderBaselineBody(body, data, metric);
+            }
+
+            @Override
+            public void onError(String message) {
+                body.removeAllViews();
+                body.addView(NativeUi.text(requireContext(),
+                        getString(R.string.home_baseline_empty), 9,
+                        NativeUi.color(requireContext(), R.color.care_muted), false), marginLp(8));
+            }
+        });
+    }
+
+    private void renderBaselineBody(LinearLayout body, JSONObject data, String metric) {
+        body.removeAllViews();
+        JSONArray series = data == null ? null : data.optJSONArray("series");
+        java.util.List<Float> values = new java.util.ArrayList<>();
+        java.util.List<String> dates = new java.util.ArrayList<>();
+        if (series != null) {
+            for (int i = 0; i < series.length(); i++) {
+                JSONObject item = series.optJSONObject(i);
+                if (item == null) continue;
+                double v = item.optDouble("value", Double.NaN);
+                if (!Double.isNaN(v) && v > 0) {
+                    values.add((float) v);
+                    // 后端 series 每项带 date（yyyy-MM-dd），折线横轴需要它。
+                    dates.add(item.optString("date", ""));
+                }
+            }
+        }
+        // 少于 3 个点画不出趋势，直接提示，不画"假基线"。
+        if (values.size() < 3) {
+            body.addView(NativeUi.text(requireContext(), getString(R.string.home_baseline_empty), 9,
+                    NativeUi.color(requireContext(), R.color.care_muted), false), marginLp(8));
+            return;
+        }
+        float[] arr = new float[values.size()];
+        for (int i = 0; i < arr.length; i++) arr[i] = values.get(i);
+        // 血压基线图与上方指标卡必须同一校准口径，不能一张校准一张原始。
+        if ("blood_pressure".equals(metric)) {
+            BpCalibrationStore calibration = new BpCalibrationStore(requireContext());
+            if (calibration.hasCalibration()) {
+                for (int i = 0; i < arr.length; i++) {
+                    arr[i] = calibration.calibratedSys(Math.round(arr[i]));
+                }
+            }
+        }
+        float baseline = median(arr);
+        float threshold = "blood_pressure".equals(metric) ? 140f : 110f;
+
+        BaselineSparkView spark = new BaselineSparkView(requireContext());
+        spark.setColors(NativeUi.color(requireContext(), R.color.care_purple),
+                NativeUi.color(requireContext(), R.color.care_lavender),
+                NativeUi.color(requireContext(), R.color.care_hermes_orange),
+                NativeUi.color(requireContext(), R.color.care_purple_deep));
+        // 传阈值文案：阈值离数据太远时控件会贴顶画并标注 "140"
+        spark.setData(arr, baseline, threshold, whole(threshold));
+        spark.setDates(dates.toArray(new String[0]));
+        spark.setDateColor(NativeUi.color(requireContext(), R.color.care_muted));
+        LinearLayout.LayoutParams sparkLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(110));
+        sparkLp.topMargin = dp(8);
+        body.addView(spark, sparkLp);
+
+        LinearLayout stats = NativeUi.row(requireContext());
+        stats.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        stats.addView(NativeUi.text(requireContext(),
+                getString(R.string.home_baseline_stat_baseline, whole(baseline)), 9,
+                NativeUi.color(requireContext(), R.color.care_purple_deep), true));
+        LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        gap.leftMargin = dp(10);
+        stats.addView(NativeUi.text(requireContext(),
+                getString(R.string.home_baseline_stat_latest, whole(arr[arr.length - 1])), 9,
+                NativeUi.color(requireContext(), R.color.care_ink), false), gap);
+        LinearLayout.LayoutParams gap2 = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        gap2.leftMargin = dp(10);
+        stats.addView(NativeUi.text(requireContext(),
+                getString(R.string.home_baseline_stat_threshold, whole(threshold)), 9,
+                NativeUi.color(requireContext(), R.color.care_hermes_orange), false), gap2);
+        LinearLayout.LayoutParams statsLp = marginLp(6);
+        body.addView(stats, statsLp);
+
+        body.addView(NativeUi.text(requireContext(), getString(R.string.home_baseline_caveat), 9,
+                NativeUi.color(requireContext(), R.color.care_muted), false), marginLp(3));
+    }
+
+    private static String whole(float value) {
+        return String.format(java.util.Locale.CHINA, "%.0f", value);
+    }
+
+    /** 中位数（先拷贝再排序，不改调用方数组）。 */
+    private static float median(float[] source) {
+        float[] copy = source.clone();
+        java.util.Arrays.sort(copy);
+        int n = copy.length;
+        if (n == 0) return 0f;
+        return n % 2 == 1 ? copy[n / 2] : (copy[n / 2 - 1] + copy[n / 2]) / 2f;
+    }
+
+    private LinearLayout.LayoutParams marginLp(int topDp) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = NativeUi.dp(requireContext(), topDp);
+        return lp;
+    }
+
+    private View anomalyRow(String text, String metricKey) {
+        Context ctx = requireContext();
+        LinearLayout row = NativeUi.row(ctx);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        row.setBackground(NativeUi.rounded(ctx, NativeUi.color(ctx, R.color.care_peach), 12));
+        row.setPadding(NativeUi.dp(ctx, 10), NativeUi.dp(ctx, 7),
+                NativeUi.dp(ctx, 10), NativeUi.dp(ctx, 7));
+        TextView tv = NativeUi.text(ctx, "⚠ " + text, 10,
+                NativeUi.color(ctx, R.color.care_ink), false);
+        tv.setSingleLine(true);
+        tv.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        row.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(NativeUi.text(ctx, "›", 14,
+                NativeUi.color(ctx, R.color.care_hermes_orange), false));
+        if (metricKey != null && !metricKey.isEmpty()) {
+            row.setClickable(true);
+            row.setOnClickListener(v -> {
+                Intent intent = new Intent(requireContext(), MetricDetailActivity.class);
+                intent.putExtra(MetricDetailActivity.EXTRA_METRIC, metricKey);
+                startActivity(intent);
+            });
+        }
+        return row;
+    }
+
+    /**
+     * 标准模式（非长辈模式）的紧凑指标格：4 列用。
+     *
+     * <p>相比 {@link #buildMetricCell}：去掉 28dp 图标圈（信息量为 0），改用左上角 3dp 状态点；
+     * 单位从"数值下一行"挪到"数值右侧小字"，省一行高度，单格 ~110dp → ~62dp。
+     *
+     * <p>状态点：绿=正常、橙=异常、灰=无数据。每格时间不再单独显示——
+     * 顶部 {@link #renderMetricsStatusChips} 的「同步 xx」chip 统一承担新鲜度说明，
+     * 单格时间在指标详情页仍完整可见。
+     */
+    private View buildCompactMetricCell(Metric m, boolean abnormal) {
+        Context ctx = requireContext();
+        LinearLayout cell = NativeUi.column(ctx);
+        cell.setBackgroundResource(R.drawable.bg_metric);
+        String metricKey = metricKeyForLabel(m.label);
+        if (!metricKey.isEmpty()) {
+            cell.setClickable(true);
+            cell.setOnClickListener(v -> {
+                Intent intent = new Intent(requireContext(), MetricDetailActivity.class);
+                intent.putExtra(MetricDetailActivity.EXTRA_METRIC, metricKey);
+                startActivity(intent);
+            });
+        }
+        int pad = NativeUi.dp(ctx, 9);
+        cell.setPadding(pad, NativeUi.dp(ctx, 8), pad, NativeUi.dp(ctx, 8));
+
+        boolean empty = m.value == null || "--".equals(m.value.trim()) || m.value.trim().isEmpty();
+        int dotColor = abnormal
+                ? NativeUi.color(ctx, R.color.care_hermes_orange)
+                : (empty ? NativeUi.color(ctx, R.color.care_muted)
+                : NativeUi.color(ctx, R.color.care_green));
+
+        LinearLayout head = NativeUi.row(ctx);
+        head.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        View dot = new View(ctx);
+        dot.setBackground(NativeUi.rounded(ctx, dotColor, 3));
+        head.addView(dot, new LinearLayout.LayoutParams(NativeUi.dp(ctx, 6), NativeUi.dp(ctx, 6)));
+        TextView labelView = NativeUi.text(ctx, m.label, 10,
+                NativeUi.color(ctx, R.color.care_sub), false);
+        labelView.setSingleLine(true);
+        labelView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        labelLp.leftMargin = NativeUi.dp(ctx, 4);
+        head.addView(labelView, labelLp);
+        cell.addView(head);
+
+        LinearLayout valueRow = NativeUi.row(ctx);
+        valueRow.setGravity(android.view.Gravity.BOTTOM);
+        // 长值（如血压 "152/102"）在 4 列窄格里放不下"数值+单位"：
+        // 按长度分档降字号，并隐藏单位（单位在指标详情页仍完整显示）。
+        // 真机实测（411dp / 4 列，格内可用 ~52dp）：17sp 只够 4 字、15sp 只够 6 字，
+        // 所以 7 字以上必须降到 13sp，否则会被裁成 "152/10"。
+        boolean longValue = m.value != null && m.value.trim().length() >= 6;
+        int len = m.value == null ? 0 : m.value.trim().length();
+        int valueSize = len >= 7 ? 13 : (longValue ? 15 : 17);
+        TextView valueView = NativeUi.text(ctx, m.value, valueSize,
+                NativeUi.color(ctx, abnormal ? R.color.care_hermes_orange : R.color.care_ink), true);
+        valueView.setMaxLines(1);
+        valueRow.addView(valueView, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (!longValue && m.unit != null && !m.unit.isEmpty()) {
+            LinearLayout.LayoutParams unitLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            unitLp.leftMargin = NativeUi.dp(ctx, 2);
+            unitLp.bottomMargin = NativeUi.dp(ctx, 2);
+            valueRow.addView(NativeUi.text(ctx, m.unit, 9,
+                    NativeUi.color(ctx, R.color.care_muted), false), unitLp);
+        }
+        LinearLayout.LayoutParams valueLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        valueLp.topMargin = NativeUi.dp(ctx, 3);
+        cell.addView(valueRow, valueLp);
         return cell;
     }
 

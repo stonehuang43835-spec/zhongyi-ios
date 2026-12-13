@@ -77,7 +77,7 @@ public class ElderLocationRecordsActivity extends BaseActivity {
         header.addView(titles, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         // 实时位置查询：急事找老人时，请求手机立刻上报一次精确位置。
-        MaterialButton live = NativeUi.ghostButton(this, "当前位置查询");
+        MaterialButton live = NativeUi.ghostButton(this, "实时查询");
         live.setOnClickListener(v -> startActivity(
                 new android.content.Intent(this, LiveLocationActivity.class)));
         header.addView(live);

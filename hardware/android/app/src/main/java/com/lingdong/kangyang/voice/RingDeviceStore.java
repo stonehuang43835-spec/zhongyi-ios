@@ -25,7 +25,24 @@ public final class RingDeviceStore {
     private static final String KEY_DISPLAY_NAME = "display_name";
     private static final String KEY_LAST_SYNC_AT = "last_sync_at";
     private static final String KEY_LAST_SYNC_TEXT = "last_sync_text";
+    /** 最近一次同步失败的时间/原因（2026-12-12）：用于把「一直在失败」告知用户。 */
+    private static final String KEY_LAST_FAIL_AT = "last_fail_at";
+    private static final String KEY_LAST_FAIL_WHY = "last_fail_why";
     private static final String KEY_BATTERY = "battery";
+    /** 电量的读取时间；用于区分「本次读到的电量」与「缓存里的旧电量」（2026-12-12）。 */
+    private static final String KEY_BATTERY_AT = "battery_at";
+    /** 电量来源是否为百分比（false = 只拿到 0–4 格档位）。 */
+    private static final String KEY_BATTERY_PERCENT_MODE = "battery_percent_mode";
+    /** 设备上报的 0–4 格电量档位（诊断用）。 */
+    private static final String KEY_BATTERY_LEVEL = "battery_level";
+    /** 是否处于充电中（厂商 SDK powerModel/state 提供）。 */
+    private static final String KEY_BATTERY_CHARGING = "battery_charging";
+    /** 最近一次观察到"电量确实下降"的时间；用于识别"长期不掉电"的不可信读数。 */
+    private static final String KEY_BATTERY_DROP_AT = "battery_drop_at";
+    /** 当前这个电量值是从什么时候开始一直没变过的（识别"卡住的电量计"）。 */
+    private static final String KEY_BATTERY_SAME_SINCE = "battery_same_since";
+    /** 本设备历史最高可信电量，用于判断是否长期没掉过。 */
+    private static final String KEY_BATTERY_MAX = "battery_max_seen";
     private static final String KEY_LAST_METRICS = "last_metrics";
     private static final String KEY_SLEEP_STRUCTURE = "sleep_structure";
     private static final String KEY_LAST_READ = "last_read";
@@ -124,6 +141,13 @@ public final class RingDeviceStore {
                     .remove(KEY_LAST_SYNC_AT)
                     .remove(KEY_LAST_SYNC_TEXT)
                     .remove(KEY_BATTERY)
+                    .remove(KEY_BATTERY_AT)
+                    .remove(KEY_BATTERY_PERCENT_MODE)
+                    .remove(KEY_BATTERY_LEVEL)
+                    .remove(KEY_BATTERY_CHARGING)
+                    .remove(KEY_BATTERY_DROP_AT)
+                    .remove(KEY_BATTERY_SAME_SINCE)
+                    .remove(KEY_BATTERY_MAX)
                     .remove("counter_mac")
                     .remove("counter_date")
                     .remove("steps_uploaded")
@@ -204,12 +228,105 @@ public final class RingDeviceStore {
         WearableDeviceList.capture(appContext, this);
     }
 
+    /**
+     * 保存电量，同时记录**读到它的时间**。
+     *
+     * <p>2026-12-12 用户反馈：23:53 首页还显示「电量 81%」，实际设备从 16:43 就没上报过，
+     * 那个 81% 是 6 小时前的旧值。原实现只存数值不存时间，UI 无法分辨新旧，
+     * 于是把过期电量当成当前电量展示。补上时间戳后，UI 才能判「电量是否过期」。
+     */
     public synchronized void saveBattery(int battery) {
-        prefs.edit().putInt(KEY_BATTERY, battery).apply();
+        saveBattery(battery, true, -1, false);
+    }
+
+    /**
+     * 保存电量完整快照（2026-12-12 用户强制：电量必须可信）。
+     *
+     * @param battery     百分比（1–100）；<=0 视为未读到，不改写旧值
+     * @param percentMode true=厂商报的是百分比；false=只给了 0–4 格档位
+     * @param level       0–4 格档位；未知传 -1
+     * @param charging    是否充电中
+     */
+    public synchronized void saveBattery(int battery, boolean percentMode, int level, boolean charging) {
+        if (battery <= 0 || battery > 100) return;
+        long now = System.currentTimeMillis();
+        SharedPreferences.Editor editor = prefs.edit()
+                .putInt(KEY_BATTERY, battery)
+                .putString(KEY_BATTERY_AT, String.valueOf(now))
+                .putBoolean(KEY_BATTERY_PERCENT_MODE, percentMode)
+                .putInt(KEY_BATTERY_LEVEL, level)
+                .putBoolean(KEY_BATTERY_CHARGING, charging);
+        // 掉电检测：只有"确实比历史最高值低 2 个百分点以上"才认为电量在下降。
+        // 用户现场：一周没充电仍显示 80% 以上 → 说明再也没观察到下降，必须能识别出来。
+        int maxSeen = prefs.getInt(KEY_BATTERY_MAX, -1);
+        if (maxSeen < 0 || battery > maxSeen) {
+            editor.putInt(KEY_BATTERY_MAX, battery);
+        } else if (maxSeen - battery >= 2) {
+            editor.putString(KEY_BATTERY_DROP_AT, String.valueOf(now));
+            editor.putInt(KEY_BATTERY_MAX, battery);
+        }
+        // 2026-12-12 真机证据（IZ18，16:49:07）：设备如实返回 percent=84、isPercent=true、
+        // powerModel=0；也就是说**字段没取错，但值本身可以长期不变**。
+        // 用户"一周没充电仍 80%+"的真实机制就是：每次同步都读到同一个 84，
+        // battery_at 被刷新成"刚刚"，于是永远判 fresh。必须单独记录"这个值从什么时候起没变过"。
+        int previous = prefs.getInt(KEY_BATTERY, -1);
+        if (previous != battery) {
+            editor.putString(KEY_BATTERY_SAME_SINCE, String.valueOf(now));
+        } else if (prefs.getString(KEY_BATTERY_SAME_SINCE, "").isEmpty()) {
+            editor.putString(KEY_BATTERY_SAME_SINCE, String.valueOf(now));
+        }
+        editor.apply();
         WearableDeviceList.capture(appContext, this);
     }
 
     public int battery() { return prefs.getInt(KEY_BATTERY, -1); }
+
+    /** 电量的读取时间（毫秒）；用于判断显示的电量是不是旧值。 */
+    public long batteryAt() {
+        try {
+            return Long.parseLong(prefs.getString(KEY_BATTERY_AT, "0"));
+        } catch (Throwable ignored) {
+            return 0L;
+        }
+    }
+
+    /** 电量是否为百分比读数；旧数据缺该字段时按 true 处理（保持历史行为）。 */
+    public boolean batteryPercentMode() {
+        return prefs.getBoolean(KEY_BATTERY_PERCENT_MODE, true);
+    }
+
+    /** 设备 0–4 格电量档位；无/未知返回 -1。 */
+    public int batteryLevel() { return prefs.getInt(KEY_BATTERY_LEVEL, -1); }
+
+    /** 是否充电中。 */
+    public boolean batteryCharging() { return prefs.getBoolean(KEY_BATTERY_CHARGING, false); }
+
+    /** 最近一次观察到电量下降的时间（毫秒）；从未观察到返回 0。 */
+    public long batteryDropAt() {
+        try {
+            return Long.parseLong(prefs.getString(KEY_BATTERY_DROP_AT, "0"));
+        } catch (Throwable ignored) {
+            return 0L;
+        }
+    }
+
+    /**
+     * 当前电量值连续未变化是从什么时候开始的（毫秒）；未知返回 0。
+     *
+     * <p>真机证据（IZ18）：厂商会如实返回同一个 84，而 {@code battery_at} 每次同步都被刷新，
+     * 于是"读数很新"掩盖了"数值一周没变"。这个时间戳专门用来拆穿这种情况。</p>
+     */
+    public long batterySameSince() {
+        try {
+            return Long.parseLong(prefs.getString(KEY_BATTERY_SAME_SINCE, "0"));
+        } catch (Throwable ignored) {
+            return 0L;
+        }
+    }
+
+    /** 历史最高可信电量（用于诊断"长期不掉电"）。 */
+    public int batteryMaxSeen() { return prefs.getInt(KEY_BATTERY_MAX, -1); }
+
     /** 保存厂商 SDK 能力快照（JSON），供「设备能力/更多查看」页跨进程展示。 */
     public void saveCapabilities(String json) {
         if (json == null || json.isEmpty()) return;
@@ -230,6 +347,37 @@ public final class RingDeviceStore {
         } catch (Throwable ignored) {
             return 0L;
         }
+    }
+
+    /**
+     * 记录一次**同步失败**（不覆盖 lastSyncAt）。
+     *
+     * <p>2026-12-12 事故：设备从 16:43 起再没成功同步过，但首页仍显示
+     * 「同步 更新于 19:06」（其实是 19:06 那次之后一直没有成功）。
+     * 只有成功时间、没有失败时间，UI 就无法表达「一直在试但一直失败」。
+     */
+    public synchronized void saveSyncFailure(String why) {
+        prefs.edit()
+                .putString(KEY_LAST_FAIL_AT, String.valueOf(System.currentTimeMillis()))
+                .putString(KEY_LAST_FAIL_WHY, why == null ? "" : why)
+                .apply();
+    }
+
+    /** 最近一次同步失败的时间（毫秒）；从未失败返回 0。 */
+    public long lastFailAt() {
+        try {
+            return Long.parseLong(prefs.getString(KEY_LAST_FAIL_AT, "0"));
+        } catch (Throwable ignored) {
+            return 0L;
+        }
+    }
+
+    /** 最近一次同步失败原因（便于用户/客服判断是没电还是超距）。 */
+    public String lastFailWhy() { return prefs.getString(KEY_LAST_FAIL_WHY, ""); }
+
+    /** 同步成功后清掉失败标记。 */
+    public synchronized void clearSyncFailure() {
+        prefs.edit().remove(KEY_LAST_FAIL_AT).remove(KEY_LAST_FAIL_WHY).apply();
     }
 
     public String lastMetricsJson() { return prefs.getString(KEY_LAST_METRICS, ""); }

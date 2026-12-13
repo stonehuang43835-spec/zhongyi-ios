@@ -174,6 +174,10 @@ public final class RingReader {
         private final boolean bandMode;
 
         private int batteryPercent = -1;
+        /** 厂商报的电量档位 0–4 与是否百分比/充电中；用于电量可信度判定。 */
+        private int batteryLevel = -1;
+        private boolean batteryPercentMode = true;
+        private boolean batteryCharging;
         private int steps = -1;
         private double kcal = -1;
         private double distance = -1;
@@ -346,12 +350,34 @@ public final class RingReader {
                         if (finished) return;
                         endStep("battery");
                         if (data != null) {
-                            Log.d(TAG, "battery raw percent=" + data.getBatteryPercent()
-                                    + " level=" + data.getBatteryLevel());
-                            int percent = data.getBatteryPercent();
-                            if (percent <= 0 || percent > 100) percent = data.getBatteryLevel();
-                            if (percent > 0 && percent <= 100) batteryPercent = percent;
-                            Log.i(TAG, "session#" + sessionId + " battery=" + batteryPercent);
+                            boolean percentMode = data.isPercent()
+                                    || (data.getBatteryPercent() > 0 && data.getBatteryPercent() <= 100);
+                            int rawPercent = data.getBatteryPercent();
+                            int rawLevel = data.getBatteryLevel();
+                            // 2026-12-12 电量事故根因：旧代码在 percent 无效时回退 getBatteryLevel()，
+                            // 而 level 是 0–4 的"格数"。于是"3 格"被当成"3%"或"80%"被当成当前值，
+                            // 用户看到一周没充电仍显示 80% 以上，误判为"设备有电只是同步坏了"。
+                            // 现在必须严格区分：level 只在明确无百分比时作为"档位"记录，绝不冒充百分比。
+                            int percent = -1;
+                            if (rawPercent > 0 && rawPercent <= 100) {
+                                percent = rawPercent;
+                            } else if (rawLevel > 4 && rawLevel <= 100) {
+                                // 极少数固件把百分比塞进 level 字段：只有明显超过 4 才当成百分比。
+                                percent = rawLevel;
+                                percentMode = true;
+                            }
+                            if (percent > 0) {
+                                batteryPercent = percent;
+                                batteryPercentMode = percentMode;
+                            }
+                            if (rawLevel >= 0 && rawLevel <= 4) batteryLevel = rawLevel;
+                            // powerModel/state：0=正常 1=充电中（不同固件语义略有差异，两者取并集）。
+                            batteryCharging = data.getPowerModel() == 1 || data.getState() == 1;
+                            Log.i(TAG, "battery raw percent=" + rawPercent + " level=" + rawLevel
+                                    + " isPercent=" + data.isPercent() + " powerModel=" + data.getPowerModel()
+                                    + " state=" + data.getState() + " low=" + data.isLowBattery()
+                                    + " -> used=" + batteryPercent + " percentMode=" + batteryPercentMode
+                                    + " charging=" + batteryCharging);
                         }
                         main.post(() -> listener.onBattery(batteryPercent));
                         main.postDelayed(() -> { if (!finished) readSport(); }, 300);
@@ -1098,7 +1124,9 @@ public final class RingReader {
                     + " abortReason=" + abortReason
                     + " elapsedMs=" + elapsed() + " sleepMinutes=" + sleepMinutes);
             RingDeviceStore store = new RingDeviceStore(context);
-            if (batteryPercent > 0) store.saveBattery(batteryPercent);
+            if (batteryPercent > 0) {
+                store.saveBattery(batteryPercent, batteryPercentMode, batteryLevel, batteryCharging);
+            }
             // task-8：abort（写失败/超时/异常）一律按失败返回，让 RingAutoSync 断开并退避，
             // 不再把上半截指标当成功上报（避免"已连接假象"下反复无效读）。
             if (abortReason != null) {
@@ -1342,6 +1370,9 @@ public final class RingReader {
                 snapshot.put("at", now);
                 snapshot.put("atMs", System.currentTimeMillis());
                 snapshot.put("battery", batteryPercent);
+                snapshot.put("batteryLevel", batteryLevel);
+                snapshot.put("batteryPercentMode", batteryPercentMode);
+                snapshot.put("batteryCharging", batteryCharging);
                 snapshot.put("steps", steps);
                 snapshot.put("kcal", kcal);
                 snapshot.put("distance", distance);
@@ -1395,7 +1426,8 @@ public final class RingReader {
 
         private String buildSummary() {
             StringBuilder sb = new StringBuilder();
-            if (batteryPercent > 0) sb.append("电量 ").append(batteryPercent).append("%");
+            if (batteryPercent > 0) sb.append("电量 ").append(batteryPercent).append("%")
+                    .append(batteryCharging ? "（充电中）" : "");
             if (steps > 0) sb.append(sb.length() > 0 ? " · " : "").append("步数 ").append(steps);
             if (sleepMinutes > 0) {
                 double hours = Math.round(sleepMinutes / 6.0) / 10.0;

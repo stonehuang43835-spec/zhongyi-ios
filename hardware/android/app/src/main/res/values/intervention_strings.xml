@@ -2,7 +2,7 @@
 <resources>
     <!-- task-93：首页 AI 今日行动卡 -->
     <string name="iv_title">AI 今日行动</string>
-    <string name="iv_subtitle">按你的健康数据与依从记录生成的今日行动</string>
+    <string name="iv_subtitle">按你的档案和最近记录，今天先做这几件</string>
     <string name="iv_loading">正在读取今日行动…</string>
     <string name="iv_load_failed">今日行动加载失败</string>
     <string name="iv_kept_previous">显示最近一次记录 · 更新于 %1$s</string>
@@ -12,7 +12,7 @@
     <string name="iv_trust_behavior">行为依据</string>
     <string name="iv_trust_trend">趋势依据</string>
     <string name="iv_trust_external">外部依据</string>
-    <string name="iv_trust_hint">数据信任分层：行为记录可信度最高，趋势次之，外部数据仅供参考。</string>
+    <string name="iv_trust_hint">行为记录优先，趋势其次，外部数据仅供参考。</string>
     <string name="iv_why">为什么</string>
     <string name="iv_done">完成</string>
     <string name="iv_skip">跳过</string>
@@ -27,7 +27,7 @@
     <string name="iv_action_done">已记录完成</string>
     <string name="iv_action_skipped">已记录跳过</string>
     <string name="iv_empty">今日暂无行动，稍后会自动更新</string>
-    <string name="iv_disclaimer">本内容仅作日常康养与依从性管理参考，不构成诊断或处方；具体用药与治疗请遵医嘱。</string>
+    <string name="iv_disclaimer">仅作日常康养参考，不替代医生；急症请拨 120。</string>
     <string name="iv_updated">更新于 %1$s</string>
     <string name="iv_streak_label">连续天数</string>
 </resources>

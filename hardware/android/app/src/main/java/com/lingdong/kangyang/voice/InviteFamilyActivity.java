@@ -519,7 +519,10 @@ public class InviteFamilyActivity extends BaseActivity {
         share.setOnClickListener(v -> {
             String text = "邀请你加入灵动康养云家庭" + (familyLabel.isEmpty() ? "" : "「" + familyLabel + "」")
                     + "，邀请码：" + inviteCode
-                    + "\n扫码或打开链接下载最新版 App 并注册即可自动加入：\n" + inviteLink;
+                    + "\n打开链接会自动匹配你手机该装的版本（鸿蒙 5.0 及以上装鸿蒙版，鸿蒙 4.x 和安卓装安卓版）：\n"
+                    + inviteLink
+                    + "\n\n【重要】如果在微信里点开，微信不让直接装 App："
+                    + "请点右上角「···」→「在浏览器打开」，再点下载按钮就能装了。";
             Bitmap card = QrShareCard.create(InviteFamilyActivity.this,
                     "邀请加入家庭", familyLabel, inviteCode, inviteLink);
             if (card != null) {

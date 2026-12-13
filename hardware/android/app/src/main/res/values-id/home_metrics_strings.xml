@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">Terhubung</string>
+    <string name="home_chip_disconnected">Tidak terhubung</string>
+    <string name="home_chip_unbound">Perangkat belum terpasang</string>
+    <string name="home_chip_sync">Sinkron %1$s</string>
+    <string name="home_chip_never">Belum tersinkron</string>
+    <string name="home_chip_optical">Estimasi optik</string>
+    <string name="home_anomaly_line">%1$s %2$s · perlu ditinjau</string>
+    <string name="home_anomaly_more">%1$d lainnya</string>
+    <string name="home_baseline_title">%1$s · baseline 14 hari</string>
+    <string name="home_baseline_expand">Lihat</string>
+    <string name="home_baseline_collapse">Sembunyikan</string>
+    <string name="home_baseline_loading">Memuat tren…</string>
+    <string name="home_baseline_empty">Data 14 hari terakhir belum cukup</string>
+    <string name="home_baseline_stat_baseline">Baseline %1$s</string>
+    <string name="home_baseline_stat_latest">Terbaru %1$s</string>
+    <string name="home_baseline_stat_threshold">Garis peringatan %1$s</string>
+    <string name="home_baseline_caveat">Tren pribadi saja, bukan pengukuran klinis</string>
+    <string name="home_chip_stale">Kedaluwarsa %1$s</string>
+    <string name="wearable_low_battery_10">Baterai hanya %1$d%%, segera isi daya</string>
+    <string name="wearable_battery_stale">Data baterai lama, mungkin bukan nilai saat ini</string>
+    <string name="wearable_stale_never">Belum ada data perangkat. Pastikan perangkat menyala dan dekat ponsel</string>
+    <string name="wearable_stale_minutes">Tidak ada data baru %1$d menit, mungkin terputus atau baterai habis</string>
+    <string name="wearable_stale_hours">Tidak ada data baru %1$d jam, periksa baterai atau pemakaian</string>
+    <string name="wearable_stale_action">Sinkron sekarang</string>
+    <string name="wearable_battery_label">Baterai</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · Mengisi daya</string>
+    <string name="wearable_battery_aging_suffix"> · Bacaan lebih lama</string>
+    <string name="wearable_battery_stale_fmt">Baterai %2$d%% (dibaca %3$s, bukan nilai saat ini)</string>
+    <string name="wearable_battery_suspect_fmt">Baterai %2$d%% · bacaan tidak andal</string>
+    <string name="wearable_battery_unknown">Baterai tidak diketahui</string>
+    <string name="wearable_battery_verify">Isi daya perangkat lalu periksa lagi. Baterai tinggi yang tidak berubah biasanya berarti perangkat terputus atau kehabisan daya.</string>
+    <string name="wearable_sync_running">Menyinkronkan, harap tunggu…</string>
+    <string name="wearable_device_asleep_body">Perangkat lama tidak merespons, biasanya sedang tidur. Letakkan di pengisi daya 10–15 detik lalu lepaskan agar sinkronisasi pulih.</string>
+</resources>

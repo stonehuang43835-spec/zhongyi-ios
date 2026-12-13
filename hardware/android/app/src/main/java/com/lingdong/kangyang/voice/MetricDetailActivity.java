@@ -70,6 +70,9 @@ public class MetricDetailActivity extends BaseActivity {
     private JSONArray lastHistory;
     private final List<TextView> rangeButtons = new ArrayList<>();
     private BroadcastReceiver ringSyncReceiver;
+    /** 统一刷新总线接收器（与首页同一机制）。 */
+    private BroadcastReceiver refreshBusReceiver;
+    private long lastBusRefreshAt;
 
     @Override
     protected void onStart() {
@@ -82,6 +85,21 @@ public class MetricDetailActivity extends BaseActivity {
         };
         ContextCompat.registerReceiver(this, ringSyncReceiver,
                 new IntentFilter(RingAutoSync.ACTION_RING_SYNCED), ContextCompat.RECEIVER_NOT_EXPORTED);
+        // 2026-12-12（用户强制）：下钻页必须与首页同一刷新机制。
+        // 旧实现只监听 ACTION_RING_SYNCED，且 onResume 只刷新血压；
+        // 结果是首页 82 bpm、点进来详情页还是半小时前的值。
+        refreshBusReceiver = new BroadcastReceiver() {
+            @Override public void onReceive(Context context, Intent intent) {
+                if (WearableRefreshBus.shouldSkip(lastBusRefreshAt)) return;
+                lastBusRefreshAt = System.currentTimeMillis();
+                loadData();
+                android.util.Log.i("MetricDetail", "bus refresh metric=" + metric
+                        + " reason=" + (intent == null ? "" : intent.getStringExtra("reason")));
+            }
+        };
+        ContextCompat.registerReceiver(this, refreshBusReceiver,
+                new IntentFilter(WearableRefreshBus.ACTION_WEARABLE_DATA),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     @Override
@@ -90,13 +108,20 @@ public class MetricDetailActivity extends BaseActivity {
             try { unregisterReceiver(ringSyncReceiver); } catch (Throwable ignored) { }
             ringSyncReceiver = null;
         }
+        if (refreshBusReceiver != null) {
+            try { unregisterReceiver(refreshBusReceiver); } catch (Throwable ignored) { }
+            refreshBusReceiver = null;
+        }
         super.onStop();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if ("blood_pressure".equals(metric)) loadData();
+        // 回到页面即按统一机制刷新：数据过期就强制刷新，5 分钟内直接复用当前视图。
+        if (lastBusRefreshAt <= 0 || WearableRefreshBus.needsRefresh(this, lastBusRefreshAt)) {
+            loadData();
+        }
     }
 
     @Override
@@ -468,7 +493,7 @@ public class MetricDetailActivity extends BaseActivity {
         analysisBox.addView(NativeUi.sectionTitle(this, "解读与建议"));
         if ("temperature".equals(metric)) {
             analysisBox.addView(NativeUi.body(this,
-                    "IZ18 智能智能穿戴设备的设备能力不支持体温测量，因此没有体温数据。这是硬件限制，不是漏同步。"));
+                    currentDeviceLabel() + " 不支持体温测量，因此没有体温数据。这是硬件限制，不是漏同步。"));
         } else if ("sleep".equals(metric)) {
             analysisBox.addView(NativeUi.body(this,
                     "还没有睡眠记录：请确认晚上佩戴智能穿戴设备，并在第二天打开 App 自动同步。"));
@@ -687,7 +712,7 @@ public class MetricDetailActivity extends BaseActivity {
         int light = structure == null ? -1 : structure.optInt("light", -1);
         int rem = structure == null ? -1 : structure.optInt("rem", -1);
         int wake = structure == null ? -1 : structure.optInt("wake", -1);
-        String stageSource = "IZ18 光电估算";
+        String stageSource = currentDeviceLabel() + " 光电估算";
         // 系统 Health Connect（华为/三星等）有分期时优先展示，避免把 IZ18 的分期说成唯一真相。
         JSONObject hcStages = new SleepStageStore(getApplicationContext()).latest();
         if (hcStages != null) {
@@ -1046,7 +1071,7 @@ public class MetricDetailActivity extends BaseActivity {
                 } else {
                     lines.add("体温在常见范围（36.0–37.2 °C），继续按时段观察趋势。");
                 }
-                lines.add("智能穿戴设备体温为体表估算，发热判断请用体温计；IZ18 不支持体温。");
+                lines.add("智能穿戴设备体温为体表估算，发热判断请用体温计；部分型号不支持体温。");
                 break;
             default:
                 lines.add("最新值 " + formatValue(latest) + unitOf(key) + "，共 " + count + " 条记录。");
@@ -1537,4 +1562,21 @@ public class MetricDetailActivity extends BaseActivity {
         lp.topMargin = NativeUi.dp(this, 12);
         return lp;
     }
+
+    /** 当前设备展示名：页面文案不得写死型号（2026-12-12 张冠李戴修复）。 */
+    private String currentDeviceLabel() {
+        String name = "";
+        try {
+            name = new RingDeviceStore(getApplicationContext()).displayName();
+        } catch (Throwable ignored) {
+        }
+        if (name == null || name.trim().isEmpty()) {
+            try {
+                name = RingConnectionState.deviceName();
+            } catch (Throwable ignored) {
+            }
+        }
+        return name == null || name.trim().isEmpty() ? "该设备" : name.trim();
+    }
+
 }

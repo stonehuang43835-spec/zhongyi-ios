@@ -55,7 +55,7 @@ public final class LiveLocationReporter {
             String requestId = items.optJSONObject(0).optString("request_id", "");
             if (requestId.isEmpty()) return;
             Log.i(TAG, "live request received " + requestId);
-            Location location = currentLocation(context);
+            Location location = currentLocation(context, true);
             if (location == null) {
                 Log.w(TAG, "no location for live request");
                 return;
@@ -70,6 +70,12 @@ public final class LiveLocationReporter {
             body.put("source", "live");
             body.put("request_id", requestId);
             body.put("recorded_at", OffsetDateTime.now().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));
+            // 实时结果必须有楼宇/小区名；后端 AMap 反查后再上报。
+            String address = LocationReverseClient.label(context,
+                    location.getLatitude(), location.getLongitude());
+            if (address != null && !address.trim().isEmpty()) {
+                body.put("address", address.trim());
+            }
             String response = httpPost(context, "/api/v1/locations/members/" + memberId + "/records", body);
             Log.i(TAG, "live location reported: " + (response == null ? "fail" : response.substring(0, Math.min(80, response.length()))));
         } catch (Throwable exc) {
@@ -77,7 +83,7 @@ public final class LiveLocationReporter {
         }
     }
 
-    private static Location currentLocation(Context context) {
+    private static Location currentLocation(Context context, boolean forceFresh) {
         try {
             LocationManager manager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
             if (manager == null) return null;
@@ -90,10 +96,10 @@ public final class LiveLocationReporter {
                 } catch (Throwable ignored) {
                 }
             }
-            if (best != null && System.currentTimeMillis() - best.getTime() <= MAX_FRESH_MS) {
+            if (best != null && !forceFresh && System.currentTimeMillis() - best.getTime() <= MAX_FRESH_MS) {
                 return best;
             }
-            // 没有新鲜定位：主动取一次（15 秒超时），回调在主线程。
+            // 实时查询必须强制取一次 GPS，不能直接复用 30 米精度的旧缓存点。
             final Location[] result = new Location[1];
             final CountDownLatch latch = new CountDownLatch(1);
             android.location.LocationListener listener = new android.location.LocationListener() {

@@ -14,8 +14,10 @@ export class ElderLocationTracker {
   private static memberId: string = '';
   private static memberName: string = '';
   private static timer: number = -1;
+  private static liveTimer: number = -1;
   private static running: boolean = false;
   private static busy: boolean = false;
+  private static liveBusy: boolean = false;
 
   static isRunning(): boolean {
     return ElderLocationTracker.running;
@@ -54,6 +56,10 @@ export class ElderLocationTracker {
     ElderLocationTracker.timer = setInterval(() => {
       ElderLocationTracker.sample();
     }, interval * 60 * 1000);
+    // 与 Android 一致：每 15 秒检查一次家属发起的实时位置请求。
+    ElderLocationTracker.liveTimer = setInterval(() => {
+      ElderLocationTracker.pollLiveRequest();
+    }, 15000);
     await ElderLocationTracker.sample();
   }
 
@@ -62,12 +68,47 @@ export class ElderLocationTracker {
       clearInterval(ElderLocationTracker.timer);
       ElderLocationTracker.timer = -1;
     }
+    if (ElderLocationTracker.liveTimer >= 0) {
+      clearInterval(ElderLocationTracker.liveTimer);
+      ElderLocationTracker.liveTimer = -1;
+    }
     if (ElderLocationTracker.running && ElderLocationTracker.ctx !== null) {
       backgroundTaskManager.stopBackgroundRunning(ElderLocationTracker.ctx).catch(() => {
       });
     }
     ElderLocationTracker.running = false;
     ElderLocationTracker.busy = false;
+    ElderLocationTracker.liveBusy = false;
+  }
+
+  private static async pollLiveRequest(): Promise<void> {
+    if (!ElderLocationTracker.running || ElderLocationTracker.liveBusy) return;
+    if (ElderLocationTracker.api === null || ElderLocationTracker.memberId.length === 0) return;
+    ElderLocationTracker.liveBusy = true;
+    try {
+      const items = await ElderLocationTracker.api.pendingLiveRequests();
+      if (items.length === 0) return;
+      const requestId = items[0].request_id ?? '';
+      if (requestId.length === 0) return;
+      const location = await geoLocationManager.getCurrentLocation({
+        priority: geoLocationManager.LocationRequestPriority.ACCURACY,
+        timeoutMs: 15000,
+        maxAccuracy: 100
+      });
+      let address = '';
+      try {
+        address = await ElderLocationTracker.api.reverseLocation(
+          location.latitude, location.longitude);
+      } catch (ignored) {
+      }
+      await ElderLocationTracker.api.postLocationRecord(
+        ElderLocationTracker.memberId, location.latitude, location.longitude,
+        location.accuracy ?? 0, location.speed ?? 0, false, address, requestId);
+    } catch (e) {
+      // 请求过期/网络失败：下一轮继续查，不打断周期采样
+    } finally {
+      ElderLocationTracker.liveBusy = false;
+    }
   }
 
   private static async sample(): Promise<void> {

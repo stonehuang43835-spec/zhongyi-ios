@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">已连接</string>
+    <string name="home_chip_disconnected">未连接</string>
+    <string name="home_chip_unbound">未绑定设备</string>
+    <string name="home_chip_sync">同步 %1$s</string>
+    <string name="home_chip_never">尚未同步</string>
+    <string name="home_chip_optical">光电估算</string>
+    <string name="home_anomaly_line">%1$s %2$s · 待复核</string>
+    <string name="home_anomaly_more">另有 %1$d 项</string>
+    <string name="home_baseline_title">%1$s · 14 天基线</string>
+    <string name="home_baseline_expand">展开</string>
+    <string name="home_baseline_collapse">收起</string>
+    <string name="home_baseline_loading">正在读取趋势…</string>
+    <string name="home_baseline_empty">近 14 天数据不足，画不出基线</string>
+    <string name="home_baseline_stat_baseline">基线 %1$s</string>
+    <string name="home_baseline_stat_latest">最近 %1$s</string>
+    <string name="home_baseline_stat_threshold">预警线 %1$s</string>
+    <string name="home_baseline_caveat">个人趋势参考，不替代临床测量</string>
+    <string name="home_chip_stale">数据过期 %1$s</string>
+    <string name="wearable_low_battery_10">设备电量仅剩 %1$d%%，请尽快充电</string>
+    <string name="wearable_battery_stale">电量数据较旧，可能不是当前值</string>
+    <string name="wearable_stale_never">还没拿到过设备数据，请确认设备已开机并与手机靠近</string>
+    <string name="wearable_stale_minutes">设备数据已 %1$d 分钟没有更新，可能已断开或没电</string>
+    <string name="wearable_stale_hours">设备数据已 %1$d 小时没有更新，请检查是否没电或未佩戴</string>
+    <string name="wearable_stale_action">立即同步</string>
+    <string name="wearable_battery_label">电量</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · 充电中</string>
+    <string name="wearable_battery_aging_suffix"> · 较旧</string>
+    <string name="wearable_battery_stale_fmt">%1$s %2$d%%（%3$s 读到，不是当前值）</string>
+    <string name="wearable_battery_suspect_fmt">%1$s %2$d%% · 读数不可靠</string>
+    <string name="wearable_battery_unknown">电量未知</string>
+    <string name="wearable_battery_verify">请给设备充电后再看电量；一直显示高电量但久不更新，通常是设备已失联或没电</string>
+    <string name="wearable_sync_running">同步中，请稍候…</string>
+    <string name="wearable_device_asleep_body">设备长时间没有响应，通常是休眠了。请把它放上充电器 10–15 秒再取下来，即可恢复同步。</string>
+</resources>

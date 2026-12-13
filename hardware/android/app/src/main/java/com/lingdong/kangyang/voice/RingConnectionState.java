@@ -122,7 +122,7 @@ public final class RingConnectionState {
 
     public static String displayName(Context context) {
         String name = lastName(context);
-        return name == null || name.isEmpty() ? "IZ18" : name;
+        return name == null || name.isEmpty() ? "智能穿戴设备" : name;
     }
 
     private static SharedPreferences prefs(Context context) {

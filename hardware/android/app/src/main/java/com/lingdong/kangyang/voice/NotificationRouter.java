@@ -28,6 +28,10 @@ public final class NotificationRouter {
     public static final String TARGET_FIRST_CHECK = "firstCheck";
     public static final String TARGET_BACKGROUND = "background";
     public static final String TARGET_METRIC_PREFIX = "metric:";
+    /** 设备密码设置（2026-12-11 P0）。 */
+    public static final String TARGET_DEVICE_PWD = "devicePwd";
+    /** 穿戴设备页。 */
+    public static final String TARGET_DEVICE = "device";
 
     private static final String[] METRICS = new String[]{
             "heart_rate", "blood_pressure", "spo2", "hrv", "temperature",
@@ -92,12 +96,26 @@ public final class NotificationRouter {
                 return new Intent(context, FirstCheckActivity.class);
             case TARGET_BACKGROUND:
                 return new Intent(context, BackgroundSettingsActivity.class);
+            case TARGET_DEVICE_PWD:
+                return new Intent(context, DevicePwdSetupActivity.class);
+            case TARGET_DEVICE:
+                return new Intent(context, YuchengRingActivity.class);
             case TARGET_REMINDERS:
+                // 提醒清单落在主界面「我的康养」待办区（无独立列表页）
+                return new Intent(context, MainActivity.class)
+                        .putExtra("tab", 2)
+                        .putExtra(EXTRA_TARGET, TARGET_REMINDERS);
             default:
                 return new Intent(context, MainActivity.class)
                         .putExtra("tab", 2)
                         .putExtra(EXTRA_TARGET, value.isEmpty() ? TARGET_FAMILY_CARE : value);
         }
+    }
+
+
+    /** 便捷：按 target 直接生成 PendingIntent（全局通知直达）。 */
+    public static PendingIntent pendingFor(Context context, String target, int requestCode) {
+        return pending(context, forTarget(context, target), requestCode);
     }
 
     public static PendingIntent pending(Context context, Intent intent, int requestCode) {

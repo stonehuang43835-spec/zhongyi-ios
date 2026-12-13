@@ -17,10 +17,48 @@ public final class BpCalibrationStore {
     private static final String PREF = "bp_calibration";
     private static final String KEY_DATA = "data";
 
+    private final Context context;
     private final SharedPreferences prefs;
 
     public BpCalibrationStore(Context context) {
-        prefs = context.getApplicationContext().getSharedPreferences(PREF, Context.MODE_PRIVATE);
+        this.context = context.getApplicationContext();
+        prefs = this.context.getSharedPreferences(PREF, Context.MODE_PRIVATE);
+    }
+
+    /**
+     * 把本地校准上传到服务端（2026-12-12 用户强制规则，P0）。
+     *
+     * <p>校准原先只存在手机 SharedPreferences：App 内显示是校准值，但 ESP（小智官方
+     * MCP / 语音网关）、Web、综合评估等端口只拿到后端原始穿戴值，于是同一句
+     * “我的血压是多少”在不同端口答案不一致。服务端 `member_bp_calibrations`
+     * 是唯一事实来源，这里在每次保存/清除以及 App 回前台时同步一次。
+     */
+    public void syncToServer() {
+        String memberId = new RingDeviceStore(context).memberId();
+        if (memberId == null || memberId.isEmpty()) {
+            memberId = new SessionStore(context).memberId();
+        }
+        if (memberId == null || memberId.isEmpty()) return;
+        JSONObject payload = new JSONObject();
+        try {
+            payload.put("sys_offset", sysOffset());
+            payload.put("dia_offset", diaOffset());
+            payload.put("samples", sampleCount());
+            JSONObject data = data();
+            if (data != null) {
+                if (data.has("refSys")) payload.put("ref_sys", data.optDouble("refSys"));
+                if (data.has("refDia")) payload.put("ref_dia", data.optDouble("refDia"));
+            }
+        } catch (Exception ignored) {
+            return;
+        }
+        try {
+            new ApiClient(context).put(
+                    "/api/v1/records/members/" + memberId + "/bp-calibration",
+                    payload, null);
+        } catch (Throwable ignored) {
+            // 同步失败不影响本地展示；下次回前台会再试一次。
+        }
     }
 
     public boolean hasCalibration() {
@@ -76,10 +114,14 @@ public final class BpCalibrationStore {
         } catch (Exception ignored) {
         }
         prefs.edit().putString(KEY_DATA, json.toString()).apply();
+        // 校准是全局规则的一部分：保存后立刻同步到服务端，ESP/Web 才会用同一套偏移。
+        syncToServer();
     }
 
     public synchronized void clear() {
         prefs.edit().remove(KEY_DATA).apply();
+        // 清除后同步 0/0，让服务端也不再套用旧偏移。
+        syncToServer();
     }
 
     public int sysOffset() {

@@ -47,6 +47,7 @@ public class VoiceRobotClient {
     private String token = "";
     private String refreshToken = "";
     private String language = "zh-CN";
+    private org.json.JSONObject bpCalibration;
     private TokenRefreshListener tokenRefreshListener;
 
     public void setBaseUrl(String value) {
@@ -162,6 +163,11 @@ public class VoiceRobotClient {
         });
     }
 
+    /** 手机端血压个人校准；问询上下文使用校准后的血压，后端原始 metric 不改。 */
+    public void setBpCalibration(org.json.JSONObject calibration) {
+        this.bpCalibration = calibration;
+    }
+
     /** 文本 -> 逐句文本 SSE，交给本地 TTS 播放。 */
     public void streamTurn(String text, StreamCallback callback) {
         streamTurn(text, "", "", callback);
@@ -191,6 +197,9 @@ public class VoiceRobotClient {
                 }
                 if (memberId != null && !memberId.trim().isEmpty()) {
                     body.put("member_id", memberId.trim());
+                }
+                if (bpCalibration != null) {
+                    body.put("bp_calibration", bpCalibration);
                 }
                 try (OutputStream os = conn.getOutputStream()) {
                     os.write(body.toString().getBytes(StandardCharsets.UTF_8));

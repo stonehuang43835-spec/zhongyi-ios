@@ -133,6 +133,7 @@ public class ProfileFragment extends Fragment {
         regroupVoiceDeviceRows(view);
         regroupSafetyRows(view);
         regroupSettingsRows(view);
+        reorganizeProfileMenu(view);
         installProfileSearch(view);
         loadMembershipUsage(view);
         view.findViewById(R.id.menuAbout).setOnClickListener(v -> new AlertDialog.Builder(requireContext())
@@ -158,6 +159,134 @@ public class ProfileFragment extends Fragment {
             parent.removeViewAt(index + 1);
         }
         parent.removeView(row);
+    }
+
+    /**
+     * 2026-12-10 菜单重排：
+     * 常用工具（长辈模式/外出定位/今日首检）→ 健康档案与计划 → 语音与设备 →
+     * 其他（二级菜单）→ 康养服务 → 关于（语言/关于/退出）。
+     */
+    private void reorganizeProfileMenu(View root) {
+        if (root == null || root.findViewWithTag("common_tools_card") != null) return;
+        View membership = root.findViewById(R.id.menuMembership);
+        if (membership == null || !(membership.getParent() instanceof LinearLayout)) return;
+        LinearLayout menuCard = (LinearLayout) membership.getParent();
+        if (!(menuCard.getParent() instanceof LinearLayout)) return;
+        LinearLayout contentRoot = (LinearLayout) menuCard.getParent();
+
+        View healthCard = root.findViewWithTag("health_group_card");
+        View voiceCard = root.findViewWithTag("voice_device_group_card");
+        View safetyCard = root.findViewWithTag("safety_group_card");
+        View settingsCard = root.findViewWithTag("settings_group_card");
+        View shareRow = root.findViewWithTag("viral_share_row");
+        View oldOtherCard = shareRow != null && shareRow.getParent() instanceof LinearLayout
+                ? (View) shareRow.getParent() : null;
+        // “全部服务”是原有总入口，不能随旧卡片一起消失。
+        View allServices = root.findViewById(R.id.btnAllServices);
+
+        com.google.android.material.card.MaterialCardView commonCard =
+                NativeUi.card(requireContext());
+        commonCard.setTag("common_tools_card");
+        LinearLayout commonBody = NativeUi.column(requireContext());
+        commonBody.setPadding(dp(16), dp(14), dp(16), dp(14));
+        commonBody.addView(NativeUi.sectionTitle(requireContext(), "常用工具"));
+        int commonCount = 0;
+        commonCount = moveRowToGroup(root.findViewWithTag("viral_elder_row"), commonBody, commonCount);
+        commonCount = moveRowToGroup(root.findViewWithTag("elder_location_row"), commonBody, commonCount);
+        commonCount = moveRowToGroup(root.findViewWithTag("first_check_row"), commonBody, commonCount);
+        if (commonCount > 0) commonCard.addView(commonBody);
+
+        com.google.android.material.card.MaterialCardView serviceCard =
+                NativeUi.card(requireContext());
+        serviceCard.setTag("service_group_card");
+        LinearLayout serviceBody = NativeUi.column(requireContext());
+        serviceBody.setPadding(dp(16), dp(14), dp(16), dp(14));
+        serviceBody.addView(NativeUi.sectionTitle(requireContext(), "康养服务"));
+        int serviceCount = 0;
+        serviceCount = moveRowToGroup(membership, serviceBody, serviceCount);
+        serviceCount = moveRowToGroup(root.findViewById(R.id.menuReferral), serviceBody, serviceCount);
+        if (serviceCount > 0) serviceCard.addView(serviceBody);
+
+        com.google.android.material.card.MaterialCardView aboutCard =
+                NativeUi.card(requireContext());
+        aboutCard.setTag("about_group_card");
+        LinearLayout aboutBody = NativeUi.column(requireContext());
+        aboutBody.setPadding(dp(16), dp(14), dp(16), dp(14));
+        aboutBody.addView(NativeUi.sectionTitle(requireContext(), "关于"));
+        int aboutCount = 0;
+        aboutCount = moveRowToGroup(root.findViewById(R.id.menuLanguage), aboutBody, aboutCount);
+        aboutCount = moveRowToGroup(root.findViewById(R.id.menuAbout), aboutBody, aboutCount);
+        aboutCount = moveRowToGroup(root.findViewById(R.id.menuLogout), aboutBody, aboutCount);
+        if (aboutCount > 0) aboutCard.addView(aboutBody);
+
+        LinearLayout otherRow = menuRow(R.drawable.ic_sparkle, R.color.care_purple,
+                "其他", "照护 / 隐私 / 本周小结 / 语音与方言 / 儿童模式",
+                v -> startActivity(new Intent(requireContext(), OtherServicesActivity.class)));
+        otherRow.setTag("other_services_row");
+        com.google.android.material.card.MaterialCardView otherCard = NativeUi.card(requireContext());
+        otherCard.setTag("other_services_card");
+        otherCard.addView(otherRow);
+
+        // 旧分组卡和旧标题整体移除，避免重复入口。
+        removeFromParent(healthCard);
+        removeFromParent(voiceCard);
+        removeFromParent(safetyCard);
+        removeFromParent(settingsCard);
+        removeFromParent(oldOtherCard);
+        if (allServices != null) removeFromParent(allServices);
+        removeFromParent(menuCard);
+        for (int i = contentRoot.getChildCount() - 1; i >= 0; i--) {
+            android.view.View child = contentRoot.getChildAt(i);
+            if (child instanceof TextView) {
+                String value = ((TextView) child).getText().toString();
+                if ("康养服务".equals(value) || "其他".equals(value)) {
+                    contentRoot.removeViewAt(i);
+                }
+            }
+        }
+
+        int insertAt = contentRoot.getChildCount();
+        android.view.View last = contentRoot.getChildAt(insertAt - 1);
+        if (last instanceof TextView && last != healthCard && last != voiceCard) {
+            insertAt--;
+        }
+        addMenuHeading(contentRoot, "常用工具", insertAt++);
+        contentRoot.addView(commonCard, insertAt++, groupLp());
+        if (healthCard != null) contentRoot.addView(healthCard, insertAt++, groupLp());
+        if (voiceCard != null) contentRoot.addView(voiceCard, insertAt++, groupLp());
+        addMenuHeading(contentRoot, "其他", insertAt++);
+        contentRoot.addView(otherCard, insertAt++, groupLp());
+        if (allServices != null) {
+            // 保持原布局：52dp 高、淡紫底、左右 16dp，不要套用分组卡的 wrap_content。
+            LinearLayout.LayoutParams allLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
+            allLp.topMargin = dp(10);
+            contentRoot.addView(allServices, insertAt++, allLp);
+        }
+        addMenuHeading(contentRoot, "康养服务", insertAt++);
+        contentRoot.addView(serviceCard, insertAt++, groupLp());
+        addMenuHeading(contentRoot, "关于", insertAt++);
+        contentRoot.addView(aboutCard, insertAt, groupLp());
+    }
+
+    private LinearLayout.LayoutParams groupLp() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(12);
+        return lp;
+    }
+
+    private void addMenuHeading(LinearLayout content, String text, int index) {
+        TextView label = NativeUi.text(requireContext(), text, 11,
+                NativeUi.color(requireContext(), R.color.care_muted), true);
+        label.setLetterSpacing(0.12f);
+        label.setPadding(0, dp(18), 0, dp(8));
+        content.addView(label, index);
+    }
+
+    private void removeFromParent(View view) {
+        if (view == null || !(view.getParent() instanceof ViewGroup)) return;
+        ((ViewGroup) view.getParent()).removeView(view);
     }
 
     /** 健康档案/计划收成独立卡，排在“康养服务”之后。 */
@@ -858,15 +987,25 @@ public class ProfileFragment extends Fragment {
                 + " name=" + deviceStore.displayName() + " battery=" + deviceStore.battery());
         String deviceName = deviceStore.displayName();
         if (deviceName.isEmpty()) deviceName = getString(R.string.wearable_connected_generic);
-        int battery = deviceStore.battery();
+        // 2026-12-12（WEAR-006 补漏）：原来直接 deviceStore.battery() 判低电/显示，
+        // 绕过可信度判定——档位误读（3 格→3%）会被当成"电量低"误报，
+        // 一周前的旧高值会被当成"当前电量"。
+        WearableBattery.Verdict batteryVerdict = WearableBattery.evaluate(requireContext());
+        int battery = batteryVerdict.percent;
         boolean bound = deviceStore.isBound();
         if (RingConnectionState.isConnected()) {
-            if (battery > 0 && battery <= 20) {
+            if (WearableBattery.shouldWarnLow(batteryVerdict)) {
                 tv.setText(getString(R.string.wearable_low_battery, deviceName, battery));
                 tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.care_hermes_orange));
-            } else if (battery > 0) {
+            } else if (batteryVerdict.level == WearableBattery.Level.FRESH
+                    || batteryVerdict.level == WearableBattery.Level.AGING) {
                 tv.setText(getString(R.string.wearable_connected_battery, deviceName, battery));
                 tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.care_green));
+            } else if (batteryVerdict.level == WearableBattery.Level.SUSPECT
+                    || batteryVerdict.level == WearableBattery.Level.STALE) {
+                // 不可信/旧值：如实展示判定文案，不得再当成"当前电量"。
+                tv.setText(WearableBattery.describe(requireContext(), batteryVerdict, null));
+                tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.care_hermes_orange));
             } else {
                 tv.setText(getString(R.string.wearable_connected_battery_unknown, deviceName));
                 tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.care_green));

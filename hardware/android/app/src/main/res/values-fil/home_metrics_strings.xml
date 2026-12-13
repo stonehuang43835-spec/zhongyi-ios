@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">Nakakonekta</string>
+    <string name="home_chip_disconnected">Hindi nakakonekta</string>
+    <string name="home_chip_unbound">Wala pang device</string>
+    <string name="home_chip_sync">Naka-sync %1$s</string>
+    <string name="home_chip_never">Wala pang sync</string>
+    <string name="home_chip_optical">Optical estimate</string>
+    <string name="home_anomaly_line">%1$s %2$s · kailangang suriin</string>
+    <string name="home_anomaly_more">%1$d pa</string>
+    <string name="home_baseline_title">%1$s · 14-araw na baseline</string>
+    <string name="home_baseline_expand">Ipakita</string>
+    <string name="home_baseline_collapse">Itago</string>
+    <string name="home_baseline_loading">Nilo-load ang trend…</string>
+    <string name="home_baseline_empty">Kulang ang data sa 14 na araw</string>
+    <string name="home_baseline_stat_baseline">Baseline %1$s</string>
+    <string name="home_baseline_stat_latest">Pinakabago %1$s</string>
+    <string name="home_baseline_stat_threshold">Alertong linya %1$s</string>
+    <string name="home_baseline_caveat">Personal na trend lamang, hindi klinikal na pagsukat</string>
+    <string name="home_chip_stale">Luma na %1$s</string>
+    <string name="wearable_low_battery_10">Baterya %1$d%% na lang, pakikarga na</string>
+    <string name="wearable_battery_stale">Luma na ang data ng baterya, maaaring hindi kasalukuyan</string>
+    <string name="wearable_stale_never">Wala pang data ng device. Siguraduhing bukas at malapit sa telepon</string>
+    <string name="wearable_stale_minutes">Walang bagong data %1$d min, baka nadiskonekta o naubos ang baterya</string>
+    <string name="wearable_stale_hours">Walang bagong data %1$d oras, tingnan ang baterya o pagsusuot</string>
+    <string name="wearable_stale_action">I-sync ngayon</string>
+    <string name="wearable_battery_label">Baterya</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · Nagcha-charge</string>
+    <string name="wearable_battery_aging_suffix"> · Mas lumang reading</string>
+    <string name="wearable_battery_stale_fmt">Baterya %2$d%% (binasa noong %3$s, hindi kasalukuyan)</string>
+    <string name="wearable_battery_suspect_fmt">Baterya %2$d%% · hindi mapagkakatiwalaan</string>
+    <string name="wearable_battery_unknown">Hindi alam ang baterya</string>
+    <string name="wearable_battery_verify">Kargahin ang device at tingnan muli. Ang mataas na baterya na hindi nagbabago ay karaniwang ibig sabihin ay nadiskonekta o naubos ang device.</string>
+    <string name="wearable_sync_running">Nag-sync, maghintay…</string>
+    <string name="wearable_device_asleep_body">Matagal nang hindi tumutugon ang device, karaniwang naka-sleep ito. Ilagay sa charger nang 10–15 segundo, pagkatapos alisin, para bumalik ang pag-sync.</string>
+</resources>

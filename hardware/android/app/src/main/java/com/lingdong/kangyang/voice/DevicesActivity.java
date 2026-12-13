@@ -193,6 +193,9 @@ public class DevicesActivity extends BaseActivity {
         final int[] pending = {2};
         final String[] deviceError = {""};
 
+        // 2026-12-12（REC-014）：不带 status，由服务端返回「已绑定 + 待配对」。
+        // 服务端已改为 status 缺省时**排除 revoked**，所以解绑后设备会立即从「我的设备」消失。
+        // （注意：不能在这里写死 status=active，否则「待配对」设备会看不到、配对码卡片失效。）
         api.get("/api/v1/devices", new ApiClient.JsonCallback() {
             @Override
             public void onSuccess(JSONObject data) {
@@ -614,6 +617,21 @@ public class DevicesActivity extends BaseActivity {
             unbind.setEnabled(!revoking);
             unbind.setOnClickListener(v -> confirmUnbind(deviceId, name));
             actions.addView(unbind);
+
+            // 2026-12-12 新功能 2：解绑并清除设备端数据（恢复出厂，不是 APP 记录）
+            MaterialButton clear = NativeUi.ghostButton(this, "解绑并清除历史数据");
+            clear.setTextSize(10);
+            clear.setCornerRadius(dp(18));
+            clear.setPadding(dp(14), 0, dp(14), 0);
+            LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp2.topMargin = dp(8);
+            lp2.leftMargin = dp(8);
+            clear.setLayoutParams(lp2);
+            clear.setEnabled(!revoking);
+            clear.setOnClickListener(v -> confirmUnbindAndClear(deviceId, name));
+            actions.addView(clear);
+
             box.addView(actions);
         }
         return box;
@@ -788,23 +806,128 @@ public class DevicesActivity extends BaseActivity {
     private void confirmUnbind(String deviceId, String deviceName) {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.ujx_921226d71f62)
-                .setMessage(R.string.ujx_a0e132f35797 + (memberName.isEmpty() ? "该成员" : memberName)
-                        + "同步数据，可稍后重新配对。")
+                .setMessage("解绑后这台设备将不再向「" + (memberName.isEmpty() ? "该成员" : memberName)
+                        + "」同步数据，App 里的历史记录会保留；可稍后重新配对。")
                 .setNegativeButton(R.string.ujx_4d0b4688c787, null)
                 .setPositiveButton(R.string.ujx_80d59b5959b1, (dialog, which) -> revoke(deviceId))
                 .show();
     }
 
+    /**
+     * 2026-12-12 新功能 2：解绑并清除设备端历史数据（恢复出厂）。
+     *
+     * 语义（必须与后端一致）：清的是**设备里的数据**，不是 App 记录；设备随后会自动关机/断连。
+     * 这是不可恢复操作，所以二次确认里把“会关机、无法撤销”写清楚。
+     */
+    private void confirmUnbindAndClear(final String deviceId, final String deviceName) {
+        new AlertDialog.Builder(this)
+                .setTitle("解绑并清除设备数据？")
+                .setMessage("将清空「" + (deviceName.isEmpty() ? "这台设备" : deviceName) + "」里保存的健康历史（恢复出厂），"
+                        + "设备会自动关机并断开，属正常现象。\n\n"
+                        + "注意：清除的是设备里的数据，不是 App 记录；此操作不可撤销。")
+                .setNegativeButton(R.string.ujx_4d0b4688c787, null)
+                .setPositiveButton("确认清除", (dialog, which) -> startUnbind(deviceId, true))
+                .show();
+    }
+
+    /** 解绑（第 1 步）：向服务端申请，拿到 clear_token（要求清除时）与能力判定。 */
     private void revoke(final String deviceId) {
+        startUnbind(deviceId, false);
+    }
+
+    private void startUnbind(final String deviceId, final boolean clearDeviceData) {
         if (revoking) return;
         revoking = true;
         JSONObject body = new JSONObject();
-        put(body, "status", "revoked");
-        api.patch("/api/v1/devices/" + deviceId, body, new ApiClient.JsonCallback() {
+        put(body, "device_id", deviceId);
+        put(body, "clear_device_data", clearDeviceData);
+        put(body, "ios", false);
+        api.post("/api/v1/devices/unbind/prepare", body, new ApiClient.JsonCallback() {
+            @Override
+            public void onSuccess(JSONObject data) {
+                if (!data.optBoolean("ok", false)) {
+                    revoking = false;
+                    NativeUi.toast(DevicesActivity.this,
+                            data.optString("message", "解绑失败，请稍后再试"));
+                    return;
+                }
+                if (!clearDeviceData) {
+                    finishUnbind(deviceId, "", "not_attempted", "用户只解绑");
+                    return;
+                }
+                boolean supported = data.optBoolean("clear_supported", false);
+                String token = data.optString("clear_token", "");
+                JSONObject device = data.optJSONObject("device");
+                String platform = device == null ? "unknown" : device.optString("platform", "unknown");
+                if (!supported || token.isEmpty()) {
+                    // 该型号/该端不支持从 App 清除：只解绑，并如实告知原因
+                    finishUnbind(deviceId, "", "unsupported",
+                            data.optString("message", "该型号不支持从 App 清除"));
+                    NativeUi.toast(DevicesActivity.this,
+                            "这个型号无法从 App 清除设备数据，已为你解绑；可在设备菜单里恢复出厂");
+                    return;
+                }
+                // 真正下发“清设备数据”指令，用 SDK 回执决定 clear_result
+                RingFactoryReset.run(DevicesActivity.this, platform, new RingFactoryReset.Callback() {
+                    @Override
+                    public void onResult(String result, String detail) {
+                        finishUnbind(deviceId, token, result, detail);
+                    }
+                });
+            }
+
+            @Override
+            public void onError(String message) {
+                revoking = false;
+                NativeUi.toast(DevicesActivity.this, NativeUi.prettyError(message));
+            }
+        });
+    }
+
+    /** 解绑（第 2 步）：落审计并置设备为已解绑；成功后清本地绑定。 */
+    private void finishUnbind(final String deviceId, final String token,
+                              final String clearResult, final String detail) {
+        JSONObject body = new JSONObject();
+        put(body, "device_id", deviceId);
+        put(body, "clear_token", token);
+        put(body, "clear_result", clearResult);
+        put(body, "clear_detail", detail == null ? "" : detail);
+        api.post("/api/v1/devices/unbind/confirm", body, new ApiClient.JsonCallback() {
             @Override
             public void onSuccess(JSONObject data) {
                 revoking = false;
-                NativeUi.toast(DevicesActivity.this, "设备已解绑");
+                try {
+                    new RingDeviceStore(DevicesActivity.this).clearBinding();
+                } catch (Exception ignored) {
+                    // 本地缓存清理失败不影响服务端解绑结果
+                }
+                // 2026-12-13（REC-014）：同时把这台设备从本地设备列表移除。
+                // clear() 会连其他已绑定设备一起清掉（过度删除），改为按 MAC 精确移除。
+                try {
+                    String boundMac = "";
+                    JSONObject removed = null;
+                    for (int i = 0; i < devices.length(); i++) {
+                        JSONObject d = devices.optJSONObject(i);
+                        if (d != null && deviceId.equals(d.optString("id", ""))) {
+                            removed = d;
+                            break;
+                        }
+                    }
+                    if (removed != null) boundMac = removed.optString("external_id", "");
+                    if (!boundMac.isEmpty()) {
+                        WearableDeviceList.remove(DevicesActivity.this, boundMac);
+                    }
+                } catch (Throwable ignored) {
+                }
+                try {
+                    RingConnectionState.clear(DevicesActivity.this);
+                } catch (Throwable ignored) {
+                }
+                String msg = "cleared".equals(clearResult) ? "已解绑，设备数据已清除并关机"
+                        : "no_response".equals(clearResult) ? "已解绑；设备数据清除指令已下发（系统无法确认结果）"
+                        : "write_failed".equals(clearResult) ? "已解绑；设备数据未能清除，请重试或在设备菜单恢复出厂"
+                        : "已解绑";
+                NativeUi.toast(DevicesActivity.this, msg);
                 loadData();
             }
 

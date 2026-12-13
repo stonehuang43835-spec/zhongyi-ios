@@ -258,7 +258,7 @@ public class FirstCheckActivity extends BaseActivity implements SurfaceHolder.Ca
         if (FirstCheckAnalysisService.isRunning()) {
             busy = true;
             status.setText(UiTranslator.tr(FirstCheckActivity.this,
-                    "首检正在后台分析，可以离开此页面，完成后会通知您。"));
+                    "首检正在后台分析，可以离开此页面，回来即可查看结果。"));
             startProgress("正在后台分析", 20);
         }
     }
@@ -624,8 +624,8 @@ public class FirstCheckActivity extends BaseActivity implements SurfaceHolder.Ca
     private void submitNow() {
         releaseCamera();
         previewBox.setVisibility(View.GONE);
-        status.setText(UiTranslator.tr(FirstCheckActivity.this, "首检分析已开始，可以离开此页面，完成后会通知您。"));
-        speak("首检分析已开始。您可以离开这个页面，分析完成后我会通知您。");
+        status.setText(UiTranslator.tr(FirstCheckActivity.this, "首检分析已开始，可以离开此页面，回来即可查看结果。"));
+        speak("首检分析已开始。您可以离开这个页面，回来就能看到结果。");
         busy = true;
         startProgress("正在上传照片", 8);
         String face = writeTemp(faceBytes, "first_check_face.jpg");
@@ -723,11 +723,11 @@ public class FirstCheckActivity extends BaseActivity implements SurfaceHolder.Ca
             }
         };
         IntentFilter filter = new IntentFilter(FirstCheckAnalysisService.ACTION_RESULT);
-        if (Build.VERSION.SDK_INT >= 33) {
-            registerReceiver(bgReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
-        } else {
-            registerReceiver(bgReceiver, filter);
-        }
+        // 2026-12-11：统一走 ContextCompat，避免低版本分支缺少
+        // RECEIVER_NOT_EXPORTED 导致 Android 14+ 抛 SecurityException。
+        androidx.core.content.ContextCompat.registerReceiver(
+                this, bgReceiver, filter,
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     private void analyze() {

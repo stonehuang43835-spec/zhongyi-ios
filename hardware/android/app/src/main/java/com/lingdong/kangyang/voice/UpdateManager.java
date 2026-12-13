@@ -31,7 +31,14 @@ import java.security.NoSuchAlgorithmException;
 public final class UpdateManager {
     private static final String META_PATH = "/downloads/app-version.json";
     private static final String SKIP_KEY = "skipped_update_version";
+    /** 更新提示正在显示 / 正在检查。其它启动期强提示（如设备密码补设）必须让路。 */
+    private static volatile boolean promptActive;
     private UpdateManager() {}
+
+    /** 更新提示是否正占用前台（给 DevicePwdGuard 之类让路用）。 */
+    public static boolean isPromptActive() {
+        return promptActive;
+    }
 
     public static void check(Activity activity, boolean manual) {
         new Thread(() -> {
@@ -76,13 +83,19 @@ public final class UpdateManager {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity)
                 .setTitle(activity.getString(R.string.ujx_6b8f7d6d752f) + version)
                 .setMessage(changelog)
-                .setPositiveButton(R.string.ujx_c0417a25dd23, (d, w) -> download(activity, apkUrl, sha256, version))
+                .setPositiveButton(R.string.ujx_c0417a25dd23, (d, w) -> {
+                    promptActive = false;
+                    download(activity, apkUrl, sha256, version);
+                })
                 .setCancelable(!force);
         if (!force) {
             builder.setNegativeButton(R.string.ujx_479fcc1cc066, (d, w) -> {
+                promptActive = false;
                 new SessionStore(activity).prefs().edit().putInt(SKIP_KEY, versionCode).apply();
             });
         }
+        builder.setOnDismissListener(d -> promptActive = false);
+        promptActive = true;
         builder.show();
     }
 

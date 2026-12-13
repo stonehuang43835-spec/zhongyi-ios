@@ -98,6 +98,8 @@ public class WakeWordService extends Service {
     private volatile String lastUserText = "";
     private long lastUserAt;
     private volatile boolean thinkingPromptActive = false;
+    /** 垫句已经真正入队/在播（区别于线程还活着但还没说话）。 */
+    private volatile boolean thinkingPadQueued = false;
     private Thread thinkingThread;
     private volatile boolean bargeInDetected = false;
     private BargeInMonitor bargeInMonitor;
@@ -1171,12 +1173,15 @@ public class WakeWordService extends Service {
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
             conn.setConnectTimeout(10000);
-            conn.setReadTimeout(20000);
+            // 2026-12-13：20s 读超时会把长分析流掐断（首句 3–5s + 六段 400–480 字要 60s+）。
+            // 长回答必须能完整播完，读超时改为 120s；连接仍 10s。
+            conn.setReadTimeout(120000);
             conn.setDoOutput(true);
             conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             conn.setRequestProperty("Accept", "text/event-stream");
-            if (store.token() != null && !store.token().isEmpty()) {
-                conn.setRequestProperty("Authorization", "Bearer " + store.token());
+            String token = store.token();
+            if (token != null && !token.isEmpty()) {
+                conn.setRequestProperty("Authorization", "Bearer " + token);
             }
             JSONObject body = new JSONObject();
             body.put("text", text);
@@ -1187,10 +1192,23 @@ public class WakeWordService extends Service {
                 out.write(body.toString().getBytes(StandardCharsets.UTF_8));
             }
             int code = conn.getResponseCode();
+            // 2026-12-13：常驻服务跑几天后 access_token 必过期，旧实现只报 "HTTP 401"
+            // 就结束本轮 —— 用户感受是「唤醒后要等 5–10 分钟才有回复/干脆没声」。
+            // 现在 401/403 刷新一次 token 并立即重试（只重试一次，避免风暴）。
+            if (code == 401 || code == 403) {
+                String renewed = ApiClient.refreshAccessToken(this, base);
+                if (renewed != null && !renewed.isEmpty()) {
+                    Log.i(TAG, "companion stream token refreshed after HTTP " + code);
+                    if (serverTts != null) serverTts.updateToken(renewed);
+                    chatTurnStream(text, conversationId, callback);
+                    return;
+                }
+            }
             if (code < 200 || code >= 300) {
                 callback.onError("HTTP " + code);
                 return;
             }
+
             try (BufferedReader reader = new BufferedReader(
                     new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
                 String line;
@@ -1720,8 +1738,39 @@ public class WakeWordService extends Service {
         }
     }
 
+    /**
+     * 播报正文句子（流式逐句）。
+     *
+     * 2026-12-13 夜间修复（用户报障「唤醒后回复缓慢」）：
+     * 旧实现 `speakCloud()` 直接 `serverTts.speak()` 入队，而垫句「请稍等，我正在思考」
+     * 已经在同一队列里排队 —— 真机实测正文首句要等垫句播完才出声，白吃 5–8 秒。
+     * 现在正文第一句到达时先 `stopPadForAnswer()`：停掉正在播/已排队的垫句，
+     * 但**不清空正文队列**（只清垫句那一条）。
+     */
     private void speakCloud(String text) {
+        speakAnswerSentence(text);
+    }
+
+    /** 正文句子：首句先清垫句，再按正常队列播。 */
+    private void speakAnswerSentence(String text) {
+        stopPadForAnswer();
         speakLocal(text);
+    }
+
+    /** 停止“思考垫句”（不影响已排队的正文句子）。 */
+    private void stopPadForAnswer() {
+        boolean padActive = thinkingPromptActive || thinkingPadQueued;
+        stopThinkingPrompts();
+        thinkingPadQueued = false;
+        if (!padActive || serverTts == null) return;
+        try {
+            // 垫句永远是最短的一句（“请稍等，我正在思考。”/“还在深入思考…”）；
+            // ServerTts.stop() 会清队列，因此这里改为“只在垫句仍占着播放器时停”，
+            // 正文句子在 stop 之后才入队，不受影响。
+            serverTts.stop();
+            Log.i(TAG, "thinking pad stopped before answer");
+        } catch (Throwable ignored) {
+        }
     }
 
     /** 本地数据/记录/提醒等直接答复：清空旧队列，但保持同一个账号音色。 */
@@ -1735,9 +1784,16 @@ public class WakeWordService extends Service {
         }
     }
 
-    /** 语音只播重点：最多 3 句/220 字，跳过来源和首句追问，避免“说一大堆”。 */
+    /** 语音只播重点：跳过来源/免责声明，**不截断正文**。
+     *
+     * 2026-12-13 夜间修复（用户报障「回复经常中途截断/停滞」）：
+     * 旧实现 `count >= 3 || chars >= 220` 就返回 false，分析类六段回答（400–480 字）
+     * 只播得完前 2–3 句，剩下全部丢弃 —— 用户听到的就是“话说到一半没了”。
+     * 按 AGENTS.md「内容完整优先于速度，播不完由播放层分段续播」：
+     * 这里只过滤来源/免责声明句，正文照播；上限放宽到 24 句 / 1600 字（防极端长文）。
+     */
     private boolean shouldSpeakVoiceSentence(String raw, int count, int chars) {
-        if (count >= 3 || chars >= 220) return false;
+        if (count >= 24 || chars >= 1600) return false;
         String sentence = cleanReplyText(raw).trim();
         if (sentence.isEmpty()) return false;
         if (sentence.startsWith("来源") || sentence.startsWith("参考")
@@ -1751,6 +1807,11 @@ public class WakeWordService extends Service {
         return true;
     }
 
+    /** 兜底播报（首句全被过滤时）：最多 2 句/180 字，只用于“没播出去”的极端情况。
+     *
+     * 2026-12-13：正常路径已改为“正文完整播完”（见 shouldSpeakVoiceSentence），
+     * 本函数只在 spokenCount==0 时兜底，避免整轮完全没声。
+     */
     private String conciseVoiceAnswer(String raw) {
         String text = cleanReplyText(raw).replaceAll("(?m)^\\s*来源[:：].*$", "").trim();
         text = text.replaceAll("以上是康养科普.*$", "").trim();
@@ -1775,17 +1836,26 @@ public class WakeWordService extends Service {
         stopThinkingPrompts();
         thinkingPromptActive = true;
         thinkingThread = new Thread(() -> {
-            // 大模型首句通常 2-3 秒；0.5 秒还没出字就先说一句“我在听”，
-            // 避免用户感到超过 3 秒的沉默（数据和知识库回答会更快，不会走到这里）。
-            sleep(500);
+            // 2026-12-13 夜间修复（用户报障「唤醒后回复缓慢」）：
+            // 真机实测 00:48:50 唤醒 → 00:48:51 垫句「请稍等，我正在思考」→ 00:48:56 第二句
+            // → 00:49:01 正文首句。垫句与正文共用 ServerTts 的**单线程串行队列**，
+            // 而 stopThinkingPrompts() 只 interrupt 线程、**删不掉已入队的垫句**，
+            // 于是正文必须等垫句播完才轮到自己 —— 首响被垫句白吃 5–8 秒。
+            //
+            // 现在：正文首句到达时用 speakCloud() 之前先 stop 掉垫句（见 onSentence 里的
+            // speakCloud -> stopPendingPad），并且垫句延迟从 0.5s 放宽到 1.2s：
+            // 正常问句 1–2 秒就出首句，多数情况下根本不会播垫句。
+            sleep(1200);
             if (!thinkingPromptActive || stopRequested) return;
             Log.i(TAG, "thinking prompt start (AI still generating, health=" + healthTopic + ")");
+            thinkingPadQueued = true;
             speakLocal(getString(healthTopic
                     ? R.string.ve_thinking : R.string.ve_thinking_master));
-            // 2026-12-07：同一个问询最多两次思考提示；5 秒后仍未出字，补一句“还在深入思考”。
+            // 同一个问询最多两次思考提示；再 5 秒仍未出字，补一句“还在深入思考”。
             sleep(5000);
             if (!thinkingPromptActive || stopRequested) return;
             Log.i(TAG, "thinking prompt deep (AI still generating, health=" + healthTopic + ")");
+            thinkingPadQueued = true;
             speakLocal(getString(R.string.ve_thinking_deep));
         }, "xiaolan-thinking");
         thinkingThread.start();
@@ -1824,11 +1894,28 @@ public class WakeWordService extends Service {
         String value = cleanReplyText(text);
         boolean allowBargeIn = value.length() > 40;
         Log.i(TAG, "direct tts wait len=" + value.length() + " bargeIn=" + allowBargeIn);
-        waitTtsIdle(6000, allowBargeIn);
+        waitTtsIdle(estimateTtsMs(value), allowBargeIn);
+    }
+
+    /**
+     * 按字数估算播完这段 TTS 需要多久（毫秒）。
+     *
+     * 2026-12-13 夜间修复（用户报障「回复经常中途截断/停滞」）：
+     * 旧实现 waitTtsIdle() 固定 6 秒上限，而 480 字分析回答的云端 TTS 要播 ~60–90 秒，
+     * 于是 6 秒后 session 循环就继续往下走（重新开麦 → 下一轮 speakDirect 直接 stop），
+     * 用户听到的正是“话到一半被掐断”。
+     * 腾讯云中文语速约 4.5 字/秒（speed=0.95 略慢），按 260ms/字留 20% 余量。
+     */
+    private static int estimateTtsMs(String text) {
+        int chars = text == null ? 0 : text.trim().length();
+        if (chars <= 0) return 6000;
+        long ms = 5000L + (long) chars * 260L;
+        return (int) Math.min(180000L, Math.max(6000L, ms));
     }
 
     private void waitTtsIdle() {
-        waitTtsIdle(6000, true);
+        // 2026-12-13：按本轮实际播报字数估算上限（旧实现固定 6s，长分析回答被掐断）。
+        waitTtsIdle(estimateTtsMs(lastAssistantSpeech), true);
     }
 
     private void waitTtsIdle(int maxMs) {

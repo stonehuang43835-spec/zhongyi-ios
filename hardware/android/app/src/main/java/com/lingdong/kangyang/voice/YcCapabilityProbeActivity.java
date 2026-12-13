@@ -37,7 +37,7 @@ public class YcCapabilityProbeActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         NativeUi.statusBar(this, true);
-        RingAutoSync.setRingPageVisible(true);
+        RingAutoSync.setBleExclusive(true);
 
         LinearLayout page = NativeUi.column(this);
         page.setBackgroundColor(NativeUi.color(this, R.color.care_bg));
@@ -196,7 +196,7 @@ public class YcCapabilityProbeActivity extends BaseActivity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
-        RingAutoSync.setRingPageVisible(false);
+        RingAutoSync.setBleExclusive(false);
         if (connected) {
             try {
                 YCBTClient.disconnectBle();

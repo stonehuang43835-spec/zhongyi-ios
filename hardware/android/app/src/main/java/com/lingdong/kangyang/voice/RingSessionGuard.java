@@ -39,9 +39,13 @@ public final class RingSessionGuard {
     /**
      * 登录/回到前台时校验：本地绑定成员与当前账号不一致 → 立即清除；
      * 一致 → 调 binding-status 复核设备归属（bound_to_other 则清除并断开）。
+     *
+     * <p>P0（2026-12-11）：即使本地没有 deviceId 绑定，只要多设备列表/连接状态里
+     * 还残留上一账号的设备，也必须按当前成员裁剪，否则别人的 IZ18 会显示成"当前设备"。</p>
      */
     public static void onLogin(Context context) {
         if (context == null) return;
+        WearableDeviceList.pruneByMember(context);
         RingDeviceStore store = new RingDeviceStore(context);
         if (!store.isBound()) return;
         String memberId = new SessionStore(context).memberId();
@@ -66,6 +70,11 @@ public final class RingSessionGuard {
             @Override public void onBlocked(String message) {
                 Log.w(TAG, "ownership blocked mac=" + mac + " reason=" + message);
                 onLogout(context);
+            }
+
+            @Override public void onUnavailable(String message) {
+                // 网络失败不清绑定：下一轮自然重试。
+                Log.w(TAG, "ownership check unavailable mac=" + mac + " reason=" + message);
             }
         });
     }

@@ -1,4 +1,5 @@
 import { common, bundleManager, Want } from '@kit.AbilityKit';
+import { notificationManager } from '@kit.NotificationKit';
 import { i18n } from '@kit.LocalizationKit';
 import { promptAction, componentSnapshot } from '@kit.ArkUI';
 import { picker, fileIo } from '@kit.CoreFileKit';
@@ -12,7 +13,7 @@ import { pasteboard } from '@kit.BasicServicesKit';
 import { SpeechInput } from '../services/Speech';
 import { BackBridge } from '../services/BackBridge';
 import { localizeError } from '../services/L10nErrors';
-import { RingSdk, RingFreeMetrics, RingSyncSnapshot } from '../services/RingSdk';
+import { RingSdk, RingFreeMetrics, RingSyncSnapshot, RingBattery } from '../services/RingSdk';
 import { RingSync, RingSyncResult } from '../services/RingSync';
 import { Tts } from '../services/Tts';
 import { CloudVoice } from '../services/CloudVoice';
@@ -98,6 +99,7 @@ import {
   WearableMetricItem,
   DeviceInterpretInput,
   DeviceInterpretResult,
+  LocationLiveRecord,
   HealthEventInput,
   RingIngestMetric,
   CoachConsultation,
@@ -151,6 +153,9 @@ import {
   OnboardingData,
   OnboardingPersonal,
   OnboardingHistoryItem,
+  OnboardingCaseItem,
+  OnboardingCheckupItem,
+  OnboardingSubmitOptions,
   VoiceUtteranceItem,
   SessionStore,
   getBaseUrl,
@@ -167,6 +172,7 @@ import { TokenApi, TokenProduct, TokenStatus, TokenOrder, TokenLedgerItem,
 import { membershipValidityText, membershipQuotaRows, membershipSeatsText, membershipNoQuotaHint, QuotaRow } from '../services/MembershipUi';
 import { ProfessionalApi, ProfessionalProfile, ProfessionalConsultation, ProfessionalMessage, ProfessionalConsultationDetail, EscalationStats, EscalationDetail, EscalationNote } from '../services/ProfessionalApi';
 import { RealtimeVoice, RealtimeEvent } from '../services/RealtimeVoice';
+import { QwenVoice, QwenEvent } from '../services/QwenVoice';
 import { WakeWordService } from '../services/WakeWordService';
 
 // ===== 1.2.18：全局主题 token 对齐 Android res/values/colors.xml（care_*）=====
@@ -692,10 +698,53 @@ struct HealthRadarView {
   }
 }
 
+/**
+ * 建档四步的行模型（2026-12-12 三端统一，见 docs/onboarding-parity-spec-2026-12-12.md）。
+ * 与 Android `OnboardingActivity` 的 HealthRow / CaseRow / CheckupRow 一一对应。
+ */
+interface OnboardingConditionRow {
+  condition: string;
+  year: string;
+  status: string;
+  notes: string;
+}
+
+interface OnboardingCaseRow {
+  date: string;
+  title: string;
+  description: string;
+  outcome: string;
+}
+
+interface OnboardingCheckupRow {
+  date: string;
+  institution: string;
+  summary: string;
+  abnormal: string;
+}
+
 @Entry
 @Component
 struct Index {
   @State page: string = 'home';
+  @State permMic: boolean = false;
+  @State permCamera: boolean = false;
+  @State permLocation: boolean = false;
+  @State permNotify: boolean = false;
+  @State permBluetooth: boolean = false;
+
+  @State devicePwdInput: string = '';
+  @State devicePwdConfirm: string = '';
+  @State devicePwdStatus: string = '';
+  /** 2026-12-13（REC-018）：true = 当前在「输入设备绑定密码」模式（密码校验失败时进入）。 */
+  @State bindingPwdMode: boolean = false;
+  @State devicePwdBusy: boolean = false;
+  @State devicePwdMc: string = '';
+  @State devicePwdDeviceId: string = '';
+  @State devicePwdDeviceName: string = '';
+  @State devicePwdPrompted: boolean = false;
+  @State devicePwdConfiguredNow: boolean = false;
+
   @State appVersionName: string = '1.0.0';
   @State appVersionCode: number = 0;
   // 1.2.16 版本更新 / 安装帮助
@@ -709,6 +758,8 @@ struct Index {
   @State ringStatus: string = '';
   @State ringManualMac: string = '';
   @State ringBattery: number = -1;
+  /** 电量结构化读数：区分百分比与 0–4 档位（WEAR-006，禁止把档位当百分比）。 */
+  @State ringBatteryInfo: RingBattery = { percent: -1, percentMode: false, level: -1, charging: false, at: 0 };
   @State ringMetrics: RingFreeMetrics | null = null;
   private languageCodes: string[] = ['zh-CN', 'en', 'th-TH', 'vi-VN', 'id-ID', 'ms-MY', 'fil-PH', 'km-KH', 'lo-LA', 'my-MM'];
   private languageLabels: string[] = ['简体中文', 'English', 'ภาษาไทย', 'Tiếng Việt', 'Bahasa Indonesia', 'Bahasa Melayu', 'Filipino', 'ភាសាខ្មែរ', 'ພາສາລາວ', 'မြန်မာ'];
@@ -891,6 +942,16 @@ struct Index {
   @State onbHeight: string = '';
   @State onbWeight: string = '';
   @State onbCity: string = '';
+  // 2026-12-12 三端建档对齐（docs/onboarding-parity-spec-2026-12-12.md）：
+  // 补齐「使用方式/家庭信息 / 健康情况 / 病例记录 / 体检记录」四步所需状态。
+  @State onbMode: string = 'personal';
+  @State onbFamilyName: string = '';
+  @State onbFamilySize: string = '3';
+  @State onbPhone: string = '';
+  @State onbConditions: OnboardingConditionRow[] = [{ condition: '', year: '', status: '稳定', notes: '' }];
+  @State onbCases: OnboardingCaseRow[] = [{ date: '', title: '', description: '', outcome: '' }];
+  @State onbCheckups: OnboardingCheckupRow[] = [{ date: '', institution: '', summary: '', abnormal: '' }];
+  @State onbUploading: boolean = false;
   @State historyItems: HistoryItem[] = [];
   @State goals: HealthGoal[] = [];
   @State tasks: HealthTask[] = [];
@@ -985,6 +1046,7 @@ struct Index {
   @State memberCreateBirth: string = '';
   @State inviteCode: string = '';
   @State inviteShareUrl: string = '';
+  @State inviteQr: image.PixelMap | undefined = undefined;
   @State showFamilyEdit: boolean = false;
   @State familyEditName: string = '';
   @State familyEditRemark: string = '';
@@ -1008,7 +1070,7 @@ struct Index {
   @State hpCareTab: string = 'checkup';
   @State meQuery: string = '';
   @State meRecent: string[] = [];
-  private meSearchEntries: Array<Array<string>> = [['会员充值','membership'],['推荐有礼','referral'],['健康档案','archive'],['记录中心','records'],['我的慢病策略','disease'],['复检计划','followup'],['每日问候语','morning'],['定义唤醒词','wake'],['语音机器人','voiceRobot'],['设备与数据','devices'],['智能穿戴','ring'],['老人外出定位','elderLocation'],['安全边界与能力说明','safety'],['知情同意','consent'],['语言','language'],['长辈模式','elderMode'],['关于','about'],['全部服务','serviceHub'],['退出登录','logout']];
+  private meSearchEntries: Array<Array<string>> = [['会员充值','membership'],['推荐有礼','referral'],['健康档案','archive'],['记录中心','records'],['我的慢病策略','disease'],['复检计划','followup'],['每日问候语','morning'],['定义唤醒词','wake'],['语音机器人','voiceRobot'],['设备与数据','devices'],['智能穿戴','ring'],['老人外出定位','elderLocation'],['安全边界与能力说明','safety'],['知情同意','consent'],['语言','language'],['长辈模式','elderMode'],['关于','about'],['全部服务','serviceHub'],['退出登录','logout'],['其他','otherServices'],['我的知识库','privateKb'],['沟通记录','communication'],['灵动机器人','robotBind'],['本周小结','weeklyStory'],['家人留言与节日','familyCare'],['照护话术卡','caregiverScripts'],['照护者状态','burnout'],['隐私与授权','privacy'],['就医转介单','referralPack'],['用药咨询','medicineConsult'],['紧急求助','sos'],['后台监测设置','monitor'],['分享健康成果卡','shareCard'],['测体质','constitutionTest'],['报个平安','checkIn'],['今日首检','firstCheck'],['语音与方言','dialect']];
   @State speechListening: boolean = false;
   // 长辈模式（简化首页/1.4x 字号/≥56dp 大按钮/高对比）
   @StorageLink('elderlyMode') elderlyMode: boolean = false;
@@ -1030,6 +1092,9 @@ struct Index {
   @State realtimeAsr: string = '';
   @State realtimeReply: string = '';
   private realtimeVoice: RealtimeVoice = new RealtimeVoice();
+  /** 2026-12-12：语音主线走 Qwen Live，失败回退腾讯 RealtimeVoice。 */
+  private qwenVoice: QwenVoice = new QwenVoice();
+  @State qwenActive: boolean = false;
   @State lastSyncVersion: string = '';
   syncTimer: number = -1;
   // 知情同意（真实接口：consentStatus/consentAccept/consentRevoke；history 待 Api 就绪）
@@ -1269,6 +1334,8 @@ struct Index {
   @State homeSummaryLoading: boolean = false;
   @State homeSummaryError: string = '';
   @State homeUpdatedLabel: string = '';
+  /** 穿戴数据过期时长（如 "6h"）；非空表示已超 5 分钟硬规则（2026-12-12）。 */
+  @State wearableStaleLabel: string = '';
   @State weatherLoaded: boolean = false;
   @State weatherCity: string = '';
   @State weatherTemp: string = '';
@@ -1377,6 +1444,59 @@ struct Index {
   @State firstCheckSummary: string = '';
   @State firstCheckBusy: boolean = false;
   @State firstCheckHistory: string[] = [];
+  // ===== 对齐 Android 独有页面（2026-12-11）：其他/我的知识库/沟通记录/灵动机器人/
+  //       本周小结/家人留言与节日/照护话术卡/照护者状态/隐私与授权/后台监测/用药咨询/就医转介单 =====
+  @State kbDocs: string[] = [];
+  @State kbWiki: string = '';
+  @State kbQuery: string = '';
+  @State kbAnswer: string = '';
+  @State kbBusy: boolean = false;
+  @State kbNoteTitle: string = '';
+  @State kbNoteContent: string = '';
+  @State commCount: number = 0;
+  @State commItems: string[] = [];
+  @State commBusy: boolean = false;
+  @State robotBindings: string[] = [];
+  @State robotDeviceId: string = '';
+  @State robotStatus: string = '';
+  @State robotBusy: boolean = false;
+  @State weeklyStoryLines: string[] = [];
+  @State weeklyStoryTip: string = '';
+  @State weeklyStoryBusy: boolean = false;
+  @State familyMsgLines: string[] = [];
+  @State familyFestLines: string[] = [];
+  @State familyMsgInput: string = '';
+  @State familyMsgBusy: boolean = false;
+  @State scriptLines: string[] = [];
+  @State scriptBusy: boolean = false;
+  @State burnoutQuestions: string[] = [];
+  @State burnoutAnswers: number[] = [];
+  @State burnoutResult: string = '';
+  @State burnoutBusy: boolean = false;
+  @State privacyRows: string[] = [];
+  @State privacyReading: boolean = false;
+  @State medicineQuestion: string = '';
+  @State medicineReply: string = '';
+  @State medicineBusy: boolean = false;
+  @State referralPackLines: string[] = [];
+  @State referralPackBusy: boolean = false;
+  @State childModeOn: boolean = false;
+  @State personalCareLoading: boolean = false;
+  @State elderLocRecords: string[] = [];
+  @State elderLocRecordsLoading: boolean = false;
+  @State geoFences: string[] = [];
+  @State geoFenceLoading: boolean = false;
+  @State geoFenceName: string = '';
+  @State geoFenceRadius: string = '300';
+  // 测体质（27 题 = 9 体质 × 3 题，对齐 Android ConstitutionTestActivity）
+  @State constitutionAnswers: number[] = [];
+  @State constitutionResult: string = '';
+  @State constitutionBusy: boolean = false;
+  @State sosBusy: boolean = false;
+  @State sosStatus: string = '';
+  @State checkInBusy: boolean = false;
+  @State checkInStatus: string = '';
+  @State dialectBusy: boolean = false;
   private archiveFetchedAt: number = 0;
   private archiveFetchedPeriod: string = '';
   private archiveTimer: number = -1;
@@ -1420,6 +1540,15 @@ struct Index {
   private ecgContext: CanvasRenderingContext2D = new CanvasRenderingContext2D(new RenderingContextSettings(true));
   private api: ApiClient = new ApiClient();
 
+  /**
+   * 血压校准上传必须绑到当前成员：校准是全局规则，服务端 `member_bp_calibrations`
+   * 是唯一事实来源（BP-002）。这里在 memberId 每次变化后同步给 ApiClient，
+   * 保证「校准 -> 上传」不会写到别的成员名下。
+   */
+  private syncCalibrationMember(): void {
+    this.api.setMemberId(this.memberId);
+  }
+
   aboutToAppear(): void {
     BackBridge.handler = (): boolean => this.handleSystemBack();
     PendingNav.handler = (): void => {
@@ -1439,6 +1568,7 @@ struct Index {
     Tts.setCloudStopHandler(() => CloudVoice.stop());
     this.restoreElderLocationTracking();
     this.restoreElderMode();
+    this.restoreChildMode();
     this.restoreSession();
     this.restoreConversationId();
     this.loadWeather();
@@ -1668,6 +1798,28 @@ struct Index {
     }
   }
 
+  /** 儿童模式：对齐 Android ChildModeStore（持久化到 preferences，重启后仍生效）。 */
+  private async restoreChildMode(): Promise<void> {
+    try {
+      const store = await preferences.getPreferences(this.context(), 'child_mode');
+      this.childModeOn = await store.get('enabled', false) as boolean;
+    } catch (e) {
+      // 读取失败保持默认关闭
+    }
+  }
+
+  private async setChildMode(enabled: boolean): Promise<void> {
+    this.childModeOn = enabled;
+    try {
+      const store = await preferences.getPreferences(this.context(), 'child_mode');
+      await store.put('enabled', enabled);
+      await store.flush();
+    } catch (e) {
+      // 持久化失败不影响本次切换，下次进入仍可重设
+    }
+    promptAction.showToast({ message: enabled ? '儿童模式已开启，回首页生效' : '儿童模式已关闭' });
+  }
+
   private async setElderMode(enabled: boolean): Promise<void> {
     this.elderlyMode = enabled;
     this.applyElderFontScale(enabled);
@@ -1886,6 +2038,7 @@ struct Index {
         // 兼容测试账号/老账号：onboarding 未返回 member_id 时，从家庭列表解析默认成员。
         this.memberId = await this.fallbackMemberId();
       }
+      this.syncCalibrationMember();
       if (this.cachedMemberId !== this.memberId) {
         this.cachedMemberId = this.memberId;
         this.checkups = [];
@@ -1999,6 +2152,11 @@ struct Index {
   private async submitOnboarding(): Promise<void> {
     if (this.onbName.trim().length === 0) {
       this.error = '请填写姓名';
+      this.onbStep = 0;
+      return;
+    }
+    if (!this.validateOnbStep(0) || !this.validateOnbStep(1)
+      || !this.validateOnbStep(2) || !this.validateOnbStep(3)) {
       return;
     }
     this.submitting = true;
@@ -2008,24 +2166,126 @@ struct Index {
         name: this.onbName.trim(),
         gender: this.onbGender.trim(),
         birth_date: this.onbBirth.trim(),
-        phone: this.phone
+        phone: this.onbPhone.trim().length > 0 ? this.onbPhone.trim() : this.phone
       };
       if (this.onbHeight.trim().length > 0) personal.height_cm = this.onbHeight.trim();
       if (this.onbWeight.trim().length > 0) personal.weight_kg = this.onbWeight.trim();
       if (this.onbCity.trim().length > 0) personal.city = this.onbCity.trim();
+
+      // 健康情况：按结构化行提交（不再从自由文本拆行）
       const history: OnboardingHistoryItem[] = [];
-      const lines = this.onbHistory.split('\n');
-      for (let i = 0; i < lines.length; i++) {
-        const condition = lines[i].trim();
-        if (condition.length > 0) history.push({ condition: condition });
+      for (let i = 0; i < this.onbConditions.length; i++) {
+        const row = this.onbConditions[i];
+        const condition = row.condition.trim();
+        if (condition.length === 0) continue;
+        const item: OnboardingHistoryItem = { condition: condition };
+        if (row.year.trim().length > 0) item.year = row.year.trim();
+        if (row.status.trim().length > 0) item.status = row.status.trim();
+        if (row.notes.trim().length > 0) item.notes = row.notes.trim();
+        history.push(item);
       }
-      await this.api.completeOnboarding(personal, history);
+
+      // 病例记录
+      const cases: OnboardingCaseItem[] = [];
+      for (let i = 0; i < this.onbCases.length; i++) {
+        const row = this.onbCases[i];
+        const title = row.title.trim();
+        if (title.length === 0) continue;
+        const item: OnboardingCaseItem = { title: title };
+        if (row.date.trim().length > 0) item.date = row.date.trim();
+        if (row.description.trim().length > 0) item.description = row.description.trim();
+        if (row.outcome.trim().length > 0) item.outcome = row.outcome.trim();
+        cases.push(item);
+      }
+
+      // 体检记录（异常项按 \n , ， 、 ; ； 切分，与 Android 一致）
+      const checkups: OnboardingCheckupItem[] = [];
+      for (let i = 0; i < this.onbCheckups.length; i++) {
+        const row = this.onbCheckups[i];
+        const date = row.date.trim();
+        const institution = row.institution.trim();
+        const summary = row.summary.trim();
+        if (date.length === 0 && institution.length === 0 && summary.length === 0) continue;
+        const items: string[] = [];
+        const parts = row.abnormal.split(/[\n,，、;；]+/);
+        for (let k = 0; k < parts.length; k++) {
+          const value = parts[k].trim();
+          if (value.length > 0) items.push(value);
+        }
+        const item: OnboardingCheckupItem = { items: items };
+        if (date.length > 0) item.date = date;
+        if (institution.length > 0) item.institution = institution;
+        if (summary.length > 0) item.summary = summary;
+        checkups.push(item);
+      }
+
+      const options: OnboardingSubmitOptions = {
+        creation_mode: this.onbMode,
+        checkups: checkups,
+        cases: cases
+      };
+      if (this.onbMode === 'family') {
+        options.family_name = this.onbFamilyName.trim().length > 0
+          ? this.onbFamilyName.trim() : '我的家庭';
+        const size = parseInt(this.onbFamilySize, 10);
+        options.family_size = isNaN(size) ? 3 : size;
+      }
+      await this.api.completeOnboarding(personal, history, options);
       await this.loadProfile();
       this.page = 'home';
     } catch (e) {
       this.error = this.tpl($r('app.string.tpl_err_007'), [`${e}`]);
     } finally {
       this.submitting = false;
+    }
+  }
+
+  /**
+   * 建档第 4 步的体检文件上传（对齐 Android uploadCheckupFile）。
+   *
+   * 流程：先确保有 member_id（无则先保存档案或从 families 取 default_member_id），
+   * 再用系统文件选择器选文件，限制 20MB，doc_type=exam 上传。
+   */
+  private async pickOnbCheckupFile(): Promise<void> {
+    if (this.onbUploading) return;
+    let targetMember = this.memberId;
+    if (targetMember.length === 0) {
+      try {
+        const families = await this.api.families();
+        for (let i = 0; i < families.length; i++) {
+          const def = families[i].default_member_id ?? '';
+          if (def.length > 0) { targetMember = def; break; }
+        }
+      } catch (e) {
+        // 忽略：下面统一提示
+      }
+    }
+    if (targetMember.length === 0) {
+      this.error = '请先保存档案，再上传体检文件';
+      return;
+    }
+    try {
+      const docPicker: picker.DocumentViewPicker = new picker.DocumentViewPicker();
+      const uris: string[] = await docPicker.select({ maxSelectNumber: 1 });
+      if (!uris || uris.length === 0) return;
+      const uri = uris[0];
+      const file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+      const stat = fileIo.statSync(file.fd);
+      const tooLarge = stat.size > 20 * 1024 * 1024;
+      fileIo.closeSync(file);
+      if (tooLarge) {
+        this.error = '文件超过 20MB，请压缩后再上传';
+        return;
+      }
+      const fileName = uri.substring(uri.lastIndexOf('/') + 1);
+      this.onbUploading = true;
+      this.error = '';
+      await this.api.uploadDocument(targetMember, uri, fileName, 'exam');
+      promptAction.showToast({ message: '体检文件已上传，正在后台解析', duration: 2000 });
+    } catch (e) {
+      this.error = `上传失败：${e}`;
+    } finally {
+      this.onbUploading = false;
     }
   }
 
@@ -2841,6 +3101,7 @@ struct Index {
       this.elderLocStatus = eligible
         ? (data.can_edit === false ? '只有家庭创建者或本人可修改' : '离开家庭位置并移动时，按设置间隔记录并通知全家')
         : `未达到年龄门槛（${minAge} 岁）或年龄未填，请先在档案填写出生日期`;
+      await this.loadElderLocationRecords();
     } catch (e) {
       this.elderLocStatus = `读取设置失败：${e}`;
     } finally {
@@ -3294,12 +3555,69 @@ struct Index {
     try {
       const info = await this.api.inviteFamily(this.selectedFamilyId);
       this.inviteCode = info.code ?? info.invite_code ?? '';
-      this.inviteShareUrl = info.share_url ?? '';
+      // 统一用 join.html 落地页：它会按对方系统自动给 APK 或 HAP（鸿蒙 5.0 分界）。
+      this.inviteShareUrl = this.inviteCode.length > 0
+        ? `${getBaseUrl().replace(/\/+$/, '')}/downloads/join.html?code=${this.inviteCode}`
+        : (info.share_url ?? '');
+      await this.generateInviteQr();
       promptAction.showToast({ message: $r('app.string.hmsg_8db82a330b77') });
     } catch (e) {
       this.error = this.tpl($r('app.string.tpl_err_049'), [`${e}`]);
     } finally {
       this.detailLoading = false;
+    }
+  }
+
+  /** 家庭邀请二维码：编码 join.html 链接，对方扫码后按系统自动拿 APK 或 HAP。 */
+  private async generateInviteQr(): Promise<void> {
+    const url = this.inviteShareUrl;
+    if (url.length === 0) {
+      this.inviteQr = undefined;
+      return;
+    }
+    try {
+      const options: generateBarcode.CreateOptions = {
+        scanType: scanCore.ScanType.QR_CODE,
+        height: 420,
+        width: 420,
+        margin: 2,
+        level: generateBarcode.ErrorCorrectionLevel.LEVEL_M
+      };
+      this.inviteQr = await generateBarcode.createBarcode(url, options);
+    } catch (e) {
+      this.inviteQr = undefined;
+    }
+  }
+
+  /** 分享家庭邀请：文字里带上「微信要选在浏览器打开」的提示，老人最容易卡在这里。 */
+  private async shareFamilyInvite(): Promise<void> {
+    if (this.inviteShareUrl.length === 0) {
+      promptAction.showToast({ message: '请先生成邀请码' });
+      return;
+    }
+    const text = `邀请你加入灵动康养云家庭，邀请码：${this.inviteCode}\n`
+      + `打开链接会自动匹配你手机该装的版本（鸿蒙 5.0 及以上装鸿蒙版，鸿蒙 4.x 和安卓装安卓版）：\n`
+      + `${this.inviteShareUrl}\n\n`
+      + `【重要】在微信里点开会拦下载，请点右上角「···」→「在浏览器打开」再下载。`;
+    try {
+      const record: systemShare.SharedRecord = {
+        utd: 'general.plain-text',
+        title: '邀请加入家庭',
+        content: text,
+        description: this.inviteShareUrl
+      };
+      const data = new systemShare.SharedData(record);
+      const controller = new systemShare.ShareController(data);
+      const options: systemShare.ShareControllerOptions = {};
+      await controller.show(this.context(), options);
+    } catch (e) {
+      try {
+        const data = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, text);
+        await pasteboard.getSystemPasteboard().setData(data);
+        promptAction.showToast({ message: '已复制邀请内容，可粘贴到微信' });
+      } catch (e2) {
+        promptAction.showToast({ message: '分享失败，请手动复制链接' });
+      }
     }
   }
 
@@ -3404,19 +3722,19 @@ struct Index {
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
             Text('MY DISEASE STRATEGY').fontSize(9).fontColor(COLOR_SUB)
-            Text('我的慢病策略').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ia_entry_disease')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text('按《慢病与大病全域康养策略矩阵 V1.0》匹配档案：关键指标、复查节奏、恶化信号与沟通边界。'
-          + '这是康养信息，不替代医生诊断、处方或预后判断。')
+        Text(this.textOf($r('app.string.ui_disease_matrix_intro'))
+          + this.textOf($r('app.string.ui_not_diagnosis')))
           .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
         if (this.strategyLoading) {
-          AiProgressRow({ running: true, template: '正在加载策略矩阵…' })
+          AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_loading_matrix')) })
         } else if (this.matchedStrategyDiseases().length === 0) {
           Column({ space: 5 }) {
-            Text('档案里还没有匹配到明确的慢病诊断').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text('完善档案中的既往史/慢病标签后，这里会自动显示对应疾病卡；也可以先看下面的通用红旗自查。')
+            Text($r('app.string.ui_no_chronic_match')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_disease_empty_hint'))
               .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
           }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(20)
@@ -3434,14 +3752,14 @@ struct Index {
           }, (card: StrategyDisease, index: number) => `strategy-${index}`)
         }
         Column({ space: 4 }) {
-          Text('通用红旗 · 立即就医/拨打 120').fontSize(14).fontWeight(FontWeight.Bold).fontColor('#B42318')
+          Text($r('app.string.ui_red_flag')).fontSize(14).fontWeight(FontWeight.Bold).fontColor('#B42318')
           ForEach(this.strategyRedFlags, (flag: StrategyRedFlag) => {
             Text(`· ${flag.signal ?? ''} → ${flag.possible ?? ''}｜${flag.action ?? ''}（${flag.window ?? ''}）`)
               .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
           }, (flag: StrategyRedFlag, index: number) => `flag-${index}`)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
-        Text('以上为康养信息与风险提示，不构成诊断或处方；用药与治疗以医生意见为准。')
+        Text($r('app.string.ui_care_disclaimer'))
           .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -3471,24 +3789,24 @@ struct Index {
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
             Text('FOLLOW-UP PLAN').fontSize(9).fontColor(COLOR_SUB)
-            Text('复检计划').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ia_entry_followup')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text('按最近几次报告整理医生给出的复查建议与计划；具体复查时间、项目以医生意见为准。')
+        Text($r('app.string.ui_followup_from_reports'))
           .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
         if (this.detailLoading && this.checkups.length === 0) {
-          AiProgressRow({ running: true, template: '正在读取最近报告…' })
+          AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_reading_reports')) })
         } else if (this.listError.length > 0 && this.checkups.length === 0) {
           Text(this.listError).fontSize(11).fontColor(COLOR_HERMES)
-          Button('重试').height(36).fontSize(11).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.pf_retry')).height(36).fontSize(11).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
             .onClick(() => { this.openFollowUpPlan(); })
         } else if (this.checkups.length === 0) {
           Column({ space: 6 }) {
-            Text('还没有体检/检查报告').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text('上传报告后，这里会显示医生建议的复查时间与项目。')
+            Text($r('app.string.ui_no_checkup_reports')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_checkup_follow_hint'))
               .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-            Button('去看体检记录').height(36).width('100%').fontSize(11)
+            Button($r('app.string.ui_goto_checkups')).height(36).width('100%').fontSize(11)
               .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
               .onClick(() => { this.openCheckups(); })
           }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
@@ -3497,14 +3815,14 @@ struct Index {
           ForEach(this.checkups, (c: Checkup) => {
             Column({ space: 5 }) {
               Row() {
-                Text(c.checkup_date ?? '日期未知').fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
-                Text(c.analysis?.risk_label ?? c.analysis?.risk_level ?? '待解读')
+                Text(c.checkup_date ?? $r('app.string.ui_date_unknown')).fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
+                Text(c.analysis?.risk_label ?? c.analysis?.risk_level ?? this.textOf($r('app.string.ui_pending_interpret')))
                   .fontSize(9).fontColor(c.analysis?.risk_level === 'high' ? '#B42318' : COLOR_PURPLE)
               }.width('100%')
-              Text(c.institution ?? '体检/检查报告').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text(c.institution ?? $r('app.string.ui_checkup_report')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               Text((c.analysis?.follow_up ?? '').length > 0
                 ? c.analysis?.follow_up ?? ''
-                : '该报告未给出明确复查建议；如医生已安排复查，请按医嘱执行。')
+                : $r('app.string.ui_report_no_followup'))
                 .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
               if ((c.analysis?.risk_summary ?? '').length > 0) {
                 Text(c.analysis?.risk_summary ?? '').fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
@@ -3512,11 +3830,11 @@ struct Index {
             }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
             .backgroundColor(COLOR_CARD).borderRadius(16)
           }, (c: Checkup, index: number) => c.id ?? `follow-${index}`)
-          Button('查看全部体检记录').height(40).width('100%').fontSize(11)
+          Button($r('app.string.ui_view_all_checkup_records')).height(40).width('100%').fontSize(11)
             .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
             .onClick(() => { this.openCheckups(); })
         }
-        Text('复检计划仅作康养复查安排参考，不替代医生意见；出现急症请立即就医。')
+        Text($r('app.string.ui_followup_disclaimer'))
           .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -3637,22 +3955,22 @@ struct Index {
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
             Text('FAMILY RECORDS').fontSize(9).fontColor(COLOR_SUB)
-            Text('家庭健康档案').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ia_family_archive')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text('老人定位').fontSize(11).fontColor(COLOR_PURPLE).margin({ right: 12 })
+          Text($r('app.string.ui_elder_location_short')).fontSize(11).fontColor(COLOR_PURPLE).margin({ right: 12 })
             .onClick(() => { this.openElderLocation(); })
-          Text('家庭管理').fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.ui_family_manage')).fontSize(11).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'family'; })
         }.width('100%').padding({ top: 14 })
-        Text('查看家庭成员的健康档案、体检记录与日常汇总；切换成员后进入档案页。')
+        Text($r('app.string.ui_family_archive_hint'))
           .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
         if (this.familyMembers.length === 0) {
           Column({ space: 6 }) {
-            Text('还没有家庭成员').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text('先在家庭管理中创建/加入家庭，再回来查看家庭健康档案。')
+            Text($r('app.string.ui_no_family_members')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_family_first_hint'))
               .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-            Button('去家庭管理').height(38).width('100%').fontSize(11)
+            Button($r('app.string.ui_goto_family')).height(38).width('100%').fontSize(11)
               .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
               .onClick(() => { this.page = 'family'; })
           }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
@@ -3661,11 +3979,11 @@ struct Index {
           ForEach(this.familyMembers, (member: FamilyMemberInfo) => {
             Row() {
               Column({ space: 2 }) {
-                Text(member.name ?? '家庭成员').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+                Text(member.name ?? $r('app.string.fr_member')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
                 Text(`${member.relation ?? ''}${(member.role_label ?? '').length > 0 ? ' · ' + member.role_label : ''}`)
                   .fontSize(9).fontColor(COLOR_SUB)
               }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-              Text(this.rcMemberId === (member.id ?? '') ? '已选' : '查看记录').fontSize(10)
+              Text(this.rcMemberId === (member.id ?? '') ? $r('app.string.ui_selected') : $r('app.string.ui_view_records')).fontSize(10)
                 .fontColor(this.rcMemberId === (member.id ?? '') ? COLOR_GREEN : COLOR_PURPLE)
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 })
                 .backgroundColor('#F4F2FF').borderRadius(14)
@@ -3674,25 +3992,25 @@ struct Index {
           }, (member: FamilyMemberInfo, index: number) => `fm-${index}`)
         }
         if (this.rcLoading) {
-          AiProgressRow({ running: true, template: '正在读取成员记录…' })
+          AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_reading_members')) })
         } else if (this.rcError.length > 0) {
           Text(this.rcError).fontSize(10).fontColor(COLOR_HERMES)
         } else if (this.rcMemberId.length > 0) {
           Row({ space: 6 }) {
-            Button('体检报告').height(32).layoutWeight(1).fontSize(10)
+            Button($r('app.string.ui_checkup_report_only')).height(32).layoutWeight(1).fontSize(10)
               .backgroundColor(this.rcUploadType === 'exam' ? COLOR_PURPLE : '#F4F2FF')
               .fontColor(this.rcUploadType === 'exam' ? '#FFFFFF' : COLOR_PURPLE)
               .onClick(() => { this.rcUploadType = 'exam'; })
-            Button('检查报告').height(32).layoutWeight(1).fontSize(10)
+            Button($r('app.string.hui_ddb961b9ec41')).height(32).layoutWeight(1).fontSize(10)
               .backgroundColor(this.rcUploadType === 'report' ? COLOR_PURPLE : '#F4F2FF')
               .fontColor(this.rcUploadType === 'report' ? '#FFFFFF' : COLOR_PURPLE)
               .onClick(() => { this.rcUploadType = 'report'; })
-            Button('健康文档').height(32).layoutWeight(1).fontSize(10)
+            Button($r('app.string.hui_ddb961b9ec41')).height(32).layoutWeight(1).fontSize(10)
               .backgroundColor(this.rcUploadType === 'record' ? COLOR_PURPLE : '#F4F2FF')
               .fontColor(this.rcUploadType === 'record' ? '#FFFFFF' : COLOR_PURPLE)
               .onClick(() => { this.rcUploadType = 'record'; })
           }.width('100%')
-          Button(this.uploading ? '上传中…' : `为 ${this.rcMemberName} 上传报告/文档`)
+          Button(this.uploading ? $r('app.string.ui_uploading') : `为 ${this.rcMemberName} 上传报告/文档`)
             .height(40).width('100%').fontSize(11)
             .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
             .enabled(!this.uploading)
@@ -3701,10 +4019,10 @@ struct Index {
             Text(this.uploadText).fontSize(9).fontColor(COLOR_SUB)
           }
           Row({ space: 8 }) {
-            Button('查看全部体检').height(36).layoutWeight(1).fontSize(10)
+            Button($r('app.string.ui_view_all_checkups')).height(36).layoutWeight(1).fontSize(10)
               .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
               .onClick(() => { this.openCheckups(this.rcMemberId, 'familyRecords'); })
-            Button('查看全部文档').height(36).layoutWeight(1).fontSize(10)
+            Button($r('app.string.ui_view_all_docs')).height(36).layoutWeight(1).fontSize(10)
               .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
               .onClick(() => { this.openDocuments(this.rcMemberId, 'familyRecords'); })
           }.width('100%')
@@ -3712,24 +4030,24 @@ struct Index {
             Text(`${this.rcMemberName} · 体检记录（${this.filteredRcCheckups().length}）`)
               .fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Row({ space: 6 }) {
-              Text('全部').fontSize(10).height(28).padding({ left: 12, right: 12 })
+              Text($r('app.string.pf_all')).fontSize(10).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(14).fontColor(this.rcFilter === 'all' ? '#FFFFFF' : COLOR_PURPLE)
                 .backgroundColor(this.rcFilter === 'all' ? COLOR_PURPLE : '#F4F2FF')
                 .onClick(() => { this.rcFilter = 'all'; })
-              Text('高风险').fontSize(10).height(28).padding({ left: 12, right: 12 })
+              Text($r('app.string.fa_severity_high')).fontSize(10).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(14).fontColor(this.rcFilter === 'risk' ? '#FFFFFF' : '#B3261E')
                 .backgroundColor(this.rcFilter === 'risk' ? '#B3261E' : '#FDEBE9')
                 .onClick(() => { this.rcFilter = 'risk'; })
-              Text('异常项').fontSize(10).height(28).padding({ left: 12, right: 12 })
+              Text($r('app.string.ui_abnormal_items')).fontSize(10).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(14).fontColor(this.rcFilter === 'abnormal' ? '#FFFFFF' : COLOR_ORANGE)
                 .backgroundColor(this.rcFilter === 'abnormal' ? COLOR_ORANGE : '#FFF4EC')
                 .onClick(() => { this.rcFilter = 'abnormal'; })
             }.width('100%')
             if (this.filteredRcCheckups().length === 0) {
-              Text('该筛选下暂无体检/检查报告').fontSize(10).fontColor(COLOR_SUB)
+              Text($r('app.string.ui_no_checkup_in_filter')).fontSize(10).fontColor(COLOR_SUB)
             }
             ForEach(this.filteredRcCheckups().slice(0, 5), (c: Checkup) => {
-              Text(`${c.checkup_date ?? '日期未知'} · ${c.institution ?? '未标注机构'} · ${c.analysis?.risk_label ?? c.analysis?.risk_level ?? '待解读'}`)
+              Text(`${c.checkup_date ?? $r('app.string.ui_date_unknown')} · ${c.institution ?? $r('app.string.ui_org_unmarked')} · ${c.analysis?.risk_label ?? c.analysis?.risk_level ?? $r('app.string.ui_pending_interpret')}`)
                 .fontSize(10).fontColor(COLOR_INK)
                 .onClick(() => { this.openCheckupDetail(c); })
             }, (c: Checkup, index: number) => `rc-check-${index}`)
@@ -3739,28 +4057,28 @@ struct Index {
             Text(`${this.rcMemberName} · 健康文档（${this.filteredRcDocuments().length}）`)
               .fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Row({ space: 6 }) {
-              Text('全部').fontSize(10).height(28).padding({ left: 12, right: 12 })
+              Text($r('app.string.pf_all')).fontSize(10).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(14).fontColor(this.rcDocFilter === 'all' ? '#FFFFFF' : COLOR_PURPLE)
                 .backgroundColor(this.rcDocFilter === 'all' ? COLOR_PURPLE : '#F4F2FF')
                 .onClick(() => { this.rcDocFilter = 'all'; })
-              Text('已解析').fontSize(10).height(28).padding({ left: 12, right: 12 })
+              Text($r('app.string.ui_parsed')).fontSize(10).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(14).fontColor(this.rcDocFilter === 'parsed' ? '#FFFFFF' : COLOR_GREEN)
                 .backgroundColor(this.rcDocFilter === 'parsed' ? COLOR_GREEN : '#E9F8F2')
                 .onClick(() => { this.rcDocFilter = 'parsed'; })
-              Text('待解析').fontSize(10).height(28).padding({ left: 12, right: 12 })
+              Text($r('app.string.ui_pending_parse')).fontSize(10).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(14).fontColor(this.rcDocFilter === 'pending' ? '#FFFFFF' : COLOR_ORANGE)
                 .backgroundColor(this.rcDocFilter === 'pending' ? COLOR_ORANGE : '#FFF4EC')
                 .onClick(() => { this.rcDocFilter = 'pending'; })
-              Text('失败').fontSize(10).height(28).padding({ left: 12, right: 12 })
+              Text($r('app.string.ui_failed')).fontSize(10).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(14).fontColor(this.rcDocFilter === 'failed' ? '#FFFFFF' : '#B3261E')
                 .backgroundColor(this.rcDocFilter === 'failed' ? '#B3261E' : '#FDEBE9')
                 .onClick(() => { this.rcDocFilter = 'failed'; })
             }.width('100%')
             if (this.filteredRcDocuments().length === 0) {
-              Text('暂无健康文档').fontSize(10).fontColor(COLOR_SUB)
+              Text($r('app.string.hui_7db287d173d4')).fontSize(10).fontColor(COLOR_SUB)
             }
             ForEach(this.filteredRcDocuments().slice(0, 5), (d: HealthDocument) => {
-              Text(`${d.title ?? d.file_name ?? '未命名文档'} · ${d.status ?? ''}`)
+              Text(`${d.title ?? d.file_name ?? $r('app.string.ui_unnamed_doc')} · ${d.status ?? ''}`)
                 .fontSize(10).fontColor(COLOR_INK)
                 .onClick(() => { this.openDocumentDetail(d.id ?? ''); })
             }, (d: HealthDocument, index: number) => `rc-doc-${index}`)
@@ -3770,15 +4088,15 @@ struct Index {
             Text(`${this.rcMemberName} · 每日健康记录（${this.rcTimeline.length}）`)
               .fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             if (this.rcTimeline.length === 0) {
-              Text('暂无每日汇总；当天记录会在 23:50 汇总后出现。')
+              Text($r('app.string.ui_no_daily_summary'))
                 .fontSize(10).fontColor(COLOR_SUB)
             }
             ForEach(this.rcTimeline, (item: TimelineItem) => {
               Column({ space: 3 }) {
-                Text(`${item.event_time ?? ''} · ${item.title ?? '每日健康记录'}`)
+                Text(`${item.event_time ?? ''} · ${item.title ?? $r('app.string.ui_daily_health_records')}`)
                   .fontSize(10).fontColor(COLOR_INK)
                 if (this.rcExpandedDailyId === this.rcDailyKey(item)) {
-                  Text((item.summary ?? '').length > 0 ? (item.summary ?? '') : '暂无摘要')
+                  Text((item.summary ?? '').length > 0 ? (item.summary ?? '') : $r('app.string.ui_no_summary'))
                     .fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
                 }
               }.alignItems(HorizontalAlign.Start).width('100%').padding({ top: 3, bottom: 3 })
@@ -3790,7 +4108,7 @@ struct Index {
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(16)
         }
-        Text('家庭成员健康数据按授权范围展示；切换成员会同步当前账号的默认成员。')
+        Text($r('app.string.ui_family_data_scope'))
           .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -4774,11 +5092,38 @@ struct Index {
     this.page = 'updates';
     this.detailLoading = true;
     try {
+      // 2026-12-12 修复：建档/新账号阶段 memberId 可能还是空串，
+      // 此时拼出的 URL 是 /records/members//updates → 后端 404 Not Found，
+      // 用户在档案页会看到「读取待确认更新失败：HTTP 404」。
+      // 先尝试从家庭列表解析默认成员；仍拿不到就静默跳过（不当作错误）。
+      if (this.memberId.length === 0) {
+        await this.resolveOnboardingMember();
+      }
+      if (this.memberId.length === 0) {
+        this.profileUpdates = [];
+        return;
+      }
       this.profileUpdates = await this.api.updates(this.memberId);
     } catch (e) {
       this.error = this.tpl($r('app.string.tpl_err_063'), [`${e}`]);
     } finally {
       this.detailLoading = false;
+    }
+  }
+
+  /** onboarding/新账号阶段：从家庭列表解析一个可用 member_id（与 loadOnboardingStatus 同源逻辑）。 */
+  private async resolveOnboardingMember(): Promise<void> {
+    try {
+      const families = await this.api.families();
+      for (let i = 0; i < families.length; i++) {
+        const def = families[i].default_member_id ?? '';
+        if (def.length > 0) {
+          this.memberId = def;
+          return;
+        }
+      }
+    } catch (e) {
+      // 解析失败不抛：调用方会按「无 member」静默处理
     }
   }
 
@@ -5518,6 +5863,27 @@ struct Index {
     return `${this.pad2(date.getMonth() + 1)}-${this.pad2(date.getDate())} ${clock}`;
   }
 
+  /**
+   * 穿戴数据是否已过期（2026-12-12 用户强制规则：前端不得超过 5 分钟）。
+   *
+   * 事故：Android 首页在 23:53 仍显示「同步 更新于 19:06」与「电量 81%」，
+   * 而设备从 16:43 起就没上报过。三端必须同口径——过期就必须让用户看见。
+   */
+  private isWearableStale(raw: string): boolean {
+    if (raw.length === 0) return false;
+    const parsed = this.parseBackendTime(raw);
+    if (parsed === null) return false;
+    return Date.now() - parsed.getTime() > 5 * 60 * 1000;
+  }
+
+  /** 数据距今多少分钟（无数据/解析失败返回 -1）。 */
+  private wearableAgeMinutes(raw: string): number {
+    if (raw.length === 0) return -1;
+    const parsed = this.parseBackendTime(raw);
+    if (parsed === null) return -1;
+    return Math.max(0, Math.floor((Date.now() - parsed.getTime()) / 60000));
+  }
+
   private summaryType(type: string): WearableTypeSummary | undefined {
     const types = this.homeSummary.types;
     if (!types) return undefined;
@@ -5856,6 +6222,15 @@ struct Index {
       const iso = this.summaryLatestIso(merged);
       if (iso.length > 0) {
         this.homeUpdatedLabel = this.tpl($r('app.string.tpl_msg_086'), [`${this.formatMetricTime(iso)}`]);
+        // 2026-12-12：超过 5 分钟硬规则就必须显式标过期，
+        // 不能只显示一个旧时间让用户以为是最新的。
+        if (this.isWearableStale(iso)) {
+          const mins = this.wearableAgeMinutes(iso);
+          const age = mins >= 60 ? `${Math.floor(mins / 60)}h` : `${Math.max(1, mins)}m`;
+          this.wearableStaleLabel = `${age}`;
+        } else {
+          this.wearableStaleLabel = '';
+        }
       }
     } catch (e) {
       // 刷新失败保留 last-known 数据，不用空态覆盖
@@ -5871,6 +6246,11 @@ struct Index {
     }
     try {
       this.bpCalib = await BpCalibration.load(this.context());
+      // 已校准但上次上传失败（断网/未登录）时补同步一次，保证 ESP/Web 与手机同口径。
+      if (this.bpCalib !== null) {
+        this.syncCalibrationMember();
+        await BpCalibration.syncIfCalibrated(this.context(), this.api);
+      }
     } catch (e) {
       this.bpCalib = null;
     }
@@ -7554,7 +7934,8 @@ struct Index {
       at: Date.now()
     };
     this.calibSaving = true;
-    const saved = await BpCalibration.save(this.context(), data);
+    this.syncCalibrationMember();
+    const saved = await BpCalibration.save(this.context(), data, this.api);
     this.calibSaving = false;
     if (saved) {
       this.bpCalib = data;
@@ -7564,7 +7945,8 @@ struct Index {
   }
 
   private async clearBpCalibration(): Promise<void> {
-    await BpCalibration.clear(this.context());
+    this.syncCalibrationMember();
+    await BpCalibration.clear(this.context(), this.api);
     this.bpCalib = null;
     this.calibRefSys = '';
     this.calibRefDia = '';
@@ -8322,6 +8704,11 @@ struct Index {
         else if (type === 'location' || type === 'geofence') page = 'elderLocation';
         else if (type === 'report') page = 'archive';
         else if (type === 'wearable' || type === 'health' || type === 'anomaly') page = 'healthStatus';
+        // 2026-12-12：对齐 Android / iOS —— 之前缺 sos，紧急求助点通知会落到家庭预警页
+        else if (type === 'sos') page = 'sos';
+        // 2026-12-12 新功能 1：家人健康分析定时推送
+        else if (type === 'family_analysis') page = 'familyAlerts';
+        else if (type === 'reminder' || type === 'task_due') page = 'goals';
         await Notify.publishFamilyAlert(title, body, alert.id ?? `${name}-${i}`, page);
       }
     } catch (e) {
@@ -9876,7 +10263,9 @@ struct Index {
     else resource = $r('app.string.hp_greeting_evening');
     const name = this.accountName.length > 0 ? this.accountName
       : this.textOf($r('app.string.hp_care_user'));
-    return `${this.textOf(resource)}, ${name}`;
+    // 对齐 Android ChildModeStore.prefix：儿童模式只在首页问候前加「小朋友，」
+    const prefix = this.childModeOn ? this.textOf($r('app.string.os_child_prefix')) : '';
+    return `${prefix}${this.textOf(resource)}, ${name}`;
   }
 
   private hpHeroDateLabel(): string {
@@ -9901,9 +10290,14 @@ struct Index {
   }
 
   private hpBatteryLabel(): string {
-    return this.ringBattery > 0
-      ? this.tpl($r('app.string.hp_home_battery_label'), [`${this.ringBattery}`])
-      : this.textOf($r('app.string.hp_home_battery_none'));
+    if (this.ringBattery > 0) {
+      return this.tpl($r('app.string.hp_home_battery_label'), [`${this.ringBattery}`]);
+    }
+    // 无百分比但有档位：显示「N/4 格」（WEAR-006：档位不是百分比）。
+    if (this.ringBatteryInfo.level >= 0 && !this.ringBatteryInfo.percentMode) {
+      return `${this.ringBatteryInfo.level}/4`;
+    }
+    return this.textOf($r('app.string.hp_home_battery_none'));
   }
 
   /** 智能穿戴设备状态行（对齐 Android ProfileFragment.updateRingStatus）。 */
@@ -9917,6 +10311,10 @@ struct Index {
       if (this.ringBattery > 0) {
         return this.tpl($r('app.string.hp_wearable_connected_battery'), [`${name}`, `${this.ringBattery}`]);
       }
+      // 没有百分比但有档位：显示「N/4 格」，绝不冒充百分比。
+      if (this.ringBatteryInfo.level >= 0 && !this.ringBatteryInfo.percentMode) {
+        return `${name} · ${this.ringBatteryInfo.level}/4`;
+      }
       return this.tpl($r('app.string.hp_wearable_connected_battery_unknown'), [`${name}`]);
     }
     return this.textOf($r('app.string.hp_care_device_disconnected'));
@@ -9924,7 +10322,9 @@ struct Index {
 
   private hpWearableStatusColor(): string {
     if (this.ringConnected) {
-      return (this.ringBattery > 0 && this.ringBattery <= 20) ? COLOR_HERMES : COLOR_GREEN;
+      const low = (this.ringBattery > 0 && this.ringBattery <= 20)
+        || (!this.ringBatteryInfo.percentMode && this.ringBatteryInfo.level >= 0 && this.ringBatteryInfo.level <= 1);
+      return low ? COLOR_HERMES : COLOR_GREEN;
     }
     return COLOR_MUTED;
   }
@@ -10102,7 +10502,7 @@ struct Index {
   private topBar(): void {
     Row() {
       Stack() {
-        Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : '灵')
+        Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : this.textOf($r('app.string.ui_ling')))
           .fontSize(18).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
       }
       .width(46).height(46).borderRadius(23)
@@ -10214,10 +10614,10 @@ struct Index {
   @Builder
   private homeQuickRow(): void {
     Row({ space: 8 }) {
-      this.homeQuickItem($r('app.media.hp_folder_purple'), '检查报告', 'checkups', '')
-      this.homeQuickItem($r('app.media.hp_family_purple'), '家人', 'familyRecords', '')
-      this.homeQuickItem($r('app.media.hp_watch_purple'), '设备', 'ring', this.hpWearableStatus())
-      this.homeQuickItem($r('app.media.hp_bell_ink'), '今日提醒', 'dailyCare', '')
+      this.homeQuickItem($r('app.media.hp_folder_purple'), this.textOf($r('app.string.hui_ddb961b9ec41')), 'checkups', '')
+      this.homeQuickItem($r('app.media.hp_family_purple'), this.textOf($r('app.string.hp_action_family')), 'familyRecords', '')
+      this.homeQuickItem($r('app.media.hp_watch_purple'), this.textOf($r('app.string.ui_device_short')), 'ring', this.hpWearableStatus())
+      this.homeQuickItem($r('app.media.hp_bell_ink'), this.textOf($r('app.string.rem_title')), 'dailyCare', '')
     }
     .width('100%').margin({ top: 12 })
   }
@@ -10252,8 +10652,10 @@ struct Index {
         this.weatherCard()
         this.homeQuickRow()
         this.myCareCard()
+        this.personalCareCard()
         this.homeHealthCard()
         this.dailyReportCard()
+        this.homeReminderCard()
         Text($r('app.string.hp_footer_home')).fontSize(9).fontColor(COLOR_MUTED)
           .width('100%').textAlign(TextAlign.Center).lineHeight(13)
           .margin({ top: 18 })
@@ -10284,7 +10686,219 @@ struct Index {
     .backgroundColor(COLOR_CARD).borderRadius(22)
     .border({ width: 1, color: COLOR_BORDER })
     .margin({ top: 14 })
+    .onClick(() => { this.page = 'myCare'; this.loadTodayReminders(); })
+  }
+
+  /** 「我的康养」独立页（对齐 Android MyCareActivity / careOnly HomeFragment）。 */
+  @Builder
+  private myCareView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'home'; })
+          Column({ space: 2 }) {
+            Text($r('app.string.mycare_eyebrow')).fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.mycare_title')).fontSize(20).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadTodayReminders(); this.loadGuidance(true); })
+        }.width('100%').padding({ top: 14 })
+        // 待办（Android careOnly 把待办移到最前）
+        Column({ space: 6 }) {
+          Row() {
+            Text($r('app.string.mycare_todo')).fontSize(14).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK).layoutWeight(1)
+            Text(`${this.dailyReminders.length}`).fontSize(10).fontColor(COLOR_SUB)
+          }.width('100%')
+          if (this.remindersLoading) {
+            AiProgressRow({ running: true, template: this.textOf($r('app.string.an_loading')) })
+          } else if (this.dailyReminders.length === 0) {
+            Text($r('app.string.mycare_todo_empty')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          } else {
+            ForEach(this.dailyReminders.slice(0, 5), (item: ReminderItem) => {
+              Row({ space: 8 }) {
+                Text(item.time ?? '').fontSize(11).fontColor(COLOR_PURPLE).width(46)
+                Text(item.title ?? '').fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
+                  .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+                Text($r('app.string.h6_done')).fontSize(9).fontColor('#FFFFFF')
+                  .backgroundColor(COLOR_GREEN).padding({ left: 8, right: 8, top: 3, bottom: 3 })
+                  .borderRadius(9)
+                  .onClick(() => {
+                    this.handleReminderAction('done', item.id ?? '', item.checkin ?? '');
+                  })
+              }.width('100%').padding({ top: 4, bottom: 4 })
+            }, (item: ReminderItem, index: number) => `mytodo-${item.id ?? index}`)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        // 每日康养准则：三餐 / 运动 / 其他
+        Column({ space: 8 }) {
+          Row() {
+            Text($r('app.string.mycare_guidelines')).fontSize(14).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK).layoutWeight(1)
+            Text(this.guidanceSlotTag()).fontSize(9).fontColor(COLOR_PURPLE)
+          }.width('100%')
+          if (this.guidanceLoading) {
+            AiProgressRow({ running: true, template: this.textOf($r('app.string.an_guidance')) })
+          } else {
+            Text(this.personalCareBasis()).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            Text($r('app.string.mycare_meals')).fontSize(11).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_PURPLE_DEEP).margin({ top: 6 })
+            Text(this.myCareMealsText().length > 0 ? this.myCareMealsText()
+              : this.textOf($r('app.string.mycare_meals_empty')))
+              .fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            if (this.personalCareActivity().length > 0) {
+              Text($r('app.string.mycare_exercise')).fontSize(11).fontWeight(FontWeight.Bold)
+                .fontColor(COLOR_PURPLE_DEEP).margin({ top: 6 })
+              Text(this.personalCareActivity()).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            }
+            if (this.personalCareAvoid().length > 0) {
+              Text($r('app.string.mycare_other')).fontSize(11).fontWeight(FontWeight.Bold)
+                .fontColor(COLOR_PURPLE_DEEP).margin({ top: 6 })
+              Text(this.personalCareAvoid()).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            }
+            Row({ space: 8 }) {
+              Button($r('app.string.mycare_meals_link')).height(36).layoutWeight(1).fontSize(10)
+                .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+                .onClick(() => { this.openDailyReport(false); })
+              Button($r('app.string.mycare_plan')).height(36).layoutWeight(1).fontSize(10)
+                .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+                .onClick(() => { this.openDailyGuidance(); })
+            }.width('100%').margin({ top: 10 })
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        // AI 今日行动
+        Column({ space: 6 }) {
+          Text($r('app.string.mycare_ai_action')).fontSize(14).fontWeight(FontWeight.Bold)
+            .fontColor(COLOR_INK)
+          if (this.healthAiLoading) {
+            AiProgressRow({ running: true, template: this.textOf($r('app.string.an_ai_overview')) })
+          } else if ((this.healthAi.overall ?? '').length > 0) {
+            Text(this.healthAi.overall ?? '').fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+          } else {
+            Text($r('app.string.mycare_ai_empty')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          }
+          Button($r('app.string.mycare_retry')).height(36).width('100%').fontSize(10)
+            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE).margin({ top: 6 })
+            .enabled(!this.healthAiLoading)
+            .onClick(() => { this.refreshHealthAi(); })
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        Text($r('app.string.hp_footer_home')).fontSize(9).fontColor(COLOR_MUTED)
+          .width('100%').textAlign(TextAlign.Center).lineHeight(13).margin({ top: 10 })
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 「我的康养」三餐文本（早/午/晚分行，与 Android renderCareGuidelines 一致）。 */
+  private myCareMealsText(): string {
+    const meals = this.guidance.meals;
+    if (meals === undefined) return '';
+    const parts: string[] = [];
+    if ((meals.breakfast ?? '').length > 0) parts.push(`早餐：${meals.breakfast}`);
+    if ((meals.lunch ?? '').length > 0) parts.push(`午餐：${meals.lunch}`);
+    if ((meals.dinner ?? '').length > 0) parts.push(`晚餐：${meals.dinner}`);
+    return parts.join('\n\n');
+  }
+
+  /** 对齐 Android insertPersonalCareCard：「适合你的活动与三餐」。 */
+  @Builder
+  private personalCareCard(): void {
+    Column({ space: 6 }) {
+      Row() {
+        Text($r('app.string.hp_care_title')).fontSize(14).fontWeight(FontWeight.Medium)
+          .fontColor(COLOR_INK).layoutWeight(1)
+        Text($r('app.string.hp_more')).fontSize(10).fontColor(COLOR_PURPLE)
+          .onClick(() => { this.openDailyGuidance(); })
+      }.width('100%')
+      if (this.personalCareLoading) {
+        Text($r('app.string.an_loading')).fontSize(10).fontColor(COLOR_SUB)
+      } else {
+        Text(this.personalCareBasis()).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+        if (this.personalCareActivity().length > 0) {
+          Text(`动：${this.personalCareActivity()}`).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        }
+        if (this.personalCareMeals().length > 0) {
+          Text(`吃：${this.personalCareMeals()}`).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        }
+        if (this.personalCareAvoid().length > 0) {
+          Text(`少碰：${this.personalCareAvoid()}`).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        }
+        Text(this.drReportDone() ? $r('app.string.pc_meal_done')
+          : $r('app.string.pc_meal_todo'))
+          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 4 })
+      }
+    }
+    .alignItems(HorizontalAlign.Start).width('100%')
+    .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+    .border({ width: 1, color: COLOR_BORDER }).margin({ top: 14 })
     .onClick(() => { this.openDailyGuidance(); })
+  }
+
+  /** 对齐 Android insertFamilyDeviceCard：今日提醒时间（语音说一句 / 手工添加）。 */
+  @Builder
+  private homeReminderCard(): void {
+    Column({ space: 6 }) {
+      Row() {
+        Text($r('app.string.rem_title')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).layoutWeight(1)
+        Text($r('app.string.hr_subtitle')).fontSize(9).fontColor(COLOR_MUTED)
+      }.width('100%')
+      Text($r('app.string.hr_hint')).fontSize(9).fontColor(COLOR_SUB)
+      if (this.reminderTips.length === 0) {
+        Text($r('app.string.hr_empty'))
+          .fontSize(10).fontColor(COLOR_MUTED).lineHeight(15).margin({ top: 4 })
+      } else {
+        ForEach(this.reminderTips, (item: ReminderItem) => {
+          Row() {
+            Text(item.time ?? '').fontSize(12).fontColor(COLOR_PURPLE_DEEP).width(52)
+            Text(item.title ?? '').fontSize(11).fontColor(COLOR_INK)
+              .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+          }.width('100%').padding({ top: 4, bottom: 4 })
+        }, (item: ReminderItem, index: number) => `hr-${item.id ?? ''}-${index}`)
+      }
+      Row({ space: 8 }) {
+        Button($r('app.string.hr_voice')).height(38).layoutWeight(1).fontSize(11)
+          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .onClick(() => { this.startVoiceInput(); })
+        Button($r('app.string.hr_manual')).height(38).layoutWeight(1).fontSize(11)
+          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .onClick(() => { this.page = 'dailyCare'; })
+      }.width('100%').margin({ top: 8 })
+    }
+    .alignItems(HorizontalAlign.Start).width('100%')
+    .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+    .border({ width: 1, color: COLOR_BORDER }).margin({ top: 14 })
+  }
+
+  private personalCareBasis(): string {
+    if (this.guidance.headline !== undefined && (this.guidance.headline ?? '').length > 0) {
+      return this.guidance.headline ?? '';
+    }
+    return '根据你的档案、最近记录与当前时段整理。';
+  }
+
+  private personalCareActivity(): string {
+    const exercise = (this.guidance.exercise ?? '').trim();
+    return exercise.length > 0 ? exercise : '';
+  }
+
+  private personalCareMeals(): string {
+    const meals = this.guidance.meals;
+    if (meals === undefined) return '';
+    const parts: string[] = [];
+    if ((meals.breakfast ?? '').length > 0) parts.push(`早 ${meals.breakfast}`);
+    if ((meals.lunch ?? '').length > 0) parts.push(`午 ${meals.lunch}`);
+    if ((meals.dinner ?? '').length > 0) parts.push(`晚 ${meals.dinner}`);
+    return parts.join('，');
+  }
+
+  private personalCareAvoid(): string {
+    const avoid = this.guidance.avoid ?? [];
+    return avoid.length > 0 ? avoid.slice(0, 3).join('、') : '';
   }
 
   /** 今日陪伴四行：[label, status, done(1/0)]。数据来自现有提醒/上报状态，不新增后端调用。 */
@@ -10374,7 +10988,7 @@ struct Index {
               .backgroundColor(this.showChatHealth ? COLOR_PURPLE : '#F4F2FF')
               .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
               .onClick(() => { this.showChatHealth = !this.showChatHealth; })
-            Text(this.enableThinking ? '思考开' : '思考关').fontSize(10)
+            Text(this.enableThinking ? $r('app.string.ui_think_on') : $r('app.string.ui_think_off')).fontSize(10)
               .fontColor(this.enableThinking ? '#FFFFFF' : COLOR_PURPLE)
               .backgroundColor(this.enableThinking ? COLOR_PURPLE : '#F4F2FF')
               .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
@@ -10394,7 +11008,7 @@ struct Index {
           if (this.chatMemberPicker) {
             Row({ space: 6 }) {
               ForEach(this.familyMembers, (member: FamilyMemberInfo) => {
-                Text(member.name ?? '成员').fontSize(10)
+                Text(member.name ?? $r('app.string.fa_member')).fontSize(10)
                   .fontColor(member.id === this.memberId ? '#FFFFFF' : COLOR_PURPLE)
                   .backgroundColor(member.id === this.memberId ? COLOR_PURPLE : '#F4F2FF')
                   .padding({ left: 10, right: 10, top: 5, bottom: 5 }).borderRadius(12)
@@ -10484,7 +11098,7 @@ struct Index {
         Column({ space: 6 }) {
           Text($r('app.string.hui_df3f35d450f2')).fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Text($r('app.string.hui_7243f790257e')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-          Text(this.consentLoading ? '…' : '同意并继续').fontSize(11).fontColor('#FFFFFF')
+          Text(this.consentLoading ? '…' : $r('app.string.ui_agree_continue')).fontSize(11).fontColor('#FFFFFF')
             .backgroundColor(COLOR_PURPLE).padding({ left: 14, right: 14, top: 6, bottom: 6 })
             .borderRadius(14).enabled(!this.consentLoading)
             .onClick(() => { this.acceptConsent(); })
@@ -10619,8 +11233,8 @@ struct Index {
           Text($r('app.string.hui_e70e291bad60')).fontSize(9).fontColor(COLOR_SUB)
           Row({ space: 6 }) {
             ForEach(['emergency', 'crisis', 'urgent', 'routine'], (level: string) => {
-              Text(level === 'emergency' ? '急症' : level === 'crisis' ? '心理危机' :
-                level === 'urgent' ? '紧急' : '一般').fontSize(10)
+              Text(level === 'emergency' ? $r('app.string.ui_emergency') : level === 'crisis' ? $r('app.string.ui_psych_crisis') :
+                level === 'urgent' ? $r('app.string.ui_urgent') : $r('app.string.ui_normal_risk')).fontSize(10)
                 .fontColor(this.escalationLevel === level ? '#FFFFFF' : COLOR_PURPLE)
                 .backgroundColor(this.escalationLevel === level ? COLOR_PURPLE : '#F4F2FF')
                 .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(10)
@@ -10632,7 +11246,7 @@ struct Index {
           TextInput({ placeholder: $r('app.string.hmsg_0e9ddc7863da'), text: this.escalationContact })
             .onChange((v: string) => { this.escalationContact = v; }).height(36).fontSize(11)
           Row({ space: 8 }) {
-            Button(this.escalationLoading ? '提交中…' : '提交升级')
+            Button(this.escalationLoading ? $r('app.string.ct_submitting') : $r('app.string.ui_submit_escalation'))
               .height(34).fontSize(11).backgroundColor('#B42318').fontColor('#FFFFFF')
               .enabled(!this.escalationLoading)
               .onClick(() => { this.submitEscalation(); })
@@ -10641,8 +11255,8 @@ struct Index {
           }.width('100%')
           ForEach(this.escalations, (ticket: EscalationTicket) => {
             Row({ space: 6 }) {
-              Text(ticket.level === 'emergency' ? '急症' : ticket.level === 'crisis' ? '心理危机' :
-                ticket.level === 'urgent' ? '紧急' : '一般')
+              Text(ticket.level === 'emergency' ? $r('app.string.ui_emergency') : ticket.level === 'crisis' ? $r('app.string.ui_psych_crisis') :
+                ticket.level === 'urgent' ? $r('app.string.ui_urgent') : $r('app.string.ui_normal_risk'))
                 .fontSize(9).fontColor('#B42318')
               Text(ticket.reason ?? '').fontSize(9).fontColor(COLOR_INK).layoutWeight(1).maxLines(1)
               Text(ticket.status ?? '').fontSize(9).fontColor(COLOR_SUB)
@@ -10827,7 +11441,7 @@ struct Index {
             .width(120).height(120).borderRadius(60).backgroundColor('#DCD5FF').opacity(0.4)
             .position({ right: -28, top: -36 })
           Row() {
-            Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : '灵')
+            Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : this.textOf($r('app.string.ui_ling')))
               .fontSize(24).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
               .width(64).height(64).borderRadius(32).textAlign(TextAlign.Center)
               .linearGradient({ angle: 0, colors: [['#DCD5FF', 0.0], ['#C9C0FF', 1.0]] })
@@ -11005,10 +11619,10 @@ struct Index {
             if (this.familyMembers.length > 0) {
               ForEach(this.familyMembers.slice(0, 8), (member: FamilyMemberInfo) => {
                 Row() {
-                  Text((member.name ?? '成员').substring(0, 1)).fontSize(12).fontColor(COLOR_PURPLE_DEEP)
+                  Text((member.name ?? this.textOf($r('app.string.fa_member'))).substring(0, 1)).fontSize(12).fontColor(COLOR_PURPLE_DEEP)
                     .width(28).height(28).borderRadius(14).textAlign(TextAlign.Center)
                     .backgroundColor(COLOR_LAVENDER)
-                  Text(member.name ?? '成员').fontSize(12).fontColor(COLOR_INK)
+                  Text(member.name ?? $r('app.string.fa_member')).fontSize(12).fontColor(COLOR_INK)
                     .layoutWeight(1).margin({ left: 10 })
                   Text(this.memberRoleLabel(member)).fontSize(9).fontColor(COLOR_MUTED)
                 }
@@ -11190,6 +11804,302 @@ struct Index {
         else this.openFamily();
       })
   }
+  /**
+   * 穿戴设备新密码设置页（2026-12-11 P0 安全，强制）。
+   *
+   * 出厂密码 0000 是公开值，任何 App 都能连上已绑定设备。
+   * 绑定成功后必须让用户设置 4 位新密码并写入固件。
+   */
+  @Builder
+  private devicePwdView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('\u2039').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => {
+              if (this.devicePwdBusy) return;
+              if (this.devicePwdPrompted && !this.devicePwdConfiguredNow) {
+                promptAction.showToast({ message: $r('app.string.ui_set_device_pwd_first') });
+                return;
+              }
+              this.page = 'me';
+            })
+          Text($r('app.string.ui_device_pwd_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+
+        Text('DEVICE SECURITY').fontSize(9).fontColor(COLOR_PURPLE).letterSpacing(1.4)
+
+        Column({ space: 10 }) {
+          Text($r('app.string.ui_device_pwd_desc'))
+            .fontSize(12).fontColor(COLOR_INK)
+          if (this.devicePwdDeviceName.length > 0 || this.devicePwdMc.length > 0) {
+            Text(`${this.devicePwdDeviceName.length > 0 ? this.devicePwdDeviceName : $r('app.string.ui_wearable_device')}${this.devicePwdMc.length > 0 ? ' / ' + this.devicePwdMc : ''}`)
+              .fontSize(10).fontColor(COLOR_SUB)
+          }
+          Text($r('app.string.ui_new_pwd')).fontSize(11).fontColor(COLOR_INK).fontWeight(FontWeight.Bold)
+            .margin({ top: 8 })
+          TextInput({ placeholder: $r('app.string.ui_med_advice'), text: this.devicePwdInput })
+            .type(InputType.Number).maxLength(4).height(48).fontSize(18)
+            .onChange((v: string) => { this.devicePwdInput = v.replace(/[^0-9]/g, ''); })
+          // 2026-12-13（REC-018）：绑定密码模式只需输入一次（是校验已有密码，不是设新密码）
+          if (!this.bindingPwdMode) {
+            Text($r('app.string.ui_input_again')).fontSize(11).fontColor(COLOR_INK).fontWeight(FontWeight.Bold)
+            TextInput({ placeholder: $r('app.string.ui_input_again'), text: this.devicePwdConfirm })
+              .type(InputType.Number).maxLength(4).height(48).fontSize(18)
+              .onChange((v: string) => { this.devicePwdConfirm = v.replace(/[^0-9]/g, ''); })
+          }
+          if (this.devicePwdStatus.length > 0) {
+            Text(this.devicePwdStatus).fontSize(11)
+              .fontColor(this.devicePwdStatus.indexOf(this.textOf($r('app.string.ui_configured'))) >= 0 ? '#067647' : '#B54708')
+          }
+          Button(this.devicePwdBusy ? $r('app.string.ui_writing_device') : $r('app.string.ui_write_device'))
+            .height(46).fontSize(13).width('100%')
+            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .enabled(!this.devicePwdBusy)
+            .onClick(() => { this.submitDevicePwd().catch(() => {}); })
+          Text($r('app.string.ui_pwd_local_note'))
+            .fontSize(9).fontColor(COLOR_SUB)
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+      }.width('100%').padding({ left: 18, right: 18, bottom: 24 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
+  }
+
+  /** 首次绑定后强制弹出设置页。 */
+  private async promptDevicePassword(mac: string, deviceId: string,
+                                     deviceName: string): Promise<void> {
+    if (this.devicePwdPrompted) return;
+    const configured = await RingSync.devicePasswordConfigured(this.context(), mac);
+    if (configured) return;
+    this.devicePwdPrompted = true;
+    this.devicePwdMc = mac;
+    this.devicePwdDeviceId = deviceId;
+    this.devicePwdDeviceName = deviceName;
+    this.devicePwdInput = '';
+    this.devicePwdConfirm = '';
+    this.devicePwdStatus = '';
+    this.devicePwdBusy = false;
+    this.devicePwdConfiguredNow = false;
+    this.page = 'devicePwd';
+  }
+
+  /** 把新密码写入设备固件，成功后同步本地与后端。 */
+  private async submitDevicePwd(): Promise<void> {
+    if (this.devicePwdBusy) return;
+    // 2026-12-13（REC-018）：绑定密码模式下，这里只是"用已有密码连上"，
+    // 不校验 0000、不写入固件；校验通过后回到设备页并引导设置新密码。
+    if (this.bindingPwdMode) {
+      const typed: string = this.devicePwdInput;
+      if (!/^\d{4}$/.test(typed)) {
+        this.devicePwdStatus = '请输入 4 位数字密码';
+        return;
+      }
+      this.devicePwdBusy = true;
+      this.devicePwdStatus = 'WRITING';
+      const okPwd: boolean = await RingSdk.verifyDevicePassword(typed);
+      this.devicePwdBusy = false;
+      if (!okPwd) {
+        this.devicePwdStatus = '密码不正确，请重新输入';
+        return;
+      }
+      await RingSync.saveDevicePassword(this.context(), this.devicePwdMc, typed);
+      this.bindingPwdMode = false;
+      this.devicePwdStatus = '';
+      this.page = 'ring';
+      promptAction.showToast({ message: '密码验证通过，已连接设备' });
+      return;
+    }
+    const error = RingSync.validateDevicePassword(this.devicePwdInput);
+    if (error.length > 0) {
+      this.devicePwdStatus = error;
+      return;
+    }
+    if (this.devicePwdInput !== this.devicePwdConfirm) {
+      this.devicePwdStatus = 'MISMATCH';
+      return;
+    }
+    this.devicePwdBusy = true;
+    this.devicePwdStatus = 'WRITING';
+    const pwd = this.devicePwdInput;
+    // 2026-12-13（REC-016 回合 4）：先取设备**当前**密码用于建立会话，
+    // 否则 setPassword 会被设备回 CHECK_FAIL（安卓真机同根因）。
+    let currentPwd: string = '0000';
+    try {
+      currentPwd = await RingSync.devicePassword(this.context(), this.devicePwdMc);
+    } catch (e) {
+      currentPwd = '0000';
+    }
+    RingSdk.setDevicePassword(pwd, currentPwd).then(async (ok: boolean) => {
+      this.devicePwdBusy = false;
+      if (!ok) {
+        this.devicePwdStatus = 'REJECTED';
+        return;
+      }
+      await RingSync.saveDevicePassword(this.context(), this.devicePwdMc, pwd);
+      if (this.devicePwdDeviceId.length > 0) {
+        await this.api.saveDevicePassword(this.devicePwdDeviceId, pwd);
+      }
+      this.devicePwdConfiguredNow = true;
+      this.devicePwdStatus = 'DONE';
+      promptAction.showToast({ message: '设备新密码已生效' });
+      setTimeout(() => { this.page = 'me'; }, 900);
+    });
+  }
+
+  /**
+   * 权限引导页（2026-12-12 全局强制）。
+   *
+   * 除在本页申请外，每一项都可点击直达系统设置；
+   * 鸿蒙部分权限被拒后不再弹窗，只能去设置里手动开启。
+   */
+  @Builder
+  private permissionSetupView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Text('SETUP').fontSize(9).fontColor(COLOR_PURPLE).letterSpacing(1.4)
+        Text('先把权限配齐').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text('为了让语音唤醒、舌象拍摄、老人外出定位和穿戴同步正常工作，请允许以下权限。每一项都有明确用途，不会用于其它目的。')
+          .fontSize(12).fontColor(COLOR_INK)
+        Text('提示：若某项未开启且点「一键开启」没有弹窗，说明已被系统记住，点该项可直接跳到系统设置里手动开启。')
+          .fontSize(10).fontColor(COLOR_SUB)
+
+        Column({ space: 2 }) {
+          this.permissionRow('麦克风：语音唤醒与问询', this.permMic)
+          this.permissionRow('相机：拍摄舌象与上传检查报告', this.permCamera)
+          this.permissionRow('位置：老人外出定位与到家提醒', this.permLocation)
+          this.permissionRow('通知：健康预警、提醒与后台常驻', this.permNotify)
+          this.permissionRow('蓝牙：连接康养戒指/手环', this.permBluetooth)
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+
+        Button('一键开启必需权限').height(46).fontSize(13).width('100%')
+          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .onClick(() => { this.requestAllPermissions(); })
+        Button('打开本应用系统设置').height(44).fontSize(12).width('100%')
+          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .onClick(() => { this.openAppSettings(); })
+        Button('打开系统通知设置').height(44).fontSize(12).width('100%')
+          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .onClick(() => { this.openNotificationSettings(); })
+        Button('完成，进入应用').height(44).fontSize(12).width('100%')
+          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .onClick(() => { this.page = 'home'; })
+
+        Text('未开启的权限会导致对应功能不可用。').fontSize(9).fontColor(COLOR_SUB)
+      }.width('100%').padding({ left: 18, right: 18, top: 18, bottom: 24 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
+  }
+
+  @Builder
+  private permissionRow(label: string, granted: boolean): void {
+    Row() {
+      Text(label).fontSize(12).fontColor(COLOR_INK).layoutWeight(1)
+      Text(granted ? '已开启' : '未开启')
+        .fontSize(11)
+        .fontColor(granted ? '#067647' : '#B54708')
+    }
+    .width('100%').padding({ top: 8, bottom: 8 })
+    .onClick(() => {
+      if (!granted) this.openAppSettings();
+    })
+  }
+
+  /** 刷新权限状态。 */
+  private async refreshPermissions(): Promise<void> {
+    try {
+      const at = abilityAccessCtrl.createAtManager();
+      const tokenId = this.context().applicationInfo.accessTokenId;
+      const check = async (perm: Permissions): Promise<boolean> => {
+        try {
+          const state = await at.checkAccessToken(tokenId, perm);
+          return state === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED;
+        } catch (e) {
+          return false;
+        }
+      };
+      this.permMic = await check('ohos.permission.MICROPHONE');
+      this.permCamera = await check('ohos.permission.CAMERA');
+      this.permLocation = await check('ohos.permission.LOCATION');
+      this.permBluetooth = await check('ohos.permission.ACCESS_BLUETOOTH');
+      try {
+        this.permNotify = await notificationManager.isNotificationEnabled();
+      } catch (e) {
+        this.permNotify = false;
+      }
+    } catch (e) {
+      console.warn(`[Perm] refresh failed err=${e}`);
+    }
+  }
+
+  /** 一键申请运行时权限。 */
+  private async requestAllPermissions(): Promise<void> {
+    try {
+      const at = abilityAccessCtrl.createAtManager();
+      const perms: Permissions[] = [
+        'ohos.permission.MICROPHONE',
+        'ohos.permission.CAMERA',
+        'ohos.permission.LOCATION',
+        'ohos.permission.APPROXIMATELY_LOCATION',
+        'ohos.permission.ACCESS_BLUETOOTH'
+      ];
+      await at.requestPermissionsFromUser(this.context(), perms);
+    } catch (e) {
+      console.warn(`[Perm] request failed err=${e}`);
+    }
+    await this.refreshPermissions();
+  }
+
+  /** 直达本应用的系统设置页。 */
+  private openAppSettings(): void {
+    try {
+      const info = bundleManager.getBundleInfoForSelfSync(
+        bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
+      const want: Want = {
+        bundleName: 'com.huawei.hmos.settings',
+        abilityName: 'com.huawei.hmos.settings.MainAbility',
+        uri: 'application_info_entry',
+        parameters: { pushParams: info.name }
+      };
+      this.context().startAbility(want).catch(() => {
+        this.openFallbackSettings();
+      });
+      promptAction.showToast({ message: '请在系统设置里把权限改为「允许」' });
+    } catch (e) {
+      this.openFallbackSettings();
+    }
+  }
+
+  /** 系统通知设置页。 */
+  private openNotificationSettings(): void {
+    try {
+      const want: Want = {
+        bundleName: 'com.huawei.hmos.settings',
+        abilityName: 'com.huawei.hmos.settings.MainAbility',
+        uri: 'system_settings_notification'
+      };
+      this.context().startAbility(want).catch(() => {
+        this.openAppSettings();
+      });
+    } catch (e) {
+      this.openAppSettings();
+    }
+  }
+
+  private openFallbackSettings(): void {
+    try {
+      const want: Want = {
+        bundleName: 'com.huawei.hmos.settings',
+        abilityName: 'com.huawei.hmos.settings.MainAbility'
+      };
+      this.context().startAbility(want).catch(() => {
+        promptAction.showToast({ message: '请打开 系统设置 → 应用 → 灵动康养云' });
+      });
+    } catch (e) {
+      promptAction.showToast({ message: '请打开 系统设置 → 应用 → 灵动康养云' });
+    }
+  }
+
   @Builder
   private inviteLandingView(): void {
     Scroll() {
@@ -11205,7 +12115,7 @@ struct Index {
           TextInput({ placeholder: $r('app.string.hmsg_271a3d8ecdf7'), text: this.inviteLandingCode })
             .onChange((v: string) => { this.inviteLandingCode = v.toUpperCase(); })
             .height(44).layoutWeight(1).fontSize(12)
-          Button(this.inviteLandingChecking ? '校验中…' : '校验')
+          Button(this.inviteLandingChecking ? $r('app.string.ui_verifying') : $r('app.string.ui_verify'))
             .height(44).fontSize(11).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
             .enabled(!this.inviteLandingChecking)
             .onClick(() => { this.validateLandingInvite(); })
@@ -11325,26 +12235,26 @@ struct Index {
         Row() {
           Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text('语音记录').fontSize(22).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_voice_records')).fontSize(22).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
-          Text('刷新').fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(12).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadVoiceHistory(); })
         }.width('100%').padding({ top: 14, bottom: 8 })
         if (this.voiceHistoryLoading) {
-          Text('正在读取语音记录…').fontSize(12).fontColor(COLOR_SUB).margin({ top: 20 })
+          Text($r('app.string.ui_reading_voice')).fontSize(12).fontColor(COLOR_SUB).margin({ top: 20 })
         } else if (this.voiceHistoryItems.length === 0) {
-          Text('暂无语音记录，唤醒小安说一句话就会出现在这里。').fontSize(12)
+          Text($r('app.string.ui_no_voice_records')).fontSize(12)
             .fontColor(COLOR_SUB).margin({ top: 20 })
         } else {
           ForEach(this.voiceHistoryItems, (item: VoiceUtteranceItem) => {
             Column() {
               Row() {
                 Text(item.created_at ?? '').fontSize(9).fontColor(COLOR_SUB).layoutWeight(1)
-                Text(item.status === 'undone' ? '已撤销'
-                  : (item.status === 'pending' ? '待确认' : '已存档'))
+                Text(item.status === 'undone' ? $r('app.string.ui_revoked')
+                  : (item.status === 'pending' ? $r('app.string.ui_pending_confirm') : $r('app.string.ui_archived')))
                   .fontSize(9).fontColor(COLOR_PURPLE_DEEP)
               }.width('100%')
-              Text(item.intent ?? '语音记录').fontSize(11).fontColor(COLOR_PURPLE)
+              Text(item.intent ?? $r('app.string.ui_voice_records')).fontSize(11).fontColor(COLOR_PURPLE)
                 .margin({ top: 6 })
               Text(item.transcript ?? '').fontSize(13).fontColor(COLOR_INK)
                 .margin({ top: 4 }).maxLines(4)
@@ -11357,95 +12267,50 @@ struct Index {
     }.height('100%').width('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
   }
 
-  @Builder
-  private onboardingView(): void {
+    @Builder
+onboardingView(): void {
     Scroll() {
       Column() {
         Text('WELCOME').fontSize(9).fontWeight(FontWeight.Medium).letterSpacing(1.44)
           .fontColor(COLOR_PURPLE).margin({ top: 18 })
-        Text($r('app.string.hui_e79d2b9aabc7')).fontSize(24).fontWeight(FontWeight.Medium)
+        Text('完善健康档案').fontSize(24).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 6 })
-        Text(`步骤 ${this.onbStep + 1} / 4 · ${['个人资料', '身体信息', '健康史', '确认保存'][this.onbStep]}`)
+        Text(`步骤 ${this.onbStep + 1} / 4 · ${['基本信息与家庭', '健康情况', '病例记录', '体检记录'][this.onbStep]}`)
           .fontSize(11).fontColor(COLOR_PURPLE_DEEP).margin({ top: 8 })
+
         if (this.onbStep === 0) {
-          TextInput({ placeholder: $r('app.string.hmsg_be4c2616b177'), text: this.onbName })
-            .height(50).fontSize(14).fontColor(COLOR_INK)
-            .backgroundColor(COLOR_CARD).borderRadius(14)
-            .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
-            .onChange((v: string) => { this.onbName = v; }).margin({ top: 16 })
-          TextInput({ placeholder: $r('app.string.hmsg_ded1020a7cac'), text: this.onbGender })
-            .height(50).fontSize(14).fontColor(COLOR_INK)
-            .backgroundColor(COLOR_CARD).borderRadius(14)
-            .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
-            .onChange((v: string) => { this.onbGender = v; }).margin({ top: 12 })
-          Row() {
-            Text(this.onbBirth.length > 0 ? this.onbBirth : this.textOf($r('app.string.h6_date_select')))
-              .fontSize(14).fontColor(this.onbBirth.length > 0 ? COLOR_INK : COLOR_MUTED)
-              .layoutWeight(1)
-            Image($r('app.media.hp_chevron_muted')).width(16).height(16)
-          }
-          .height(50).padding({ left: 14, right: 14 }).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).margin({ top: 12 })
-          .onClick(() => { this.openDatePicker('onbBirth'); })
+          this.onbPersonalSection()
         } else if (this.onbStep === 1) {
-          TextInput({ placeholder: $r('app.string.hmsg_338681292ca1'), text: this.onbHeight })
-            .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
-            .backgroundColor(COLOR_CARD).borderRadius(14)
-            .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
-            .onChange((v: string) => { this.onbHeight = v; }).margin({ top: 16 })
-          TextInput({ placeholder: $r('app.string.hmsg_1b1ba27447b3'), text: this.onbWeight })
-            .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
-            .backgroundColor(COLOR_CARD).borderRadius(14)
-            .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
-            .onChange((v: string) => { this.onbWeight = v; }).margin({ top: 12 })
-          TextInput({ placeholder: $r('app.string.hmsg_d665968de1c9'), text: this.onbCity })
-            .height(50).fontSize(14).fontColor(COLOR_INK)
-            .backgroundColor(COLOR_CARD).borderRadius(14)
-            .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
-            .onChange((v: string) => { this.onbCity = v; }).margin({ top: 12 })
+          this.onbHealthSection()
         } else if (this.onbStep === 2) {
-          Text('既往病史（一行一项，可留空）').fontSize(12).fontColor(COLOR_INK).margin({ top: 16 })
-          TextArea({ placeholder: '例如：高血压 10 年；青霉素过敏', text: this.onbHistory })
-            .height(150).fontSize(14).fontColor(COLOR_INK)
-            .backgroundColor(COLOR_CARD).borderRadius(14)
-            .border({ width: 1, color: '#E6E3F4' }).padding(12)
-            .onChange((v: string) => { this.onbHistory = v; }).margin({ top: 8 })
+          this.onbCaseSection()
         } else {
-          Text('请确认以下信息').fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
-          Text(`姓名：${this.onbName}`).fontSize(13).fontColor(COLOR_INK).margin({ top: 10 })
-          Text(`性别：${this.onbGender}`).fontSize(13).fontColor(COLOR_INK).margin({ top: 6 })
-          Text(`生日：${this.onbBirth}`).fontSize(13).fontColor(COLOR_INK).margin({ top: 6 })
-          Text(`身高/体重：${this.onbHeight} cm / ${this.onbWeight} kg`).fontSize(13)
-            .fontColor(COLOR_INK).margin({ top: 6 })
-          Text(`城市：${this.onbCity}`).fontSize(13).fontColor(COLOR_INK).margin({ top: 6 })
-          Text(`健康史：${this.onbHistory.length > 0 ? this.onbHistory : '未填写'}`).fontSize(13)
-            .fontColor(COLOR_INK).margin({ top: 6 }).maxLines(4)
+          this.onbCheckupSection()
         }
+
         if (this.error.length > 0) {
-          Text(localizeError(this.error)).fontSize(11).fontColor('#D95F1A').margin({ top: 10 })
+          Text(this.error).fontSize(12).fontColor(COLOR_RED).margin({ top: 14 })
         }
+
         Row() {
           if (this.onbStep > 0) {
-            Text('上一步').fontSize(13).fontColor(COLOR_PURPLE).layoutWeight(1)
-              .textAlign(TextAlign.Center).height(42).borderRadius(21)
-              .backgroundColor('#F0EDFF').margin({ right: 8 })
-              .onClick(() => { this.onbStep = this.onbStep - 1; })
+            Text('上一步').fontSize(14).fontColor(COLOR_PURPLE_DEEP)
+              .layoutWeight(1).height(42).textAlign(TextAlign.Center).borderRadius(21)
+              .backgroundColor(COLOR_LAVENDER)
+              .onClick(() => { this.error = ''; this.onbStep = this.onbStep - 1; })
           }
           Text(this.onbStep === 3
-            ? (this.submitting ? $r('app.string.hp_onb_submitting') : $r('app.string.hp_onb_submit'))
+            ? (this.submitting ? '保存中…' : '保存档案')
             : '下一步')
             .fontSize(14).fontWeight(FontWeight.Medium).fontColor('#FFFFFF')
             .layoutWeight(1).height(42).textAlign(TextAlign.Center).borderRadius(21)
             .backgroundColor(COLOR_PURPLE)
             .opacity(this.submitting ? 0.55 : 1)
             .enabled(!this.submitting)
+            .margin({ left: this.onbStep > 0 ? 10 : 0 })
             .onClick(() => {
               if (this.onbStep < 3) {
-                if (this.onbStep === 0 && this.onbName.trim().length === 0) {
-                  this.error = '请填写姓名';
-                  return;
-                }
+                if (!this.validateOnbStep(this.onbStep)) return;
                 this.error = '';
                 this.onbStep = this.onbStep + 1;
               } else {
@@ -11453,13 +12318,314 @@ struct Index {
               }
             })
         }.width('100%').margin({ top: 22 })
-        Text($r('app.string.hp_footer_profile')).fontSize(9).fontColor(COLOR_MUTED)
+        Text('档案用于生成个性化康养建议；不采集身份证号、住址等无关信息。')
+          .fontSize(9).fontColor(COLOR_MUTED)
           .lineHeight(13).margin({ top: 16 })
       }
       .width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, bottom: 60 })
     }
     .height('100%').width('100%').backgroundColor(COLOR_BG)
     .scrollBar(BarState.Off).edgeEffect(EdgeEffect.None)
+  }
+
+  /** STEP 01 基本信息与家庭（对齐 Android buildPersonalStep）。 */
+  @Builder
+  onbPersonalSection(): void {
+    Column() {
+      Text('使用方式').fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
+      Row() {
+        Text('个人使用').fontSize(13).layoutWeight(1).height(38)
+          .textAlign(TextAlign.Center).borderRadius(19)
+          .fontColor(this.onbMode === 'personal' ? '#FFFFFF' : COLOR_PURPLE_DEEP)
+          .backgroundColor(this.onbMode === 'personal' ? COLOR_PURPLE : COLOR_LAVENDER)
+          .onClick(() => { this.onbMode = 'personal'; })
+        Text('家庭共享').fontSize(13).layoutWeight(1).height(38).margin({ left: 8 })
+          .textAlign(TextAlign.Center).borderRadius(19)
+          .fontColor(this.onbMode === 'family' ? '#FFFFFF' : COLOR_PURPLE_DEEP)
+          .backgroundColor(this.onbMode === 'family' ? COLOR_PURPLE : COLOR_LAVENDER)
+          .onClick(() => { this.onbMode = 'family'; })
+      }.width('100%').margin({ top: 8 })
+
+      if (this.onbMode === 'family') {
+        TextInput({ placeholder: '家庭名称（默认 我的家庭）', text: this.onbFamilyName })
+          .height(50).fontSize(14).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .onChange((v: string) => { this.onbFamilyName = v; }).margin({ top: 12 })
+        TextInput({ placeholder: '家庭人数（2–20）', text: this.onbFamilySize })
+          .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .onChange((v: string) => { this.onbFamilySize = v; }).margin({ top: 12 })
+      }
+
+      TextInput({ placeholder: '姓名', text: this.onbName })
+        .height(50).fontSize(14).fontColor(COLOR_INK)
+        .backgroundColor(COLOR_CARD).borderRadius(14)
+        .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+        .onChange((v: string) => { this.onbName = v; }).margin({ top: 12 })
+
+      Text('性别').fontSize(12).fontColor(COLOR_SUB).margin({ top: 14 })
+      Row() {
+        ForEach(['男', '女', '不便说明'], (label: string) => {
+          Text(label).fontSize(13).layoutWeight(1).height(38)
+            .textAlign(TextAlign.Center).borderRadius(19)
+            .fontColor(this.onbGender === label ? '#FFFFFF' : COLOR_PURPLE_DEEP)
+            .backgroundColor(this.onbGender === label ? COLOR_PURPLE : COLOR_LAVENDER)
+            .onClick(() => { this.onbGender = label; })
+        }, (label: string) => label)
+      }.width('100%').margin({ top: 8 })
+
+      Row() {
+        Text(this.onbBirth.length > 0 ? this.onbBirth : '生日（点击选择日期）')
+          .fontSize(14).fontColor(this.onbBirth.length > 0 ? COLOR_INK : COLOR_MUTED)
+          .layoutWeight(1)
+        Image($r('app.media.hp_chevron_muted')).width(16).height(16)
+      }
+      .height(50).padding({ left: 14, right: 14 }).width('100%')
+      .backgroundColor(COLOR_CARD).borderRadius(14)
+      .border({ width: 1, color: '#E6E3F4' }).margin({ top: 12 })
+      .onClick(() => { this.openDatePicker('onbBirth'); })
+
+      TextInput({ placeholder: '手机号', text: this.onbPhone })
+        .height(50).fontSize(14).type(InputType.PhoneNumber).fontColor(COLOR_INK)
+        .backgroundColor(COLOR_CARD).borderRadius(14)
+        .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+        .onChange((v: string) => { this.onbPhone = v; }).margin({ top: 12 })
+
+      Row() {
+        TextInput({ placeholder: '身高 cm', text: this.onbHeight })
+          .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .layoutWeight(1).onChange((v: string) => { this.onbHeight = v; })
+        TextInput({ placeholder: '体重 kg', text: this.onbWeight })
+          .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .layoutWeight(1).margin({ left: 8 }).onChange((v: string) => { this.onbWeight = v; })
+      }.width('100%').margin({ top: 12 })
+
+      TextInput({ placeholder: '所在城市', text: this.onbCity })
+        .height(50).fontSize(14).fontColor(COLOR_INK)
+        .backgroundColor(COLOR_CARD).borderRadius(14)
+        .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+        .onChange((v: string) => { this.onbCity = v; }).margin({ top: 12 })
+    }.width('100%').alignItems(HorizontalAlign.Start)
+  }
+
+  /** STEP 02 健康情况（对齐 Android buildHealthStep）。 */
+  @Builder
+  onbHealthSection(): void {
+    Column() {
+      Text('记录长期关注的情况、过敏或日常用药，可留空。')
+        .fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
+      ForEach(this.onbConditions, (row: OnboardingConditionRow, idx: number) => {
+        Column() {
+          Row() {
+            Text('健康情况').fontSize(12).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
+              .layoutWeight(1)
+            Text('删除').fontSize(11).fontColor(COLOR_RED)
+              .onClick(() => { this.onbConditions.splice(idx, 1); })
+          }.width('100%')
+          TextInput({ placeholder: '情况名称（如 高血压、过敏）', text: row.condition })
+            .height(46).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .onChange((v: string) => { this.onbConditions[idx].condition = v; }).margin({ top: 8 })
+          TextInput({ placeholder: '年份（可留空）', text: row.year })
+            .height(46).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .onChange((v: string) => { this.onbConditions[idx].year = v; }).margin({ top: 8 })
+          Row() {
+            ForEach(['稳定', '观察中', '已康复', '需关注'], (st: string) => {
+              Text(st).fontSize(11).height(30).padding({ left: 10, right: 10 })
+                .borderRadius(15).margin({ right: 6 })
+                .fontColor(row.status === st ? '#FFFFFF' : COLOR_PURPLE_DEEP)
+                .backgroundColor(row.status === st ? COLOR_PURPLE : COLOR_LAVENDER)
+                .onClick(() => { this.onbConditions[idx].status = st; })
+            }, (st: string) => st)
+          }.width('100%').margin({ top: 8 })
+          TextArea({ placeholder: '备注（可留空）', text: row.notes })
+            .height(70).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding(10)
+            .onChange((v: string) => { this.onbConditions[idx].notes = v; }).margin({ top: 8 })
+        }
+        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(16)
+        .alignItems(HorizontalAlign.Start).margin({ top: 10 })
+      }, (row: OnboardingConditionRow, idx: number) => `${idx}`)
+      Text('＋ 添加一条健康情况').fontSize(13).fontColor(COLOR_PURPLE_DEEP)
+        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(20)
+        .backgroundColor(COLOR_LAVENDER).margin({ top: 10 })
+        .onClick(() => {
+          this.onbConditions.push({ condition: '', year: '', status: '稳定', notes: '' });
+        })
+    }.width('100%').alignItems(HorizontalAlign.Start)
+  }
+
+  /** STEP 03 病例记录（对齐 Android buildCaseStep）。 */
+  @Builder
+  onbCaseSection(): void {
+    Column() {
+      Text('记录值得留档的就诊经历与结果，可留空。')
+        .fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
+      ForEach(this.onbCases, (row: OnboardingCaseRow, idx: number) => {
+        Column() {
+          Row() {
+            Text('病例').fontSize(12).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
+              .layoutWeight(1)
+            Text('删除').fontSize(11).fontColor(COLOR_RED)
+              .onClick(() => { this.onbCases.splice(idx, 1); })
+          }.width('100%')
+          TextInput({ placeholder: '日期（如 2024-05-01，可留空）', text: row.date })
+            .height(46).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .onChange((v: string) => { this.onbCases[idx].date = v; }).margin({ top: 8 })
+          TextInput({ placeholder: '病例名称', text: row.title })
+            .height(46).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .onChange((v: string) => { this.onbCases[idx].title = v; }).margin({ top: 8 })
+          TextArea({ placeholder: '经过与描述（可留空）', text: row.description })
+            .height(70).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding(10)
+            .onChange((v: string) => { this.onbCases[idx].description = v; }).margin({ top: 8 })
+          TextInput({ placeholder: '结果与后续（可留空）', text: row.outcome })
+            .height(46).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .onChange((v: string) => { this.onbCases[idx].outcome = v; }).margin({ top: 8 })
+        }
+        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(16)
+        .alignItems(HorizontalAlign.Start).margin({ top: 10 })
+      }, (row: OnboardingCaseRow, idx: number) => `${idx}`)
+      Text('＋ 添加一条病例').fontSize(13).fontColor(COLOR_PURPLE_DEEP)
+        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(20)
+        .backgroundColor(COLOR_LAVENDER).margin({ top: 10 })
+        .onClick(() => {
+          this.onbCases.push({ date: '', title: '', description: '', outcome: '' });
+        })
+    }.width('100%').alignItems(HorizontalAlign.Start)
+  }
+
+  /** STEP 04 体检记录 + 文件上传（对齐 Android buildCheckupStep）。 */
+  @Builder
+  onbCheckupSection(): void {
+    Column() {
+      Text('填写最近一次体检的日期、机构与小结，异常项可逐行填写。')
+        .fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
+      ForEach(this.onbCheckups, (row: OnboardingCheckupRow, idx: number) => {
+        Column() {
+          Row() {
+            Text('体检记录').fontSize(12).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
+              .layoutWeight(1)
+            Text('删除').fontSize(11).fontColor(COLOR_RED)
+              .onClick(() => { this.onbCheckups.splice(idx, 1); })
+          }.width('100%')
+          TextInput({ placeholder: '体检日期（如 2024-05-01，可留空）', text: row.date })
+            .height(46).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .onChange((v: string) => { this.onbCheckups[idx].date = v; }).margin({ top: 8 })
+          TextInput({ placeholder: '体检机构（可留空）', text: row.institution })
+            .height(46).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .onChange((v: string) => { this.onbCheckups[idx].institution = v; }).margin({ top: 8 })
+          TextArea({ placeholder: '体检小结（可留空）', text: row.summary })
+            .height(70).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding(10)
+            .onChange((v: string) => { this.onbCheckups[idx].summary = v; }).margin({ top: 8 })
+          TextArea({ placeholder: '异常项（每行一项，可留空）', text: row.abnormal })
+            .height(70).fontSize(13).fontColor(COLOR_INK)
+            .backgroundColor('#FFFFFF').borderRadius(12).padding(10)
+            .onChange((v: string) => { this.onbCheckups[idx].abnormal = v; }).margin({ top: 8 })
+        }
+        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(16)
+        .alignItems(HorizontalAlign.Start).margin({ top: 10 })
+      }, (row: OnboardingCheckupRow, idx: number) => `${idx}`)
+      Text('＋ 添加一条体检记录').fontSize(13).fontColor(COLOR_PURPLE_DEEP)
+        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(20)
+        .backgroundColor(COLOR_LAVENDER).margin({ top: 10 })
+        .onClick(() => {
+          this.onbCheckups.push({ date: '', institution: '', summary: '', abnormal: '' });
+        })
+
+      Column() {
+        Text('体检文件（可选）').fontSize(14).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
+        Text('支持文本、图片等档案文件，单个不超过 20MB；上传后会在后台解析。')
+          .fontSize(11).fontColor(COLOR_SUB).margin({ top: 4 })
+        Text(this.onbUploading ? '上传中…' : '选择文件上传')
+          .fontSize(14).fontColor('#FFFFFF').height(42).width('100%')
+          .textAlign(TextAlign.Center).borderRadius(21)
+          .backgroundColor(COLOR_PURPLE).opacity(this.onbUploading ? 0.55 : 1)
+          .margin({ top: 12 }).enabled(!this.onbUploading)
+          .onClick(() => { this.pickOnbCheckupFile(); })
+      }
+      .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+      .alignItems(HorizontalAlign.Start).margin({ top: 14 })
+    }.width('100%').alignItems(HorizontalAlign.Start)
+  }
+
+  /** 分步校验（与 Android validateStep 一一对应）。 */
+  private validateOnbStep(index: number): boolean {
+    if (index === 0) {
+      if (this.onbName.trim().length === 0) {
+        this.error = '请填写姓名';
+        return false;
+      }
+      if (this.onbMode === 'family') {
+        const size = parseInt(this.onbFamilySize, 10);
+        if (isNaN(size) || size < 2 || size > 20) {
+          this.error = '家庭人数需在 2–20 人之间';
+          return false;
+        }
+      }
+      const phone = this.onbPhone.trim();
+      if (phone.length > 0 && (phone.length < 6 || phone.length > 20)) {
+        this.error = '手机号格式不正确';
+        return false;
+      }
+      const h = parseFloat(this.onbHeight);
+      if (this.onbHeight.trim().length > 0 && (isNaN(h) || h < 30 || h > 250)) {
+        this.error = '身高请填写 30–250 之间的数字';
+        return false;
+      }
+      const w = parseFloat(this.onbWeight);
+      if (this.onbWeight.trim().length > 0 && (isNaN(w) || w < 10 || w > 300)) {
+        this.error = '体重请填写 10–300 之间的数字';
+        return false;
+      }
+      return true;
+    }
+    if (index === 1) {
+      for (let i = 0; i < this.onbConditions.length; i++) {
+        const row = this.onbConditions[i];
+        if (row.condition.trim().length === 0
+          && (row.year.trim().length > 0 || row.notes.trim().length > 0)) {
+          this.error = '请填写健康情况名称，或删除空行';
+          return false;
+        }
+      }
+      return true;
+    }
+    if (index === 2) {
+      for (let i = 0; i < this.onbCases.length; i++) {
+        const row = this.onbCases[i];
+        if (row.title.trim().length === 0
+          && (row.date.trim().length > 0 || row.description.trim().length > 0
+            || row.outcome.trim().length > 0)) {
+          this.error = '请填写病例名称，或删除空行';
+          return false;
+        }
+      }
+      return true;
+    }
+    for (let i = 0; i < this.onbCheckups.length; i++) {
+      const row = this.onbCheckups[i];
+      const lacksCore = row.institution.trim().length === 0 && row.summary.trim().length === 0;
+      const hasOther = row.date.trim().length > 0 || row.abnormal.trim().length > 0;
+      if (lacksCore && hasOther) {
+        this.error = '请填写体检机构或体检小结';
+        return false;
+      }
+    }
+    return true;
   }
 
   private checkupRiskOf(checkup: Checkup): string {
@@ -11596,7 +12762,7 @@ struct Index {
           Column({ space: 8 }) {
             ForEach(this.historyDisplay(), (item: HistoryItem) => {
               Column({ space: 4 }) {
-                Text(item.title ?? '未命名记录').fontSize(14).fontWeight(FontWeight.Bold)
+                Text(item.title ?? $r('app.string.ui_unnamed_record')).fontSize(14).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK)
                 Text(this.tpl($r('app.string.tpl_pair'), [`${item.type ?? this.textOf($r('app.string.w_record'))}`, `${item.occurred_at ?? ''}`]))
                   .fontSize(10).fontColor(COLOR_SUB)
@@ -11668,7 +12834,7 @@ struct Index {
             TextInput({ placeholder: $r('app.string.hmsg_8ec8c8c712be'), text: this.checkupItemUnit })
               .onChange((v: string) => { this.checkupItemUnit = v; }).height(34).fontSize(10).width(58)
           }.width('100%')
-          Button(this.detailLoading ? '保存中…' : '保存体检记录')
+          Button(this.detailLoading ? $r('app.string.hp_onb_submitting') : $r('app.string.ui_save_checkup'))
             .height(34).width('100%').fontSize(11)
             .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
             .enabled(!this.detailLoading)
@@ -11692,14 +12858,14 @@ struct Index {
             ForEach(this.filteredCheckups(), (checkup: Checkup) => {
               Column({ space: 6 }) {
                 Row({ space: 8 }) {
-                  Text(checkup.checkup_date ?? '日期未填').fontSize(15).fontWeight(FontWeight.Bold)
+                  Text(checkup.checkup_date ?? $r('app.string.ui_date_unfilled')).fontSize(15).fontWeight(FontWeight.Bold)
                     .fontColor(COLOR_INK).layoutWeight(1)
                   if (checkup.analysis !== undefined) {
                     this.riskBadge(checkup.analysis ?? {})
                   }
                 }.width('100%')
-                Text(checkup.institution ?? '机构未填').fontSize(11).fontColor(COLOR_SUB)
-                Text(checkup.summary ?? '暂无摘要').fontSize(12).fontColor(COLOR_INK)
+                Text(checkup.institution ?? $r('app.string.ui_org_unfilled')).fontSize(11).fontColor(COLOR_SUB)
+                Text(checkup.summary ?? $r('app.string.ui_no_summary')).fontSize(12).fontColor(COLOR_INK)
                   .maxLines(3).textOverflow({ overflow: TextOverflow.Ellipsis })
                 if (this.mergedNoteOf(checkup as CheckupView).length > 0) {
                   Text(this.mergedNoteOf(checkup as CheckupView)).fontSize(9).fontColor(COLOR_SUB)
@@ -11750,19 +12916,19 @@ struct Index {
           .width('100%').padding({ left: 16 })
       }
       Row({ space: 8 }) {
-        Text('全部').fontSize(11).height(30).padding({ left: 14, right: 14 })
+        Text($r('app.string.pf_all')).fontSize(11).height(30).padding({ left: 14, right: 14 })
           .borderRadius(15).fontColor(this.documentFilter === 'all' ? '#FFFFFF' : COLOR_PURPLE)
           .backgroundColor(this.documentFilter === 'all' ? COLOR_PURPLE : '#F4F2FF')
           .onClick(() => { this.documentFilter = 'all'; })
-        Text('已解析').fontSize(11).height(30).padding({ left: 14, right: 14 })
+        Text($r('app.string.ui_parsed')).fontSize(11).height(30).padding({ left: 14, right: 14 })
           .borderRadius(15).fontColor(this.documentFilter === 'parsed' ? '#FFFFFF' : COLOR_GREEN)
           .backgroundColor(this.documentFilter === 'parsed' ? COLOR_GREEN : '#E9F8F2')
           .onClick(() => { this.documentFilter = 'parsed'; })
-        Text('待解析').fontSize(11).height(30).padding({ left: 14, right: 14 })
+        Text($r('app.string.ui_pending_parse')).fontSize(11).height(30).padding({ left: 14, right: 14 })
           .borderRadius(15).fontColor(this.documentFilter === 'pending' ? '#FFFFFF' : COLOR_ORANGE)
           .backgroundColor(this.documentFilter === 'pending' ? COLOR_ORANGE : '#FFF4EC')
           .onClick(() => { this.documentFilter = 'pending'; })
-        Text('失败').fontSize(11).height(30).padding({ left: 14, right: 14 })
+        Text($r('app.string.ui_failed')).fontSize(11).height(30).padding({ left: 14, right: 14 })
           .borderRadius(15).fontColor(this.documentFilter === 'failed' ? '#FFFFFF' : '#B3261E')
           .backgroundColor(this.documentFilter === 'failed' ? '#B3261E' : '#FDEBE9')
           .onClick(() => { this.documentFilter = 'failed'; })
@@ -11789,7 +12955,7 @@ struct Index {
           Column({ space: 10 }) {
             ForEach(this.filteredDocuments(), (doc: HealthDocument) => {
               Column({ space: 4 }) {
-                Text(doc.title ?? doc.file_name ?? '未命名文档').fontSize(14)
+                Text(doc.title ?? doc.file_name ?? $r('app.string.ui_unnamed_doc')).fontSize(14)
                   .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
                 if (this.mergedNoteOf(doc as HealthDocumentView).length > 0) {
                   Text(this.mergedNoteOf(doc as HealthDocumentView)).fontSize(9).fontColor(COLOR_SUB)
@@ -11883,7 +13049,7 @@ struct Index {
         if (this.error.length > 0) {
           Text(localizeError(this.error)).fontSize(11).fontColor('#D95F1A')
         }
-        Button(this.saving ? '保存中…' : '保存档案')
+        Button(this.saving ? $r('app.string.hp_onb_submitting') : $r('app.string.ui_save_profile'))
           .width('100%').height(46).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
           .enabled(!this.saving)
           .onClick(() => { this.saveProfileEdit(); })
@@ -11902,13 +13068,13 @@ struct Index {
           Blank()
         }.width('100%').padding({ top: 14 })
         Row({ space: 8 }) {
-          Text(this.selectedCheckup.checkup_date ?? '日期未填').fontSize(18)
+          Text(this.selectedCheckup.checkup_date ?? $r('app.string.ui_date_unfilled')).fontSize(18)
             .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
           if (this.selectedCheckup.analysis !== undefined) {
             this.riskBadge(this.selectedCheckup.analysis ?? {})
           }
         }.width('100%')
-        Text(this.selectedCheckup.institution ?? '机构未填').fontSize(12).fontColor(COLOR_SUB)
+        Text(this.selectedCheckup.institution ?? $r('app.string.ui_org_unfilled')).fontSize(12).fontColor(COLOR_SUB)
           .width('100%')
         if (this.selectedCheckup.summary) {
           Text(this.selectedCheckup.summary).fontSize(12).fontColor(COLOR_INK).width('100%')
@@ -11963,7 +13129,7 @@ struct Index {
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading) {
-        Text(this.selectedDocument.title ?? this.selectedDocument.file_name ?? '报告')
+        Text(this.selectedDocument.title ?? this.selectedDocument.file_name ?? this.textOf($r('app.string.ui_report')))
           .fontSize(18).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).width('100%')
         Text(this.tpl($r('app.string.tpl_status'), [`${this.selectedDocument.status ?? this.textOf($r('app.string.w_unknown'))}`])).fontSize(11)
           .fontColor(COLOR_SUB).width('100%')
@@ -11971,7 +13137,7 @@ struct Index {
           Text(this.selectedDocument.error).fontSize(11).fontColor('#D95F1A').width('100%')
         }
         Scroll() {
-          Text(this.selectedDocument.raw_text ?? '解析原文尚未生成，点右上角「解析」触发。')
+          Text(this.selectedDocument.raw_text ?? this.textOf($r('app.string.ui_parse_pending_hint')))
             .fontSize(12).lineHeight(20).fontColor(COLOR_INK).width('100%')
         }.layoutWeight(1)
       }
@@ -12046,7 +13212,7 @@ struct Index {
           }
           ForEach(this.goals, (goal: HealthGoal) => {
             Column({ space: 4 }) {
-              Text(goal.title ?? '未命名目标').fontSize(14).fontWeight(FontWeight.Bold)
+              Text(goal.title ?? $r('app.string.ui_unnamed_goal')).fontSize(14).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_INK)
               if (goal.current_value !== undefined || goal.target_value !== undefined) {
                 Text(this.tpl($r('app.string.tpl_goal_progress'), [`${goal.current_value ?? '--'}`, `${goal.target_value ?? '--'}`, `${goal.unit ?? ''}`]))
@@ -12082,7 +13248,7 @@ struct Index {
           }
           ForEach(this.tasks, (task: HealthTask) => {
             Column({ space: 6 }) {
-              Text(task.title ?? '未命名任务').fontSize(13).fontWeight(FontWeight.Medium)
+              Text(task.title ?? $r('app.string.ui_unnamed_task')).fontSize(13).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK)
               Text(`${task.task_type ?? ''} · ${task.status ?? ''} · ${task.next_due_at ?? task.due_at ?? ''}`)
                 .fontSize(10).fontColor(COLOR_SUB)
@@ -12126,7 +13292,7 @@ struct Index {
               .fontColor('#B65A1C')
             ForEach(this.profileUpdates, (update: ProfileUpdate) => {
               Row() {
-                Text(update.title ?? update.field ?? '档案更新建议').fontSize(12)
+                Text(update.title ?? update.field ?? $r('app.string.ui_profile_update_advice')).fontSize(12)
                   .fontColor(COLOR_INK).layoutWeight(1)
                 Button($r('app.string.hui_4562024ddec7')).fontSize(10).height(28).backgroundColor('#E8F7EF')
                   .fontColor('#2E6B57')
@@ -12143,7 +13309,7 @@ struct Index {
           }
           ForEach(this.timelineDisplay(), (item: TimelineItem) => {
             Column({ space: 3 }) {
-              Text(item.title ?? '未命名事件').fontSize(13).fontWeight(FontWeight.Medium)
+              Text(item.title ?? $r('app.string.ui_unnamed_event')).fontSize(13).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK)
               Text(`${item.event_type ?? ''} · ${item.event_time ?? ''}`).fontSize(10)
                 .fontColor(COLOR_SUB)
@@ -12288,13 +13454,13 @@ struct Index {
           .width('100%').padding({ left: 16 })
       }
       Column({ space: 8 }) {
-        Text('小智语音设备').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-        Text('为小智语音设备生成 6 位配对码，输入到设备后即可绑定到当前家庭。')
+        Text($r('app.string.ui_xiaozhi_device')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.ui_xiaozhi_bind_desc'))
           .fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
-        TextInput({ placeholder: '设备名称，如：客厅小智', text: this.devicePairName })
+        TextInput({ placeholder: $r('app.string.ui_device_name_ph'), text: this.devicePairName })
           .height(38).fontSize(11)
           .onChange((v: string) => { this.devicePairName = v; })
-        Button(this.devicePairBusy ? '处理中…' : '生成配对码').height(38).width('100%').fontSize(11)
+        Button(this.devicePairBusy ? $r('app.string.ui_processing') : $r('app.string.ui_gen_pair_code')).height(38).width('100%').fontSize(11)
           .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
           .enabled(!this.devicePairBusy)
           .onClick(() => { this.createDevicePairCode(); })
@@ -12304,10 +13470,10 @@ struct Index {
             Text(`有效期至 ${this.devicePairExpires}`).fontSize(9).fontColor(COLOR_SUB)
           }
         }
-        TextInput({ placeholder: '输入设备端生成的 6 位配对码', text: this.devicePairInput })
+        TextInput({ placeholder: $r('app.string.ui_pair_code_ph'), text: this.devicePairInput })
           .height(38).fontSize(11).type(InputType.Number)
           .onChange((v: string) => { this.devicePairInput = v; })
-        Button(this.devicePairBusy ? '配对中…' : '完成配对').height(38).width('100%').fontSize(11)
+        Button(this.devicePairBusy ? $r('app.string.ui_pairing') : $r('app.string.ui_complete_pairing')).height(38).width('100%').fontSize(11)
           .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
           .enabled(!this.devicePairBusy)
           .onClick(() => { this.pairDeviceByInput(); })
@@ -12317,7 +13483,7 @@ struct Index {
         Row() {
           Text($r('app.string.hui_c26b7c3462c0')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .layoutWeight(1)
-          Button(this.bleScanning ? '停止扫描' : '扫描').fontSize(10).height(32)
+          Button(this.bleScanning ? $r('app.string.ui_stop_scan') : $r('app.string.ui_scan')).fontSize(10).height(32)
             .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
             .onClick(() => { this.startBleScan(); })
         }.width('100%')
@@ -12363,7 +13529,7 @@ struct Index {
           Column({ space: 8 }) {
             ForEach(this.devices, (device: DeviceInfo) => {
               Column({ space: 4 }) {
-                Text(device.name ?? '未命名设备').fontSize(14).fontWeight(FontWeight.Bold)
+                Text(device.name ?? $r('app.string.ui_unnamed_device')).fontSize(14).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK)
                 Text(`${device.platform ?? ''} · ${device.device_model ?? ''}`).fontSize(10)
                   .fontColor(COLOR_SUB)
@@ -12371,7 +13537,7 @@ struct Index {
                   Text(this.tpl($r('app.string.tpl_device_status'), [`${device.status ?? this.textOf($r('app.string.w_unknown'))}`, `${device.last_sync_at ?? '--'}`]))
                     .fontSize(10).fontColor(COLOR_PURPLE).layoutWeight(1)
                   if ((device.status ?? '') !== 'revoked') {
-                    Text('解绑').fontSize(10).fontColor('#B42318')
+                    Text($r('app.string.ui_unbind')).fontSize(10).fontColor('#B42318')
                       .padding({ left: 8, right: 8, top: 4, bottom: 4 })
                       .backgroundColor('#FFF1F0').borderRadius(10)
                       .onClick(() => { this.confirmUnbindDevice(device); })
@@ -12421,7 +13587,7 @@ struct Index {
             Text(`${index + 1}. ${question}`).fontSize(12).fontColor(COLOR_INK)
             Row({ space: 4 }) {
               ForEach([0, 1, 2, 3], (score: number) => {
-                Text(['完全不会', '几天', '一半以上', '几乎每天'][score])
+                Text([$r('app.string.ui_never'), $r('app.string.ui_a_few_days'), $r('app.string.ui_over_half'), $r('app.string.ui_almost_daily')][score])
                   .fontSize(9)
                   .padding({ left: 5, right: 5, top: 4, bottom: 4 })
                   .backgroundColor((this.mentalAnswers[index] ?? 0) === score ? '#DCD5FF' : '#F4F2FF')
@@ -12432,7 +13598,7 @@ struct Index {
           }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(12)
         }, (question: string, index: number) => `${index}`)
-        Button(this.clinicalLoading ? '计算中…' : '提交并计算')
+        Button(this.clinicalLoading ? $r('app.string.ui_calculating') : $r('app.string.ui_submit_calc'))
           .height(40).width('100%').backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
           .enabled(!this.clinicalLoading)
           .onClick(() => { this.submitMental(); })
@@ -12540,7 +13706,7 @@ struct Index {
           .fontSize(10).fontColor(COLOR_SUB)
         Column({ space: 4 }) {
           Text($r('app.string.hui_7f06ec27ae46')).fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text(this.modelName.length > 0 ? `${this.modelName}  (${this.modelId})` : '系统默认模型')
+          Text(this.modelName.length > 0 ? `${this.modelName}  (${this.modelId})` : $r('app.string.ui_sys_default_model'))
             .fontSize(11).fontColor(COLOR_PURPLE)
           if (this.modelProvider.length > 0) {
             Text(this.tpl($r('app.string.tpl_supplier'), [`${this.modelProvider}`])).fontSize(9).fontColor(COLOR_SUB)
@@ -12574,7 +13740,7 @@ struct Index {
               .onChange((v: string) => { this.providerNewLabel = v; }).height(38).fontSize(11)
             TextInput({ placeholder: $r('app.string.hmsg_6c14e3750d21'), text: this.providerNewBase })
               .onChange((v: string) => { this.providerNewBase = v; }).height(38).fontSize(11)
-            Button(this.modelManageBusy ? '处理中…' : '创建供应商')
+            Button(this.modelManageBusy ? $r('app.string.ui_processing') : $r('app.string.ui_create_supplier'))
               .width('100%').height(38).fontSize(11).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
               .enabled(!this.modelManageBusy)
               .onClick(() => { this.createCustomProvider(); })
@@ -12594,18 +13760,18 @@ struct Index {
             TextInput({ placeholder: $r('app.string.hmsg_3bf58a94057f'), text: this.modelBaseUrl })
               .onChange((v: string) => { this.modelBaseUrl = v; }).height(38).fontSize(11)
             Row({ space: 8 }) {
-              Button(this.modelManageBusy ? '保存中…' : '保存').height(34).fontSize(10).layoutWeight(1)
+              Button(this.modelManageBusy ? $r('app.string.hp_onb_submitting') : $r('app.string.hp_uc_save')).height(34).fontSize(10).layoutWeight(1)
                 .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
                 .enabled(!this.modelManageBusy)
                 .onClick(() => { this.saveProviderConfig(); })
-              Button(this.modelManageBusy ? '验证中…' : '验证 Key').height(34).fontSize(10).layoutWeight(1)
+              Button(this.modelManageBusy ? $r('app.string.ui_verifying_key') : $r('app.string.ui_verify_key')).height(34).fontSize(10).layoutWeight(1)
                 .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
                 .enabled(!this.modelManageBusy)
                 .onClick(() => { this.verifyProviderKey(); })
             }.width('100%')
             if (this.modelVerifyMessage.length > 0) {
               Text(this.modelVerifyMessage).fontSize(10)
-                .fontColor(this.modelVerifyMessage.includes('通过') || this.modelVerifyMessage.includes('已保存') ? '#067647' : '#B42318')
+                .fontColor(this.modelVerifyMessage.includes(this.textOf($r('app.string.ui_pass'))) || this.modelVerifyMessage.includes(this.textOf($r('app.string.care_saved'))) ? '#067647' : '#B42318')
             }
             Divider().color('#EDEBFA')
             Text($r('app.string.hui_a5ddc0524d43')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -12622,7 +13788,7 @@ struct Index {
                   .onClick(() => { this.modelManageType = type; })
               }, (type: string) => type)
             }.width('100%')
-            Button(this.modelManageBusy ? '保存中…' : (this.editingModelId.length > 0 ? '保存模型' : '添加模型'))
+            Button(this.modelManageBusy ? $r('app.string.hp_onb_submitting') : (this.editingModelId.length > 0 ? $r('app.string.ui_save_model') : $r('app.string.ui_add_model')))
               .width('100%').height(36).fontSize(11).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
               .enabled(!this.modelManageBusy)
               .onClick(() => { this.createCustomModel(); })
@@ -12631,7 +13797,7 @@ struct Index {
         ForEach(this.modelProviders, (provider: ModelProviderItem) => {
           Column({ space: 5 }) {
             Row() {
-              Text(provider.label ?? provider.name ?? provider.id ?? '供应商').fontSize(12)
+              Text(provider.label ?? provider.name ?? provider.id ?? $r('app.string.ui_supplier')).fontSize(12)
                 .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
               if (provider.is_builtin === false) {
                 Text($r('app.string.hui_3755f56f2f83')).fontSize(9).fontColor('#D95F1A').margin({ right: 10 })
@@ -12667,7 +13833,7 @@ struct Index {
           ForEach(this.customProviders(), (provider: ProviderConfigItem) => {
             Column({ space: 4 }) {
               Row() {
-                Text(provider.label ?? provider.name ?? '自定义供应商').fontSize(12)
+                Text(provider.label ?? provider.name ?? $r('app.string.ui_custom_supplier')).fontSize(12)
                   .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
                 Text($r('app.string.hui_d7d7ce790b9a')).fontSize(9).fontColor(COLOR_PURPLE).margin({ right: 10 })
                   .onClick(() => {
@@ -12746,10 +13912,10 @@ struct Index {
           Text(this.tpl($r('app.string.tpl_version'), [`${this.appVersionName}`])).fontSize(10).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
-        Button('后台监测设置').height(42).width('100%').fontSize(12)
+        Button($r('app.string.os_monitor')).height(42).width('100%').fontSize(12)
           .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'monitor'; })
-        Button('检查更新').height(42).width('100%').fontSize(12)
+        Button($r('app.string.upd_check')).height(42).width('100%').fontSize(12)
           .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
           .onClick(() => { this.page = 'updates'; })
       }.padding({ left: 16, right: 16, bottom: 80 })
@@ -12771,7 +13937,7 @@ struct Index {
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading) {
           Column({ space: 5 }) {
-            Text(this.selectedConsultationRecord.chief_complaint ?? '咨询记录').fontSize(16)
+            Text(this.selectedConsultationRecord.chief_complaint ?? $r('app.string.ui_consult_records')).fontSize(16)
               .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Text(`${this.selectedConsultationRecord.created_at ?? ''} · ${this.selectedConsultationRecord.status ?? ''}`)
               .fontSize(10).fontColor(COLOR_SUB)
@@ -12781,8 +13947,8 @@ struct Index {
           .backgroundColor(COLOR_CARD).borderRadius(14)
           ForEach(['subjective', 'objective', 'assessment', 'plan'], (section: string) => {
             Column({ space: 3 }) {
-              Text(section === 'subjective' ? 'S · 主观' : section === 'objective' ? 'O · 客观' :
-                section === 'assessment' ? 'A · 评估' : 'P · 计划')
+              Text(section === 'subjective' ? $r('app.string.ui_soap_s') : section === 'objective' ? $r('app.string.ui_soap_o') :
+                section === 'assessment' ? $r('app.string.ui_soap_a') : $r('app.string.ui_soap_p'))
                 .fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
               Text(section === 'subjective' ? (this.selectedConsultationRecord.subjective ?? '') :
                 section === 'objective' ? (this.selectedConsultationRecord.objective ?? '') :
@@ -12892,7 +14058,7 @@ struct Index {
           TextInput({ placeholder: $r('app.string.hmsg_fe8aa4ef93bd'), text: this.soapSex })
             .onChange((v: string) => { this.soapSex = v; }).layoutWeight(1).height(40)
         }
-        Button(this.clinicalLoading ? '生成中…' : '生成 SOAP 记录')
+        Button(this.clinicalLoading ? $r('app.string.ui_generating') : $r('app.string.ui_soap_record'))
           .height(40).width('100%').backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
           .enabled(!this.clinicalLoading)
           .onClick(() => { this.submitSoap(); })
@@ -12915,7 +14081,7 @@ struct Index {
           .margin({ top: 6 })
         ForEach(this.consultations, (record: ConsultationRecord) => {
           Column({ space: 3 }) {
-            Text(record.chief_complaint ?? '咨询记录').fontSize(12).fontWeight(FontWeight.Bold)
+            Text(record.chief_complaint ?? $r('app.string.ui_consult_records')).fontSize(12).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
               .onClick(() => { this.openConsultationRecord(record); })
             Text(`${record.created_at ?? ''} · ${record.status ?? ''}`).fontSize(10)
@@ -12944,7 +14110,7 @@ struct Index {
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading) {
-          Text(this.selectedCoach.realName ?? '康养师').fontSize(20)
+          Text(this.selectedCoach.realName ?? $r('app.string.coach')).fontSize(20)
             .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).width('100%')
           Text(this.tpl($r('app.string.tpl_coach_meta'), [`${this.selectedCoach.city ?? ''}`, `${this.selectedCoach.yearsExperience ?? 0}`, `${this.selectedCoach.isOnline ? this.textOf($r('app.string.w_online')) : this.textOf($r('app.string.w_offline'))}`]))
             .fontSize(11).fontColor(COLOR_SUB).width('100%')
@@ -12960,7 +14126,7 @@ struct Index {
             .margin({ top: 8 })
           TextArea({ placeholder: $r('app.string.hmsg_e5b9866ff71d'), text: this.coachQuestion })
             .onChange((v: string) => { this.coachQuestion = v; }).height(100)
-          Button(this.coachSubmitting ? '提交中…' : '提交咨询')
+          Button(this.coachSubmitting ? $r('app.string.ct_submitting') : $r('app.string.ui_submit_consult'))
             .width('100%').height(40).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
             .enabled(!this.coachSubmitting)
             .onClick(() => { this.submitCoachQuestion(); })
@@ -12986,7 +14152,7 @@ struct Index {
           Column({ space: 8 }) {
             ForEach(this.myConsultations, (consultation: CoachConsultation) => {
               Column({ space: 3 }) {
-                Text(consultation.title ?? '康养咨询').fontSize(14).fontWeight(FontWeight.Bold)
+                Text(consultation.title ?? $r('app.string.ui_care_consult')).fontSize(14).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK)
                 Text(`${consultation.coach_name ?? ''} · ${consultation.status ?? ''}`).fontSize(10)
                   .fontColor(COLOR_SUB)
@@ -13011,7 +14177,7 @@ struct Index {
       Row() {
         Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'coachConsultations'; })
-        Text(this.selectedConsultation.title ?? '咨询详情').fontSize(18)
+        Text(this.selectedConsultation.title ?? $r('app.string.ui_consult_detail')).fontSize(18)
           .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
       }.padding({ left: 12, right: 16, top: 14, bottom: 10 })
@@ -13146,7 +14312,7 @@ struct Index {
         }
         if ((this.archive.focus ?? []).length > 0 || this.archive.counts !== undefined) {
           Column({ space: 5 }) {
-            Text('本期综合分析与建议').fontSize(13).fontWeight(FontWeight.Bold)
+            Text($r('app.string.ui_period_analysis')).fontSize(13).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
             ForEach(this.archive.focus ?? [], (line: string) => {
               Text(`· ${line}`).fontSize(11).lineHeight(17).fontColor(COLOR_INK)
@@ -13175,14 +14341,14 @@ struct Index {
             .width('100%').padding({ left: 16, right: 16 })
         }
         Column({ space: 5 }) {
-          Text('每日健康记录').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_daily_health_records')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.archiveDailyItems.length === 0) {
-            Text('暂无每日汇总；当天记录会在 23:50 汇总后出现。')
+            Text($r('app.string.ui_no_daily_summary'))
               .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
           } else {
             ForEach(this.archiveDailyItems, (item: TimelineItem) => {
               Column({ space: 2 }) {
-                Text(item.title ?? '每日健康记录').fontSize(11).fontColor(COLOR_INK)
+                Text(item.title ?? $r('app.string.ui_daily_health_records')).fontSize(11).fontColor(COLOR_INK)
                 Text(item.event_time ?? '').fontSize(9).fontColor(COLOR_MUTED)
                 if ((item.summary ?? '').length > 0) {
                   Text(item.summary ?? '').fontSize(9).fontColor(COLOR_SUB).lineHeight(14).maxLines(3)
@@ -13196,7 +14362,7 @@ struct Index {
           Text(this.tpl($r('app.string.arc_updated'), [`${this.archiveUpdatedLabel}`]))
             .fontSize(9).fontColor(COLOR_SUB).width('100%').padding({ left: 16 })
         }
-        Text('评分随记录动态计算，每 10 分钟刷新；历史档案仅作健康管理参考。')
+        Text($r('app.string.ui_score_dynamic'))
           .fontSize(9).fontColor(COLOR_MUTED).width('100%').padding({ left: 16, right: 16 })
         Text($r('app.string.arc_cached')).fontSize(9).fontColor(COLOR_SUB)
           .width('100%').padding({ left: 16, right: 16 })
@@ -13565,7 +14731,7 @@ struct Index {
         }.width('100%').height(48).alignItems(VerticalAlign.Center)
 
         if (this.careLoading) {
-          Text('正在读取…').fontSize(12).fontColor(COLOR_SUB).width('100%')
+          Text($r('app.string.ui_reading')).fontSize(12).fontColor(COLOR_SUB).width('100%')
         }
         Column({ space: 6 }) {
           Text($r('app.string.care_week')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
@@ -13579,15 +14745,15 @@ struct Index {
             Text('· ' + item).fontSize(11).fontColor(COLOR_INK).width('100%')
           })
           if (this.careSuggestion.length > 0) {
-            Text('下周一条建议：' + this.careSuggestion).fontSize(11).fontColor(COLOR_SUB).width('100%')
+            Text($r('app.string.ui_week_tip_prefix') + this.careSuggestion).fontSize(11).fontColor(COLOR_SUB).width('100%')
           }
           if (!this.careLoaded && !this.careLoading) {
-            Text('暂无内容').fontSize(11).fontColor(COLOR_SUB).width('100%')
+            Text($r('app.string.ui_no_content')).fontSize(11).fontColor(COLOR_SUB).width('100%')
           }
         }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
 
         Column({ space: 8 }) {
-          Text('报个平安').fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_checkin')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
           Text($r('app.string.care_checkin_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
           Row({ space: 8 }) {
             ForEach(['wake', 'leave', 'return', 'safe'], (type: string) => {
@@ -13650,9 +14816,9 @@ struct Index {
           Text($r('app.string.care_privacy')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
           Text($r('app.string.care_privacy_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
           Row() {
-            Text('外出定位：' + (this.careLocationEnabled ? '已开启' : '已关闭'))
+            Text(this.textOf($r('app.string.ui_outdoor_prefix')) + this.textOf(this.careLocationEnabled ? $r('app.string.care_on') : $r('app.string.care_off')))
               .fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
-            Text(this.careLocationEnabled ? '撤回' : '重新开启')
+            Text(this.careLocationEnabled ? $r('app.string.care_withdraw') : $r('app.string.care_regrant'))
               .fontSize(11).fontColor(COLOR_PURPLE)
               .onClick(() => { this.toggleCarePrivacy(); })
           }.width('100%')
@@ -13669,7 +14835,7 @@ struct Index {
               Text(question).fontSize(11).fontColor(COLOR_INK).width('100%')
               Row({ space: 4 }) {
                 ForEach([0, 1, 2, 3, 4], (value: number) => {
-                  Text(value === 0 ? '从不' : value === 1 ? '偶尔' : value === 2 ? '有时' : value === 3 ? '经常' : '总是')
+                  Text(value === 0 ? $r('app.string.bo_opt0') : value === 1 ? $r('app.string.bo_opt1') : value === 2 ? $r('app.string.bo_opt2') : value === 3 ? $r('app.string.bo_opt3') : $r('app.string.bo_opt4'))
                     .fontSize(9)
                     .fontColor(this.careBurnoutAnswers[index] === value ? '#FFFFFF' : COLOR_INK)
                     .backgroundColor(this.careBurnoutAnswers[index] === value ? COLOR_PURPLE : '#FFFFFF')
@@ -13701,11 +14867,11 @@ struct Index {
           Text($r('app.string.care_first_check')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
           Text($r('app.string.care_first_check_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
           Row({ space: 8 }) {
-            Text(this.firstCheckFace.length > 0 ? '正面照已拍' : '拍正面照')
+            Text(this.firstCheckFace.length > 0 ? $r('app.string.fk_face_done') : $r('app.string.care_take_face'))
               .fontSize(11).fontColor(COLOR_INK).padding({ left: 12, right: 12, top: 8, bottom: 8 })
               .backgroundColor('#FFFFFF').borderRadius(18)
               .onClick(() => { this.pickFirstCheckImage(false); })
-            Text(this.firstCheckTongue.length > 0 ? '舌照已拍' : '拍舌照')
+            Text(this.firstCheckTongue.length > 0 ? $r('app.string.fk_tongue_done') : $r('app.string.care_take_tongue'))
               .fontSize(11).fontColor(COLOR_INK).padding({ left: 12, right: 12, top: 8, bottom: 8 })
               .backgroundColor('#FFFFFF').borderRadius(18)
               .onClick(() => { this.pickFirstCheckImage(true); })
@@ -13727,6 +14893,1083 @@ struct Index {
 
       }.width('100%').padding(16)
     }.width('100%').height('100%')
+  }
+
+  // ===== 对齐 Android 独有页面（2026-12-11） =====
+  // 新增路由：otherServices / privateKb / communication / robotBind / weeklyStory /
+  // familyCare / caregiverScripts / burnout / privacy / medicineConsult / referralPack /
+  // geofence / firstCheck / sos / checkIn / dialect / constitutionTest
+
+  /** 我的知识库：文档 + RAG-Wiki。 */
+  private async loadPrivateKb(): Promise<void> {
+    this.kbBusy = true;
+    try {
+      const docsText = await this.api.privateKbDocs();
+      const docsEnv = JSON.parse(docsText) as Record<string, Object>;
+      const docsData = (docsEnv.Data ?? docsEnv.data) as Record<string, Object> | null;
+      const items = (docsData?.items ?? docsData?.docs) as Record<string, string>[] | undefined;
+      const lines: string[] = [];
+      (items ?? []).forEach((item: Record<string, string>) => {
+        const title = item.title ?? item.file_name ?? '未命名资料';
+        const kind = item.doc_type ?? item.kind ?? '';
+        lines.push(kind.length > 0 ? `${title} · ${kind}` : title);
+      });
+      this.kbDocs = lines;
+    } catch (e) {
+      this.kbDocs = [];
+    }
+    try {
+      const wikiText = await this.api.privateKbWiki();
+      const wikiEnv = JSON.parse(wikiText) as Record<string, Object>;
+      const wikiData = (wikiEnv.Data ?? wikiEnv.data) as Record<string, Object> | null;
+      this.kbWiki = `${wikiData?.summary ?? ''}`.trim();
+    } catch (e) {
+      this.kbWiki = '';
+    } finally {
+      this.kbBusy = false;
+    }
+  }
+
+  private async askPrivateKb(): Promise<void> {
+    const query = this.kbQuery.trim();
+    if (query.length === 0) {
+      promptAction.showToast({ message: '请先输入问题' });
+      return;
+    }
+    this.kbBusy = true;
+    this.kbAnswer = '';
+    try {
+      const text = await this.api.privateKbAsk(query);
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const answer = `${data?.answer ?? ''}`.trim();
+      const cites = (data?.citations ?? []) as Record<string, string>[];
+      const citeLines: string[] = [];
+      cites.forEach((c: Record<string, string>) => {
+        const label = c.title ?? c.label ?? c.source ?? '';
+        if (label.length > 0) citeLines.push(`[${c.index ?? c.p ?? ''}] ${label}`);
+      });
+      this.kbAnswer = citeLines.length > 0 ? `${answer}\n\n${citeLines.join('\n')}` : answer;
+      if (this.kbAnswer.length === 0) this.kbAnswer = '私库里没有找到相关内容。';
+    } catch (e) {
+      this.kbAnswer = `检索失败：${e}`;
+    } finally {
+      this.kbBusy = false;
+    }
+  }
+
+  private async addPrivateNote(): Promise<void> {
+    if (this.kbNoteTitle.trim().length === 0 || this.kbNoteContent.trim().length === 0) {
+      promptAction.showToast({ message: '请填写标题和内容' });
+      return;
+    }
+    this.kbBusy = true;
+    try {
+      await this.api.privateKbAddNote(this.kbNoteTitle.trim(), this.kbNoteContent.trim());
+      this.kbNoteTitle = '';
+      this.kbNoteContent = '';
+      await this.loadPrivateKb();
+      promptAction.showToast({ message: '已保存到我的知识库' });
+    } catch (e) {
+      promptAction.showToast({ message: `保存失败：${e}` });
+    } finally {
+      this.kbBusy = false;
+    }
+  }
+
+  /** 沟通记录：复用 /conversations/me（与问询页同源）。 */
+  private async loadCommunicationRecords(): Promise<void> {
+    this.commBusy = true;
+    try {
+      const list = await this.api.conversations();
+      const lines: string[] = [];
+      list.forEach((item: ConversationItem) => {
+        const title = item.title ?? '未命名对话';
+        const count = item.total_messages ?? 0;
+        const at = item.updated_at ?? item.created_at ?? '';
+        lines.push(`${title}\n共 ${count} 条问答 · ${at}`);
+      });
+      this.commItems = lines;
+      this.commCount = list.length;
+    } catch (e) {
+      this.commItems = [];
+      this.commCount = 0;
+    } finally {
+      this.commBusy = false;
+    }
+  }
+
+  private async loadRobotBindings(): Promise<void> {
+    try {
+      const text = await this.api.xiaozhiBindings();
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const items = (data?.items ?? []) as Record<string, string>[];
+      const lines: string[] = [];
+      items.forEach((item: Record<string, string>) => {
+        const name = item.display_name ?? item.name ?? item.device_id ?? '灵动设备';
+        const addr = item.address ?? item.mac ?? '';
+        const status = item.status ?? '';
+        lines.push(`${name}${addr.length > 0 ? ' · ' + addr : ''}${status.length > 0 ? ' · ' + status : ''}`);
+      });
+      this.robotBindings = lines;
+    } catch (e) {
+      this.robotBindings = [];
+    }
+  }
+
+  private async robotPair(): Promise<void> {
+    const deviceId = this.robotDeviceId.trim();
+    if (deviceId.length === 0) {
+      promptAction.showToast({ message: '请输入设备号或配对码' });
+      return;
+    }
+    this.robotBusy = true;
+    this.robotStatus = '正在生成绑定确认…';
+    try {
+      const text = await this.api.xiaozhiPairScan(deviceId);
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const sessionId = `${data?.session_id ?? ''}`;
+      this.robotStatus = sessionId.length > 0
+        ? `已生成绑定确认，请到设备端确认（会话 ${sessionId}）。`
+        : '已生成绑定确认，请到设备端确认。';
+      await this.loadRobotBindings();
+    } catch (e) {
+      this.robotStatus = `生成失败：${e}`;
+    } finally {
+      this.robotBusy = false;
+    }
+  }
+
+  private async loadWeeklyStory(): Promise<void> {
+    this.weeklyStoryBusy = true;
+    try {
+      const text = await this.api.weeklyStory();
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const lines: string[] = [];
+      const headline = `${data?.headline ?? data?.summary ?? ''}`.trim();
+      if (headline.length > 0) lines.push(headline);
+      const bodyLines = (data?.lines ?? data?.highlights ?? []) as string[];
+      bodyLines.forEach((line: string) => lines.push(`· ${line}`));
+      this.weeklyStoryLines = lines;
+      this.weeklyStoryTip = `${data?.tip ?? data?.next_week_tip ?? ''}`.trim();
+    } catch (e) {
+      this.weeklyStoryLines = [];
+      this.weeklyStoryTip = '';
+    } finally {
+      this.weeklyStoryBusy = false;
+    }
+  }
+
+  private async loadFamilyCare(): Promise<void> {
+    this.familyMsgBusy = true;
+    try {
+      const msgText = await this.api.familyMessages(20);
+      const msgEnv = JSON.parse(msgText) as Record<string, Object>;
+      const msgData = (msgEnv.Data ?? msgEnv.data) as Record<string, Object> | null;
+      const items = (msgData?.items ?? []) as Record<string, string>[];
+      const lines: string[] = [];
+      items.forEach((item: Record<string, string>) => {
+        const who = item.from_name ?? item.member_name ?? '家人';
+        lines.push(`${who}：${item.text ?? ''}`);
+      });
+      this.familyMsgLines = lines;
+    } catch (e) {
+      this.familyMsgLines = [];
+    }
+    try {
+      const festText = await this.api.celebrations();
+      const festEnv = JSON.parse(festText) as Record<string, Object>;
+      const festData = (festEnv.Data ?? festEnv.data) as Record<string, Object> | null;
+      const items = (festData?.items ?? []) as Record<string, string>[];
+      const lines: string[] = [];
+      items.forEach((item: Record<string, string>) => {
+        const label = item.label ?? item.title ?? item.name ?? '';
+        const when = item.date ?? item.occurred_at ?? '';
+        lines.push(when.length > 0 ? `${label}（${when}）` : label);
+      });
+      this.familyFestLines = lines;
+    } catch (e) {
+      this.familyFestLines = [];
+    } finally {
+      this.familyMsgBusy = false;
+    }
+  }
+
+  private async sendFamilyMessage(): Promise<void> {
+    const text = this.familyMsgInput.trim();
+    if (text.length === 0) {
+      promptAction.showToast({ message: '请先写一句想说的话' });
+      return;
+    }
+    try {
+      await this.api.postFamilyMessage(this.memberId, text,
+        this.accountName.length > 0 ? this.accountName : '我');
+      this.familyMsgInput = '';
+      await this.loadFamilyCare();
+      promptAction.showToast({ message: '已发给家人' });
+    } catch (e) {
+      promptAction.showToast({ message: `发送失败：${e}` });
+    }
+  }
+
+  private async loadCaregiverScripts(): Promise<void> {
+    this.scriptBusy = true;
+    try {
+      const text = await this.api.careScripts();
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const items = (data?.items ?? data?.scripts ?? []) as Record<string, Object>[];
+      const lines: string[] = [];
+      items.forEach((item: Record<string, Object>) => {
+        const title = `${item.title ?? item.scene ?? '场景'}`;
+        lines.push(`【${title}】`);
+        const steps = (item.lines ?? item.scripts ?? item.steps ?? []) as string[];
+        steps.forEach((step: string) => lines.push(`· ${step}`));
+      });
+      this.scriptLines = lines;
+    } catch (e) {
+      this.scriptLines = [];
+    } finally {
+      this.scriptBusy = false;
+    }
+  }
+
+  private async loadCaregiverBurnout(): Promise<void> {
+    this.burnoutBusy = true;
+    try {
+      const text = await this.api.careBurnout();
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const items = (data?.questions ?? []) as Record<string, string>[];
+      const ids: string[] = [];
+      const questions: string[] = [];
+      items.forEach((item: Record<string, string>) => {
+        ids.push(`${item.id ?? ''}`);
+        questions.push(`${item.text ?? item.title ?? ''}`);
+      });
+      this.burnoutQuestions = questions;
+      const answers: number[] = [];
+      for (let i = 0; i < questions.length; i++) answers.push(2);
+      this.burnoutAnswers = answers;
+      this.burnoutResult = '';
+      // ids 暂存到 careBurnoutIds 复用以复用提交逻辑
+      this.careBurnoutIds = ids;
+    } catch (e) {
+      this.burnoutQuestions = [];
+    } finally {
+      this.burnoutBusy = false;
+    }
+  }
+
+  private async submitCaregiverBurnout(): Promise<void> {
+    if (this.burnoutQuestions.length === 0) return;
+    const parts: string[] = [];
+    for (let i = 0; i < this.careBurnoutIds.length; i++) {
+      const id = this.careBurnoutIds[i];
+      if (id.length === 0) continue;
+      parts.push('"' + id + '":' + (this.burnoutAnswers[i] ?? 0));
+    }
+    this.burnoutBusy = true;
+    try {
+      const text = await this.api.submitCareBurnout('{' + parts.join(',') + '}');
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const label = `${data?.label ?? ''}`.trim();
+      const body = `${data?.text ?? data?.summary ?? ''}`.trim();
+      const tips = (data?.suggestions ?? data?.lines ?? []) as string[];
+      const lines: string[] = [];
+      if (label.length > 0) lines.push(label);
+      if (body.length > 0) lines.push(body);
+      tips.forEach((line: string) => lines.push(`· ${line}`));
+      this.burnoutResult = lines.length > 0 ? lines.join('\n') : '已提交。';
+    } catch (e) {
+      this.burnoutResult = `提交失败：${e}`;
+    } finally {
+      this.burnoutBusy = false;
+    }
+  }
+
+  private async loadPrivacyStatus(): Promise<void> {
+    this.privacyReading = true;
+    try {
+      const text = await this.api.privacyStatus();
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const location = data?.location as Record<string, Object> | undefined;
+      this.careLocationEnabled = location?.enabled === true;
+      this.privacyRows = [`定位采集：${this.careLocationEnabled ? '已开启' : '已关闭'}`];
+    } catch (e) {
+      this.privacyRows = [];
+    } finally {
+      this.privacyReading = false;
+    }
+  }
+
+  private async revokeHealthConsent(): Promise<void> {
+    try {
+      await this.api.privacyWithdraw('health_consultation');
+      promptAction.showToast({ message: '已撤回，立即生效' });
+    } catch (e) {
+      promptAction.showToast({ message: `撤回失败：${e}` });
+    }
+  }
+
+  private async askMedicine(): Promise<void> {
+    this.medicineBusy = true;
+    this.medicineReply = '';
+    try {
+      const text = await this.api.medicineConsult(this.medicineQuestion.trim(), this.memberId);
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const reply = `${data?.reply ?? data?.answer ?? ''}`.trim();
+      this.medicineReply = reply.length > 0 ? reply : '暂时没有返回内容，请稍后再试。';
+    } catch (e) {
+      this.medicineReply = `咨询失败：${e}`;
+    } finally {
+      this.medicineBusy = false;
+    }
+  }
+
+  private async loadReferralPack(): Promise<void> {
+    this.referralPackBusy = true;
+    try {
+      const text = await this.api.careReferral();
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const title = `${data?.title ?? '就医转介单'}`;
+      const sections = (data?.sections ?? []) as Record<string, Object>[];
+      const lines: string[] = [title];
+      sections.forEach((section: Record<string, Object>) => {
+        const name = `${section.title ?? ''}`;
+        if (name.length > 0) lines.push(`【${name}】`);
+        const body = (section.lines ?? []) as string[];
+        body.forEach((line: string) => lines.push(`· ${line}`));
+      });
+      this.referralPackLines = lines;
+    } catch (e) {
+      this.referralPackLines = [];
+    } finally {
+      this.referralPackBusy = false;
+    }
+  }
+
+  /** 今日首检独立页（对齐 Android FirstCheckActivity）。 */
+  @Builder
+  private firstCheckView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'care'; })
+          Column({ space: 2 }) {
+            Text('DAILY FIRST CHECK').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.care_first_check')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.care_first_check_hint')).fontSize(11).fontColor(COLOR_SUB).lineHeight(17)
+        Column({ space: 8 }) {
+          Row({ space: 8 }) {
+            Button(this.firstCheckFace.length > 0 ? $r('app.string.fk_face_done') : $r('app.string.care_take_face')).height(40).layoutWeight(1)
+              .fontSize(11).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              .onClick(() => { this.pickFirstCheckImage(false); })
+            Button(this.firstCheckTongue.length > 0 ? $r('app.string.fk_tongue_done') : $r('app.string.care_take_tongue')).height(40).layoutWeight(1)
+              .fontSize(11).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              .onClick(() => { this.pickFirstCheckImage(true); })
+          }.width('100%')
+          Button(this.firstCheckBusy ? $r('app.string.care_analyzing') :
+            $r('app.string.care_submit_analysis')).height(42).width('100%').fontSize(12)
+            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .enabled(!this.firstCheckBusy)
+            .onClick(() => { this.submitFirstCheck(); })
+          if (this.firstCheckSummary.length > 0) {
+            Text(this.firstCheckSummary).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        Column({ space: 6 }) {
+          Text($r('app.string.fk_result_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.fk_result_sub'))
+            .fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        Column({ space: 6 }) {
+          Row() {
+            Text($r('app.string.care_history')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              .layoutWeight(1)
+            Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+              .onClick(() => { this.loadFirstCheckHistory(); })
+          }.width('100%')
+          if (this.firstCheckHistory.length === 0) {
+            Text($r('app.string.fk_history_empty')).fontSize(10).fontColor(COLOR_SUB)
+          } else {
+            ForEach(this.firstCheckHistory, (item: string) => {
+              Text(item).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+            }, (item: string, index: number) => `fch-${index}`)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 紧急求助独立页（对齐 Android SosActivity）。 */
+  @Builder
+  private sosView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('EMERGENCY').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.care_sos')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.ss_intro'))
+          .fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+        Button(this.sosBusy ? $r('app.string.ss_notifying') : $r('app.string.ss_notify')).height(48).width('100%').fontSize(14)
+          .backgroundColor('#D95F1A').fontColor('#FFFFFF')
+          .enabled(!this.sosBusy)
+          .onClick(() => { this.sendCareSosIndependent(); })
+        Button($r('app.string.ss_call_120')).height(44).width('100%').fontSize(12)
+          .backgroundColor('#FFF1E8').fontColor('#B65A1A')
+          .onClick(() => {
+            const want: Want = { action: 'ohos.want.action.dial', uri: 'tel:120' };
+            this.context().startAbility(want).catch(() => {
+              promptAction.showToast({ message: $r('app.string.ss_manual_120') });
+            });
+          })
+        Button($r('app.string.ss_call_family')).height(44).width('100%').fontSize(12)
+          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .onClick(() => { this.page = 'familyRecords'; })
+        if (this.sosStatus.length > 0) {
+          Text(this.sosStatus).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+        }
+        Text($r('app.string.ss_note'))
+          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  private async sendCareSosIndependent(): Promise<void> {
+    this.sosBusy = true;
+    this.sosStatus = '';
+    try {
+      await this.api.sendSos('我在鸿蒙端按了紧急求助');
+      this.sosStatus = '已通知家人，家人会收到紧急提醒。';
+      promptAction.showToast({ message: '已通知家人' });
+    } catch (e) {
+      this.sosStatus = `通知失败：${e}。请直接拨打家人电话或 120。`;
+    } finally {
+      this.sosBusy = false;
+    }
+  }
+
+  /** 报个平安独立页（对齐 Android CheckInActivity）。 */
+  @Builder
+  private checkInView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('CHECK IN').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.care_checkin')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.ci_hint')).fontSize(11).fontColor(COLOR_SUB)
+        Column({ space: 10 }) {
+          ForEach(['wake', 'leave', 'return', 'safe'], (type: string) => {
+            Button(this.careCheckInLabel(type)).height(48).width('100%').fontSize(13)
+              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .enabled(!this.checkInBusy)
+              .onClick(() => { this.doCheckIn(type); })
+          }, (type: string) => `ci-${type}`)
+        }.width('100%')
+        if (this.checkInStatus.length > 0) {
+          Text(this.checkInStatus).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+        }
+        Text($r('app.string.ci_note'))
+          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  private async doCheckIn(type: string): Promise<void> {
+    this.checkInBusy = true;
+    this.checkInStatus = '';
+    try {
+      await this.api.careCheckIn(type);
+      this.checkInStatus = '已告诉家人。';
+      promptAction.showToast({ message: '已告诉家人' });
+    } catch (e) {
+      this.checkInStatus = `发送失败：${e}`;
+    } finally {
+      this.checkInBusy = false;
+    }
+  }
+
+  /** 语音与方言独立页（对齐 Android DialectActivity）。 */
+  @Builder
+  private dialectView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('DIALECT').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.care_dialect')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text(this.dialectBusy ? $r('app.string.hp_onb_submitting') : '').fontSize(10).fontColor(COLOR_SUB)
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.care_dialect_hint')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        Column({ space: 8 }) {
+          ForEach(['mandarin', 'yue', 'sichuan'], (value: string) => {
+            Row() {
+              Text(this.careDialectLabel(value)).fontSize(13).fontColor(COLOR_INK).layoutWeight(1)
+              Text(this.careDialect === value ? $r('app.string.hui_25e74dceac64') : $r('app.string.hui_70b208202ce5'))
+                .fontSize(10)
+                .fontColor(this.careDialect === value ? '#FFFFFF' : COLOR_PURPLE)
+                .backgroundColor(this.careDialect === value ? COLOR_PURPLE : '#F4F2FF')
+                .padding({ left: 10, right: 10, top: 4, bottom: 4 }).borderRadius(12)
+            }
+            .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(14)
+            .onClick(() => { this.chooseDialect(value); })
+          }, (value: string) => `dl-${value}`)
+        }.width('100%')
+        Text($r('app.string.dl_note'))
+          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  private async chooseDialect(value: string): Promise<void> {
+    this.dialectBusy = true;
+    try {
+      await this.saveCareDialect(value);
+    } finally {
+      this.dialectBusy = false;
+    }
+  }
+
+  /** 「我的 → 其他」二级菜单，对齐 Android OtherServicesActivity。 */
+  @Builder
+  private otherServicesView(): void {
+    Scroll() {
+      Column({ space: 10 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'me'; })
+          Column({ space: 2 }) {
+            Text('MORE').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.hp_section_other')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.os_intro')).fontSize(11).fontColor(COLOR_SUB)
+        this.meSectionTitle(this.textOf($r('app.string.os_group_care')))
+        Column() {
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.os_share_card')),
+            this.textOf($r('app.string.os_share_card_sub')), 'shareCard')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_heart_purple'), this.textOf($r('app.string.cs_title')),
+            this.textOf($r('app.string.cs_sub')), 'caregiverScripts')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.bo_title')),
+            this.textOf($r('app.string.bo_sub')), 'burnout')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_family_purple'), this.textOf($r('app.string.fc_title')),
+            this.textOf($r('app.string.fc_sub')), 'familyCare')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_heart_purple'), this.textOf($r('app.string.care_sos')),
+            this.textOf($r('app.string.ss_sub')), 'sos')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.care_checkin')),
+            this.textOf($r('app.string.ci_sub')), 'checkIn')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.care_first_check')),
+            this.textOf($r('app.string.fk_sub')), 'firstCheck')
+        }.width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 1, color: COLOR_BORDER })
+
+        this.meSectionTitle(this.textOf($r('app.string.os_group_health')))
+        Column() {
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.care_privacy')),
+            this.textOf($r('app.string.pv_sub')), 'privacy')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.care_week')),
+            this.textOf($r('app.string.ws_sub')), 'weeklyStory')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.cm_title')),
+            this.textOf($r('app.string.cm_sub')), 'communication')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.kb_title')),
+            this.textOf($r('app.string.kb_sub')), 'privateKb')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_folder_purple'), this.textOf($r('app.string.care_referral')),
+            this.textOf($r('app.string.rp_sub')), 'referralPack')
+        }.width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 1, color: COLOR_BORDER })
+
+        this.meSectionTitle(this.textOf($r('app.string.os_group_voice')))
+        Column() {
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.care_dialect')),
+            this.textOf($r('app.string.dl_sub')), 'dialect')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.rb_title')),
+            this.textOf($r('app.string.rb_sub')), 'robotBind')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.os_child_mode')),
+            this.textOf(this.childModeOn ? $r('app.string.os_child_on') : $r('app.string.os_child_off')), 'childMode')
+        }.width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 1, color: COLOR_BORDER })
+
+        this.meSectionTitle(this.textOf($r('app.string.os_group_settings')))
+        Column() {
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.ia_safety_boundary')),
+            this.textOf($r('app.string.os_safety_sub')), 'safety')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.hp_consent')),
+            this.textOf($r('app.string.os_consent_sub')), 'consent')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_settings_purple'), this.textOf($r('app.string.os_monitor')),
+            this.textOf($r('app.string.os_monitor_sub')), 'monitor')
+        }.width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 1, color: COLOR_BORDER })
+      }.padding({ left: 20, right: 20, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
+  }
+
+  /** 我的知识库：私有 RAG-Wiki（对齐 Android PrivateKbActivity）。 */
+  @Builder
+  private privateKbView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'me'; })
+          Column({ space: 2 }) {
+            Text('PRIVATE KNOWLEDGE').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.kb_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadPrivateKb(); })
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.kb_intro')).fontSize(10).fontColor(COLOR_SUB)
+        Column({ space: 8 }) {
+          Text($r('app.string.kb_ask_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.kb_ask_sub')).fontSize(9).fontColor(COLOR_SUB)
+          Row({ space: 8 }) {
+            TextInput({ placeholder: $r('app.string.kb_ask_hint'), text: this.kbQuery })
+              .onChange((v: string) => { this.kbQuery = v; }).height(40).fontSize(11).layoutWeight(1)
+            Button(this.kbBusy ? $r('app.string.kb_asking') : $r('app.string.kb_ask_action')).height(40).fontSize(11)
+              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .enabled(!this.kbBusy)
+              .onClick(() => { this.askPrivateKb(); })
+          }.width('100%')
+          if (this.kbAnswer.length > 0) {
+            Text(this.kbAnswer).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        if (this.kbWiki.length > 0) {
+          Column({ space: 4 }) {
+            Text('RAG-Wiki').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(this.kbWiki).fontSize(10).fontColor(COLOR_INK).lineHeight(17)
+          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+          .backgroundColor(COLOR_CARD).borderRadius(16)
+        }
+        Column({ space: 6 }) {
+          Text(`我的资料 · ${this.kbDocs.length}`)
+            .fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          if (this.kbDocs.length === 0) {
+            Text($r('app.string.kb_docs_empty'))
+              .fontSize(10).fontColor(COLOR_SUB)
+          } else {
+            ForEach(this.kbDocs, (line: string) => {
+              Text(line).fontSize(10).fontColor(COLOR_INK).maxLines(2)
+            }, (line: string, index: number) => `kb-${index}`)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        Column({ space: 8 }) {
+          Text($r('app.string.kb_note_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          TextInput({ placeholder: $r('app.string.kb_note_title_hint'), text: this.kbNoteTitle })
+            .onChange((v: string) => { this.kbNoteTitle = v; }).height(38).fontSize(11)
+          TextArea({ placeholder: $r('app.string.kb_note_content_hint'), text: this.kbNoteContent })
+            .onChange((v: string) => { this.kbNoteContent = v; }).height(90).fontSize(11)
+          Button($r('app.string.kb_note_save')).height(40).width('100%').fontSize(11)
+            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .onClick(() => { this.addPrivateNote(); })
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        Text($r('app.string.kb_enc_note'))
+          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 沟通记录（对齐 Android CommunicationRecordsActivity）。 */
+  @Builder
+  private communicationView(): void {
+    Scroll() {
+      Column({ space: 10 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'me'; })
+          Column({ space: 2 }) {
+            Text('COMMUNICATION LOG').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.cm_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadCommunicationRecords(); })
+        }.width('100%').padding({ top: 14 })
+        AiProgressRow({ running: this.commBusy, template: this.textOf($r('app.string.an_loading')) })
+        Text(this.commCount > 0 ? `共 ${this.commCount} 条问答` : $r('app.string.cm_title'))
+          .fontSize(11).fontColor(COLOR_SUB)
+        if (!this.commBusy && this.commItems.length === 0) {
+          Text($r('app.string.cm_empty'))
+            .fontSize(11).fontColor(COLOR_SUB)
+        } else {
+          ForEach(this.commItems, (line: string) => {
+            Text(line).fontSize(11).fontColor(COLOR_INK).padding(12).width('100%')
+              .backgroundColor(COLOR_CARD).borderRadius(14)
+          }, (line: string, index: number) => `comm-${index}`)
+        }
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 灵动机器人绑定页（对齐 Android RobotBindActivity）。 */
+  @Builder
+  private robotBindView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'me'; })
+          Column({ space: 2 }) {
+            Text('LINGDONG ROBOT').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.rb_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+        Column({ space: 8 }) {
+          Text($r('app.string.rb_device_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.rb_hint'))
+            .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          TextInput({ placeholder: $r('app.string.rb_hint_ph'), text: this.robotDeviceId })
+            .onChange((v: string) => { this.robotDeviceId = v; }).height(40).fontSize(11)
+          Button(this.robotBusy ? $r('app.string.rb_pairing') : $r('app.string.rb_pair')).height(40).width('100%').fontSize(11)
+            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .enabled(!this.robotBusy)
+            .onClick(() => { this.robotPair(); })
+          if (this.robotStatus.length > 0) {
+            Text(this.robotStatus).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        Column({ space: 6 }) {
+          Text($r('app.string.rb_mine')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          if (this.robotBindings.length === 0) {
+            Text($r('app.string.rb_empty')).fontSize(10).fontColor(COLOR_SUB)
+          } else {
+            ForEach(this.robotBindings, (line: string) => {
+              Text(line).fontSize(10).fontColor(COLOR_INK)
+            }, (line: string, index: number) => `robot-${index}`)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 本周小结（对齐 Android WeeklyStoryActivity）。 */
+  @Builder
+  private weeklyStoryView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('WEEKLY STORY').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.care_week')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadWeeklyStory(); })
+        }.width('100%').padding({ top: 14 })
+        AiProgressRow({ running: this.weeklyStoryBusy, template: this.textOf($r('app.string.an_loading')) })
+        if (!this.weeklyStoryBusy && this.weeklyStoryLines.length === 0) {
+          Text($r('app.string.ws_empty')).fontSize(11).fontColor(COLOR_SUB)
+        } else {
+          Column({ space: 4 }) {
+            ForEach(this.weeklyStoryLines, (line: string) => {
+              Text(line).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            }, (line: string, index: number) => `ws-${index}`)
+          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+          .backgroundColor(COLOR_CARD).borderRadius(16)
+        }
+        if (this.weeklyStoryTip.length > 0) {
+          Column({ space: 4 }) {
+            Text($r('app.string.ws_tip')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.weeklyStoryTip).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+          .backgroundColor(COLOR_CARD).borderRadius(16)
+        }
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 家人留言与节日（对齐 Android FamilyCareActivity）。 */
+  @Builder
+  private familyCareView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('FAMILY').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.fc_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadFamilyCare(); })
+        }.width('100%').padding({ top: 14 })
+        AiProgressRow({ running: this.familyMsgBusy, template: this.textOf($r('app.string.an_loading')) })
+        Column({ space: 8 }) {
+          Text($r('app.string.care_messages')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          if (this.familyMsgLines.length === 0) {
+            Text($r('app.string.care_no_messages')).fontSize(10).fontColor(COLOR_SUB)
+          } else {
+            ForEach(this.familyMsgLines, (line: string) => {
+              Text(line).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+            }, (line: string, index: number) => `fm-${index}`)
+          }
+          Row({ space: 8 }) {
+            TextInput({ placeholder: $r('app.string.fc_msg_ph'), text: this.familyMsgInput })
+              .onChange((v: string) => { this.familyMsgInput = v; }).height(38).fontSize(11).layoutWeight(1)
+            Button($r('app.string.hp_chat_send')).height(38).fontSize(11)
+              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .onClick(() => { this.sendFamilyMessage(); })
+          }.width('100%').margin({ top: 6 })
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        Column({ space: 6 }) {
+          Text($r('app.string.fc_fest_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          if (this.familyFestLines.length === 0) {
+            Text($r('app.string.fc_fest_empty')).fontSize(10).fontColor(COLOR_SUB)
+          } else {
+            ForEach(this.familyFestLines, (line: string) => {
+              Text('· ' + line).fontSize(11).fontColor(COLOR_INK)
+            }, (line: string, index: number) => `ff-${index}`)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 照护话术卡（对齐 Android CaregiverScriptsActivity）。 */
+  @Builder
+  private caregiverScriptsView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('CAREGIVER SCRIPTS').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.cs_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadCaregiverScripts(); })
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.cs_sub'))
+          .fontSize(10).fontColor(COLOR_SUB)
+        AiProgressRow({ running: this.scriptBusy, template: this.textOf($r('app.string.an_loading')) })
+        if (!this.scriptBusy && this.scriptLines.length === 0) {
+          Text($r('app.string.cs_empty')).fontSize(11).fontColor(COLOR_SUB)
+        } else {
+          ForEach(this.scriptLines, (line: string) => {
+            Text(line).fontSize(11).fontColor(COLOR_INK).lineHeight(18).padding(12).width('100%')
+              .backgroundColor(COLOR_CARD).borderRadius(14)
+          }, (line: string, index: number) => `sc-${index}`)
+        }
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 照护者状态（对齐 Android BurnoutActivity：6 题）。 */
+  @Builder
+  private caregiverBurnoutView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('CAREGIVER CHECK').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.bo_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.bo_sub')).fontSize(10).fontColor(COLOR_SUB)
+        AiProgressRow({ running: this.burnoutBusy, template: this.textOf($r('app.string.an_loading')) })
+        ForEach(this.burnoutQuestions, (question: string, index: number) => {
+          Column({ space: 6 }) {
+            Text(question).fontSize(11).fontColor(COLOR_INK)
+            Row({ space: 4 }) {
+              ForEach([0, 1, 2, 3, 4], (value: number) => {
+                Text(value === 0 ? $r('app.string.bo_opt0') : value === 1 ? $r('app.string.bo_opt1') : value === 2 ? $r('app.string.bo_opt2') : value === 3 ? $r('app.string.bo_opt3') : $r('app.string.bo_opt4'))
+                  .fontSize(9)
+                  .fontColor(this.burnoutAnswers[index] === value ? '#FFFFFF' : COLOR_INK)
+                  .backgroundColor(this.burnoutAnswers[index] === value ? COLOR_PURPLE : '#FFFFFF')
+                  .padding({ left: 8, right: 8, top: 5, bottom: 5 }).borderRadius(10)
+                  .onClick(() => {
+                    const copy = this.burnoutAnswers.slice();
+                    copy[index] = value;
+                    this.burnoutAnswers = copy;
+                  })
+              }, (value: number) => `b-${index}-${value}`)
+            }.width('100%')
+          }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
+          .backgroundColor(COLOR_CARD).borderRadius(14)
+        }, (question: string, index: number) => `bq-${index}`)
+        Button($r('app.string.care_submit')).height(40).width('100%').fontSize(12)
+          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .onClick(() => { this.submitCaregiverBurnout(); })
+        if (this.burnoutResult.length > 0) {
+          Text(this.burnoutResult).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+        }
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 隐私与授权（对齐 Android PrivacyActivity）。 */
+  @Builder
+  private privacyView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('PRIVACY').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.care_privacy')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadPrivacyStatus(); })
+        }.width('100%').padding({ top: 14 })
+        AiProgressRow({ running: this.privacyReading, template: this.textOf($r('app.string.an_loading')) })
+        Text(this.privacyRows.length > 0 ? this.privacyRows[0] : $r('app.string.pv_reading'))
+          .fontSize(11).fontColor(COLOR_SUB)
+        Column({ space: 10 }) {
+          Row() {
+            Column({ space: 2 }) {
+              Text($r('app.string.care_location')).fontSize(12).fontColor(COLOR_INK)
+              Text(this.careLocationEnabled ? $r('app.string.pv_loc_on') : $r('app.string.pv_loc_off'))
+                .fontSize(9).fontColor(COLOR_SUB)
+            }.alignItems(HorizontalAlign.Start).layoutWeight(1)
+            Button(this.careLocationEnabled ? $r('app.string.pv_loc_off_action') : $r('app.string.care_regrant')).height(32).fontSize(10)
+              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              .onClick(() => { this.toggleCarePrivacy(); })
+          }.width('100%')
+          Divider().color(COLOR_BORDER)
+          Row() {
+            Column({ space: 2 }) {
+              Text($r('app.string.pv_health_title')).fontSize(12).fontColor(COLOR_INK)
+              Text($r('app.string.pv_health_sub')).fontSize(9).fontColor(COLOR_SUB)
+            }.alignItems(HorizontalAlign.Start).layoutWeight(1)
+            Button($r('app.string.pv_revoke')).height(32).fontSize(10)
+              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              .onClick(() => { this.revokeHealthConsent(); })
+          }.width('100%')
+        }.padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+        Text($r('app.string.pv_mic_note'))
+          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 用药咨询（对齐 Android MedicineConsultActivity）。 */
+  @Builder
+  private medicineConsultView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'chat'; })
+          Column({ space: 2 }) {
+            Text('MEDICINE CONSULT').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.mc_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.mc_intro'))
+          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        TextArea({ placeholder: $r('app.string.mc_hint'), text: this.medicineQuestion })
+          .onChange((v: string) => { this.medicineQuestion = v; }).height(100).fontSize(11)
+        Button(this.medicineBusy ? $r('app.string.mc_busy') : $r('app.string.mc_action')).height(42).width('100%').fontSize(12)
+          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .enabled(!this.medicineBusy)
+          .onClick(() => { this.askMedicine(); })
+        if (this.medicineReply.length > 0) {
+          Text(this.medicineReply).fontSize(11).fontColor(COLOR_INK).lineHeight(19)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+        }
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 就医转介单（对齐 Android ReferralActivity，注意与「推荐有礼」区分）。 */
+  @Builder
+  private referralPackView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'otherServices'; })
+          Column({ space: 2 }) {
+            Text('REFERRAL PACK').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.care_referral')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadReferralPack(); })
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.rp_intro'))
+          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        AiProgressRow({ running: this.referralPackBusy, template: this.textOf($r('app.string.an_loading')) })
+        if (!this.referralPackBusy && this.referralPackLines.length === 0) {
+          Text($r('app.string.rp_empty'))
+            .fontSize(11).fontColor(COLOR_SUB)
+        } else {
+          ForEach(this.referralPackLines, (line: string) => {
+            Text(line).fontSize(11).fontColor(COLOR_INK).lineHeight(18).padding(10).width('100%')
+              .backgroundColor(COLOR_CARD).borderRadius(12)
+          }, (line: string, index: number) => `rp-${index}`)
+        }
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
 
   @Builder
@@ -13837,7 +16080,7 @@ struct Index {
                   Row({ space: 6 }) {
                     Text(this.tongueHistoryTime(item.created_at ?? '')).fontSize(10)
                       .fontWeight(FontWeight.Medium).fontColor(COLOR_SUB).layoutWeight(1)
-                    Text(`${item.tongue_color ?? ''} · ${item.coating_color ?? ''}`).fontSize(9)
+                    Text(`${this.textOf($r('app.string.tg_tongue_color'))} ${this.tongueHistory[0].tongue_color ?? '--'} · ${this.textOf($r('app.string.tg_coating_color'))} ${this.tongueHistory[0].coating_color ?? '--'}`)
                       .fontColor(COLOR_SUB)
                     Text(this.isTongueExpanded(item) ? '▴' : '▾').fontSize(10)
                       .fontColor(COLOR_PURPLE)
@@ -13891,7 +16134,7 @@ struct Index {
         } else if (this.profileUpdates.length > 0) {
           ForEach(this.profileUpdates, (update: ProfileUpdate) => {
             Column({ space: 4 }) {
-              Text(update.title ?? update.field ?? '档案更新建议').fontSize(12)
+              Text(update.title ?? update.field ?? $r('app.string.ui_profile_update_advice')).fontSize(12)
                 .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               if (update.summary) {
                 Text(update.summary).fontSize(10).fontColor(COLOR_SUB).maxLines(3)
@@ -14046,7 +16289,7 @@ struct Index {
             .onChange((v: string) => { this.familyCreateName = v; }).height(36).fontSize(11)
           TextInput({ placeholder: $r('app.string.hmsg_dde95eb32fff'), text: this.familyCreateRemark })
             .onChange((v: string) => { this.familyCreateRemark = v; }).height(36).fontSize(11)
-          Button(this.detailLoading ? '创建中…' : '创建家庭')
+          Button(this.detailLoading ? $r('app.string.ui_creating') : $r('app.string.ui_create_family'))
             .height(36).fontSize(11).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
             .enabled(!this.detailLoading)
             .onClick(() => { this.createFamilyAction(); })
@@ -14072,7 +16315,7 @@ struct Index {
         Scroll() {
           Row({ space: 6 }) {
             ForEach(this.families, (family: FamilyInfo) => {
-              Text(family.name ?? '家庭').fontSize(10)
+              Text(family.name ?? $r('app.string.hui_9a92fb3f8583')).fontSize(10)
                 .fontColor(family.id === this.selectedFamilyId ? '#FFFFFF' : COLOR_PURPLE)
                 .backgroundColor(family.id === this.selectedFamilyId ? COLOR_PURPLE : '#F4F2FF')
                 .padding({ left: 10, right: 10, top: 5, bottom: 5 }).borderRadius(12)
@@ -14081,15 +16324,29 @@ struct Index {
           }.padding({ left: 16, right: 16 })
         }
       }
-      Text(this.familyNameValue || '我的家庭').fontSize(16).fontWeight(FontWeight.Bold)
+      Text(this.familyNameValue || $r('app.string.hp_care_family_placeholder')).fontSize(16).fontWeight(FontWeight.Bold)
         .fontColor(COLOR_INK).width('100%').padding({ left: 16 })
       if (this.inviteCode.length > 0) {
-        Column({ space: 4 }) {
+        Column({ space: 8 }) {
           Text($r('app.string.hui_e605800c96c1')).fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text(this.inviteCode).fontSize(24).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
           if (this.inviteShareUrl.length > 0) {
-            Text(this.inviteShareUrl).fontSize(9).fontColor(COLOR_SUB).maxLines(1)
+            Text(this.inviteShareUrl).fontSize(9).fontColor(COLOR_SUB).maxLines(2)
           }
+          // 二维码：对方扫码后按系统自动拿 APK（鸿蒙 4.x/安卓）或 HAP（鸿蒙 5.0+）
+          if (this.inviteQr !== undefined) {
+            Text($r('app.string.f_qr')).fontSize(10).fontColor(COLOR_SUB)
+            Image(this.inviteQr).width(168).height(168)
+            Text($r('app.string.inv_qr_hint')).fontSize(9).fontColor(COLOR_MUTED)
+          }
+          Row({ space: 10 }) {
+            Button($r('app.string.inv_copy_link')).height(40).layoutWeight(1).fontSize(11)
+              .backgroundColor('#FFFFFF').fontColor(COLOR_PURPLE)
+              .onClick(() => { this.copyMessageText(this.inviteShareUrl); })
+            Button($r('app.string.inv_share')).height(40).layoutWeight(1).fontSize(11)
+              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .onClick(() => { this.shareFamilyInvite(); })
+          }.width('100%').margin({ top: 4 })
           Text($r('app.string.hui_cbdbc9e57bb5')).fontSize(9).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
         .backgroundColor('#F2EFFF').borderRadius(12)
@@ -14111,8 +16368,8 @@ struct Index {
                   .onChange((v: string) => { this.memberCreateName = v; }).height(34).fontSize(11)
                 Row({ space: 6 }) {
                   ForEach(['self', 'spouse', 'child', 'parent', 'other'], (relation: string) => {
-                    Text(relation === 'self' ? '本人' : relation === 'spouse' ? '配偶' :
-                      relation === 'child' ? '子女' : relation === 'parent' ? '父母' : '亲属')
+                    Text(relation === 'self' ? $r('app.string.ui_self') : relation === 'spouse' ? $r('app.string.ui_spouse') :
+                      relation === 'child' ? $r('app.string.ui_child') : relation === 'parent' ? $r('app.string.ui_parents') : $r('app.string.ui_relative'))
                       .fontSize(9)
                       .fontColor(this.memberCreateRelation === relation ? '#FFFFFF' : COLOR_PURPLE)
                       .backgroundColor(this.memberCreateRelation === relation ? COLOR_PURPLE : '#F4F2FF')
@@ -14140,7 +16397,7 @@ struct Index {
             ForEach(this.familyMembers, (member: FamilyMemberInfo) => {
               Column({ space: 3 }) {
                 Row({ space: 6 }) {
-                  Text(member.name ?? '未命名成员').fontSize(14).fontWeight(FontWeight.Bold)
+                  Text(member.name ?? $r('app.string.ui_unnamed_member')).fontSize(14).fontWeight(FontWeight.Bold)
                     .fontColor(COLOR_INK).layoutWeight(1)
                   Text(this.familyRoleLabel(member)).fontSize(9)
                     .fontColor(this.isFamilyCreator(member) ? '#FFFFFF' : COLOR_PURPLE)
@@ -14195,6 +16452,27 @@ struct Index {
     return parts.join(' · ');
   }
 
+
+  /**
+   * 邀请用户输入设备**绑定密码**（REC-018）。
+   *
+   * <p>触发条件：`verifyDevicePassword` 失败，说明固件密码与本地记录不一致
+   * （设备曾被其他手机改过密码，或已恢复出厂变成 0000）。
+   * 用户输入后保存到本地并重新连接；通过则进入「已连接 → 引导设置新密码」。</p>
+   */
+  private promptBindingPassword(mac: string): void {
+    try {
+      this.devicePwdMc = mac;
+      this.devicePwdInput = '';
+      this.devicePwdConfirm = '';
+      this.devicePwdStatus = '';
+      this.bindingPwdMode = true;
+      this.page = 'devicePwd';
+    } catch (e) {
+      promptAction.showToast({ message: '请输入设备绑定密码后重试' });
+    }
+  }
+
   private async ringConnect(device: BleDevice): Promise<void> {
     RingSdk.stopScan();
     this.ringScanning = false;
@@ -14204,7 +16482,34 @@ struct Index {
       this.ringStatus = getContext(this).resourceManager.getStringSync($r('app.string.ring_failed').id);
       return;
     }
-    this.ringBattery = await RingSdk.batteryLevel();
+    // 2026-12-13（REC-018，用户指定流程）：连接后必须先用**当前密码**校验。
+    // 设备密码是 0000 → 直接通过，随后弹设置新密码；
+    // 不是 0000 → 邀请用户输入绑定密码（旧实现完全没校验，密码不对时读数静默失败）。
+    const targetMac: string = device.deviceId;
+    // 2026-12-13（REC-018 修正）：K6 / 玉成 YC 等**没有密码机制**的型号，
+    // verifyDevicePassword 必然失败，不能据此判定"密码错误"，否则用户永远连不上。
+    const deviceLabel: string = device.deviceName ?? '';
+    const noPwdDevice: boolean = deviceLabel.indexOf('K6') >= 0
+      || deviceLabel.indexOf('QW') >= 0
+      || deviceLabel.indexOf('CoolWear') >= 0;
+    if (!noPwdDevice) {
+      let savedPwd: string = '0000';
+      try {
+        savedPwd = await RingSync.devicePassword(this.context(), targetMac);
+      } catch (e) {
+        savedPwd = '0000';
+      }
+      const pwdOk: boolean = await RingSdk.verifyDevicePassword(savedPwd);
+      if (!pwdOk) {
+        this.ringStatus = '设备密码不正确，请输入绑定密码';
+        this.promptBindingPassword(targetMac);
+        return;
+      }
+    }
+    // 2026-12-13（WEAR-006）：level 只在 hasPercentage=true 时才是百分比，
+    // 否则它是 0–4 档。旧实现直接把档位拼成 "%"，3 格会显示成「3%」。
+    this.ringBatteryInfo = await RingSdk.batteryInfo();
+    this.ringBattery = this.ringBatteryInfo.percentMode ? this.ringBatteryInfo.percent : -1;
     this.ringMetrics = await RingSdk.readFreeMetrics();
     this.ringConnected = RingSdk.isConnected();
     this.ringCurrentMac = RingSdk.currentMac();
@@ -14212,7 +16517,21 @@ struct Index {
     AppStorage.setOrCreate('ring_last_mac', this.ringCurrentMac);
     this.ringStatus = this.ringBattery >= 0
       ? getContext(this).resourceManager.getStringSync($r('app.string.ring_connected').id) + ' · ' + this.ringBattery + '%'
-      : getContext(this).resourceManager.getStringSync($r('app.string.ring_connected').id);
+      : (this.ringBatteryInfo.level >= 0
+        ? getContext(this).resourceManager.getStringSync($r('app.string.ring_connected').id)
+          + ' · ' + this.ringBatteryInfo.level + '/4'
+        : getContext(this).resourceManager.getStringSync($r('app.string.ring_connected').id));
+    // 2026-12-11 P0: first binding must set a 4-digit password,
+    // otherwise factory 0000 lets any App connect this device.
+    let boundDeviceId = '';
+    try {
+      const matched = this.devices.find((d: DeviceInfo) =>
+        (d.external_id ?? '').toLowerCase() === this.ringCurrentMac.toLowerCase());
+      if (matched !== undefined) boundDeviceId = matched.id ?? '';
+    } catch (e) {
+      boundDeviceId = '';
+    }
+    await this.promptDevicePassword(this.ringCurrentMac, boundDeviceId, this.ringCurrentName);
   }
 
   private deviceStatusLabel(status: string): string {
@@ -14271,10 +16590,99 @@ struct Index {
     }
   }
 
+  /** 2026-12-12 新功能 2：解绑并清除设备端历史数据（恢复出厂，不可撤销）。 */
+  private confirmUnbindAndClear(): void {
+    AlertDialog.show({
+      title: '解绑并清除设备数据？',
+      message: '将清空设备里保存的健康历史（恢复出厂），设备会自动关机并断开。\n\n' +
+        '清除的是设备里的数据，不是 App 记录；此操作不可撤销。',
+      primaryButton: { value: '取消', action: () => {} },
+      secondaryButton: {
+        value: '确认清除',
+        action: () => { this.performUnbindAndClear(); }
+      }
+    });
+  }
+
+  private async performUnbindAndClear(): Promise<void> {
+    const mac = RingSdk.currentMac();
+    if (mac.length === 0) {
+      promptAction.showToast({ message: '当前没有可解绑的设备' });
+      return;
+    }
+    // 设备 Id 取本地绑定（服务端两段式接口需要 device_id）
+    let deviceId = '';
+    try {
+      deviceId = await RingSync.boundDeviceId(this.context());
+    } catch (e) {
+      deviceId = '';
+    }
+    if (deviceId.length === 0) {
+      promptAction.showToast({ message: '这台设备还没完成云端绑定，无法记录清除动作' });
+      return;
+    }
+    let token = '';
+    let platform = 'unknown';
+    try {
+      const raw = await this.api.prepareUnbind(deviceId, true);
+      const data: Record<string, Object> = JSON.parse(raw || '{}') as Record<string, Object>;
+      const inner: Object | undefined = data.Data as Object | undefined;
+      const payload: Record<string, Object> =
+        inner !== undefined && inner !== null ? inner as Record<string, Object> : data;
+      const okFlag: boolean = payload.ok === true;
+      if (!okFlag) {
+        const msg: string = (payload.message as string) ?? '无法发起清除';
+        promptAction.showToast({ message: msg });
+        return;
+      }
+      const supportedFlag: boolean = payload.clear_supported === true;
+      const tokenValue: string = (payload.clear_token as string) ?? '';
+      if (!supportedFlag || tokenValue.length === 0) {
+        promptAction.showToast({ message: '这个型号无法从 App 清除设备数据，已为你解绑' });
+        await this.finishUnbind(deviceId, '', 'unsupported');
+        return;
+      }
+      token = tokenValue;
+      const deviceInfo: Record<string, Object> | undefined = payload.device as Record<string, Object> | undefined;
+      platform = deviceInfo !== undefined && deviceInfo !== null
+        ? ((deviceInfo.platform as string) ?? 'unknown') : 'unknown';
+    } catch (e) {
+      promptAction.showToast({ message: '无法发起清除：' + String(e) });
+      return;
+    }
+    // Harmony 是唯一能拿到确定结果的端：success=true 才是 cleared
+    const result: string = platform === 'unknown' ? 'unsupported' : await RingSdk.factoryReset();
+    await this.finishUnbind(deviceId, token, result);
+  }
+
+  private async finishUnbind(deviceId: string, token: string, clearResult: string): Promise<void> {
+    try {
+      await this.api.confirmUnbind(deviceId, token, clearResult, '');
+    } catch (e) {
+      promptAction.showToast({ message: '解绑失败：' + String(e) });
+      return;
+    }
+    try {
+      // 2026-12-13（REC-016）：把清除结果传下去，只有 cleared 才清本地密码缓存
+      await RingSync.clearBinding(this.context(), clearResult);
+    } catch (e) {
+      // 本地清理失败不影响服务端结果
+    }
+    this.ringDisconnect();
+    this.ringSyncStatus = '已解绑';
+    const message: string = clearResult === 'cleared' ? '已解绑，设备数据已清除，设备已关机'
+      : clearResult === 'write_failed' ? '已解绑；设备数据未能清除，请重试或在设备菜单恢复出厂'
+        : clearResult === 'unsupported' ? '已解绑；该型号不支持从 App 清除'
+          : '智能穿戴设备已解绑';
+    promptAction.showToast({ message: message });
+    await this.loadDevices();
+  }
+
   private ringDisconnect(): void {
     RingSdk.stopEcgPush();
     RingSdk.disconnect();
     this.ringBattery = -1;
+    this.ringBatteryInfo = { percent: -1, percentMode: false, level: -1, charging: false, at: 0 };
     this.ringMetrics = null;
     this.ringConnected = false;
     this.ringCurrentMac = '';
@@ -14292,19 +16700,19 @@ struct Index {
             .onClick(() => { this.page = 'settings'; })
           Column({ space: 2 }) {
             Text('SMART WEARABLE').fontSize(9).fontColor(COLOR_SUB)
-            Text('智能穿戴设备').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.hp_wearable_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
         Column({ space: 6 }) {
-          Text('我的设备').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_my_devices')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.ringCurrentMac.length > 0) {
-            Text(`${this.ringCurrentName || '智能穿戴设备'} · 当前设备 · ${this.ringCurrentMac}`)
+            Text(`${this.ringCurrentName || $r('app.string.hp_wearable_title')} · 当前设备 · ${this.ringCurrentMac}`)
               .fontSize(11).fontColor(COLOR_PURPLE_DEEP)
           } else if (this.devices.length > 0) {
             Text(`账号下 ${this.devices.length} 台设备 · 当前未连接`).fontSize(11).fontColor(COLOR_SUB)
           } else {
-            Text('暂无已登记设备 · 扫描后连接').fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_no_registered_device')).fontSize(11).fontColor(COLOR_SUB)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(16)
@@ -14313,12 +16721,12 @@ struct Index {
             ForEach(this.devices, (dev: DeviceInfo) => {
               Row() {
                 Column({ space: 2 }) {
-                  Text(dev.name || dev.device_model || '智能穿戴设备').fontSize(11).fontColor(COLOR_INK)
+                  Text(dev.name || dev.device_model || $r('app.string.hp_wearable_title')).fontSize(11).fontColor(COLOR_INK)
                   Text(`${dev.platform ?? ''} · ${dev.device_model ?? ''} · ${dev.external_id ?? ''}`)
                     .fontSize(9).fontColor(COLOR_SUB).maxLines(1)
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Text((dev.external_id ?? '').toLowerCase() === this.ringCurrentMac.toLowerCase()
-                  ? '当前' : this.deviceStatusLabel(dev.status ?? ''))
+                  ? $r('app.string.hui_25e74dceac64') : this.deviceStatusLabel(dev.status ?? ''))
                   .fontSize(9).fontColor(COLOR_PURPLE_DEEP)
               }.width('100%').padding({ top: 4, bottom: 4 })
               .onClick(() => { this.ringSelectSavedDevice(dev); })
@@ -14326,7 +16734,7 @@ struct Index {
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(16)
         }
-        Text('SMART WEARABLE · 统一设备页').fontSize(11).fontColor(COLOR_SUB)
+        Text($r('app.string.ui_device_unified')).fontSize(11).fontColor(COLOR_SUB)
         Text(this.ringStatus || 'Tap to scan').fontSize(12).fontColor(COLOR_INK)
         Row({ space: 10 }) {
           Button(this.ringScanning ? $r('app.string.ring_scanning') : $r('app.string.ring_scan')).height(42)
@@ -14336,17 +16744,21 @@ struct Index {
           Button($r('app.string.ring_disconnect')).height(42).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
             .onClick(() => { this.ringDisconnect(); })
         }
-        TextInput({ placeholder: '输入设备 MAC，例如 E1:21:8C:AF:A4:5E', text: this.ringManualMac })
+        TextInput({ placeholder: $r('app.string.ui_mac_ph'), text: this.ringManualMac })
           .height(42).fontSize(11).margin({ top: 8 })
           .onChange((v: string) => { this.ringManualMac = v; })
         Row({ space: 8 }) {
-          Button('按 MAC 连接设备').height(36).layoutWeight(1).fontSize(11)
+          Button($r('app.string.ui_connect_by_mac')).height(36).layoutWeight(1).fontSize(11)
             .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
             .onClick(() => { this.ringConnectByMac(); })
-          Button('解绑智能穿戴设备').height(36).layoutWeight(1).fontSize(11)
+          Button($r('app.string.ui_unbind_wearable')).height(36).layoutWeight(1).fontSize(11)
             .backgroundColor('#FFF1E8').fontColor('#B65A1C')
             .onClick(() => { this.ringUnbind(); })
         }.width('100%')
+        // 2026-12-12 新功能 2：解绑并清除设备端历史数据（恢复出厂，不可撤销）
+        Button('解绑并清除设备数据').width('100%').height(36).fontSize(11).margin({ top: 8 })
+            .backgroundColor('#FDECEC').fontColor('#B42318')
+            .onClick(() => { this.confirmUnbindAndClear(); })
         if (this.ringDevices.length === 0) {
           Text($r('app.string.ring_no_device')).fontSize(11).fontColor(COLOR_SUB)
         } else {
@@ -14368,15 +16780,15 @@ struct Index {
             Text($r('app.string.h2_sync_card_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .layoutWeight(1)
             Text(this.ringSyncAt.length > 0 ? this.ringSyncAt :
-              (this.ringConnected ? '已连接' : '未连接')).fontSize(9).fontColor(COLOR_SUB)
+              (this.ringConnected ? $r('app.string.hp_connected') : $r('app.string.ui_disconnected'))).fontSize(9).fontColor(COLOR_SUB)
           }.width('100%')
           AiProgressRow({ running: this.ringSyncing, template: this.textOf($r('app.string.an_loading')) })
           if (!this.ringSyncing) {
             Text(this.ringSyncStatus.length > 0 ? this.ringSyncStatus :
-              '连接后自动读取并上报心率/血压/血氧/HRV/体温/压力/MET/睡眠/步数（累计型只报当日增量）')
+              $r('app.string.ui_ring_sync_desc'))
               .fontSize(10).fontColor(COLOR_SUB)
           }
-          Button(this.ringSyncing ? $r('app.string.h2_syncing') : '立即同步数据').height(40).width('100%').fontSize(12)
+          Button(this.ringSyncing ? $r('app.string.h2_syncing') : $r('app.string.h2_sync_now')).height(40).width('100%').fontSize(12)
             .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
             .enabled(!this.ringSyncing)
             .onClick(() => { this.syncRingData(true); })
@@ -14396,7 +16808,7 @@ struct Index {
           Progress({ value: this.bpProgress, total: 100, type: ProgressType.Linear })
             .color(COLOR_PURPLE).backgroundColor('#EDEBFA')
           Row({ space: 8 }) {
-            Button(this.bpMeasuring ? '测量中…' : '开始测量').height(38).layoutWeight(1).fontSize(11)
+            Button(this.bpMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(38).layoutWeight(1).fontSize(11)
               .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
               .enabled(!this.bpMeasuring)
               .onClick(() => { this.startBpMeasure(); })
@@ -14421,7 +16833,7 @@ struct Index {
           Progress({ value: this.tempProgress, total: 100, type: ProgressType.Linear })
             .color(COLOR_PURPLE).backgroundColor('#EDEBFA')
           Row({ space: 8 }) {
-            Button(this.tempMeasuring ? '测量中…' : '开始测量').height(38).layoutWeight(1).fontSize(11)
+            Button(this.tempMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(38).layoutWeight(1).fontSize(11)
               .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
               .enabled(!this.tempMeasuring)
               .onClick(() => { this.startTempMeasure(); })
@@ -14435,15 +16847,15 @@ struct Index {
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(16)
         .visibility(RingSdk.supportsTemperature() ? Visibility.Visible : Visibility.None)
-        Button('设备能力 / 更多查看').height(36).width('100%').fontSize(11)
+        Button($r('app.string.ui_device_caps_more')).height(36).width('100%').fontSize(11)
           .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'deviceCaps'; })
         Row({ space: 8 }) {
-          Button('生理期 / 排卵期').height(36).layoutWeight(1).fontSize(11)
+          Button($r('app.string.hp_cap_women')).height(36).layoutWeight(1).fontSize(11)
             .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
             .visibility(RingSdk.supportsWomen() ? Visibility.Visible : Visibility.None)
             .onClick(() => { this.page = 'women'; })
-          Button('测一次心电图').height(36).layoutWeight(1).fontSize(11)
+          Button($r('app.string.ui_measure_ecg_once')).height(36).layoutWeight(1).fontSize(11)
             .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
             .visibility(RingSdk.supportsEcg() ? Visibility.Visible : Visibility.None)
             .onClick(() => { this.page = 'ecg'; })
@@ -15000,6 +17412,13 @@ struct Index {
     this.realtimeReply = '';
     this.realtimeStatus = '正在连接…';
     this.page = 'realtimeVoice';
+    // 2026-12-12 用户要求：主线先用 QWEN，腾讯 TTS 只做兜底。
+    const qwenOk = await this.tryStartQwenVoice();
+    if (qwenOk) {
+      return;
+    }
+    this.qwenActive = false;
+    this.realtimeStatus = 'Qwen 不可用，已切换到兜底语音';
     this.realtimeVoice.setHandler((event: RealtimeEvent) => {
       if (event.type === 'status') {
         this.realtimeStatus = event.text ?? '我在听';
@@ -15028,9 +17447,54 @@ struct Index {
   }
 
   private async stopRealtimeVoice(): Promise<void> {
+    if (this.qwenActive) {
+      await this.qwenVoice.stop();
+      this.qwenActive = false;
+    }
     await this.realtimeVoice.stop();
     this.realtimeStatus = '已结束';
     WakeWordService.resume();
+  }
+
+  /**
+   * 尝试用 Qwen Live 建立语音会话。
+   *
+   * 返回 true 表示已接管（调用方不要再走腾讯链路）；
+   * 返回 false 表示 Qwen 不可用（未配置/握手失败/麦克风失败），调用方回退。
+   */
+  private async tryStartQwenVoice(): Promise<boolean> {
+    this.qwenVoice.setHandler((event: QwenEvent) => {
+      if (event.type === 'status') {
+        this.realtimeStatus = event.text ?? '我在听';
+      } else if (event.type === 'asr') {
+        const text = event.text ?? '';
+        this.realtimeAsr = event.append === true ? this.realtimeAsr + text : text;
+        this.realtimeReply = '';
+        this.realtimeStatus = '正在理解…';
+      } else if (event.type === 'reply') {
+        const text = event.text ?? '';
+        this.realtimeReply = (event.append === true ? this.realtimeReply : '') + text;
+        this.realtimeStatus = '我在说，可随时打断';
+      } else if (event.type === 'closed') {
+        this.realtimeStatus = '已结束';
+        this.qwenActive = false;
+      } else if (event.type === 'error') {
+        this.realtimeStatus = event.text ?? 'Qwen 语音暂时不可用';
+      }
+    });
+    const ok = await this.qwenVoice.start({
+      context: this.context(),
+      token: this.api.getToken(),
+      memberId: this.memberId,
+      language: this.language
+    });
+    if (!ok) {
+      console.warn('[QwenVoice] start rejected, fallback to tencent realtime');
+      return false;
+    }
+    this.qwenActive = true;
+    this.realtimeStatus = 'Qwen 实时语音已连接';
+    return true;
   }
 
   @Builder
@@ -15039,9 +17503,9 @@ struct Index {
       Row() {
         Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.stopRealtimeVoice(); this.page = 'voiceFull'; })
-        Text('实时对话').fontSize(22).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+        Text($r('app.string.ui_realtime_chat')).fontSize(22).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
         Blank()
-        Text('结束').fontSize(14).fontColor(COLOR_PURPLE)
+        Text($r('app.string.ui_end')).fontSize(14).fontColor(COLOR_PURPLE)
           .onClick(() => { this.stopRealtimeVoice(); this.page = 'voiceFull'; })
       }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
       Blank()
@@ -15066,10 +17530,10 @@ struct Index {
       }
       Blank()
       Row() {
-        Button('插话').fontSize(16).layoutWeight(1).height(48).backgroundColor('#FFFFFF')
+        Button($r('app.string.ui_interrupt')).fontSize(16).layoutWeight(1).height(48).backgroundColor('#FFFFFF')
           .fontColor(COLOR_PURPLE)
           .onClick(() => { this.realtimeVoice.interrupt(); })
-        Button('结束').fontSize(16).layoutWeight(1).height(48).backgroundColor(COLOR_PURPLE)
+        Button($r('app.string.ui_end')).fontSize(16).layoutWeight(1).height(48).backgroundColor(COLOR_PURPLE)
           .fontColor('#FFFFFF').margin({ left: 12 })
           .onClick(() => { this.stopRealtimeVoice(); this.page = 'voiceFull'; })
       }.width('100%').margin({ bottom: 40 })
@@ -15086,9 +17550,9 @@ struct Index {
         Text($r('app.string.hp_voice_page_title')).fontSize(22).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK)
         Blank()
-        Text('实时对话').fontSize(12).fontColor(COLOR_PURPLE).margin({ right: 12 })
+        Text($r('app.string.ui_realtime_chat')).fontSize(12).fontColor(COLOR_PURPLE).margin({ right: 12 })
           .onClick(() => { this.startRealtimeVoice(); })
-        Text('语音记录').fontSize(12).fontColor(COLOR_PURPLE).margin({ right: 12 })
+        Text($r('app.string.ui_voice_records')).fontSize(12).fontColor(COLOR_PURPLE).margin({ right: 12 })
           .onClick(() => { this.page = 'voiceHistory'; this.loadVoiceHistory(); })
         Text($r('app.string.hp_voice_text')).fontSize(14).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'chat'; })
@@ -15236,7 +17700,7 @@ struct Index {
             this.textOf($r('app.string.hp_caps_unsupp')), RingSdk.isConnected())
           this.capabilityRow($r('app.string.hp_cap_sleep_steps'), RingSdk.isConnected() ? this.textOf($r('app.string.hp_caps_supp')) :
             this.textOf($r('app.string.hp_caps_unsupp')), RingSdk.isConnected())
-          this.capabilityRow('血压', RingSdk.supportsBloodPressure() ? this.textOf($r('app.string.hp_caps_supp')) :
+          this.capabilityRow($r('app.string.hp_care_bp'), RingSdk.supportsBloodPressure() ? this.textOf($r('app.string.hp_caps_supp')) :
             this.textOf($r('app.string.hp_caps_unsupp')), RingSdk.supportsBloodPressure())
           this.capabilityRow($r('app.string.hp_cap_temp'), RingSdk.supportsTemperature() ? this.textOf($r('app.string.hp_caps_supp')) :
             this.textOf($r('app.string.hp_caps_unsupp')), RingSdk.supportsTemperature())
@@ -15288,7 +17752,7 @@ struct Index {
                 Text(row.value).fontSize(11).fontColor(COLOR_SUB).margin({ top: 3 })
               }.alignItems(HorizontalAlign.Start).layoutWeight(1)
               Text(row.level).fontSize(10).fontColor('#FFFFFF')
-                .backgroundColor(row.level.indexOf('高') >= 0 || row.level.toLowerCase()
+                .backgroundColor(row.level.indexOf(this.textOf($r('app.string.ui_high'))) >= 0 || row.level.toLowerCase()
                   .indexOf('high') >= 0 ? COLOR_RED : COLOR_HERMES)
                 .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(10)
             }
@@ -15449,7 +17913,7 @@ struct Index {
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
             Text('CONSENT & PRIVACY').fontSize(9).fontColor(COLOR_SUB)
-            Text('同意与隐私').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_consent_privacy')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
           Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
@@ -15547,15 +18011,15 @@ struct Index {
         .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         Column({ space: 8 }) {
-          Text('隐私与数据').fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-          Text('可以导出已脱敏的个人健康数据，或申请删除健康档案、自评记录与同意记录。')
+          Text($r('app.string.settings_privacy')).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_privacy_desc'))
             .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
           Row({ space: 10 }) {
-            Text('导出已脱敏数据').fontSize(11).fontColor('#FFFFFF')
+            Text($r('app.string.ui_export_data')).fontSize(11).fontColor('#FFFFFF')
               .layoutWeight(1).height(42).textAlign(TextAlign.Center)
               .backgroundColor(COLOR_PURPLE).borderRadius(21)
               .onClick(() => { this.exportPrivacyData(); })
-            Text('删除我的数据').fontSize(11).fontColor('#B42318')
+            Text($r('app.string.ui_delete_my_data')).fontSize(11).fontColor('#B42318')
               .layoutWeight(1).height(42).textAlign(TextAlign.Center)
               .backgroundColor('#FFF1F0').borderRadius(21)
               .onClick(() => { this.confirmDeletePrivacy(); })
@@ -15790,13 +18254,13 @@ struct Index {
             }, (item: CatalogEntry) => `svc-${item.route}`)
           }.alignItems(HorizontalAlign.Start).width('100%')
         }, (section: CatalogSection) => `sec-${section.title}`)
-        Text('身份').fontSize(12).fontWeight(FontWeight.Medium).fontColor(COLOR_SUB)
+        Text($r('app.string.ui_identity')).fontSize(12).fontWeight(FontWeight.Medium).fontColor(COLOR_SUB)
           .margin({ top: 18 })
         Row() {
           Column({ space: 2 }) {
-            Text(this.loginRole === 'coach' ? '用户端登录入口' : '康养师登录入口')
+            Text(this.loginRole === 'coach' ? $r('app.string.ui_user_login_entry') : $r('app.string.ui_coach_login_entry'))
               .fontSize(14).fontColor(COLOR_INK)
-            Text(this.loginRole === 'coach' ? '切换到用户康养空间' : '切换到康养师工作台')
+            Text(this.loginRole === 'coach' ? $r('app.string.ui_switch_user') : $r('app.string.ui_switch_coach'))
               .fontSize(9).fontColor(COLOR_MUTED)
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
           Image($r('app.media.hp_chevron_muted')).width(14).height(14)
@@ -16046,6 +18510,34 @@ struct Index {
         if (this.escError.length > 0) {
           Text(this.escError).fontSize(10).fontColor(COLOR_HERMES).margin({ top: 10 })
         }
+        // 对齐 Android UserEscalationActivity：「我想申请」表单
+        Column({ space: 8 }) {
+          Text($r('app.string.ui_want_apply')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_escalation_intro'))
+            .fontSize(9).fontColor(COLOR_SUB).lineHeight(15)
+          TextInput({ placeholder: $r('app.string.ui_situation_ph'), text: this.escalationReason })
+            .height(44).fontSize(11).backgroundColor('#FBFAFF').borderRadius(12)
+            .onChange((v: string) => { this.escalationReason = v; })
+          TextInput({ placeholder: $r('app.string.ui_contact_ph'), text: this.escalationContact })
+            .height(44).fontSize(11).backgroundColor('#FBFAFF').borderRadius(12)
+            .onChange((v: string) => { this.escalationContact = v; })
+          Row({ space: 6 }) {
+            ForEach(['normal', 'urgent'], (level: string) => {
+              Text(level === 'normal' ? $r('app.string.ui_normal_risk') : $r('app.string.ui_urgency')).fontSize(10)
+                .fontColor(this.escalationLevel === level ? '#FFFFFF' : COLOR_PURPLE)
+                .backgroundColor(this.escalationLevel === level ? COLOR_PURPLE : '#F4F2FF')
+                .padding({ left: 12, right: 12, top: 6, bottom: 6 }).borderRadius(14)
+                .onClick(() => { this.escalationLevel = level; })
+            }, (level: string) => `esc-level-${level}`)
+          }.width('100%')
+          Button(this.escalationLoading ? $r('app.string.ct_submitting') : $r('app.string.ui_submit_apply')).height(42).width('100%').fontSize(12)
+            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .enabled(!this.escalationLoading)
+            .onClick(() => { this.submitEscalation(); })
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16).margin({ top: 10 })
+        Text($r('app.string.ui_my_requests')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          .margin({ top: 14 })
         if (this.escList.length === 0 && !this.escBusy) {
           Text($r('app.string.hp_esc_empty')).fontSize(11).fontColor(COLOR_SUB).margin({ top: 16 })
         }
@@ -16115,54 +18607,54 @@ struct Index {
         Row() {
           Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'serviceHub'; })
-          Text('康养师工作台').fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.hp_uc_title')).fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
-          Text('刷新').fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadCoachMainData(); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
-        Text('把每一次咨询跟好，也把每一次升级接住。').fontSize(12).fontColor(COLOR_SUB)
+        Text($r('app.string.ui_coach_workbench_sub')).fontSize(12).fontColor(COLOR_SUB)
           .margin({ top: 8, bottom: 10 })
         if (this.coachMainBusy) {
-          AiProgressRow({ running: true, template: '正在同步康养师工作台' })
+          AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_syncing_workbench')) })
         }
         if (this.coachMainError.length > 0) {
           Text(this.coachMainError).fontSize(11).fontColor(COLOR_ORANGE).lineHeight(17)
         }
         Column() {
           Row() {
-            Text(this.profProfile.display_name ?? '康养师').fontSize(17).fontWeight(FontWeight.Bold)
+            Text(this.profProfile.display_name ?? $r('app.string.coach')).fontSize(17).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK).layoutWeight(1)
-            Text(this.profProfile.status === 'approved' ? '已认证' :
-              (this.profProfile.status ?? '未认证')).fontSize(10)
+            Text(this.profProfile.status === 'approved' ? $r('app.string.ui_verified') :
+              (this.profProfile.status ?? $r('app.string.ui_unverified'))).fontSize(10)
               .fontColor(COLOR_PURPLE_DEEP).backgroundColor('#F0EDFF')
               .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(12)
           }.width('100%')
-          Text(this.profProfile.title ?? '康养师').fontSize(11).fontColor(COLOR_SUB).margin({ top: 4 })
-          Text(this.profProfile.introduction ?? '擅长方向、简介、认证状态').fontSize(10)
+          Text(this.profProfile.title ?? $r('app.string.coach')).fontSize(11).fontColor(COLOR_SUB).margin({ top: 4 })
+          Text(this.profProfile.introduction ?? this.textOf($r('app.string.ui_coach_specialties'))).fontSize(10)
             .fontColor(COLOR_SUB).maxLines(2).margin({ top: 4 })
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
         .backgroundColor(COLOR_CARD).borderRadius(22).border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
         Row({ space: 10 }) {
-          this.coachStatCard('待接咨询', `${this.coachPendingCount()}`)
-          this.coachStatCard('进行中', `${this.coachActiveCount()}`)
+          this.coachStatCard(this.textOf($r('app.string.ui_pending_consult')), `${this.coachPendingCount()}`)
+          this.coachStatCard(this.textOf($r('app.string.ui_in_progress')), `${this.coachActiveCount()}`)
         }.width('100%').margin({ top: 10 })
         Row({ space: 10 }) {
-          this.coachStatCard('工单待处理', `${this.profEscStats.open ?? 0}`)
-          this.coachStatCard('工单逾期', `${this.profEscStats.overdue ?? 0}`)
+          this.coachStatCard(this.textOf($r('app.string.ui_tickets_open')), `${this.profEscStats.open ?? 0}`)
+          this.coachStatCard(this.textOf($r('app.string.ui_tickets_overdue')), `${this.profEscStats.overdue ?? 0}`)
         }.width('100%').margin({ top: 10 })
         Text(`工单 ${this.profEscStats.total ?? 0} 个 · 处理中 ${this.profEscStats.in_progress ?? 0} · 已关闭 ${this.profEscStats.closed ?? 0}`)
           .fontSize(10).fontColor(COLOR_SUB).margin({ top: 8 })
         Column({ space: 8 }) {
-          Text('最近咨询').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_recent_consults')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.profConsults.length === 0) {
-            Text('暂无咨询记录').fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_no_consult_records')).fontSize(11).fontColor(COLOR_SUB)
           } else {
             ForEach(this.profConsults.slice(0, 5), (item: ProfessionalConsultation) => {
               Row() {
                 Column({ space: 2 }) {
-                  Text(item.title ?? (item.question ?? '咨询')).fontSize(12).fontColor(COLOR_INK)
+                  Text(item.title ?? (item.question ?? $r('app.string.ui_consult'))).fontSize(12).fontColor(COLOR_INK)
                     .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-                  Text(`${item.user_name ?? item.member_name ?? '用户'} · ${item.status ?? 'open'}`)
+                  Text(`${item.user_name ?? item.member_name ?? $r('app.string.ui_user_role')} · ${item.status ?? 'open'}`)
                     .fontSize(9).fontColor(COLOR_SUB)
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Text(item.status ?? 'open').fontSize(9).fontColor(COLOR_PURPLE_DEEP)
@@ -16174,13 +18666,13 @@ struct Index {
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
         .backgroundColor(COLOR_CARD).borderRadius(22).border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
         Column() {
-          this.coachMainRow('工作台与咨询', 'coachConsultations')
-          this.coachMainRow('升级工单', 'escalations')
-          this.coachMainRow('康养师资料 / 认证', 'coachRegistration')
-          this.coachMainRow('返回全部服务', 'serviceHub')
+          this.coachMainRow(this.textOf($r('app.string.ui_workbench_consult')), 'coachConsultations')
+          this.coachMainRow(this.textOf($r('app.string.hp_escalation_title')), 'escalations')
+          this.coachMainRow(this.textOf($r('app.string.ui_coach_profile_auth')), 'coachRegistration')
+          this.coachMainRow(this.textOf($r('app.string.ui_back_servicehub')), 'serviceHub')
         }.width('100%').padding({ left: 16, right: 16 }).backgroundColor(COLOR_CARD)
         .borderRadius(22).border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
-        Text('数据来自 /professional/profile、/professional/consultations、/clinical/escalations/stats；仅专业端账号可见。')
+        Text($r('app.string.ui_coach_data_source'))
           .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 12 })
       }.width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, bottom: 40 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
@@ -16217,34 +18709,34 @@ struct Index {
         Row() {
           Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'coachMain'; })
-          Text('咨询详情').fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_consult_detail')).fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
-          Text('刷新').fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadProConsultation(); })
         }.width('100%').padding({ top: 14 })
         if (this.proConsultBusy) {
-          AiProgressRow({ running: true, template: '正在同步咨询' })
+          AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_syncing_consult')) })
         }
         if (this.proConsultError.length > 0) {
           Text(this.proConsultError).fontSize(11).fontColor(COLOR_ORANGE).lineHeight(17)
         }
         Column({ space: 4 }) {
-          Text(this.selectedProConsultation.title ?? (this.selectedProConsultation.question ?? '咨询'))
+          Text(this.selectedProConsultation.title ?? (this.selectedProConsultation.question ?? $r('app.string.ui_consult')))
             .fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text(`${this.proConsultDetail.consultation?.user_name ?? this.proConsultDetail.consultation?.member_name ?? '用户'} · ${this.proConsultDetail.consultation?.status ?? this.selectedProConsultation.status ?? 'open'}`)
+          Text(`${this.proConsultDetail.consultation?.user_name ?? this.proConsultDetail.consultation?.member_name ?? $r('app.string.ui_user_role')} · ${this.proConsultDetail.consultation?.status ?? this.selectedProConsultation.status ?? 'open'}`)
             .fontSize(10).fontColor(COLOR_SUB)
           Text(this.proConsultDetail.consultation?.question ?? this.selectedProConsultation.question ?? '')
             .fontSize(11).fontColor(COLOR_INK).lineHeight(17).margin({ top: 4 })
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
         .backgroundColor(COLOR_CARD).borderRadius(20).border({ width: 1, color: COLOR_BORDER })
         Column({ space: 8 }) {
-          Text('消息记录').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_msg_records')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if ((this.proConsultDetail.messages ?? []).length === 0) {
-            Text('暂无消息').fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_no_messages')).fontSize(11).fontColor(COLOR_SUB)
           } else {
             ForEach(this.proConsultDetail.messages ?? [], (message: ProfessionalMessage) => {
               Column({ space: 3 }) {
-                Text(message.role ?? message.sender ?? '用户').fontSize(9).fontColor(COLOR_MUTED)
+                Text(message.role ?? message.sender ?? $r('app.string.ui_user_role')).fontSize(9).fontColor(COLOR_MUTED)
                 Text(message.content ?? '').fontSize(11).fontColor(COLOR_INK).lineHeight(17)
               }.alignItems(HorizontalAlign.Start).width('100%').padding(10)
               .backgroundColor('#F7F5FF').borderRadius(12)
@@ -16253,24 +18745,24 @@ struct Index {
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
         .backgroundColor(COLOR_CARD).borderRadius(20).border({ width: 1, color: COLOR_BORDER })
         Column({ space: 8 }) {
-          Text('回复用户').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          TextInput({ text: this.proReplyText, placeholder: '输入回复内容' })
+          Text($r('app.string.ui_reply_user')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          TextInput({ text: this.proReplyText, placeholder: $r('app.string.ui_reply_ph') })
             .fontSize(12).height(44).backgroundColor('#F7F5FF').borderRadius(12)
             .onChange((value: string) => { this.proReplyText = value; })
           Row() {
-            Text('发送回复').fontSize(12).fontColor('#FFFFFF')
+            Text($r('app.string.ui_send_reply')).fontSize(12).fontColor('#FFFFFF')
           }.width('100%').height(42).justifyContent(FlexAlign.Center)
           .backgroundColor(COLOR_PURPLE).borderRadius(21)
           .onClick(() => { this.sendProReply(); })
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
         .backgroundColor(COLOR_CARD).borderRadius(20).border({ width: 1, color: COLOR_BORDER })
         Column({ space: 8 }) {
-          Text('结束咨询并给出建议').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          TextInput({ text: this.proFinalAdvice, placeholder: '填写最终康养建议' })
+          Text($r('app.string.ui_end_consult_advice')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          TextInput({ text: this.proFinalAdvice, placeholder: $r('app.string.ui_final_advice_ph') })
             .fontSize(12).height(44).backgroundColor('#F7F5FF').borderRadius(12)
             .onChange((value: string) => { this.proFinalAdvice = value; })
           Row() {
-            Text('结束并提交建议').fontSize(12).fontColor('#FFFFFF')
+            Text($r('app.string.ui_end_submit_advice')).fontSize(12).fontColor('#FFFFFF')
           }.width('100%').height(42).justifyContent(FlexAlign.Center)
           .backgroundColor(COLOR_GREEN).borderRadius(21)
           .onClick(() => { this.finalizeProConsultation(); })
@@ -16590,7 +19082,7 @@ struct Index {
             this.tokenReqVisible = true;
           }))
           Text(this.tokenBalanceSummary()).fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
-          Text('TOKEN 中心 ›').fontSize(10).fontColor(COLOR_PURPLE).margin({ top: 8 })
+          Text($r('app.string.ui_token_center_arrow')).fontSize(10).fontColor(COLOR_PURPLE).margin({ top: 8 })
             .onClick(() => { this.loadTokenData(); this.page = 'tokenCenter'; })
           Row() {
             Text(this.tpl($r('app.string.hp_tk_total_bought'), [`${this.tokPurchased}`]))
@@ -16607,7 +19099,7 @@ struct Index {
         // ===== 流水 / 订单 =====
         this.tokenRecordsCard()
         // ===== 会员套餐 =====
-        Text('会员套餐').fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+        Text($r('app.string.ui_member_plans')).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           .margin({ top: 18 })
         // ===== 套餐购买/续费（保留原有） =====
         Row({ space: 8 }) {
@@ -16692,8 +19184,8 @@ struct Index {
           .margin({ top: 12 })
         }
         Column({ space: 4 }) {
-          Text('说明').fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-          Text('会员按年生效，开通后可在此页查看状态、到期时间与家庭席位。开发期开通走模拟流程，不会产生真实扣款。')
+          Text($r('app.string.ui_note')).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_member_sim_note'))
             .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20).margin({ top: 12 })
@@ -16716,7 +19208,7 @@ struct Index {
         Row() {
           Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'membership'; })
-          Text('TOKEN 中心').fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_token_center')).fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTokenData(); })
@@ -16754,7 +19246,7 @@ struct Index {
           Column({ space: 8 }) {
             ForEach(this.coaches, (coach: CoachListItem) => {
               Column({ space: 3 }) {
-                Text(coach.realName ?? '康养师').fontSize(14).fontWeight(FontWeight.Bold)
+                Text(coach.realName ?? $r('app.string.coach')).fontSize(14).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK)
                 Text(this.tpl($r('app.string.tpl_coach_meta_short'), [`${coach.city ?? ''}`, `${coach.yearsExperience ?? 0}`])).fontSize(10)
                   .fontColor(COLOR_SUB)
@@ -16942,23 +19434,23 @@ struct Index {
         Row() {
           Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text('老人外出定位').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ia_elder_location')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .layoutWeight(1)
           if (this.elderLocLoading) {
-            Text('加载中…').fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_loading_dots')).fontSize(10).fontColor(COLOR_SUB)
           }
         }.width('100%').padding({ top: 14 })
-        Text('仅达到设置年龄门槛的成员可用。开启后按设置间隔检查一次；离开家庭位置并移动时记录位置，并通知家庭其他成员。')
+        Text($r('app.string.ui_elder_scope'))
           .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
         if (this.elderLocMembers.length === 0 && !this.elderLocLoading) {
-          Text(this.elderLocStatus.length > 0 ? this.elderLocStatus : '还没有可设置的家庭成员')
+          Text(this.elderLocStatus.length > 0 ? this.elderLocStatus : $r('app.string.ui_no_settable_family'))
             .fontSize(11).fontColor(COLOR_SUB)
         } else {
-          Text('选择老人').fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_choose_elder')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Flex({ wrap: FlexWrap.Wrap }) {
             ForEach(this.elderLocMembers, (member: FamilyMemberInfo, index: number) => {
-              Text(`${member.name ?? '成员'}${this.elderLocationAge(member) > 0
-                ? ` · ${this.elderLocationAge(member)}岁` : ' · 年龄未填'}`)
+              Text(`${member.name ?? $r('app.string.fa_member')}${this.elderLocationAge(member) > 0
+                ? ` · ${this.elderLocationAge(member)}岁` : $r('app.string.ui_age_unfilled')}`)
                 .fontSize(10).height(30).padding({ left: 10, right: 10 })
                 .borderRadius(15)
                 .fontColor(index === this.elderLocMemberIndex ? '#FFFFFF' : COLOR_PURPLE)
@@ -16970,50 +19462,381 @@ struct Index {
         }
         Column({ space: 10 }) {
           Row() {
-            Text('记录并提醒家人').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_record_notify_family')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .layoutWeight(1)
             Toggle({ type: ToggleType.Switch, isOn: this.elderLocEnabled })
               .selectedColor(COLOR_PURPLE)
               .onChange((checked: boolean) => { this.elderLocEnabled = checked; })
           }.width('100%')
-          Text('家庭位置（开启前必须设置）').fontSize(10).fontColor(COLOR_SUB)
-          TextInput({ placeholder: '家庭地址/小区名称', text: this.elderLocAddress })
+          Text($r('app.string.ui_home_pos_required')).fontSize(10).fontColor(COLOR_SUB)
+          TextInput({ placeholder: $r('app.string.ui_home_addr'), text: this.elderLocAddress })
             .height(42).fontSize(11)
             .onChange((value: string) => { this.elderLocAddress = value; })
-          Button('使用当前位置作为家庭位置').height(38).width('100%').fontSize(11)
+          Button($r('app.string.ui_set_home_here')).height(38).width('100%').fontSize(11)
             .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
             .onClick(() => { this.useElderCurrentLocation(); })
           if (this.elderLocHomeLat !== 0 || this.elderLocHomeLng !== 0) {
             Text(`家庭坐标：${this.elderLocHomeLat.toFixed(5)}, ${this.elderLocHomeLng.toFixed(5)}`)
               .fontSize(9).fontColor(COLOR_MUTED)
           }
-          Text('提醒半径（米）').fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.ui_radius_m')).fontSize(10).fontColor(COLOR_SUB)
           TextInput({ placeholder: '300', text: this.elderLocRadius })
             .height(42).fontSize(11)
             .onChange((value: string) => { this.elderLocRadius = value; })
-          Text('年龄门槛（岁）').fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.ui_min_age')).fontSize(10).fontColor(COLOR_SUB)
           TextInput({ placeholder: '65', text: this.elderLocMinAge })
             .height(42).fontSize(11)
             .onChange((value: string) => { this.elderLocMinAge = value; })
-          Text('记录间隔（分钟，10–120）').fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.ui_record_interval')).fontSize(10).fontColor(COLOR_SUB)
           TextInput({ placeholder: '30', text: this.elderLocInterval })
             .height(42).fontSize(11)
             .onChange((value: string) => { this.elderLocInterval = value; })
-          Text('默认 300 米；按设置间隔最多记录一条。')
+          Text($r('app.string.ui_default_300m'))
             .fontSize(9).fontColor(COLOR_MUTED)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(16)
-        Button(this.elderLocBusy ? '保存中…' : '保存设置').height(44).width('100%').fontSize(13)
+        Button(this.elderLocBusy ? $r('app.string.hp_onb_submitting') : $r('app.string.ui_save_settings')).height(44).width('100%').fontSize(13)
           .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
           .enabled(!this.elderLocBusy && this.elderLocMembers.length > 0)
           .onClick(() => { this.saveElderLocation(); })
         if (this.elderLocStatus.length > 0) {
           Text(this.elderLocStatus).fontSize(10).fontColor(COLOR_SUB).lineHeight(15)
         }
-        Text('关闭后停止本机记录，不再提醒家人；历史记录仍保留。位置仅用于家庭看护，不用于其他用途。')
+        Text($r('app.string.ui_elder_off_note'))
           .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+        Button($r('app.string.elder_geo_entry')).height(38).width('100%').fontSize(11)
+          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .onClick(() => { this.page = 'geofence'; this.loadGeofences(); })
+        // ===== 对齐 Android ElderLocationRecordsActivity：一周外出记录（最近 30 条） =====
+        Column({ space: 8 }) {
+          Row() {
+            Text($r('app.string.elder_week_records')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              .layoutWeight(1)
+            Text(this.elderLocRecordsLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+              .onClick(() => { this.loadElderLocationRecords(); })
+          }.width('100%')
+          if (!this.elderLocRecordsLoading && this.elderLocRecords.length === 0) {
+            Text($r('app.string.elder_week_empty')).fontSize(10).fontColor(COLOR_SUB)
+          } else {
+            ForEach(this.elderLocRecords, (line: string) => {
+              Text(line).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+            }, (line: string, index: number) => `elr-${index}`)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16).margin({ top: 12 })
       }.width('100%').padding({ left: 16, right: 16, bottom: 100 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 老人外出记录：/locations/members/{id}/records?hours=168（与 Android 一周口径一致）。 */
+  private async loadElderLocationRecords(): Promise<void> {
+    const member = this.elderLocationMember();
+    const memberId = member.id ?? '';
+    if (memberId.length === 0) return;
+    this.elderLocRecordsLoading = true;
+    try {
+      const records = await this.api.locationRecords(memberId);
+      const lines: string[] = [];
+      records.slice(0, 30).forEach((item: LocationLiveRecord) => {
+        const at = item.recorded_at ?? '';
+        const addr = (item.address ?? '').length > 0 ? item.address : '地点名暂未返回';
+        const distance = item.distance_from_home_m ?? 0;
+        lines.push(`${at} · ${addr}${distance > 0 ? `（离家 ${Math.round(distance)} 米）` : ''}`);
+      });
+      this.elderLocRecords = lines;
+    } catch (e) {
+      this.elderLocRecords = [];
+    } finally {
+      this.elderLocRecordsLoading = false;
+    }
+  }
+
+  /** 多区域围栏（对齐 Android GeofenceActivity）：新增/查看家里、单位等围栏。 */
+  @Builder
+  private geofenceView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'elderLocation'; })
+          Column({ space: 2 }) {
+            Text('GEOFENCE').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.gf_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text(this.geoFenceLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadGeofences(); })
+        }.width('100%').padding({ top: 14 })
+        Text($r('app.string.gf_intro'))
+          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        Column({ space: 8 }) {
+          Text($r('app.string.gf_add_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          TextInput({ placeholder: $r('app.string.gf_name_ph'), text: this.geoFenceName })
+            .onChange((v: string) => { this.geoFenceName = v; }).height(40).fontSize(11)
+          TextInput({ placeholder: $r('app.string.gf_radius_ph'), text: this.geoFenceRadius })
+            .onChange((v: string) => { this.geoFenceRadius = v; }).height(40).fontSize(11)
+          Button($r('app.string.gf_add_action')).height(40).width('100%').fontSize(11)
+            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .onClick(() => { this.addGeofenceAtCurrentLocation(); })
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        Column({ space: 6 }) {
+          Text($r('app.string.gf_list_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          if (!this.geoFenceLoading && this.geoFences.length === 0) {
+            Text($r('app.string.gf_empty')).fontSize(10).fontColor(COLOR_SUB)
+          } else {
+            ForEach(this.geoFences, (line: string) => {
+              Text(line).fontSize(11).fontColor(COLOR_INK)
+            }, (line: string, index: number) => `gf-${index}`)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+      }.padding({ left: 16, right: 16, bottom: 90 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  private async loadGeofences(): Promise<void> {
+    const member = this.elderLocationMember();
+    const memberId = member.id ?? '';
+    if (memberId.length === 0) return;
+    this.geoFenceLoading = true;
+    try {
+      const text = await this.api.locationFences(memberId);
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const items = (data?.items ?? []) as Record<string, Object>[];
+      const lines: string[] = [];
+      items.forEach((item: Record<string, Object>) => {
+        const name = `${item.name ?? '围栏'}`;
+        const radius = item.radius_m ?? 0;
+        lines.push(`${name} · 半径 ${radius} 米`);
+      });
+      this.geoFences = lines;
+    } catch (e) {
+      this.geoFences = [];
+    } finally {
+      this.geoFenceLoading = false;
+    }
+  }
+
+  private async addGeofenceAtCurrentLocation(): Promise<void> {
+    const member = this.elderLocationMember();
+    const memberId = member.id ?? '';
+    if (memberId.length === 0) return;
+    if (this.geoFenceName.trim().length === 0) {
+      promptAction.showToast({ message: '请先填围栏名称' });
+      return;
+    }
+    try {
+      const atManager = abilityAccessCtrl.createAtManager();
+      const result = await atManager.requestPermissionsFromUser(this.context(),
+        ['ohos.permission.APPROXIMATELY_LOCATION', 'ohos.permission.LOCATION']);
+      if (result.authResults.some((code: number) => code !== 0)) {
+        promptAction.showToast({ message: '定位权限未授权' });
+        return;
+      }
+      const location = await geoLocationManager.getCurrentLocation({
+        priority: geoLocationManager.LocationRequestPriority.FIRST_FIX,
+        scenario: geoLocationManager.LocationRequestScenario.UNSET,
+        timeoutMs: 10000
+      });
+      const radius = Number(this.geoFenceRadius);
+      await this.api.createLocationFence(memberId, this.geoFenceName.trim(),
+        location.latitude, location.longitude, Number.isFinite(radius) && radius > 0 ? radius : 300);
+      this.geoFenceName = '';
+      await this.loadGeofences();
+      promptAction.showToast({ message: '围栏已新增' });
+    } catch (e) {
+      promptAction.showToast({ message: `新增失败：${e}` });
+    }
+  }
+
+  /** 测体质问卷（对齐 Android ConstitutionTestActivity：27 题 = 9 体质 × 3 题，5 级评分）。 */
+  @Builder
+  private constitutionTestView(): void {
+    Scroll() {
+      Column({ space: 10 }) {
+        Row() {
+          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'constitutionAnalysis'; })
+          Column({ space: 2 }) {
+            Text('CONSTITUTION CHECK').fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.ct_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+        Column({ space: 6 }) {
+          Text($r('app.string.ct_intro_title')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text(this.textOf($r('app.string.ct_lead'))
+            + this.textOf($r('app.string.ct_disclaimer')))
+            .fontSize(9).fontColor(COLOR_SUB).lineHeight(15).margin({ top: 6 })
+        }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(16)
+        ForEach(this.constitutionQuestions(), (question: string, index: number) => {
+          Column({ space: 8 }) {
+            Text(`${index + 1}. ${question}`).fontSize(11).fontColor(COLOR_INK).lineHeight(16)
+            Row({ space: 4 }) {
+              ForEach(this.constitutionOptionLabels(), (option: string, optionIndex: number) => {
+                Text(option).fontSize(9)
+                  .fontColor(this.constitutionAnswers[index] === optionIndex + 1 ? '#FFFFFF' : COLOR_SUB)
+                  .backgroundColor(this.constitutionAnswers[index] === optionIndex + 1
+                    ? COLOR_PURPLE : '#F4F2FF')
+                  .textAlign(TextAlign.Center)
+                  .padding({ top: 7, bottom: 7 })
+                  .layoutWeight(1).borderRadius(10)
+                  .onClick(() => {
+                    const copy = this.constitutionAnswers.slice();
+                    copy[index] = optionIndex + 1;
+                    this.constitutionAnswers = copy;
+                  })
+              }, (option: string, optionIndex: number) => `copt-${index}-${optionIndex}`)
+            }.width('100%')
+          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+          .backgroundColor(COLOR_CARD).borderRadius(14)
+        }, (question: string, index: number) => `cq-${index}`)
+        Text(`已答 ${this.constitutionAnswered()}/${this.constitutionQuestions().length}`)
+          .fontSize(9).fontColor(COLOR_MUTED).width('100%')
+        Button(this.constitutionBusy ? $r('app.string.ct_submitting') : $r('app.string.ct_submit')).height(44).width('100%').fontSize(13)
+          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .enabled(!this.constitutionBusy)
+          .onClick(() => { this.submitConstitutionTest(); })
+        if (this.constitutionResult.length > 0) {
+          Text(this.constitutionResult).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16).margin({ top: 8 })
+        }
+        Text($r('app.string.ct_note'))
+          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 8 })
+      }.padding({ left: 18, right: 18, bottom: 30 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  private constitutionTypes(): string[] {
+    return ['平和质', '气虚质', '阳虚质', '阴虚质', '痰湿质', '湿热质', '血瘀质', '气郁质', '特禀质'];
+  }
+
+  private constitutionOptionLabels(): string[] {
+    return ['没有', '很少', '有时', '经常', '总是'];
+  }
+
+  private constitutionQuestions(): string[] {
+    return [
+      '我精力充沛，白天不容易疲惫。',
+      '我睡眠质量好，醒来后精神恢复。',
+      '我适应环境变化的能力较强，换季或出差不易不适。',
+      '我容易疲乏，稍微活动就觉得累。',
+      '我说话声音偏低，懒得说话或容易气短。',
+      '我容易出汗（稍动就出汗）或容易感冒。',
+      '我手脚发凉，比别人怕冷。',
+      '我喜欢热饮热食，吃凉的东西容易不舒服。',
+      '我的大便偏稀，受凉后容易腹泻。',
+      '我手脚心发热，或午后、夜间觉得燥热。',
+      '我口干咽燥，喝水也不解渴。',
+      '我容易盗汗（夜间出汗）或面部潮热。',
+      '我感觉身体沉重、胸闷或容易困倦。',
+      '我腹部肥满松软，体重容易增加。',
+      '我口中黏腻或舌苔厚腻。',
+      '我面部油腻、容易长痘，或口苦口臭。',
+      '我大便黏滞不爽或小便偏黄。',
+      '我容易烦躁，皮肤易生疮疡或湿疹。',
+      '我面色偏暗，或容易出现瘀斑。',
+      '我身体有固定位置的刺痛。',
+      '我口唇偏暗，或舌下静脉明显。',
+      '我容易情绪低落、闷闷不乐。',
+      '我容易紧张焦虑，或胸胁胀满。',
+      '我爱叹气，情绪不好时胃口或睡眠受影响。',
+      '我容易过敏（打喷嚏、流清涕、皮肤痒）。',
+      '我的皮肤容易起疹，或划痕后发红。',
+      '我对某些食物或药物容易过敏。'
+    ];
+  }
+
+  private constitutionAnswered(): number {
+    let answered = 0;
+    for (const value of this.constitutionAnswers) {
+      if (value > 0) answered++;
+    }
+    return answered;
+  }
+
+  private async submitConstitutionTest(): Promise<void> {
+    const questions = this.constitutionQuestions();
+    if (this.constitutionAnswered() < questions.length) {
+      promptAction.showToast({
+        message: `还有 ${questions.length - this.constitutionAnswered()} 题未答`
+      });
+      return;
+    }
+    this.constitutionBusy = true;
+    try {
+      const types = this.constitutionTypes();
+      const sums: number[] = [];
+      for (let i = 0; i < types.length; i++) sums.push(0);
+      for (let i = 0; i < this.constitutionAnswers.length; i++) {
+        const typeIndex = Math.floor(i / 3);
+        sums[typeIndex] += this.constitutionAnswers[i];
+      }
+      const scores: number[] = [];
+      for (let i = 0; i < types.length; i++) {
+        scores.push(Math.round((sums[i] - 3) * 100 / 12));
+      }
+      let primary = 0;
+      for (let i = 1; i < scores.length; i++) {
+        if (scores[i] > scores[primary]) primary = i;
+      }
+      const secondary: number[] = [];
+      for (let i = 0; i < scores.length; i++) {
+        if (i !== primary && scores[i] >= 55) secondary.push(i);
+      }
+      secondary.sort((a: number, b: number) => scores[b] - scores[a]);
+      const topSecondary = secondary.slice(0, 2);
+      let cloudStatus = '未登录，未同步';
+      if (this.memberId.length > 0) {
+        // 与 Android mergeConstitution 同口径：只替换上一次量表段，保留原有体质分析。
+        const today = this.todayKey();
+        let line = `【27题体质量表】${today} 主要：${types[primary]} ${scores[primary]} 分`;
+        if (topSecondary.length > 0) {
+          const parts: string[] = [];
+          topSecondary.forEach((index: number) => {
+            parts.push(`${types[index]} ${scores[index]} 分`);
+          });
+          line += `；兼：${parts.join('、')}`;
+        }
+        let current = '';
+        try {
+          const dossier = await this.api.dossier(this.memberId);
+          current = (dossier.profile?.constitution ?? '').trim();
+        } catch (e) {
+          current = (this.dossier.profile?.constitution ?? '').trim();
+        }
+        const marker = '【27题体质量表】';
+        let base = current;
+        const markerAt = base.indexOf(marker);
+        if (markerAt >= 0) base = base.substring(0, markerAt).trim();
+        const merged = base.length === 0 ? line : `${base}\n${line}`;
+        try {
+          await this.api.patchProfile(this.memberId, { constitution: merged });
+          this.dossier.profile = this.dossier.profile ?? {};
+          this.dossier.profile.constitution = merged;
+          cloudStatus = '已同步';
+        } catch (e) {
+          cloudStatus = '同步失败（本地已保存）';
+        }
+      }
+      const lines: string[] = [];
+      lines.push(`量表结果：${types[primary]}（${scores[primary]} 分）`);
+      topSecondary.forEach((index: number) => {
+        lines.push(`兼夹：${types[index]}（${scores[index]} 分）`);
+      });
+      lines.push('');
+      lines.push('最终倾向会与可穿戴设备数据和健康档案联合计算，在「健康分析」中展示。');
+      lines.push('本量表为快速倾向测评，非国家标准量表，不构成诊断。');
+      lines.push(`云端档案：${cloudStatus}`);
+      this.constitutionResult = lines.join('\n');
+    } catch (e) {
+      this.constitutionResult = `提交失败：${e}`;
+    } finally {
+      this.constitutionBusy = false;
+    }
   }
 
   @Builder
@@ -17023,16 +19846,16 @@ struct Index {
         Row() {
           Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
             .onClick(() => { CloudVoice.stop(); this.page = 'me'; })
-          Text('语音机器人').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ia_voice_robot')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .layoutWeight(1)
           if (this.voiceRobotLoading) {
-            Text('加载中…').fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_loading_dots')).fontSize(10).fontColor(COLOR_SUB)
           } else {
-            Text('刷新').fontSize(11).fontColor(COLOR_PURPLE)
+            Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadVoiceRobot(); })
           }
         }.width('100%').padding({ top: 14 })
-        Text('整个账号只使用一个云端音色；选择后立即同步到账号，所有语音播报共用。')
+        Text($r('app.string.ui_one_voice_per_account'))
           .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
         if ((this.voiceRobot.voice_name ?? '').length > 0) {
           Column({ space: 4 }) {
@@ -17051,7 +19874,7 @@ struct Index {
                 .fontSize(9).fontColor(COLOR_SUB)
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
             if (item.id === this.voiceRobot.voice_id) {
-              Text('当前').fontSize(9).fontColor('#FFFFFF')
+              Text($r('app.string.hui_25e74dceac64')).fontSize(9).fontColor('#FFFFFF')
                 .padding({ left: 8, right: 8, top: 3, bottom: 3 })
                 .backgroundColor(COLOR_PURPLE).borderRadius(10)
             }
@@ -17061,15 +19884,15 @@ struct Index {
           .onClick(() => { this.chooseVoicePreset(item.id); })
         }, (item: VoicePreset) => item.id)
         Row({ space: 10 }) {
-          Button(this.voicePreviewing ? '试听中…' : '试听当前音色').height(42).layoutWeight(1)
+          Button(this.voicePreviewing ? $r('app.string.h6_previewing') : $r('app.string.ui_try_current_voice')).height(42).layoutWeight(1)
             .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
             .enabled(!this.voicePreviewing)
             .onClick(() => { this.previewCurrentVoice(); })
-          Button('停止').height(42).layoutWeight(1)
+          Button($r('app.string.h2_stop')).height(42).layoutWeight(1)
             .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
             .onClick(() => { CloudVoice.stop(); })
         }.width('100%')
-        Button(this.voiceSampleBusy ? '上传中…' : '上传声音样本（≥5 秒）').height(38).width('100%').fontSize(11)
+        Button(this.voiceSampleBusy ? $r('app.string.ui_uploading') : $r('app.string.ui_upload_sample')).height(38).width('100%').fontSize(11)
           .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
           .enabled(!this.voiceSampleBusy)
           .onClick(() => { this.pickVoiceSample(); })
@@ -17077,8 +19900,8 @@ struct Index {
           Text(this.voiceSampleNote).fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
         }
         Column({ space: 8 }) {
-          Text('离线语音包（常用语）').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text('下载常用问候、测压/测血氧提醒、久坐提醒、急症提示；断网时优先播放缓存，未命中再回退系统离线音色。')
+          Text($r('app.string.ui_offline_pack')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_offline_pack_desc'))
             .fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
           if (this.voicePackTotal > 0) {
             Progress({ value: this.voicePackDone, total: this.voicePackTotal, type: ProgressType.Linear })
@@ -17086,17 +19909,17 @@ struct Index {
             Text(`${this.voicePackDone}/${this.voicePackTotal}`).fontSize(9).fontColor(COLOR_SUB)
           }
           Row({ space: 10 }) {
-            Button(this.voicePackBusy ? '下载中…' : '下载离线包').height(38).layoutWeight(1).fontSize(11)
+            Button(this.voicePackBusy ? $r('app.string.ui_downloading') : $r('app.string.ui_download_offline')).height(38).layoutWeight(1).fontSize(11)
               .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
               .enabled(!this.voicePackBusy)
               .onClick(() => { this.downloadVoicePack(); })
-            Button(this.voiceOffline ? '离线优先：开' : '离线优先：关').height(38).layoutWeight(1).fontSize(11)
+            Button(this.voiceOffline ? $r('app.string.ui_offline_on') : $r('app.string.ui_offline_off')).height(38).layoutWeight(1).fontSize(11)
               .backgroundColor(this.voiceOffline ? COLOR_GREEN : '#F4F2FF')
               .fontColor(this.voiceOffline ? '#FFFFFF' : COLOR_PURPLE)
               .onClick(() => { this.toggleVoiceOffline(); })
           }.width('100%')
           if (this.voicePackDone > 0) {
-            Button('试听离线常用语').height(34).width('100%').fontSize(10)
+            Button($r('app.string.ui_try_offline_voice')).height(34).width('100%').fontSize(10)
               .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
               .onClick(() => { this.previewOfflinePack(); })
           }
@@ -17107,7 +19930,7 @@ struct Index {
         .backgroundColor(COLOR_CARD).borderRadius(16)
         Text(this.voiceRobot.voice_clone_note ?? '')
           .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
-        Text('云端音色不可用时会自动回退系统 TTS；离线包是常用语缓存，不是整段任意文本的离线合成模型。')
+        Text($r('app.string.ui_cloud_tts_fallback'))
           .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
       }.width('100%').padding({ left: 16, right: 16, bottom: 100 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -17119,28 +19942,28 @@ struct Index {
       Column() {
         Text('VOICE · WAKE WORD').fontSize(9).fontWeight(FontWeight.Medium)
           .letterSpacing(1.44).fontColor(COLOR_PURPLE)
-        Text('定义唤醒词').fontSize(24).fontWeight(FontWeight.Medium)
+        Text($r('app.string.ia_wake_word')).fontSize(24).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 6 })
-        Text('每个账号可单独设置；默认“你好小安” / “本轮结束”。').fontSize(11)
+        Text($r('app.string.ui_wake_default_note')).fontSize(11)
           .fontColor(COLOR_SUB).lineHeight(17).margin({ top: 8 })
-        Text('自定义唤醒词').fontSize(13).fontWeight(FontWeight.Medium)
+        Text($r('app.string.ui_custom_wake')).fontSize(13).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 22 })
-        TextInput({ placeholder: '你好小安', text: this.wakePhraseValue })
+        TextInput({ placeholder: $r('app.string.ui_wake_default'), text: this.wakePhraseValue })
           .height(50).fontSize(15).fontColor(COLOR_INK)
           .backgroundColor(COLOR_CARD).borderRadius(14)
           .border({ width: 1, color: COLOR_BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.wakePhraseValue = v; }).margin({ top: 8 })
-        Text('自定义结束语').fontSize(13).fontWeight(FontWeight.Medium)
+        Text($r('app.string.ui_custom_end')).fontSize(13).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 18 })
-        TextInput({ placeholder: '本轮结束', text: this.wakeEndValue })
+        TextInput({ placeholder: $r('app.string.ui_end_phrase'), text: this.wakeEndValue })
           .height(50).fontSize(15).fontColor(COLOR_INK)
           .backgroundColor(COLOR_CARD).borderRadius(14)
           .border({ width: 1, color: COLOR_BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.wakeEndValue = v; }).margin({ top: 8 })
         Row() {
           Column() {
-            Text('后台语音唤醒').fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-            Text('锁屏/后台也能唤醒；实时语音期间自动让出麦克风').fontSize(9)
+            Text($r('app.string.ui_bg_wake')).fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+            Text($r('app.string.ui_bg_wake_note')).fontSize(9)
               .fontColor(COLOR_SUB).margin({ top: 3 })
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
           Toggle({ type: ToggleType.Switch, isOn: this.wakeEnabled })
@@ -17148,18 +19971,18 @@ struct Index {
             .onChange((isOn: boolean) => { this.setWakeEnabled(isOn); })
         }.width('100%').margin({ top: 18 }).alignItems(VerticalAlign.Center)
         Row() {
-          Button('恢复默认')
+          Button($r('app.string.ui_reset_default'))
             .fontSize(13).fontColor(COLOR_PURPLE)
             .backgroundColor('#F0EDFF').borderRadius(20)
             .layoutWeight(1).height(44)
-            .onClick(() => { this.wakePhraseValue = '你好小安'; this.wakeEndValue = '本轮结束'; })
-          Button('保存唤醒词')
+            .onClick(() => { this.wakePhraseValue = this.textOf($r('app.string.ui_wake_default')); this.wakeEndValue = this.textOf($r('app.string.ui_end_phrase')); })
+          Button($r('app.string.ui_save_wake'))
             .fontSize(13).fontColor('#FFFFFF')
             .backgroundColor(COLOR_PURPLE).borderRadius(20)
             .layoutWeight(1).height(44).margin({ left: 12 })
             .onClick(() => { this.saveWakePhrases(); })
         }.width('100%').margin({ top: 24 })
-        Text('保存后立即用于本机唤醒；客服端/其他设备按账号同步。').fontSize(9)
+        Text($r('app.string.ui_wake_sync_note')).fontSize(9)
           .fontColor(COLOR_MUTED).margin({ top: 14 })
       }
       .width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, top: 22, bottom: 40 })
@@ -17226,6 +20049,35 @@ struct Index {
       case 'about': this.page = 'about'; break;
       case 'logout': this.logout(); break;
       case 'serviceHub': this.page = 'serviceHub'; break;
+      case 'otherServices': this.page = 'otherServices'; break;
+      case 'shareCard': this.page = 'shareCard'; break;
+      case 'privateKb': this.page = 'privateKb'; this.loadPrivateKb(); break;
+      case 'communication': this.page = 'communication'; this.loadCommunicationRecords(); break;
+      case 'robotBind': this.page = 'robotBind'; this.loadRobotBindings(); break;
+      case 'weeklyStory': this.page = 'weeklyStory'; this.loadWeeklyStory(); break;
+      case 'familyCare': this.page = 'familyCare'; this.loadFamilyCare(); break;
+      case 'caregiverScripts': this.page = 'caregiverScripts'; this.loadCaregiverScripts(); break;
+      case 'burnout': this.page = 'burnout'; this.loadCaregiverBurnout(); break;
+      case 'privacy': this.page = 'privacy'; this.loadPrivacyStatus(); break;
+      case 'medicineConsult': this.page = 'medicineConsult'; break;
+      case 'referralPack': this.page = 'referralPack'; this.loadReferralPack(); break;
+      case 'dialect': this.page = 'dialect'; break;
+      case 'monitor': this.page = 'monitor'; break;
+      case 'sos': this.page = 'sos'; this.sosStatus = ''; break;
+      case 'checkIn': this.page = 'checkIn'; this.checkInStatus = ''; break;
+      case 'firstCheck': this.page = 'firstCheck'; this.loadFirstCheckHistory(); break;
+      case 'childMode':
+        this.setChildMode(!this.childModeOn);
+        break;
+      case 'constitutionTest':
+        {
+          const empty: number[] = [];
+          for (let i = 0; i < this.constitutionQuestions().length; i++) empty.push(0);
+          this.constitutionAnswers = empty;
+          this.constitutionResult = '';
+          this.page = 'constitutionTest';
+        }
+        break;
       default: break;
     }
   }
@@ -17275,6 +20127,25 @@ struct Index {
       case 'about': return this.textOf($r('app.string.hp_about'));
       case 'services': return this.textOf($r('app.string.hp_services'));
       case 'logout': return this.textOf($r('app.string.hp_logout'));
+      case 'otherServices': return '其他';
+      case 'privateKb': return '我的知识库';
+      case 'communication': return '沟通记录';
+      case 'robotBind': return '灵动机器人';
+      case 'weeklyStory': return '本周小结';
+      case 'familyCare': return '家人留言与节日';
+      case 'caregiverScripts': return '照护话术卡';
+      case 'burnout': return '照护者状态';
+      case 'privacy': return '隐私与授权';
+      case 'referralPack': return '就医转介单';
+      case 'medicineConsult': return '用药咨询';
+      case 'sos': return '紧急求助';
+      case 'monitor': return '后台监测设置';
+      case 'shareCard': return '分享健康成果卡';
+      case 'dialect': return this.textOf($r('app.string.care_dialect'));
+      case 'childMode': return '儿童模式';
+      case 'constitutionTest': return '测体质';
+      case 'checkIn': return '报个平安';
+      case 'firstCheck': return '今日首检';
       default: return target;
     }
   }
@@ -17354,6 +20225,7 @@ struct Index {
           .letterSpacing(1.44).fontColor(COLOR_PURPLE)
         Text($r('app.string.hp_me_title')).fontSize(24).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 4 })
+        // ③ 搜索功能（Android reorganizeProfileMenu 把它插到 index 2）
         Row({ space: 8 }) {
           Image($r('app.media.hp_sparkle_purple')).width(16).height(16)
           Text($r('app.string.ia_search')).fontSize(12).fontColor(COLOR_SUB)
@@ -17364,13 +20236,13 @@ struct Index {
         .backgroundColor(COLOR_CARD).borderRadius(20)
         .border({ width: 1, color: COLOR_BORDER })
         .onClick(() => { this.page = 'meSearch'; })
-        // ===== 账号 hero 卡 =====
+        // ① 账号 hero 卡
         Stack({ alignContent: Alignment.TopStart }) {
           Column()
             .width(150).height(150).borderRadius(75).backgroundColor(COLOR_MINT).opacity(0.4)
             .position({ right: -34, top: -50 })
           Row() {
-            Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : '灵')
+            Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : this.textOf($r('app.string.ui_ling')))
               .fontSize(24).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
               .width(62).height(62).borderRadius(31).textAlign(TextAlign.Center)
               .linearGradient({ angle: 0, colors: [['#DCD5FF', 0.0], ['#C9C0FF', 1.0]] })
@@ -17379,7 +20251,8 @@ struct Index {
                 : this.textOf($r('app.string.hp_default_name')))
                 .fontSize(18).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
               Text(this.phone.length > 0
-                ? (this.phone.indexOf('@') >= 0 ? this.phone : `手机号 ${this.phone}`)
+                ? (this.phone.indexOf('@') >= 0 ? this.phone
+                  : this.tpl($r('app.string.me_phone_prefix'), [this.phone]))
                 : this.textOf($r('app.string.hp_phone_unbound')))
                 .fontSize(10).fontColor(COLOR_SUB).margin({ top: 3 })
               Text($r('app.string.hp_tag_trial')).fontSize(9).fontColor(COLOR_PURPLE_DEEP)
@@ -17397,7 +20270,7 @@ struct Index {
         }
         .width('100%').borderRadius(30).clip(true).margin({ top: 18 })
         .linearGradient({ angle: 90, colors: [['#E9E3FF', 0.0], ['#F1EEFF', 0.5], ['#EAF8F4', 1.0]] })
-        // ===== 我的家庭入口 =====
+        // ② 我的家庭
         Row() {
           Stack() {
             Image($r('app.media.hp_family_purple')).width(19).height(19)
@@ -17417,11 +20290,171 @@ struct Index {
         .border({ width: 1, color: COLOR_BORDER })
         .margin({ top: 14 })
         .onClick(() => { this.openFamilyRecords(); })
-        this.meSectionTitle(this.textOf($r('app.string.ia_group_account')))
+
+        // ④ 常用工具（Android common_tools_card）
+        this.meSectionTitle(this.textOf($r('app.string.me_group_tools')))
+        Column() {
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_elder_mode')),
+            '', 'elderMode', this.elderlyMode ? this.textOf($r('app.string.me_val_on'))
+              : this.textOf($r('app.string.me_elder_off')))
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.ia_elder_location')),
+            this.textOf($r('app.string.me_sub_location')), 'elderLocation')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.fk_title')),
+            this.textOf($r('app.string.fk_sub')), 'firstCheck')
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+        // ⑤ 健康档案与计划（Android health_group_card）
+        this.meSectionTitle(this.textOf($r('app.string.ia_group_health')))
+        Column() {
+          this.meRow($r('app.media.hp_folder_purple'), this.textOf($r('app.string.arc_entry')),
+            this.textOf($r('app.string.me_sub_archive')), 'archive')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.cm_title')),
+            this.textOf($r('app.string.cm_sub')), 'communication')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_bell_ink'), this.textOf($r('app.string.ia_entry_followup')),
+            this.textOf($r('app.string.me_sub_followup')), 'followup')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_heart_purple'), this.textOf($r('app.string.ia_entry_disease')),
+            this.textOf($r('app.string.me_sub_disease')), 'disease')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.kb_title')),
+            this.textOf($r('app.string.kb_sub')), 'privateKb')
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+        // ⑥ 语音与设备（Android voice_device_group_card）
+        this.meSectionTitle(this.textOf($r('app.string.ia_group_voice')))
+        Column() {
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.hp_morning_entry')),
+            '', 'morning', this.morningVoiceEnabled ? this.textOf($r('app.string.hp_morning_voice_on'))
+              : this.textOf($r('app.string.hp_morning_voice_off')))
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_wake_word')),
+            this.textOf($r('app.string.me_sub_wake')), 'wake')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_voice_robot')),
+            this.textOf($r('app.string.me_sub_voice_robot')), 'voiceRobot', this.voiceRobot.voice_name ?? '')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_watch_purple'), this.textOf($r('app.string.ia_devices')),
+            this.textOf($r('app.string.me_sub_devices')), 'devices',
+            this.devices.length > 0
+              ? this.tpl($r('app.string.me_count_devices'), [`${this.devices.length}`])
+              : this.textOf($r('app.string.me_val_off')))
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_watch_purple'), this.textOf($r('app.string.hp_wearable_title')),
+            this.textOf($r('app.string.me_sub_ring')), 'ring', this.hpWearableStatus())
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.rb_title')),
+            this.textOf($r('app.string.rb_sub')), 'robotBind')
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+
+        // ⑪ 家人与安全（Android safety_group_card；2026-12-12 对齐补入）
+        this.meSectionTitle(this.textOf($r('app.string.me_group_safety')))
+        Column() {
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.care_sos')),
+            this.textOf($r('app.string.me_sub_safety')), 'sos', '')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_family_purple'), this.textOf($r('app.string.ia_elder_location')),
+            this.textOf($r('app.string.me_sub_location')), 'elderLocation', '')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_heart_purple'), this.textOf($r('app.string.fc_title')),
+            this.textOf($r('app.string.fc_sub')), 'familyCare', '')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_bell_orange'), this.textOf($r('app.string.care_checkin')),
+            '', 'checkIn', '')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_chat_mic_purple'), this.textOf($r('app.string.cs_title')),
+            this.textOf($r('app.string.cs_sub')), 'caregiverScripts', '')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_heart_orange'), this.textOf($r('app.string.bo_title')),
+            this.textOf($r('app.string.bo_sub')), 'burnout', '')
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+        // ⑫ 设置与帮助（Android settings_group_card；2026-12-12 对齐补入）
+        this.meSectionTitle(this.textOf($r('app.string.me_group_settings')))
+        Column() {
+          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.ia_safety_boundary')),
+            this.textOf($r('app.string.me_sub_safety')), 'privacy', '')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_shield_orange'), this.textOf($r('app.string.care_privacy')),
+            this.textOf($r('app.string.me_sub_consent')), 'consentPrivacy', '')
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_settings_purple'), this.textOf($r('app.string.me_language')),
+            '', 'language', this.languageLabels[Math.max(0, this.languageCodes.indexOf(this.language))])
+          Divider().color(COLOR_BORDER)
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.hp_about')),
+            '', 'about', `v${this.appVersionName}`)
+          Divider().color(COLOR_BORDER)
+          Row() {
+            Stack() {
+              Image($r('app.media.hp_settings_purple')).width(18).height(18)
+            }
+            .width(34).height(34).borderRadius(17).backgroundColor(COLOR_LAVENDER)
+            Column() {
+              Text(this.textOf($r('app.string.me_bg_monitor'))).fontSize(13).fontColor(COLOR_INK)
+                .fontWeight(FontWeight.Medium)
+              Text(this.textOf($r('app.string.me_bg_monitor_sub'))).fontSize(10).fontColor(COLOR_SUB)
+                .margin({ top: 3 })
+            }
+            .alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
+            Image($r('app.media.hp_chevron_muted')).width(14).height(14)
+          }
+          .width('100%').height(58).alignItems(VerticalAlign.Center)
+          .onClick(() => { this.page = 'monitor'; })
+          Divider().color(COLOR_BORDER)
+          Row() {
+            Image($r('app.media.hp_logout_red')).width(18).height(18)
+            Text(this.textOf($r('app.string.hp_logout'))).fontSize(12).fontColor(COLOR_RED)
+              .layoutWeight(1).margin({ left: 12 })
+          }
+          .width('100%').height(52).alignItems(VerticalAlign.Center)
+          .onClick(() => { this.logout(); })
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+        // ⑦ 其他（Android other_services_card）
+        this.meSectionTitle(this.textOf($r('app.string.hp_section_other')))
+        Column() {
+          this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.hp_section_other')),
+            this.textOf($r('app.string.me_sub_other')), 'otherServices')
+        }
+        .width('100%').padding({ left: 16, right: 16 })
+        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .border({ width: 1, color: COLOR_BORDER })
+
+        // ⑧ 全部服务（Android btnAllServices，52dp 宽按钮）
+        Row() {
+          Text(this.textOf($r('app.string.hp_services'))).fontSize(13).fontColor(COLOR_INK)
+            .layoutWeight(1)
+          Image($r('app.media.hp_chevron_muted')).width(14).height(14)
+        }
+        .width('100%').height(52).padding({ left: 16, right: 16 }).margin({ top: 10 })
+        .backgroundColor('#F4F2FF').borderRadius(14)
+        .onClick(() => { this.page = 'serviceHub'; })
+
+        // ⑨ 康养服务（Android service_group_card）
+        this.meSectionTitle(this.textOf($r('app.string.hp_section_services')))
         Column() {
           this.meRow($r('app.media.hp_heart_purple'), this.textOf($r('app.string.hp_membership')),
-            this.hasAnyQuotaFeature() ? this.membershipSummaryLine() : this.textOf($r('app.string.hp_membership_sub')),
-            'membership')
+            this.hasAnyQuotaFeature() ? this.membershipSummaryLine()
+              : this.textOf($r('app.string.hp_membership_sub')), 'membership')
           Divider().color(COLOR_BORDER)
           this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.hp_referral_title')),
             this.textOf($r('app.string.hp_referral_sub')), 'referral')
@@ -17430,74 +20463,14 @@ struct Index {
         .backgroundColor(COLOR_CARD).borderRadius(24)
         .border({ width: 1, color: COLOR_BORDER })
 
-        this.meSectionTitle(this.textOf($r('app.string.ia_group_health')))
+        // ⑩ 关于（Android about_group_card）
+        this.meSectionTitle(this.textOf($r('app.string.hp_about')))
         Column() {
-          this.meRow($r('app.media.hp_folder_purple'), this.textOf($r('app.string.arc_entry')),
-            '概览 / 趋势 / 记录', 'archive')
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_folder_green'), this.textOf($r('app.string.ia_records_center')),
-            '报告 / 文档 / 时间线', 'records')
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_heart_purple'), '我的慢病策略',
-            '指标 / 复查 / 红旗', 'disease')
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_bell_ink'), '复检计划',
-            '复查建议与时间', 'followup')
-        }
-        .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
-        .border({ width: 1, color: COLOR_BORDER })
-
-        this.meSectionTitle(this.textOf($r('app.string.ia_group_voice')))
-        Column() {
-          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.hp_morning_entry')),
-            '', 'morning', this.morningVoiceEnabled ? this.textOf($r('app.string.hp_morning_voice_on'))
-              : this.textOf($r('app.string.hp_morning_voice_off')))
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_wake_word')),
-            '自定义唤醒词和结束语', 'wake')
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_voice_robot')),
-            '音色 / 试听 / 离线包', 'voiceRobot', this.voiceRobot.voice_name ?? '')
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_watch_purple'), this.textOf($r('app.string.ia_devices')),
-            '配对 / 能力 / 同步', 'devices', this.devices.length > 0 ? `${this.devices.length} 台` : '查看')
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_watch_purple'), this.textOf($r('app.string.hp_wearable_title')),
-            '连接 / 电量 / 同步', 'ring', this.hpWearableStatus())
-        }
-        .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
-        .border({ width: 1, color: COLOR_BORDER })
-
-        this.meSectionTitle(this.textOf($r('app.string.ia_group_family')))
-        Column() {
-          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.ia_elder_location')),
-            '设置 / 记录 / 提醒', 'elderLocation')
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.ia_safety_boundary')),
-            '能力边界', 'safety')
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.hp_consent')),
-            '健康咨询授权', 'consent')
-        }
-        .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
-        .border({ width: 1, color: COLOR_BORDER })
-
-        this.meSectionTitle(this.textOf($r('app.string.ia_group_settings')))
-        Column() {
-          this.meRow($r('app.media.hp_settings_purple'), this.textOf($r('app.string.hp_language')),
+          this.meRow($r('app.media.hp_settings_purple'), this.textOf($r('app.string.me_language')),
             '', 'language', this.languageLabels[Math.max(0, this.languageCodes.indexOf(this.language))])
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.ia_elder_mode')),
-            '', 'elderMode', this.elderlyMode ? '已开启' : '关闭')
           Divider().color(COLOR_BORDER)
           this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.hp_about')),
             '', 'about', `v${this.appVersionName}`)
-          Divider().color(COLOR_BORDER)
-          this.meRow($r('app.media.hp_sparkle_purple'), this.textOf($r('app.string.hp_services')),
-            '工具与入口', 'serviceHub')
           Divider().color(COLOR_BORDER)
           Row() {
             Image($r('app.media.hp_logout_red')).width(18).height(18)
@@ -17521,7 +20494,6 @@ struct Index {
     .width('100%').height('100%')
     .backgroundColor(COLOR_BG).scrollBar(BarState.Off).edgeEffect(EdgeEffect.None)
   }
-
 
   @Builder
   private updatePromptSheet(): void {
@@ -17786,13 +20758,13 @@ struct Index {
         .backgroundColor(COLOR_CARD).borderRadius(16)
         // 康养
         Column({ space: 8 }) {
-          Text('康养调理').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_care_nursing')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Flex({ wrap: FlexWrap.Wrap }) {
             ForEach([
-              { value: 'meditation', label: '冥想' },
-              { value: 'breathing', label: '呼吸练习' },
-              { value: 'foot_soak', label: '泡脚' },
-              { value: 'stretch', label: '拉伸' }
+              { value: 'meditation', label: $r('app.string.ui_meditation') },
+              { value: 'breathing', label: $r('app.string.ui_breath_exercise') },
+              { value: 'foot_soak', label: $r('app.string.ui_foot_soak') },
+              { value: 'stretch', label: $r('app.string.ui_stretch') }
             ], (item: Record<string, string>) => {
               Text(item.label).fontSize(10).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(14)
@@ -17942,11 +20914,11 @@ struct Index {
         Text(this.hpBatteryLabel()).fontSize(9).fontColor(COLOR_PURPLE_DEEP)
       }.width('100%').alignItems(VerticalAlign.Center)
       Row() {
-        Text('体质分析').fontSize(9).fontColor(COLOR_PURPLE_DEEP)
+        Text($r('app.string.ui_constitution_analysis')).fontSize(9).fontColor(COLOR_PURPLE_DEEP)
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .backgroundColor(COLOR_LAVENDER).borderRadius(12)
           .onClick(() => { this.openConstitutionAnalysis(); })
-        Text('部分指标为最近记录，非实时').fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.ui_partial_recent')).fontSize(9).fontColor(COLOR_MUTED)
           .layoutWeight(1).textAlign(TextAlign.End)
         Text(this.hpUpdatedLabel()).fontSize(9).fontColor(COLOR_MUTED).margin({ left: 6 })
       }.width('100%').alignItems(VerticalAlign.Center).margin({ top: 8 })
@@ -18086,29 +21058,28 @@ struct Index {
   // ===================== 健康状态页 =====================
 
   @Builder
-  @Builder
   private healthTongueCard(): void {
     Column({ space: 6 }) {
-      Text('舌象与体质').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+      Text($r('app.string.ui_tongue_constitution')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
       if (this.tongueHistoryLoading) {
-        AiProgressRow({ running: true, template: '正在读取最近舌象…' })
+        AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_reading_tongue')) })
       } else if (this.tongueHistory.length === 0) {
-        Text('还没有舌象记录。拍一张舌象，体质与健康分析会更准确。')
+        Text($r('app.string.ui_no_tongue_records'))
           .fontSize(11).fontColor(COLOR_SUB).lineHeight(17)
       } else {
-        Text(this.tongueHistory[0].analysis_summary ?? this.tongueHistory[0].model_summary ?? '最近一次舌象已记录')
+        Text(this.tongueHistory[0].analysis_summary ?? this.tongueHistory[0].model_summary ?? this.textOf($r('app.string.ui_tongue_recorded')))
           .fontSize(11).fontColor(COLOR_INK).lineHeight(17)
         if ((this.tongueHistory[0].syndrome_hints ?? []).length > 0) {
           ForEach(this.tongueHistory[0].syndrome_hints ?? [], (hint: string) => {
             Text(`· ${hint}`).fontSize(10).fontColor(COLOR_PURPLE_DEEP)
           }, (hint: string, index: number) => `th-${index}`)
         }
-        Text(`舌色 ${this.tongueHistory[0].tongue_color ?? '--'} · 苔色 ${this.tongueHistory[0].coating_color ?? '--'}`)
+        Text(`${this.textOf($r('app.string.tg_tongue_color'))} ${this.tongueHistory[0].tongue_color ?? '--'} · ${this.textOf($r('app.string.tg_coating_color'))} ${this.tongueHistory[0].coating_color ?? '--'}`)
           .fontSize(9).fontColor(COLOR_MUTED)
       }
-      Text(`档案体质：${(this.dossier.profile?.constitution ?? '').length > 0 ? this.dossier.profile?.constitution : '未评估'}`)
+      Text(`${this.textOf($r('app.string.tg_constitution_prefix'))}${(this.dossier.profile?.constitution ?? '').length > 0 ? this.dossier.profile?.constitution : this.textOf($r('app.string.w_unassessed'))}`)
         .fontSize(9).fontColor(COLOR_SUB)
-      Button('去拍舌象 / 查看历史')
+      Button($r('app.string.ui_tongue_shortcut'))
         .width('100%').height(38).fontSize(11)
         .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
         .onClick(() => {
@@ -18166,17 +21137,17 @@ struct Index {
             .onClick(() => { this.page = 'home'; })
           Column({ space: 2 }) {
             Text('CONSTITUTION ANALYSIS').fontSize(9).fontColor(COLOR_SUB)
-            Text('体质分析').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_constitution_analysis')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text('刷新').fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTongueHistory(1); this.loadHealthStatus(true); })
         }.width('100%').padding({ top: 14 })
         Column({ space: 4 }) {
           Row() {
             Column({ space: 3 }) {
-              Text('综合健康评分').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-              Text('结合档案、检查与穿戴数据').fontSize(9).fontColor(COLOR_SUB)
+              Text($r('app.string.ui_overall_score')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text($r('app.string.ui_combined_basis')).fontSize(9).fontColor(COLOR_SUB)
               if ((this.healthOverview.summary ?? '').length > 0) {
                 Text(this.healthOverview.summary ?? '').fontSize(10).fontColor(COLOR_INK).lineHeight(16)
               }
@@ -18187,50 +21158,63 @@ struct Index {
               Text(this.healthScoreLabel()).fontSize(9).fontColor(this.scoreColor())
             }.alignItems(HorizontalAlign.End)
           }.width('100%')
-          Text('评分按最近健康记录与风险等级计算，不替代医生判断')
+          Text($r('app.string.ui_score_basis'))
             .fontSize(8).fontColor(COLOR_MUTED)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 4 }) {
-          Text('六维健康雷达').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text('根据档案、检查与穿戴数据计算，缺失维度按 0 计').fontSize(9).fontColor(COLOR_MUTED)
+          Text($r('app.string.ui_six_dim_radar')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_radar_basis')).fontSize(9).fontColor(COLOR_MUTED)
           HealthRadarView({ values: this.radarValues(), labels: this.radarLabels() })
         }.alignItems(HorizontalAlign.Center).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 4 }) {
-          Text('五脏六腑').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text('脏腑分数由体质倾向与当前状态映射，仅作中医健康参考').fontSize(9).fontColor(COLOR_MUTED)
+          Text($r('app.string.ui_organs')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_organ_basis')).fontSize(9).fontColor(COLOR_MUTED)
           HealthRadarView({
             values: this.organScores(),
-            labels: ['肝', '心', '脾', '肺', '肾', '胆'],
+            labels: [this.textOf($r('app.string.ui_organ_liver')), this.textOf($r('app.string.ui_organ_heart')), this.textOf($r('app.string.ui_organ_spleen')), this.textOf($r('app.string.ui_organ_lung')), this.textOf($r('app.string.ui_organ_kidney')), this.textOf($r('app.string.ui_organ_gall'))],
             accent: '#B4894A'
           })
         }.alignItems(HorizontalAlign.Center).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
         this.healthTongueCard()
         Column({ space: 6 }) {
-          Text('中医体质').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_tcm_constitution')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text((this.dossier.profile?.constitution ?? '').length > 0
             ? `当前体质：${this.dossier.profile?.constitution}`
-            : '档案暂无体质记录；建议先完成一次体质测评。')
+            : $r('app.string.ui_no_constitution'))
             .fontSize(11).fontColor(COLOR_INK).lineHeight(17)
-          Text('依据：舌象权重最高，结合每日上报、量表与穿戴/档案；不构成诊断。')
+          Text($r('app.string.ui_tongue_weight'))
             .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          Button($r('app.string.constitution_test_entry')).height(40).width('100%').fontSize(11)
+            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF').margin({ top: 8 })
+            .onClick(() => {
+              const empty: number[] = [];
+              for (let i = 0; i < this.constitutionQuestions().length; i++) empty.push(0);
+              this.constitutionAnswers = empty;
+              this.constitutionResult = '';
+              this.page = 'constitutionTest';
+            })
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 4 }) {
-          Text('身体信号（穿戴）').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text(`更新于 ${this.homeUpdatedLabel.length > 0 ? this.homeUpdatedLabel : '等待同步'}`)
+          Text($r('app.string.ui_body_signal')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text(`更新于 ${this.homeUpdatedLabel.length > 0 ? this.homeUpdatedLabel : $r('app.string.hp_home_waiting_sync')}`)
             .fontSize(9).fontColor(COLOR_SUB)
+          if (this.wearableStaleLabel.length > 0) {
+            Text(`${$r('app.string.hp_wearable_stale')}${this.wearableStaleLabel}`)
+              .fontSize(9).fontColor(COLOR_ORANGE).fontWeight(FontWeight.Medium)
+          }
           ForEach(this.homeMetricCells(), (cell: HomeMetricCell) => {
             this.overviewRow(cell)
           }, (cell: HomeMetricCell, index: number) => `body-${cell.type}-${index}`)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 4 }) {
-          Text('每日健康数据（体质佐证）').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_daily_data_evidence')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if ((this.dailyReport.symptoms ?? []).length === 0 && (this.dailyReport.sleep_feel ?? '').length === 0) {
-            Text('最近暂无每日上报；记录症状、睡眠感受和情绪后，体质判断会更贴近当前状态。')
+            Text($r('app.string.ui_no_daily_report'))
               .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
           } else {
             ForEach(this.dailyReport.symptoms ?? [], (s: DailyReportSymptom) => {
@@ -18244,9 +21228,9 @@ struct Index {
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 4 }) {
-          Text('个性化养生建议').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_personal_advice')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if ((this.healthOverview.recommendations ?? []).length === 0) {
-            Text('暂无个性化建议。').fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_no_personal_advice')).fontSize(10).fontColor(COLOR_SUB)
           } else {
             ForEach(this.healthOverview.recommendations ?? [], (item: string) => {
               Text(`· ${item}`).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
@@ -18255,20 +21239,20 @@ struct Index {
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
         Column({ space: 6 }) {
-          Text('AI 参考').fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_ai_ref')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.healthAiLoading) {
-            AiProgressRow({ running: true, template: '正在生成参考…' })
+            AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_generating_ref')) })
           } else {
-            Text((this.healthAi.overall ?? '').length > 0 ? this.healthAi.overall : '暂无 AI 参考')
+            Text((this.healthAi.overall ?? '').length > 0 ? this.healthAi.overall : $r('app.string.ui_no_ai_ref'))
               .fontSize(11).fontColor(COLOR_INK).lineHeight(17)
           }
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(20)
-        Button('查看完整健康状态')
+        Button($r('app.string.hp_health_ai_detail'))
           .width('100%').height(44).fontSize(12)
           .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
           .onClick(() => { this.openHealthStatus(false); })
-        Text('体质与脏腑为中医健康参考，不构成诊断；如有不适请就医。')
+        Text($r('app.string.ui_tcm_disclaimer'))
           .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -18287,7 +21271,7 @@ struct Index {
             })
           Column({ space: 2 }) {
             Text('HEALTH STATUS').fontSize(9).fontColor(COLOR_SUB)
-            Text('健康状态').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_health_status')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
           Blank()
@@ -18387,12 +21371,12 @@ struct Index {
           if (!this.healthAiLoading && this.healthAiError.length > 0) {
             Text(this.healthAiError).fontSize(11).fontColor(COLOR_ORANGE)
           } else if (!this.healthAiLoading) {
-            this.aiBlock('总体评价', this.healthAi.overall ?? '')
-            this.aiBlock('身体状态', this.healthAi.body_quality ?? '')
-            this.aiBlock('目前情况', this.healthAi.situation ?? '')
-            this.aiListBlock('关键发现', this.healthAi.key_findings ?? [], false)
-            this.aiListBlock('行动建议', this.healthAi.suggestions ?? [], false)
-            this.aiListBlock('需要关注', this.healthAi.watch_items ?? [], true)
+            this.aiBlock(this.textOf($r('app.string.ui_overall')), this.healthAi.overall ?? '')
+            this.aiBlock(this.textOf($r('app.string.ui_body_state')), this.healthAi.body_quality ?? '')
+            this.aiBlock(this.textOf($r('app.string.ui_current_state')), this.healthAi.situation ?? '')
+            this.aiListBlock(this.textOf($r('app.string.ui_key_findings')), this.healthAi.key_findings ?? [], false)
+            this.aiListBlock(this.textOf($r('app.string.ui_action_advice')), this.healthAi.suggestions ?? [], false)
+            this.aiListBlock(this.textOf($r('app.string.sc_label_attention')), this.healthAi.watch_items ?? [], true)
             if ((this.healthAi.model ?? '').length > 0 || this.healthAi.fallback === true) {
               Text(this.tpl($r('app.string.tpl_ai_model'), [`${this.healthAi.model ?? ''}`, `${this.healthAi.fallback === true ? this.textOf($r('app.string.w_rule_fallback')) : ''}`]))
                 .fontSize(8).fontColor(COLOR_MUTED).padding({ top: 8 })
@@ -18480,7 +21464,7 @@ struct Index {
   private dimensionRow(dim: HealthDimension): void {
     Column({ space: 4 }) {
       Row() {
-        Text(dim.label ?? '维度').fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
+        Text(dim.label ?? $r('app.string.ui_dimension')).fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
         Text(`${dim.score ?? 0}/100`).fontSize(11).fontWeight(FontWeight.Bold)
           .fontColor(this.dimensionColor(dim.score ?? 0))
       }
@@ -18604,8 +21588,8 @@ struct Index {
         .width('100%').padding({ top: 14 })
         Column({ space: 8 }) {
           Row() {
-            Text(this.ringConnected ? '戒指已连接，可开始单导联节律测量' :
-              '戒指未连接：请先连接 IZ18 再测量')
+            Text(this.ringConnected ? $r('app.string.ui_ring_connected_ecg') :
+              $r('app.string.ui_ring_not_connected_ecg'))
               .fontSize(11).fontColor(this.ringConnected ? COLOR_GREEN : COLOR_ORANGE)
               .layoutWeight(1)
             Text($r('app.string.h2_go_connect')).fontSize(11).fontColor(COLOR_PURPLE)
@@ -18616,7 +21600,7 @@ struct Index {
             Text(this.ecgError).fontSize(10).fontColor(COLOR_ORANGE)
           }
           Row({ space: 10 }) {
-            Button(this.ecgMeasuring ? '测量中…' : '开始测量').height(44).layoutWeight(1)
+            Button(this.ecgMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(44).layoutWeight(1)
               .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF').fontSize(13)
               .enabled(!this.ecgMeasuring && this.ringConnected)
               .onClick(() => { this.startEcgMeasure(); })
@@ -18631,10 +21615,10 @@ struct Index {
           Text(this.tpl($r('app.string.tpl_ecg_progress'), [`${Math.round(this.ecgProgress)}`, `${this.ecgSamples.length}`]))
             .fontSize(9).fontColor(COLOR_SUB)
           Row({ space: 12 }) {
-            this.ecgStat('心率', this.ecgHr > 0 ? `${Math.round(this.ecgHr)}` : '--', 'bpm')
+            this.ecgStat(this.textOf($r('app.string.hp_cap_hr')), this.ecgHr > 0 ? `${Math.round(this.ecgHr)}` : '--', 'bpm')
             this.ecgStat('HRV', this.ecgHrv > 0 ? `${Math.round(this.ecgHrv)}` : '--', 'ms')
             this.ecgStat('QTc', this.ecgQtc > 0 ? `${Math.round(this.ecgQtc)}` : '--', 'ms')
-            this.ecgStat('呼吸', this.ecgResp > 0 ? `${Math.round(this.ecgResp)}` : '--', '次/分')
+            this.ecgStat(this.textOf($r('app.string.ui_breath')), this.ecgResp > 0 ? `${Math.round(this.ecgResp)}` : '--', this.textOf($r('app.string.ui_per_min')))
           }
           .width('100%').padding({ top: 4 })
         }
@@ -18656,7 +21640,7 @@ struct Index {
             Text(this.ecgResultText).fontSize(11).fontColor(COLOR_INK)
             AiProgressRow({ running: this.ecgAiLoading, template: this.textOf($r('app.string.an_ecg_ai')) })
             Row({ space: 10 }) {
-              Button(this.ecgAiLoading ? 'AI 解读中…' : 'AI 专用解读').height(40).layoutWeight(1)
+              Button(this.ecgAiLoading ? $r('app.string.ui_ai_reading') : $r('app.string.ui_ai_exclusive')).height(40).layoutWeight(1)
                 .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF').fontSize(12)
                 .enabled(!this.ecgAiLoading)
                 .onClick(() => { this.requestEcgAi(); })
@@ -18735,7 +21719,7 @@ struct Index {
           }
           ForEach(this.extraMetricRows, (row: MetricPointRow) => {
             Row() {
-              Text(row.time.length > 0 ? row.time : '时间未知')
+              Text(row.time.length > 0 ? row.time : $r('app.string.ui_time_unknown'))
                 .fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
               Text(row.value).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             }
@@ -18768,8 +21752,8 @@ struct Index {
             if (this.chartRows.length > 0) {
               Row({ space: 10 }) {
                 if (this.extraMetricType === 'blood_pressure') {
-                  Text('收缩压').fontSize(9).fontColor(COLOR_PURPLE)
-                  Text('舒张压').fontSize(9).fontColor('#2E6B57')
+                  Text($r('app.string.ui_systolic')).fontSize(9).fontColor(COLOR_PURPLE)
+                  Text($r('app.string.ui_diastolic')).fontSize(9).fontColor('#2E6B57')
                 }
                 Blank()
                 Text(this.chartRows[0].label).fontSize(9).fontColor(COLOR_SUB)
@@ -18927,7 +21911,7 @@ struct Index {
         Button($r('app.string.h2_women_ai')).width('100%').height(44)
           .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF').fontSize(12)
           .onClick(() => {
-            this.input = '我最近生理期不太规律，想了解日常调理方法与需要就医的信号。';
+            this.input = this.textOf($r('app.string.ui_period_question'));
             this.page = 'chat';
           })
         Text($r('app.string.h2_women_note'))
@@ -19300,15 +22284,15 @@ struct Index {
           .alignItems(HorizontalAlign.Start)
         }
         .width('100%').padding({ top: 14 })
-        Text('分享 App 给好友，好友用推荐码注册成功，你得 10 积分；好友得 7 天试用。')
+        Text($r('app.string.ui_share_points'))
           .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
         Column({ space: 4 }) {
-          Text('活动规则').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text('· 邀请新用户注册成功，推荐人获得 10 积分').fontSize(9).fontColor(COLOR_INK)
-          Text('· 1 积分可兑换 1 元人民币（兑换功能后续开放）').fontSize(9).fontColor(COLOR_INK)
-          Text('· 新用户注册成功可获得 7 天试用，无需加入家庭、无需审核').fontSize(9).fontColor(COLOR_INK)
-          Text('· 同一新用户仅计一次，禁止自荐与重复注册').fontSize(9).fontColor(COLOR_INK)
-          Text('积分与试用由平台规则提供，最终解释权归平台所有。').fontSize(8).fontColor(COLOR_MUTED)
+          Text($r('app.string.ui_campaign_rules')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_inviter')).fontSize(9).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_redeem')).fontSize(9).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_trial')).fontSize(9).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_once')).fontSize(9).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_disclaimer')).fontSize(8).fontColor(COLOR_MUTED)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(16)
         Column({ space: 8 }) {
@@ -19398,8 +22382,8 @@ struct Index {
         }
         .width('100%').padding({ top: 14 })
         Text($r('app.string.h6_morning_settings_desc')).fontSize(11).fontColor(COLOR_SUB)
-        Text('每天 05:00–11:00 首次打开 App 时，AI 康养师会结合最近睡眠、心率/血氧、近期复查安排，'
-          + '给出一句今天的专业重点和建议；默认语音播报，可在此关闭。')
+        Text(this.textOf($r('app.string.ui_morning_time_window'))
+          + this.textOf($r('app.string.ui_morning_advice_tail')))
           .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
         Row() {
           Column({ space: 2 }) {
@@ -19512,7 +22496,7 @@ struct Index {
             .onClick(() => { this.page = this.guidanceBackPage || 'dailyCare'; })
           Column({ space: 2 }) {
             Text("TODAY'S CARE PLAN").fontSize(9).fontColor(COLOR_SUB)
-            Text('今日康养方案').fontSize(20).fontWeight(FontWeight.Bold)
+            Text($r('app.string.ui_today_plan')).fontSize(20).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
@@ -19872,6 +22856,8 @@ struct Index {
           }.width('100%').height('100%').justifyContent(FlexAlign.Center).backgroundColor(COLOR_BG)
         } else if (this.page === 'login') {
           this.loginView()
+        } else if (this.page === 'inviteLanding') {
+          this.inviteLandingView()
         } else if (this.page === 'register') {
           this.registerView()
         } else if (this.page === 'onboarding') {
@@ -19893,6 +22879,10 @@ struct Index {
             this.followUpPlanView()
           } else if (this.page === 'diseaseStrategy') {
             this.diseaseStrategyView()
+          } else if (this.page === 'permissionSetup') {
+            this.permissionSetupView()
+          } else if (this.page === 'devicePwd') {
+            this.devicePwdView()
           } else if (this.page === 'documents') {
             this.documentsView()
           } else if (this.page === 'checkupDetail') {
@@ -19993,6 +22983,8 @@ struct Index {
             this.healthStatusView()
           } else if (this.page === 'constitutionAnalysis') {
             this.constitutionAnalysisView()
+          } else if (this.page === 'constitutionTest') {
+            this.constitutionTestView()
           } else if (this.page === 'ecg') {
             this.ecgView()
           } else if (this.page === 'metricDetail') {
@@ -20025,6 +23017,42 @@ struct Index {
             this.dailyReportView()
           } else if (this.page === 'installHelp') {
             this.installHelpView()
+          } else if (this.page === 'meSearch') {
+            this.meSearchView()
+          } else if (this.page === 'otherServices') {
+            this.otherServicesView()
+          } else if (this.page === 'privateKb') {
+            this.privateKbView()
+          } else if (this.page === 'communication') {
+            this.communicationView()
+          } else if (this.page === 'robotBind') {
+            this.robotBindView()
+          } else if (this.page === 'weeklyStory') {
+            this.weeklyStoryView()
+          } else if (this.page === 'familyCare') {
+            this.familyCareView()
+          } else if (this.page === 'caregiverScripts') {
+            this.caregiverScriptsView()
+          } else if (this.page === 'burnout') {
+            this.caregiverBurnoutView()
+          } else if (this.page === 'privacy') {
+            this.privacyView()
+          } else if (this.page === 'medicineConsult') {
+            this.medicineConsultView()
+          } else if (this.page === 'referralPack') {
+            this.referralPackView()
+          } else if (this.page === 'geofence') {
+            this.geofenceView()
+          } else if (this.page === 'firstCheck') {
+            this.firstCheckView()
+          } else if (this.page === 'sos') {
+            this.sosView()
+          } else if (this.page === 'checkIn') {
+            this.checkInView()
+          } else if (this.page === 'dialect') {
+            this.dialectView()
+          } else if (this.page === 'myCare') {
+            this.myCareView()
           } else {
             this.meView()
           }

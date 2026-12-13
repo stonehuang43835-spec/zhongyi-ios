@@ -18,7 +18,7 @@
     <string name="voice_robot_uploading">Saving sample…</string>
     <string name="voice_robot_sample_failed">Sample upload failed: </string>
     <string name="voice_robot_sample_read_failed">Could not read sample: </string>
-    <string name="home_metrics_title">Data ng kalusugan</string>
+    <string name="home_metrics_title">Data ng wearable</string>
     <string name="care_score_unit">puntos</string>
     <string name="elder_ai_title">AI wellness coach</string>
     <string name="elder_ai_capability">Nauunawaan ang mga report at nagbibigay ng payo sa bahay</string>

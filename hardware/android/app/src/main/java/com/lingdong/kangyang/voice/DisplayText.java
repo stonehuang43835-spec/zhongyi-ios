@@ -22,6 +22,9 @@ public final class DisplayText {
     /** 健康评分机制说明，不适合给老人看。 */
     private static final Pattern SCORE_MECHANIC = Pattern.compile(
             "[，,]?\\s*扣\\s*\\d+(?:\\.\\d+)?\\s*分(?:且封顶\\s*\\d+(?:\\.\\d+)?\\s*分)?");
+    /** 后端历史脏数据可能把 Python dict 直接塞进风险描述，绝不能展示给用户。 */
+    private static final Pattern RAW_RISK_DICT = Pattern.compile(
+            "\\{[^{}]*['\"](?:risk_level|risk_label|risk_summary)['\"][^{}]*\\}");
     /** 原始 JSON 字段/对象残留。 */
     private static final Pattern RAW_FIELD = Pattern.compile(
             "\\{\\s*['\"]?(condition|year|status|notes|name|dose|frequency|allergen|reaction|value|type)[\"']?\\s*:");
@@ -57,6 +60,7 @@ public final class DisplayText {
         for (String junk : new String[]{"[object Object]", "[object object]", "undefined", "NaN"}) {
             text = text.replace(junk, "");
         }
+        text = RAW_RISK_DICT.matcher(text).replaceAll("");
         if (RAW_FIELD.matcher(text).find()) return "";
         // 3) 评分机制/生硬术语换成平实说法；历史上的异常血压值不展示。
         text = SCORE_MECHANIC.matcher(text).replaceAll("");
@@ -101,12 +105,13 @@ public final class DisplayText {
                 .replaceAll("(?m)^#{1,6}\\s*", "");
         // 4.1) 语音 TTS 停顿标记不属于展示文本，历史/实时都禁止出现 [[p=400]]。
         text = text.replaceAll("\\[\\[?p=\\s*\\d{1,4}\\s*\\]\\]?", "");
-        // 5) 清理重复标点/空白。
+        // 5) 清理重复标点/空白。不能把换行也压成空格：问询回答必须保留
+        // “总体判断 / 依据 / 原因 / 今天可做 / 边界”的段落排版。
         text = text.replaceAll("[；;]{2,}", "；")
                 .replaceAll("[，,]{2,}", "，")
                 .replaceAll("[。]{2,}", "。")
                 .replaceAll("[；;]\\s*[。.]", "。")
-                .replaceAll("\\s{2,}", " ")
+                .replaceAll("[\\t ]{2,}", " ")
                 .replaceAll("^[；;，,。\\s]+", "")
                 .trim();
         return dedupeSentences(text);
@@ -123,6 +128,43 @@ public final class DisplayText {
             text = text.substring(0, maxLen).trim() + "…";
         }
         return text;
+    }
+
+    /**
+     * 段落排版：把单换行统一成「空一行」的段落间距。
+     *
+     * <p>2026-12-11 用户要求：康养建议、解读、方案等长文本不能挤成一坨。
+     * 这里逐行 trim、丢掉空行，再用两个换行拼接；已经分好的段落保持不重复加空行。
+     * 单行文本原样返回，不影响标题/数值。</p>
+     */
+    public static String paragraphs(String value) {
+        String text = clean(value);
+        if (text == null || text.isEmpty() || !text.contains("\n")) return text;
+        String[] lines = text.replace("\r\n", "\n").replace('\r', '\n').split("\n", -1);
+        java.util.List<String> kept = new java.util.ArrayList<>();
+        int longest = 0;
+        for (String line : lines) {
+            String trimmed = line == null ? "" : line.trim();
+            if (trimmed.isEmpty()) continue;
+            kept.add(trimmed);
+            longest = Math.max(longest, trimmed.length());
+        }
+        if (kept.size() < 2) return text.trim();
+        // 全是「心率 75 / HRV 57」这类短标签行时保持紧凑，不加空行。
+        if (longest <= 14) {
+            StringBuilder compact = new StringBuilder();
+            for (String line : kept) {
+                if (compact.length() > 0) compact.append('\n');
+                compact.append(line);
+            }
+            return compact.toString();
+        }
+        StringBuilder out = new StringBuilder();
+        for (String line : kept) {
+            if (out.length() > 0) out.append("\n\n");
+            out.append(line);
+        }
+        return out.toString();
     }
 
     /** 指南类文本：把具体血压读数改成"血压读数"，避免历史脏数据被当成实时结论。 */
@@ -151,7 +193,21 @@ public final class DisplayText {
     }
 
     private static String dedupeSentences(String text) {
-        // 后端概览常把同一句风险说明重复两遍；按句子去重，保留第一次出现。
+        // 保留段落：逐行去重，不能用“整段拼接”把换行吞掉。
+        if (text.contains("\n")) {
+            String[] lines = text.split("\n", -1);
+            StringBuilder out = new StringBuilder();
+            for (String line : lines) {
+                String cleaned = dedupeFlat(line.trim());
+                if (!cleaned.isEmpty()) out.append(cleaned);
+                out.append('\n');
+            }
+            return out.toString().replaceAll("\\n{3,}", "\n\n").trim();
+        }
+        return dedupeFlat(text);
+    }
+
+    private static String dedupeFlat(String text) {
         String[] parts = text.split("(?<=[。；])");
         List<String> kept = new ArrayList<>();
         for (String part : parts) {

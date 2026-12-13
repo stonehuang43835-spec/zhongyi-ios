@@ -53,7 +53,7 @@ public class FirstCheckAnalysisService extends Service {
             return START_NOT_STICKY;
         }
         running = true;
-        startForeground(NOTIFICATION_ID, notification("首检分析中", "正在分析正面照和舌照，完成后会提醒您", 15));
+        startForeground(NOTIFICATION_ID, notification("首检分析中", "正在分析正面照和舌照，可在后台完成", 15));
         String face = intent.getStringExtra(EXTRA_FACE);
         String tongue = intent.getStringExtra(EXTRA_TONGUE);
         String member = intent.getStringExtra(EXTRA_MEMBER);
@@ -81,7 +81,7 @@ public class FirstCheckAnalysisService extends Service {
                             if (payload == null) {
                                 finish(false, "首检没有返回结果，请稍后再试", null);
                             } else {
-                                finish(true, "首检完成，点击查看今日注意事项", payload);
+                                finish(true, "首检已完成，可在今日首检页查看", payload);
                             }
                         }
 
@@ -113,16 +113,34 @@ public class FirstCheckAnalysisService extends Service {
         result.putExtra(KEY_RESULT, data == null ? "" : data.toString());
         sendBroadcast(result);
 
-        int id = NOTIFICATION_ID + (ok ? 0 : 1);
+        // 2026-12-11 用户要求：首检允许在后台跑完，但不要给用户弹"已完成"通知。
+        // 但完成/失败仍要**语音播报**（弱提醒，不打扰）。
+        speakResult(ok, message);
+        // 前台服务本身必须有通知（Android 8+ 限制），这里只把它撤掉，不再发新通知。
         NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (manager != null) {
             manager.cancel(NOTIFICATION_ID);
-            manager.notify(id, notification(
-                    ok ? "今日首检已完成" : "今日首检未完成",
-                    message, 100));
         }
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf();
+    }
+
+    /** 首检结束后语音播报一句；走 ReminderVoiceService，与提醒共用语音开关。 */
+    private void speakResult(boolean ok, String message) {
+        try {
+            if (!VoiceRobotStore.reminderVoiceEnabled(this)) return;
+            String name = new SessionStore(this).displayName();
+            if (name == null) name = "";
+            name = name.trim();
+            if (name.endsWith("主人")) name = name.substring(0, name.length() - 2);
+            String prefix = name.isEmpty() ? "" : name + "，";
+            String speech = ok
+                    ? prefix + "今日首检已完成，打开今日首检就能看到结果。"
+                    : prefix + "今日首检没有完成，稍后再试一次。";
+            ReminderVoiceService.start(this, NOTIFICATION_ID + 90, "今日首检", speech);
+        } catch (Throwable exc) {
+            Log.w(TAG, "speak result failed: " + exc.getMessage());
+        }
     }
 
     private String readBase64(String path) {
@@ -146,7 +164,10 @@ public class FirstCheckAnalysisService extends Service {
         NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= 26 && manager != null) {
             NotificationChannel channel = new NotificationChannel(CHANNEL, "今日首检",
-                    NotificationManager.IMPORTANCE_DEFAULT);
+                    NotificationManager.IMPORTANCE_LOW);
+            channel.setSound(null, null);
+            channel.enableVibration(false);
+            channel.setShowBadge(false);
             manager.createNotificationChannel(channel);
         }
         Intent open = new Intent(this, FirstCheckActivity.class)

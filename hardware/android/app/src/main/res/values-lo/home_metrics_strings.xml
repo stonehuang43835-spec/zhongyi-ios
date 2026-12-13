@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">ເຊື່ອມຕໍ່ແລ້ວ</string>
+    <string name="home_chip_disconnected">ບໍ່ໄດ້ເຊື່ອມຕໍ່</string>
+    <string name="home_chip_unbound">ຍັງບໍ່ໄດ້ຜູກອຸປະກອນ</string>
+    <string name="home_chip_sync">ຊິງຄ໌ %1$s</string>
+    <string name="home_chip_never">ຍັງບໍ່ຊິງຄ໌</string>
+    <string name="home_chip_optical">ການຄາດຄະເນແບບອອບຕິກ</string>
+    <string name="home_anomaly_line">%1$s %2$s · ຕ້ອງກວດສອບ</string>
+    <string name="home_anomaly_more">ອີກ %1$d</string>
+    <string name="home_baseline_title">%1$s · ພື້ນຖານ 14 ວັນ</string>
+    <string name="home_baseline_expand">ສະແດງ</string>
+    <string name="home_baseline_collapse">ເຊື່ອງ</string>
+    <string name="home_baseline_loading">ກຳລັງໂຫຼດແນວໂນ້ມ…</string>
+    <string name="home_baseline_empty">ຂໍ້ມູນ 14 ວັນຜ່ານມາບໍ່ພໍ</string>
+    <string name="home_baseline_stat_baseline">ພື້ນຖານ %1$s</string>
+    <string name="home_baseline_stat_latest">ລ່າສຸດ %1$s</string>
+    <string name="home_baseline_stat_threshold">ເສັ້ນເຕືອນ %1$s</string>
+    <string name="home_baseline_caveat">ເປັນພຽງແນວໂນ້ມສ່ວນຕົວ ບໍ່ແທນການວັດແທກທາງຄລີນິກ</string>
+    <string name="home_chip_stale">ເກົ່າ %1$s</string>
+    <string name="wearable_low_battery_10">ແບັດເຕີຣີເຫຼືອພຽງ %1$d%% ກະລຸນາສາກໄຟ</string>
+    <string name="wearable_battery_stale">ຂໍ້ມູນແບັດເກົ່າ ອາດບໍ່ແມ່ນຄ່າປັດຈຸບັນ</string>
+    <string name="wearable_stale_never">ຍັງບໍ່ມີຂໍ້ມູນອຸປະກອນ ກະລຸນາກວດວ່າເປີດເຄື່ອງ ແລະ ຢູ່ໃກ້ໂທລະສັບ</string>
+    <string name="wearable_stale_minutes">ບໍ່ມີຂໍ້ມູນໃໝ່ %1$d ນາທີ ອາດຂາດການເຊື່ອມຕໍ່ ຫຼື ໝົດແບັດ</string>
+    <string name="wearable_stale_hours">ບໍ່ມີຂໍ້ມູນໃໝ່ %1$d ຊົ່ວໂມງ ກະລຸນາກວດແບັດ ຫຼື ການໃສ່</string>
+    <string name="wearable_stale_action">ຊິງຄ໌ດຽວນີ້</string>
+    <string name="wearable_battery_label">ແບັດເຕີຣີ</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · ກຳລັງສາກໄຟ</string>
+    <string name="wearable_battery_aging_suffix"> · ເກົ່າກວ່າ</string>
+    <string name="wearable_battery_stale_fmt">ແບັດເຕີຣີ %2$d%% (ອ່ານເມື່ອ %3$s ບໍ່ແມ່ນຄ່າປັດຈຸບັນ)</string>
+    <string name="wearable_battery_suspect_fmt">ແບັດເຕີຣີ %2$d%% · ຄ່າທີ່ອ່ານບໍ່ໜ້າເຊື່ອຖື</string>
+    <string name="wearable_battery_unknown">ບໍ່ຮູ້ແບັດເຕີຣີ</string>
+    <string name="wearable_battery_verify">ກະລຸນາສາກອຸປະກອນແລ້ວເບິ່ງຄືນ. ແບັດເຕີຣີສູງທີ່ບໍ່ປ່ຽນ ປົກກະຕິແລ້ວໝາຍຄວາມວ່າອຸປະກອນຂາດການເຊື່ອມຕໍ່ ຫຼື ໝົດໄຟ.</string>
+    <string name="wearable_sync_running">ກຳລັງຊິງຄ໌ ກະລຸນາລໍຖ້າ…</string>
+    <string name="wearable_device_asleep_body">ອຸປະກອນບໍ່ຕອບສະໜອງດົນແລ້ວ ປົກກະຕິແລ້ວມັນກຳລັງພັກ. ກະລຸນາວາງໃສ່ສາກໄຟ 10–15 ວິນາທີ ແລ້ວຖອດອອກ ເພື່ອໃຫ້ການຊິງຄ໌ກັບມາ.</string>
+</resources>

@@ -39,9 +39,9 @@ public class RealtimeNotifyService extends Service {
                 .setContentText("家庭加入申请与审核结果会实时提醒")
                 .setPriority(NotificationCompat.PRIORITY_MIN)
                 .setOngoing(true)
-                .setContentIntent(PendingIntent.getActivity(this, 0,
-                        new Intent(this, MainActivity.class),
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE))
+                // 2026-12-11 全局规则：通知点开直达对应业务页（家庭关怀），不回空白首页
+                .setContentIntent(NotificationRouter.pendingFor(
+                        this, NotificationRouter.TARGET_FAMILY_CARE, 7301))
                 .build();
         startForeground(NOTIFICATION_ID, notification);
     }

@@ -113,6 +113,12 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".OtherServicesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".MyCareActivity"
             android:exported="false"
             android:screenOrientation="portrait"
@@ -341,6 +347,12 @@
             </intent-filter>
         </receiver>
             <activity android:name=".YuchengRingActivity" android:exported="false" />
+            <receiver android:name=".DevicePwdAlarmReceiver" android:exported="false" />
+            <activity android:name=".PermissionSetupActivity" android:exported="false"
+            android:screenOrientation="portrait" />
+            <activity android:name=".DevicePwdSetupActivity" android:exported="false"
+                android:screenOrientation="portrait"
+                android:windowSoftInputMode="adjustResize" />
             <activity android:name=".HealthStatusActivity" android:exported="false" />
             <activity android:name=".JoinFamilyActivity" android:exported="false" />
         <activity android:name=".DeviceCapabilitiesActivity" android:exported="false" />
@@ -484,5 +496,16 @@
         <receiver
             android:name=".ElderLocationAlarmReceiver"
             android:exported="false" />
+
+        <!-- WEAR-008（2026-12-12）：IZ18 失联后「放上充电器就恢复」，所以把充电当作主动唤醒时机。
+             系统广播 ACTION_POWER_CONNECTED 属隐式广播，targetSdk 34 下 exported=false 仍可收到。 -->
+        <receiver
+            android:name=".ChargingWakeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

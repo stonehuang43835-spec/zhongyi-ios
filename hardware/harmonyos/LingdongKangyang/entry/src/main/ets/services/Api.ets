@@ -247,12 +247,39 @@ export interface OnboardingHistoryItem {
   notes?: string;
 }
 
+/** 建档-病例记录（三端统一，见 docs/onboarding-parity-spec-2026-12-12.md）。 */
+export interface OnboardingCaseItem {
+  date?: string;
+  title: string;
+  description?: string;
+  outcome?: string;
+}
+
+/** 建档-体检记录（三端统一）。items 为异常项列表。 */
+export interface OnboardingCheckupItem {
+  date?: string;
+  institution?: string;
+  summary?: string;
+  items?: string[];
+}
+
+/** 建档提交的可选参数（家庭模式与体检/病例记录）。 */
+export interface OnboardingSubmitOptions {
+  creation_mode?: string;
+  family_name?: string;
+  family_size?: number;
+  checkups?: OnboardingCheckupItem[];
+  cases?: OnboardingCaseItem[];
+}
+
 export interface OnboardingCompleteBody {
   creation_mode: string;
   personal: OnboardingPersonalPayload;
   medical_history: OnboardingHistoryItem[];
-  checkups: string[];
-  cases: string[];
+  checkups: OnboardingCheckupItem[];
+  cases: OnboardingCaseItem[];
+  family_name?: string;
+  family_size?: number;
 }
 
 export interface HistoryItem {
@@ -1859,10 +1886,26 @@ export interface RingIngestMetric {
   diastolic?: number;
 }
 
+/**
+ * 设备电量上报（WEAR-006）。
+ *
+ * `percentMode=false` 表示 `percent` 不可用，只有 `level`（0–4 档）——
+ * 后端会把这类读数判为 `unknown`，绝不会把 3 格显示成 3%。
+ */
+export interface RingBatteryUpload {
+  percent: number;
+  percent_mode: boolean;
+  level: number;
+  charging: boolean;
+  at: string;
+}
+
 export interface RingIngestPayload {
   source: string;
   data_type: string;
   metrics: RingIngestMetric[];
+  /** 电量随上报一起带上，服务端写 device_meta.battery_*（鸿蒙此前完全没带）。 */
+  battery?: RingBatteryUpload;
 }
 
 export interface RingIngestResult {
@@ -1950,14 +1993,126 @@ interface LocationSettingEnvelope {
   data?: LocationSettingData;
 }
 
+export interface LocationLiveRecord {
+  lat?: number;
+  lng?: number;
+  address?: string;
+  accuracy_m?: number;
+  recorded_at?: string;
+  distance_from_home_m?: number;
+}
+
+export interface LocationLiveData {
+  status?: string;
+  request_id?: string;
+  expires_in?: number;
+  member_name?: string;
+  record?: LocationLiveRecord;
+}
+
+export interface LocationLiveRequest {
+  request_id?: string;
+  member_id?: string;
+  requested_at?: string;
+}
+
+interface LocationLiveEnvelope {
+  Data?: LocationLiveData;
+  data?: LocationLiveData;
+}
+
+interface LocationPendingData {
+  items?: LocationLiveRequest[];
+}
+
+interface LocationPendingEnvelope {
+  Data?: LocationPendingData;
+  data?: LocationPendingData;
+}
+
+interface LocationReverseData {
+  label?: string;
+  name?: string;
+}
+
+interface LocationReverseEnvelope {
+  Data?: LocationReverseData;
+  data?: LocationReverseData;
+}
+
+interface LocationRecordsData {
+  items?: LocationLiveRecord[];
+}
+
+interface LocationRecordsEnvelope {
+  Data?: LocationRecordsData;
+  data?: LocationRecordsData;
+}
+
+export interface BpCalibrationInput {
+  sysOffset: number;
+  diaOffset: number;
+}
+
+/** 服务端 `member_bp_calibrations` 的写入体（与后端 BpCalibrationPatch 同名字段）。 */
+export interface BpCalibrationPatchBody {
+  sys_offset: number;
+  dia_offset: number;
+  ref_sys?: number;
+  ref_dia?: number;
+  samples: number;
+}
+
+/**
+ * 血压校准上传端口。
+ *
+ * `BpCalibration.ets` 不直接依赖 ApiClient（避免服务层互相 import 成环），
+ * 由页面把实现了该端口的 ApiClient 传进去。
+ */
+export interface ApiBpCalibrationPort {
+  calibrationMemberId(): string;
+
+  putBpCalibration(memberId: string, body: BpCalibrationPatchBody): Promise<string>;
+}
+
+/** 用药咨询请求体（对齐 Android /voice/medicine）。 */
+export interface MedicineConsultInput {
+  question: string;
+  member_id: string;
+  image_base64?: string;
+}
+
 interface VoiceSampleEnvelope {
   Data?: VoiceSampleResult;
   data?: VoiceSampleResult;
 }
 
-export class ApiClient {
+export class ApiClient implements ApiBpCalibrationPort {
   private token: string = '';
   private language: string = 'zh-CN';
+  private memberId: string = '';
+
+  /**
+   * 血压校准上传用的成员 ID。
+   *
+   * 与其它接口一致由页面注入（`setMemberId`），不在这里猜归属；
+   * 为空时上传会被跳过，绝不写到别的成员名下。
+   */
+  calibrationMemberId(): string {
+    return this.memberId;
+  }
+
+  setMemberId(memberId: string): void {
+    this.memberId = memberId;
+  }
+
+  /** PUT /records/members/{id}/bp-calibration：血压个人校准的唯一事实来源。 */
+  async putBpCalibration(memberId: string,
+    body: BpCalibrationPatchBody): Promise<string> {
+    return await this.request(
+      `/api/v1/records/members/${memberId}/bp-calibration`,
+      http.RequestMethod.PUT, JSON.stringify(body));
+  }
 
   setToken(token: string): void {
     this.token = token;
@@ -1981,6 +2136,14 @@ export class ApiClient {
 
   private async request(path: string, method: http.RequestMethod, body?: string,
     deviceToken?: string): Promise<string> {
+    // 2026-12-12 修复：新账号/建档阶段 memberId 可能为空串，拼出
+    // `/records/members//updates` 这类无意义路径，后端会返回 404 Not Found，
+    // 用户就在档案页看到「读取待确认更新失败：HTTP 404」。
+    // 这类请求本身没有意义，直接在客户端拦掉并返回空信封，
+    // 既不污染界面错误提示，也省一次网络往返。
+    if (path.indexOf('/members//') >= 0) {
+      return '{"Data":{"items":[],"total":0}}';
+    }
     const request = http.createHttp();
     try {
       const headers = this.headers();
@@ -2070,6 +2233,85 @@ export class ApiClient {
     return this.request('/api/v1/care/celebrations', http.RequestMethod.GET);
   }
 
+  /** 照护话术卡（对齐 Android CaregiverScriptsActivity /care/scripts）。 */
+  async careScripts(): Promise<string> {
+    return this.request('/api/v1/care/scripts', http.RequestMethod.GET);
+  }
+
+  /** 家人留言（对齐 Android FamilyCareActivity /care/messages）。 */
+  async postFamilyMessage(memberId: string, text: string, fromName: string): Promise<string> {
+    const body = JSON.stringify({ member_id: memberId, text: text, from_name: fromName });
+    return this.request('/api/v1/care/messages', http.RequestMethod.POST, body);
+  }
+
+  /** 我的知识库：文档列表（私有 RAG）。 */
+  async privateKbDocs(): Promise<string> {
+    return this.request('/api/v1/private-kb/docs?limit=200', http.RequestMethod.GET);
+  }
+
+  /** 我的知识库：RAG-Wiki。 */
+  async privateKbWiki(): Promise<string> {
+    return this.request('/api/v1/private-kb/wiki', http.RequestMethod.GET);
+  }
+
+  /** 我的知识库：问我的私库（返回 answer + citations）。 */
+  async privateKbAsk(query: string): Promise<string> {
+    return this.request('/api/v1/private-kb/ask', http.RequestMethod.POST, JSON.stringify({ query }));
+  }
+
+  /** 我的知识库：新增一条笔记。 */
+  async privateKbAddNote(title: string, content: string): Promise<string> {
+    const body = JSON.stringify({ title, content, doc_type: 'wiki', tags: [] });
+    return this.request('/api/v1/private-kb/notes', http.RequestMethod.POST, body);
+  }
+
+  /** 灵动机器人：已绑定设备列表。 */
+  async xiaozhiBindings(): Promise<string> {
+    return this.request('/api/v1/xiaozhi/bindings', http.RequestMethod.GET);
+  }
+
+  /** 灵动机器人：扫码/输入设备号生成绑定确认。 */
+  async xiaozhiPairScan(deviceId: string): Promise<string> {
+    const body = JSON.stringify({ device_id: deviceId, qr: '' });
+    return this.request('/api/v1/xiaozhi/pair/scan', http.RequestMethod.POST, body);
+  }
+
+  /** 灵动机器人：绑定会话状态。 */
+  async xiaozhiPairStatus(sessionId: string): Promise<string> {
+    return this.request(`/api/v1/xiaozhi/pair/status?session_id=${encodeURIComponent(sessionId)}`,
+      http.RequestMethod.GET);
+  }
+
+  /** 老人外出：多区域围栏列表（对齐 Android GeofenceActivity）。 */
+  async locationFences(memberId: string): Promise<string> {
+    return this.request(`/api/v1/locations/members/${memberId}/fences`, http.RequestMethod.GET);
+  }
+
+  /** 老人外出：新增围栏。 */
+  async createLocationFence(memberId: string, name: string, lat: number, lng: number,
+    radiusM: number): Promise<string> {
+    const body = JSON.stringify({
+      name, lat, lng, radius_m: radiusM,
+      notify_enter: true, notify_leave: true, enabled: true
+    });
+    return this.request(`/api/v1/locations/members/${memberId}/fences`, http.RequestMethod.POST, body);
+  }
+
+  /** 老人外出：删除围栏。 */
+  async deleteLocationFence(fenceId: string): Promise<string> {
+    return this.request(`/api/v1/locations/fences/${fenceId}`, http.RequestMethod.DELETE);
+  }
+
+  /** 用药咨询（对齐 Android MedicineConsultActivity /voice/medicine）。 */
+  async medicineConsult(question: string, memberId: string, imageBase64: string = ''): Promise<string> {
+    const payload: MedicineConsultInput = {
+      question: question.length > 0 ? question : '这个药适合我吗？',
+      member_id: memberId
+    };
+    if (imageBase64.length > 0) payload.image_base64 = imageBase64;
+    return this.request('/api/v1/voice/medicine', http.RequestMethod.POST, JSON.stringify(payload));
+  }
+
   private async requestBytes(path: string, method: http.RequestMethod, body?: string): Promise<ArrayBuffer> {
     const request = http.createHttp();
     try {
@@ -2145,16 +2387,65 @@ export class ApiClient {
   }
 
   async postLocationRecord(memberId: string, lat: number, lng: number, accuracy: number,
-    speed: number, isMoving: boolean): Promise<void> {
+    speed: number, isMoving: boolean, address: string = '', requestId: string = ''): Promise<void> {
     const body = JSON.stringify({
       lat: lat,
       lng: lng,
       accuracy_m: accuracy,
       speed_mps: speed,
       is_moving: isMoving,
+      address: address,
+      request_id: requestId,
       recorded_at: new Date().toISOString()
     });
     await this.request(`/api/v1/locations/members/${memberId}/records`, http.RequestMethod.POST, body);
+  }
+
+  async pendingLiveRequests(): Promise<LocationLiveRequest[]> {
+    const text = await this.request('/api/v1/locations/live-request/pending', http.RequestMethod.GET);
+    const envelope = JSON.parse(text) as LocationPendingEnvelope;
+    const data = envelope.Data ?? envelope.data;
+    return data?.items ?? [];
+  }
+
+  async reverseLocation(lat: number, lng: number): Promise<string> {
+    const text = await this.request(
+      `/api/v1/locations/reverse?lat=${lat}&lng=${lng}`, http.RequestMethod.GET);
+    const envelope = JSON.parse(text) as LocationReverseEnvelope;
+    const data = envelope.Data ?? envelope.data;
+    return (data?.label ?? data?.name ?? '').trim();
+  }
+
+  async locationRecords(memberId: string): Promise<LocationLiveRecord[]> {
+    const text = await this.request(
+      `/api/v1/locations/members/${memberId}/records?hours=168&limit=500`, http.RequestMethod.GET);
+    const envelope = JSON.parse(text) as LocationRecordsEnvelope;
+    const data = envelope.Data ?? envelope.data;
+    return data?.items ?? [];
+  }
+
+  async requestLiveLocation(memberId: string): Promise<LocationLiveData> {
+    const session = rcp.createSession();
+    try {
+      const request = new rcp.Request(BASE_URL + `/api/v1/locations/members/${memberId}/live-request`,
+        'POST', this.headers(), '{}');
+      const response = await session.fetch(request);
+      const text = response.toString() ?? '';
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        throw new Error(`HTTP ${response.statusCode}: ${text}`);
+      }
+      const envelope = JSON.parse(text) as LocationLiveEnvelope;
+      return envelope.Data ?? envelope.data ?? {};
+    } finally {
+      session.close();
+    }
+  }
+
+  async liveLocationResult(memberId: string, requestId: string): Promise<LocationLiveData> {
+    const text = await this.request(
+      `/api/v1/locations/members/${memberId}/live-request/${requestId}`, http.RequestMethod.GET);
+    const envelope = JSON.parse(text) as LocationLiveEnvelope;
+    return envelope.Data ?? envelope.data ?? {};
   }
 
   private async patchRequest(path: string, body: string): Promise<string> {
@@ -2217,32 +2508,49 @@ export class ApiClient {
     await this.request('/api/v1/users/register', http.RequestMethod.POST, payload);
   }
 
-  async completeOnboarding(personal: OnboardingPersonal, history: OnboardingHistoryItem[] = []): Promise<void> {
-    const personalBody: OnboardingPersonalPayload = {
-      name: personal.name,
-      gender: personal.gender,
-      birth_date: personal.birth_date,
-      phone: personal.phone
-    };
-    if (personal.height_cm !== undefined && `${personal.height_cm}`.trim().length > 0) {
-      personalBody.height_cm = personal.height_cm;
-    }
-    if (personal.weight_kg !== undefined && `${personal.weight_kg}`.trim().length > 0) {
-      personalBody.weight_kg = personal.weight_kg;
-    }
-    if (personal.city !== undefined && personal.city.trim().length > 0) {
-      personalBody.city = personal.city;
-    }
-    const empty: string[] = [];
-    const body: OnboardingCompleteBody = {
-      creation_mode: 'personal',
-      personal: personalBody,
-      medical_history: history,
-      checkups: empty,
-      cases: empty
-    };
-    await this.request('/api/v1/onboarding/complete', http.RequestMethod.POST, JSON.stringify(body));
+  /**
+ * 提交建档资料（三端统一契约，见 docs/onboarding-parity-spec-2026-12-12.md）。
+ *
+ * 2026-12-12 修复：旧实现把 `creation_mode` 硬编码成 'personal'、
+ * 把 `checkups`/`cases` 硬编码成空数组，导致**用户在 UI 里填的体检与病例被静默丢弃**，
+ * 与 Android 的 4 步流程完全不一致（用户要求三端建档一致，便于低成本导入期初资料）。
+ * 现在全部按入参真实提交。
+ */
+  async completeOnboarding(
+  personal: OnboardingPersonal,
+  history: OnboardingHistoryItem[] = [],
+  options?: OnboardingSubmitOptions
+): Promise<void> {
+  const personalBody: OnboardingPersonalPayload = {
+    name: personal.name,
+    gender: personal.gender,
+    birth_date: personal.birth_date,
+    phone: personal.phone
+  };
+  if (personal.height_cm !== undefined && `${personal.height_cm}`.trim().length > 0) {
+    personalBody.height_cm = personal.height_cm;
   }
+  if (personal.weight_kg !== undefined && `${personal.weight_kg}`.trim().length > 0) {
+    personalBody.weight_kg = personal.weight_kg;
+  }
+  if (personal.city !== undefined && personal.city.trim().length > 0) {
+    personalBody.city = personal.city;
+  }
+  const opts: OnboardingSubmitOptions = options ?? {};
+  const mode: string = opts.creation_mode === 'family' ? 'family' : 'personal';
+  const body: OnboardingCompleteBody = {
+    creation_mode: mode,
+    personal: personalBody,
+    medical_history: history,
+    checkups: opts.checkups ?? [],
+    cases: opts.cases ?? []
+  };
+  if (mode === 'family') {
+    body.family_name = (opts.family_name ?? '').trim().length > 0 ? opts.family_name!.trim() : '我的家庭';
+    body.family_size = opts.family_size ?? 3;
+  }
+  await this.request('/api/v1/onboarding/complete', http.RequestMethod.POST, JSON.stringify(body));
+}
 
   async history(memberId: string): Promise<HistoryItem[]> {
     const text = await this.request(
@@ -2894,6 +3202,28 @@ export class ApiClient {
     await this.request('/api/v1/devices/unbind-external', http.RequestMethod.POST, body);
   }
 
+  /**
+   * 2026-12-12 新功能 2：解绑第 1 步 —— 校验归属并（可选）签发设备端清除令牌。
+   * 返回 {ok, device, action, clear_supported, clear_method, clear_token, message}
+   */
+  async prepareUnbind(deviceId: string, clearDeviceData: boolean): Promise<string> {
+    const body: string = JSON.stringify({ device_id: deviceId, clear_device_data: clearDeviceData, ios: false });
+    return await this.request('/api/v1/devices/unbind/prepare', http.RequestMethod.POST, body);
+  }
+
+  /**
+   * 解绑第 2 步 —— 落审计并置设备为已解绑。
+   * clearResult: cleared/unsupported/write_failed/no_response/not_attempted
+   */
+  async confirmUnbind(deviceId: string, clearToken: string, clearResult: string,
+    clearDetail: string): Promise<string> {
+    const body: string = JSON.stringify({
+      device_id: deviceId, clear_token: clearToken,
+      clear_result: clearResult, clear_detail: clearDetail
+    });
+    return await this.request('/api/v1/devices/unbind/confirm', http.RequestMethod.POST, body);
+  }
+
   async updateGoal(goalId: string, currentValue: string): Promise<void> {
     const body: string = JSON.stringify({ current_value: Number(currentValue) });
     await this.patchRequest(`/api/v1/records/goals/${goalId}`, body);
@@ -3104,7 +3434,8 @@ export class ApiClient {
   async chatTurn(
     text: string, memberId: string, conversationId: string, attachments: ChatAttachment[],
     modelSetting: ModelSetting | null, tongueAnalysis: TongueAnalysis | null,
-    enableThinking: boolean = false
+    enableThinking: boolean = false,
+    bpCalibration: BpCalibrationInput | null = null
   ): Promise<ChatData> {
     const body: string = JSON.stringify({
       text: text,
@@ -3115,7 +3446,8 @@ export class ApiClient {
       model_configuration: modelSetting,
       tongue_analysis: tongueAnalysis,
       enable_thinking: enableThinking,
-      language: this.language
+      language: this.language,
+      bp_calibration: bpCalibration
     });
     const session = rcp.createSession();
     try {
@@ -3145,7 +3477,8 @@ export class ApiClient {
   async chatStream(
     text: string, memberId: string, conversationId: string, attachments: ChatAttachment[],
     modelSetting: ModelSetting | null, tongueAnalysis: TongueAnalysis | null,
-    onSentence: (sentence: string) => void, enableThinking: boolean = false
+    onSentence: (sentence: string) => void, enableThinking: boolean = false,
+    bpCalibration: BpCalibrationInput | null = null
   ): Promise<ChatData> {
     const request = http.createHttp();
     const decoder = util.TextDecoder.create('utf-8');
@@ -3161,7 +3494,8 @@ export class ApiClient {
       model_configuration: modelSetting,
       tongue_analysis: tongueAnalysis,
       enable_thinking: enableThinking,
-      language: this.language
+      language: this.language,
+      bp_calibration: bpCalibration
     });
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
@@ -3370,19 +3704,61 @@ export class ApiClient {
   }
 
   /** 查询设备 MAC 的绑定归属（unbound / bound / bound_to_other）。 */
-  async deviceBindingStatus(externalId: string): Promise<DeviceBindingStatusData> {
+
+  /** 是否还有「已绑定但未设置密码」的设备（2026-12-11 P0 安全）。 */
+  async devicePasswordPending(memberId: string): Promise<DevicePasswordPendingData> {
     const text = await this.request(
-      `/api/v1/devices/binding-status?external_id=${encodeURIComponent(externalId)}`,
+      `/api/v1/devices/password-pending?member_id=${encodeURIComponent(memberId)}`,
+      http.RequestMethod.GET);
+    const envelope = JSON.parse(text) as DevicePasswordPendingEnvelope;
+    return envelope.Data ?? envelope.data ?? {};
+  }
+
+  /** 保存设备新密码（固件已写入成功后调用）。 */
+  async saveDevicePassword(deviceId: string, password: string): Promise<boolean> {
+    const body: string = JSON.stringify({ password: password });
+    try {
+      await this.request(`/api/v1/devices/${encodeURIComponent(deviceId)}/password`,
+        http.RequestMethod.PUT, body);
+      return true;
+    } catch (e) {
+      console.warn(`[Api] saveDevicePassword failed err=${e}`);
+      return false;
+    }
+  }
+
+  /** 读取后端保存的设备密码（换机/重装恢复）。 */
+  async devicePassword(deviceId: string): Promise<string> {
+    try {
+      const text = await this.request(
+        `/api/v1/devices/${encodeURIComponent(deviceId)}/password`,
+        http.RequestMethod.GET);
+      const envelope = JSON.parse(text) as DevicePasswordEnvelope;
+      const data = envelope.Data ?? envelope.data ?? {};
+      return data.password ?? '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  async deviceBindingStatus(externalId: string, installId: string = ''): Promise<DeviceBindingStatusData> {
+    // 硬规则：一台设备只绑定一台手机；带本机标识，换机必须先在原机解绑
+    const installQuery: string = installId.length > 0
+      ? `&install_id=${encodeURIComponent(installId)}` : '';
+    const text = await this.request(
+      `/api/v1/devices/binding-status?external_id=${encodeURIComponent(externalId)}${installQuery}`,
       http.RequestMethod.GET);
     const envelope = JSON.parse(text) as DeviceBindingStatusEnvelope;
     return envelope.Data ?? envelope.data ?? {};
   }
 
   /** 用 pairing_code 换取 ingest_token（免登录，token 仅返回一次）。 */
-  async pairRingDevice(pairingCode: string, externalId: string): Promise<RingPairData> {
+  async pairRingDevice(pairingCode: string, externalId: string,
+                       installId: string = ''): Promise<RingPairData> {
     const body: string = JSON.stringify({
       pairing_code: pairingCode,
-      external_id: externalId
+      external_id: externalId,
+      install_id: installId
     });
     const text = await this.request('/api/v1/devices/pair', http.RequestMethod.POST, body);
     const envelope = JSON.parse(text) as RingPairEnvelope;
@@ -3443,6 +3819,29 @@ export class SessionStore {
 }
 
 /** 设备绑定归属查询结果。 */
+
+export interface DevicePasswordPendingData {
+  pending?: boolean;
+  device_id?: string;
+  external_id?: string;
+  name?: string;
+}
+
+interface DevicePasswordPendingEnvelope {
+  Data?: DevicePasswordPendingData;
+  data?: DevicePasswordPendingData;
+}
+
+export interface DevicePasswordData {
+  password?: string;
+  configured?: boolean;
+}
+
+interface DevicePasswordEnvelope {
+  Data?: DevicePasswordData;
+  data?: DevicePasswordData;
+}
+
 export interface DeviceBindingStatusData {
   bound?: boolean;
   status?: string;

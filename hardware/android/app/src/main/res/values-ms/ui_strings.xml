@@ -18,7 +18,7 @@
     <string name="voice_robot_uploading">Saving sample…</string>
     <string name="voice_robot_sample_failed">Sample upload failed: </string>
     <string name="voice_robot_sample_read_failed">Could not read sample: </string>
-    <string name="home_metrics_title">Data kesihatan</string>
+    <string name="home_metrics_title">Data perangkat pakai</string>
     <string name="care_score_unit">mata</string>
     <string name="elder_ai_title">Jurulatih kesihatan AI</string>
     <string name="elder_ai_capability">Memahami laporan dan memberi nasihat penjagaan di rumah</string>

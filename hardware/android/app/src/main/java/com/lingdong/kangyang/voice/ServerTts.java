@@ -41,7 +41,7 @@ public class ServerTts {
     private final Queue<String> queue = new ArrayDeque<>();
     private final Context context;
     private final String baseUrl;
-    private final String token;
+    private volatile String token;
     private final LocalTts fallback;
     private final File cacheDir;
 
@@ -80,6 +80,12 @@ public class ServerTts {
     public void speakPassive(String text) {
         if (!VoicePlaybackStore.isEnabled(context)) return;
         speak(text);
+    }
+
+    /** 常驻唤醒服务连续跑几天，access_token 过期后必须换新，否则 TTS 一直 401。 */
+    public void updateToken(String value) {
+        String next = value == null ? "" : value.trim();
+        if (!next.isEmpty() && !next.equals(token)) token = next;
     }
 
     private String voiceId() {
@@ -197,7 +203,27 @@ public class ServerTts {
     private synchronized File fetch(String text) throws Exception {
         File cached = cacheFile(text);
         if (cached.exists() && cached.length() > 512) return cached;
+        try {
+            return fetchRemote(text, cached);
+        } catch (AuthError authError) {
+            // 2026-12-13（用户报障「唤醒后 5–10 分钟才回复/中途停住」）：
+            // 常驻服务跑几天后 access_token 过期，旧实现每句 TTS 都 401 → 该句直接静默跳过，
+            // 用户听到的就是「回答播到一半没了」。这里刷新一次 token 并重试同一句。
+            String renewed = ApiClient.refreshAccessToken(context, baseUrl);
+            if (renewed != null && !renewed.isEmpty()) {
+                updateToken(renewed);
+                Log.i(TAG, "tts token refreshed after HTTP 401/403");
+                return fetchRemote(text, cached);
+            }
+            throw authError;
+        }
+    }
 
+    private static final class AuthError extends Exception {
+        AuthError(String message) { super(message); }
+    }
+
+    private File fetchRemote(String text, File cached) throws Exception {
         HttpURLConnection conn = null;
         try {
             URL url = new URL(baseUrl + "/api/v1/voice/tts");
@@ -208,7 +234,8 @@ public class ServerTts {
             conn.setDoOutput(true);
             conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             conn.setRequestProperty("Accept", "audio/mpeg");
-            if (!token.isEmpty()) conn.setRequestProperty("Authorization", "Bearer " + token);
+            String currentToken = token;
+            if (!currentToken.isEmpty()) conn.setRequestProperty("Authorization", "Bearer " + currentToken);
             JSONObject body = new JSONObject();
             body.put("text", text);
             body.put("voice", voiceId());
@@ -217,6 +244,9 @@ public class ServerTts {
                 os.write(payload);
             }
             int code = conn.getResponseCode();
+            if (code == 401 || code == 403) {
+                throw new AuthError("HTTP " + code);
+            }
             if (code < 200 || code >= 300) {
                 InputStream err = conn.getErrorStream();
                 throw new IllegalStateException("HTTP " + code + " " + readAll(err));

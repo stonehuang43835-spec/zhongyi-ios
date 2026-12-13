@@ -25,7 +25,32 @@ public final class WearableFreshness {
     private static final DateTimeFormatter HHMM = DateTimeFormatter.ofPattern("HH:mm");
     private static final DateTimeFormatter MMDD_HHMM = DateTimeFormatter.ofPattern("MM-dd HH:mm");
 
+    /**
+     * 硬规则：前端穿戴数据不得超过 5 分钟（见 AGENTS.md 头等强制规则）。
+     * 超过这个阈值就必须判为「已过期」，不允许把它当成正常同步结果展示。
+     */
+    public static final long FRESH_MS = 5 * 60 * 1000L;
+
+    /** 超过这个时长仍未拿到新数据，明确提示「设备可能已断开/没电」。 */
+    public static final long STALE_ALERT_MS = 30 * 60 * 1000L;
+
     private WearableFreshness() {
+    }
+
+    /** 数据是否仍在 5 分钟硬规则内。 */
+    public static boolean isFresh(long millis) {
+        return millis > 0 && System.currentTimeMillis() - millis <= FRESH_MS;
+    }
+
+    /** 数据是否已明显过期（超过 30 分钟），用于提示设备断开或没电。 */
+    public static boolean isStale(long millis) {
+        return millis > 0 && System.currentTimeMillis() - millis > STALE_ALERT_MS;
+    }
+
+    /** 数据距今多少分钟（无数据返回 -1）。 */
+    public static long ageMinutes(long millis) {
+        if (millis <= 0) return -1;
+        return Math.max(0, (System.currentTimeMillis() - millis) / 60000L);
     }
 
     /** 摘要里最新一条指标的时间（毫秒）；没有数据返回 0。 */

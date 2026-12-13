@@ -4518,7 +4518,7 @@
     },
     {
       "name": "hp_chat_welcome",
-      "value": "Kumusta {0}.\nPaano ang katawan at damdamin mo ngayon? Magbahagi sa sarili mong bilis, o isulat ang gusto mong malaman."
+      "value": "Kumusta {0}.\nPaano ang katawan at damdamin mo ngayon? Magbahagi sa sarili mong bilis, at makipag-usap sa akin tungkol sa mga tanong sa pag-aalaga."
     },
     {
       "name": "hp_chat_hint",
@@ -5695,6 +5695,1946 @@
     {
       "name": "ia_entry_followup",
       "value": "Follow-up Plan"
+    },
+    {
+      "name": "network_reason",
+      "value": "Ginagamit upang ma-access ang serbisyo ng Lingdong Kangyang Cloud."
+    },
+    {
+      "name": "background_reason",
+      "value": "Ginagamit upang i-sync ang data ng kalusugan sa background."
+    },
+    {
+      "name": "reminder_reason",
+      "value": "Ginagamit upang magpadala ng mga paalala sa kalusugan."
+    },
+    {
+      "name": "hp_my_care_title",
+      "value": "Aking Pangangalaga"
+    },
+    {
+      "name": "hp_my_care_sub",
+      "value": "AI caregiver · mga aksyon at plano ngayong araw"
+    },
+    {
+      "name": "os_intro",
+      "value": "Narito ang mga bihirang gamitin; ang karaniwang feature ay nasa \"Ako\" screen."
+    },
+    {
+      "name": "os_group_care",
+      "value": "Pangangalaga at Pamilya"
+    },
+    {
+      "name": "os_group_health",
+      "value": "Kalusugan at Talaan"
+    },
+    {
+      "name": "os_group_voice",
+      "value": "Boses at Tulong"
+    },
+    {
+      "name": "os_group_settings",
+      "value": "Setting at Pahintulot"
+    },
+    {
+      "name": "os_share_card",
+      "value": "Ibahagi ang health card"
+    },
+    {
+      "name": "os_share_card_sub",
+      "value": "Gumawa ng araw-araw/lingguhang health card at ibahagi sa pamilya."
+    },
+    {
+      "name": "os_child_mode",
+      "value": "Mode ng bata"
+    },
+    {
+      "name": "os_child_on",
+      "value": "Naka-on · gumagamit ng tawag para sa bata sa home"
+    },
+    {
+      "name": "os_child_off",
+      "value": "Para sa mga bata sa bahay (lite)"
+    },
+    {
+      "name": "os_safety_sub",
+      "value": "Ano ang ginagawa at hindi ginagawa ng AI"
+    },
+    {
+      "name": "os_consent_sub",
+      "value": "Tingnan, tanggapin o bawiin ang pahintulot"
+    },
+    {
+      "name": "os_monitor",
+      "value": "Background monitoring"
+    },
+    {
+      "name": "os_monitor_sub",
+      "value": "Keep-alive / monitoring / sync"
+    },
+    {
+      "name": "kb_intro",
+      "value": "Hiwalay ang pribadong library kada account; hindi ito nakikita ng iba."
+    },
+    {
+      "name": "kb_ask_title",
+      "value": "Itanong sa aking library"
+    },
+    {
+      "name": "kb_ask_sub",
+      "value": "Naghahanap lamang sa aking library; may [P#] citation ang sagot."
+    },
+    {
+      "name": "kb_ask_hint",
+      "value": "Hal: ano ang bawal sa gamot ko?"
+    },
+    {
+      "name": "kb_ask_action",
+      "value": "Itanong"
+    },
+    {
+      "name": "kb_asking",
+      "value": "Naghahanap…"
+    },
+    {
+      "name": "kb_docs_empty",
+      "value": "Wala pang pribadong dokumento. Pagkatapos mag-upload ng PDF/larawan, sariling nilalaman lang ang sinisipi."
+    },
+    {
+      "name": "kb_note_title",
+      "value": "Magdagdag ng tala"
+    },
+    {
+      "name": "kb_note_title_hint",
+      "value": "Pamagat"
+    },
+    {
+      "name": "kb_note_content_hint",
+      "value": "Nilalaman"
+    },
+    {
+      "name": "kb_note_save",
+      "value": "I-save sa aking library"
+    },
+    {
+      "name": "kb_enc_note",
+      "value": "Ang end-to-end encrypted vault (L2) at key management ay Android lamang; sa HarmonyOS, Q&A at notes lang."
+    },
+    {
+      "name": "cm_empty",
+      "value": "Wala pang usapan. Makipag-chat sa AI caregiver sa \"Itanong\" at lalabas dito."
+    },
+    {
+      "name": "rb_device_title",
+      "value": "Lingdong voice device"
+    },
+    {
+      "name": "rb_hint",
+      "value": "Ilagay ang device ID sa screen (o 6-digit pairing code), pagkatapos kumpirmahin sa device."
+    },
+    {
+      "name": "rb_hint_ph",
+      "value": "Device ID / pairing code"
+    },
+    {
+      "name": "rb_pair",
+      "value": "Gumawa ng pairing confirmation"
+    },
+    {
+      "name": "rb_pairing",
+      "value": "Ginagawa…"
+    },
+    {
+      "name": "rb_mine",
+      "value": "Aking Lingdong robots"
+    },
+    {
+      "name": "rb_empty",
+      "value": "Wala pang naka-bind na Lingdong robot."
+    },
+    {
+      "name": "ws_empty",
+      "value": "Wala pang maisasama ngayong linggo; magtala muna ng ilang araw."
+    },
+    {
+      "name": "ws_tip",
+      "value": "Isang payo para sa susunod na linggo"
+    },
+    {
+      "name": "fc_msg_ph",
+      "value": "Mag-iwan ng mensahe sa pamilya…"
+    },
+    {
+      "name": "fc_fest_title",
+      "value": "Paparating (sa loob ng 45 araw)"
+    },
+    {
+      "name": "fc_fest_empty",
+      "value": "Walang espesyal na holiday o kaarawan sa loob ng 45 araw."
+    },
+    {
+      "name": "cs_title",
+      "value": "Mga script ng tagapag-alaga"
+    },
+    {
+      "name": "cs_sub",
+      "value": "Ayaw maggamot, paulit-ulit magtanong, naiinis, ayaw magpatingin — sundin ito"
+    },
+    {
+      "name": "cs_empty",
+      "value": "Hindi nag-load; i-tap ang refresh sa kanang itaas."
+    },
+    {
+      "name": "bo_title",
+      "value": "Kalagayan ng tagapag-alaga"
+    },
+    {
+      "name": "bo_sub",
+      "value": "6 tanong para malaman kung gaano ka na pagod"
+    },
+    {
+      "name": "bo_opt0",
+      "value": "Hindi kailanman"
+    },
+    {
+      "name": "bo_opt1",
+      "value": "Bihira"
+    },
+    {
+      "name": "bo_opt2",
+      "value": "Minsan"
+    },
+    {
+      "name": "bo_opt3",
+      "value": "Madalas"
+    },
+    {
+      "name": "bo_opt4",
+      "value": "Palagi"
+    },
+    {
+      "name": "pv_title",
+      "value": "Privacy at pahintulot"
+    },
+    {
+      "name": "pv_sub",
+      "value": "Tingnan kung ano ang kinokolekta at bawiin anumang oras"
+    },
+    {
+      "name": "pv_reading",
+      "value": "Binabasa ang status…"
+    },
+    {
+      "name": "pv_loc_on",
+      "value": "Naka-on: nag-uulat ng lokasyon ayon sa setting"
+    },
+    {
+      "name": "pv_loc_off",
+      "value": "Naka-off: hindi nag-uulat, walang alerto"
+    },
+    {
+      "name": "pv_loc_off_action",
+      "value": "I-off ang lokasyon"
+    },
+    {
+      "name": "pv_health_title",
+      "value": "Konsultasyon sa boses at kalusugan"
+    },
+    {
+      "name": "pv_health_sub",
+      "value": "Naitala ang pahintulot; mababawi anumang oras"
+    },
+    {
+      "name": "pv_revoke",
+      "value": "Bawiin ang pahintulot"
+    },
+    {
+      "name": "pv_mic_note",
+      "value": "Ang mic permission ay kontrol ng system; pag-off nito, humihinto rin ang wake word. Baguhin sa system settings."
+    },
+    {
+      "name": "mc_title",
+      "value": "Konsultasyon sa gamot"
+    },
+    {
+      "name": "mc_intro",
+      "value": "Kunan ang kahon o i-type ang pangalan ng gamot at itanong kung bagay sa iyo. Hindi nagrereseta; magtanong sa doktor o parmasyutiko."
+    },
+    {
+      "name": "mc_hint",
+      "value": "Hal: bagay ba ito sa akin? Umiinom ako ng gamot sa BP."
+    },
+    {
+      "name": "mc_action",
+      "value": "Simulan ang konsultasyon"
+    },
+    {
+      "name": "mc_busy",
+      "value": "Kumukonsulta…"
+    },
+    {
+      "name": "rp_title",
+      "value": "Referral sheet"
+    },
+    {
+      "name": "rp_intro",
+      "value": "Isang pahina para sa doktor: kronik na sakit, gamot, key metrics, at kamakailang tests."
+    },
+    {
+      "name": "rp_empty",
+      "value": "Wala pang laman; kumpletuhin muna ang profile, gamot at tests."
+    },
+    {
+      "name": "gf_title",
+      "value": "Multi-area geofence"
+    },
+    {
+      "name": "gf_intro",
+      "value": "Bukod sa bahay, magdagdag ng lugar ng trabaho, bahay ng anak; may abiso sa pamilya kapag pumasok/lumabas."
+    },
+    {
+      "name": "gf_add_title",
+      "value": "Magdagdag ng geofence"
+    },
+    {
+      "name": "gf_name_ph",
+      "value": "Pangalan, hal. bahay ng anak"
+    },
+    {
+      "name": "gf_radius_ph",
+      "value": "Radius (m, default 300)"
+    },
+    {
+      "name": "gf_add_action",
+      "value": "Magdagdag sa kasalukuyang lokasyon"
+    },
+    {
+      "name": "gf_list_title",
+      "value": "Mga mayroon nang geofence"
+    },
+    {
+      "name": "gf_empty",
+      "value": "Wala pang dagdag na geofence, lokasyon ng bahay lang."
+    },
+    {
+      "name": "fk_title",
+      "value": "Unang check ngayong araw"
+    },
+    {
+      "name": "fk_result_title",
+      "value": "Resulta ng unang check"
+    },
+    {
+      "name": "fk_result_sub",
+      "value": "Ginawa pagkatapos ng litrato ng mukha at dila; sulyap sa kalagayan ngayon, hindi diagnosis."
+    },
+    {
+      "name": "fk_history_empty",
+      "value": "Wala pang history ng unang check."
+    },
+    {
+      "name": "fk_face_done",
+      "value": "Nakuha na ang litrato ng mukha"
+    },
+    {
+      "name": "fk_tongue_done",
+      "value": "Nakuha na ang litrato ng dila"
+    },
+    {
+      "name": "ss_sub",
+      "value": "Abisuhan ang pamilya kasama ang lokasyon, o tumawag sa 120 sa isang tap"
+    },
+    {
+      "name": "ss_intro",
+      "value": "Nag-abiso sa pamilya at nagbabahagi ng lokasyon; hindi awtomatikong tumatawag sa 120. Kung may sakit sa dibdib, hirap huminga, o nalilito, tumawag agad sa 120."
+    },
+    {
+      "name": "ss_notify",
+      "value": "Abisuhan ang pamilya (may lokasyon)"
+    },
+    {
+      "name": "ss_notifying",
+      "value": "Nag-aabiso…"
+    },
+    {
+      "name": "ss_call_120",
+      "value": "Tumawag sa 120 sa isang tap"
+    },
+    {
+      "name": "ss_call_family",
+      "value": "Tumawag sa pamilya"
+    },
+    {
+      "name": "ss_note",
+      "value": "Nagpapadala ng alerto sa pamilya ang SOS; kung walang network, tumawag agad, huwag maghintay."
+    },
+    {
+      "name": "ss_manual_120",
+      "value": "Paki-tawag nang manwal sa 120"
+    },
+    {
+      "name": "ci_sub",
+      "value": "Gising / umalis / nakauwi — isang tap para abisuhan ang pamilya"
+    },
+    {
+      "name": "dl_sub",
+      "value": "Mandarin / Cantonese / Sichuanese"
+    },
+    {
+      "name": "dl_note",
+      "value": "Ang dialect ay nakakaapekto lang sa boses at recognition, hindi sa text chat."
+    },
+    {
+      "name": "ct_title",
+      "value": "Pagsusuri ng konstitusyon"
+    },
+    {
+      "name": "ct_intro_title",
+      "value": "Mabilisang 27-tanong na constitution test"
+    },
+    {
+      "name": "ct_intro_body",
+      "value": "Sagutin ayon sa nakaraang 3 buwan. Walang tama o mali. Isasama ang resulta sa wearable data at health profile,"
+    },
+    {
+      "name": "ct_disclaimer",
+      "value": "Para sa sanggunian lamang; hindi national standard scale at hindi diagnosis."
+    },
+    {
+      "name": "ct_opt0",
+      "value": "Wala"
+    },
+    {
+      "name": "ct_opt1",
+      "value": "Bihira"
+    },
+    {
+      "name": "ct_opt2",
+      "value": "Minsan"
+    },
+    {
+      "name": "ct_opt3",
+      "value": "Madalas"
+    },
+    {
+      "name": "ct_opt4",
+      "value": "Palagi"
+    },
+    {
+      "name": "ct_submit",
+      "value": "Isumite ang test"
+    },
+    {
+      "name": "ct_submitting",
+      "value": "Isinusumite…"
+    },
+    {
+      "name": "ct_note",
+      "value": "Gagamitin ang resulta sa \"Pagsusuri ng Kalusugan\" kasama ng wearable data at profile; kung may malubhang discomfort o tanong sa gamot, kumonsulta sa doktor."
+    },
+    {
+      "name": "pc_meal_done",
+      "value": "Naitala na ang tatlong kain ngayon; susunod sa profile ang paalala."
+    },
+    {
+      "name": "pc_meal_todo",
+      "value": "Pagkatapos magtala ng kain, susunod ang paalala sa profile mo."
+    },
+    {
+      "name": "hr_subtitle",
+      "value": "Boses + notification sa oras"
+    },
+    {
+      "name": "hr_hint",
+      "value": "Isang beses, o ulitin araw-araw / weekdays / weekends."
+    },
+    {
+      "name": "hr_empty",
+      "value": "Wala pang paalala. Isang beses, o ulitin araw-araw / weekdays / weekends."
+    },
+    {
+      "name": "hr_voice",
+      "value": "Sabihin sa boses"
+    },
+    {
+      "name": "hr_manual",
+      "value": "Manu-manong dagdag"
+    },
+    {
+      "name": "rd_loading",
+      "value": "Naglo-load…"
+    },
+    {
+      "name": "ws_sub",
+      "value": "Isang linyang buod + kumusta ang linggo mo"
+    },
+    {
+      "name": "kb_sub",
+      "value": "I-upload ang sariling dokumento · pribadong RAG-Wiki · ikaw lang ang nakakakita"
+    },
+    {
+      "name": "cm_title",
+      "value": "Talaan ng usapan"
+    },
+    {
+      "name": "cm_sub",
+      "value": "Nandito ang lahat ng Q&A sa AI caregiver"
+    },
+    {
+      "name": "ci_note",
+      "value": "Ipinapadala ang check-in sa ibang miyembro at lumalabas sa family records."
+    },
+    {
+      "name": "rp_sub",
+      "value": "Kronik / gamot / metrics / tests sa isang pahina para sa doktor"
+    },
+    {
+      "name": "kb_title",
+      "value": "Aking knowledge base"
+    },
+    {
+      "name": "rb_sub",
+      "value": "I-scan para i-bind; family voice devices"
+    },
+    {
+      "name": "rb_title",
+      "value": "Lingdong robot"
+    },
+    {
+      "name": "fk_sub",
+      "value": "Kunan ang mukha at dila para sa sulyap sa kalagayan ngayon"
+    },
+    {
+      "name": "fc_sub",
+      "value": "Mag-iwan ng mensahe; alam nang maaga ang kaarawan at holiday"
+    },
+    {
+      "name": "ct_lead",
+      "value": "Sagutin batay sa nakaraang 3 buwan; walang tama o mali. Pinagsasama ng resulta ang wearable data at health profile,"
+    },
+    {
+      "name": "ci_hint",
+      "value": "Isang tap, matatanggap ng pamilya, hindi na kailangang tumawag."
+    },
+    {
+      "name": "fc_title",
+      "value": "Mensahe at mahahalagang araw ng pamilya"
+    },
+    {
+      "name": "me_sub_archive",
+      "value": "Overview / Trends / Records"
+    },
+    {
+      "name": "me_sub_records",
+      "value": "Ulat / Dokumento / Timeline"
+    },
+    {
+      "name": "me_sub_disease",
+      "value": "Metrics / Follow-up / Red flags"
+    },
+    {
+      "name": "me_sub_followup",
+      "value": "Payo at oras ng follow-up"
+    },
+    {
+      "name": "me_sub_wake",
+      "value": "Custom na wake word at end phrase"
+    },
+    {
+      "name": "me_sub_voice_robot",
+      "value": "Boses / Preview / Offline pack"
+    },
+    {
+      "name": "me_sub_devices",
+      "value": "Pairing / Kakayahan / Sync"
+    },
+    {
+      "name": "me_sub_ring",
+      "value": "Kumonekta / Baterya / Sync"
+    },
+    {
+      "name": "me_sub_location",
+      "value": "Setting / Talaan / Alerto"
+    },
+    {
+      "name": "me_sub_safety",
+      "value": "Hangganan ng kakayahan"
+    },
+    {
+      "name": "me_sub_consent",
+      "value": "Pahintulot sa konsultasyon"
+    },
+    {
+      "name": "me_sub_services",
+      "value": "Mga tool at entry"
+    },
+    {
+      "name": "me_sub_other",
+      "value": "Pangangalaga / Privacy / Linggo / Dialect / Bata / Kaalaman"
+    },
+    {
+      "name": "me_val_on",
+      "value": "Naka-on"
+    },
+    {
+      "name": "me_val_off",
+      "value": "Naka-off"
+    },
+    {
+      "name": "me_phone_prefix",
+      "value": "Telepono {0}"
+    },
+    {
+      "name": "me_count_devices",
+      "value": "{0} device"
+    },
+    {
+      "name": "mycare_eyebrow",
+      "value": "MY CARE"
+    },
+    {
+      "name": "mycare_title",
+      "value": "Aking Pangangalaga"
+    },
+    {
+      "name": "mycare_todo",
+      "value": "Gawain"
+    },
+    {
+      "name": "mycare_todo_empty",
+      "value": "Wala pang follow-up; lalabas ito sa hapon bago ang araw."
+    },
+    {
+      "name": "mycare_guidelines",
+      "value": "Pang-araw-araw na gabay"
+    },
+    {
+      "name": "mycare_meals",
+      "value": "Kain"
+    },
+    {
+      "name": "mycare_meals_empty",
+      "value": "Wala pang mungkahi sa kain; itala ang kinain para maiayos ko."
+    },
+    {
+      "name": "mycare_exercise",
+      "value": "Ehersisyo"
+    },
+    {
+      "name": "mycare_other",
+      "value": "Iba pang payo"
+    },
+    {
+      "name": "mycare_ai_action",
+      "value": "Aksyon ng AI ngayong araw"
+    },
+    {
+      "name": "mycare_ai_empty",
+      "value": "Wala pang AI action ngayon; subukan muli sa ibaba o bumalik mamaya."
+    },
+    {
+      "name": "mycare_retry",
+      "value": "Kunin muli ang payo ng AI"
+    },
+    {
+      "name": "mycare_plan",
+      "value": "Tingnan ang plano ngayon"
+    },
+    {
+      "name": "mycare_meals_link",
+      "value": "Itala / i-edit ang kain"
+    },
+    {
+      "name": "os_child_prefix",
+      "value": "Bata, "
+    },
+    {
+      "name": "elder_week_records",
+      "value": "Talaan ng paglabas (7 araw)"
+    },
+    {
+      "name": "elder_week_empty",
+      "value": "Walang talaan ng paglabas sa nakaraang linggo."
+    },
+    {
+      "name": "elder_geo_entry",
+      "value": "Multi-area (bahay / trabaho / bahay ng anak)"
+    },
+    {
+      "name": "constitution_test_entry",
+      "value": "Gawin ang 27-tanong na test"
+    },
+    {
+      "name": "me_group_tools",
+      "value": "Karaniwang tool"
+    },
+    {
+      "name": "me_elder_off",
+      "value": "Mode ng matanda"
+    },
+    {
+      "name": "me_language",
+      "value": "Wika"
+    },
+    {
+      "name": "ui_age_unfilled",
+      "value": " · Wala pang edad"
+    },
+    {
+      "name": "ui_soap_a",
+      "value": "A · Pagsusuri"
+    },
+    {
+      "name": "ui_ai_ref",
+      "value": "Sanggunian ng AI"
+    },
+    {
+      "name": "ui_soap_o",
+      "value": "O · Obhetibo"
+    },
+    {
+      "name": "ui_soap_p",
+      "value": "P · Plano"
+    },
+    {
+      "name": "ui_soap_s",
+      "value": "S · Subhetibo"
+    },
+    {
+      "name": "ui_token_center",
+      "value": "TOKEN Center"
+    },
+    {
+      "name": "ui_over_half",
+      "value": "Mahigit kalahati"
+    },
+    {
+      "name": "ui_normal_risk",
+      "value": "Karaniwan"
+    },
+    {
+      "name": "ui_prev_step",
+      "value": "Bumalik"
+    },
+    {
+      "name": "ui_uploading",
+      "value": "Nag-a-upload…"
+    },
+    {
+      "name": "ui_next_step",
+      "value": "Susunod"
+    },
+    {
+      "name": "ui_week_tip_prefix",
+      "value": "Isang payo sa susunod na linggo:"
+    },
+    {
+      "name": "ui_downloading",
+      "value": "Nagda-download…"
+    },
+    {
+      "name": "ui_download_offline",
+      "value": "I-download ang offline pack"
+    },
+    {
+      "name": "ui_personal_info",
+      "value": "Personal na impormasyon"
+    },
+    {
+      "name": "ui_personal_advice",
+      "value": "Personal na payo"
+    },
+    {
+      "name": "ui_tcm_constitution",
+      "value": "TCM constitution"
+    },
+    {
+      "name": "ui_organs",
+      "value": "Mga organ sa loob"
+    },
+    {
+      "name": "ui_relative",
+      "value": "Kamag-anak"
+    },
+    {
+      "name": "ui_today_plan",
+      "value": "Plano ng pangangalaga ngayon"
+    },
+    {
+      "name": "ui_member_plans",
+      "value": "Mga plano ng membership"
+    },
+    {
+      "name": "ui_checkup_report",
+      "value": "Ulat checkup/test"
+    },
+    {
+      "name": "ui_checkup_report_only",
+      "value": "Ulat checkup"
+    },
+    {
+      "name": "ui_constitution_analysis",
+      "value": "Pagsusuri ng konstitusyon"
+    },
+    {
+      "name": "ui_wake_default",
+      "value": "Kumusta Xiao An"
+    },
+    {
+      "name": "ui_supplier",
+      "value": "Provider"
+    },
+    {
+      "name": "ui_save_checkup",
+      "value": "I-save ang checkup"
+    },
+    {
+      "name": "ui_save_wake",
+      "value": "I-save ang wake word"
+    },
+    {
+      "name": "ui_save_profile",
+      "value": "I-save ang profile"
+    },
+    {
+      "name": "ui_save_model",
+      "value": "I-save ang model"
+    },
+    {
+      "name": "ui_save_settings",
+      "value": "I-save ang setting"
+    },
+    {
+      "name": "ui_stop_scan",
+      "value": "Itigil ang pag-scan"
+    },
+    {
+      "name": "ui_health_history",
+      "value": "Kasaysayan ng kalusugan"
+    },
+    {
+      "name": "ui_six_dim_radar",
+      "value": "Radar ng kalusugan 6 dimensyon"
+    },
+    {
+      "name": "ui_key_findings",
+      "value": "Pangunahing natuklasan"
+    },
+    {
+      "name": "ui_input_again",
+      "value": "Ilagay muli"
+    },
+    {
+      "name": "ui_write_device",
+      "value": "Isulat sa device at i-save"
+    },
+    {
+      "name": "ui_meditation",
+      "value": "Meditasyon"
+    },
+    {
+      "name": "ui_almost_daily",
+      "value": "Halos araw-araw"
+    },
+    {
+      "name": "ui_a_few_days",
+      "value": "Ilang araw"
+    },
+    {
+      "name": "ui_creating",
+      "value": "Ginagawa…"
+    },
+    {
+      "name": "ui_create_supplier",
+      "value": "Gumawa ng provider"
+    },
+    {
+      "name": "ui_create_family",
+      "value": "Gumawa ng pamilya"
+    },
+    {
+      "name": "ui_delete_my_data",
+      "value": "Burahin ang data ko"
+    },
+    {
+      "name": "ui_urgency",
+      "value": "Kagyat"
+    },
+    {
+      "name": "ui_loading_dots",
+      "value": "Naglo-load…"
+    },
+    {
+      "name": "ui_goto_family",
+      "value": "Pumunta sa pamamahala ng pamilya"
+    },
+    {
+      "name": "ui_goto_checkups",
+      "value": "Pumunta sa checkups"
+    },
+    {
+      "name": "ui_send_reply",
+      "value": "Ipadala ang sagot"
+    },
+    {
+      "name": "ui_consent_privacy",
+      "value": "Pahintulot at privacy"
+    },
+    {
+      "name": "ui_agree_continue",
+      "value": "Sumang-ayon at magpatuloy"
+    },
+    {
+      "name": "ui_bg_wake",
+      "value": "Wake word sa background"
+    },
+    {
+      "name": "ui_breath",
+      "value": "Hininga"
+    },
+    {
+      "name": "ui_breath_exercise",
+      "value": "Ehersisyo sa paghinga"
+    },
+    {
+      "name": "ui_consult",
+      "value": "Konsultasyon"
+    },
+    {
+      "name": "ui_reply_user",
+      "value": "Sagutin ang user"
+    },
+    {
+      "name": "ui_final_advice_ph",
+      "value": "Ilagay ang huling payo"
+    },
+    {
+      "name": "ui_processing",
+      "value": "Pinoproseso…"
+    },
+    {
+      "name": "ui_outdoor_prefix",
+      "value": "Lokasyon sa labas:"
+    },
+    {
+      "name": "ui_failed",
+      "value": "Nabigo"
+    },
+    {
+      "name": "ui_child",
+      "value": "Anak"
+    },
+    {
+      "name": "ui_never",
+      "value": "Hindi talaga"
+    },
+    {
+      "name": "ui_complete_pairing",
+      "value": "Tapusin ang pairing"
+    },
+    {
+      "name": "ui_realtime_chat",
+      "value": "Live na usapan"
+    },
+    {
+      "name": "ui_family_manage",
+      "value": "Pamamahala ng pamilya"
+    },
+    {
+      "name": "ui_export_data",
+      "value": "I-export ang de-identified data"
+    },
+    {
+      "name": "ui_xiaozhi_device",
+      "value": "Xiaozhi voice device"
+    },
+    {
+      "name": "ui_workbench_consult",
+      "value": "Workbench at konsultasyon"
+    },
+    {
+      "name": "ui_tickets_open",
+      "value": "Bukas na ticket"
+    },
+    {
+      "name": "ui_tickets_overdue",
+      "value": "Tiket na naantala"
+    },
+    {
+      "name": "ui_archived",
+      "value": "Naka-archive"
+    },
+    {
+      "name": "ui_parsed",
+      "value": "Na-parse"
+    },
+    {
+      "name": "ui_verified",
+      "value": "Na-verify"
+    },
+    {
+      "name": "ui_configured",
+      "value": "Na-set up"
+    },
+    {
+      "name": "ui_min_age",
+      "value": "Minimum na edad (taon)"
+    },
+    {
+      "name": "ui_care_consult",
+      "value": "Konsultasyon sa pangangalaga"
+    },
+    {
+      "name": "ui_coach_login_entry",
+      "value": "Login ng tagapag-alaga"
+    },
+    {
+      "name": "ui_care_nursing",
+      "value": "Pangangalaga at pag-aayos"
+    },
+    {
+      "name": "ui_abnormal_items",
+      "value": "Mga abnormal"
+    },
+    {
+      "name": "ui_pending_consult",
+      "value": "Naghihintay na konsultasyon"
+    },
+    {
+      "name": "ui_pending_confirm",
+      "value": "Naghihintay ng kumpirmasyon"
+    },
+    {
+      "name": "ui_pending_parse",
+      "value": "Naghihintay ng parse"
+    },
+    {
+      "name": "ui_organ_heart",
+      "value": "Puso"
+    },
+    {
+      "name": "ui_psych_crisis",
+      "value": "Krisis sa isip"
+    },
+    {
+      "name": "ui_think_off",
+      "value": "Patayin ang pag-iisip"
+    },
+    {
+      "name": "ui_think_on",
+      "value": "Buksan ang pag-iisip"
+    },
+    {
+      "name": "ui_emergency",
+      "value": "Emerhensiya"
+    },
+    {
+      "name": "ui_overall",
+      "value": "Kabuuang pagsusuri"
+    },
+    {
+      "name": "ui_reset_default",
+      "value": "Ibalik sa default"
+    },
+    {
+      "name": "ui_want_apply",
+      "value": "Gusto kong mag-apply"
+    },
+    {
+      "name": "ui_my_requests",
+      "value": "Mga hiling ko ng tulong"
+    },
+    {
+      "name": "ui_my_devices",
+      "value": "Mga device ko"
+    },
+    {
+      "name": "ui_scan",
+      "value": "I-scan"
+    },
+    {
+      "name": "ui_report",
+      "value": "Ulat"
+    },
+    {
+      "name": "ui_stretch",
+      "value": "Pag-uunat"
+    },
+    {
+      "name": "ui_submit_escalation",
+      "value": "Isumite ang escalation"
+    },
+    {
+      "name": "ui_submit_consult",
+      "value": "Isumite ang konsultasyon"
+    },
+    {
+      "name": "ui_submit_calc",
+      "value": "Isumite at kalkulahin"
+    },
+    {
+      "name": "ui_submit_apply",
+      "value": "Isumite ang aplikasyon"
+    },
+    {
+      "name": "ui_radius_m",
+      "value": "Radius ng alerto (m)"
+    },
+    {
+      "name": "ui_interrupt",
+      "value": "Sumabad"
+    },
+    {
+      "name": "ui_systolic",
+      "value": "Systolic"
+    },
+    {
+      "name": "ui_date_unknown",
+      "value": "Hindi alam ang petsa"
+    },
+    {
+      "name": "ui_time_unknown",
+      "value": "Hindi alam ang oras"
+    },
+    {
+      "name": "ui_no_ai_ref",
+      "value": "Wala pang sanggunian ng AI"
+    },
+    {
+      "name": "ui_no_personal_advice",
+      "value": "Wala pang personal na payo."
+    },
+    {
+      "name": "ui_no_content",
+      "value": "Walang nilalaman"
+    },
+    {
+      "name": "ui_no_summary",
+      "value": "Walang buod"
+    },
+    {
+      "name": "ui_no_messages",
+      "value": "Walang mensahe"
+    },
+    {
+      "name": "ui_recent_consults",
+      "value": "Mga kamakailang konsultasyon"
+    },
+    {
+      "name": "ui_med_advice",
+      "value": "4 na digit maliban sa 0000"
+    },
+    {
+      "name": "ui_ai_exclusive",
+      "value": "AI-only interpretation"
+    },
+    {
+      "name": "ui_ai_reading",
+      "value": "Nag-i-interpret ang AI…"
+    },
+    {
+      "name": "ui_device_unified",
+      "value": "SMART WEARABLE · pinag-isang pahina ng device"
+    },
+    {
+      "name": "ui_token_center_arrow",
+      "value": "TOKEN Center ›"
+    },
+    {
+      "name": "ui_coating_color_prefix",
+      "value": " · Kulay ng coating "
+    },
+    {
+      "name": "ui_points_redeem",
+      "value": "· 1 puntos = ¥1 (bubuksan mamaya)"
+    },
+    {
+      "name": "ui_points_once",
+      "value": "· Isang beses lang bawat bagong user; bawal ang self-referral at doble"
+    },
+    {
+      "name": "ui_points_trial",
+      "value": "· Bagong user may 7-araw na trial, walang pagsali sa pamilya o review"
+    },
+    {
+      "name": "ui_points_inviter",
+      "value": "· Kapag nag-sign up ang bagong user, ang nag-refer ay makakakuha ng 10 puntos"
+    },
+    {
+      "name": "ui_upload_sample",
+      "value": "Mag-upload ng voice sample (≥5s)"
+    },
+    {
+      "name": "ui_checkup_follow_hint",
+      "value": "Pagkatapos mag-upload ng ulat, lalabas dito ang oras at item ng follow-up ng doktor."
+    },
+    {
+      "name": "ui_offline_pack_desc",
+      "value": "I-download ang bati, paalala sa BP/SpO2, paalala sa matagal na pag-upo at emergency; offline, cache muna bago boses ng system."
+    },
+    {
+      "name": "ui_xiaozhi_bind_desc",
+      "value": "Gumawa ng 6-digit pairing code para sa Xiaozhi voice device; ilagay sa device para mai-bind sa pamilyang ito."
+    },
+    {
+      "name": "ui_cloud_tts_fallback",
+      "value": "Kung walang cloud voice, system TTS ang gagamitin; ang offline pack ay cache ng karaniwang parirala, hindi buong text synthesis."
+    },
+    {
+      "name": "ui_elder_scope",
+      "value": "Para sa mga miyembro na umabot sa age threshold. Kapag naka-on, nagsisiyasat sa set interval; kapag lumabas at gumalaw, nire-record ang lokasyon at inaabiso ang pamilya."
+    },
+    {
+      "name": "ui_care_disclaimer",
+      "value": "Ang nasa itaas ay impormasyon sa pangangalaga at babala sa panganib, hindi diagnosis o reseta; gamot at paggamot ay ayon sa doktor."
+    },
+    {
+      "name": "ui_member_sim_note",
+      "value": "Taunan ang membership; kapag aktibo, makikita dito ang status, expiry at family seats. Sa development, simulate lang, walang totoong bayad."
+    },
+    {
+      "name": "ui_tcm_disclaimer",
+      "value": "Ang konstitusyon at organ ay TCM reference, hindi diagnosis; kung masama ang pakiramdam, magpatingin."
+    },
+    {
+      "name": "ui_set_home_here",
+      "value": "Gamitin ang kasalukuyang lokasyon bilang bahay"
+    },
+    {
+      "name": "ui_history_example",
+      "value": "Hal: hypertension 10 taon; allergy sa penicillin"
+    },
+    {
+      "name": "ui_tongue_weight",
+      "value": "Batayan: pinakamabigat ang larawan ng dila, kasama ang araw-araw na ulat, scale at wearable/profile; hindi diagnosis."
+    },
+    {
+      "name": "ui_wake_sync_note",
+      "value": "Agad na gagamitin sa device na ito; ibang device ay sync sa account."
+    },
+    {
+      "name": "ui_health_status",
+      "value": "Kalagayan ng kalusugan"
+    },
+    {
+      "name": "ui_family_first_hint",
+      "value": "Gumawa o sumali sa pamilya sa pamamahala ng pamilya, pagkatapos bumalik sa family records."
+    },
+    {
+      "name": "ui_elder_off_note",
+      "value": "Ang pag-off ay humihinto sa tracking at abiso sa pamilya; mananatili ang kasaysayan. Lokasyon ay para sa pangangalaga ng pamilya lang."
+    },
+    {
+      "name": "ui_device_pwd_desc",
+      "value": "Ang factory password 0000 ay pampubliko at kayang kumonekta ng ibang app sa naka-bind na device. Magtakda ng 4-digit na ikaw lang ang nakakaalam; isusulat ito sa device at hindi na makakakonekta ang ibang app gamit ang 0000."
+    },
+    {
+      "name": "ui_share_points",
+      "value": "Ibahagi ang app sa mga kaibigan; kapag nag-sign up sila gamit ang code mo, makakakuha ka ng 10 puntos at sila ng 7-araw na trial."
+    },
+    {
+      "name": "ui_switch_coach",
+      "value": "Lumipat sa workbench ng tagapag-alaga"
+    },
+    {
+      "name": "ui_switch_user",
+      "value": "Lumipat sa user care space"
+    },
+    {
+      "name": "ui_tongue_shortcut",
+      "value": "Kunan ang dila / tingnan ang history"
+    },
+    {
+      "name": "ui_privacy_desc",
+      "value": "Maaari mong i-export ang de-identified health data, o humiling ng pagbura ng health records, self-assessment records at consent records."
+    },
+    {
+      "name": "ui_consult_records",
+      "value": "Mga rekord ng konsultasyon"
+    },
+    {
+      "name": "ui_consult_detail",
+      "value": "Detalye ng konsultasyon"
+    },
+    {
+      "name": "ui_home_addr",
+      "value": "Tirahan / komunidad"
+    },
+    {
+      "name": "ui_revoked",
+      "value": "Binawi"
+    },
+    {
+      "name": "ui_selected",
+      "value": "Napili"
+    },
+    {
+      "name": "ui_coach_profile_auth",
+      "value": "Profile ng tagapag-alaga / beripikasyon"
+    },
+    {
+      "name": "ui_pending_interpret",
+      "value": "Naghihintay ng interpretasyon"
+    },
+    {
+      "name": "ui_connect_by_mac",
+      "value": "Kumonekta sa MAC"
+    },
+    {
+      "name": "ui_new_pwd",
+      "value": "Bagong password (4 digit)"
+    },
+    {
+      "name": "ui_date_unfilled",
+      "value": "Walang petsa"
+    },
+    {
+      "name": "ui_no_consult_records",
+      "value": "Wala pang rekord ng konsultasyon"
+    },
+    {
+      "name": "ui_tongue_recorded",
+      "value": "Naitala ang pinakabagong dila"
+    },
+    {
+      "name": "ui_unnamed_event",
+      "value": "Walang pangalang event"
+    },
+    {
+      "name": "ui_unnamed_task",
+      "value": "Walang pangalang gawain"
+    },
+    {
+      "name": "ui_unnamed_member",
+      "value": "Walang pangalang miyembro"
+    },
+    {
+      "name": "ui_unnamed_doc",
+      "value": "Walang pangalang dokumento"
+    },
+    {
+      "name": "ui_unnamed_goal",
+      "value": "Walang pangalang layunin"
+    },
+    {
+      "name": "ui_unnamed_record",
+      "value": "Walang pangalang rekord"
+    },
+    {
+      "name": "ui_unnamed_device",
+      "value": "Walang pangalang device"
+    },
+    {
+      "name": "ui_org_unmarked",
+      "value": "Walang institusyon"
+    },
+    {
+      "name": "ui_unverified",
+      "value": "Hindi pa beripikado"
+    },
+    {
+      "name": "ui_disconnected",
+      "value": "Hindi konektado"
+    },
+    {
+      "name": "ui_self",
+      "value": "Sarili"
+    },
+    {
+      "name": "ui_period_analysis",
+      "value": "Pagsusuri at payo ngayong panahon"
+    },
+    {
+      "name": "ui_end_phrase",
+      "value": "Tapusin ang session"
+    },
+    {
+      "name": "ui_org_unfilled",
+      "value": "Walang institusyon"
+    },
+    {
+      "name": "ui_view_all_checkups",
+      "value": "Tingnan lahat ng checkup"
+    },
+    {
+      "name": "ui_view_all_checkup_records",
+      "value": "Tingnan lahat ng checkup records"
+    },
+    {
+      "name": "ui_view_all_docs",
+      "value": "Tingnan lahat ng dokumento"
+    },
+    {
+      "name": "ui_view_records",
+      "value": "Tingnan ang mga rekord"
+    },
+    {
+      "name": "ui_verify",
+      "value": "I-verify"
+    },
+    {
+      "name": "ui_verifying",
+      "value": "Nagbe-verify…"
+    },
+    {
+      "name": "ui_profile_update_advice",
+      "value": "Mungkahi sa pag-update ng profile"
+    },
+    {
+      "name": "ui_per_min",
+      "value": "/min"
+    },
+    {
+      "name": "ui_writing_device",
+      "value": "Isinusulat sa device"
+    },
+    {
+      "name": "ui_loading_matrix",
+      "value": "Naglo-load ng strategy matrix…"
+    },
+    {
+      "name": "ui_syncing_consult",
+      "value": "Sini-sync ang konsultasyon"
+    },
+    {
+      "name": "ui_syncing_workbench",
+      "value": "Sini-sync ang workbench"
+    },
+    {
+      "name": "ui_generating_ref",
+      "value": "Ginagawa ang sanggunian…"
+    },
+    {
+      "name": "ui_reading",
+      "value": "Binabasa…"
+    },
+    {
+      "name": "ui_reading_members",
+      "value": "Binabasa ang rekord ng miyembro…"
+    },
+    {
+      "name": "ui_reading_reports",
+      "value": "Binabasa ang mga kamakailang ulat…"
+    },
+    {
+      "name": "ui_reading_tongue",
+      "value": "Binabasa ang pinakabagong dila…"
+    },
+    {
+      "name": "ui_reading_voice",
+      "value": "Binabasa ang mga rekord ng boses…"
+    },
+    {
+      "name": "ui_daily_health_records",
+      "value": "Pang-araw-araw na rekord"
+    },
+    {
+      "name": "ui_foot_soak",
+      "value": "Pagbabad ng paa"
+    },
+    {
+      "name": "ui_campaign_rules",
+      "value": "Mga tuntunin ng kampanya"
+    },
+    {
+      "name": "ui_measure_ecg_once",
+      "value": "Isang ECG"
+    },
+    {
+      "name": "ui_msg_records",
+      "value": "Kasaysayan ng mensahe"
+    },
+    {
+      "name": "ui_add_model",
+      "value": "Magdagdag ng model"
+    },
+    {
+      "name": "ui_ling",
+      "value": "Ling"
+    },
+    {
+      "name": "ui_parents",
+      "value": "Mga magulang"
+    },
+    {
+      "name": "ui_soap_record",
+      "value": "Gumawa ng SOAP record"
+    },
+    {
+      "name": "ui_generating",
+      "value": "Ginagawa…"
+    },
+    {
+      "name": "ui_gen_pair_code",
+      "value": "Gumawa ng pairing code"
+    },
+    {
+      "name": "ui_user_role",
+      "value": "Gumagamit"
+    },
+    {
+      "name": "ui_user_login_entry",
+      "value": "Login ng user"
+    },
+    {
+      "name": "ui_current_state",
+      "value": "Kasalukuyang kalagayan"
+    },
+    {
+      "name": "ui_confirm_save",
+      "value": "I-confirm at i-save"
+    },
+    {
+      "name": "ui_offline_off",
+      "value": "Offline priority: off"
+    },
+    {
+      "name": "ui_offline_on",
+      "value": "Offline priority: on"
+    },
+    {
+      "name": "ui_offline_pack",
+      "value": "Offline voice pack (mga karaniwang parirala)"
+    },
+    {
+      "name": "ui_wearable_device",
+      "value": "Wearable device"
+    },
+    {
+      "name": "ui_sys_default_model",
+      "value": "Default model ng system"
+    },
+    {
+      "name": "ui_urgent",
+      "value": "Kagyat"
+    },
+    {
+      "name": "ui_end",
+      "value": "Tapusin"
+    },
+    {
+      "name": "ui_end_consult_advice",
+      "value": "Tapusin ang konsultasyon at magbigay ng payo"
+    },
+    {
+      "name": "ui_end_submit_advice",
+      "value": "Tapusin at isumite ang payo"
+    },
+    {
+      "name": "ui_dimension",
+      "value": "Dimensyon"
+    },
+    {
+      "name": "ui_overall_score",
+      "value": "Kabuuang health score"
+    },
+    {
+      "name": "ui_elder_location_short",
+      "value": "Lokasyon ng matanda"
+    },
+    {
+      "name": "ui_organ_liver",
+      "value": "Atay"
+    },
+    {
+      "name": "ui_organ_lung",
+      "value": "Baga"
+    },
+    {
+      "name": "ui_organ_kidney",
+      "value": "Bato"
+    },
+    {
+      "name": "ui_organ_gall",
+      "value": "Apdo"
+    },
+    {
+      "name": "ui_organ_spleen",
+      "value": "Pali"
+    },
+    {
+      "name": "ui_custom_supplier",
+      "value": "Custom provider"
+    },
+    {
+      "name": "ui_custom_wake",
+      "value": "Custom wake word"
+    },
+    {
+      "name": "ui_custom_end",
+      "value": "Custom end phrase"
+    },
+    {
+      "name": "ui_tongue_constitution",
+      "value": "Dila at konstitusyon"
+    },
+    {
+      "name": "ui_diastolic",
+      "value": "Diastolic"
+    },
+    {
+      "name": "ui_action_advice",
+      "value": "Mga mungkahing aksyon"
+    },
+    {
+      "name": "ui_unbind",
+      "value": "I-unbind"
+    },
+    {
+      "name": "ui_unbind_wearable",
+      "value": "I-unbind ang wearable"
+    },
+    {
+      "name": "ui_calculating",
+      "value": "Nagkalkula…"
+    },
+    {
+      "name": "ui_record_notify_family",
+      "value": "I-record at abisuhan ang pamilya"
+    },
+    {
+      "name": "ui_device_short",
+      "value": "Device"
+    },
+    {
+      "name": "ui_device_pwd_title",
+      "value": "Magtakda ng bagong wearable password"
+    },
+    {
+      "name": "ui_try_current_voice",
+      "value": "I-preview ang kasalukuyang boses"
+    },
+    {
+      "name": "ui_try_offline_voice",
+      "value": "I-preview ang offline phrases"
+    },
+    {
+      "name": "ui_voice_records",
+      "value": "Mga rekord ng boses"
+    },
+    {
+      "name": "ui_note",
+      "value": "Tala"
+    },
+    {
+      "name": "ui_set_device_pwd_first",
+      "value": "Paki-set muna ang device password"
+    },
+    {
+      "name": "ui_enter_name",
+      "value": "Paki-lagay ang pangalan"
+    },
+    {
+      "name": "ui_confirm_info",
+      "value": "Paki-kumpirma ang sumusunod"
+    },
+    {
+      "name": "ui_identity",
+      "value": "Pagkakakilanlan"
+    },
+    {
+      "name": "ui_body_signal",
+      "value": "Mga senyales ng katawan (wearable)"
+    },
+    {
+      "name": "ui_body_info",
+      "value": "Impormasyon ng katawan"
+    },
+    {
+      "name": "ui_body_state",
+      "value": "Kalagayan ng katawan"
+    },
+    {
+      "name": "ui_reply_ph",
+      "value": "Ilagay ang sagot"
+    },
+    {
+      "name": "ui_back_servicehub",
+      "value": "Bumalik sa lahat ng serbisyo"
+    },
+    {
+      "name": "ui_no_checkup_reports",
+      "value": "Wala pang ulat ng checkup/test"
+    },
+    {
+      "name": "ui_no_family_members",
+      "value": "Wala pang miyembro ng pamilya"
+    },
+    {
+      "name": "ui_in_progress",
+      "value": "Isinasagawa"
+    },
+    {
+      "name": "ui_choose_elder",
+      "value": "Pumili ng matanda"
+    },
+    {
+      "name": "ui_pass",
+      "value": "Pumasa"
+    },
+    {
+      "name": "ui_spouse",
+      "value": "Asawa"
+    },
+    {
+      "name": "ui_pairing",
+      "value": "Nagpa-pairing…"
+    },
+    {
+      "name": "ui_verify_key",
+      "value": "I-verify ang Key"
+    },
+    {
+      "name": "ui_verifying_key",
+      "value": "Nagbe-verify…"
+    },
+    {
+      "name": "ui_high",
+      "value": "Mataas"
+    },
+    {
+      "name": "ui_coating_prefix",
+      "value": "} · Coating "
+    },
+    {
+      "name": "ui_followup_disclaimer",
+      "value": "Ang follow-up plan ay paalala lang, hindi medikal na payo; sa emergency, pumunta agad sa doktor."
+    },
+    {
+      "name": "ui_disease_empty_hint",
+      "value": "Pagkatapos punan ang history o chronic tags, lalabas dito ang katugmang disease cards; maaari ring tingnan ang general red flags sa ibaba."
+    },
+    {
+      "name": "ui_home_pos_required",
+      "value": "Lokasyon ng bahay (kailangan bago i-on)"
+    },
+    {
+      "name": "ui_family_data_scope",
+      "value": "Ipinapakita ang family health data ayon sa scope ng pahintulot; ang pagpalit ng miyembro ay nagsi-sync ng default member."
+    },
+    {
+      "name": "ui_pwd_local_note",
+      "value": "Ang password ay nakaimbak lang sa device na ito at account mo, para sa pag-restore sa bagong phone."
+    },
+    {
+      "name": "ui_period_question",
+      "value": "Hindi regular ang regla ko kamakailan; gusto kong malaman ang daily care at senyales para magpatingin."
+    },
+    {
+      "name": "ui_ring_connected_ecg",
+      "value": "Konektado ang ring; maaari nang mag-ECG"
+    },
+    {
+      "name": "ui_ring_not_connected_ecg",
+      "value": "Hindi konektado ang ring: ikonekta muna ang IZ18"
+    },
+    {
+      "name": "ui_coach_workbench_sub",
+      "value": "Sundan ang bawat konsultasyon at tugunan ang bawat escalation."
+    },
+    {
+      "name": "ui_disease_matrix_intro",
+      "value": "Itinutugma sa Chronic & Major Illness Care Strategy Matrix V1.0: key metrics, follow-up cadence, deterioration signals at communication boundaries."
+    },
+    {
+      "name": "ui_followup_from_reports",
+      "value": "Payo at planong follow-up mula sa mga kamakailang ulat; eksaktong oras at item ay ayon sa doktor."
+    },
+    {
+      "name": "ui_coach_specialties",
+      "value": "Specialties, intro, verification"
+    },
+    {
+      "name": "ui_coach_data_source",
+      "value": "Data mula sa /professional/profile, /professional/consultations, /clinical/escalations/stats; professional accounts lang."
+    },
+    {
+      "name": "ui_one_voice_per_account",
+      "value": "Isang cloud voice bawat account; agad na nag-sync ang pinili at lahat ng boses ay gumagamit nito."
+    },
+    {
+      "name": "ui_past_history_ph",
+      "value": "Kasaysayan ng sakit (isa kada linya, opsyonal)"
+    },
+    {
+      "name": "ui_no_registered_device",
+      "value": "Wala pang rehistradong device · i-scan para kumonekta"
+    },
+    {
+      "name": "ui_no_daily_summary",
+      "value": "Wala pang daily summary; lalabas ang rekord ngayon pagkatapos ng 23:50 roll-up."
+    },
+    {
+      "name": "ui_no_voice_records",
+      "value": "Wala pang voice records; gisingin si Xiao An at magsalita para lumabas dito."
+    },
+    {
+      "name": "ui_no_daily_report",
+      "value": "Wala pang kamakailang daily report; ang pagtatala ng sintomas, pakiramdam sa tulog at mood ay nagpapahusay ng pagtataya."
+    },
+    {
+      "name": "ui_family_archive_hint",
+      "value": "Tingnan ang health records, checkups at daily summaries ng miyembro; pagpalit ng miyembro ay bukas ang archive page."
+    },
+    {
+      "name": "ui_radar_basis",
+      "value": "Kinakalkula mula sa profile, checkups at wearable data; kulang na dimensyon ay 0"
+    },
+    {
+      "name": "ui_no_constitution",
+      "value": "Wala pang rekod ng konstitusyon; gawin muna ang test."
+    },
+    {
+      "name": "ui_no_chronic_match",
+      "value": "Wala pang malinaw na chronic diagnosis sa profile"
+    },
+    {
+      "name": "ui_wake_default_note",
+      "value": "Bawat account ay pwedeng mag-set; default ay \"Hello Xiao An\" / \"End session\"."
+    },
+    {
+      "name": "ui_morning_time_window",
+      "value": "Kapag unang binuksan ang app sa 05:00–11:00, pinagsasama ng AI caregiver ang tulog, HR/SpO2 at follow-ups,"
+    },
+    {
+      "name": "ui_daily_data_evidence",
+      "value": "Pang-araw-araw na data (e bidensya ng konstitusyon)"
+    },
+    {
+      "name": "ui_points_disclaimer",
+      "value": "Ang puntos at trial ay ayon sa patakaran ng platform; pagpapaliwanag ay sa platform."
+    },
+    {
+      "name": "ui_combined_basis",
+      "value": "Kasama ang profile, checkups at wearable"
+    },
+    {
+      "name": "ui_morning_advice_tail",
+      "value": "nagbibigay ng isang focus at payo ngayong araw; binabasa by default, pwede i-off dito."
+    },
+    {
+      "name": "ui_contact_ph",
+      "value": "Kontak (telepono / WeChat, opsyonal)"
+    },
+    {
+      "name": "ui_organ_basis",
+      "value": "Ang organ scores ay mula sa constitution tendency at kasalukuyang kalagayan; TCM reference lang"
+    },
+    {
+      "name": "ui_parse_pending_hint",
+      "value": "Wala pang na-parse na text; i-tap ang \"Parse\" sa kanang itaas."
+    },
+    {
+      "name": "ui_record_interval",
+      "value": "Interval ng pag-record (min, 10–120)"
+    },
+    {
+      "name": "ui_device_name_ph",
+      "value": "Pangalan ng device, hal. Xiaozhi sa sala"
+    },
+    {
+      "name": "ui_device_caps_more",
+      "value": "Kakayahan ng device / tingnan pa"
+    },
+    {
+      "name": "ui_score_basis",
+      "value": "Ang score ay base sa kamakailang rekord at risk level; hindi kapalit ng doktor"
+    },
+    {
+      "name": "ui_score_dynamic",
+      "value": "Nagre-recalculate ang score kada 10 minuto; history ay para sa health management lang."
+    },
+    {
+      "name": "ui_report_no_followup",
+      "value": "Walang malinaw na follow-up advice ang ulat; kung may naka-iskedyul ang doktor, sundin ito."
+    },
+    {
+      "name": "ui_no_checkup_in_filter",
+      "value": "Walang ulat ng checkup/test sa filter na ito"
+    },
+    {
+      "name": "ui_situation_ph",
+      "value": "Ilarawan ang sitwasyon (sintomas, oras, nagawa na)"
+    },
+    {
+      "name": "ui_escalation_intro",
+      "value": "Ilipat sa tagapag-alaga, human support o expedited handling. Ilarawan ang sitwasyon at kokontakin ka ng team."
+    },
+    {
+      "name": "ui_mac_ph",
+      "value": "Ilagay ang MAC ng device, hal. E1:21:8C:AF:A4:5E"
+    },
+    {
+      "name": "ui_pair_code_ph",
+      "value": "Ilagay ang 6-digit pairing code mula sa device"
+    },
+    {
+      "name": "ui_no_settable_family",
+      "value": "Wala pang miyembrong maisasaayos"
+    },
+    {
+      "name": "ui_no_tongue_records",
+      "value": "Wala pang rekord ng dila. Kunan ng dila para mas tumpak ang pagsusuri."
+    },
+    {
+      "name": "ui_not_diagnosis",
+      "value": "Impormasyon ito sa pangangalaga, hindi kapalit ng diagnosis, reseta o prognosis ng doktor."
+    },
+    {
+      "name": "ui_ring_sync_desc",
+      "value": "Pagkatapos kumonekta, binabasa at ina-upload ang HR/BP/SpO2/HRV/temp/stress/MET/tulog/hakbang (cumulative: dagdag ngayong araw lang)"
+    },
+    {
+      "name": "ui_red_flag",
+      "value": "General red flags · magpatingin / tumawag sa 120 agad"
+    },
+    {
+      "name": "ui_partial_recent",
+      "value": "Ang ilang metrics ay kamakailang rekord, hindi real-time"
+    },
+    {
+      "name": "ui_bg_wake_note",
+      "value": "Gumagana habang naka-lock o sa background; binibigay ang mic sa live voice"
+    },
+    {
+      "name": "ui_default_300m",
+      "value": "Default 300 m; hanggang isang rekord kada interval."
+    },
+    {
+      "name": "tg_constitution_prefix",
+      "value": "Konstitusyon sa profile: "
+    },
+    {
+      "name": "hp_wearable_stale",
+      "value": "Luma na "
+    },
+    {
+      "name": "me_group_safety",
+      "value": "Pamilya at Kaligtasan"
+    },
+    {
+      "name": "me_group_settings",
+      "value": "Mga Setting at Tulong"
+    },
+    {
+      "name": "me_bg_monitor",
+      "value": "Monitoring sa background"
+    },
+    {
+      "name": "me_bg_monitor_sub",
+      "value": "Keep-alive / Monitor / Sync"
+    },
+    {
+      "name": "inv_qr_hint",
+      "value": "I-scan para awtomatikong ma-download ang tamang bersyon"
+    },
+    {
+      "name": "inv_copy_link",
+      "value": "Kopyahin ang invite link"
+    },
+    {
+      "name": "inv_share",
+      "value": "Ibahagi ang imbitasyon"
     }
   ]
 }

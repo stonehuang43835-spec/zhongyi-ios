@@ -4518,7 +4518,7 @@
     },
     {
       "name": "hp_chat_welcome",
-      "value": "Helo {0}.\nBagaimana badan dan emosi anda hari ini? Ceritakan mengikut rentak anda, atau tulis perkara yang ingin diketahui."
+      "value": "Helo {0}.\nBagaimana badan dan emosi anda hari ini? Ceritakan mengikut rentak anda, dan bercakap dengan saya tentang soalan penjagaan."
     },
     {
       "name": "hp_chat_hint",
@@ -5695,6 +5695,1946 @@
     {
       "name": "ia_entry_followup",
       "value": "Pelan Susulan"
+    },
+    {
+      "name": "network_reason",
+      "value": "Digunakan untuk mengakses perkhidmatan Lingdong Kangyang Cloud."
+    },
+    {
+      "name": "background_reason",
+      "value": "Digunakan untuk menyegerakkan data kesihatan di latar belakang."
+    },
+    {
+      "name": "reminder_reason",
+      "value": "Digunakan untuk menghantar peringatan kesihatan."
+    },
+    {
+      "name": "hp_my_care_title",
+      "value": "Penjagaan Saya"
+    },
+    {
+      "name": "hp_my_care_sub",
+      "value": "Pembantu AI · tindakan dan pelan hari ini"
+    },
+    {
+      "name": "os_intro",
+      "value": "Entri jarang digunakan ada di sini; ciri biasa kekal di skrin \"Saya\"."
+    },
+    {
+      "name": "os_group_care",
+      "value": "Penjagaan & Keluarga"
+    },
+    {
+      "name": "os_group_health",
+      "value": "Kesihatan & Rekod"
+    },
+    {
+      "name": "os_group_voice",
+      "value": "Suara & Bantuan"
+    },
+    {
+      "name": "os_group_settings",
+      "value": "Tetapan & Kebenaran"
+    },
+    {
+      "name": "os_share_card",
+      "value": "Kongsi kad kesihatan"
+    },
+    {
+      "name": "os_share_card_sub",
+      "value": "Jana kad kesihatan harian/mingguan lalu kongsi kepada keluarga."
+    },
+    {
+      "name": "os_child_mode",
+      "value": "Mod kanak-kanak"
+    },
+    {
+      "name": "os_child_on",
+      "value": "Dihidupkan · laman utama guna panggilan kanak-kanak"
+    },
+    {
+      "name": "os_child_off",
+      "value": "Untuk kanak-kanak di rumah (versi ringan)"
+    },
+    {
+      "name": "os_safety_sub",
+      "value": "Apa yang dibuat dan tidak dibuat penjaga AI"
+    },
+    {
+      "name": "os_consent_sub",
+      "value": "Lihat, terima atau tarik balik persetujuan"
+    },
+    {
+      "name": "os_monitor",
+      "value": "Pemantauan latar belakang"
+    },
+    {
+      "name": "os_monitor_sub",
+      "value": "Kekal hidup / pantau / segerak"
+    },
+    {
+      "name": "kb_intro",
+      "value": "Pustaka peribadi terasing mengikut akaun; akaun lain tidak nampak."
+    },
+    {
+      "name": "kb_ask_title",
+      "value": "Tanya pustaka saya"
+    },
+    {
+      "name": "kb_ask_sub",
+      "value": "Hanya mencari pustaka saya; jawapan menyertakan rujukan [P#]."
+    },
+    {
+      "name": "kb_ask_hint",
+      "value": "Contoh: apa pantangan ubat saya?"
+    },
+    {
+      "name": "kb_ask_action",
+      "value": "Tanya"
+    },
+    {
+      "name": "kb_asking",
+      "value": "Mencari…"
+    },
+    {
+      "name": "kb_docs_empty",
+      "value": "Belum ada dokumen peribadi. Selepas muat naik PDF/imej, jawapan hanya memetik kandungan anda."
+    },
+    {
+      "name": "kb_note_title",
+      "value": "Tambah nota"
+    },
+    {
+      "name": "kb_note_title_hint",
+      "value": "Tajuk"
+    },
+    {
+      "name": "kb_note_content_hint",
+      "value": "Kandungan"
+    },
+    {
+      "name": "kb_note_save",
+      "value": "Simpan ke pustaka saya"
+    },
+    {
+      "name": "kb_enc_note",
+      "value": "Peti berkunci hujung-ke-hujung (L2) dan pengurusan kunci hanya di Android; HarmonyOS hanya menyokong soal-jawab dan nota."
+    },
+    {
+      "name": "cm_empty",
+      "value": "Belum ada perbualan. Berbual dengan penjaga AI di \"Tanya\" akan muncul di sini."
+    },
+    {
+      "name": "rb_device_title",
+      "value": "Peranti suara Lingdong"
+    },
+    {
+      "name": "rb_hint",
+      "value": "Masukkan ID peranti pada skrin (atau kod pasangan 6 digit), kemudian sahkan pada peranti."
+    },
+    {
+      "name": "rb_hint_ph",
+      "value": "ID peranti / kod pasangan"
+    },
+    {
+      "name": "rb_pair",
+      "value": "Jana pengesahan pasangan"
+    },
+    {
+      "name": "rb_pairing",
+      "value": "Menjana…"
+    },
+    {
+      "name": "rb_mine",
+      "value": "Robot Lingdong saya"
+    },
+    {
+      "name": "rb_empty",
+      "value": "Belum ada robot Lingdong dipasangkan."
+    },
+    {
+      "name": "ws_empty",
+      "value": "Belum ada untuk diringkaskan minggu ini; rekod beberapa hari dahulu."
+    },
+    {
+      "name": "ws_tip",
+      "value": "Satu cadangan untuk minggu depan"
+    },
+    {
+      "name": "fc_msg_ph",
+      "value": "Tinggalkan mesej untuk keluarga…"
+    },
+    {
+      "name": "fc_fest_title",
+      "value": "Akan datang (dalam 45 hari)"
+    },
+    {
+      "name": "fc_fest_empty",
+      "value": "Tiada cuti atau hari lahir khas dalam 45 hari."
+    },
+    {
+      "name": "cs_title",
+      "value": "Kad ayat penjaga"
+    },
+    {
+      "name": "cs_sub",
+      "value": "Enggan ubat, bertanya berulang, gelisah, enggan berjumpa doktor — ikut ini"
+    },
+    {
+      "name": "cs_empty",
+      "value": "Gagal memuatkan; ketik muat semula di kanan atas."
+    },
+    {
+      "name": "bo_title",
+      "value": "Keadaan penjaga"
+    },
+    {
+      "name": "bo_sub",
+      "value": "6 soalan untuk melihat tahap keletihan anda"
+    },
+    {
+      "name": "bo_opt0",
+      "value": "Tidak pernah"
+    },
+    {
+      "name": "bo_opt1",
+      "value": "Jarang"
+    },
+    {
+      "name": "bo_opt2",
+      "value": "Kadang-kadang"
+    },
+    {
+      "name": "bo_opt3",
+      "value": "Kerap"
+    },
+    {
+      "name": "bo_opt4",
+      "value": "Sentiasa"
+    },
+    {
+      "name": "pv_title",
+      "value": "Privasi & kebenaran"
+    },
+    {
+      "name": "pv_sub",
+      "value": "Lihat data apa dikumpul dan tarik bila-bila masa"
+    },
+    {
+      "name": "pv_reading",
+      "value": "Membaca status…"
+    },
+    {
+      "name": "pv_loc_on",
+      "value": "Dihidupkan: melaporkan lokasi mengikut tetapan"
+    },
+    {
+      "name": "pv_loc_off",
+      "value": "Dimatikan: tidak dilaporkan, tiada makluman"
+    },
+    {
+      "name": "pv_loc_off_action",
+      "value": "Matikan lokasi"
+    },
+    {
+      "name": "pv_health_title",
+      "value": "Konsultasi suara & kesihatan"
+    },
+    {
+      "name": "pv_health_sub",
+      "value": "Persetujuan direkodkan; boleh ditarik bila-bila masa"
+    },
+    {
+      "name": "pv_revoke",
+      "value": "Tarik kebenaran"
+    },
+    {
+      "name": "pv_mic_note",
+      "value": "Kebenaran mikrofon dikawal sistem; mematikannya juga menghentikan kata bangun. Ubah dalam tetapan sistem."
+    },
+    {
+      "name": "mc_title",
+      "value": "Konsultasi ubat"
+    },
+    {
+      "name": "mc_intro",
+      "value": "Foto kotak atau taip nama ubat lalu tanya sama ada sesuai. Tidak mempreskripsi, tidak mengubah arahan; tanya doktor atau ahli farmasi."
+    },
+    {
+      "name": "mc_hint",
+      "value": "Contoh: sesuai ke saya? Saya sedang makan ubat darah tinggi."
+    },
+    {
+      "name": "mc_action",
+      "value": "Mula konsultasi"
+    },
+    {
+      "name": "mc_busy",
+      "value": "Berkonsultasi…"
+    },
+    {
+      "name": "rp_title",
+      "value": "Lembaran rujukan"
+    },
+    {
+      "name": "rp_intro",
+      "value": "Ringkaskan penyakit kronik, ubat, penunjuk penting dan ujian terkini dalam satu halaman untuk doktor."
+    },
+    {
+      "name": "rp_empty",
+      "value": "Belum ada kandungan; lengkapkan profil, ubat dan ujian dahulu."
+    },
+    {
+      "name": "gf_title",
+      "value": "Geofence berbilang kawasan"
+    },
+    {
+      "name": "gf_intro",
+      "value": "Selain rumah, tambah kawasan pejabat, rumah anak, dll.; masuk/keluar memberitahu keluarga."
+    },
+    {
+      "name": "gf_add_title",
+      "value": "Tambah geofence"
+    },
+    {
+      "name": "gf_name_ph",
+      "value": "Nama kawasan, cth. rumah anak"
+    },
+    {
+      "name": "gf_radius_ph",
+      "value": "Jejari (m, lalai 300)"
+    },
+    {
+      "name": "gf_add_action",
+      "value": "Tambah kawasan di lokasi semasa"
+    },
+    {
+      "name": "gf_list_title",
+      "value": "Kawasan sedia ada"
+    },
+    {
+      "name": "gf_empty",
+      "value": "Belum ada kawasan tambahan, hanya lokasi rumah."
+    },
+    {
+      "name": "fk_title",
+      "value": "Pemeriksaan pertama hari ini"
+    },
+    {
+      "name": "fk_result_title",
+      "value": "Keputusan pemeriksaan pertama"
+    },
+    {
+      "name": "fk_result_sub",
+      "value": "Dijana selepas foto muka dan lidah; pandangan awal keadaan hari ini, bukan diagnosis."
+    },
+    {
+      "name": "fk_history_empty",
+      "value": "Belum ada sejarah pemeriksaan pertama."
+    },
+    {
+      "name": "fk_face_done",
+      "value": "Foto muka diambil"
+    },
+    {
+      "name": "fk_tongue_done",
+      "value": "Foto lidah diambil"
+    },
+    {
+      "name": "ss_sub",
+      "value": "Maklumkan keluarga dengan lokasi, atau dail 120 sekali ketik"
+    },
+    {
+      "name": "ss_intro",
+      "value": "Memaklumkan keluarga dan berkongsi lokasi; tidak mendail 120 secara automatik. Jika sakit dada, sesak nafas, keliru, dail 120 segera."
+    },
+    {
+      "name": "ss_notify",
+      "value": "Maklumkan keluarga (dengan lokasi)"
+    },
+    {
+      "name": "ss_notifying",
+      "value": "Memaklumkan…"
+    },
+    {
+      "name": "ss_call_120",
+      "value": "Dail 120 sekali ketik"
+    },
+    {
+      "name": "ss_call_family",
+      "value": "Dail keluarga"
+    },
+    {
+      "name": "ss_note",
+      "value": "SOS menolak makluman keluarga; jika rangkaian gagal, dail terus, jangan tunggu."
+    },
+    {
+      "name": "ss_manual_120",
+      "value": "Sila dail 120 secara manual"
+    },
+    {
+      "name": "ci_sub",
+      "value": "Bangun / keluar / balik — sekali ketik maklumkan keluarga"
+    },
+    {
+      "name": "dl_sub",
+      "value": "Mandarin / Kantonis / Sichuan"
+    },
+    {
+      "name": "dl_note",
+      "value": "Dialek hanya mempengaruhi suara dan pengecaman, bukan sembang teks."
+    },
+    {
+      "name": "ct_title",
+      "value": "Ujian konstitusi"
+    },
+    {
+      "name": "ct_intro_title",
+      "value": "Ujian konstitusi pantas 27 soalan"
+    },
+    {
+      "name": "ct_intro_body",
+      "value": "Jawab mengikut 3 bulan terakhir. Tiada betul-salah. Keputusan digabung dengan data peranti dan profil kesihatan,"
+    },
+    {
+      "name": "ct_disclaimer",
+      "value": "Hanya untuk rujukan; bukan skala standard kebangsaan dan bukan diagnosis."
+    },
+    {
+      "name": "ct_opt0",
+      "value": "Tiada"
+    },
+    {
+      "name": "ct_opt1",
+      "value": "Jarang"
+    },
+    {
+      "name": "ct_opt2",
+      "value": "Kadang-kadang"
+    },
+    {
+      "name": "ct_opt3",
+      "value": "Kerap"
+    },
+    {
+      "name": "ct_opt4",
+      "value": "Sentiasa"
+    },
+    {
+      "name": "ct_submit",
+      "value": "Hantar ujian"
+    },
+    {
+      "name": "ct_submitting",
+      "value": "Menghantar…"
+    },
+    {
+      "name": "ct_note",
+      "value": "Keputusan digunakan dalam \"Analisis Kesihatan\" dengan data peranti dan profil; jika amat tidak selesa atau ada soalan ubat, tanya doktor."
+    },
+    {
+      "name": "pc_meal_done",
+      "value": "Tiga waktu makan hari ini telah direkod; peringatan mengikut profil."
+    },
+    {
+      "name": "pc_meal_todo",
+      "value": "Selepas merekod makan, peringatan mengikut profil anda."
+    },
+    {
+      "name": "hr_subtitle",
+      "value": "Suara + pemberitahuan tepat masa"
+    },
+    {
+      "name": "hr_hint",
+      "value": "Tetapkan sekali, atau ulang harian / hari bekerja / hujung minggu."
+    },
+    {
+      "name": "hr_empty",
+      "value": "Belum ada peringatan. Tetapkan sekali, atau ulang harian / hari bekerja / hujung minggu."
+    },
+    {
+      "name": "hr_voice",
+      "value": "Sebut dengan suara"
+    },
+    {
+      "name": "hr_manual",
+      "value": "Tambah manual"
+    },
+    {
+      "name": "rd_loading",
+      "value": "Memuatkan…"
+    },
+    {
+      "name": "ws_sub",
+      "value": "Ringkasan satu baris + bagaimana minggu anda"
+    },
+    {
+      "name": "kb_sub",
+      "value": "Muat naik dokumen anda · RAG-Wiki peribadi · hanya anda nampak"
+    },
+    {
+      "name": "cm_title",
+      "value": "Sejarah perbualan"
+    },
+    {
+      "name": "cm_sub",
+      "value": "Semua soal-jawab dengan penjaga AI ada di sini"
+    },
+    {
+      "name": "ci_note",
+      "value": "Mesej khabar dihantar kepada ahli keluarga lain dan muncul dalam rekod keluarga."
+    },
+    {
+      "name": "rp_sub",
+      "value": "Penyakit kronik / ubat / penunjuk / ujian dalam satu halaman untuk doktor"
+    },
+    {
+      "name": "kb_title",
+      "value": "Pangkalan pengetahuan saya"
+    },
+    {
+      "name": "rb_sub",
+      "value": "Imbas untuk memasang; peranti suara keluarga"
+    },
+    {
+      "name": "rb_title",
+      "value": "Robot Lingdong"
+    },
+    {
+      "name": "fk_sub",
+      "value": "Foto muka dan lidah untuk pandangan awal keadaan hari ini"
+    },
+    {
+      "name": "fc_sub",
+      "value": "Tinggalkan mesej; tahu hari lahir dan cuti lebih awal"
+    },
+    {
+      "name": "ct_lead",
+      "value": "Jawab mengikut 3 bulan terakhir; tiada betul-salah. Keputusan menggabung data peranti dan profil kesihatan,"
+    },
+    {
+      "name": "ci_hint",
+      "value": "Sekali ketik, keluarga menerima mesej, tanpa menelefon."
+    },
+    {
+      "name": "fc_title",
+      "value": "Mesej & hari keluarga"
+    },
+    {
+      "name": "me_sub_archive",
+      "value": "Gambaran / Trend / Rekod"
+    },
+    {
+      "name": "me_sub_records",
+      "value": "Laporan / Dokumen / Garis masa"
+    },
+    {
+      "name": "me_sub_disease",
+      "value": "Penunjuk / Susulan / Tanda bahaya"
+    },
+    {
+      "name": "me_sub_followup",
+      "value": "Cadangan dan masa susulan"
+    },
+    {
+      "name": "me_sub_wake",
+      "value": "Kata bangun dan penutup tersuai"
+    },
+    {
+      "name": "me_sub_voice_robot",
+      "value": "Suara / Pratonton / Pek luar talian"
+    },
+    {
+      "name": "me_sub_devices",
+      "value": "Pasangan / Keupayaan / Segerak"
+    },
+    {
+      "name": "me_sub_ring",
+      "value": "Sambung / Bateri / Segerak"
+    },
+    {
+      "name": "me_sub_location",
+      "value": "Tetapan / Rekod / Makluman"
+    },
+    {
+      "name": "me_sub_safety",
+      "value": "Had keupayaan"
+    },
+    {
+      "name": "me_sub_consent",
+      "value": "Persetujuan konsultasi kesihatan"
+    },
+    {
+      "name": "me_sub_services",
+      "value": "Alat dan entri"
+    },
+    {
+      "name": "me_sub_other",
+      "value": "Penjagaan / Privasi / Mingguan / Dialek / Kanak / Pengetahuan"
+    },
+    {
+      "name": "me_val_on",
+      "value": "Dihidupkan"
+    },
+    {
+      "name": "me_val_off",
+      "value": "Dimatikan"
+    },
+    {
+      "name": "me_phone_prefix",
+      "value": "Telefon {0}"
+    },
+    {
+      "name": "me_count_devices",
+      "value": "{0} peranti"
+    },
+    {
+      "name": "mycare_eyebrow",
+      "value": "MY CARE"
+    },
+    {
+      "name": "mycare_title",
+      "value": "Penjagaan Saya"
+    },
+    {
+      "name": "mycare_todo",
+      "value": "Tugasan"
+    },
+    {
+      "name": "mycare_todo_empty",
+      "value": "Tiada susulan; muncul petang sebelum hari itu."
+    },
+    {
+      "name": "mycare_guidelines",
+      "value": "Panduan penjagaan harian"
+    },
+    {
+      "name": "mycare_meals",
+      "value": "Makan"
+    },
+    {
+      "name": "mycare_meals_empty",
+      "value": "Belum ada cadangan makan; rekod apa yang anda makan agar saya laraskan."
+    },
+    {
+      "name": "mycare_exercise",
+      "value": "Senaman"
+    },
+    {
+      "name": "mycare_other",
+      "value": "Cadangan lain"
+    },
+    {
+      "name": "mycare_ai_action",
+      "value": "Tindakan AI hari ini"
+    },
+    {
+      "name": "mycare_ai_empty",
+      "value": "Cadangan AI hari ini belum ada; cuba lagi di bawah atau kembali nanti."
+    },
+    {
+      "name": "mycare_retry",
+      "value": "Dapatkan cadangan AI semula"
+    },
+    {
+      "name": "mycare_plan",
+      "value": "Lihat pelan hari ini"
+    },
+    {
+      "name": "mycare_meals_link",
+      "value": "Rekod / ubah makan"
+    },
+    {
+      "name": "os_child_prefix",
+      "value": "Adik, "
+    },
+    {
+      "name": "elder_week_records",
+      "value": "Rekod keluar rumah (7 hari)"
+    },
+    {
+      "name": "elder_week_empty",
+      "value": "Tiada rekod keluar rumah seminggu lalu."
+    },
+    {
+      "name": "elder_geo_entry",
+      "value": "Kawasan berbilang (rumah / pejabat / rumah anak)"
+    },
+    {
+      "name": "constitution_test_entry",
+      "value": "Ambil ujian 27 soalan"
+    },
+    {
+      "name": "me_group_tools",
+      "value": "Alat biasa"
+    },
+    {
+      "name": "me_elder_off",
+      "value": "Mod dewasa"
+    },
+    {
+      "name": "me_language",
+      "value": "Bahasa"
+    },
+    {
+      "name": "ui_age_unfilled",
+      "value": " · Umur belum diisi"
+    },
+    {
+      "name": "ui_soap_a",
+      "value": "A · Penilaian"
+    },
+    {
+      "name": "ui_ai_ref",
+      "value": "Rujukan AI"
+    },
+    {
+      "name": "ui_soap_o",
+      "value": "O · Objektif"
+    },
+    {
+      "name": "ui_soap_p",
+      "value": "P · Pelan"
+    },
+    {
+      "name": "ui_soap_s",
+      "value": "S · Subjektif"
+    },
+    {
+      "name": "ui_token_center",
+      "value": "Pusat TOKEN"
+    },
+    {
+      "name": "ui_over_half",
+      "value": "Lebih separuh"
+    },
+    {
+      "name": "ui_normal_risk",
+      "value": "Umum"
+    },
+    {
+      "name": "ui_prev_step",
+      "value": "Sebelum"
+    },
+    {
+      "name": "ui_uploading",
+      "value": "Memuat naik…"
+    },
+    {
+      "name": "ui_next_step",
+      "value": "Seterusnya"
+    },
+    {
+      "name": "ui_week_tip_prefix",
+      "value": "Satu cadangan minggu depan:"
+    },
+    {
+      "name": "ui_downloading",
+      "value": "Memuat turun…"
+    },
+    {
+      "name": "ui_download_offline",
+      "value": "Muat turun pek luar talian"
+    },
+    {
+      "name": "ui_personal_info",
+      "value": "Maklumat peribadi"
+    },
+    {
+      "name": "ui_personal_advice",
+      "value": "Cadangan diperibadikan"
+    },
+    {
+      "name": "ui_tcm_constitution",
+      "value": "Konstitusi TCM"
+    },
+    {
+      "name": "ui_organs",
+      "value": "Organ dalam"
+    },
+    {
+      "name": "ui_relative",
+      "value": "Saudara"
+    },
+    {
+      "name": "ui_today_plan",
+      "value": "Pelan penjagaan hari ini"
+    },
+    {
+      "name": "ui_member_plans",
+      "value": "Pelan keahlian"
+    },
+    {
+      "name": "ui_checkup_report",
+      "value": "Laporan pemeriksaan/ujian"
+    },
+    {
+      "name": "ui_checkup_report_only",
+      "value": "Laporan pemeriksaan"
+    },
+    {
+      "name": "ui_constitution_analysis",
+      "value": "Analisis konstitusi"
+    },
+    {
+      "name": "ui_wake_default",
+      "value": "Hello Xiao An"
+    },
+    {
+      "name": "ui_supplier",
+      "value": "Pembekal"
+    },
+    {
+      "name": "ui_save_checkup",
+      "value": "Simpan pemeriksaan"
+    },
+    {
+      "name": "ui_save_wake",
+      "value": "Simpan kata bangun"
+    },
+    {
+      "name": "ui_save_profile",
+      "value": "Simpan profil"
+    },
+    {
+      "name": "ui_save_model",
+      "value": "Simpan model"
+    },
+    {
+      "name": "ui_save_settings",
+      "value": "Simpan tetapan"
+    },
+    {
+      "name": "ui_stop_scan",
+      "value": "Henti mengimbas"
+    },
+    {
+      "name": "ui_health_history",
+      "value": "Sejarah kesihatan"
+    },
+    {
+      "name": "ui_six_dim_radar",
+      "value": "Radar kesihatan 6 dimensi"
+    },
+    {
+      "name": "ui_key_findings",
+      "value": "Penemuan utama"
+    },
+    {
+      "name": "ui_input_again",
+      "value": "Masukkan sekali lagi"
+    },
+    {
+      "name": "ui_write_device",
+      "value": "Tulis ke peranti dan simpan"
+    },
+    {
+      "name": "ui_meditation",
+      "value": "Meditasi"
+    },
+    {
+      "name": "ui_almost_daily",
+      "value": "Hampir setiap hari"
+    },
+    {
+      "name": "ui_a_few_days",
+      "value": "Beberapa hari"
+    },
+    {
+      "name": "ui_creating",
+      "value": "Menjana…"
+    },
+    {
+      "name": "ui_create_supplier",
+      "value": "Cipta pembekal"
+    },
+    {
+      "name": "ui_create_family",
+      "value": "Cipta keluarga"
+    },
+    {
+      "name": "ui_delete_my_data",
+      "value": "Padam data saya"
+    },
+    {
+      "name": "ui_urgency",
+      "value": "Segera"
+    },
+    {
+      "name": "ui_loading_dots",
+      "value": "Memuatkan…"
+    },
+    {
+      "name": "ui_goto_family",
+      "value": "Pergi pengurusan keluarga"
+    },
+    {
+      "name": "ui_goto_checkups",
+      "value": "Pergi pemeriksaan"
+    },
+    {
+      "name": "ui_send_reply",
+      "value": "Hantar balasan"
+    },
+    {
+      "name": "ui_consent_privacy",
+      "value": "Persetujuan & privasi"
+    },
+    {
+      "name": "ui_agree_continue",
+      "value": "Setuju dan teruskan"
+    },
+    {
+      "name": "ui_bg_wake",
+      "value": "Kata bangun latar belakang"
+    },
+    {
+      "name": "ui_breath",
+      "value": "Nafas"
+    },
+    {
+      "name": "ui_breath_exercise",
+      "value": "Latihan nafas"
+    },
+    {
+      "name": "ui_consult",
+      "value": "Konsultasi"
+    },
+    {
+      "name": "ui_reply_user",
+      "value": "Balas pengguna"
+    },
+    {
+      "name": "ui_final_advice_ph",
+      "value": "Masukkan cadangan penjagaan akhir"
+    },
+    {
+      "name": "ui_processing",
+      "value": "Memproses…"
+    },
+    {
+      "name": "ui_outdoor_prefix",
+      "value": "Lokasi luar:"
+    },
+    {
+      "name": "ui_failed",
+      "value": "Gagal"
+    },
+    {
+      "name": "ui_child",
+      "value": "Anak"
+    },
+    {
+      "name": "ui_never",
+      "value": "Langsung tidak"
+    },
+    {
+      "name": "ui_complete_pairing",
+      "value": "Selesaikan pasangan"
+    },
+    {
+      "name": "ui_realtime_chat",
+      "value": "Perbualan langsung"
+    },
+    {
+      "name": "ui_family_manage",
+      "value": "Pengurusan keluarga"
+    },
+    {
+      "name": "ui_export_data",
+      "value": "Eksport data dinyahkenal"
+    },
+    {
+      "name": "ui_xiaozhi_device",
+      "value": "Peranti suara Xiaozhi"
+    },
+    {
+      "name": "ui_workbench_consult",
+      "value": "Meja kerja & konsultasi"
+    },
+    {
+      "name": "ui_tickets_open",
+      "value": "Tiket terbuka"
+    },
+    {
+      "name": "ui_tickets_overdue",
+      "value": "Tiket lewat"
+    },
+    {
+      "name": "ui_archived",
+      "value": "Diarkibkan"
+    },
+    {
+      "name": "ui_parsed",
+      "value": "Telah dihurai"
+    },
+    {
+      "name": "ui_verified",
+      "value": "Disahkan"
+    },
+    {
+      "name": "ui_configured",
+      "value": "Telah ditetapkan"
+    },
+    {
+      "name": "ui_min_age",
+      "value": "Had umur (tahun)"
+    },
+    {
+      "name": "ui_care_consult",
+      "value": "Konsultasi penjagaan"
+    },
+    {
+      "name": "ui_coach_login_entry",
+      "value": "Log masuk penjaga"
+    },
+    {
+      "name": "ui_care_nursing",
+      "value": "Penjagaan penyelarasan"
+    },
+    {
+      "name": "ui_abnormal_items",
+      "value": "Item tidak normal"
+    },
+    {
+      "name": "ui_pending_consult",
+      "value": "Konsultasi menunggu"
+    },
+    {
+      "name": "ui_pending_confirm",
+      "value": "Menunggu pengesahan"
+    },
+    {
+      "name": "ui_pending_parse",
+      "value": "Menunggu hurai"
+    },
+    {
+      "name": "ui_organ_heart",
+      "value": "Jantung"
+    },
+    {
+      "name": "ui_psych_crisis",
+      "value": "Krisis psikologi"
+    },
+    {
+      "name": "ui_think_off",
+      "value": "Matikan berfikir"
+    },
+    {
+      "name": "ui_think_on",
+      "value": "Hidupkan berfikir"
+    },
+    {
+      "name": "ui_emergency",
+      "value": "Kecemasan"
+    },
+    {
+      "name": "ui_overall",
+      "value": "Penilaian keseluruhan"
+    },
+    {
+      "name": "ui_reset_default",
+      "value": "Pulihkan lalai"
+    },
+    {
+      "name": "ui_want_apply",
+      "value": "Saya ingin memohon"
+    },
+    {
+      "name": "ui_my_requests",
+      "value": "Permintaan bantuan saya"
+    },
+    {
+      "name": "ui_my_devices",
+      "value": "Peranti saya"
+    },
+    {
+      "name": "ui_scan",
+      "value": "Imbas"
+    },
+    {
+      "name": "ui_report",
+      "value": "Laporan"
+    },
+    {
+      "name": "ui_stretch",
+      "value": "Regangan"
+    },
+    {
+      "name": "ui_submit_escalation",
+      "value": "Hantar eskalasi"
+    },
+    {
+      "name": "ui_submit_consult",
+      "value": "Hantar konsultasi"
+    },
+    {
+      "name": "ui_submit_calc",
+      "value": "Hantar dan kira"
+    },
+    {
+      "name": "ui_submit_apply",
+      "value": "Hantar permohonan"
+    },
+    {
+      "name": "ui_radius_m",
+      "value": "Jejari makluman (m)"
+    },
+    {
+      "name": "ui_interrupt",
+      "value": "Menyampuk"
+    },
+    {
+      "name": "ui_systolic",
+      "value": "Sistolik"
+    },
+    {
+      "name": "ui_date_unknown",
+      "value": "Tarikh tidak diketahui"
+    },
+    {
+      "name": "ui_time_unknown",
+      "value": "Masa tidak diketahui"
+    },
+    {
+      "name": "ui_no_ai_ref",
+      "value": "Belum ada rujukan AI"
+    },
+    {
+      "name": "ui_no_personal_advice",
+      "value": "Belum ada cadangan diperibadikan."
+    },
+    {
+      "name": "ui_no_content",
+      "value": "Tiada kandungan"
+    },
+    {
+      "name": "ui_no_summary",
+      "value": "Tiada ringkasan"
+    },
+    {
+      "name": "ui_no_messages",
+      "value": "Tiada mesej"
+    },
+    {
+      "name": "ui_recent_consults",
+      "value": "Konsultasi terkini"
+    },
+    {
+      "name": "ui_med_advice",
+      "value": "4 digit selain 0000"
+    },
+    {
+      "name": "ui_ai_exclusive",
+      "value": "Tafsiran khusus AI"
+    },
+    {
+      "name": "ui_ai_reading",
+      "value": "AI mentafsir…"
+    },
+    {
+      "name": "ui_device_unified",
+      "value": "SMART WEARABLE · halaman peranti bersepadu"
+    },
+    {
+      "name": "ui_token_center_arrow",
+      "value": "Pusat TOKEN ›"
+    },
+    {
+      "name": "ui_coating_color_prefix",
+      "value": " · Warna lapisan lidah "
+    },
+    {
+      "name": "ui_points_redeem",
+      "value": "· 1 mata = ¥1 (dibuka kemudian)"
+    },
+    {
+      "name": "ui_points_once",
+      "value": "· Setiap pengguna baharu dikira sekali; dilarang rujuk diri dan pendaftaran berganda"
+    },
+    {
+      "name": "ui_points_trial",
+      "value": "· Pengguna baharu mendapat percubaan 7 hari, tanpa sertai keluarga atau semakan"
+    },
+    {
+      "name": "ui_points_inviter",
+      "value": "· Bila pengguna baharu mendaftar, perujuk mendapat 10 mata"
+    },
+    {
+      "name": "ui_upload_sample",
+      "value": "Muat naik sampel suara (≥5 saat)"
+    },
+    {
+      "name": "ui_checkup_follow_hint",
+      "value": "Selepas memuat naik laporan, masa dan item susulan doktor muncul di sini."
+    },
+    {
+      "name": "ui_offline_pack_desc",
+      "value": "Muat turun sapaan, peringatan tekanan darah/SpO2, peringatan duduk lama dan petunjuk kecemasan; luar talian memainkan cache dahulu kemudian suara sistem."
+    },
+    {
+      "name": "ui_xiaozhi_bind_desc",
+      "value": "Jana kod pasangan 6 digit untuk peranti suara Xiaozhi; masukkan pada peranti untuk memasang ke keluarga ini."
+    },
+    {
+      "name": "ui_cloud_tts_fallback",
+      "value": "Jika suara awan tidak tersedia, TTS sistem digunakan; pek luar talian menyimpan frasa biasa, bukan model sintesis teks penuh."
+    },
+    {
+      "name": "ui_elder_scope",
+      "value": "Hanya ahli yang memenuhi had umur boleh guna. Bila dihidupkan, semakan mengikut selang; apabila keluar rumah dan bergerak, lokasi direkod dan keluarga dimaklumkan."
+    },
+    {
+      "name": "ui_care_disclaimer",
+      "value": "Di atas ialah maklumat penjagaan dan amaran risiko, bukan diagnosis atau preskripsi; ubat dan rawatan mengikut doktor."
+    },
+    {
+      "name": "ui_member_sim_note",
+      "value": "Keahlian tahunan; selepas aktif, status, tarikh luput dan tempat keluarga kelihatan di sini. Semasa pembangunan menggunakan simulasi, tiada caj sebenar."
+    },
+    {
+      "name": "ui_tcm_disclaimer",
+      "value": "Konstitusi dan organ ialah rujukan TCM, bukan diagnosis; jika tidak selesa, berjumpa doktor."
+    },
+    {
+      "name": "ui_set_home_here",
+      "value": "Guna lokasi semasa sebagai rumah"
+    },
+    {
+      "name": "ui_history_example",
+      "value": "Contoh: hipertensi 10 tahun; alahan penisilin"
+    },
+    {
+      "name": "ui_tongue_weight",
+      "value": "Asas: imej lidah paling berat, digabung laporan harian, skala dan peranti/profil; bukan diagnosis."
+    },
+    {
+      "name": "ui_wake_sync_note",
+      "value": "Berkuat kuasa serta-merta pada peranti ini; peranti lain segerak mengikut akaun."
+    },
+    {
+      "name": "ui_health_status",
+      "value": "Status kesihatan"
+    },
+    {
+      "name": "ui_family_first_hint",
+      "value": "Cipta atau sertai keluarga dalam pengurusan keluarga, kemudian kembali melihat rekod keluarga."
+    },
+    {
+      "name": "ui_elder_off_note",
+      "value": "Mematikan menghentikan rakaman dan makluman keluarga; sejarah kekal. Lokasi hanya untuk penjagaan keluarga."
+    },
+    {
+      "name": "ui_device_pwd_desc",
+      "value": "Kata laluan kilang 0000 adalah awam dan app lain boleh menyambung peranti dipasangkan. Tetapkan 4 digit yang hanya anda tahu; sistem menulisnya ke peranti dan app lain tidak boleh lagi guna 0000."
+    },
+    {
+      "name": "ui_share_points",
+      "value": "Kongsi app kepada rakan; bila mereka mendaftar dengan kod anda, anda dapat 10 mata dan mereka percubaan 7 hari."
+    },
+    {
+      "name": "ui_switch_coach",
+      "value": "Tukar ke meja kerja penjaga"
+    },
+    {
+      "name": "ui_switch_user",
+      "value": "Tukar ke ruang penjagaan pengguna"
+    },
+    {
+      "name": "ui_tongue_shortcut",
+      "value": "Ambil foto lidah / lihat sejarah"
+    },
+    {
+      "name": "ui_privacy_desc",
+      "value": "Anda boleh mengeksport data kesihatan peribadi dinyahkenal, atau memohon pemadaman rekod kesihatan, rekod penilaian kendiri dan rekod persetujuan."
+    },
+    {
+      "name": "ui_consult_records",
+      "value": "Rekod konsultasi"
+    },
+    {
+      "name": "ui_consult_detail",
+      "value": "Butiran konsultasi"
+    },
+    {
+      "name": "ui_home_addr",
+      "value": "Alamat rumah / taman perumahan"
+    },
+    {
+      "name": "ui_revoked",
+      "value": "Ditarik balik"
+    },
+    {
+      "name": "ui_selected",
+      "value": "Dipilih"
+    },
+    {
+      "name": "ui_coach_profile_auth",
+      "value": "Profil penjaga / pengesahan"
+    },
+    {
+      "name": "ui_pending_interpret",
+      "value": "Menunggu tafsiran"
+    },
+    {
+      "name": "ui_connect_by_mac",
+      "value": "Sambung melalui MAC"
+    },
+    {
+      "name": "ui_new_pwd",
+      "value": "Kata laluan baharu (4 digit)"
+    },
+    {
+      "name": "ui_date_unfilled",
+      "value": "Tarikh belum diisi"
+    },
+    {
+      "name": "ui_no_consult_records",
+      "value": "Tiada rekod konsultasi"
+    },
+    {
+      "name": "ui_tongue_recorded",
+      "value": "Imej lidah terkini direkod"
+    },
+    {
+      "name": "ui_unnamed_event",
+      "value": "Peristiwa tanpa nama"
+    },
+    {
+      "name": "ui_unnamed_task",
+      "value": "Tugasan tanpa nama"
+    },
+    {
+      "name": "ui_unnamed_member",
+      "value": "Ahli tanpa nama"
+    },
+    {
+      "name": "ui_unnamed_doc",
+      "value": "Dokumen tanpa nama"
+    },
+    {
+      "name": "ui_unnamed_goal",
+      "value": "Sasaran tanpa nama"
+    },
+    {
+      "name": "ui_unnamed_record",
+      "value": "Rekod tanpa nama"
+    },
+    {
+      "name": "ui_unnamed_device",
+      "value": "Peranti tanpa nama"
+    },
+    {
+      "name": "ui_org_unmarked",
+      "value": "Institusi belum diisi"
+    },
+    {
+      "name": "ui_unverified",
+      "value": "Belum disahkan"
+    },
+    {
+      "name": "ui_disconnected",
+      "value": "Belum bersambung"
+    },
+    {
+      "name": "ui_self",
+      "value": "Diri sendiri"
+    },
+    {
+      "name": "ui_period_analysis",
+      "value": "Analisis dan cadangan tempoh ini"
+    },
+    {
+      "name": "ui_end_phrase",
+      "value": "Tamat sesi"
+    },
+    {
+      "name": "ui_org_unfilled",
+      "value": "Institusi belum diisi"
+    },
+    {
+      "name": "ui_view_all_checkups",
+      "value": "Lihat semua pemeriksaan"
+    },
+    {
+      "name": "ui_view_all_checkup_records",
+      "value": "Lihat semua rekod pemeriksaan"
+    },
+    {
+      "name": "ui_view_all_docs",
+      "value": "Lihat semua dokumen"
+    },
+    {
+      "name": "ui_view_records",
+      "value": "Lihat rekod"
+    },
+    {
+      "name": "ui_verify",
+      "value": "Sahkan"
+    },
+    {
+      "name": "ui_verifying",
+      "value": "Mengesahkan…"
+    },
+    {
+      "name": "ui_profile_update_advice",
+      "value": "Cadangan kemas kini profil"
+    },
+    {
+      "name": "ui_per_min",
+      "value": "/minit"
+    },
+    {
+      "name": "ui_writing_device",
+      "value": "Menulis ke peranti"
+    },
+    {
+      "name": "ui_loading_matrix",
+      "value": "Memuatkan matriks strategi…"
+    },
+    {
+      "name": "ui_syncing_consult",
+      "value": "Menyegerakkan konsultasi"
+    },
+    {
+      "name": "ui_syncing_workbench",
+      "value": "Menyegerakkan meja kerja"
+    },
+    {
+      "name": "ui_generating_ref",
+      "value": "Menjana rujukan…"
+    },
+    {
+      "name": "ui_reading",
+      "value": "Membaca…"
+    },
+    {
+      "name": "ui_reading_members",
+      "value": "Membaca rekod ahli…"
+    },
+    {
+      "name": "ui_reading_reports",
+      "value": "Membaca laporan terkini…"
+    },
+    {
+      "name": "ui_reading_tongue",
+      "value": "Membaca imej lidah terkini…"
+    },
+    {
+      "name": "ui_reading_voice",
+      "value": "Membaca rekod suara…"
+    },
+    {
+      "name": "ui_daily_health_records",
+      "value": "Rekod kesihatan harian"
+    },
+    {
+      "name": "ui_foot_soak",
+      "value": "Rendam kaki"
+    },
+    {
+      "name": "ui_campaign_rules",
+      "value": "Peraturan kempen"
+    },
+    {
+      "name": "ui_measure_ecg_once",
+      "value": "Ukur ECG sekali"
+    },
+    {
+      "name": "ui_msg_records",
+      "value": "Sejarah mesej"
+    },
+    {
+      "name": "ui_add_model",
+      "value": "Tambah model"
+    },
+    {
+      "name": "ui_ling",
+      "value": "Ling"
+    },
+    {
+      "name": "ui_parents",
+      "value": "Ibu bapa"
+    },
+    {
+      "name": "ui_soap_record",
+      "value": "Jana rekod SOAP"
+    },
+    {
+      "name": "ui_generating",
+      "value": "Menjana…"
+    },
+    {
+      "name": "ui_gen_pair_code",
+      "value": "Jana kod pasangan"
+    },
+    {
+      "name": "ui_user_role",
+      "value": "Pengguna"
+    },
+    {
+      "name": "ui_user_login_entry",
+      "value": "Log masuk pengguna"
+    },
+    {
+      "name": "ui_current_state",
+      "value": "Keadaan semasa"
+    },
+    {
+      "name": "ui_confirm_save",
+      "value": "Sahkan dan simpan"
+    },
+    {
+      "name": "ui_offline_off",
+      "value": "Keutamaan luar talian: mati"
+    },
+    {
+      "name": "ui_offline_on",
+      "value": "Keutamaan luar talian: hidup"
+    },
+    {
+      "name": "ui_offline_pack",
+      "value": "Pek suara luar talian (frasa biasa)"
+    },
+    {
+      "name": "ui_wearable_device",
+      "value": "Peranti boleh pakai"
+    },
+    {
+      "name": "ui_sys_default_model",
+      "value": "Model lalai sistem"
+    },
+    {
+      "name": "ui_urgent",
+      "value": "Segera"
+    },
+    {
+      "name": "ui_end",
+      "value": "Tamat"
+    },
+    {
+      "name": "ui_end_consult_advice",
+      "value": "Tamat konsultasi dengan cadangan"
+    },
+    {
+      "name": "ui_end_submit_advice",
+      "value": "Tamat dan hantar cadangan"
+    },
+    {
+      "name": "ui_dimension",
+      "value": "Dimensi"
+    },
+    {
+      "name": "ui_overall_score",
+      "value": "Skor kesihatan keseluruhan"
+    },
+    {
+      "name": "ui_elder_location_short",
+      "value": "Lokasi warga emas"
+    },
+    {
+      "name": "ui_organ_liver",
+      "value": "Hati"
+    },
+    {
+      "name": "ui_organ_lung",
+      "value": "Paru"
+    },
+    {
+      "name": "ui_organ_kidney",
+      "value": "Buah pinggang"
+    },
+    {
+      "name": "ui_organ_gall",
+      "value": "Pundi hempedu"
+    },
+    {
+      "name": "ui_organ_spleen",
+      "value": "Limpa"
+    },
+    {
+      "name": "ui_custom_supplier",
+      "value": "Pembekal tersuai"
+    },
+    {
+      "name": "ui_custom_wake",
+      "value": "Kata bangun tersuai"
+    },
+    {
+      "name": "ui_custom_end",
+      "value": "Ayat penutup tersuai"
+    },
+    {
+      "name": "ui_tongue_constitution",
+      "value": "Lidah & konstitusi"
+    },
+    {
+      "name": "ui_diastolic",
+      "value": "Diastolik"
+    },
+    {
+      "name": "ui_action_advice",
+      "value": "Cadangan tindakan"
+    },
+    {
+      "name": "ui_unbind",
+      "value": "Nyahpasang"
+    },
+    {
+      "name": "ui_unbind_wearable",
+      "value": "Nyahpasang peranti boleh pakai"
+    },
+    {
+      "name": "ui_calculating",
+      "value": "Mengira…"
+    },
+    {
+      "name": "ui_record_notify_family",
+      "value": "Rekod dan maklumkan keluarga"
+    },
+    {
+      "name": "ui_device_short",
+      "value": "Peranti"
+    },
+    {
+      "name": "ui_device_pwd_title",
+      "value": "Tetapkan kata laluan peranti boleh pakai baharu"
+    },
+    {
+      "name": "ui_try_current_voice",
+      "value": "Pratonton suara semasa"
+    },
+    {
+      "name": "ui_try_offline_voice",
+      "value": "Pratonton frasa luar talian"
+    },
+    {
+      "name": "ui_voice_records",
+      "value": "Rekod suara"
+    },
+    {
+      "name": "ui_note",
+      "value": "Nota"
+    },
+    {
+      "name": "ui_set_device_pwd_first",
+      "value": "Sila tetapkan kata laluan peranti dahulu"
+    },
+    {
+      "name": "ui_enter_name",
+      "value": "Sila isi nama"
+    },
+    {
+      "name": "ui_confirm_info",
+      "value": "Sila sahkan maklumat berikut"
+    },
+    {
+      "name": "ui_identity",
+      "value": "Identiti"
+    },
+    {
+      "name": "ui_body_signal",
+      "value": "Isyarat badan (peranti boleh pakai)"
+    },
+    {
+      "name": "ui_body_info",
+      "value": "Maklumat badan"
+    },
+    {
+      "name": "ui_body_state",
+      "value": "Keadaan badan"
+    },
+    {
+      "name": "ui_reply_ph",
+      "value": "Masukkan balasan"
+    },
+    {
+      "name": "ui_back_servicehub",
+      "value": "Kembali ke semua perkhidmatan"
+    },
+    {
+      "name": "ui_no_checkup_reports",
+      "value": "Belum ada laporan pemeriksaan/ujian"
+    },
+    {
+      "name": "ui_no_family_members",
+      "value": "Belum ada ahli keluarga"
+    },
+    {
+      "name": "ui_in_progress",
+      "value": "Sedang berjalan"
+    },
+    {
+      "name": "ui_choose_elder",
+      "value": "Pilih warga emas"
+    },
+    {
+      "name": "ui_pass",
+      "value": "Lulus"
+    },
+    {
+      "name": "ui_spouse",
+      "value": "Pasangan"
+    },
+    {
+      "name": "ui_pairing",
+      "value": "Memasangkan…"
+    },
+    {
+      "name": "ui_verify_key",
+      "value": "Sahkan Key"
+    },
+    {
+      "name": "ui_verifying_key",
+      "value": "Mengesahkan…"
+    },
+    {
+      "name": "ui_high",
+      "value": "Tinggi"
+    },
+    {
+      "name": "ui_coating_prefix",
+      "value": "} · Lapisan "
+    },
+    {
+      "name": "ui_followup_disclaimer",
+      "value": "Pelan susulan hanya peringatan penjagaan, bukan nasihat perubatan; kecemasan segera ke doktor."
+    },
+    {
+      "name": "ui_disease_empty_hint",
+      "value": "Selepas mengisi sejarah atau label penyakit kronik, kad penyakit sepadan muncul di sini; anda juga boleh melihat tanda bahaya umum di bawah."
+    },
+    {
+      "name": "ui_home_pos_required",
+      "value": "Lokasi rumah (wajib sebelum dihidupkan)"
+    },
+    {
+      "name": "ui_family_data_scope",
+      "value": "Data kesihatan keluarga dipaparkan mengikut skop kebenaran; menukar ahli menyegerakkan ahli lalai akaun."
+    },
+    {
+      "name": "ui_pwd_local_note",
+      "value": "Kata laluan hanya disimpan pada peranti ini dan akaun anda, untuk pemulihan semasa tukar telefon."
+    },
+    {
+      "name": "ui_period_question",
+      "value": "Haid kebelakangan ini tidak teratur; saya ingin tahu penjagaan harian dan tanda perlu berjumpa doktor."
+    },
+    {
+      "name": "ui_ring_connected_ecg",
+      "value": "Cincin bersambung; ukuran irama satu sadapan sedia"
+    },
+    {
+      "name": "ui_ring_not_connected_ecg",
+      "value": "Cincin belum bersambung: sambung IZ18 sebelum mengukur"
+    },
+    {
+      "name": "ui_coach_workbench_sub",
+      "value": "Ikuti setiap konsultasi dan tangani setiap eskalasi."
+    },
+    {
+      "name": "ui_disease_matrix_intro",
+      "value": "Dipadankan dengan Matriks Strategi Penjagaan Penyakit Kronik & Berat V1.0: penunjuk penting, jadual susulan, tanda merosot dan sempadan komunikasi."
+    },
+    {
+      "name": "ui_followup_from_reports",
+      "value": "Cadangan dan pelan susulan daripada laporan terkini; masa dan item tepat mengikut doktor."
+    },
+    {
+      "name": "ui_coach_specialties",
+      "value": "Kepakaran, intro, status pengesahan"
+    },
+    {
+      "name": "ui_coach_data_source",
+      "value": "Data daripada /professional/profile, /professional/consultations, /clinical/escalations/stats; hanya akaun profesional."
+    },
+    {
+      "name": "ui_one_voice_per_account",
+      "value": "Satu suara awan per akaun; pilihan segera segerak dan semua suara menggunakannya."
+    },
+    {
+      "name": "ui_past_history_ph",
+      "value": "Sejarah penyakit (satu per baris, pilihan)"
+    },
+    {
+      "name": "ui_no_registered_device",
+      "value": "Belum ada peranti berdaftar · imbas untuk menyambung"
+    },
+    {
+      "name": "ui_no_daily_summary",
+      "value": "Belum ada ringkasan harian; rekod hari ini muncul selepas himpunan 23:50."
+    },
+    {
+      "name": "ui_no_voice_records",
+      "value": "Belum ada rekod suara; bangunkan Xiao An dan bercakap agar muncul di sini."
+    },
+    {
+      "name": "ui_no_daily_report",
+      "value": "Tiada laporan harian terkini; merekod gejala, rasa tidur dan emosi menjadikan penilaian konstitusi lebih tepat."
+    },
+    {
+      "name": "ui_family_archive_hint",
+      "value": "Lihat rekod kesihatan, pemeriksaan dan ringkasan harian ahli; menukar ahli membuka halaman arkib."
+    },
+    {
+      "name": "ui_radar_basis",
+      "value": "Dikira daripada profil, pemeriksaan dan data peranti; dimensi tiada dikira 0"
+    },
+    {
+      "name": "ui_no_constitution",
+      "value": "Belum ada rekod konstitusi; elok ambil ujian dahulu."
+    },
+    {
+      "name": "ui_no_chronic_match",
+      "value": "Belum ada diagnosis penyakit kronik yang sepadan dalam profil"
+    },
+    {
+      "name": "ui_wake_default_note",
+      "value": "Setiap akaun boleh tetapkan sendiri; lalai \"Hello Xiao An\" / \"Tamat sesi\"."
+    },
+    {
+      "name": "ui_morning_time_window",
+      "value": "Bila kali pertama membuka app antara 05:00–11:00, penjaga AI menggabung tidur, kadar jantung/SpO2 dan jadual susulan,"
+    },
+    {
+      "name": "ui_daily_data_evidence",
+      "value": "Data kesihatan harian (bukti konstitusi)"
+    },
+    {
+      "name": "ui_points_disclaimer",
+      "value": "Mata dan percubaan mengikut peraturan platform; hak tafsiran akhir milik platform."
+    },
+    {
+      "name": "ui_combined_basis",
+      "value": "Digabung dengan profil, pemeriksaan dan peranti"
+    },
+    {
+      "name": "ui_morning_advice_tail",
+      "value": "memberi satu fokus dan cadangan hari ini; lalai dibacakan, boleh dimatikan di sini."
+    },
+    {
+      "name": "ui_contact_ph",
+      "value": "Hubungan (telefon / WeChat, pilihan)"
+    },
+    {
+      "name": "ui_organ_basis",
+      "value": "Skor organ dipetakan daripada kecenderungan konstitusi dan keadaan semasa; rujukan TCM sahaja"
+    },
+    {
+      "name": "ui_parse_pending_hint",
+      "value": "Teks hurai belum dijana; ketik \"Hurai\" di kanan atas."
+    },
+    {
+      "name": "ui_record_interval",
+      "value": "Selang rakaman (minit, 10–120)"
+    },
+    {
+      "name": "ui_device_name_ph",
+      "value": "Nama peranti, cth. Xiaozhi ruang tamu"
+    },
+    {
+      "name": "ui_device_caps_more",
+      "value": "Keupayaan peranti / lihat lagi"
+    },
+    {
+      "name": "ui_score_basis",
+      "value": "Skor berdasarkan rekod kesihatan terkini dan tahap risiko; bukan ganti doktor"
+    },
+    {
+      "name": "ui_score_dynamic",
+      "value": "Skor dikira semula setiap 10 minit; sejarah hanya untuk pengurusan kesihatan."
+    },
+    {
+      "name": "ui_report_no_followup",
+      "value": "Laporan ini tiada cadangan susulan jelas; jika doktor telah menjadualkan, ikut arahan doktor."
+    },
+    {
+      "name": "ui_no_checkup_in_filter",
+      "value": "Tiada laporan pemeriksaan/ujian pada penapis ini"
+    },
+    {
+      "name": "ui_situation_ph",
+      "value": "Terangkan keadaan (gejala, masa, apa yang telah dibuat)"
+    },
+    {
+      "name": "ui_escalation_intro",
+      "value": "Pindah ke penjaga, sokongan manusia atau pengendalian segera. Terangkan keadaan dan pasukan akan menghubungi."
+    },
+    {
+      "name": "ui_mac_ph",
+      "value": "Masukkan MAC peranti, cth. E1:21:8C:AF:A4:5E"
+    },
+    {
+      "name": "ui_pair_code_ph",
+      "value": "Masukkan kod pasangan 6 digit dari peranti"
+    },
+    {
+      "name": "ui_no_settable_family",
+      "value": "Belum ada ahli yang boleh ditetapkan"
+    },
+    {
+      "name": "ui_no_tongue_records",
+      "value": "Belum ada rekod lidah. Ambil foto lidah untuk analisis lebih tepat."
+    },
+    {
+      "name": "ui_not_diagnosis",
+      "value": "Ini maklumat penjagaan, bukan ganti diagnosis, preskripsi atau prognosis doktor."
+    },
+    {
+      "name": "ui_ring_sync_desc",
+      "value": "Selepas bersambung, membaca dan memuat naik kadar jantung/BP/SpO2/HRV/suhu/stres/MET/tidur/langkah (kumulatif hanya menghantar peningkatan hari ini)"
+    },
+    {
+      "name": "ui_red_flag",
+      "value": "Tanda bahaya umum · segera ke doktor / dail 120"
+    },
+    {
+      "name": "ui_partial_recent",
+      "value": "Sebahagian penunjuk ialah rekod terkini, bukan masa nyata"
+    },
+    {
+      "name": "ui_bg_wake_note",
+      "value": "Berfungsi ketika dikunci atau latar belakang; menyerahkan mikrofon semasa suara langsung"
+    },
+    {
+      "name": "ui_default_300m",
+      "value": "Lalai 300 m; paling banyak satu rekod setiap selang."
+    },
+    {
+      "name": "tg_constitution_prefix",
+      "value": "Konstitusi profil: "
+    },
+    {
+      "name": "hp_wearable_stale",
+      "value": "Lapuk "
+    },
+    {
+      "name": "me_group_safety",
+      "value": "Keluarga & Keselamatan"
+    },
+    {
+      "name": "me_group_settings",
+      "value": "Tetapan & Bantuan"
+    },
+    {
+      "name": "me_bg_monitor",
+      "value": "Pemantauan latar"
+    },
+    {
+      "name": "me_bg_monitor_sub",
+      "value": "Kekal aktif / Pantau / Segerak"
+    },
+    {
+      "name": "inv_qr_hint",
+      "value": "Imbas untuk memuat turun versi ikut sistem telefon"
+    },
+    {
+      "name": "inv_copy_link",
+      "value": "Salin pautan jemputan"
+    },
+    {
+      "name": "inv_share",
+      "value": "Kongsi jemputan"
     }
   ]
 }

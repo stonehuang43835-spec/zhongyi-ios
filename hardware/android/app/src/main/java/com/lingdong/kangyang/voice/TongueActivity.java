@@ -283,7 +283,7 @@ public class TongueActivity extends BaseActivity {
                 stopAnalysisProgress(false);
                 String hint = tongueFailureHint(message);
                 status.setText(hint);
-                result.setText(NativeUi.prettyError(message) + "\n\n" + hint);
+                result.setText(DisplayText.paragraphs(NativeUi.prettyError(message) + "\n\n" + hint));
                 showRetryAnalysis();
             }
         });
@@ -346,7 +346,7 @@ public class TongueActivity extends BaseActivity {
                 builder.append(hints.optString(i));
             }
         }
-        result.setText(builder.toString());
+        result.setText(DisplayText.paragraphs(builder.toString()));
         status.setText("分析完成，已保存到舌象记录和健康档案");
     }
 

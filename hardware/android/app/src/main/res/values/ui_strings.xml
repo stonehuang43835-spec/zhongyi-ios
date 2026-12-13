@@ -18,7 +18,7 @@
     <string name="voice_robot_uploading">正在保存样本…</string>
     <string name="voice_robot_sample_failed">样本上传失败：</string>
     <string name="voice_robot_sample_read_failed">读取样本失败：</string>
-    <string name="home_metrics_title">健康数据</string>
+    <string name="home_metrics_title">穿戴数据</string>
     <string name="care_score_unit">分</string>
     <string name="elder_ai_title">AI 康养师</string>
     <string name="elder_ai_capability">看得懂报告，会给居家办法</string>

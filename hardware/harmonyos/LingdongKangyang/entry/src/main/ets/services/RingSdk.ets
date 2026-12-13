@@ -1,4 +1,5 @@
 import { ble } from '@kit.ConnectivityKit';
+import { AuthParams, AuthResult, TimeFormat } from '@veepoo/vpble-sdk';
 import {
   VPBleSDK,
   BleDevice,
@@ -32,6 +33,20 @@ export interface RingFreeMetrics {
   diastolicBP: number;
   spO2: number;
   ecg: number;
+}
+
+/**
+ * 电量读数（WEAR-006 五态口径）。
+ *
+ * `percentMode=false` 时 `percent` 恒为 -1，`level` 是 0–4 的档位，
+ * 展示层必须显示「N/4 格」而**不是**百分比。
+ */
+export interface RingBattery {
+  percent: number;
+  percentMode: boolean;
+  level: number;
+  charging: boolean;
+  at: number;
 }
 
 /** 一次读数快照：用于后端 ingest 的原始指标（未做增量/白名单处理，由 RingSync 负责）。 */
@@ -105,6 +120,70 @@ export class RingSdk {
     RingSdk.scanCallback = null;
   }
 
+
+  /**
+   * 修改设备连接密码（2026-12-11 P0 安全）。
+   *
+   * <p>出厂密码 0000 是公开值，任何 App 都能连上已绑定设备。绑定成功后必须让用户
+   * 设置 4 位新密码并写入固件；之后客户端用新密码连接，其他 App 用 0000 会被设备拒绝。</p>
+   *
+   * <p>2026-12-13（REC-016 回合 4，安卓真机实测同一根因）：
+   * `authService.setPassword` **依赖"已通过密码校验"的会话**。
+   * 直接调用会被设备回 CHECK_FAIL → SETTING_FAIL（安卓日志实测）。
+   * 因此这里先用**当前有效密码** `verifyPassword` 建立会话，成功后再 setPassword。
+   * 当前密码由调用方传入（来自本地存储，未设置时回落 0000）。</p>
+   *
+   * @param password    要设置的新密码
+   * @param currentPwd  设备**当前**密码，用于先建立会话（可选，默认 0000）
+   * @returns true 表示设备已确认写入成功
+   */
+  static async setDevicePassword(password: string, currentPwd?: string): Promise<boolean> {
+    if (!/^\d{4}$/.test(password) || password === '0000') return false;
+    try {
+      if (VPBleSDK.getInstance().getConnectedDevice() === null) return false;
+      // 第 1 步：用当前密码建立会话（否则 setPassword 必被拒）
+      const oldPwd: string = currentPwd !== undefined && /^\d{4}$/.test(currentPwd)
+        ? currentPwd : '0000';
+      const sessionOk: boolean = await RingSdk.verifyDevicePassword(oldPwd);
+      console.info(`[RingSdk] pwd session established with current pwd ok=${sessionOk}`);
+      if (!sessionOk) {
+        console.warn('[RingSdk] 当前密码校验失败，无法改密（设备可能改过密码或已恢复出厂）');
+        return false;
+      }
+      // 第 2 步：会话已建立，写入新密码
+      const params: AuthParams = {
+        password: parseInt(password, 10),
+        connectionConfirmation: true
+      };
+      const result: AuthResult = await VPBleSDK.getInstance().authService.setPassword(params);
+      console.info(`[RingSdk] setPassword success=${result.success} ack=${result.data?.ack ?? -1}`);
+      return result.success;
+    } catch (e) {
+      console.warn(`[RingSdk] setPassword failed err=${e}`);
+      return false;
+    }
+  }
+
+  /** 用指定密码校验连接（客户端不再默认 0000）。 */
+  static async verifyDevicePassword(password: string): Promise<boolean> {
+    const value = /^\d{4}$/.test(password) ? password : '0000';
+    try {
+      if (VPBleSDK.getInstance().getConnectedDevice() === null) return false;
+      const params: AuthParams = {
+        password: parseInt(value, 10),
+        connectionConfirmation: true,
+        timeSync: new Date(),
+        timeFormat: TimeFormat.HOUR_24
+      };
+      const result: AuthResult = await VPBleSDK.getInstance().authService.verifyPassword(params);
+      console.info(`[RingSdk] verifyPassword success=${result.success} ack=${result.data?.ack ?? -1}`);
+      return result.success;
+    } catch (e) {
+      console.warn(`[RingSdk] verifyPassword failed err=${e}`);
+      return false;
+    }
+  }
+
   static async connect(device: BleDevice): Promise<boolean> {
     try {
       const result: SDKResult = await VPBleSDK.getInstance().connectDevice(device);
@@ -142,6 +221,47 @@ export class RingSdk {
         finish(false);
       }
     });
+  }
+
+  /**
+   * 2026-12-12 新功能 2：清空设备端数据 / 恢复出厂。
+   *
+   * 语义：清的是**设备里的数据**，不是 App 记录；设备会随后关机/断连。
+   * 返回值与后端 clear_result 对齐：
+   *   cleared       —— SDK 明确 success（Harmony 是唯一能给确定结果的端）
+   *   write_failed  —— 调用失败/未连接
+   *   unsupported   —— 该型号能力位不支持
+   */
+  /**
+   * 设备端清除（恢复出厂 / 清空全部健康数据）。
+   *
+   * <p>2026-12-13（REC-016，安卓端实测「点了清除没反应、解绑卡死」）：
+   * 设备断连/休眠时 SDK 的 Promise 可能永不 resolve，
+   * 所以这里复用 {@link withTimeout} 做 8 秒兜底，超时返回 no_response，
+   * 让解绑流程继续走完（解绑本身不能因为清除失败而卡住）。</p>
+   *
+   * <p>返回值与后端 clear_result 对齐：
+   *   cleared / write_failed / no_response / unsupported</p>
+   */
+  static async factoryReset(): Promise<string> {
+    try {
+      const sdk = VPBleSDK.getInstance();
+      if (sdk.getConnectedDevice() === null) return 'write_failed';
+      // 优先用恢复出厂；老固件没有该能力时退回按类型清空全部健康数据。
+      const control = sdk.deviceControlService;
+      if (control === undefined || control === null) return 'unsupported';
+      const CLEAR_TIMEOUT_MS: number = 8000;
+      const reset: SDKResult | null = await RingSdk.withTimeout<SDKResult>(
+        control.factoryReset(), CLEAR_TIMEOUT_MS, 'factoryReset');
+      if (reset !== undefined && reset !== null && reset.success === true) return 'cleared';
+      const cleared: SDKResult | null = await RingSdk.withTimeout<SDKResult>(
+        control.clearData(255), CLEAR_TIMEOUT_MS, 'clearData');  // ClearDataType.ALL
+      if (cleared !== undefined && cleared !== null && cleared.success === true) return 'cleared';
+      // 两次都没拿到明确 success：区分"调用异常"与"超时未回执"
+      return reset === null && cleared === null ? 'no_response' : 'write_failed';
+    } catch (e) {
+      return 'write_failed';
+    }
   }
 
   static disconnect(): void {
@@ -193,13 +313,38 @@ export class RingSdk {
     return feature !== null && feature.femaleProject > 0;
   }
 
-  static async batteryLevel(): Promise<number> {
+  /**
+   * 读取电量。
+   *
+   * 2026-12-13（WEAR-006）：SDK 的 `level` **只有在 `hasPercentage=true` 时才是百分比**，
+   * 否则它是 0–4 的电量档位。旧实现直接 `return result.data.level`，于是 3 格被显示成
+   * “3%”，用户以为戒指快没电了。现在按 Android/iOS 同口径返回结构化结果，
+   * 让展示层能区分「百分比」与「N/4 格」，绝不会把档位当百分比。
+   */
+  static async batteryInfo(): Promise<RingBattery> {
     try {
       const result = await VPBleSDK.getInstance().deviceService.getBatteryInfo();
-      return result.success && result.data ? result.data.level : -1;
+      if (!result.success || !result.data) {
+        return { percent: -1, percentMode: false, level: -1, charging: false, at: Date.now() };
+      }
+      const data = result.data;
+      const hasPercent = data.hasPercentage === true;
+      return {
+        percent: hasPercent ? data.level : -1,
+        percentMode: hasPercent,
+        level: data.levelGrade >= 0 ? data.levelGrade : data.level,
+        charging: data.powerMode > 0,
+        at: Date.now()
+      };
     } catch (e) {
-      return -1;
+      return { percent: -1, percentMode: false, level: -1, charging: false, at: Date.now() };
     }
+  }
+
+  /** 兼容旧调用点：只有确认是百分比时才返回数值，档位一律返回 -1。 */
+  static async batteryLevel(): Promise<number> {
+    const info = await RingSdk.batteryInfo();
+    return info.percentMode ? info.percent : -1;
   }
 
   /** 读取厂商确认免费的常规指标（来自当天 5 分钟数据）。 */

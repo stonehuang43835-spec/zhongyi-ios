@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_chip_connected">Disambung</string>
+    <string name="home_chip_disconnected">Tidak disambung</string>
+    <string name="home_chip_unbound">Peranti belum dipasangkan</string>
+    <string name="home_chip_sync">Segerak %1$s</string>
+    <string name="home_chip_never">Belum disegerakkan</string>
+    <string name="home_chip_optical">Anggaran optik</string>
+    <string name="home_anomaly_line">%1$s %2$s · perlu semak</string>
+    <string name="home_anomaly_more">%1$d lagi</string>
+    <string name="home_baseline_title">%1$s · garis dasar 14 hari</string>
+    <string name="home_baseline_expand">Lihat</string>
+    <string name="home_baseline_collapse">Sembunyi</string>
+    <string name="home_baseline_loading">Memuatkan trend…</string>
+    <string name="home_baseline_empty">Data 14 hari lepas tidak mencukupi</string>
+    <string name="home_baseline_stat_baseline">Garis dasar %1$s</string>
+    <string name="home_baseline_stat_latest">Terkini %1$s</string>
+    <string name="home_baseline_stat_threshold">Garis amaran %1$s</string>
+    <string name="home_baseline_caveat">Trend peribadi sahaja, bukan ukuran klinikal</string>
+    <string name="home_chip_stale">Lapuk %1$s</string>
+    <string name="wearable_low_battery_10">Bateri hanya %1$d%%, sila cas segera</string>
+    <string name="wearable_battery_stale">Data bateri lama, mungkin bukan nilai semasa</string>
+    <string name="wearable_stale_never">Belum ada data peranti. Pastikan peranti hidup dan hampir telefon</string>
+    <string name="wearable_stale_minutes">Tiada data baharu %1$d minit, mungkin terputus atau bateri habis</string>
+    <string name="wearable_stale_hours">Tiada data baharu %1$d jam, semak bateri atau pemakaian</string>
+    <string name="wearable_stale_action">Segerak sekarang</string>
+    <string name="wearable_battery_label">Bateri</string>
+    <string name="wearable_battery_fmt">%1$s %2$d%%</string>
+    <string name="wearable_battery_charging_suffix"> · Sedang dicas</string>
+    <string name="wearable_battery_aging_suffix"> · Lebih lama</string>
+    <string name="wearable_battery_stale_fmt">Bateri %2$d%% (dibaca pada %3$s, bukan nilai semasa)</string>
+    <string name="wearable_battery_suspect_fmt">Bateri %2$d%% · bacaan tidak boleh dipercayai</string>
+    <string name="wearable_battery_unknown">Bateri tidak diketahui</string>
+    <string name="wearable_battery_verify">Cas peranti dan semak semula. Bateri tinggi yang tidak berubah biasanya bermaksud peranti terputus atau kehabisan kuasa.</string>
+    <string name="wearable_sync_running">Sedang menyegerak, sila tunggu…</string>
+    <string name="wearable_device_asleep_body">Peranti tidak bertindak balas lama, biasanya ia sedang tidur. Letakkan pada pengecas 10–15 saat kemudian tanggalkan untuk menyambung semula.</string>
+</resources>

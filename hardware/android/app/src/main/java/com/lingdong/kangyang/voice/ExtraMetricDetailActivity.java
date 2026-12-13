@@ -22,6 +22,8 @@ public class ExtraMetricDetailActivity extends BaseActivity {
     private String label = "";
     private String unit = "";
     private String memberId = "";
+    private android.content.BroadcastReceiver refreshBusReceiver;
+    private long lastBusRefreshAt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +34,39 @@ public class ExtraMetricDetailActivity extends BaseActivity {
         memberId = new SessionStore(this).memberId();
         buildUi();
         load();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // 2026-12-12：与首页同一刷新机制——穿戴数据变化后立即重取，不再等用户手动退出重进。
+        refreshBusReceiver = new android.content.BroadcastReceiver() {
+            @Override public void onReceive(android.content.Context context, android.content.Intent intent) {
+                if (WearableRefreshBus.shouldSkip(lastBusRefreshAt)) return;
+                lastBusRefreshAt = System.currentTimeMillis();
+                load();
+            }
+        };
+        androidx.core.content.ContextCompat.registerReceiver(this, refreshBusReceiver,
+                new android.content.IntentFilter(WearableRefreshBus.ACTION_WEARABLE_DATA),
+                androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
+    }
+
+    @Override
+    protected void onStop() {
+        if (refreshBusReceiver != null) {
+            try { unregisterReceiver(refreshBusReceiver); } catch (Throwable ignored) { }
+            refreshBusReceiver = null;
+        }
+        super.onStop();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (lastBusRefreshAt <= 0 || WearableRefreshBus.needsRefresh(this, lastBusRefreshAt)) {
+            load();
+        }
     }
 
     private void buildUi() {
@@ -87,6 +122,9 @@ public class ExtraMetricDetailActivity extends BaseActivity {
             updatedView.setText("未登录，无法读取指标");
             return;
         }
+        // 与首页同源：本地没有该指标的 5 分钟新鲜值时先拉一次穿戴同步，再取后端最新。
+        RingAutoSync.maybeSync(this);
+        lastBusRefreshAt = System.currentTimeMillis();
         new ApiClient(this).get("/api/v1/members/" + memberId + "/wearables/metrics?days=30&limit=500",
                 new ApiClient.JsonCallback() {
                     @Override public void onSuccess(JSONObject data) {

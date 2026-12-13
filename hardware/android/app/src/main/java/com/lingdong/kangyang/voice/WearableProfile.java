@@ -69,6 +69,17 @@ public final class WearableProfile {
     }
 
     /** 能力位：true / "optical_estimate" 视为支持；false/缺失视为不支持（generic 交给设备能力位判定）。 */
+    /**
+     * 这台设备是否支持「设备密码」（2026-12-13，REC-021）。
+     *
+     * <p>Veepoo（IZ18/C16）支持 confirmDevicePwd/modifyDevicePwd；
+     * CoolWear K6、玉成 YC 的 SDK **没有任何密码/认证接口**，物理上无密码。
+     * 统一绑定流程据此决定第一步校验是否直接放行（等价"密码是 0000"）。</p>
+     */
+    public boolean requiresPassword() {
+        return supports("device_password");
+    }
+
     public boolean supports(String metric) {
         if (metric == null || metric.isEmpty()) return false;
         if (generic) return true;
