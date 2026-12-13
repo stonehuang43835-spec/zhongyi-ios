@@ -2989,36 +2989,16 @@ enum L10n {
             "my": "Unbind and clear"
         ],
         "wearable.unbind.message": [
-            "zh-CN": "解绑后本机将清除该设备的绑定信息，其他账户才能绑定使用。
-
-「解绑并清除历史数据」会同时清空设备里保存的健康历史（恢复出厂），设备会自动关机；清除的是设备里的数据，不是 App 记录。",
-            "en": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
-            "th": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
-            "vi": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
-            "id": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
-            "ms": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
-            "fil": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
-            "km": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
-            "lo": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
-            "my": "After unbinding, this phone clears the device binding so other accounts can bind it.
-
-\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records."
+            "zh-CN": "解绑后本机将清除该设备的绑定信息，其他账户才能绑定使用。\n\n「解绑并清除历史数据」会同时清空设备里保存的健康历史（恢复出厂），设备会自动关机；清除的是设备里的数据，不是 App 记录。",
+            "en": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
+            "th": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
+            "vi": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
+            "id": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
+            "ms": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
+            "fil": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
+            "km": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
+            "lo": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records.",
+            "my": "After unbinding, this phone clears the device binding so other accounts can bind it.\n\n\"Unbind and clear\" also wipes the health history stored on the device (factory reset) and the device powers off. It clears device data, not app records."
         ],
         "wearable.unbind.none": [
             "zh-CN": "当前没有已记录的智能穿戴设备，无需解绑",
@@ -3129,36 +3109,16 @@ enum L10n {
             "my": "Confirm clear"
         ],
         "wearable.clear.message": [
-            "zh-CN": "将清空设备里保存的健康历史并恢复出厂，设备会自动关机并断开。
-
-此操作不可撤销；App 里的历史记录会保留。",
-            "en": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept.",
-            "th": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept.",
-            "vi": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept.",
-            "id": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept.",
-            "ms": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept.",
-            "fil": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept.",
-            "km": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept.",
-            "lo": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept.",
-            "my": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.
-
-This cannot be undone. Records in the app are kept."
+            "zh-CN": "将清空设备里保存的健康历史并恢复出厂，设备会自动关机并断开。\n\n此操作不可撤销；App 里的历史记录会保留。",
+            "en": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept.",
+            "th": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept.",
+            "vi": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept.",
+            "id": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept.",
+            "ms": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept.",
+            "fil": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept.",
+            "km": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept.",
+            "lo": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept.",
+            "my": "This wipes the health history on the device and factory-resets it; the device powers off and disconnects.\n\nThis cannot be undone. Records in the app are kept."
         ],
         "wearable.clear.sending": [
             "zh-CN": "正在向设备下发清除指令，请保持设备靠近…",
@@ -4133,86 +4093,16 @@ This cannot be undone. Records in the app are kept."
             "my": "What the AI coach does and does not do"
         ],
         "other.safety.body": [
-            "zh-CN": "AI 康养师能做什么
-看得懂检查报告、判断身体不适的轻重、给居家养护与体质调理建议、陪你说说话。
-
-AI 康养师不做什么
-不开药、不改医嘱、不下诊断结论、不推销保健品；出现急症请立即拨打 120。
-
-隐私与来源
-健康数据默认不共享，授权可随时撤回；关键建议标注参考来源与更新时间。",
-            "en": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
-            "th": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
-            "vi": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
-            "id": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
-            "ms": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
-            "fil": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
-            "km": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
-            "lo": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
-            "my": "What the AI coach can do
-Read check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.
-
-What the AI coach does not do
-It does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.
-
-Privacy and sources
-Health data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time."
+            "zh-CN": "AI 康养师能做什么\n看得懂检查报告、判断身体不适的轻重、给居家养护与体质调理建议、陪你说说话。\n\nAI 康养师不做什么\n不开药、不改医嘱、不下诊断结论、不推销保健品；出现急症请立即拨打 120。\n\n隐私与来源\n健康数据默认不共享，授权可随时撤回；关键建议标注参考来源与更新时间。",
+            "en": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
+            "th": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
+            "vi": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
+            "id": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
+            "ms": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
+            "fil": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
+            "km": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
+            "lo": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time.",
+            "my": "What the AI coach can do\nRead check-up reports, gauge how serious a symptom is, suggest home care and constitution-based conditioning, and keep you company.\n\nWhat the AI coach does not do\nIt does not prescribe, change medical orders, give diagnoses, or sell supplements. In an emergency, call 120 immediately.\n\nPrivacy and sources\nHealth data is not shared by default and permission can be withdrawn anytime; key advice includes its reference source and update time."
         ],
         "other.consent.title": [
             "zh-CN": "知情同意与安全",
