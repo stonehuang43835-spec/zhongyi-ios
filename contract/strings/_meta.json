@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "source": "hardware/harmonyos/.../resources/*/element/string.json",
+ "languages": [
+  "en",
+  "fil",
+  "id",
+  "km",
+  "lo",
+  "ms",
+  "my",
+  "th",
+  "vi",
+  "zh"
+ ],
+ "key_count": 1974,
+ "generated_note": "本目录是文案单一事实来源。改文案只改这里，再跑 contract/generate.py 同步到三端。"
+}

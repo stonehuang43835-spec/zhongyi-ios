@@ -1,0 +1,604 @@
+{
+ "version": 1,
+ "generated_from": "hardware/android/.../*Activity.java + AndroidManifest.xml + Index.ets",
+ "note": "本文件是页面映射的单一事实来源。改映射只改这里，再跑 contract/pages/generate.py。",
+ "countries": {
+  "android_pages": 79,
+  "harmony_views": 104,
+  "mapped": 80
+ },
+ "excluded": {
+  "BaseActivity": "抽象基类，无 UI",
+  "YcCapabilityProbeActivity": "仅 debug intent 触发的开发者工装"
+ },
+ "pages": {
+  "AnomalyAlertActivity": {
+   "android": "AnomalyAlertActivity",
+   "harmonyView": "anomalyAlertView",
+   "harmonyRoute": "anomalyAlert",
+   "kind": "page"
+  },
+  "AvatarCropActivity": {
+   "android": "AvatarCropActivity",
+   "harmonyView": "avatarCropView",
+   "harmonyRoute": "avatarCrop",
+   "kind": "page"
+  },
+  "BackgroundSettingsActivity": {
+   "android": "BackgroundSettingsActivity",
+   "harmonyView": "monitorView",
+   "harmonyRoute": "monitor",
+   "kind": "settings"
+  },
+  "BurnoutActivity": {
+   "android": "BurnoutActivity",
+   "harmonyView": "caregiverBurnoutView",
+   "harmonyRoute": "burnout",
+   "kind": "page"
+  },
+  "CaregiverScriptsActivity": {
+   "android": "CaregiverScriptsActivity",
+   "harmonyView": "caregiverScriptsView",
+   "harmonyRoute": "caregiverScripts",
+   "kind": "page"
+  },
+  "CheckInActivity": {
+   "android": "CheckInActivity",
+   "harmonyView": "checkInView",
+   "harmonyRoute": "checkIn",
+   "kind": "page"
+  },
+  "ClinicalToolsActivity": {
+   "android": "ClinicalToolsActivity",
+   "harmonyView": "clinicalToolsView",
+   "harmonyRoute": "clinicalTools",
+   "kind": "page"
+  },
+  "CloudVoiceActivity": {
+   "android": "CloudVoiceActivity",
+   "harmonyView": "voiceFullView",
+   "harmonyRoute": "voiceFull",
+   "kind": "page"
+  },
+  "CoachConsultationsActivity": {
+   "android": "CoachConsultationsActivity",
+   "harmonyView": "coachConsultationsView",
+   "harmonyRoute": "coachConsultations",
+   "kind": "coach"
+  },
+  "CoachEscalationsActivity": {
+   "android": "CoachEscalationsActivity",
+   "harmonyView": "coachEscalationsView",
+   "harmonyRoute": "coachEscalations",
+   "kind": "coach"
+  },
+  "CoachListActivity": {
+   "android": "CoachListActivity",
+   "harmonyView": "coachesView",
+   "harmonyRoute": "coaches",
+   "kind": "coach"
+  },
+  "CoachMainActivity": {
+   "android": "CoachMainActivity",
+   "harmonyView": "coachMainView",
+   "harmonyRoute": "coachMain",
+   "kind": "coach"
+  },
+  "CoachProfileActivity": {
+   "android": "CoachProfileActivity",
+   "harmonyView": "coachDetailView",
+   "harmonyRoute": "coachDetail",
+   "kind": "coach"
+  },
+  "CoachRegistrationActivity": {
+   "android": "CoachRegistrationActivity",
+   "harmonyView": "coachRegistrationView",
+   "harmonyRoute": "coachRegistration",
+   "kind": "coach"
+  },
+  "CommunicationRecordsActivity": {
+   "android": "CommunicationRecordsActivity",
+   "harmonyView": "communicationView",
+   "harmonyRoute": "communication",
+   "kind": "page"
+  },
+  "ConsentPrivacyActivity": {
+   "android": "ConsentPrivacyActivity",
+   "harmonyView": "consentPrivacyView",
+   "harmonyRoute": "consentPrivacy",
+   "kind": "page"
+  },
+  "ConstitutionTestActivity": {
+   "android": "ConstitutionTestActivity",
+   "harmonyView": "constitutionTestView",
+   "harmonyRoute": "constitutionTest",
+   "kind": "page"
+  },
+  "ConsultationChatActivity": {
+   "android": "ConsultationChatActivity",
+   "harmonyView": "consultationDetailView",
+   "harmonyRoute": "consultationDetail",
+   "kind": "page"
+  },
+  "DailyGuidanceActivity": {
+   "android": "DailyGuidanceActivity",
+   "harmonyView": "guidanceView",
+   "harmonyRoute": "guidance",
+   "kind": "page"
+  },
+  "DailyReportActivity": {
+   "android": "DailyReportActivity",
+   "harmonyView": "dailyReportView",
+   "harmonyRoute": "dailyReport",
+   "kind": "page"
+  },
+  "DeviceCapabilitiesActivity": {
+   "android": "DeviceCapabilitiesActivity",
+   "harmonyView": "deviceCapabilitiesView",
+   "harmonyRoute": "deviceCaps",
+   "kind": "page"
+  },
+  "DevicePwdSetupActivity": {
+   "android": "DevicePwdSetupActivity",
+   "harmonyView": "devicePwdView",
+   "harmonyRoute": "devicePwd",
+   "kind": "page"
+  },
+  "DevicesActivity": {
+   "android": "DevicesActivity",
+   "harmonyView": "devicesView",
+   "harmonyRoute": "devices",
+   "kind": "page"
+  },
+  "DialectActivity": {
+   "android": "DialectActivity",
+   "harmonyView": "dialectView",
+   "harmonyRoute": "dialect",
+   "kind": "page"
+  },
+  "DiseaseStrategyActivity": {
+   "android": "DiseaseStrategyActivity",
+   "harmonyView": "diseaseStrategyView",
+   "harmonyRoute": "diseaseStrategy",
+   "kind": "page"
+  },
+  "EcgMeasureActivity": {
+   "android": "EcgMeasureActivity",
+   "harmonyView": "ecgView",
+   "harmonyRoute": "ecg",
+   "kind": "page"
+  },
+  "ElderLocationActivity": {
+   "android": "ElderLocationActivity",
+   "harmonyView": "elderLocationView",
+   "harmonyRoute": "elderLocation",
+   "kind": "page"
+  },
+  "ElderLocationHomeActivity": {
+   "android": "ElderLocationHomeActivity",
+   "harmonyView": "elderLocationView",
+   "harmonyRoute": "elderLocation",
+   "kind": "page"
+  },
+  "ElderLocationRecordsActivity": {
+   "android": "ElderLocationRecordsActivity",
+   "harmonyView": "elderLocationView",
+   "harmonyRoute": "elderLocation",
+   "kind": "page"
+  },
+  "ExtraMetricDetailActivity": {
+   "android": "ExtraMetricDetailActivity",
+   "harmonyView": "metricDetailView",
+   "harmonyRoute": "metricDetail",
+   "kind": "page"
+  },
+  "FamilyCareActivity": {
+   "android": "FamilyCareActivity",
+   "harmonyView": "familyCareView",
+   "harmonyRoute": "familyCare",
+   "kind": "page"
+  },
+  "FamilyJoinRequestsActivity": {
+   "android": "FamilyJoinRequestsActivity",
+   "harmonyView": "inviteReviewView",
+   "harmonyRoute": "inviteReview",
+   "kind": "page"
+  },
+  "FirstCheckActivity": {
+   "android": "FirstCheckActivity",
+   "harmonyView": "firstCheckView",
+   "harmonyRoute": "firstCheck",
+   "kind": "page"
+  },
+  "FollowUpPlanActivity": {
+   "android": "FollowUpPlanActivity",
+   "harmonyView": "followUpPlanView",
+   "harmonyRoute": "followUpPlan",
+   "kind": "page"
+  },
+  "GeofenceActivity": {
+   "android": "GeofenceActivity",
+   "harmonyView": "geofenceView",
+   "harmonyRoute": "geofence",
+   "kind": "page"
+  },
+  "GoalsTasksActivity": {
+   "android": "GoalsTasksActivity",
+   "harmonyView": "goalsView",
+   "harmonyRoute": "goals",
+   "kind": "page"
+  },
+  "HealthAnalysisActivity": {
+   "android": "HealthAnalysisActivity",
+   "harmonyView": "healthAnalysisView",
+   "harmonyRoute": "healthAnalysis",
+   "kind": "page"
+  },
+  "HealthArchiveActivity": {
+   "android": "HealthArchiveActivity",
+   "harmonyView": "archiveView",
+   "harmonyRoute": "archive",
+   "kind": "page"
+  },
+  "HealthStatusActivity": {
+   "android": "HealthStatusActivity",
+   "harmonyView": "healthStatusView",
+   "harmonyRoute": "healthStatus",
+   "kind": "page"
+  },
+  "HistoryActivity": {
+   "android": "HistoryActivity",
+   "harmonyView": "historyView",
+   "harmonyRoute": "history",
+   "kind": "page"
+  },
+  "InstallPromptActivity": {
+   "android": "InstallPromptActivity",
+   "harmonyView": "installHelpView",
+   "harmonyRoute": "installHelp",
+   "kind": "page"
+  },
+  "InviteFamilyActivity": {
+   "android": "InviteFamilyActivity",
+   "harmonyView": "inviteLandingView",
+   "harmonyRoute": "inviteLanding",
+   "kind": "page"
+  },
+  "JoinFamilyActivity": {
+   "android": "JoinFamilyActivity",
+   "harmonyView": "inviteJoinView",
+   "harmonyRoute": "inviteJoin",
+   "kind": "page"
+  },
+  "LiveLocationActivity": {
+   "android": "LiveLocationActivity",
+   "harmonyView": "liveLocationView",
+   "harmonyRoute": "liveLocation",
+   "kind": "page"
+  },
+  "LoginActivity": {
+   "android": "LoginActivity",
+   "harmonyView": "loginView",
+   "harmonyRoute": "login",
+   "kind": "page"
+  },
+  "MainActivity": {
+   "android": "MainActivity",
+   "harmonyView": "homeView",
+   "harmonyRoute": "home",
+   "kind": "page"
+  },
+  "MedicationRecordActivity": {
+   "android": "MedicationRecordActivity",
+   "harmonyView": "medicationRecordView",
+   "harmonyRoute": "medicationRecord",
+   "kind": "page"
+  },
+  "MedicineConsultActivity": {
+   "android": "MedicineConsultActivity",
+   "harmonyView": "medicineConsultView",
+   "harmonyRoute": "medicineConsult",
+   "kind": "page"
+  },
+  "MembershipActivity": {
+   "android": "MembershipActivity",
+   "harmonyView": "membershipView",
+   "harmonyRoute": "membership",
+   "kind": "page"
+  },
+  "MetricDetailActivity": {
+   "android": "MetricDetailActivity",
+   "harmonyView": "metricDetailView",
+   "harmonyRoute": "metricDetail",
+   "kind": "page"
+  },
+  "MyCareActivity": {
+   "android": "MyCareActivity",
+   "harmonyView": "myCareView",
+   "harmonyRoute": "myCare",
+   "kind": "page"
+  },
+  "OnboardingActivity": {
+   "android": "OnboardingActivity",
+   "harmonyView": "onboardingView",
+   "harmonyRoute": "onboarding",
+   "kind": "flow"
+  },
+  "OtherServicesActivity": {
+   "android": "OtherServicesActivity",
+   "harmonyView": "otherServicesView",
+   "harmonyRoute": "otherServices",
+   "kind": "page"
+  },
+  "PendingApprovalActivity": {
+   "android": "PendingApprovalActivity",
+   "harmonyView": "pendingHomeView",
+   "harmonyRoute": "pendingHome",
+   "kind": "page"
+  },
+  "PermissionSetupActivity": {
+   "android": "PermissionSetupActivity",
+   "harmonyView": "permissionSetupView",
+   "harmonyRoute": "permissionSetup",
+   "kind": "page"
+  },
+  "PrivacyActivity": {
+   "android": "PrivacyActivity",
+   "harmonyView": "consentPrivacyView",
+   "harmonyRoute": "consentPrivacy",
+   "kind": "page"
+  },
+  "PrivateKbActivity": {
+   "android": "PrivateKbActivity",
+   "harmonyView": "privateKbView",
+   "harmonyRoute": "privateKb",
+   "kind": "page"
+  },
+  "RealtimeVoiceActivity": {
+   "android": "RealtimeVoiceActivity",
+   "harmonyView": "realtimeVoiceView",
+   "harmonyRoute": "realtimeVoice",
+   "kind": "page"
+  },
+  "RecordsCenterActivity": {
+   "android": "RecordsCenterActivity",
+   "harmonyView": "familyRecordsView",
+   "harmonyRoute": "familyRecords",
+   "kind": "page"
+  },
+  "ReferralActivity": {
+   "android": "ReferralActivity",
+   "harmonyView": "referralView",
+   "harmonyRoute": "referral",
+   "kind": "page"
+  },
+  "RegisterActivity": {
+   "android": "RegisterActivity",
+   "harmonyView": "registerView",
+   "harmonyRoute": "register",
+   "kind": "page"
+  },
+  "RobotBindActivity": {
+   "android": "RobotBindActivity",
+   "harmonyView": "robotBindView",
+   "harmonyRoute": "robotBind",
+   "kind": "page"
+  },
+  "ServiceHubActivity": {
+   "android": "ServiceHubActivity",
+   "harmonyView": "serviceHubView",
+   "harmonyRoute": "serviceHub",
+   "kind": "page"
+  },
+  "SettingsActivity": {
+   "android": "SettingsActivity",
+   "harmonyView": "settingsView",
+   "harmonyRoute": "settings",
+   "kind": "settings"
+  },
+  "ShareCardActivity": {
+   "android": "ShareCardActivity",
+   "harmonyView": "shareCardView",
+   "harmonyRoute": "shareCard",
+   "kind": "page"
+  },
+  "SosActivity": {
+   "android": "SosActivity",
+   "harmonyView": "sosView",
+   "harmonyRoute": "sos",
+   "kind": "page"
+  },
+  "TokenCenterActivity": {
+   "android": "TokenCenterActivity",
+   "harmonyView": "tokenCenterView",
+   "harmonyRoute": "tokenCenter",
+   "kind": "page"
+  },
+  "TongueActivity": {
+   "android": "TongueActivity",
+   "harmonyView": "tongueView",
+   "harmonyRoute": "tongue",
+   "kind": "page"
+  },
+  "UnifiedCoachActivity": {
+   "android": "UnifiedCoachActivity",
+   "harmonyView": "unifiedCoachView",
+   "harmonyRoute": "unifiedCoach",
+   "kind": "coach"
+  },
+  "UnifiedUserActivity": {
+   "android": "UnifiedUserActivity",
+   "harmonyView": "unifiedUserView",
+   "harmonyRoute": "unifiedUser",
+   "kind": "page"
+  },
+  "UserConsultationsActivity": {
+   "android": "UserConsultationsActivity",
+   "harmonyView": "coachConsultationsView",
+   "harmonyRoute": "coachConsultations",
+   "kind": "page"
+  },
+  "UserEscalationActivity": {
+   "android": "UserEscalationActivity",
+   "harmonyView": "escalationListView",
+   "harmonyRoute": "escalations",
+   "kind": "page"
+  },
+  "VoiceActivity": {
+   "android": "VoiceActivity",
+   "harmonyView": "chatView",
+   "harmonyRoute": "chat",
+   "kind": "page"
+  },
+  "VoiceHistoryActivity": {
+   "android": "VoiceHistoryActivity",
+   "harmonyView": "voiceHistoryView",
+   "harmonyRoute": "voiceHistory",
+   "kind": "page"
+  },
+  "VoiceRobotActivity": {
+   "android": "VoiceRobotActivity",
+   "harmonyView": "voiceRobotView",
+   "harmonyRoute": "voiceRobot",
+   "kind": "page"
+  },
+  "WakePhraseActivity": {
+   "android": "WakePhraseActivity",
+   "harmonyView": "wakePhraseView",
+   "harmonyRoute": "wakePhrase",
+   "kind": "page"
+  },
+  "WeeklyStoryActivity": {
+   "android": "WeeklyStoryActivity",
+   "harmonyView": "weeklyStoryView",
+   "harmonyRoute": "weeklyStory",
+   "kind": "page"
+  },
+  "WomenHealthActivity": {
+   "android": "WomenHealthActivity",
+   "harmonyView": "womenView",
+   "harmonyRoute": "women",
+   "kind": "page"
+  },
+  "XiaozhiBindActivity": {
+   "android": "XiaozhiBindActivity",
+   "harmonyView": "xiaozhiBindView",
+   "harmonyRoute": "xiaozhiBind",
+   "kind": "page"
+  },
+  "YuchengRingActivity": {
+   "android": "YuchengRingActivity",
+   "harmonyView": "ringView",
+   "harmonyRoute": "ring",
+   "kind": "page"
+  }
+ },
+ "view_to_route": {
+  "loginView": "login",
+  "inviteLandingView": "inviteLanding",
+  "registerView": "register",
+  "onboardingView": "onboarding",
+  "chatView": "chat",
+  "recordsView": "records",
+  "checkupsView": "checkups",
+  "followUpPlanView": "followUpPlan",
+  "diseaseStrategyView": "diseaseStrategy",
+  "permissionSetupView": "permissionSetup",
+  "devicePwdView": "devicePwd",
+  "documentsView": "documents",
+  "checkupDetailView": "checkupDetail",
+  "documentDetailView": "documentDetail",
+  "profileEditView": "profileEdit",
+  "historyView": "history",
+  "goalsView": "goals",
+  "timelineView": "timeline",
+  "trendsView": "trends",
+  "clinicalView": "clinical",
+  "mentalView": "mental",
+  "consultationDetailView": "consultationDetail",
+  "tongueDatasetsView": "tongueDatasets",
+  "soapView": "soap",
+  "careHubView": "care",
+  "tongueView": "tongue",
+  "ringView": "ring",
+  "modelSettingsView": "modelSettings",
+  "aboutView": "about",
+  "updatesView": "updates",
+  "personaView": "persona",
+  "familyView": "family",
+  "familyRecordsView": "familyRecords",
+  "settingsView": "settings",
+  "membershipView": "membership",
+  "tokenCenterView": "tokenCenter",
+  "coachMainView": "coachMain",
+  "coachConsultationProView": "coachConsultationPro",
+  "coachesView": "coaches",
+  "coachDetailView": "coachDetail",
+  "coachConsultationsView": "coachConsultations",
+  "coachConsultationDetailView": "coachConsultationDetail",
+  "devicesView": "devices",
+  "archiveView": "archive",
+  "familyAlertsView": "familyAlerts",
+  "voiceFullView": "voiceFull",
+  "voiceRobotView": "voiceRobot",
+  "healthAnalysisView": "healthAnalysis",
+  "xiaozhiBindView": "xiaozhiBind",
+  "coachEscalationsView": "coachEscalations",
+  "medicationRecordView": "medicationRecord",
+  "liveLocationView": "liveLocation",
+  "elderLocationView": "elderLocation",
+  "realtimeVoiceView": "realtimeVoice",
+  "deviceCapabilitiesView": "deviceCaps",
+  "anomalyAlertView": "anomalyAlert",
+  "consentPrivacyView": "consentPrivacy",
+  "avatarCropView": "avatarCrop",
+  "clinicalToolsView": "clinicalTools",
+  "serviceHubView": "serviceHub",
+  "escalationListView": "escalations",
+  "coachRegistrationView": "coachRegistration",
+  "unifiedCoachView": "unifiedCoach",
+  "unifiedUserView": "unifiedUser",
+  "healthStatusView": "healthStatus",
+  "constitutionAnalysisView": "constitutionAnalysis",
+  "constitutionTestView": "constitutionTest",
+  "ecgView": "ecg",
+  "metricDetailView": "metricDetail",
+  "womenView": "women",
+  "monitorView": "monitor",
+  "inviteJoinView": "inviteJoin",
+  "inviteReviewView": "inviteReview",
+  "dailyCareView": "dailyCare",
+  "wakePhraseView": "wakePhrase",
+  "voiceHistoryView": "voiceHistory",
+  "shareCardView": "shareCard",
+  "referralView": "referral",
+  "morningSettingsView": "morningSettings",
+  "pendingHomeView": "pendingHome",
+  "guidanceView": "guidance",
+  "dailyReportView": "dailyReport",
+  "installHelpView": "installHelp",
+  "meSearchView": "meSearch",
+  "otherServicesView": "otherServices",
+  "privateKbView": "privateKb",
+  "communicationView": "communication",
+  "robotBindView": "robotBind",
+  "weeklyStoryView": "weeklyStory",
+  "familyCareView": "familyCare",
+  "caregiverScriptsView": "caregiverScripts",
+  "caregiverBurnoutView": "burnout",
+  "privacyView": "privacy",
+  "medicineConsultView": "medicineConsult",
+  "referralPackView": "referralPack",
+  "geofenceView": "geofence",
+  "firstCheckView": "firstCheck",
+  "sosView": "sos",
+  "checkInView": "checkIn",
+  "dialectView": "dialect",
+  "myCareView": "myCare"
+ },
+ "views_without_route": [
+  "elderHomeView",
+  "homeView",
+  "meView"
+ ]
+}

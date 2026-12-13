@@ -160,8 +160,7 @@ import {
   VoiceUtteranceItem,
   SessionStore,
   getBaseUrl,
-  setBaseUrl
-} from '../services/Api';
+  setBaseUrl, LocationLiveData, MedicationRecordItem } from '../services/Api';
 import { RingAutoSync, RingAutoSyncHooks } from '../services/RingAutoSync';
 import { fetchWeather, WeatherInfo } from '../services/WeatherService';
 import { VoiceCommand, VoiceCommandInput, VoiceCommandResult } from '../services/VoiceCommand';
@@ -175,10 +174,11 @@ import { ProfessionalApi, ProfessionalProfile, ProfessionalConsultation, Profess
 import { RealtimeVoice, RealtimeEvent } from '../services/RealtimeVoice';
 import { QwenVoice, QwenEvent } from '../services/QwenVoice';
 import { WakeWordService } from '../services/WakeWordService';
+import { Tokens } from '../services/Tokens';
 
 // ===== 1.2.18：全局主题 token 对齐 Android res/values/colors.xml（care_*）=====
-const COLOR_BG: string = '#F6F5FD';
-const COLOR_CARD: string = '#FFFFFF';
+const COLOR_BG: string = Tokens.BG;
+const COLOR_CARD: string = Tokens.SURFACE;
 interface CareDialectData {
   dialect?: string;
   label?: string;
@@ -316,25 +316,25 @@ interface CareEnvelopeCelebrations {
   data?: CareCelebrationsData;
 }
 
-const COLOR_INK: string = '#20212F';
-const COLOR_SUB: string = '#73758A';
-const COLOR_MUTED: string = '#A6A8BA';
-const COLOR_PURPLE: string = '#6C5CE7';
-const COLOR_PURPLE_DEEP: string = '#5140C8';
-const COLOR_LAVENDER: string = '#EEECFF';
-const COLOR_BORDER: string = '#E9E7F5';
-const COLOR_SOFT: string = '#F9F8FF';
-const COLOR_MINT: string = '#DFF2EA';
-const COLOR_GREEN: string = '#2E6B57';
-const COLOR_ONLINE_GREEN: string = '#42B883';
-const COLOR_PEACH: string = '#FFF0E6';
-const COLOR_ORANGE: string = '#F39A5C';
-const COLOR_RED: string = '#C8554B';
-const COLOR_HERMES: string = '#F37021';
-const COLOR_RISK_HIGH: string = '#B3261E';
-const COLOR_RISK_MEDIUM: string = '#F37021';
-const COLOR_RISK_LOW: string = '#6E8A7D';
-const COLOR_RISK_UNKNOWN: string = '#8A87A0';
+const COLOR_INK: string = Tokens.INK;
+const COLOR_SUB: string = Tokens.SUB;
+const COLOR_MUTED: string = Tokens.MUTED;
+const COLOR_PURPLE: string = Tokens.USER_BUBBLE;
+const COLOR_PURPLE_DEEP: string = Tokens.PURPLE_DEEP;
+const COLOR_LAVENDER: string = Tokens.LAVENDER;
+const COLOR_BORDER: string = Tokens.BORDER;
+const COLOR_SOFT: string = Tokens.SOFT;
+const COLOR_MINT: string = Tokens.MINT;
+const COLOR_GREEN: string = Tokens.GREEN;
+const COLOR_ONLINE_GREEN: string = Tokens.ONLINE;
+const COLOR_PEACH: string = Tokens.PEACH;
+const COLOR_ORANGE: string = Tokens.ORANGE;
+const COLOR_RED: string = Tokens.SOS;
+const COLOR_HERMES: string = Tokens.RISK_MEDIUM;
+const COLOR_RISK_HIGH: string = Tokens.RISK_HIGH;
+const COLOR_RISK_MEDIUM: string = Tokens.RISK_MEDIUM;
+const COLOR_RISK_LOW: string = Tokens.RISK_LOW;
+const COLOR_RISK_UNKNOWN: string = Tokens.RISK_UNKNOWN;
 const FAMILY_ALERT_POLL_MS: number = 8000;
 const FAMILY_ALERT_LIMIT: number = 30;
 const ARCHIVE_CACHE_MS: number = 600000;
@@ -576,7 +576,7 @@ struct AiProgressRow {
     if (this.visible) {
       Column({ space: 6 }) {
         Text(this.template.replace('{0}', `${this.percent}`))
-          .fontSize(11).fontColor(COLOR_HERMES)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES)
         Progress({ value: this.percent, total: 100, type: ProgressType.Linear })
           .width('100%').height(6).color(COLOR_HERMES)
       }
@@ -607,16 +607,17 @@ struct ThinkingDots {
     }
   }
 
+
   @Builder
   private dot(index: number): void {
-    Text('.').fontSize(16).fontWeight(FontWeight.Bold)
-      .fontColor(this.phase === index ? COLOR_HERMES : '#D8D5EE')
+    Text('.').fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
+      .fontColor(this.phase === index ? COLOR_HERMES : Tokens.LILAC)
       .offset({ y: this.phase === index ? -3 : 0 })
   }
 
   build() {
     Row({ space: 2 }) {
-      Text(this.label).fontSize(11).fontColor(COLOR_HERMES)
+      Text(this.label).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES)
       this.dot(1)
       this.dot(2)
       this.dot(3)
@@ -630,7 +631,7 @@ struct ThinkingDots {
 struct HealthRadarView {
   @Prop values: number[] = [];
   @Prop labels: string[] = [];
-  @Prop accent: string = '#6C5CE7';
+  @Prop accent: string = Tokens.USER_BUBBLE;
   private ctx: CanvasRenderingContext2D =
     new CanvasRenderingContext2D(new RenderingContextSettings(true));
 
@@ -657,7 +658,7 @@ struct HealthRadarView {
         if (i === 0) this.ctx.moveTo(x, y); else this.ctx.lineTo(x, y);
       }
       this.ctx.closePath();
-      this.ctx.strokeStyle = '#E7E3F6';
+      this.ctx.strokeStyle = Tokens.BORDER;
       this.ctx.lineWidth = 1;
       this.ctx.stroke();
     }
@@ -667,7 +668,7 @@ struct HealthRadarView {
       this.ctx.beginPath();
       this.ctx.moveTo(cx, cy);
       this.ctx.lineTo(cx + radius * Math.cos(angle), cy + radius * Math.sin(angle));
-      this.ctx.strokeStyle = '#E7E3F6';
+      this.ctx.strokeStyle = Tokens.BORDER;
       this.ctx.stroke();
     }
     // 数据多边形
@@ -1487,6 +1488,36 @@ struct Index {
   @State personalCareLoading: boolean = false;
   @State elderLocRecords: string[] = [];
   @State elderLocRecordsLoading: boolean = false;
+  // 2026-12-13 对齐 Android LiveLocationActivity：当前位置查询
+  @State liveLocMembers: FamilyMemberInfo[] = [];
+  @State liveLocLoading: boolean = false;
+  @State liveLocStatus: string = '';
+  @State liveLocBusy: string = '';
+  @State liveLocHasResult: boolean = false;
+  @State liveLocRecord: LocationLiveRecord = {};
+  @State liveLocName: string = '';
+  @State liveLocPolls: number = 0;
+  @State liveLocRequestId: string = '';
+  @State liveLocMemberId: string = '';
+  // 2026-12-13 对齐 Android HealthAnalysis / XiaozhiBind / CoachEscalations
+  @State haSections: string[][] = [];
+  @State haLoading: boolean = false;
+  @State xzCode: string = '';
+  @State xzExpire: string = '';
+  @State xzBusy: boolean = false;
+  @State xzStatus: string = '';
+  // 2026-12-13 对齐 Android MedicationRecordActivity
+  @State mrDate: string = '';
+  @State mrTime: string = '';
+  @State mrContent: string = '';
+  @State mrFileName: string = '';
+  @State mrParsedText: string = '';
+  @State mrDocumentId: string = '';
+  @State mrStatus: string = '';
+  @State mrUploading: boolean = false;
+  @State mrSaving: boolean = false;
+  @State mrEditTime: boolean = false;
+  @State mrRecords: MedicationRecordItem[] = [];
   @State geoFences: string[] = [];
   @State geoFenceLoading: boolean = false;
   @State geoFenceName: string = '';
@@ -3716,54 +3747,83 @@ struct Index {
     });
   }
 
+  // ===================== 无障碍按钮标准组件（2026-12-13） =====================
+
+  /**
+   * 标准可点击胶囊按钮。
+   *
+   * 背景：历史代码大量使用 `Text(...).onClick(...)` 冒充按钮，
+   * 导致 551 处可点击元素缺少按钮语义 —— 屏幕阅读器不朗读、触控热区不达 44vp 标准。
+   * 新增代码请用本 Builder 或原生 Button，不要再给 Text 挂 onClick。
+   *
+   * @param label   按钮文字
+   * @param action  点击动作
+   * @param primary true=主按钮(紫底白字)，false=次按钮(浅底紫字)
+   * @param small   true=小号(32vp)，false=标准(42vp)
+   */
+  @Builder
+  private tapPill(label: Resource, action: () => void, primary: boolean = true,
+    small: boolean = false): void {
+    Button(label)
+      .height(small ? Tokens.BTN_H_SMALL : Tokens.BTN_H_GHOST)
+      .fontSize(small ? Tokens.FONT_CAPTION : Tokens.FONT_BODY)
+      .fontColor(primary ? Tokens.SURFACE : COLOR_PURPLE)
+      .backgroundColor(primary ? COLOR_PURPLE : Tokens.BG)
+      .borderRadius(Tokens.RADIUS_CARD)
+      .constraintSize({ minHeight: Tokens.BTN_H_SMALL, minWidth: 44 })
+      .accessibilityLevel('yes')
+      .accessibilityText(this.textOf(label))
+      .onClick(action)
+  }
+
   @Builder
   private diseaseStrategyView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('MY DISEASE STRATEGY').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.ia_entry_disease')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('MY DISEASE STRATEGY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ia_entry_disease')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
         Text(this.textOf($r('app.string.ui_disease_matrix_intro'))
           + this.textOf($r('app.string.ui_not_diagnosis')))
-          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         if (this.strategyLoading) {
           AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_loading_matrix')) })
         } else if (this.matchedStrategyDiseases().length === 0) {
           Column({ space: 5 }) {
-            Text($r('app.string.ui_no_chronic_match')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_no_chronic_match')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Text($r('app.string.ui_disease_empty_hint'))
-              .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
           }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(20)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         } else {
           ForEach(this.matchedStrategyDiseases(), (card: StrategyDisease) => {
             Column({ space: 4 }) {
-              Text(card.system ?? '').fontSize(9).fontColor(COLOR_PURPLE)
-              Text(card.disease ?? '').fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-              Text(`关键指标：${card.indicators ?? '--'}`).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
-              Text(`复查/自测：${card.frequency ?? '--'}`).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
-              Text(`恶化信号：${card.warning_signs ?? '--'}`).fontSize(10).fontColor('#B42318').lineHeight(16)
-              Text(`沟通边界：${card.empathy_forbidden ?? '--'}`).fontSize(10).fontColor(COLOR_SUB).lineHeight(15)
+              Text(card.system ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
+              Text(card.disease ?? '').fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text(`关键指标：${card.indicators ?? '--'}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
+              Text(`复查/自测：${card.frequency ?? '--'}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
+              Text(`恶化信号：${card.warning_signs ?? '--'}`).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH).lineHeight(16)
+              Text(`沟通边界：${card.empathy_forbidden ?? '--'}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(15)
             }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(20)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }, (card: StrategyDisease, index: number) => `strategy-${index}`)
         }
         Column({ space: 4 }) {
-          Text($r('app.string.ui_red_flag')).fontSize(14).fontWeight(FontWeight.Bold).fontColor('#B42318')
+          Text($r('app.string.ui_red_flag')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(Tokens.RISK_HIGH)
           ForEach(this.strategyRedFlags, (flag: StrategyRedFlag) => {
             Text(`· ${flag.signal ?? ''} → ${flag.possible ?? ''}｜${flag.action ?? ''}（${flag.window ?? ''}）`)
-              .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
           }, (flag: StrategyRedFlag, index: number) => `flag-${index}`)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.ui_care_disclaimer'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -3788,57 +3848,57 @@ struct Index {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('FOLLOW-UP PLAN').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.ia_entry_followup')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('FOLLOW-UP PLAN').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ia_entry_followup')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.ui_followup_from_reports'))
-          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         if (this.detailLoading && this.checkups.length === 0) {
           AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_reading_reports')) })
         } else if (this.listError.length > 0 && this.checkups.length === 0) {
-          Text(this.listError).fontSize(11).fontColor(COLOR_HERMES)
-          Button($r('app.string.pf_retry')).height(36).fontSize(11).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Text(this.listError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES)
+          Button($r('app.string.pf_retry')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openFollowUpPlan(); })
         } else if (this.checkups.length === 0) {
           Column({ space: 6 }) {
-            Text($r('app.string.ui_no_checkup_reports')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_no_checkup_reports')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Text($r('app.string.ui_checkup_follow_hint'))
-              .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-            Button($r('app.string.ui_goto_checkups')).height(36).width('100%').fontSize(11)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+            Button($r('app.string.ui_goto_checkups')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.openCheckups(); })
           }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(20)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         } else {
           ForEach(this.checkups, (c: Checkup) => {
             Column({ space: 5 }) {
               Row() {
-                Text(c.checkup_date ?? $r('app.string.ui_date_unknown')).fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
+                Text(c.checkup_date ?? $r('app.string.ui_date_unknown')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
                 Text(c.analysis?.risk_label ?? c.analysis?.risk_level ?? this.textOf($r('app.string.ui_pending_interpret')))
-                  .fontSize(9).fontColor(c.analysis?.risk_level === 'high' ? '#B42318' : COLOR_PURPLE)
+                  .fontSize(Tokens.FONT_EYEBROW).fontColor(c.analysis?.risk_level === 'high' ? Tokens.RISK_HIGH : COLOR_PURPLE)
               }.width('100%')
-              Text(c.institution ?? $r('app.string.ui_checkup_report')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text(c.institution ?? $r('app.string.ui_checkup_report')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               Text((c.analysis?.follow_up ?? '').length > 0
                 ? c.analysis?.follow_up ?? ''
                 : $r('app.string.ui_report_no_followup'))
-                .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
               if ((c.analysis?.risk_summary ?? '').length > 0) {
-                Text(c.analysis?.risk_summary ?? '').fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
+                Text(c.analysis?.risk_summary ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(14)
               }
             }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(16)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }, (c: Checkup, index: number) => c.id ?? `follow-${index}`)
-          Button($r('app.string.ui_view_all_checkup_records')).height(40).width('100%').fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.ui_view_all_checkup_records')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openCheckups(); })
         }
         Text($r('app.string.ui_followup_disclaimer'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -3954,153 +4014,153 @@ struct Index {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('FAMILY RECORDS').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.ia_family_archive')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('FAMILY RECORDS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ia_family_archive')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.ui_elder_location_short')).fontSize(11).fontColor(COLOR_PURPLE).margin({ right: 12 })
+          Text($r('app.string.ui_elder_location_short')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).margin({ right: 12 })
             .onClick(() => { this.openElderLocation(); })
-          Text($r('app.string.ui_family_manage')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.ui_family_manage')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'family'; })
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.ui_family_archive_hint'))
-          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         if (this.familyMembers.length === 0) {
           Column({ space: 6 }) {
-            Text($r('app.string.ui_no_family_members')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_no_family_members')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Text($r('app.string.ui_family_first_hint'))
-              .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-            Button($r('app.string.ui_goto_family')).height(38).width('100%').fontSize(11)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+            Button($r('app.string.ui_goto_family')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.page = 'family'; })
           }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(20)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         } else {
           ForEach(this.familyMembers, (member: FamilyMemberInfo) => {
             Row() {
               Column({ space: 2 }) {
-                Text(member.name ?? $r('app.string.fr_member')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+                Text(member.name ?? $r('app.string.fr_member')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
                 Text(`${member.relation ?? ''}${(member.role_label ?? '').length > 0 ? ' · ' + member.role_label : ''}`)
-                  .fontSize(9).fontColor(COLOR_SUB)
+                  .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-              Text(this.rcMemberId === (member.id ?? '') ? $r('app.string.ui_selected') : $r('app.string.ui_view_records')).fontSize(10)
+              Text(this.rcMemberId === (member.id ?? '') ? $r('app.string.ui_selected') : $r('app.string.ui_view_records')).fontSize(Tokens.FONT_CAPTION)
                 .fontColor(this.rcMemberId === (member.id ?? '') ? COLOR_GREEN : COLOR_PURPLE)
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 })
-                .backgroundColor('#F4F2FF').borderRadius(14)
+                .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.loadFamilyRecordCenter(member); })
-            }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+            }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }, (member: FamilyMemberInfo, index: number) => `fm-${index}`)
         }
         if (this.rcLoading) {
           AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_reading_members')) })
         } else if (this.rcError.length > 0) {
-          Text(this.rcError).fontSize(10).fontColor(COLOR_HERMES)
+          Text(this.rcError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES)
         } else if (this.rcMemberId.length > 0) {
           Row({ space: 6 }) {
-            Button($r('app.string.ui_checkup_report_only')).height(32).layoutWeight(1).fontSize(10)
-              .backgroundColor(this.rcUploadType === 'exam' ? COLOR_PURPLE : '#F4F2FF')
-              .fontColor(this.rcUploadType === 'exam' ? '#FFFFFF' : COLOR_PURPLE)
+            Button($r('app.string.ui_checkup_report_only')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(this.rcUploadType === 'exam' ? COLOR_PURPLE : Tokens.BG)
+              .fontColor(this.rcUploadType === 'exam' ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.rcUploadType = 'exam'; })
-            Button($r('app.string.hui_ddb961b9ec41')).height(32).layoutWeight(1).fontSize(10)
-              .backgroundColor(this.rcUploadType === 'report' ? COLOR_PURPLE : '#F4F2FF')
-              .fontColor(this.rcUploadType === 'report' ? '#FFFFFF' : COLOR_PURPLE)
+            Button($r('app.string.hui_ddb961b9ec41')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(this.rcUploadType === 'report' ? COLOR_PURPLE : Tokens.BG)
+              .fontColor(this.rcUploadType === 'report' ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.rcUploadType = 'report'; })
-            Button($r('app.string.hui_ddb961b9ec41')).height(32).layoutWeight(1).fontSize(10)
-              .backgroundColor(this.rcUploadType === 'record' ? COLOR_PURPLE : '#F4F2FF')
-              .fontColor(this.rcUploadType === 'record' ? '#FFFFFF' : COLOR_PURPLE)
+            Button($r('app.string.hui_ddb961b9ec41')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(this.rcUploadType === 'record' ? COLOR_PURPLE : Tokens.BG)
+              .fontColor(this.rcUploadType === 'record' ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.rcUploadType = 'record'; })
           }.width('100%')
           Button(this.uploading ? $r('app.string.ui_uploading') : `为 ${this.rcMemberName} 上传报告/文档`)
-            .height(40).width('100%').fontSize(11)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.uploading)
             .onClick(() => { this.uploadFamilyRecord(); })
           if (this.uploadText.length > 0) {
-            Text(this.uploadText).fontSize(9).fontColor(COLOR_SUB)
+            Text(this.uploadText).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
           Row({ space: 8 }) {
-            Button($r('app.string.ui_view_all_checkups')).height(36).layoutWeight(1).fontSize(10)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.ui_view_all_checkups')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.openCheckups(this.rcMemberId, 'familyRecords'); })
-            Button($r('app.string.ui_view_all_docs')).height(36).layoutWeight(1).fontSize(10)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.ui_view_all_docs')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.openDocuments(this.rcMemberId, 'familyRecords'); })
           }.width('100%')
           Column({ space: 5 }) {
             Text(`${this.rcMemberName} · 体检记录（${this.filteredRcCheckups().length}）`)
-              .fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Row({ space: 6 }) {
-              Text($r('app.string.pf_all')).fontSize(10).height(28).padding({ left: 12, right: 12 })
-                .borderRadius(14).fontColor(this.rcFilter === 'all' ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(this.rcFilter === 'all' ? COLOR_PURPLE : '#F4F2FF')
+              Text($r('app.string.pf_all')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
+                .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcFilter === 'all' ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(this.rcFilter === 'all' ? COLOR_PURPLE : Tokens.BG)
                 .onClick(() => { this.rcFilter = 'all'; })
-              Text($r('app.string.fa_severity_high')).fontSize(10).height(28).padding({ left: 12, right: 12 })
-                .borderRadius(14).fontColor(this.rcFilter === 'risk' ? '#FFFFFF' : '#B3261E')
-                .backgroundColor(this.rcFilter === 'risk' ? '#B3261E' : '#FDEBE9')
+              Text($r('app.string.fa_severity_high')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
+                .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcFilter === 'risk' ? Tokens.SURFACE : Tokens.RISK_HIGH)
+                .backgroundColor(this.rcFilter === 'risk' ? Tokens.RISK_HIGH : Tokens.PEACH)
                 .onClick(() => { this.rcFilter = 'risk'; })
-              Text($r('app.string.ui_abnormal_items')).fontSize(10).height(28).padding({ left: 12, right: 12 })
-                .borderRadius(14).fontColor(this.rcFilter === 'abnormal' ? '#FFFFFF' : COLOR_ORANGE)
-                .backgroundColor(this.rcFilter === 'abnormal' ? COLOR_ORANGE : '#FFF4EC')
+              Text($r('app.string.ui_abnormal_items')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
+                .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcFilter === 'abnormal' ? Tokens.SURFACE : COLOR_ORANGE)
+                .backgroundColor(this.rcFilter === 'abnormal' ? COLOR_ORANGE : Tokens.PEACH)
                 .onClick(() => { this.rcFilter = 'abnormal'; })
             }.width('100%')
             if (this.filteredRcCheckups().length === 0) {
-              Text($r('app.string.ui_no_checkup_in_filter')).fontSize(10).fontColor(COLOR_SUB)
+              Text($r('app.string.ui_no_checkup_in_filter')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             }
             ForEach(this.filteredRcCheckups().slice(0, 5), (c: Checkup) => {
               Text(`${c.checkup_date ?? $r('app.string.ui_date_unknown')} · ${c.institution ?? $r('app.string.ui_org_unmarked')} · ${c.analysis?.risk_label ?? c.analysis?.risk_level ?? $r('app.string.ui_pending_interpret')}`)
-                .fontSize(10).fontColor(COLOR_INK)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                 .onClick(() => { this.openCheckupDetail(c); })
             }, (c: Checkup, index: number) => `rc-check-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(16)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           Column({ space: 5 }) {
             Text(`${this.rcMemberName} · 健康文档（${this.filteredRcDocuments().length}）`)
-              .fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Row({ space: 6 }) {
-              Text($r('app.string.pf_all')).fontSize(10).height(28).padding({ left: 12, right: 12 })
-                .borderRadius(14).fontColor(this.rcDocFilter === 'all' ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(this.rcDocFilter === 'all' ? COLOR_PURPLE : '#F4F2FF')
+              Text($r('app.string.pf_all')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
+                .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcDocFilter === 'all' ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(this.rcDocFilter === 'all' ? COLOR_PURPLE : Tokens.BG)
                 .onClick(() => { this.rcDocFilter = 'all'; })
-              Text($r('app.string.ui_parsed')).fontSize(10).height(28).padding({ left: 12, right: 12 })
-                .borderRadius(14).fontColor(this.rcDocFilter === 'parsed' ? '#FFFFFF' : COLOR_GREEN)
-                .backgroundColor(this.rcDocFilter === 'parsed' ? COLOR_GREEN : '#E9F8F2')
+              Text($r('app.string.ui_parsed')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
+                .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcDocFilter === 'parsed' ? Tokens.SURFACE : COLOR_GREEN)
+                .backgroundColor(this.rcDocFilter === 'parsed' ? COLOR_GREEN : Tokens.MINT)
                 .onClick(() => { this.rcDocFilter = 'parsed'; })
-              Text($r('app.string.ui_pending_parse')).fontSize(10).height(28).padding({ left: 12, right: 12 })
-                .borderRadius(14).fontColor(this.rcDocFilter === 'pending' ? '#FFFFFF' : COLOR_ORANGE)
-                .backgroundColor(this.rcDocFilter === 'pending' ? COLOR_ORANGE : '#FFF4EC')
+              Text($r('app.string.ui_pending_parse')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
+                .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcDocFilter === 'pending' ? Tokens.SURFACE : COLOR_ORANGE)
+                .backgroundColor(this.rcDocFilter === 'pending' ? COLOR_ORANGE : Tokens.PEACH)
                 .onClick(() => { this.rcDocFilter = 'pending'; })
-              Text($r('app.string.ui_failed')).fontSize(10).height(28).padding({ left: 12, right: 12 })
-                .borderRadius(14).fontColor(this.rcDocFilter === 'failed' ? '#FFFFFF' : '#B3261E')
-                .backgroundColor(this.rcDocFilter === 'failed' ? '#B3261E' : '#FDEBE9')
+              Text($r('app.string.ui_failed')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
+                .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcDocFilter === 'failed' ? Tokens.SURFACE : Tokens.RISK_HIGH)
+                .backgroundColor(this.rcDocFilter === 'failed' ? Tokens.RISK_HIGH : Tokens.PEACH)
                 .onClick(() => { this.rcDocFilter = 'failed'; })
             }.width('100%')
             if (this.filteredRcDocuments().length === 0) {
-              Text($r('app.string.hui_7db287d173d4')).fontSize(10).fontColor(COLOR_SUB)
+              Text($r('app.string.hui_7db287d173d4')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             }
             ForEach(this.filteredRcDocuments().slice(0, 5), (d: HealthDocument) => {
               Text(`${d.title ?? d.file_name ?? $r('app.string.ui_unnamed_doc')} · ${d.status ?? ''}`)
-                .fontSize(10).fontColor(COLOR_INK)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                 .onClick(() => { this.openDocumentDetail(d.id ?? ''); })
             }, (d: HealthDocument, index: number) => `rc-doc-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(16)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           Column({ space: 5 }) {
             Text(`${this.rcMemberName} · 每日健康记录（${this.rcTimeline.length}）`)
-              .fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             if (this.rcTimeline.length === 0) {
               Text($r('app.string.ui_no_daily_summary'))
-                .fontSize(10).fontColor(COLOR_SUB)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             }
             ForEach(this.rcTimeline, (item: TimelineItem) => {
               Column({ space: 3 }) {
                 Text(`${item.event_time ?? ''} · ${item.title ?? $r('app.string.ui_daily_health_records')}`)
-                  .fontSize(10).fontColor(COLOR_INK)
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                 if (this.rcExpandedDailyId === this.rcDailyKey(item)) {
                   Text((item.summary ?? '').length > 0 ? (item.summary ?? '') : $r('app.string.ui_no_summary'))
-                    .fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
+                    .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(14)
                 }
               }.alignItems(HorizontalAlign.Start).width('100%').padding({ top: 3, bottom: 3 })
               .onClick(() => {
@@ -4109,10 +4169,10 @@ struct Index {
               })
             }, (item: TimelineItem, index: number) => `rc-day-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(16)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         Text($r('app.string.ui_family_data_scope'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -4918,11 +4978,11 @@ struct Index {
   }
 
   private drChipBackground(selected: boolean): string {
-    return selected ? COLOR_HERMES : '#F4F2FF';
+    return selected ? COLOR_HERMES : Tokens.BG;
   }
 
   private drChipColor(selected: boolean): string {
-    return selected ? '#FFFFFF' : COLOR_PURPLE;
+    return selected ? Tokens.SURFACE : COLOR_PURPLE;
   }
 
   // ===================== 版本更新 / 鸿蒙安装帮助（1.2.16） =====================
@@ -5667,7 +5727,7 @@ struct Index {
       },
       secondaryButton: {
         value: this.textOf($r('app.string.h2_common_delete')),
-        fontColor: '#D95F1A',
+        fontColor: Tokens.RISK_MEDIUM,
         action: () => { this.removeChatSession(item); }
       }
     });
@@ -7089,9 +7149,9 @@ struct Index {
     const height = context.height;
     if (width <= 0 || height <= 0) return;
     context.clearRect(0, 0, width, height);
-    context.fillStyle = '#0F172A';
+    context.fillStyle = Tokens.VOICE_BG;
     context.fillRect(0, 0, width, height);
-    context.strokeStyle = '#3B3363';
+    context.strokeStyle = Tokens.VOICE_SOFT;
     context.lineWidth = 0.5;
     for (let i = 1; i < 4; i++) {
       const y = height * i / 4;
@@ -7109,7 +7169,7 @@ struct Index {
       if (sample > max) max = sample;
     }
     const span = Math.max(1, max - min);
-    context.strokeStyle = '#A78BFA';
+    context.strokeStyle = Tokens.MUTED;
     context.lineWidth = 1.5;
     context.beginPath();
     for (let i = 0; i < samples.length; i++) {
@@ -7851,7 +7911,7 @@ struct Index {
       if (value > max) max = value;
     }
     const span = Math.max(max - min, 0.0001);
-    ctx.strokeStyle = '#E9E7F5';
+    ctx.strokeStyle = Tokens.BORDER;
     ctx.lineWidth = 1;
     for (let i = 0; i <= 3; i++) {
       const y = height * i / 3;
@@ -7862,7 +7922,7 @@ struct Index {
     }
     this.strokeMetricSeries(ctx, primary, COLOR_PURPLE, min, span, width, height);
     if (secondary.length > 0) {
-      this.strokeMetricSeries(ctx, secondary, '#2E6B57', min, span, width, height);
+      this.strokeMetricSeries(ctx, secondary, Tokens.GREEN, min, span, width, height);
     }
   }
 
@@ -9989,14 +10049,14 @@ struct Index {
   @Builder
   private loginRoleChip(label: string, coach: boolean): void {
     Row() {
-      Text(label).fontSize(11).fontWeight(FontWeight.Medium)
-        .fontColor(this.loginRole === (coach ? 'coach' : 'user') ? '#FFFFFF' : COLOR_SUB)
+      Text(label).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
+        .fontColor(this.loginRole === (coach ? 'coach' : 'user') ? Tokens.SURFACE : COLOR_SUB)
     }
-    .layoutWeight(1).height(44).justifyContent(FlexAlign.Center).borderRadius(24)
-    .backgroundColor(this.loginRole === (coach ? 'coach' : 'user') ? COLOR_PURPLE : '#FFFFFF')
+    .layoutWeight(1).height(44).justifyContent(FlexAlign.Center).borderRadius(Tokens.RADIUS_CARD)
+    .backgroundColor(this.loginRole === (coach ? 'coach' : 'user') ? COLOR_PURPLE : Tokens.SURFACE)
     .border({
       width: 1,
-      color: this.loginRole === (coach ? 'coach' : 'user') ? COLOR_PURPLE : '#E6E3F4'
+      color: this.loginRole === (coach ? 'coach' : 'user') ? COLOR_PURPLE : Tokens.BORDER
     })
     .onClick(() => {
       this.loginRole = coach ? 'coach' : 'user';
@@ -10013,18 +10073,18 @@ struct Index {
         .onClick(() => { this.loginLangVisible = false; })
       Column() {
         Text($r('app.string.lp_language'))
-          .fontSize(16).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           .width('100%').textAlign(TextAlign.Center).padding({ top: 18, bottom: 10 })
         Scroll() {
           Column() {
             ForEach(this.languageCodes, (code: string, index: number) => {
               Row() {
-                Text(this.languageLabels[index]).fontSize(14)
+                Text(this.languageLabels[index]).fontSize(Tokens.FONT_SECTION)
                   .fontColor(this.language === code ? COLOR_PURPLE : COLOR_INK)
                   .fontWeight(this.language === code ? FontWeight.Medium : FontWeight.Normal)
                   .layoutWeight(1).textAlign(TextAlign.Start)
                 if (this.language === code) {
-                  Text('✓').fontSize(14).fontColor(COLOR_PURPLE)
+                  Text('✓').fontSize(Tokens.FONT_SECTION).fontColor(COLOR_PURPLE)
                 }
               }
               .width('100%').height(46).padding({ left: 22, right: 22 })
@@ -10038,14 +10098,14 @@ struct Index {
         .constraintSize({ maxHeight: 414 })
         .scrollBar(BarState.Off)
         Row() {
-          Text($r('app.string.h6_cancel')).fontSize(14).fontColor(COLOR_SUB)
+          Text($r('app.string.h6_cancel')).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_SUB)
         }
         .width('100%').height(52).justifyContent(FlexAlign.Center)
-        .border({ width: { top: 1 }, color: '#F0EEF8' })
+        .border({ width: { top: 1 }, color: Tokens.LAVENDER })
         .onClick(() => { this.loginLangVisible = false; })
       }
       .width('100%')
-      .backgroundColor('#FFFFFF')
+      .backgroundColor(Tokens.SURFACE)
       .borderRadius({ topLeft: 24, topRight: 24 })
       .constraintSize({ maxHeight: '75%' })
     }
@@ -10062,22 +10122,22 @@ struct Index {
             Image($r('app.media.ic_logo_leaf')).width(38).height(38).objectFit(ImageFit.Contain)
               .draggable(false)
           }
-          .width(72).height(72).borderRadius(36)
+          .width(72).height(72).borderRadius(Tokens.RADIUS_CARD)
           .linearGradient({
             angle: 0,
-            colors: [['#DCD5FF', 0.0], ['#C9C0FF', 1.0]]
+            colors: [[Tokens.LILAC, 0.0], [Tokens.LILAC, 1.0]]
           })
           // 品牌：22sp medium + CARE CLOUD 9sp letterSpacing 0.22em
-          Text($r('app.string.lp_brand')).fontSize(22).fontWeight(FontWeight.Medium)
+          Text($r('app.string.lp_brand')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .letterSpacing(0.44).fontColor(COLOR_INK).margin({ top: 16 })
-          Text($r('app.string.lp_brand_en')).fontSize(9).fontWeight(FontWeight.Medium)
+          Text($r('app.string.lp_brand_en')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
             .letterSpacing(1.98).fontColor(COLOR_MUTED).margin({ top: 4 })
           // 标题：34sp medium 两行，行距 2dp（Noto 行高 1.448em + 2dp ≈ 51）
-          Text($r('app.string.lp_title')).fontSize(34).fontWeight(FontWeight.Medium)
+          Text($r('app.string.lp_title')).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium)
             .lineHeight(51).fontColor(COLOR_INK).width('100%').textAlign(TextAlign.Start)
             .margin({ top: 30 })
           // 副标题：13sp，行距 5dp（13*1.448+5 ≈ 24）
-          Text($r('app.string.lp_sub')).fontSize(13).lineHeight(24).fontColor(COLOR_SUB)
+          Text($r('app.string.lp_sub')).fontSize(Tokens.FONT_BODY).lineHeight(24).fontColor(COLOR_SUB)
             .width('100%').textAlign(TextAlign.Start).margin({ top: 10 })
           // 角色 chip：用户端 / 康养师端（等宽、44 高、圆角 24）
           Row({ space: 8 }) {
@@ -10087,9 +10147,9 @@ struct Index {
           .width('100%').height(44).margin({ top: 20 })
           // 登录卡片：白底 / 圆角 28 / 1dp care_border / padding 20
           Column() {
-            Text($r('app.string.lp_welcome_back')).fontSize(9).fontWeight(FontWeight.Medium)
+            Text($r('app.string.lp_welcome_back')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
               .letterSpacing(1.44).fontColor(COLOR_PURPLE)
-            Text($r('app.string.lp_card_title')).fontSize(20).fontWeight(FontWeight.Medium)
+            Text($r('app.string.lp_card_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK).margin({ top: 4 })
             // 账号（outlined + 浮动 label）
             Stack({ alignContent: Alignment.TopStart }) {
@@ -10098,14 +10158,14 @@ struct Index {
                 text: this.phone
               })
                 .type(InputType.Normal)
-                .fontSize(14).fontColor(COLOR_INK)
+                .fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
                 .placeholderColor(COLOR_MUTED).placeholderFont({ size: 14 })
                 .height(56).width('100%')
                 .padding({ left: 16, right: 16 })
-                .backgroundColor('#FFFFFF')
+                .backgroundColor(Tokens.SURFACE)
                 .border({
                   width: this.loginAccountFocus ? 2 : 1,
-                  color: this.loginAccountFocus ? COLOR_PURPLE : '#949494',
+                  color: this.loginAccountFocus ? COLOR_PURPLE : Tokens.RISK_UNKNOWN,
                   radius: 18
                 })
                 .caretColor(COLOR_PURPLE)
@@ -10114,9 +10174,9 @@ struct Index {
                 .onFocus(() => { this.loginAccountFocus = true; })
                 .onBlur(() => { this.loginAccountFocus = false; })
               if (this.loginAccountFloat()) {
-                Text(this.loginAccountHintText()).fontSize(12)
+                Text(this.loginAccountHintText()).fontSize(Tokens.FONT_BODY)
                   .fontColor(this.loginAccountFocus ? COLOR_PURPLE : COLOR_SUB)
-                  .backgroundColor('#FFFFFF').padding({ left: 4, right: 4 })
+                  .backgroundColor(Tokens.SURFACE).padding({ left: 4, right: 4 })
                   .offset({ x: 14, y: -9 })
               }
             }
@@ -10129,14 +10189,14 @@ struct Index {
               })
                 .type(this.loginPasswordVisible ? InputType.Normal : InputType.Password)
                 .showPasswordIcon(false)
-                .fontSize(14).fontColor(COLOR_INK)
+                .fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
                 .placeholderColor(COLOR_MUTED).placeholderFont({ size: 14 })
                 .height(56).width('100%')
                 .padding({ left: 16, right: 48 })
-                .backgroundColor('#FFFFFF')
+                .backgroundColor(Tokens.SURFACE)
                 .border({
                   width: this.loginPasswordFocus ? 2 : 1,
-                  color: this.loginPasswordFocus ? COLOR_PURPLE : '#949494',
+                  color: this.loginPasswordFocus ? COLOR_PURPLE : Tokens.RISK_UNKNOWN,
                   radius: 18
                 })
                 .caretColor(COLOR_PURPLE)
@@ -10146,9 +10206,9 @@ struct Index {
                 .onBlur(() => { this.loginPasswordFocus = false; })
                 .onSubmit(() => { this.login(); })
               if (this.loginPasswordFloat()) {
-                Text($r('app.string.lp_password_hint')).fontSize(12)
+                Text($r('app.string.lp_password_hint')).fontSize(Tokens.FONT_BODY)
                   .fontColor(this.loginPasswordFocus ? COLOR_PURPLE : COLOR_SUB)
-                  .backgroundColor('#FFFFFF').padding({ left: 4, right: 4 })
+                  .backgroundColor(Tokens.SURFACE).padding({ left: 4, right: 4 })
                   .offset({ x: 14, y: -9 })
               }
               // Android 同款可见眼睛图标（Material visibility / visibility_off）
@@ -10162,10 +10222,10 @@ struct Index {
             // 连接设置：服务器地址行（默认隐藏，点击底部「连接设置」展开）
             if (this.loginShowServer) {
               TextInput({ placeholder: $r('app.string.lp_server_hint'), text: this.loginServer })
-                .fontSize(12).height(50).width('100%')
+                .fontSize(Tokens.FONT_BODY).height(50).width('100%')
                 .padding({ left: 14, right: 14 })
-                .backgroundColor('#FFFFFF')
-                .border({ width: 1, color: '#949494', radius: 16 })
+                .backgroundColor(Tokens.SURFACE)
+                .border({ width: 1, color: Tokens.RISK_UNKNOWN, radius: 16 })
                 .caretColor(COLOR_PURPLE)
                 .onChange((value: string) => { this.loginServer = value; })
                 .margin({ top: 12 })
@@ -10174,40 +10234,40 @@ struct Index {
             Row() {
               Text(this.submitting ? this.textOf($r('app.string.lp_action_loading'))
                 : this.textOf($r('app.string.lp_action')))
-                .fontSize(14).fontWeight(FontWeight.Medium).fontColor('#FFFFFF')
+                .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(Tokens.SURFACE)
             }
-              .width('100%').height(42).borderRadius(21).justifyContent(FlexAlign.Center)
+              .width('100%').height(42).borderRadius(Tokens.RADIUS_CARD).justifyContent(FlexAlign.Center)
               .backgroundColor(COLOR_PURPLE)
               .shadow({ radius: 8, color: 'rgba(32,33,47,0.18)', offsetY: 2 })
               .margin({ top: 24 })
               .onClick(() => { this.login(); })
             if (this.error.length > 0) {
-              Text(localizeError(this.error)).fontSize(12).fontColor(COLOR_RED)
+              Text(localizeError(this.error)).fontSize(Tokens.FONT_BODY).fontColor(COLOR_RED)
                 .width('100%').textAlign(TextAlign.Center).margin({ top: 16 })
             }
             // 第一次来？注册新账号 / 注册康养师
             Row({ space: 4 }) {
-              Text($r('app.string.lp_first_time')).fontSize(11).fontColor(COLOR_MUTED)
+              Text($r('app.string.lp_first_time')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_MUTED)
               Text(this.loginRoleIsCoach() ? this.textOf($r('app.string.lp_register_coach'))
                 : this.textOf($r('app.string.lp_register')))
-                .fontSize(11).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE)
+                .fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.openRegister(); })
             }
             .width('100%').justifyContent(FlexAlign.Center).margin({ top: 22 })
           }
           .alignItems(HorizontalAlign.Start)
           .padding(20).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(28)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 26 })
           // 底部：语言 / 连接设置 / 免责声明
-          Text($r('app.string.lp_language')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.lp_language')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .padding(8).margin({ top: 8 })
             .onClick(() => { this.loginLangVisible = true; })
-          Text($r('app.string.lp_connection')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.lp_connection')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .padding(8).margin({ top: 14 })
             .onClick(() => { this.loginShowServer = !this.loginShowServer; })
-          Text($r('app.string.lp_disclaimer')).fontSize(9).fontColor(COLOR_MUTED)
+          Text($r('app.string.lp_disclaimer')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
             .width('100%').textAlign(TextAlign.Center).lineHeight(17)
             .margin({ top: 18 })
         }
@@ -10225,7 +10285,7 @@ struct Index {
     .width('100%').height('100%')
     .linearGradient({
       angle: 135,
-      colors: [['#F3F0FF', 0.0], ['#FBF8FF', 0.5], ['#F1FBF9', 1.0]]
+      colors: [[Tokens.BG, 0.0], [Tokens.SOFT, 0.5], [Tokens.BG, 1.0]]
     })
   }
 
@@ -10361,11 +10421,11 @@ struct Index {
       Stack() {
         Image(icon).width(18).height(18)
       }
-      .width(36).height(36).borderRadius(18).backgroundColor(circleBg)
-      Text(label).fontSize(10).fontColor(COLOR_INK).margin({ top: 7 })
+      .width(36).height(36).borderRadius(Tokens.RADIUS_CARD).backgroundColor(circleBg)
+      Text(label).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).margin({ top: 7 })
     }
     .width(92).height(94).justifyContent(FlexAlign.Center)
-    .backgroundColor(COLOR_CARD).borderRadius(24)
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .onClick(() => {
       if (target === 'voice') {
@@ -10388,7 +10448,7 @@ struct Index {
   private hpNavItem(iconOn: Resource, iconOff: Resource, label: ResourceStr, target: string): void {
     Column() {
       Image(this.page === target ? iconOn : iconOff).width(24).height(24)
-      Text(label).fontSize(10).margin({ top: 3 })
+      Text(label).fontSize(Tokens.FONT_CAPTION).margin({ top: 3 })
         .fontColor(this.page === target ? COLOR_PURPLE : COLOR_SUB)
         .fontWeight(this.page === target ? FontWeight.Medium : FontWeight.Normal)
     }
@@ -10412,21 +10472,21 @@ struct Index {
   private hpGuidanceBox(): void {
     Column() {
       Text(this.guidanceSlotTag())
-        .fontSize(9).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
+        .fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
       AiProgressRow({ running: this.guidanceLoading, template: this.textOf($r('app.string.an_guidance')) })
       if (!this.guidanceLoading) {
         Text((this.guidance.headline ?? '').length > 0 ? (this.guidance.headline ?? '')
           : this.textOf($r('app.string.hp_hero_body')))
-          .fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           .lineHeight(21).margin({ top: 8 })
         ForEach(this.guidanceAdviceRows(), (advice: GuidanceAdvice) => {
           Column() {
             if ((advice.title ?? '').length > 0) {
-              Text(advice.title ?? '').fontSize(10).fontWeight(FontWeight.Bold)
+              Text(advice.title ?? '').fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE_DEEP)
             }
             if ((advice.body ?? '').length > 0) {
-              Text(advice.body ?? '').fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+              Text(advice.body ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
                 .margin({ top: 2 })
             }
           }
@@ -10434,29 +10494,29 @@ struct Index {
         }, (advice: GuidanceAdvice, index: number) => `gd-adv-${index}`)
         if ((this.guidance.exercise ?? '').length > 0) {
           Column() {
-            Text(this.textOf($r('app.string.g_exercise'))).fontSize(10).fontWeight(FontWeight.Bold)
+            Text(this.textOf($r('app.string.g_exercise'))).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE)
-            Text(this.guidance.exercise ?? '').fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+            Text(this.guidance.exercise ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
           }
           .alignItems(HorizontalAlign.Start).width('100%').margin({ top: 8 })
         }
         if ((this.guidance.watch ?? []).length > 0) {
           Column() {
-            Text(this.textOf($r('app.string.g_watch'))).fontSize(10).fontWeight(FontWeight.Bold)
+            Text(this.textOf($r('app.string.g_watch'))).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE)
             Text((this.guidance.watch ?? []).join(this.textOf($r('app.string.w_list_sep'))))
-              .fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
           }
           .alignItems(HorizontalAlign.Start).width('100%').margin({ top: 8 })
         }
         if (this.guidanceUpdatedLabel().length > 0) {
-          Text(this.guidanceUpdatedLabel()).fontSize(8).fontColor(COLOR_MUTED).margin({ top: 8 })
+          Text(this.guidanceUpdatedLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 8 })
         }
       }
     }
     .alignItems(HorizontalAlign.Start).width('100%')
     .padding({ left: 18, right: 18, top: 14, bottom: 14 })
-    .backgroundColor('#F2FFFFFF').borderRadius(20)
+    .backgroundColor('#F2FFFFFF').borderRadius(Tokens.RADIUS_CARD)
     .margin({ top: 12 })
   }
 
@@ -10506,31 +10566,31 @@ struct Index {
     Row() {
       Stack() {
         Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : this.textOf($r('app.string.ui_ling')))
-          .fontSize(18).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
+          .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
       }
-      .width(46).height(46).borderRadius(23)
-      .linearGradient({ angle: 0, colors: [['#DCD5FF', 0.0], ['#C9C0FF', 1.0]] })
+      .width(46).height(46).borderRadius(Tokens.RADIUS_CARD)
+      .linearGradient({ angle: 0, colors: [[Tokens.LILAC, 0.0], [Tokens.LILAC, 1.0]] })
       Column({ space: 2 }) {
-        Text(this.hpGreeting()).fontSize(16).fontWeight(FontWeight.Medium)
+        Text(this.hpGreeting()).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-        Text(this.hpGreetingSub()).fontSize(10).fontColor(COLOR_SUB).maxLines(1)
+        Text(this.hpGreetingSub()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
       .alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
       Stack() {
         Image($r('app.media.hp_more_ink')).width(19).height(19)
       }
-      .width(42).height(42).borderRadius(21).backgroundColor(COLOR_CARD)
+      .width(42).height(42).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
       .border({ width: 1, color: COLOR_BORDER })
       .margin({ right: 8 })
       .onClick(() => { this.page = 'settings'; })
       Stack({ alignContent: Alignment.TopEnd }) {
         Image($r('app.media.hp_bell_ink')).width(20).height(20)
         Column()
-          .width(7).height(7).borderRadius(4).backgroundColor(COLOR_ONLINE_GREEN)
+          .width(7).height(7).borderRadius(Tokens.RADIUS_INPUT).backgroundColor(COLOR_ONLINE_GREEN)
           .margin({ top: 10, right: 10 })
       }
-      .width(42).height(42).borderRadius(21).backgroundColor(COLOR_CARD)
+      .width(42).height(42).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
       .border({ width: 1, color: COLOR_BORDER })
       .onClick(() => { this.page = 'dailyCare'; })
     }
@@ -10580,21 +10640,21 @@ struct Index {
       Column() {
         Row() {
           Column() {
-            Text(this.weatherEyebrow()).fontSize(9).fontColor(COLOR_PURPLE_DEEP)
-            Text(this.weatherCity).fontSize(12).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
+            Text(this.weatherEyebrow()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
+            Text(this.weatherCity).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
               .margin({ top: 4 })
-            Text(this.weatherDesc).fontSize(10).fontColor(COLOR_SUB).margin({ top: 4 })
+            Text(this.weatherDesc).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 4 })
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-          Text(this.weatherTemp).fontSize(30).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text(this.weatherTemp).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         }.width('100%').alignItems(VerticalAlign.Center)
-        Text(this.weatherEmoji()).fontSize(28).margin({ top: 2 }).alignSelf(ItemAlign.End)
-        Text(this.weatherMeta).fontSize(9).fontColor(COLOR_MUTED).margin({ top: 4 })
-        Text(this.weatherAdvice).fontSize(11).fontColor(COLOR_INK).lineHeight(17).margin({ top: 10 })
-        Text(this.weatherUpdated).fontSize(8).fontColor(COLOR_MUTED).margin({ top: 6 })
+        Text(this.weatherEmoji()).fontSize(Tokens.FONT_TITLE).margin({ top: 2 }).alignSelf(ItemAlign.End)
+        Text(this.weatherMeta).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 4 })
+        Text(this.weatherAdvice).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17).margin({ top: 10 })
+        Text(this.weatherUpdated).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 6 })
       }
       .alignItems(HorizontalAlign.Start)
-      .width('100%').padding(16).borderRadius(22)
-      .linearGradient({ angle: 90, colors: [['#EAF8F4', 0.0], ['#EEF6FF', 1.0]] })
+      .width('100%').padding(16).borderRadius(Tokens.RADIUS_CARD)
+      .linearGradient({ angle: 90, colors: [[Tokens.BG, 0.0], [Tokens.BG, 1.0]] })
       .margin({ top: 14 })
     }
   }
@@ -10604,13 +10664,13 @@ struct Index {
     Row({ space: 10 }) {
       Image($r('app.media.hp_heart_sos')).width(18).height(18)
       Column() {
-        Text($r('app.string.care_sos')).fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_HERMES)
-        Text($r('app.string.care_sos_hint')).fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
+        Text($r('app.string.care_sos')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_HERMES)
+        Text($r('app.string.care_sos_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).margin({ top: 2 })
       }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-      Text('›').fontSize(18).fontColor(COLOR_HERMES)
+      Text('›').fontSize(Tokens.FONT_METRIC).fontColor(COLOR_HERMES)
     }
-    .width('100%').padding(14).backgroundColor('#FFF4EC').borderRadius(18)
-    .border({ width: 1, color: '#F7C9A9' }).margin({ top: 12 })
+    .width('100%').padding(14).backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_CARD)
+    .border({ width: 1, color: Tokens.PEACH }).margin({ top: 12 })
     .onClick(() => { this.confirmSos(); })
   }
 
@@ -10631,14 +10691,14 @@ struct Index {
       Stack() {
         Image(icon).width(18).height(18)
       }
-      .width(38).height(38).borderRadius(19).backgroundColor(COLOR_LAVENDER)
-      Text(label).fontSize(10).fontColor(COLOR_INK)
+      .width(38).height(38).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_LAVENDER)
+      Text(label).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
       if (status.length > 0) {
-        Text(status).fontSize(8).fontColor(COLOR_MUTED).maxLines(1)
+        Text(status).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).maxLines(1)
       }
     }
     .layoutWeight(1).height(76).justifyContent(FlexAlign.Center)
-    .backgroundColor(COLOR_CARD).borderRadius(18)
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .onClick(() => {
       if (target === 'familyRecords') this.openFamilyRecords();
@@ -10659,7 +10719,7 @@ struct Index {
         this.homeHealthCard()
         this.dailyReportCard()
         this.homeReminderCard()
-        Text($r('app.string.hp_footer_home')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_footer_home')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').textAlign(TextAlign.Center).lineHeight(13)
           .margin({ top: 18 })
       }
@@ -10677,16 +10737,16 @@ struct Index {
       Stack() {
         Image($r('app.media.hp_leaf_purple')).width(22).height(22)
       }
-      .width(44).height(44).borderRadius(22)
+      .width(44).height(44).borderRadius(Tokens.RADIUS_CARD)
       .backgroundColor(COLOR_LAVENDER)
       Column() {
-        Text($r('app.string.hp_my_care_title')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-        Text($r('app.string.hp_my_care_sub')).fontSize(10).fontColor(COLOR_SUB).margin({ top: 3 })
+        Text($r('app.string.hp_my_care_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+        Text($r('app.string.hp_my_care_sub')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 3 })
       }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
-      Text('›').fontSize(18).fontColor(COLOR_MUTED)
+      Text('›').fontSize(Tokens.FONT_METRIC).fontColor(COLOR_MUTED)
     }
     .width('100%').padding({ left: 16, right: 16, top: 14, bottom: 14 })
-    .backgroundColor(COLOR_CARD).borderRadius(22)
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .margin({ top: 14 })
     .onClick(() => { this.page = 'myCare'; this.loadTodayReminders(); })
@@ -10698,37 +10758,37 @@ struct Index {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
           Column({ space: 2 }) {
-            Text($r('app.string.mycare_eyebrow')).fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.mycare_title')).fontSize(20).fontWeight(FontWeight.Bold)
+            Text($r('app.string.mycare_eyebrow')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.mycare_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTodayReminders(); this.loadGuidance(true); })
         }.width('100%').padding({ top: 14 })
         // 待办（Android careOnly 把待办移到最前）
         Column({ space: 6 }) {
           Row() {
-            Text($r('app.string.mycare_todo')).fontSize(14).fontWeight(FontWeight.Bold)
+            Text($r('app.string.mycare_todo')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK).layoutWeight(1)
-            Text(`${this.dailyReminders.length}`).fontSize(10).fontColor(COLOR_SUB)
+            Text(`${this.dailyReminders.length}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }.width('100%')
           if (this.remindersLoading) {
             AiProgressRow({ running: true, template: this.textOf($r('app.string.an_loading')) })
           } else if (this.dailyReminders.length === 0) {
-            Text($r('app.string.mycare_todo_empty')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            Text($r('app.string.mycare_todo_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
           } else {
             ForEach(this.dailyReminders.slice(0, 5), (item: ReminderItem) => {
               Row({ space: 8 }) {
-                Text(item.time ?? '').fontSize(11).fontColor(COLOR_PURPLE).width(46)
-                Text(item.title ?? '').fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
+                Text(item.time ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).width(46)
+                Text(item.title ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).layoutWeight(1)
                   .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
-                Text($r('app.string.h6_done')).fontSize(9).fontColor('#FFFFFF')
+                Text($r('app.string.h6_done')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
                   .backgroundColor(COLOR_GREEN).padding({ left: 8, right: 8, top: 3, bottom: 3 })
-                  .borderRadius(9)
+                  .borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => {
                     this.handleReminderAction('done', item.id ?? '', item.checkin ?? '');
                   })
@@ -10736,62 +10796,62 @@ struct Index {
             }, (item: ReminderItem, index: number) => `mytodo-${item.id ?? index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 每日康养准则：三餐 / 运动 / 其他
         Column({ space: 8 }) {
           Row() {
-            Text($r('app.string.mycare_guidelines')).fontSize(14).fontWeight(FontWeight.Bold)
+            Text($r('app.string.mycare_guidelines')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK).layoutWeight(1)
-            Text(this.guidanceSlotTag()).fontSize(9).fontColor(COLOR_PURPLE)
+            Text(this.guidanceSlotTag()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
           }.width('100%')
           if (this.guidanceLoading) {
             AiProgressRow({ running: true, template: this.textOf($r('app.string.an_guidance')) })
           } else {
-            Text(this.personalCareBasis()).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-            Text($r('app.string.mycare_meals')).fontSize(11).fontWeight(FontWeight.Bold)
+            Text(this.personalCareBasis()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+            Text($r('app.string.mycare_meals')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE_DEEP).margin({ top: 6 })
             Text(this.myCareMealsText().length > 0 ? this.myCareMealsText()
               : this.textOf($r('app.string.mycare_meals_empty')))
-              .fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
             if (this.personalCareActivity().length > 0) {
-              Text($r('app.string.mycare_exercise')).fontSize(11).fontWeight(FontWeight.Bold)
+              Text($r('app.string.mycare_exercise')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE_DEEP).margin({ top: 6 })
-              Text(this.personalCareActivity()).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+              Text(this.personalCareActivity()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
             }
             if (this.personalCareAvoid().length > 0) {
-              Text($r('app.string.mycare_other')).fontSize(11).fontWeight(FontWeight.Bold)
+              Text($r('app.string.mycare_other')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE_DEEP).margin({ top: 6 })
-              Text(this.personalCareAvoid()).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+              Text(this.personalCareAvoid()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
             }
             Row({ space: 8 }) {
-              Button($r('app.string.mycare_meals_link')).height(36).layoutWeight(1).fontSize(10)
-                .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              Button($r('app.string.mycare_meals_link')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.openDailyReport(false); })
-              Button($r('app.string.mycare_plan')).height(36).layoutWeight(1).fontSize(10)
-                .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              Button($r('app.string.mycare_plan')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                 .onClick(() => { this.openDailyGuidance(); })
             }.width('100%').margin({ top: 10 })
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // AI 今日行动
         Column({ space: 6 }) {
-          Text($r('app.string.mycare_ai_action')).fontSize(14).fontWeight(FontWeight.Bold)
+          Text($r('app.string.mycare_ai_action')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
           if (this.healthAiLoading) {
             AiProgressRow({ running: true, template: this.textOf($r('app.string.an_ai_overview')) })
           } else if ((this.healthAi.overall ?? '').length > 0) {
-            Text(this.healthAi.overall ?? '').fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            Text(this.healthAi.overall ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
           } else {
-            Text($r('app.string.mycare_ai_empty')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            Text($r('app.string.mycare_ai_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
           }
-          Button($r('app.string.mycare_retry')).height(36).width('100%').fontSize(10)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE).margin({ top: 6 })
+          Button($r('app.string.mycare_retry')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE).margin({ top: 6 })
             .enabled(!this.healthAiLoading)
             .onClick(() => { this.refreshHealthAi(); })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
-        Text($r('app.string.hp_footer_home')).fontSize(9).fontColor(COLOR_MUTED)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        Text($r('app.string.hp_footer_home')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').textAlign(TextAlign.Center).lineHeight(13).margin({ top: 10 })
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -10813,31 +10873,31 @@ struct Index {
   private personalCareCard(): void {
     Column({ space: 6 }) {
       Row() {
-        Text($r('app.string.hp_care_title')).fontSize(14).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_care_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).layoutWeight(1)
-        Text($r('app.string.hp_more')).fontSize(10).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hp_more')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openDailyGuidance(); })
       }.width('100%')
       if (this.personalCareLoading) {
-        Text($r('app.string.an_loading')).fontSize(10).fontColor(COLOR_SUB)
+        Text($r('app.string.an_loading')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
       } else {
-        Text(this.personalCareBasis()).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+        Text(this.personalCareBasis()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
         if (this.personalCareActivity().length > 0) {
-          Text(`动：${this.personalCareActivity()}`).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          Text(`动：${this.personalCareActivity()}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         }
         if (this.personalCareMeals().length > 0) {
-          Text(`吃：${this.personalCareMeals()}`).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          Text(`吃：${this.personalCareMeals()}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         }
         if (this.personalCareAvoid().length > 0) {
-          Text(`少碰：${this.personalCareAvoid()}`).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          Text(`少碰：${this.personalCareAvoid()}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         }
         Text(this.drReportDone() ? $r('app.string.pc_meal_done')
           : $r('app.string.pc_meal_todo'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 4 })
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 4 })
       }
     }
     .alignItems(HorizontalAlign.Start).width('100%')
-    .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+    .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER }).margin({ top: 14 })
     .onClick(() => { this.openDailyGuidance(); })
   }
@@ -10847,33 +10907,33 @@ struct Index {
   private homeReminderCard(): void {
     Column({ space: 6 }) {
       Row() {
-        Text($r('app.string.rem_title')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).layoutWeight(1)
-        Text($r('app.string.hr_subtitle')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.rem_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).layoutWeight(1)
+        Text($r('app.string.hr_subtitle')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
       }.width('100%')
-      Text($r('app.string.hr_hint')).fontSize(9).fontColor(COLOR_SUB)
+      Text($r('app.string.hr_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       if (this.reminderTips.length === 0) {
         Text($r('app.string.hr_empty'))
-          .fontSize(10).fontColor(COLOR_MUTED).lineHeight(15).margin({ top: 4 })
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_MUTED).lineHeight(15).margin({ top: 4 })
       } else {
         ForEach(this.reminderTips, (item: ReminderItem) => {
           Row() {
-            Text(item.time ?? '').fontSize(12).fontColor(COLOR_PURPLE_DEEP).width(52)
-            Text(item.title ?? '').fontSize(11).fontColor(COLOR_INK)
+            Text(item.time ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE_DEEP).width(52)
+            Text(item.title ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
           }.width('100%').padding({ top: 4, bottom: 4 })
         }, (item: ReminderItem, index: number) => `hr-${item.id ?? ''}-${index}`)
       }
       Row({ space: 8 }) {
-        Button($r('app.string.hr_voice')).height(38).layoutWeight(1).fontSize(11)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.hr_voice')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.startVoiceInput(); })
-        Button($r('app.string.hr_manual')).height(38).layoutWeight(1).fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.hr_manual')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'dailyCare'; })
       }.width('100%').margin({ top: 8 })
     }
     .alignItems(HorizontalAlign.Start).width('100%')
-    .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+    .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER }).margin({ top: 14 })
   }
 
@@ -10932,23 +10992,23 @@ struct Index {
         Stack() {
           Image($r('app.media.hp_chat_leaf_24')).width(24).height(24)
         }
-        .width(44).height(44).borderRadius(22)
-        .linearGradient({ angle: 0, colors: [['#DCD5FF', 0.0], ['#C9C0FF', 1.0]] })
+        .width(44).height(44).borderRadius(Tokens.RADIUS_CARD)
+        .linearGradient({ angle: 0, colors: [[Tokens.LILAC, 0.0], [Tokens.LILAC, 1.0]] })
         Column() {
           Row() {
-            Text($r('app.string.hp_chat_title')).fontSize(17).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_chat_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK)
-            Column().width(6).height(6).borderRadius(3).backgroundColor(COLOR_ONLINE_GREEN)
+            Column().width(6).height(6).borderRadius(Tokens.RADIUS_INPUT).backgroundColor(COLOR_ONLINE_GREEN)
               .margin({ left: 6 })
           }.alignItems(VerticalAlign.Center)
-          Text($r('app.string.hp_chat_sub')).fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.hp_chat_sub')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .margin({ top: 2 }).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
         }
         .alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
         Stack() {
           Image($r('app.media.hp_chat_hist_ink')).width(19).height(19)
         }
-        .width(40).height(40).borderRadius(20).backgroundColor(COLOR_CARD)
+        .width(40).height(40).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ right: 8 })
         .onClick(() => {
           this.showChatSessions = !this.showChatSessions;
@@ -10958,13 +11018,13 @@ struct Index {
         Stack() {
           Image($r('app.media.hp_chat_records_ink')).width(19).height(19)
         }
-        .width(40).height(40).borderRadius(20).backgroundColor(COLOR_CARD)
+        .width(40).height(40).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ right: 8 })
         .onClick(() => { this.page = 'records'; })
         Stack() {
-          Text('⋯').fontSize(18).fontColor(COLOR_INK)
+          Text('⋯').fontSize(Tokens.FONT_METRIC).fontColor(COLOR_INK)
         }
-        .width(40).height(40).borderRadius(20).backgroundColor(COLOR_CARD)
+        .width(40).height(40).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
         .border({ width: 1, color: COLOR_BORDER })
         .onClick(() => {
           this.chatMoreOpen = !this.chatMoreOpen;
@@ -10977,48 +11037,48 @@ struct Index {
       if (this.chatMoreOpen) {
         Column({ space: 8 }) {
           Row() {
-            Text('···').fontSize(12).fontColor(COLOR_SUB).layoutWeight(1)
-            Text($r('app.string.hp_more')).fontSize(11).fontColor(COLOR_PURPLE)
+            Text('···').fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).layoutWeight(1)
+            Text($r('app.string.hp_more')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.chatMoreOpen = false; })
           }.width('100%')
           Row({ space: 8 }) {
-            Text(this.textOf($r('app.string.hui_8adb086c297e'))).fontSize(10)
-              .fontColor('#FFFFFF').backgroundColor(COLOR_PURPLE)
-              .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
+            Text(this.textOf($r('app.string.hui_8adb086c297e'))).fontSize(Tokens.FONT_CAPTION)
+              .fontColor(Tokens.SURFACE).backgroundColor(COLOR_PURPLE)
+              .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
               .onClick(() => { this.newChat(); this.chatMoreOpen = false; })
-            Text(this.textOf($r('app.string.hui_28ff5ffe95bb'))).fontSize(10)
-              .fontColor(this.showChatHealth ? '#FFFFFF' : COLOR_PURPLE)
-              .backgroundColor(this.showChatHealth ? COLOR_PURPLE : '#F4F2FF')
-              .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
+            Text(this.textOf($r('app.string.hui_28ff5ffe95bb'))).fontSize(Tokens.FONT_CAPTION)
+              .fontColor(this.showChatHealth ? Tokens.SURFACE : COLOR_PURPLE)
+              .backgroundColor(this.showChatHealth ? COLOR_PURPLE : Tokens.BG)
+              .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
               .onClick(() => { this.showChatHealth = !this.showChatHealth; })
-            Text(this.enableThinking ? $r('app.string.ui_think_on') : $r('app.string.ui_think_off')).fontSize(10)
-              .fontColor(this.enableThinking ? '#FFFFFF' : COLOR_PURPLE)
-              .backgroundColor(this.enableThinking ? COLOR_PURPLE : '#F4F2FF')
-              .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
+            Text(this.enableThinking ? $r('app.string.ui_think_on') : $r('app.string.ui_think_off')).fontSize(Tokens.FONT_CAPTION)
+              .fontColor(this.enableThinking ? Tokens.SURFACE : COLOR_PURPLE)
+              .backgroundColor(this.enableThinking ? COLOR_PURPLE : Tokens.BG)
+              .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
               .onClick(() => { this.enableThinking = !this.enableThinking; })
-            Text(this.textOf($r('app.string.hui_c33ca2dc8099'))).fontSize(10)
-              .fontColor('#B42318').backgroundColor('#FEF3F2')
-              .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
+            Text(this.textOf($r('app.string.hui_c33ca2dc8099'))).fontSize(Tokens.FONT_CAPTION)
+              .fontColor(Tokens.RISK_HIGH).backgroundColor(Tokens.PEACH)
+              .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
               .onClick(() => { this.openEscalation(); this.chatMoreOpen = false; })
             if (this.familyMembers.length > 1) {
-              Text(this.textOf($r('app.string.hui_c1ee9f019045'))).fontSize(10)
-                .fontColor(this.chatMemberPicker ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(this.chatMemberPicker ? COLOR_PURPLE : '#F4F2FF')
-                .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(12)
+              Text(this.textOf($r('app.string.hui_c1ee9f019045'))).fontSize(Tokens.FONT_CAPTION)
+                .fontColor(this.chatMemberPicker ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(this.chatMemberPicker ? COLOR_PURPLE : Tokens.BG)
+                .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.chatMemberPicker = !this.chatMemberPicker; })
             }
           }.width('100%')
           if (this.chatMemberPicker) {
             Row({ space: 6 }) {
               ForEach(this.familyMembers, (member: FamilyMemberInfo) => {
-                Text(member.name ?? $r('app.string.fa_member')).fontSize(10)
-                  .fontColor(member.id === this.memberId ? '#FFFFFF' : COLOR_PURPLE)
-                  .backgroundColor(member.id === this.memberId ? COLOR_PURPLE : '#F4F2FF')
-                  .padding({ left: 10, right: 10, top: 5, bottom: 5 }).borderRadius(12)
+                Text(member.name ?? $r('app.string.fa_member')).fontSize(Tokens.FONT_CAPTION)
+                  .fontColor(member.id === this.memberId ? Tokens.SURFACE : COLOR_PURPLE)
+                  .backgroundColor(member.id === this.memberId ? COLOR_PURPLE : Tokens.BG)
+                  .padding({ left: 10, right: 10, top: 5, bottom: 5 }).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.switchChatMember(member); })
               }, (member: FamilyMemberInfo, index: number) => member.id ?? `${index}`)
               Blank()
-              Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(10).fontColor(COLOR_SUB)
+              Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 .onClick(() => { this.chatMemberPicker = false; })
             }.width('100%')
           }
@@ -11026,26 +11086,26 @@ struct Index {
             Column({ space: 4 }) {
               Row() {
                 Text(this.tpl($r('app.string.tpl_completeness'), [`${this.completeness}`]))
-                  .fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
-                Text($r('app.string.view_records')).fontSize(9).fontColor(COLOR_PURPLE)
+                  .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+                Text($r('app.string.view_records')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
                   .onClick(() => { this.page = 'records'; })
               }.width('100%')
               if (this.missing.length > 0) {
                 Text(this.tpl($r('app.string.tpl_missing_prefix'), [`${this.missing.join(this.textOf($r('app.string.w_list_sep')))}`]))
-                  .fontSize(9).fontColor('#B65A1C')
+                  .fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.WARNING)
               }
               if ((this.persona.summary ?? '').length > 0) {
-                Text(this.persona.summary ?? '').fontSize(10).fontColor(COLOR_SUB).maxLines(2)
+                Text(this.persona.summary ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).maxLines(2)
               }
               Text(this.tpl($r('app.string.tpl_recent_checkup'), [`${this.latestCheckup()?.checkup_date ?? this.textOf($r('app.string.w_none'))}`, `${(this.dossier.documents ?? []).length}`]))
-                .fontSize(9).fontColor(COLOR_SUB)
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
-            .backgroundColor('#F2EFFF').borderRadius(14)
+            .backgroundColor(Tokens.LAVENDER).borderRadius(Tokens.RADIUS_INPUT)
           }
         }
         .alignItems(HorizontalAlign.Start).width('100%')
         .padding(14).backgroundColor(COLOR_CARD)
-        .borderRadius(20).border({ width: 1, color: COLOR_BORDER })
+        .borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
         .margin({ left: 18, right: 18, bottom: 8 })
       }
       // ===== 历史问询面板（对齐 Android showHistory 列表） =====
@@ -11054,38 +11114,38 @@ struct Index {
           Row({ space: 8 }) {
             TextInput({ placeholder: $r('app.string.hmsg_cb5cf8f77464'), text: this.chatSearch })
               .onChange((v: string) => { this.chatSearch = v; }).height(34).layoutWeight(1)
-              .backgroundColor('#F7F5FF').fontSize(11).borderRadius(10)
-            Text(this.textOf($r('app.string.hui_8adb086c297e'))).fontSize(10).fontColor('#FFFFFF')
+              .backgroundColor(Tokens.BG).fontSize(Tokens.FONT_CAPTION).borderRadius(Tokens.RADIUS_INPUT)
+            Text(this.textOf($r('app.string.hui_8adb086c297e'))).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
               .backgroundColor(COLOR_PURPLE).padding({ left: 12, right: 12, top: 8, bottom: 8 })
-              .borderRadius(10).onClick(() => { this.newChat(); })
-            Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(10).fontColor(COLOR_SUB)
+              .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.newChat(); })
+            Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               .onClick(() => { this.showChatSessions = false; })
           }.width('100%').alignItems(VerticalAlign.Center)
           AiProgressRow({ running: this.chatSessionsLoading, template: this.textOf($r('app.string.an_loading')) })
           if (!this.chatSessionsLoading && this.visibleChatSessions().length === 0) {
-            Text($r('app.string.hui_659beec76707')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.hui_659beec76707')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else if (this.visibleChatSessions().length > 0) {
             List({ space: 4 }) {
               ForEach(this.visibleChatSessions(), (session: ConversationItem, index: number) => {
                 ListItem() {
                   Column({ space: 4 }) {
                     if (this.chatMonthChanged(index)) {
-                      Text(this.chatMonthOf(session)).fontSize(9).fontColor(COLOR_SUB)
+                      Text(this.chatMonthOf(session)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                         .fontWeight(FontWeight.Medium).width('100%').padding({ top: 4 })
                     }
                     Row({ space: 6 }) {
                     Column({ space: 2 }) {
                       Text(session.title ?? this.textOf($r('app.string.hp_chat_default_title')))
-                        .fontSize(11).fontColor(COLOR_INK)
+                        .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                         .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
                       Text(this.tpl($r('app.string.tpl_message_count'), [`${session.total_messages ?? 0}`]))
-                        .fontSize(9).fontColor(COLOR_SUB)
+                        .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                     }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-                    Text($r('app.string.hui_65fc81e16119')).fontSize(9).fontColor(COLOR_PURPLE)
+                    Text($r('app.string.hui_65fc81e16119')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
                       .onClick(() => { this.openChatSession(session); this.showChatSessions = false; })
-                    Text($r('app.string.hui_3755f56f2f83')).fontSize(9).fontColor('#D95F1A')
+                    Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM)
                       .onClick(() => { this.confirmRemoveChatSession(session); })
-                    }.padding(8).width('100%').backgroundColor('#F7F5FF').borderRadius(10)
+                    }.padding(8).width('100%').backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
                   }.width('100%')
                 }
               }, (session: ConversationItem, index: number) => `${this.sessionId(session)}-${index}`)
@@ -11094,21 +11154,21 @@ struct Index {
         }
         .alignItems(HorizontalAlign.Start).width('100%')
         .padding(14).backgroundColor(COLOR_CARD)
-        .borderRadius(20).border({ width: 1, color: COLOR_BORDER })
+        .borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
         .margin({ left: 18, right: 18, bottom: 8 })
       }
       if (!this.consentAccepted) {
         Column({ space: 6 }) {
-          Text($r('app.string.hui_df3f35d450f2')).fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-          Text($r('app.string.hui_7243f790257e')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-          Text(this.consentLoading ? '…' : $r('app.string.ui_agree_continue')).fontSize(11).fontColor('#FFFFFF')
+          Text($r('app.string.hui_df3f35d450f2')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.hui_7243f790257e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+          Text(this.consentLoading ? '…' : $r('app.string.ui_agree_continue')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
             .backgroundColor(COLOR_PURPLE).padding({ left: 14, right: 14, top: 6, bottom: 6 })
-            .borderRadius(14).enabled(!this.consentLoading)
+            .borderRadius(Tokens.RADIUS_INPUT).enabled(!this.consentLoading)
             .onClick(() => { this.acceptConsent(); })
         }
         .alignItems(HorizontalAlign.Start).width('100%').padding(12)
         .backgroundColor(COLOR_CARD).margin({ left: 18, right: 18, bottom: 8 })
-        .borderRadius(14).border({ width: 1, color: COLOR_BORDER })
+        .borderRadius(Tokens.RADIUS_INPUT).border({ width: 1, color: COLOR_BORDER })
       }
       // ===== 消息列表（用户紫右 / AI 白左，长按显示操作） =====
       List({ space: 0 }) {
@@ -11138,46 +11198,46 @@ struct Index {
       }
       if (this.safetyNotice.length > 0) {
         Row() {
-          Text(this.safetyNotice).fontSize(10).fontColor('#B42318').layoutWeight(1)
-          Text($r('app.string.hui_01e687206f11')).fontSize(10).fontColor('#B42318')
+          Text(this.safetyNotice).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH).layoutWeight(1)
+          Text($r('app.string.hui_01e687206f11')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH)
             .onClick(() => { this.openEscalation(); })
-          Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(10).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.safetyNotice = ''; })
-        }.padding(10).width('100%').backgroundColor('#FEF3F2')
+        }.padding(10).width('100%').backgroundColor(Tokens.PEACH)
       }
       if (this.attachmentUrl.length > 0) {
         Row({ space: 8 }) {
           Text(this.tpl($r('app.string.tpl_attachment'), [`${this.attachmentName}`]))
-            .fontSize(10).fontColor(COLOR_PURPLE).layoutWeight(1)
-          Text($r('app.string.hui_2f752c005ec5')).fontSize(10).fontColor('#D95F1A')
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).layoutWeight(1)
+          Text($r('app.string.hui_2f752c005ec5')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM)
             .onClick(() => { this.attachmentUrl = ''; this.attachmentName = ''; })
         }.padding({ left: 18, right: 18 })
       }
       // ===== 默认问题 chips（第 1 个：今日我身体状态如何？） =====
       Scroll() {
         Row({ space: 8 }) {
-          Text($r('app.string.hp_chat_quick_daily')).fontSize(10).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_chat_quick_daily')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE_DEEP).height(38)
-            .padding({ left: 14, right: 14 }).borderRadius(19)
-            .backgroundColor(COLOR_CARD).border({ width: 1, color: '#E6E3F4' })
+            .padding({ left: 14, right: 14 }).borderRadius(Tokens.RADIUS_CARD)
+            .backgroundColor(COLOR_CARD).border({ width: 1, color: Tokens.BORDER })
             .textAlign(TextAlign.Center)
             .onClick(() => { this.hpSendQuick(this.textOf($r('app.string.hp_chat_quick_daily'))); })
-          Text($r('app.string.hp_chat_quick_sleep')).fontSize(10).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_chat_quick_sleep')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE_DEEP).height(38)
-            .padding({ left: 14, right: 14 }).borderRadius(19)
-            .backgroundColor(COLOR_CARD).border({ width: 1, color: '#E6E3F4' })
+            .padding({ left: 14, right: 14 }).borderRadius(Tokens.RADIUS_CARD)
+            .backgroundColor(COLOR_CARD).border({ width: 1, color: Tokens.BORDER })
             .textAlign(TextAlign.Center)
             .onClick(() => { this.hpSendQuick(this.textOf($r('app.string.hp_chat_quick_sleep'))); })
-          Text($r('app.string.hp_chat_quick_throat')).fontSize(10).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_chat_quick_throat')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE_DEEP).height(38)
-            .padding({ left: 14, right: 14 }).borderRadius(19)
-            .backgroundColor(COLOR_CARD).border({ width: 1, color: '#E6E3F4' })
+            .padding({ left: 14, right: 14 }).borderRadius(Tokens.RADIUS_CARD)
+            .backgroundColor(COLOR_CARD).border({ width: 1, color: Tokens.BORDER })
             .textAlign(TextAlign.Center)
             .onClick(() => { this.hpSendQuick(this.textOf($r('app.string.hp_chat_quick_throat'))); })
-          Text($r('app.string.hp_chat_quick_today')).fontSize(10).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_chat_quick_today')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE_DEEP).height(38)
-            .padding({ left: 14, right: 14 }).borderRadius(19)
-            .backgroundColor(COLOR_CARD).border({ width: 1, color: '#E6E3F4' })
+            .padding({ left: 14, right: 14 }).borderRadius(Tokens.RADIUS_CARD)
+            .backgroundColor(COLOR_CARD).border({ width: 1, color: Tokens.BORDER })
             .textAlign(TextAlign.Center)
             .onClick(() => { this.hpSendQuick(this.textOf($r('app.string.hp_chat_quick_today'))); })
         }
@@ -11186,12 +11246,12 @@ struct Index {
       .width('100%').padding({ left: 18, right: 18, bottom: 10 })
       if (this.chatAttachOpen) {
         Row({ space: 10 }) {
-          Text(this.textOf($r('app.string.hui_be8da62ea113'))).fontSize(11).fontColor(COLOR_PURPLE)
-            .backgroundColor('#F4F2FF').padding({ left: 14, right: 14, top: 8, bottom: 8 })
-            .borderRadius(14).onClick(() => { this.chatAttachOpen = false; this.pickChatImage(); })
-          Text(this.textOf($r('app.string.hui_49deaf7da20d'))).fontSize(11).fontColor(COLOR_PURPLE)
-            .backgroundColor('#F4F2FF').padding({ left: 14, right: 14, top: 8, bottom: 8 })
-            .borderRadius(14).onClick(() => { this.chatAttachOpen = false; this.pickChatFile(); })
+          Text(this.textOf($r('app.string.hui_be8da62ea113'))).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
+            .backgroundColor(Tokens.BG).padding({ left: 14, right: 14, top: 8, bottom: 8 })
+            .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.chatAttachOpen = false; this.pickChatImage(); })
+          Text(this.textOf($r('app.string.hui_49deaf7da20d'))).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
+            .backgroundColor(Tokens.BG).padding({ left: 14, right: 14, top: 8, bottom: 8 })
+            .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.chatAttachOpen = false; this.pickChatFile(); })
           Blank()
         }.width('100%').padding({ left: 18, right: 18, bottom: 8 })
       }
@@ -11204,7 +11264,7 @@ struct Index {
         .onClick(() => { this.chatAttachOpen = !this.chatAttachOpen; })
         TextInput({ placeholder: $r('app.string.hp_chat_hint'), text: this.input })
           .onChange((value: string) => { this.input = value; })
-          .layoutWeight(1).height(40).fontSize(12)
+          .layoutWeight(1).height(40).fontSize(Tokens.FONT_BODY)
           .placeholderColor(COLOR_MUTED)
           .backgroundColor(Color.Transparent)
           .onSubmit(() => { this.sendChat(); })
@@ -11216,56 +11276,56 @@ struct Index {
         Stack() {
           Image($r('app.media.hp_chat_send_white')).width(18).height(18)
         }
-        .width(42).height(42).borderRadius(21).backgroundColor(COLOR_PURPLE)
+        .width(42).height(42).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_PURPLE)
         .enabled(!this.chatLoading && this.consentAccepted)
         .onClick(() => { this.sendChat(); })
       }
       .width('100%').padding(8).alignItems(VerticalAlign.Center)
-      .backgroundColor(COLOR_CARD).borderRadius(28)
+      .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       .border({ width: 1, color: COLOR_BORDER })
       .shadow({ radius: 12, color: 'rgba(32,33,47,0.10)', offsetY: 4 })
       .margin({ left: 14, right: 14, bottom: 16 })
       if (this.showEscalation) {
         Column({ space: 8 }) {
           Row() {
-            Text($r('app.string.hui_c33ca2dc8099')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.hui_c33ca2dc8099')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Blank()
-            Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               .onClick(() => { this.showEscalation = false; })
           }.width('100%')
-          Text($r('app.string.hui_e70e291bad60')).fontSize(9).fontColor(COLOR_SUB)
+          Text($r('app.string.hui_e70e291bad60')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           Row({ space: 6 }) {
             ForEach(['emergency', 'crisis', 'urgent', 'routine'], (level: string) => {
               Text(level === 'emergency' ? $r('app.string.ui_emergency') : level === 'crisis' ? $r('app.string.ui_psych_crisis') :
-                level === 'urgent' ? $r('app.string.ui_urgent') : $r('app.string.ui_normal_risk')).fontSize(10)
-                .fontColor(this.escalationLevel === level ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(this.escalationLevel === level ? COLOR_PURPLE : '#F4F2FF')
-                .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(10)
+                level === 'urgent' ? $r('app.string.ui_urgent') : $r('app.string.ui_normal_risk')).fontSize(Tokens.FONT_CAPTION)
+                .fontColor(this.escalationLevel === level ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(this.escalationLevel === level ? COLOR_PURPLE : Tokens.BG)
+                .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.escalationLevel = level; })
             }, (level: string) => level)
           }.width('100%')
           TextArea({ placeholder: $r('app.string.hui_e70e291bad60'), text: this.escalationReason })
-            .onChange((v: string) => { this.escalationReason = v; }).height(60).fontSize(11)
+            .onChange((v: string) => { this.escalationReason = v; }).height(60).fontSize(Tokens.FONT_CAPTION)
           TextInput({ placeholder: $r('app.string.hmsg_0e9ddc7863da'), text: this.escalationContact })
-            .onChange((v: string) => { this.escalationContact = v; }).height(36).fontSize(11)
+            .onChange((v: string) => { this.escalationContact = v; }).height(36).fontSize(Tokens.FONT_CAPTION)
           Row({ space: 8 }) {
             Button(this.escalationLoading ? $r('app.string.ct_submitting') : $r('app.string.ui_submit_escalation'))
-              .height(34).fontSize(11).backgroundColor('#B42318').fontColor('#FFFFFF')
+              .height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).backgroundColor(Tokens.RISK_HIGH).fontColor(Tokens.SURFACE)
               .enabled(!this.escalationLoading)
               .onClick(() => { this.submitEscalation(); })
             Blank()
-            Text(this.tpl($r('app.string.tpl_escalations'), [`${this.escalations.length}`])).fontSize(9).fontColor(COLOR_SUB)
+            Text(this.tpl($r('app.string.tpl_escalations'), [`${this.escalations.length}`])).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }.width('100%')
           ForEach(this.escalations, (ticket: EscalationTicket) => {
             Row({ space: 6 }) {
               Text(ticket.level === 'emergency' ? $r('app.string.ui_emergency') : ticket.level === 'crisis' ? $r('app.string.ui_psych_crisis') :
                 ticket.level === 'urgent' ? $r('app.string.ui_urgent') : $r('app.string.ui_normal_risk'))
-                .fontSize(9).fontColor('#B42318')
-              Text(ticket.reason ?? '').fontSize(9).fontColor(COLOR_INK).layoutWeight(1).maxLines(1)
-              Text(ticket.status ?? '').fontSize(9).fontColor(COLOR_SUB)
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_HIGH)
+              Text(ticket.reason ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_INK).layoutWeight(1).maxLines(1)
+              Text(ticket.status ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             }.width('100%').padding({ top: 2, bottom: 2 })
           }, (ticket: EscalationTicket, index: number) => ticket.id ?? `${index}`)
-        }.padding(12).width('100%').backgroundColor('#FFF7F5')
+        }.padding(12).width('100%').backgroundColor(Tokens.SOFT)
       }
     }
     .height('100%').backgroundColor(COLOR_BG)
@@ -11312,14 +11372,14 @@ struct Index {
       Stack() {
         Image($r('app.media.hp_chat_leaf_18')).width(18).height(18)
       }
-      .width(32).height(32).borderRadius(16)
-      .linearGradient({ angle: 0, colors: [['#DCD5FF', 0.0], ['#C9C0FF', 1.0]] })
+      .width(32).height(32).borderRadius(Tokens.RADIUS_CARD)
+      .linearGradient({ angle: 0, colors: [[Tokens.LILAC, 0.0], [Tokens.LILAC, 1.0]] })
       Column() {
-        Text($r('app.string.hp_chat_title')).fontSize(9).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_chat_title')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_PURPLE)
-        Text(this.cleanChatText(text)).fontSize(13).lineHeight(21).fontColor(COLOR_INK).margin({ top: 5 })
+        Text(this.cleanChatText(text)).fontSize(Tokens.FONT_BODY).lineHeight(21).fontColor(COLOR_INK).margin({ top: 5 })
         if (time.length > 0) {
-          Text(time).fontSize(9).fontColor(COLOR_MUTED).margin({ top: 5 })
+          Text(time).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 5 })
         }
         if (index >= 0 && this.chatActionIndex === index) {
           this.hpBubbleActions(text, index, messageId)
@@ -11327,9 +11387,9 @@ struct Index {
       }
       .alignItems(HorizontalAlign.Start).layoutWeight(1)
       .margin({ left: 9, right: 42 }).padding(13)
-      .backgroundColor('#FFFFFF')
+      .backgroundColor(Tokens.SURFACE)
       .borderRadius({ topLeft: 8, topRight: 22, bottomLeft: 22, bottomRight: 22 })
-      .border({ width: 1, color: '#ECEAF6' })
+      .border({ width: 1, color: Tokens.BORDER })
       .constraintSize({ maxWidth: '82%' })
       .onClick(() => { this.chatActionIndex = -1; })
       .gesture(LongPressGesture().onAction(() => { this.chatActionIndex = index; }))
@@ -11342,9 +11402,9 @@ struct Index {
     Row() {
       Blank()
       Column() {
-        Text(this.cleanChatText(text)).fontSize(13).lineHeight(21).fontColor('#FFFFFF')
+        Text(this.cleanChatText(text)).fontSize(Tokens.FONT_BODY).lineHeight(21).fontColor(Tokens.SURFACE)
         if (time.length > 0) {
-          Text(time).fontSize(9).fontColor('#EDE9FF').margin({ top: 5 })
+          Text(time).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.LAVENDER).margin({ top: 5 })
         }
         if (index >= 0 && this.chatActionIndex === index) {
           this.hpBubbleActions(text, index, messageId)
@@ -11363,14 +11423,14 @@ struct Index {
   @Builder
   private hpBubbleActions(text: string, index: number, messageId: string): void {
     Row({ space: 12 }) {
-      Text($r('app.string.hui_4edd1d00875d')).fontSize(9).fontColor(COLOR_SUB)
+      Text($r('app.string.hui_4edd1d00875d')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         .onClick(() => { this.copyMessageText(text); this.chatActionIndex = -1; })
-      Text('引用').fontSize(9).fontColor(COLOR_PURPLE)
+      Text('引用').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
         .onClick(() => { this.quoteMessageText(text); this.chatActionIndex = -1; })
-      Text($r('app.string.hui_2e19057052a3')).fontSize(9).fontColor(COLOR_SUB)
+      Text($r('app.string.hui_2e19057052a3')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         .onClick(() => { this.regenerateLastReply(); this.chatActionIndex = -1; })
       if (messageId.length > 0) {
-        Text($r('app.string.hui_3755f56f2f83')).fontSize(9).fontColor(COLOR_SUB)
+        Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           .onClick(() => { this.deleteChatMessageAction(messageId); this.chatActionIndex = -1; })
       }
     }
@@ -11381,33 +11441,33 @@ struct Index {
   private careModeCard(): void {
     if ((this.careMode.care_mode_label ?? '').length > 0) {
       Column() {
-      Text($r('app.string.hp_care_title')).fontSize(14).fontWeight(FontWeight.Medium)
+      Text($r('app.string.hp_care_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
         .fontColor(COLOR_INK)
-      Text(this.careMode.care_mode_label ?? '').fontSize(10).fontColor(COLOR_SUB)
+      Text(this.careMode.care_mode_label ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         .margin({ top: 5 })
       ForEach(this.careMode.options ?? [], (option: CareModeOption) => {
         Text(((this.careMode.mode ?? 'auto') === 'auto' ? 'auto' : (this.careMode.care_mode ?? '')) === option.mode
           ? `✓ ${option.label}` : option.label)
-          .fontSize(11)
+          .fontSize(Tokens.FONT_CAPTION)
           .fontColor(((this.careMode.mode ?? 'auto') === 'auto' ? 'auto'
-            : (this.careMode.care_mode ?? '')) === option.mode ? '#B65A1C' : COLOR_SUB)
+            : (this.careMode.care_mode ?? '')) === option.mode ? Tokens.WARNING : COLOR_SUB)
           .width('100%')
           .padding({ left: 12, right: 12, top: 9, bottom: 9 })
           .margin({ top: 6 })
-          .borderRadius(14)
+          .borderRadius(Tokens.RADIUS_INPUT)
           .backgroundColor(((this.careMode.mode ?? 'auto') === 'auto' ? 'auto'
-            : (this.careMode.care_mode ?? '')) === option.mode ? '#FFF1E8' : COLOR_CARD)
-          .border({ width: 1, color: '#E6E3F4' })
+            : (this.careMode.care_mode ?? '')) === option.mode ? Tokens.PEACH : COLOR_CARD)
+          .border({ width: 1, color: Tokens.BORDER })
           .opacity(this.careModeBusy ? 0.6 : 1)
           .onClick(() => { void this.saveCareMode(option.mode); })
       }, (option: CareModeOption) => option.mode)
       if ((this.careMode.focus ?? []).length > 0) {
-        Text(this.careMode.focus?.[0] ?? '').fontSize(9).fontColor(COLOR_MUTED)
+        Text(this.careMode.focus?.[0] ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(14).margin({ top: 7 })
       }
     }
     .alignItems(HorizontalAlign.Start).width('100%')
-    .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+    .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .margin({ top: 14 })
     }
@@ -11420,121 +11480,121 @@ struct Index {
         // ===== 顶部：MY CARE ARCHIVE + 健康档案 + 编辑（对齐 Android fragment_care.xml） =====
         Row() {
           Column() {
-            Text($r('app.string.hp_care_eyebrow')).fontSize(9).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_care_eyebrow')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
               .letterSpacing(1.44).fontColor(COLOR_PURPLE)
-            Text($r('app.string.hp_care_title')).fontSize(24).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_care_title')).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK).margin({ top: 4 })
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
           Stack() {
             Image($r('app.media.hp_edit_ink')).width(18).height(18)
           }
-          .width(42).height(42).borderRadius(21).backgroundColor(COLOR_CARD)
+          .width(42).height(42).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .onClick(() => { this.openProfileEdit(); })
         }
         .width('100%').alignItems(VerticalAlign.Center)
         if (this.viewingOtherMember) {
-          Text($r('app.string.h6_readonly_banner')).fontSize(10).fontColor('#B65A1C')
-            .padding(10).width('100%').backgroundColor('#FFF1E8').borderRadius(10)
+          Text($r('app.string.h6_readonly_banner')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.WARNING)
+            .padding(10).width('100%').backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_INPUT)
             .margin({ top: 10 })
         }
         // ===== 账号 hero 卡 + 完整度 =====
         Stack({ alignContent: Alignment.TopStart }) {
           Column()
-            .width(120).height(120).borderRadius(60).backgroundColor('#DCD5FF').opacity(0.4)
+            .width(120).height(120).borderRadius(Tokens.RADIUS_CARD).backgroundColor(Tokens.LILAC).opacity(0.4)
             .position({ right: -28, top: -36 })
           Row() {
             Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : this.textOf($r('app.string.ui_ling')))
-              .fontSize(24).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
-              .width(64).height(64).borderRadius(32).textAlign(TextAlign.Center)
-              .linearGradient({ angle: 0, colors: [['#DCD5FF', 0.0], ['#C9C0FF', 1.0]] })
+              .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
+              .width(64).height(64).borderRadius(Tokens.RADIUS_CARD).textAlign(TextAlign.Center)
+              .linearGradient({ angle: 0, colors: [[Tokens.LILAC, 0.0], [Tokens.LILAC, 1.0]] })
             Column() {
               Text(this.accountName.length > 0 ? this.accountName
                 : this.textOf($r('app.string.hp_care_name')))
-                .fontSize(18).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-              Text(this.memberLabel()).fontSize(10).fontColor(COLOR_SUB).margin({ top: 3 })
+                .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+              Text(this.memberLabel()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 3 })
               Row() {
                 Progress({ value: this.completeness, total: 100, type: ProgressType.Linear })
-                  .color(COLOR_PURPLE).backgroundColor('#EEECFF').height(6).layoutWeight(1)
-                Text(`${this.completeness}%`).fontSize(9).fontColor(COLOR_PURPLE_DEEP)
+                  .color(COLOR_PURPLE).backgroundColor(Tokens.LAVENDER).height(6).layoutWeight(1)
+                Text(`${this.completeness}%`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
                   .margin({ left: 8 })
               }.width('100%').margin({ top: 10 }).alignItems(VerticalAlign.Center)
               if (this.missing.length > 0) {
                 Text(this.missing.join(this.textOf($r('app.string.w_list_sep'))))
-                  .fontSize(9).fontColor('#B65A1C').maxLines(2).margin({ top: 4 })
+                  .fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.WARNING).maxLines(2).margin({ top: 4 })
               }
             }
             .alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 14 })
           }
           .width('100%').padding(20).alignItems(VerticalAlign.Center)
         }
-        .width('100%').borderRadius(30).clip(true).margin({ top: 18 })
-        .linearGradient({ angle: 90, colors: [['#E9E3FF', 0.0], ['#F1EEFF', 0.5], ['#EAF8F4', 1.0]] })
+        .width('100%').borderRadius(Tokens.RADIUS_CARD).clip(true).margin({ top: 18 })
+        .linearGradient({ angle: 90, colors: [[Tokens.LAVENDER, 0.0], [Tokens.LAVENDER, 0.5], [Tokens.BG, 1.0]] })
         // ===== 概览卡（评分 + 风险 + AI 解读 + 信任分层） =====
         Column() {
           Row() {
             Column() {
-              Text($r('app.string.hp_care_overview_title')).fontSize(15).fontWeight(FontWeight.Medium)
+              Text($r('app.string.hp_care_overview_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK)
               AiProgressRow({ running: this.healthOverviewLoading, template: this.textOf($r('app.string.an_health_status')) })
               if (!this.healthOverviewLoading && this.healthOverviewError.length > 0 &&
                 this.healthOverview.score === undefined) {
                 Row() {
-                  Text(this.healthOverviewError).fontSize(9).fontColor(COLOR_HERMES)
+                  Text(this.healthOverviewError).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_HERMES)
                     .layoutWeight(1).maxLines(2)
-                  Text($r('app.string.g_refresh')).fontSize(10).fontColor(COLOR_PURPLE)
+                  Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.loadHealthStatus(true); })
                 }.width('100%').margin({ top: 6 })
               } else {
                 Text((this.healthOverview.summary ?? '').length > 0 ? (this.healthOverview.summary ?? '')
                   : this.textOf($r('app.string.hp_care_overview_loading')))
-                  .fontSize(10).fontColor(COLOR_SUB).lineHeight(16).margin({ top: 5 })
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16).margin({ top: 5 })
               }
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-            Text($r('app.string.hp_care_overview_voice')).fontSize(10).fontColor(COLOR_PURPLE)
-              .backgroundColor(COLOR_CARD).borderRadius(19)
+            Text($r('app.string.hp_care_overview_voice')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
               .padding({ left: 10, right: 10, top: 6, bottom: 6 })
-              .border({ width: 1, color: '#E6E3F4' })
+              .border({ width: 1, color: Tokens.BORDER })
               .onClick(() => { this.loadHealthStatus(true); })
-            Text($r('app.string.hp_care_overview_refresh')).fontSize(10).fontColor(COLOR_PURPLE)
+            Text($r('app.string.hp_care_overview_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .padding(6).margin({ left: 6 })
               .onClick(() => { this.refreshHealthAi(); })
           }.width('100%').alignItems(VerticalAlign.Top)
           Row() {
             Text(this.healthOverview.score === undefined ? '--' : `${this.healthOverview.score}`)
-              .fontSize(30).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
-            Text(this.healthScoreLabel()).fontSize(10).fontColor(COLOR_SUB).margin({ left: 6 })
+              .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
+            Text(this.healthScoreLabel()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ left: 6 })
             Blank()
             if (this.healthScoreNote().length > 0) {
-              Text(this.healthScoreNote()).fontSize(9).fontColor(COLOR_MUTED)
+              Text(this.healthScoreNote()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
                 .maxLines(2).constraintSize({ maxWidth: '58%' })
             }
           }.width('100%').alignItems(VerticalAlign.Center).margin({ top: 10 })
           if ((this.healthAi.overall ?? '').length > 0) {
-            Text(this.healthAi.overall ?? '').fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+            Text(this.healthAi.overall ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
               .margin({ top: 10 })
           }
           if ((this.healthOverview.dimensions ?? []).length > 0) {
             ForEach((this.healthOverview.dimensions ?? []).slice(0, 4), (dim: HealthDimension) => {
               Text(`${dim.label ?? ''} ${dim.score ?? ''}${dim.detail !== undefined ? ' · ' + dim.detail : ''}`)
-                .fontSize(10).fontColor(COLOR_INK).lineHeight(16).margin({ top: 4 })
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16).margin({ top: 4 })
             }, (dim: HealthDimension, index: number) => `dim-${index}`)
           }
           if ((this.healthAi.key_findings ?? []).length > 0) {
             ForEach((this.healthAi.key_findings ?? []).slice(0, 3), (line: string) => {
-              Text(`· ${line}`).fontSize(10).fontColor(COLOR_GREEN).lineHeight(16).margin({ top: 4 })
+              Text(`· ${line}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_GREEN).lineHeight(16).margin({ top: 4 })
             }, (line: string, index: number) => `kf-${index}`)
           }
           if ((this.healthAi.suggestions ?? []).length > 0) {
             ForEach((this.healthAi.suggestions ?? []).slice(0, 3), (line: string) => {
-              Text(`· ${line}`).fontSize(10).fontColor(COLOR_PURPLE_DEEP).lineHeight(16).margin({ top: 4 })
+              Text(`· ${line}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE_DEEP).lineHeight(16).margin({ top: 4 })
             }, (line: string, index: number) => `sg-${index}`)
           }
-          Text($r('app.string.hp_wearable_caveat')).fontSize(8).fontColor(COLOR_MUTED)
+          Text($r('app.string.hp_wearable_caveat')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
             .lineHeight(12).margin({ top: 8 })
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
         .margin({ top: 14 })
         this.careModeCard()
@@ -11558,42 +11618,42 @@ struct Index {
             $r('app.string.hp_care_steps'), COLOR_GREEN, 'steps')
         }
         .width('100%').margin({ top: 16 })
-        Text(this.hpUpdatedLabel()).fontSize(9).fontColor(COLOR_MUTED)
+        Text(this.hpUpdatedLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').textAlign(TextAlign.Center).margin({ top: 8 })
         if (this.hpCareTab === 'checkup') {
           // ===== 体检 Tab =====
           Column() {
             Row() {
-              Text($r('app.string.hp_care_recent_checkup')).fontSize(15).fontWeight(FontWeight.Medium)
+              Text($r('app.string.hp_care_recent_checkup')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK).layoutWeight(1)
-              Text($r('app.string.hp_care_add')).fontSize(10).fontColor(COLOR_PURPLE)
+              Text($r('app.string.hp_care_add')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.openCheckups(); })
             }.width('100%')
             Row() {
-              Text($r('app.string.hp_care_upload_doc')).fontSize(11).fontWeight(FontWeight.Medium)
-                .fontColor('#FFFFFF')
+              Text($r('app.string.hp_care_upload_doc')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
+                .fontColor(Tokens.SURFACE)
             }
             .width('100%').height(42).justifyContent(FlexAlign.Center)
-            .backgroundColor(COLOR_PURPLE).borderRadius(21).margin({ top: 10 })
+            .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
             .onClick(() => { this.pickAndUpload(); })
             if (this.latestCheckup()) {
               Row() {
                 Stack() {
                   Image($r('app.media.hp_file_green')).width(19).height(19)
                 }
-                .width(40).height(40).borderRadius(20).backgroundColor(COLOR_MINT)
+                .width(40).height(40).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_MINT)
                 Column() {
                   Text(`${this.latestCheckup()?.checkup_date ?? ''} · ${this.latestCheckup()?.institution ?? ''}`)
-                    .fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+                    .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
                     .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
                   Text(this.latestCheckup()?.summary ?? this.textOf($r('app.string.hp_care_checkup_hint')))
-                    .fontSize(10).fontColor(COLOR_SUB).maxLines(2)
+                    .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).maxLines(2)
                     .textOverflow({ overflow: TextOverflow.Ellipsis }).margin({ top: 2 })
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
                 if (this.latestCheckup()?.analysis !== undefined) {
                   this.riskBadge(this.latestCheckup()?.analysis ?? {})
                 } else {
-                  Text($r('app.string.hp_care_pending')).fontSize(9).fontColor(COLOR_GREEN)
+                  Text($r('app.string.hp_care_pending')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_GREEN)
                 }
               }
               .width('100%').margin({ top: 12 }).alignItems(VerticalAlign.Center)
@@ -11602,45 +11662,45 @@ struct Index {
                 if (latest) this.openCheckupDetail(latest);
               })
             } else {
-              Text($r('app.string.hp_care_no_checkup')).fontSize(10).fontColor(COLOR_SUB)
+              Text($r('app.string.hp_care_no_checkup')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 .margin({ top: 12 })
             }
           }
           .alignItems(HorizontalAlign.Start).width('100%')
-          .padding(18).backgroundColor(COLOR_CARD).borderRadius(24)
+          .padding(18).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 14 })
         }
         if (this.hpCareTab === 'family') {
           // ===== 家人 Tab =====
           Column() {
-            Text($r('app.string.hp_care_family')).fontSize(15).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_care_family')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK)
             Text(this.familyName.length > 0 ? this.familyName
               : this.textOf($r('app.string.hp_care_family_placeholder')))
-              .fontSize(10).fontColor(COLOR_SUB).margin({ top: 3 })
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 3 })
             if (this.familyMembers.length > 0) {
               ForEach(this.familyMembers.slice(0, 8), (member: FamilyMemberInfo) => {
                 Row() {
-                  Text((member.name ?? this.textOf($r('app.string.fa_member'))).substring(0, 1)).fontSize(12).fontColor(COLOR_PURPLE_DEEP)
-                    .width(28).height(28).borderRadius(14).textAlign(TextAlign.Center)
+                  Text((member.name ?? this.textOf($r('app.string.fa_member'))).substring(0, 1)).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE_DEEP)
+                    .width(28).height(28).borderRadius(Tokens.RADIUS_INPUT).textAlign(TextAlign.Center)
                     .backgroundColor(COLOR_LAVENDER)
-                  Text(member.name ?? $r('app.string.fa_member')).fontSize(12).fontColor(COLOR_INK)
+                  Text(member.name ?? $r('app.string.fa_member')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
                     .layoutWeight(1).margin({ left: 10 })
-                  Text(this.memberRoleLabel(member)).fontSize(9).fontColor(COLOR_MUTED)
+                  Text(this.memberRoleLabel(member)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
                 }
                 .width('100%').height(40).alignItems(VerticalAlign.Center)
               }, (member: FamilyMemberInfo, index: number) => member.id ?? `${index}`)
             }
             Row() {
-              Text($r('app.string.hp_care_manage_family')).fontSize(11).fontColor(COLOR_PURPLE_DEEP)
+              Text($r('app.string.hp_care_manage_family')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE_DEEP)
             }
             .width('100%').height(44).justifyContent(FlexAlign.Center)
-            .backgroundColor(COLOR_LAVENDER).borderRadius(22).margin({ top: 12 })
+            .backgroundColor(COLOR_LAVENDER).borderRadius(Tokens.RADIUS_CARD).margin({ top: 12 })
             .onClick(() => { this.openFamily(); })
           }
           .alignItems(HorizontalAlign.Start).width('100%')
-          .padding(18).backgroundColor(COLOR_CARD).borderRadius(24)
+          .padding(18).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 14 })
         }
@@ -11650,29 +11710,29 @@ struct Index {
             Stack() {
               Image($r('app.media.hp_watch_purple')).width(20).height(20)
             }
-            .width(42).height(42).borderRadius(21).backgroundColor(COLOR_LAVENDER)
+            .width(42).height(42).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_LAVENDER)
             Column() {
-              Text($r('app.string.hp_care_device')).fontSize(13).fontWeight(FontWeight.Medium)
+              Text($r('app.string.hp_care_device')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK)
               Text(this.devices.length > 0 ? (this.devices[0].name ?? this.textOf($r('app.string.hp_care_device_none')))
                 : this.textOf($r('app.string.hp_care_device_none')))
-                .fontSize(10).fontColor(COLOR_SUB).margin({ top: 2 })
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 2 })
             }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
             Row({ space: 14 }) {
-              Text($r('app.string.hp_caps_title')).fontSize(10).fontColor(COLOR_PURPLE)
+              Text($r('app.string.hp_caps_title')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.page = 'deviceCaps'; })
-              Text($r('app.string.hp_care_manage')).fontSize(10).fontColor(COLOR_PURPLE)
+              Text($r('app.string.hp_care_manage')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.page = 'ring'; })
             }
           }
           .width('100%').padding(16).alignItems(VerticalAlign.Center)
-          .backgroundColor(COLOR_CARD).borderRadius(24)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 14 })
           .onClick(() => { this.page = 'ring'; })
         }
         // ===== 更多档案功能（保留原全部入口，功能不减） =====
-        Text($r('app.string.hp_care_more')).fontSize(9).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_care_more')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
           .letterSpacing(1.08).fontColor(COLOR_MUTED).margin({ top: 20 })
         Column({ space: 10 }) {
           Row({ space: 8 }) {
@@ -11706,9 +11766,9 @@ struct Index {
             this.hpCareEntry($r('app.string.hp_uu_title'), 'unifiedUser')
           }.width('100%')
         }
-        .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(24)
+        .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 8 })
-        Text($r('app.string.hp_footer_profile')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_footer_profile')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').textAlign(TextAlign.Center).lineHeight(13).margin({ top: 18 })
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -11735,12 +11795,12 @@ struct Index {
   @Builder
   private hpCareTabChip(label: ResourceStr, key: string): void {
     Row() {
-      Text(label).fontSize(10).fontWeight(FontWeight.Medium)
-        .fontColor(this.hpCareTab === key ? '#FFFFFF' : COLOR_SUB)
+      Text(label).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
+        .fontColor(this.hpCareTab === key ? Tokens.SURFACE : COLOR_SUB)
     }
-    .height(38).padding({ left: 16, right: 16 }).borderRadius(19)
+    .height(38).padding({ left: 16, right: 16 }).borderRadius(Tokens.RADIUS_CARD)
     .backgroundColor(this.hpCareTab === key ? COLOR_PURPLE : COLOR_CARD)
-    .border({ width: 1, color: this.hpCareTab === key ? COLOR_PURPLE : '#E6E3F4' })
+    .border({ width: 1, color: this.hpCareTab === key ? COLOR_PURPLE : Tokens.BORDER })
     .onClick(() => { this.hpCareTab = key; })
   }
 
@@ -11749,12 +11809,12 @@ struct Index {
     type: string): void {
     Column() {
       Image(icon).width(19).height(19)
-      Text(value).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+      Text(value).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
         .margin({ top: 7 })
-      Text(label).fontSize(9).fontColor(COLOR_MUTED).margin({ top: 2 })
+      Text(label).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 2 })
     }
     .layoutWeight(1).padding({ top: 15, bottom: 15 }).justifyContent(FlexAlign.Center)
-    .backgroundColor(COLOR_CARD).borderRadius(22)
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .onClick(() => {
       const unit = type === 'sleep' ? 'h' : type === 'steps' ? '步' : 'mmHg';
@@ -11764,9 +11824,9 @@ struct Index {
 
   @Builder
   private hpCareEntry(label: ResourceStr, target: string): void {
-    Text(label).fontSize(11).fontColor(COLOR_PURPLE)
+    Text(label).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
       .layoutWeight(1).height(36).textAlign(TextAlign.Center)
-      .backgroundColor('#F4F2FF').borderRadius(14)
+      .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
       .onClick(() => {
         if (target === 'checkups') this.openCheckups();
         else if (target === 'documents') this.openDocuments();
@@ -11818,7 +11878,7 @@ struct Index {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('\u2039').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('\u2039').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => {
               if (this.devicePwdBusy) return;
               if (this.devicePwdPrompted && !this.devicePwdConfiguredNow) {
@@ -11827,44 +11887,44 @@ struct Index {
               }
               this.page = 'me';
             })
-          Text($r('app.string.ui_device_pwd_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_device_pwd_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
 
-        Text('DEVICE SECURITY').fontSize(9).fontColor(COLOR_PURPLE).letterSpacing(1.4)
+        Text('DEVICE SECURITY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE).letterSpacing(1.4)
 
         Column({ space: 10 }) {
           Text($r('app.string.ui_device_pwd_desc'))
-            .fontSize(12).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
           if (this.devicePwdDeviceName.length > 0 || this.devicePwdMc.length > 0) {
             Text(`${this.devicePwdDeviceName.length > 0 ? this.devicePwdDeviceName : $r('app.string.ui_wearable_device')}${this.devicePwdMc.length > 0 ? ' / ' + this.devicePwdMc : ''}`)
-              .fontSize(10).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
-          Text($r('app.string.ui_new_pwd')).fontSize(11).fontColor(COLOR_INK).fontWeight(FontWeight.Bold)
+          Text($r('app.string.ui_new_pwd')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).fontWeight(FontWeight.Bold)
             .margin({ top: 8 })
           TextInput({ placeholder: $r('app.string.ui_med_advice'), text: this.devicePwdInput })
-            .type(InputType.Number).maxLength(4).height(48).fontSize(18)
+            .type(InputType.Number).maxLength(4).height(48).fontSize(Tokens.FONT_METRIC)
             .onChange((v: string) => { this.devicePwdInput = v.replace(/[^0-9]/g, ''); })
           // 2026-12-13（REC-018）：绑定密码模式只需输入一次（是校验已有密码，不是设新密码）
           if (!this.bindingPwdMode) {
-            Text($r('app.string.ui_input_again')).fontSize(11).fontColor(COLOR_INK).fontWeight(FontWeight.Bold)
+            Text($r('app.string.ui_input_again')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).fontWeight(FontWeight.Bold)
             TextInput({ placeholder: $r('app.string.ui_input_again'), text: this.devicePwdConfirm })
-              .type(InputType.Number).maxLength(4).height(48).fontSize(18)
+              .type(InputType.Number).maxLength(4).height(48).fontSize(Tokens.FONT_METRIC)
               .onChange((v: string) => { this.devicePwdConfirm = v.replace(/[^0-9]/g, ''); })
           }
           if (this.devicePwdStatus.length > 0) {
-            Text(this.devicePwdStatus).fontSize(11)
-              .fontColor(this.devicePwdStatus.indexOf(this.textOf($r('app.string.ui_configured'))) >= 0 ? '#067647' : '#B54708')
+            Text(this.devicePwdStatus).fontSize(Tokens.FONT_CAPTION)
+              .fontColor(this.devicePwdStatus.indexOf(this.textOf($r('app.string.ui_configured'))) >= 0 ? Tokens.GREEN : Tokens.RISK_HIGH)
           }
           Button(this.devicePwdBusy ? $r('app.string.ui_writing_device') : $r('app.string.ui_write_device'))
-            .height(46).fontSize(13).width('100%')
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.devicePwdBusy)
             .onClick(() => { this.submitDevicePwd().catch(() => {}); })
           Text($r('app.string.ui_pwd_local_note'))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       }.width('100%').padding({ left: 18, right: 18, bottom: 24 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
   }
@@ -11977,12 +12037,12 @@ struct Index {
   private permissionSetupView(): void {
     Scroll() {
       Column({ space: 12 }) {
-        Text('SETUP').fontSize(9).fontColor(COLOR_PURPLE).letterSpacing(1.4)
-        Text('先把权限配齐').fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text('SETUP').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE).letterSpacing(1.4)
+        Text('先把权限配齐').fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Text('为了让语音唤醒、舌象拍摄、老人外出定位和穿戴同步正常工作，请允许以下权限。每一项都有明确用途，不会用于其它目的。')
-          .fontSize(12).fontColor(COLOR_INK)
+          .fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
         Text('提示：若某项未开启且点「一键开启」没有弹窗，说明已被系统记住，点该项可直接跳到系统设置里手动开启。')
-          .fontSize(10).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
 
         Column({ space: 2 }) {
           this.permissionRow('麦克风：语音唤醒与问询', this.permMic)
@@ -11991,22 +12051,22 @@ struct Index {
           this.permissionRow('通知：健康预警、提醒与后台常驻', this.permNotify)
           this.permissionRow('蓝牙：连接康养戒指/手环', this.permBluetooth)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
-        Button('一键开启必需权限').height(46).fontSize(13).width('100%')
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button('一键开启必需权限').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.requestAllPermissions(); })
-        Button('打开本应用系统设置').height(44).fontSize(12).width('100%')
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button('打开本应用系统设置').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openAppSettings(); })
-        Button('打开系统通知设置').height(44).fontSize(12).width('100%')
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button('打开系统通知设置').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openNotificationSettings(); })
-        Button('完成，进入应用').height(44).fontSize(12).width('100%')
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button('完成，进入应用').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'home'; })
 
-        Text('未开启的权限会导致对应功能不可用。').fontSize(9).fontColor(COLOR_SUB)
+        Text('未开启的权限会导致对应功能不可用。').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }.width('100%').padding({ left: 18, right: 18, top: 18, bottom: 24 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
   }
@@ -12014,10 +12074,10 @@ struct Index {
   @Builder
   private permissionRow(label: string, granted: boolean): void {
     Row() {
-      Text(label).fontSize(12).fontColor(COLOR_INK).layoutWeight(1)
+      Text(label).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).layoutWeight(1)
       Text(granted ? '已开启' : '未开启')
-        .fontSize(11)
-        .fontColor(granted ? '#067647' : '#B54708')
+        .fontSize(Tokens.FONT_CAPTION)
+        .fontColor(granted ? Tokens.GREEN : Tokens.RISK_HIGH)
     }
     .width('100%').padding({ top: 8, bottom: 8 })
     .onClick(() => {
@@ -12125,40 +12185,40 @@ struct Index {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'login'; })
-          Text($r('app.string.hui_196fa681393b')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_196fa681393b')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.hui_2cf315a79620')).fontSize(11).fontColor(COLOR_SUB)
+        Text($r('app.string.hui_2cf315a79620')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         Row({ space: 8 }) {
           TextInput({ placeholder: $r('app.string.hmsg_271a3d8ecdf7'), text: this.inviteLandingCode })
             .onChange((v: string) => { this.inviteLandingCode = v.toUpperCase(); })
-            .height(44).layoutWeight(1).fontSize(12)
+            .height(44).layoutWeight(1).fontSize(Tokens.FONT_BODY)
           Button(this.inviteLandingChecking ? $r('app.string.ui_verifying') : $r('app.string.ui_verify'))
-            .height(44).fontSize(11).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_CAPTION).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.inviteLandingChecking)
             .onClick(() => { this.validateLandingInvite(); })
         }.width('100%')
         if (this.inviteLandingResult.valid === true) {
           Column({ space: 4 }) {
-            Text($r('app.string.hui_acd2ba9ba8c6')).fontSize(13).fontWeight(FontWeight.Bold).fontColor('#067647')
+            Text($r('app.string.hui_acd2ba9ba8c6')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(Tokens.GREEN)
             Text(this.tpl($r('app.string.tpl_invite_type'), [`${this.inviteLandingResult.invite_type === 'family' ? this.textOf($r('app.string.w_family_invite')) : this.textOf($r('app.string.w_user_invite'))}`]))
-              .fontSize(10).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             if ((this.inviteLandingResult.family_name ?? '').length > 0) {
-              Text(this.tpl($r('app.string.tpl_invite_family'), [`${this.inviteLandingResult.family_name}`])).fontSize(10).fontColor(COLOR_SUB)
+              Text(this.tpl($r('app.string.tpl_invite_family'), [`${this.inviteLandingResult.family_name}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             }
-            Button($r('app.string.hui_68b5096eb02d')).height(38).fontSize(11).backgroundColor(COLOR_PURPLE)
-              .fontColor('#FFFFFF')
+            Button($r('app.string.hui_68b5096eb02d')).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION).backgroundColor(COLOR_PURPLE)
+              .fontColor(Tokens.SURFACE)
               .onClick(() => {
                 this.regInviteCode = this.inviteLandingCode.trim().toUpperCase();
                 this.page = 'register';
               })
-            Text($r('app.string.h3_register_pending_hint')).fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.h3_register_pending_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-          .backgroundColor('#E8F7EF').borderRadius(12)
+          .backgroundColor(Tokens.MINT).borderRadius(Tokens.RADIUS_INPUT)
         } else if (this.inviteLandingResult.message) {
-          Text(this.inviteLandingResult.message ?? '').fontSize(10).fontColor('#B42318')
+          Text(this.inviteLandingResult.message ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH)
         }
       }.padding({ left: 16, right: 16, bottom: 60 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -12169,66 +12229,66 @@ struct Index {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'login'; })
           Blank()
         }.width('100%').padding({ top: 12 })
         Stack({ alignContent: Alignment.TopEnd }) {
           Column()
-            .width(110).height(110).borderRadius(55).backgroundColor('#DCD5FF').opacity(0.35)
+            .width(110).height(110).borderRadius(Tokens.RADIUS_CARD).backgroundColor(Tokens.LILAC).opacity(0.35)
             .position({ right: -24, top: -30 })
           Column() {
-            Text('CREATE ACCOUNT').fontSize(9).fontWeight(FontWeight.Medium).letterSpacing(1.44)
+            Text('CREATE ACCOUNT').fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium).letterSpacing(1.44)
               .fontColor(COLOR_PURPLE)
-            Text($r('app.string.hui_354c82629e59')).fontSize(24).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hui_354c82629e59')).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK).margin({ top: 6 })
-            Text($r('app.string.hui_60430a48e8c8')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.hui_60430a48e8c8')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               .lineHeight(17).margin({ top: 6 })
           }.alignItems(HorizontalAlign.Start).padding({ left: 18, right: 18, top: 22 })
         }
-        .width('100%').height(155).borderRadius(24).clip(true)
-        .linearGradient({ angle: 90, colors: [['#E9E3FF', 0.0], ['#F1EEFF', 0.55], ['#EAF8F4', 1.0]] })
+        .width('100%').height(155).borderRadius(Tokens.RADIUS_CARD).clip(true)
+        .linearGradient({ angle: 90, colors: [[Tokens.LAVENDER, 0.0], [Tokens.LAVENDER, 0.55], [Tokens.BG, 1.0]] })
         .margin({ top: 6 })
         TextInput({ placeholder: $r('app.string.hmsg_cb9f5ebac6da'), text: this.regUsername })
-          .height(50).fontSize(14).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .height(50).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+          .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.regUsername = v; }).margin({ top: 14 })
         TextInput({ placeholder: $r('app.string.hmsg_5a9cc5e89148'), text: this.regPhone })
-          .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .height(50).fontSize(Tokens.FONT_SECTION).type(InputType.Number).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+          .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.regPhone = v; }).margin({ top: 12 })
         TextInput({ placeholder: $r('app.string.hmsg_699ec2aa3910'), text: this.regPassword })
-          .height(50).fontSize(14).type(InputType.Password).showPasswordIcon(false).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .height(50).fontSize(Tokens.FONT_SECTION).type(InputType.Password).showPasswordIcon(false).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+          .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.regPassword = v; }).margin({ top: 12 })
         TextInput({ placeholder: $r('app.string.h6_register_referral'), text: this.regReferralCode })
-          .height(50).fontSize(14).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .height(50).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+          .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.regReferralCode = v.toUpperCase(); }).margin({ top: 12 })
         if (this.error.length > 0) {
-          Text(localizeError(this.error)).fontSize(11).fontColor('#D95F1A').margin({ top: 10 })
+          Text(localizeError(this.error)).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM).margin({ top: 10 })
         }
         Row({ space: 6 }) {
           Checkbox({ name: 'agreement' }).select(this.agreed)
             .onChange((value: boolean) => { this.agreed = value; })
-          Text($r('app.string.hui_141d8c4dfcfe')).fontSize(10).fontColor(COLOR_SUB)
-          Text($r('app.string.hui_2ffef09c5ce1')).fontSize(10).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_141d8c4dfcfe')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+          Text($r('app.string.hui_2ffef09c5ce1')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'about'; })
         }.width('100%').margin({ top: 14 }).alignItems(VerticalAlign.Center)
         Row() {
           Text(this.submitting ? $r('app.string.hp_reg_submitting') : $r('app.string.hp_reg_submit'))
-            .fontSize(14).fontWeight(FontWeight.Medium).fontColor('#FFFFFF')
+            .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(Tokens.SURFACE)
         }
         .width('100%').height(42).justifyContent(FlexAlign.Center)
-        .backgroundColor(COLOR_PURPLE).borderRadius(21).margin({ top: 18 })
+        .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 18 })
         .opacity(this.submitting || !this.agreed ? 0.55 : 1)
         .enabled(!this.submitting && this.agreed)
         .onClick(() => { this.registerAndLogin(); })
-        Text($r('app.string.hui_60430a48e8c8')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hui_60430a48e8c8')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(13).margin({ top: 14 })
       }
       .width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, bottom: 60 })
@@ -12253,33 +12313,33 @@ struct Index {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.ui_voice_records')).fontSize(22).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_voice_records')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadVoiceHistory(); })
         }.width('100%').padding({ top: 14, bottom: 8 })
         if (this.voiceHistoryLoading) {
-          Text($r('app.string.ui_reading_voice')).fontSize(12).fontColor(COLOR_SUB).margin({ top: 20 })
+          Text($r('app.string.ui_reading_voice')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 20 })
         } else if (this.voiceHistoryItems.length === 0) {
-          Text($r('app.string.ui_no_voice_records')).fontSize(12)
+          Text($r('app.string.ui_no_voice_records')).fontSize(Tokens.FONT_BODY)
             .fontColor(COLOR_SUB).margin({ top: 20 })
         } else {
           ForEach(this.voiceHistoryItems, (item: VoiceUtteranceItem) => {
             Column() {
               Row() {
-                Text(item.created_at ?? '').fontSize(9).fontColor(COLOR_SUB).layoutWeight(1)
+                Text(item.created_at ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).layoutWeight(1)
                 Text(item.status === 'undone' ? $r('app.string.ui_revoked')
                   : (item.status === 'pending' ? $r('app.string.ui_pending_confirm') : $r('app.string.ui_archived')))
-                  .fontSize(9).fontColor(COLOR_PURPLE_DEEP)
+                  .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
               }.width('100%')
-              Text(item.intent ?? $r('app.string.ui_voice_records')).fontSize(11).fontColor(COLOR_PURPLE)
+              Text(item.intent ?? $r('app.string.ui_voice_records')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .margin({ top: 6 })
-              Text(item.transcript ?? '').fontSize(13).fontColor(COLOR_INK)
+              Text(item.transcript ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
                 .margin({ top: 4 }).maxLines(4)
             }
-            .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(18)
+            .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
             .border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
           }, (item: VoiceUtteranceItem) => item.id ?? '')
         }
@@ -12291,12 +12351,12 @@ struct Index {
 onboardingView(): void {
     Scroll() {
       Column() {
-        Text('WELCOME').fontSize(9).fontWeight(FontWeight.Medium).letterSpacing(1.44)
+        Text('WELCOME').fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium).letterSpacing(1.44)
           .fontColor(COLOR_PURPLE).margin({ top: 18 })
-        Text('完善健康档案').fontSize(24).fontWeight(FontWeight.Medium)
+        Text('完善健康档案').fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 6 })
         Text(`步骤 ${this.onbStep + 1} / 4 · ${['基本信息与家庭', '健康情况', '病例记录', '体检记录'][this.onbStep]}`)
-          .fontSize(11).fontColor(COLOR_PURPLE_DEEP).margin({ top: 8 })
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE_DEEP).margin({ top: 8 })
 
         if (this.onbStep === 0) {
           this.onbPersonalSection()
@@ -12309,21 +12369,21 @@ onboardingView(): void {
         }
 
         if (this.error.length > 0) {
-          Text(this.error).fontSize(12).fontColor(COLOR_RED).margin({ top: 14 })
+          Text(this.error).fontSize(Tokens.FONT_BODY).fontColor(COLOR_RED).margin({ top: 14 })
         }
 
         Row() {
           if (this.onbStep > 0) {
-            Text('上一步').fontSize(14).fontColor(COLOR_PURPLE_DEEP)
-              .layoutWeight(1).height(42).textAlign(TextAlign.Center).borderRadius(21)
+            Text('上一步').fontSize(Tokens.FONT_SECTION).fontColor(COLOR_PURPLE_DEEP)
+              .layoutWeight(1).height(42).textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
               .backgroundColor(COLOR_LAVENDER)
               .onClick(() => { this.error = ''; this.onbStep = this.onbStep - 1; })
           }
           Text(this.onbStep === 3
             ? (this.submitting ? '保存中…' : '保存档案')
             : '下一步')
-            .fontSize(14).fontWeight(FontWeight.Medium).fontColor('#FFFFFF')
-            .layoutWeight(1).height(42).textAlign(TextAlign.Center).borderRadius(21)
+            .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(Tokens.SURFACE)
+            .layoutWeight(1).height(42).textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
             .backgroundColor(COLOR_PURPLE)
             .opacity(this.submitting ? 0.55 : 1)
             .enabled(!this.submitting)
@@ -12339,7 +12399,7 @@ onboardingView(): void {
             })
         }.width('100%').margin({ top: 22 })
         Text('档案用于生成个性化康养建议；不采集身份证号、住址等无关信息。')
-          .fontSize(9).fontColor(COLOR_MUTED)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(13).margin({ top: 16 })
       }
       .width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, bottom: 60 })
@@ -12352,45 +12412,45 @@ onboardingView(): void {
   @Builder
   onbPersonalSection(): void {
     Column() {
-      Text('使用方式').fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
+      Text('使用方式').fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 16 })
       Row() {
-        Text('个人使用').fontSize(13).layoutWeight(1).height(38)
-          .textAlign(TextAlign.Center).borderRadius(19)
-          .fontColor(this.onbMode === 'personal' ? '#FFFFFF' : COLOR_PURPLE_DEEP)
+        Text('个人使用').fontSize(Tokens.FONT_BODY).layoutWeight(1).height(38)
+          .textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
+          .fontColor(this.onbMode === 'personal' ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
           .backgroundColor(this.onbMode === 'personal' ? COLOR_PURPLE : COLOR_LAVENDER)
           .onClick(() => { this.onbMode = 'personal'; })
-        Text('家庭共享').fontSize(13).layoutWeight(1).height(38).margin({ left: 8 })
-          .textAlign(TextAlign.Center).borderRadius(19)
-          .fontColor(this.onbMode === 'family' ? '#FFFFFF' : COLOR_PURPLE_DEEP)
+        Text('家庭共享').fontSize(Tokens.FONT_BODY).layoutWeight(1).height(38).margin({ left: 8 })
+          .textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
+          .fontColor(this.onbMode === 'family' ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
           .backgroundColor(this.onbMode === 'family' ? COLOR_PURPLE : COLOR_LAVENDER)
           .onClick(() => { this.onbMode = 'family'; })
       }.width('100%').margin({ top: 8 })
 
       if (this.onbMode === 'family') {
         TextInput({ placeholder: '家庭名称（默认 我的家庭）', text: this.onbFamilyName })
-          .height(50).fontSize(14).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .height(50).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+          .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.onbFamilyName = v; }).margin({ top: 12 })
         TextInput({ placeholder: '家庭人数（2–20）', text: this.onbFamilySize })
-          .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .height(50).fontSize(Tokens.FONT_SECTION).type(InputType.Number).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+          .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.onbFamilySize = v; }).margin({ top: 12 })
       }
 
       TextInput({ placeholder: '姓名', text: this.onbName })
-        .height(50).fontSize(14).fontColor(COLOR_INK)
-        .backgroundColor(COLOR_CARD).borderRadius(14)
-        .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+        .height(50).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+        .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
         .onChange((v: string) => { this.onbName = v; }).margin({ top: 12 })
 
-      Text('性别').fontSize(12).fontColor(COLOR_SUB).margin({ top: 14 })
+      Text('性别').fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 14 })
       Row() {
         ForEach(['男', '女', '不便说明'], (label: string) => {
-          Text(label).fontSize(13).layoutWeight(1).height(38)
-            .textAlign(TextAlign.Center).borderRadius(19)
-            .fontColor(this.onbGender === label ? '#FFFFFF' : COLOR_PURPLE_DEEP)
+          Text(label).fontSize(Tokens.FONT_BODY).layoutWeight(1).height(38)
+            .textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
+            .fontColor(this.onbGender === label ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
             .backgroundColor(this.onbGender === label ? COLOR_PURPLE : COLOR_LAVENDER)
             .onClick(() => { this.onbGender = label; })
         }, (label: string) => label)
@@ -12398,38 +12458,38 @@ onboardingView(): void {
 
       Row() {
         Text(this.onbBirth.length > 0 ? this.onbBirth : '生日（点击选择日期）')
-          .fontSize(14).fontColor(this.onbBirth.length > 0 ? COLOR_INK : COLOR_MUTED)
+          .fontSize(Tokens.FONT_SECTION).fontColor(this.onbBirth.length > 0 ? COLOR_INK : COLOR_MUTED)
           .layoutWeight(1)
         Image($r('app.media.hp_chevron_muted')).width(16).height(16)
       }
       .height(50).padding({ left: 14, right: 14 }).width('100%')
-      .backgroundColor(COLOR_CARD).borderRadius(14)
-      .border({ width: 1, color: '#E6E3F4' }).margin({ top: 12 })
+      .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+      .border({ width: 1, color: Tokens.BORDER }).margin({ top: 12 })
       .onClick(() => { this.openDatePicker('onbBirth'); })
 
       TextInput({ placeholder: '手机号', text: this.onbPhone })
-        .height(50).fontSize(14).type(InputType.PhoneNumber).fontColor(COLOR_INK)
-        .backgroundColor(COLOR_CARD).borderRadius(14)
-        .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+        .height(50).fontSize(Tokens.FONT_SECTION).type(InputType.PhoneNumber).fontColor(COLOR_INK)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+        .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
         .onChange((v: string) => { this.onbPhone = v; }).margin({ top: 12 })
 
       Row() {
         TextInput({ placeholder: '身高 cm', text: this.onbHeight })
-          .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .height(50).fontSize(Tokens.FONT_SECTION).type(InputType.Number).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+          .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
           .layoutWeight(1).onChange((v: string) => { this.onbHeight = v; })
         TextInput({ placeholder: '体重 kg', text: this.onbWeight })
-          .height(50).fontSize(14).type(InputType.Number).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
-          .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+          .height(50).fontSize(Tokens.FONT_SECTION).type(InputType.Number).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+          .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
           .layoutWeight(1).margin({ left: 8 }).onChange((v: string) => { this.onbWeight = v; })
       }.width('100%').margin({ top: 12 })
 
       TextInput({ placeholder: '所在城市', text: this.onbCity })
-        .height(50).fontSize(14).fontColor(COLOR_INK)
-        .backgroundColor(COLOR_CARD).borderRadius(14)
-        .border({ width: 1, color: '#E6E3F4' }).padding({ left: 14, right: 14 })
+        .height(50).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+        .border({ width: 1, color: Tokens.BORDER }).padding({ left: 14, right: 14 })
         .onChange((v: string) => { this.onbCity = v; }).margin({ top: 12 })
     }.width('100%').alignItems(HorizontalAlign.Start)
   }
@@ -12439,42 +12499,42 @@ onboardingView(): void {
   onbHealthSection(): void {
     Column() {
       Text('记录长期关注的情况、过敏或日常用药，可留空。')
-        .fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
+        .fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 16 })
       ForEach(this.onbConditions, (row: OnboardingConditionRow, idx: number) => {
         Column() {
           Row() {
-            Text('健康情况').fontSize(12).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
+            Text('健康情况').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
               .layoutWeight(1)
-            Text('删除').fontSize(11).fontColor(COLOR_RED)
+            Text('删除').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_RED)
               .onClick(() => { this.onbConditions.splice(idx, 1); })
           }.width('100%')
           TextInput({ placeholder: '情况名称（如 高血压、过敏）', text: row.condition })
-            .height(46).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.onbConditions[idx].condition = v; }).margin({ top: 8 })
           TextInput({ placeholder: '年份（可留空）', text: row.year })
-            .height(46).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.onbConditions[idx].year = v; }).margin({ top: 8 })
           Row() {
             ForEach(['稳定', '观察中', '已康复', '需关注'], (st: string) => {
-              Text(st).fontSize(11).height(30).padding({ left: 10, right: 10 })
-                .borderRadius(15).margin({ right: 6 })
-                .fontColor(row.status === st ? '#FFFFFF' : COLOR_PURPLE_DEEP)
+              Text(st).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 10, right: 10 })
+                .borderRadius(Tokens.RADIUS_CARD).margin({ right: 6 })
+                .fontColor(row.status === st ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
                 .backgroundColor(row.status === st ? COLOR_PURPLE : COLOR_LAVENDER)
                 .onClick(() => { this.onbConditions[idx].status = st; })
             }, (st: string) => st)
           }.width('100%').margin({ top: 8 })
           TextArea({ placeholder: '备注（可留空）', text: row.notes })
-            .height(70).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding(10)
+            .height(70).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding(10)
             .onChange((v: string) => { this.onbConditions[idx].notes = v; }).margin({ top: 8 })
         }
-        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(16)
+        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(Tokens.RADIUS_CARD)
         .alignItems(HorizontalAlign.Start).margin({ top: 10 })
       }, (row: OnboardingConditionRow, idx: number) => `${idx}`)
-      Text('＋ 添加一条健康情况').fontSize(13).fontColor(COLOR_PURPLE_DEEP)
-        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(20)
+      Text('＋ 添加一条健康情况').fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE_DEEP)
+        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
         .backgroundColor(COLOR_LAVENDER).margin({ top: 10 })
         .onClick(() => {
           this.onbConditions.push({ condition: '', year: '', status: '稳定', notes: '' });
@@ -12487,37 +12547,37 @@ onboardingView(): void {
   onbCaseSection(): void {
     Column() {
       Text('记录值得留档的就诊经历与结果，可留空。')
-        .fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
+        .fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 16 })
       ForEach(this.onbCases, (row: OnboardingCaseRow, idx: number) => {
         Column() {
           Row() {
-            Text('病例').fontSize(12).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
+            Text('病例').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
               .layoutWeight(1)
-            Text('删除').fontSize(11).fontColor(COLOR_RED)
+            Text('删除').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_RED)
               .onClick(() => { this.onbCases.splice(idx, 1); })
           }.width('100%')
           TextInput({ placeholder: '日期（如 2024-05-01，可留空）', text: row.date })
-            .height(46).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.onbCases[idx].date = v; }).margin({ top: 8 })
           TextInput({ placeholder: '病例名称', text: row.title })
-            .height(46).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.onbCases[idx].title = v; }).margin({ top: 8 })
           TextArea({ placeholder: '经过与描述（可留空）', text: row.description })
-            .height(70).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding(10)
+            .height(70).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding(10)
             .onChange((v: string) => { this.onbCases[idx].description = v; }).margin({ top: 8 })
           TextInput({ placeholder: '结果与后续（可留空）', text: row.outcome })
-            .height(46).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.onbCases[idx].outcome = v; }).margin({ top: 8 })
         }
-        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(16)
+        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(Tokens.RADIUS_CARD)
         .alignItems(HorizontalAlign.Start).margin({ top: 10 })
       }, (row: OnboardingCaseRow, idx: number) => `${idx}`)
-      Text('＋ 添加一条病例').fontSize(13).fontColor(COLOR_PURPLE_DEEP)
-        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(20)
+      Text('＋ 添加一条病例').fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE_DEEP)
+        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
         .backgroundColor(COLOR_LAVENDER).margin({ top: 10 })
         .onClick(() => {
           this.onbCases.push({ date: '', title: '', description: '', outcome: '' });
@@ -12530,54 +12590,54 @@ onboardingView(): void {
   onbCheckupSection(): void {
     Column() {
       Text('填写最近一次体检的日期、机构与小结，异常项可逐行填写。')
-        .fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
+        .fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 16 })
       ForEach(this.onbCheckups, (row: OnboardingCheckupRow, idx: number) => {
         Column() {
           Row() {
-            Text('体检记录').fontSize(12).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
+            Text('体检记录').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
               .layoutWeight(1)
-            Text('删除').fontSize(11).fontColor(COLOR_RED)
+            Text('删除').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_RED)
               .onClick(() => { this.onbCheckups.splice(idx, 1); })
           }.width('100%')
           TextInput({ placeholder: '体检日期（如 2024-05-01，可留空）', text: row.date })
-            .height(46).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.onbCheckups[idx].date = v; }).margin({ top: 8 })
           TextInput({ placeholder: '体检机构（可留空）', text: row.institution })
-            .height(46).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding({ left: 12, right: 12 })
+            .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.onbCheckups[idx].institution = v; }).margin({ top: 8 })
           TextArea({ placeholder: '体检小结（可留空）', text: row.summary })
-            .height(70).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding(10)
+            .height(70).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding(10)
             .onChange((v: string) => { this.onbCheckups[idx].summary = v; }).margin({ top: 8 })
           TextArea({ placeholder: '异常项（每行一项，可留空）', text: row.abnormal })
-            .height(70).fontSize(13).fontColor(COLOR_INK)
-            .backgroundColor('#FFFFFF').borderRadius(12).padding(10)
+            .height(70).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT).padding(10)
             .onChange((v: string) => { this.onbCheckups[idx].abnormal = v; }).margin({ top: 8 })
         }
-        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(16)
+        .width('100%').padding(12).backgroundColor(COLOR_SOFT).borderRadius(Tokens.RADIUS_CARD)
         .alignItems(HorizontalAlign.Start).margin({ top: 10 })
       }, (row: OnboardingCheckupRow, idx: number) => `${idx}`)
-      Text('＋ 添加一条体检记录').fontSize(13).fontColor(COLOR_PURPLE_DEEP)
-        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(20)
+      Text('＋ 添加一条体检记录').fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE_DEEP)
+        .height(40).width('100%').textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
         .backgroundColor(COLOR_LAVENDER).margin({ top: 10 })
         .onClick(() => {
           this.onbCheckups.push({ date: '', institution: '', summary: '', abnormal: '' });
         })
 
       Column() {
-        Text('体检文件（可选）').fontSize(14).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
+        Text('体检文件（可选）').fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK).fontWeight(FontWeight.Medium)
         Text('支持文本、图片等档案文件，单个不超过 20MB；上传后会在后台解析。')
-          .fontSize(11).fontColor(COLOR_SUB).margin({ top: 4 })
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 4 })
         Text(this.onbUploading ? '上传中…' : '选择文件上传')
-          .fontSize(14).fontColor('#FFFFFF').height(42).width('100%')
-          .textAlign(TextAlign.Center).borderRadius(21)
+          .fontSize(Tokens.FONT_SECTION).fontColor(Tokens.SURFACE).height(42).width('100%')
+          .textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
           .backgroundColor(COLOR_PURPLE).opacity(this.onbUploading ? 0.55 : 1)
           .margin({ top: 12 }).enabled(!this.onbUploading)
           .onClick(() => { this.pickOnbCheckupFile(); })
       }
-      .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+      .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       .alignItems(HorizontalAlign.Start).margin({ top: 14 })
     }.width('100%').alignItems(HorizontalAlign.Start)
   }
@@ -12755,45 +12815,45 @@ onboardingView(): void {
   private historyView(): void {
     Column({ space: 10 }) {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'records'; })
-        Text($r('app.string.hui_19e0e3f3df89')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_19e0e3f3df89')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
-        Text($r('app.string.hui_38108eaa1d32')).fontSize(12).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openHistory(); })
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       if (this.historyUpdatedLabel.length > 0) {
         Text(this.tpl($r('app.string.tpl_msg_086'), [`${this.historyUpdatedLabel}`]))
-          .fontSize(9).fontColor(COLOR_MUTED).width('100%').padding({ left: 16 })
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).width('100%').padding({ left: 16 })
       }
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (this.listError.length > 0 && !this.detailLoading) {
         Row({ space: 10 }) {
-          Text(this.listError).fontSize(11).fontColor(COLOR_ORANGE).layoutWeight(1)
-          Button(this.textOf($r('app.string.pf_retry'))).fontSize(11).height(30)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Text(this.listError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE).layoutWeight(1)
+          Button(this.textOf($r('app.string.pf_retry'))).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.openHistory(); })
         }.width('100%').padding({ left: 16, right: 16 })
       }
       if (!this.detailLoading && this.listError.length === 0 && this.historyDisplay().length === 0) {
-        Text($r('app.string.hui_77cf867de771')).fontSize(12).fontColor(COLOR_SUB).padding(16)
+        Text($r('app.string.hui_77cf867de771')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).padding(16)
       } else if (this.historyDisplay().length > 0) {
         Scroll() {
           Column({ space: 8 }) {
             ForEach(this.historyDisplay(), (item: HistoryItem) => {
               Column({ space: 4 }) {
-                Text(item.title ?? $r('app.string.ui_unnamed_record')).fontSize(14).fontWeight(FontWeight.Bold)
+                Text(item.title ?? $r('app.string.ui_unnamed_record')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK)
                 Text(this.tpl($r('app.string.tpl_pair'), [`${item.type ?? this.textOf($r('app.string.w_record'))}`, `${item.occurred_at ?? ''}`]))
-                  .fontSize(10).fontColor(COLOR_SUB)
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 if (item.summary) {
-                  Text(item.summary).fontSize(11).fontColor(COLOR_INK).maxLines(2)
+                  Text(item.summary).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).maxLines(2)
                 }
                 if (this.mergedNoteOf(item as HistoryItemView).length > 0) {
-                  Text(this.mergedNoteOf(item as HistoryItemView)).fontSize(9).fontColor(COLOR_SUB)
+                  Text(this.mergedNoteOf(item as HistoryItemView)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                 }
               }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(16)
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
             }, (item: HistoryItem, index: number) => item.id ?? `${index}`)
           }.padding({ left: 16, right: 16, bottom: 80 })
         }.layoutWeight(1)
@@ -12805,30 +12865,30 @@ onboardingView(): void {
   private checkupsView(): void {
     Column({ space: 10 }) {
       Row({ space: 6 }) {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = this.checkupsBackPage || 'records'; })
-        Text($r('app.string.hui_28a5a04e3393')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
-        Text($r('app.string.hui_2cd9e6ce817d')).fontSize(11).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hui_28a5a04e3393')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+        Text($r('app.string.hui_2cd9e6ce817d')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.showCheckupForm = !this.showCheckupForm; })
-        Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openCheckups(); })
       }.width('100%').padding({ top: 14, left: 12, right: 12 })
       if (this.checkupsUpdatedLabel.length > 0) {
-        Text(this.checkupsUpdatedLabel).fontSize(9).fontColor(COLOR_MUTED)
+        Text(this.checkupsUpdatedLabel).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').padding({ left: 16 })
       }
       Row({ space: 8 }) {
-        Text(this.textOf($r('app.string.pf_all'))).fontSize(11).height(30).padding({ left: 14, right: 14 })
-          .borderRadius(15).fontColor(this.checkupFilter === 'all' ? '#FFFFFF' : COLOR_PURPLE)
-          .backgroundColor(this.checkupFilter === 'all' ? COLOR_PURPLE : '#F4F2FF')
+        Text(this.textOf($r('app.string.pf_all'))).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
+          .borderRadius(Tokens.RADIUS_CARD).fontColor(this.checkupFilter === 'all' ? Tokens.SURFACE : COLOR_PURPLE)
+          .backgroundColor(this.checkupFilter === 'all' ? COLOR_PURPLE : Tokens.BG)
           .onClick(() => { this.checkupFilter = 'all'; })
-        Text(this.textOf($r('app.string.c_risk_high'))).fontSize(11).height(30).padding({ left: 14, right: 14 })
-          .borderRadius(15).fontColor(this.checkupFilter === 'risk' ? '#FFFFFF' : '#B3261E')
-          .backgroundColor(this.checkupFilter === 'risk' ? '#B3261E' : '#FDEBE9')
+        Text(this.textOf($r('app.string.c_risk_high'))).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
+          .borderRadius(Tokens.RADIUS_CARD).fontColor(this.checkupFilter === 'risk' ? Tokens.SURFACE : Tokens.RISK_HIGH)
+          .backgroundColor(this.checkupFilter === 'risk' ? Tokens.RISK_HIGH : Tokens.PEACH)
           .onClick(() => { this.checkupFilter = 'risk'; })
-        Text(this.textOf($r('app.string.h2_abnormal'))).fontSize(11).height(30).padding({ left: 14, right: 14 })
-          .borderRadius(15).fontColor(this.checkupFilter === 'abnormal' ? '#FFFFFF' : COLOR_ORANGE)
-          .backgroundColor(this.checkupFilter === 'abnormal' ? COLOR_ORANGE : '#FFF4EC')
+        Text(this.textOf($r('app.string.h2_abnormal'))).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
+          .borderRadius(Tokens.RADIUS_CARD).fontColor(this.checkupFilter === 'abnormal' ? Tokens.SURFACE : COLOR_ORANGE)
+          .backgroundColor(this.checkupFilter === 'abnormal' ? COLOR_ORANGE : Tokens.PEACH)
           .onClick(() => { this.checkupFilter = 'abnormal'; })
       }.width('100%').padding({ left: 16 })
       if (this.showCheckupForm) {
@@ -12836,73 +12896,73 @@ onboardingView(): void {
           Row() {
             Text(this.checkupDateInput.length > 0 ? this.checkupDateInput :
               this.textOf($r('app.string.h6_date_select')))
-              .fontSize(11).fontColor(this.checkupDateInput.length > 0 ? COLOR_INK : COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(this.checkupDateInput.length > 0 ? COLOR_INK : COLOR_SUB)
               .layoutWeight(1)
           }
           .height(34).padding({ left: 10, right: 10 }).width('100%')
-          .backgroundColor('#FFFFFF').borderRadius(8)
+          .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
           .onClick(() => { this.openDatePicker('checkup'); })
           TextInput({ placeholder: $r('app.string.hmsg_36948e4dea0b'), text: this.checkupInstitutionInput })
-            .onChange((v: string) => { this.checkupInstitutionInput = v; }).height(34).fontSize(11)
+            .onChange((v: string) => { this.checkupInstitutionInput = v; }).height(34).fontSize(Tokens.FONT_CAPTION)
           TextArea({ placeholder: $r('app.string.hmsg_6c7015a7397e'), text: this.checkupSummaryInput })
-            .onChange((v: string) => { this.checkupSummaryInput = v; }).height(50).fontSize(11)
+            .onChange((v: string) => { this.checkupSummaryInput = v; }).height(50).fontSize(Tokens.FONT_CAPTION)
           Row({ space: 5 }) {
             TextInput({ placeholder: $r('app.string.hmsg_5dc84200e9b1'), text: this.checkupItemName })
-              .onChange((v: string) => { this.checkupItemName = v; }).height(34).fontSize(10).layoutWeight(2)
+              .onChange((v: string) => { this.checkupItemName = v; }).height(34).fontSize(Tokens.FONT_CAPTION).layoutWeight(2)
             TextInput({ placeholder: $r('app.string.hmsg_321b9558401a'), text: this.checkupItemValue })
-              .onChange((v: string) => { this.checkupItemValue = v; }).height(34).fontSize(10).layoutWeight(1)
+              .onChange((v: string) => { this.checkupItemValue = v; }).height(34).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
             TextInput({ placeholder: $r('app.string.hmsg_8ec8c8c712be'), text: this.checkupItemUnit })
-              .onChange((v: string) => { this.checkupItemUnit = v; }).height(34).fontSize(10).width(58)
+              .onChange((v: string) => { this.checkupItemUnit = v; }).height(34).fontSize(Tokens.FONT_CAPTION).width(58)
           }.width('100%')
           Button(this.detailLoading ? $r('app.string.hp_onb_submitting') : $r('app.string.ui_save_checkup'))
-            .height(34).width('100%').fontSize(11)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.detailLoading)
             .onClick(() => { this.addCheckup(); })
-        }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(12)
+        }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
       }
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (this.listError.length > 0 && !this.detailLoading) {
         Row({ space: 10 }) {
-          Text(this.listError).fontSize(11).fontColor(COLOR_ORANGE).layoutWeight(1)
-          Button(this.textOf($r('app.string.pf_retry'))).fontSize(11).height(30)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Text(this.listError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE).layoutWeight(1)
+          Button(this.textOf($r('app.string.pf_retry'))).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.openCheckups(); })
         }.width('100%').padding({ left: 16, right: 16 })
       }
       if (!this.detailLoading && this.listError.length === 0 && this.filteredCheckups().length === 0) {
-        Text(this.textOf($r('app.string.pf_empty_filter'))).fontSize(12).fontColor(COLOR_SUB).padding(16)
+        Text(this.textOf($r('app.string.pf_empty_filter'))).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).padding(16)
       } else if (this.filteredCheckups().length > 0) {
         Scroll() {
           Column({ space: 10 }) {
             ForEach(this.filteredCheckups(), (checkup: Checkup) => {
               Column({ space: 6 }) {
                 Row({ space: 8 }) {
-                  Text(checkup.checkup_date ?? $r('app.string.ui_date_unfilled')).fontSize(15).fontWeight(FontWeight.Bold)
+                  Text(checkup.checkup_date ?? $r('app.string.ui_date_unfilled')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                     .fontColor(COLOR_INK).layoutWeight(1)
                   if (checkup.analysis !== undefined) {
                     this.riskBadge(checkup.analysis ?? {})
                   }
                 }.width('100%')
-                Text(checkup.institution ?? $r('app.string.ui_org_unfilled')).fontSize(11).fontColor(COLOR_SUB)
-                Text(checkup.summary ?? $r('app.string.ui_no_summary')).fontSize(12).fontColor(COLOR_INK)
+                Text(checkup.institution ?? $r('app.string.ui_org_unfilled')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+                Text(checkup.summary ?? $r('app.string.ui_no_summary')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
                   .maxLines(3).textOverflow({ overflow: TextOverflow.Ellipsis })
                 if (this.mergedNoteOf(checkup as CheckupView).length > 0) {
-                  Text(this.mergedNoteOf(checkup as CheckupView)).fontSize(9).fontColor(COLOR_SUB)
+                  Text(this.mergedNoteOf(checkup as CheckupView)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                 }
                 if ((checkup.analysis ?? undefined) !== undefined &&
                   this.checkupRiskText(checkup.analysis ?? {}).length > 0) {
-                  Text(this.checkupRiskText(checkup.analysis ?? {})).fontSize(11).fontColor(COLOR_INK)
+                  Text(this.checkupRiskText(checkup.analysis ?? {})).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                     .maxLines(4).textOverflow({ overflow: TextOverflow.Ellipsis })
                 }
                 if ((checkup.items ?? []).length > 0) {
-                  Text(this.tpl($r('app.string.tpl_checkup_metrics'), [`${(checkup.items ?? []).length}`])).fontSize(10).fontColor(COLOR_PURPLE)
+                  Text(this.tpl($r('app.string.tpl_checkup_metrics'), [`${(checkup.items ?? []).length}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 }
                 Row({ space: 8 }) {
-                  Text($r('app.string.hui_b35a5530d746')).fontSize(11).fontColor(COLOR_PURPLE).layoutWeight(1)
+                  Text($r('app.string.hui_b35a5530d746')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).layoutWeight(1)
                     .onClick(() => { this.openCheckupDetail(checkup); })
                   if (checkup.analysis !== undefined) {
-                    Text($r('app.string.c_analysis_btn')).fontSize(11).fontColor(COLOR_PURPLE)
+                    Text($r('app.string.c_analysis_btn')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                       .onClick(() => {
                         this.openCheckupAnalysis(
                           `${checkup.checkup_date ?? ''} ${checkup.institution ?? ''}`.trim(), checkup.analysis);
@@ -12911,7 +12971,7 @@ onboardingView(): void {
                 }.width('100%')
               }
               .alignItems(HorizontalAlign.Start).padding(16).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(20)
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.openCheckupDetail(checkup); })
             }, (checkup: Checkup, index: number) => checkup.id ?? `${index}`)
           }.padding({ left: 16, right: 16, bottom: 90 })
@@ -12924,66 +12984,66 @@ onboardingView(): void {
   private documentsView(): void {
     Column({ space: 12 }) {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = this.documentsBackPage || 'records'; })
-        Text($r('app.string.hui_ddb961b9ec41')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_ddb961b9ec41')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
-        Text($r('app.string.hui_a977650db1ae')).fontSize(12).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hui_a977650db1ae')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.pickAndUpload(); })
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       if (this.documentsUpdatedLabel.length > 0) {
-        Text(this.documentsUpdatedLabel).fontSize(9).fontColor(COLOR_MUTED)
+        Text(this.documentsUpdatedLabel).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').padding({ left: 16 })
       }
       Row({ space: 8 }) {
-        Text($r('app.string.pf_all')).fontSize(11).height(30).padding({ left: 14, right: 14 })
-          .borderRadius(15).fontColor(this.documentFilter === 'all' ? '#FFFFFF' : COLOR_PURPLE)
-          .backgroundColor(this.documentFilter === 'all' ? COLOR_PURPLE : '#F4F2FF')
+        Text($r('app.string.pf_all')).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
+          .borderRadius(Tokens.RADIUS_CARD).fontColor(this.documentFilter === 'all' ? Tokens.SURFACE : COLOR_PURPLE)
+          .backgroundColor(this.documentFilter === 'all' ? COLOR_PURPLE : Tokens.BG)
           .onClick(() => { this.documentFilter = 'all'; })
-        Text($r('app.string.ui_parsed')).fontSize(11).height(30).padding({ left: 14, right: 14 })
-          .borderRadius(15).fontColor(this.documentFilter === 'parsed' ? '#FFFFFF' : COLOR_GREEN)
-          .backgroundColor(this.documentFilter === 'parsed' ? COLOR_GREEN : '#E9F8F2')
+        Text($r('app.string.ui_parsed')).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
+          .borderRadius(Tokens.RADIUS_CARD).fontColor(this.documentFilter === 'parsed' ? Tokens.SURFACE : COLOR_GREEN)
+          .backgroundColor(this.documentFilter === 'parsed' ? COLOR_GREEN : Tokens.MINT)
           .onClick(() => { this.documentFilter = 'parsed'; })
-        Text($r('app.string.ui_pending_parse')).fontSize(11).height(30).padding({ left: 14, right: 14 })
-          .borderRadius(15).fontColor(this.documentFilter === 'pending' ? '#FFFFFF' : COLOR_ORANGE)
-          .backgroundColor(this.documentFilter === 'pending' ? COLOR_ORANGE : '#FFF4EC')
+        Text($r('app.string.ui_pending_parse')).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
+          .borderRadius(Tokens.RADIUS_CARD).fontColor(this.documentFilter === 'pending' ? Tokens.SURFACE : COLOR_ORANGE)
+          .backgroundColor(this.documentFilter === 'pending' ? COLOR_ORANGE : Tokens.PEACH)
           .onClick(() => { this.documentFilter = 'pending'; })
-        Text($r('app.string.ui_failed')).fontSize(11).height(30).padding({ left: 14, right: 14 })
-          .borderRadius(15).fontColor(this.documentFilter === 'failed' ? '#FFFFFF' : '#B3261E')
-          .backgroundColor(this.documentFilter === 'failed' ? '#B3261E' : '#FDEBE9')
+        Text($r('app.string.ui_failed')).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
+          .borderRadius(Tokens.RADIUS_CARD).fontColor(this.documentFilter === 'failed' ? Tokens.SURFACE : Tokens.RISK_HIGH)
+          .backgroundColor(this.documentFilter === 'failed' ? Tokens.RISK_HIGH : Tokens.PEACH)
           .onClick(() => { this.documentFilter = 'failed'; })
       }.width('100%').padding({ left: 16 })
       Column() {
         AiProgressRow({ running: this.docParsing, template: this.textOf($r('app.string.an_records_parsing')) })
       }.padding({ left: 16, right: 16 })
       if (this.uploading || this.uploadText.length > 0) {
-        Text(this.uploadText).fontSize(11).fontColor(COLOR_SUB).padding({ left: 16 })
+        Text(this.uploadText).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).padding({ left: 16 })
       }
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (this.listError.length > 0 && !this.detailLoading) {
         Row({ space: 10 }) {
-          Text(this.listError).fontSize(11).fontColor(COLOR_ORANGE).layoutWeight(1)
-          Button(this.textOf($r('app.string.pf_retry'))).fontSize(11).height(30)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Text(this.listError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE).layoutWeight(1)
+          Button(this.textOf($r('app.string.pf_retry'))).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.openDocuments(); })
         }.width('100%').padding({ left: 16, right: 16 })
       }
       if (!this.detailLoading && this.listError.length === 0 && this.filteredDocuments().length === 0) {
-        Text(this.textOf($r('app.string.pf_empty_filter'))).fontSize(12).fontColor(COLOR_SUB).padding(16)
+        Text(this.textOf($r('app.string.pf_empty_filter'))).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).padding(16)
       } else if (this.filteredDocuments().length > 0) {
         Scroll() {
           Column({ space: 10 }) {
             ForEach(this.filteredDocuments(), (doc: HealthDocument) => {
               Column({ space: 4 }) {
-                Text(doc.title ?? doc.file_name ?? $r('app.string.ui_unnamed_doc')).fontSize(14)
+                Text(doc.title ?? doc.file_name ?? $r('app.string.ui_unnamed_doc')).fontSize(Tokens.FONT_SECTION)
                   .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
                 if (this.mergedNoteOf(doc as HealthDocumentView).length > 0) {
-                  Text(this.mergedNoteOf(doc as HealthDocumentView)).fontSize(9).fontColor(COLOR_SUB)
+                  Text(this.mergedNoteOf(doc as HealthDocumentView)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                 }
-                Text(this.tpl($r('app.string.tpl_status'), [`${doc.status ?? this.textOf($r('app.string.w_unknown'))}`])).fontSize(11).fontColor(COLOR_SUB)
+                Text(this.tpl($r('app.string.tpl_status'), [`${doc.status ?? this.textOf($r('app.string.w_unknown'))}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               }
               .alignItems(HorizontalAlign.Start).padding(16).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(20)
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => {
                 if (doc.id) {
                   this.openDocumentDetail(doc.id);
@@ -13001,9 +13061,9 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
-          Text($r('app.string.hui_8c59a69b6752')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_8c59a69b6752')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
         TextInput({ placeholder: $r('app.string.hmsg_be4c2616b177'), text: this.editName })
@@ -13012,11 +13072,11 @@ onboardingView(): void {
           .onChange((v: string) => { this.editGender = v; }).height(44)
         Row() {
           Text(this.editBirth.length > 0 ? this.editBirth : this.textOf($r('app.string.h6_date_select')))
-            .fontSize(14).fontColor(this.editBirth.length > 0 ? COLOR_INK : COLOR_SUB)
+            .fontSize(Tokens.FONT_SECTION).fontColor(this.editBirth.length > 0 ? COLOR_INK : COLOR_SUB)
             .layoutWeight(1)
         }
         .height(44).padding({ left: 12, right: 12 }).width('100%')
-        .backgroundColor('#FFFFFF').borderRadius(8)
+        .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
         .onClick(() => { this.openDatePicker('editBirth'); })
         TextInput({ placeholder: $r('app.string.hmsg_338681292ca1'), text: this.editHeight })
           .type(InputType.Number).onChange((v: string) => { this.editHeight = v; }).height(44)
@@ -13034,7 +13094,7 @@ onboardingView(): void {
           .onChange((v: string) => { this.editEmergencyPhone = v; }).height(44)
         TextInput({ placeholder: $r('app.string.hmsg_bc35c750a1ed'), text: this.editConstitution })
           .onChange((v: string) => { this.editConstitution = v; }).height(44)
-        Text($r('app.string.hui_3ef22197ed7c')).fontSize(10).fontColor(COLOR_SUB)
+        Text($r('app.string.hui_3ef22197ed7c')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         TextArea({ placeholder: $r('app.string.hmsg_3c7c00796233'), text: this.editAllergies })
           .onChange((v: string) => { this.editAllergies = v; }).height(70)
         TextArea({ placeholder: $r('app.string.hmsg_68b7a08d5742'), text: this.editMedications })
@@ -13049,28 +13109,28 @@ onboardingView(): void {
           .onChange((v: string) => { this.editVaccinations = v; }).height(70)
         TextArea({ placeholder: $r('app.string.hmsg_8a912812a24d'), text: this.editSupplements })
           .onChange((v: string) => { this.editSupplements = v; }).height(70)
-        Text($r('app.string.hui_b1b430342c2b')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_b1b430342c2b')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         TextInput({ placeholder: $r('app.string.hmsg_9aee95f4c594'), text: this.editSleep })
-          .onChange((v: string) => { this.editSleep = v; }).height(38).fontSize(11)
+          .onChange((v: string) => { this.editSleep = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
         TextInput({ placeholder: $r('app.string.hmsg_4b2a7fdf0617'), text: this.editDiet })
-          .onChange((v: string) => { this.editDiet = v; }).height(38).fontSize(11)
+          .onChange((v: string) => { this.editDiet = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
         TextInput({ placeholder: $r('app.string.hmsg_205ea4deae78'), text: this.editExercise })
-          .onChange((v: string) => { this.editExercise = v; }).height(38).fontSize(11)
+          .onChange((v: string) => { this.editExercise = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
         TextInput({ placeholder: $r('app.string.hmsg_9e14acbd7b68'), text: this.editSmoking })
-          .onChange((v: string) => { this.editSmoking = v; }).height(38).fontSize(11)
+          .onChange((v: string) => { this.editSmoking = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
         TextInput({ placeholder: $r('app.string.hmsg_068f644c531e'), text: this.editAlcohol })
-          .onChange((v: string) => { this.editAlcohol = v; }).height(38).fontSize(11)
+          .onChange((v: string) => { this.editAlcohol = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
         TextInput({ placeholder: $r('app.string.hmsg_16d7447b755a'), text: this.editMood })
-          .onChange((v: string) => { this.editMood = v; }).height(38).fontSize(11)
+          .onChange((v: string) => { this.editMood = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
         TextArea({ placeholder: $r('app.string.hmsg_db6ddb242302'), text: this.editNotes })
           .onChange((v: string) => { this.editNotes = v; }).height(100)
         TextInput({ placeholder: $r('app.string.hmsg_188505f544b3'), text: this.editTags })
-          .onChange((v: string) => { this.editTags = v; }).height(40).fontSize(11)
+          .onChange((v: string) => { this.editTags = v; }).height(40).fontSize(Tokens.FONT_CAPTION)
         if (this.error.length > 0) {
-          Text(localizeError(this.error)).fontSize(11).fontColor('#D95F1A')
+          Text(localizeError(this.error)).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM)
         }
         Button(this.saving ? $r('app.string.hp_onb_submitting') : $r('app.string.ui_save_profile'))
-          .width('100%').height(46).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .width('100%').height(Tokens.BTN_H_PRIMARY).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.saving)
           .onClick(() => { this.saveProfileEdit(); })
       }.padding({ left: 16, right: 16, bottom: 90 })
@@ -13082,55 +13142,55 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.checkupDetailBackPage || 'checkups'; })
-          Text($r('app.string.hui_83b4580159f0')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_83b4580159f0')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
         Row({ space: 8 }) {
-          Text(this.selectedCheckup.checkup_date ?? $r('app.string.ui_date_unfilled')).fontSize(18)
+          Text(this.selectedCheckup.checkup_date ?? $r('app.string.ui_date_unfilled')).fontSize(Tokens.FONT_METRIC)
             .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
           if (this.selectedCheckup.analysis !== undefined) {
             this.riskBadge(this.selectedCheckup.analysis ?? {})
           }
         }.width('100%')
-        Text(this.selectedCheckup.institution ?? $r('app.string.ui_org_unfilled')).fontSize(12).fontColor(COLOR_SUB)
+        Text(this.selectedCheckup.institution ?? $r('app.string.ui_org_unfilled')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           .width('100%')
         if (this.selectedCheckup.summary) {
-          Text(this.selectedCheckup.summary).fontSize(12).fontColor(COLOR_INK).width('100%')
+          Text(this.selectedCheckup.summary).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).width('100%')
         }
         if (this.selectedCheckup.analysis !== undefined) {
           if (this.checkupRiskText(this.selectedCheckup.analysis ?? {}).length > 0) {
             Text(this.checkupRiskText(this.selectedCheckup.analysis ?? {}))
-              .fontSize(11).fontColor(COLOR_INK).width('100%')
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%')
           }
           if ((this.selectedCheckup.analysis?.risk_detail_items ?? []).length > 0) {
-            Text($r('app.string.rp_key_items')).fontSize(12).fontWeight(FontWeight.Bold)
+            Text($r('app.string.rp_key_items')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE).width('100%').padding({ top: 4 })
             ForEach(this.selectedCheckup.analysis?.risk_detail_items ?? [],
               (item: CheckupRiskDetailItem) => {
                 this.riskDetailCard(item)
               }, (item: CheckupRiskDetailItem, index: number) => `cd-rd-${index}`)
           }
-          Button($r('app.string.c_analysis_btn')).fontSize(11).height(36).width('100%')
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Button($r('app.string.c_analysis_btn')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).width('100%')
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => {
               const checkup = this.selectedCheckup;
               this.openCheckupAnalysis(
                 `${checkup.checkup_date ?? ''} ${checkup.institution ?? ''}`.trim(), checkup.analysis);
             })
         }
-        Text(this.tpl($r('app.string.tpl_selected_metrics'), [`${(this.selectedCheckup.items ?? []).length}`])).fontSize(12)
+        Text(this.tpl($r('app.string.tpl_selected_metrics'), [`${(this.selectedCheckup.items ?? []).length}`])).fontSize(Tokens.FONT_BODY)
           .fontColor(COLOR_PURPLE).width('100%')
         ForEach(this.selectedCheckup.items ?? [], (item: CheckupItem) => {
           Row() {
             Column({ space: 2 }) {
-              Text(item.item_name ?? '').fontSize(12).fontColor(COLOR_INK)
-              Text(item.ref_text ?? item.category ?? '').fontSize(9).fontColor(COLOR_SUB)
+              Text(item.item_name ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+              Text(item.ref_text ?? item.category ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
             Text(`${item.value_text ?? item.value_num ?? ''} ${item.unit ?? ''}`)
-              .fontSize(12).fontColor(item.abnormal ? '#D95F1A' : COLOR_INK)
-          }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(12)
+              .fontSize(Tokens.FONT_BODY).fontColor(item.abnormal ? Tokens.RISK_MEDIUM : COLOR_INK)
+          }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }, (item: CheckupItem, index: number) => item.id ?? `${index}`)
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -13140,25 +13200,25 @@ onboardingView(): void {
   private documentDetailView(): void {
     Column({ space: 12 }) {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = this.documentDetailBackPage || 'documents'; })
-        Text($r('app.string.hui_6b2add2649dd')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_6b2add2649dd')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
-        Text($r('app.string.hui_af57b02c34e8')).fontSize(12).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hui_af57b02c34e8')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.parseSelectedDocument(); })
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading) {
         Text(this.selectedDocument.title ?? this.selectedDocument.file_name ?? this.textOf($r('app.string.ui_report')))
-          .fontSize(18).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).width('100%')
-        Text(this.tpl($r('app.string.tpl_status'), [`${this.selectedDocument.status ?? this.textOf($r('app.string.w_unknown'))}`])).fontSize(11)
+          .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).width('100%')
+        Text(this.tpl($r('app.string.tpl_status'), [`${this.selectedDocument.status ?? this.textOf($r('app.string.w_unknown'))}`])).fontSize(Tokens.FONT_CAPTION)
           .fontColor(COLOR_SUB).width('100%')
         if (this.selectedDocument.error) {
-          Text(this.selectedDocument.error).fontSize(11).fontColor('#D95F1A').width('100%')
+          Text(this.selectedDocument.error).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM).width('100%')
         }
         Scroll() {
           Text(this.selectedDocument.raw_text ?? this.textOf($r('app.string.ui_parse_pending_hint')))
-            .fontSize(12).lineHeight(20).fontColor(COLOR_INK).width('100%')
+            .fontSize(Tokens.FONT_BODY).lineHeight(20).fontColor(COLOR_INK).width('100%')
         }.layoutWeight(1)
       }
     }.height('100%').width('100%').padding({ left: 16, right: 16, bottom: 80 })
@@ -13170,41 +13230,41 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
-          Text($r('app.string.hui_fbbed0446f84')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_fbbed0446f84')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_ea1e9e81fcb8')).fontSize(10).fontColor(COLOR_PURPLE).margin({ right: 10 })
+          Text($r('app.string.hui_ea1e9e81fcb8')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).margin({ right: 10 })
             .onClick(() => { this.rebuildGoalsFromPersona(); })
-          Text($r('app.string.hui_dd6083e39e2c')).fontSize(10).fontColor(COLOR_PURPLE).margin({ right: 10 })
+          Text($r('app.string.hui_dd6083e39e2c')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).margin({ right: 10 })
             .onClick(() => { this.loadWeeklyReport(); })
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(10).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openGoals(); })
         }.width('100%').padding({ top: 14 })
         if (this.timelineUpdatedLabel.length > 0) {
           Text(this.tpl($r('app.string.tpl_msg_086'), [`${this.timelineUpdatedLabel}`]))
-            .fontSize(9).fontColor(COLOR_MUTED)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (this.listError.length > 0 && !this.detailLoading) {
           Row({ space: 10 }) {
-            Text(this.listError).fontSize(11).fontColor(COLOR_ORANGE).layoutWeight(1)
-            Button(this.textOf($r('app.string.pf_retry'))).fontSize(11).height(30)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Text(this.listError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE).layoutWeight(1)
+            Button(this.textOf($r('app.string.pf_retry'))).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.openTimeline(); })
           }.width('100%')
         }
         if (!this.detailLoading) {
           if (this.weeklyReport.task_total !== undefined) {
             Column({ space: 4 }) {
-              Text($r('app.string.hui_5adb4f79d1c8')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text($r('app.string.hui_5adb4f79d1c8')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               Text(this.tpl($r('app.string.tpl_weekly_progress'), [`${this.weeklyReport.task_completed ?? 0}`, `${this.weeklyReport.task_total ?? 0}`, `${Math.round((this.weeklyReport.completion_rate ?? 0) * (this.weeklyReport.completion_rate !== undefined && this.weeklyReport.completion_rate <= 1 ? 100 : 1))}`]))
-                .fontSize(10).fontColor(COLOR_SUB)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               Text(this.tpl($r('app.string.tpl_weekly_goal'), [`${this.weeklyReport.overdue_count ?? 0}`, `${this.weeklyReport.achieved_goal_count ?? 0}`]))
-                .fontSize(10).fontColor(COLOR_SUB)
-              Text(`${this.weeklyReport.week_start ?? ''} ~ ${this.weeklyReport.week_end ?? ''}`).fontSize(9).fontColor(COLOR_SUB)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+              Text(`${this.weeklyReport.week_start ?? ''} ~ ${this.weeklyReport.week_end ?? ''}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
-            .backgroundColor('#F2EFFF').borderRadius(10)
+            .backgroundColor(Tokens.LAVENDER).borderRadius(Tokens.RADIUS_INPUT)
           }
           TextInput({ placeholder: $r('app.string.hmsg_86ed31cae6db'), text: this.newGoalTitle })
             .onChange((v: string) => { this.newGoalTitle = v; }).height(38)
@@ -13214,79 +13274,79 @@ onboardingView(): void {
               .layoutWeight(1).height(36)
             TextInput({ placeholder: $r('app.string.hmsg_8ec8c8c712be'), text: this.newGoalUnit })
               .onChange((v: string) => { this.newGoalUnit = v; }).layoutWeight(1).height(36)
-            Button($r('app.string.hui_5444202bfd22')).fontSize(10).height(36).backgroundColor(COLOR_PURPLE)
-              .fontColor('#FFFFFF').onClick(() => { this.addGoal(); })
+            Button($r('app.string.hui_5444202bfd22')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).backgroundColor(COLOR_PURPLE)
+              .fontColor(Tokens.SURFACE).onClick(() => { this.addGoal(); })
           }
           if (this.selectedGoalId.length > 0) {
             Row({ space: 8 }) {
               TextInput({ placeholder: $r('app.string.hmsg_8b0db6787147'), text: this.goalProgress })
                 .type(InputType.Number).onChange((v: string) => { this.goalProgress = v; })
                 .layoutWeight(1).height(36)
-              Button($r('app.string.hui_88aadc3fdd27')).fontSize(10).height(36).backgroundColor(COLOR_PURPLE)
-                .fontColor('#FFFFFF').onClick(() => { this.saveGoalProgress(); })
+              Button($r('app.string.hui_88aadc3fdd27')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).backgroundColor(COLOR_PURPLE)
+                .fontColor(Tokens.SURFACE).onClick(() => { this.saveGoalProgress(); })
             }.width('100%')
           }
-          Text($r('app.string.hui_3b6ea0c5b129')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_3b6ea0c5b129')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.goals.length === 0) {
-            Text($r('app.string.hui_8476f0e11ec2')).fontSize(12).fontColor(COLOR_SUB)
+            Text($r('app.string.hui_8476f0e11ec2')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           }
           ForEach(this.goals, (goal: HealthGoal) => {
             Column({ space: 4 }) {
-              Text(goal.title ?? $r('app.string.ui_unnamed_goal')).fontSize(14).fontWeight(FontWeight.Bold)
+              Text(goal.title ?? $r('app.string.ui_unnamed_goal')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_INK)
               if (goal.current_value !== undefined || goal.target_value !== undefined) {
                 Text(this.tpl($r('app.string.tpl_goal_progress'), [`${goal.current_value ?? '--'}`, `${goal.target_value ?? '--'}`, `${goal.unit ?? ''}`]))
-                  .fontSize(11).fontColor(COLOR_SUB)
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               }
               Row() {
-                Text(goal.status ?? '').fontSize(10).fontColor(COLOR_PURPLE).layoutWeight(1)
+                Text(goal.status ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).layoutWeight(1)
                 if (goal.id) {
                   Row({ space: 10 }) {
-                    Text($r('app.string.hui_57043c0a0eb5')).fontSize(10).fontColor(COLOR_PURPLE)
+                    Text($r('app.string.hui_57043c0a0eb5')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                       .onClick(() => {
                         this.selectedGoalId = goal.id ?? '';
                         this.goalProgress = '';
                       })
-                    Text($r('app.string.hui_3755f56f2f83')).fontSize(10).fontColor('#D95F1A')
+                    Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM)
                       .onClick(() => { this.deleteGoal(goal.id ?? ''); })
                   }
                 }
               }.width('100%')
             }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(16)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }, (goal: HealthGoal, index: number) => goal.id ?? `${index}`)
           Row({ space: 8 }) {
             TextInput({ placeholder: $r('app.string.hmsg_0b6b8694b87d'), text: this.newTaskTitle })
               .onChange((v: string) => { this.newTaskTitle = v; }).layoutWeight(1).height(36)
-            Button($r('app.string.hui_2de2818c5b9f')).fontSize(10).height(36).backgroundColor(COLOR_PURPLE)
-              .fontColor('#FFFFFF').onClick(() => { this.addTask(); })
+            Button($r('app.string.hui_2de2818c5b9f')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).backgroundColor(COLOR_PURPLE)
+              .fontColor(Tokens.SURFACE).onClick(() => { this.addTask(); })
           }.margin({ top: 8 })
-          Text($r('app.string.hui_3172b317f9fc')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_3172b317f9fc')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .margin({ top: 8 })
           if (this.tasks.length === 0) {
-            Text($r('app.string.hui_15652e6de74c')).fontSize(12).fontColor(COLOR_SUB)
+            Text($r('app.string.hui_15652e6de74c')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           }
           ForEach(this.tasks, (task: HealthTask) => {
             Column({ space: 6 }) {
-              Text(task.title ?? $r('app.string.ui_unnamed_task')).fontSize(13).fontWeight(FontWeight.Medium)
+              Text(task.title ?? $r('app.string.ui_unnamed_task')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK)
               Text(`${task.task_type ?? ''} · ${task.status ?? ''} · ${task.next_due_at ?? task.due_at ?? ''}`)
-                .fontSize(10).fontColor(COLOR_SUB)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               if ((task.status ?? 'pending') === 'pending' && task.id) {
                 Row({ space: 8 }) {
-                  Button($r('app.string.hui_33246f6a5e5b')).fontSize(10).height(28).layoutWeight(1)
-                    .backgroundColor('#E8F7EF').fontColor('#2E6B57')
+                  Button($r('app.string.hui_33246f6a5e5b')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).layoutWeight(1)
+                    .backgroundColor(Tokens.MINT).fontColor(Tokens.GREEN)
                     .onClick(() => { this.updateTask(task.id ?? '', true); })
-                  Button($r('app.string.hui_31a98593f16d')).fontSize(10).height(28).layoutWeight(1)
-                    .backgroundColor('#FFF1E8').fontColor('#B65A1C')
+                  Button($r('app.string.hui_31a98593f16d')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).layoutWeight(1)
+                    .backgroundColor(Tokens.PEACH).fontColor(Tokens.WARNING)
                     .onClick(() => { this.updateTask(task.id ?? '', false); })
-                  Button($r('app.string.hui_4d0b4688c787')).fontSize(10).height(28).layoutWeight(1)
-                    .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+                  Button($r('app.string.hui_4d0b4688c787')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).layoutWeight(1)
+                    .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.cancelTask(task.id ?? ''); })
                 }.width('100%')
               }
             }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(14)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (task: HealthTask, index: number) => task.id ?? `${index}`)
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
@@ -13298,55 +13358,55 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
-          Text($r('app.string.hui_97dad377a986')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_97dad377a986')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openTimeline(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading) {
           if (this.profileUpdates.length > 0) {
-            Text(this.tpl($r('app.string.tpl_profile_updates'), [`${this.profileUpdates.length}`])).fontSize(12)
-              .fontColor('#B65A1C')
+            Text(this.tpl($r('app.string.tpl_profile_updates'), [`${this.profileUpdates.length}`])).fontSize(Tokens.FONT_BODY)
+              .fontColor(Tokens.WARNING)
             ForEach(this.profileUpdates, (update: ProfileUpdate) => {
               Row() {
-                Text(update.title ?? update.field ?? $r('app.string.ui_profile_update_advice')).fontSize(12)
+                Text(update.title ?? update.field ?? $r('app.string.ui_profile_update_advice')).fontSize(Tokens.FONT_BODY)
                   .fontColor(COLOR_INK).layoutWeight(1)
-                Button($r('app.string.hui_4562024ddec7')).fontSize(10).height(28).backgroundColor('#E8F7EF')
-                  .fontColor('#2E6B57')
+                Button($r('app.string.hui_4562024ddec7')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).backgroundColor(Tokens.MINT)
+                  .fontColor(Tokens.GREEN)
                   .onClick(() => {
                     if (update.id) {
                       this.applyProfileUpdate(update.id);
                     }
                   })
-              }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(12)
+              }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
             }, (update: ProfileUpdate, index: number) => update.id ?? `${index}`)
           }
           if (this.listError.length === 0 && this.timelineDisplay().length === 0) {
-            Text($r('app.string.hui_1fac91cd5440')).fontSize(12).fontColor(COLOR_SUB)
+            Text($r('app.string.hui_1fac91cd5440')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           }
           ForEach(this.timelineDisplay(), (item: TimelineItem) => {
             Column({ space: 3 }) {
-              Text(item.title ?? $r('app.string.ui_unnamed_event')).fontSize(13).fontWeight(FontWeight.Medium)
+              Text(item.title ?? $r('app.string.ui_unnamed_event')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK)
-              Text(`${item.event_type ?? ''} · ${item.event_time ?? ''}`).fontSize(10)
+              Text(`${item.event_type ?? ''} · ${item.event_time ?? ''}`).fontSize(Tokens.FONT_CAPTION)
                 .fontColor(COLOR_SUB)
               if (item.summary) {
-                Text(item.summary).fontSize(11).fontColor(COLOR_INK).maxLines(2)
+                Text(item.summary).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).maxLines(2)
               }
               if (this.timelineEvidence(item).length > 0) {
-                Text(`· ${this.timelineEvidence(item)}`).fontSize(9).fontColor(COLOR_SUB).maxLines(2)
+                Text(`· ${this.timelineEvidence(item)}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).maxLines(2)
               }
               if (this.timelineCohort(item).length > 0) {
-                Text(this.timelineCohort(item)).fontSize(9).fontColor(COLOR_PURPLE).maxLines(3)
+                Text(this.timelineCohort(item)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE).maxLines(3)
               }
               if (this.mergedNoteOf(item as TimelineItemView).length > 0) {
-                Text(this.mergedNoteOf(item as TimelineItemView)).fontSize(9).fontColor(COLOR_SUB)
+                Text(this.mergedNoteOf(item as TimelineItemView)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               }
             }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(14)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (item: TimelineItem, index: number) => item.id ?? `${index}`)
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
@@ -13357,32 +13417,32 @@ onboardingView(): void {
   private trendsView(): void {
     Column({ space: 10 }) {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'records'; })
-        Text($r('app.string.hui_56686fff04d6')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_56686fff04d6')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
-        Text($r('app.string.hui_38108eaa1d32')).fontSize(12).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openTrends(); })
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading) {
-        Text(this.tpl($r('app.string.tpl_abnormal_metrics'), [`${this.trendsData.abnormal_count ?? 0}`])).fontSize(13)
+        Text(this.tpl($r('app.string.tpl_abnormal_metrics'), [`${this.trendsData.abnormal_count ?? 0}`])).fontSize(Tokens.FONT_BODY)
           .fontColor(COLOR_PURPLE).width('100%').padding({ left: 16 })
         Scroll() {
           Column({ space: 8 }) {
             ForEach(this.trendsData.indicators ?? [], (item: TrendIndicator) => {
               if ((item.point_count ?? 0) > 0) {
                 Column({ space: 3 }) {
-                  Text(`${item.item_name ?? ''} ${item.unit ?? ''}`).fontSize(13)
+                  Text(`${item.item_name ?? ''} ${item.unit ?? ''}`).fontSize(Tokens.FONT_BODY)
                     .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
                   Text(this.tpl($r('app.string.tpl_trend_point'), [`${item.point_count ?? 0}`, `${item.analysis ?? ''}`]))
-                    .fontSize(10).fontColor(COLOR_SUB).maxLines(2)
+                    .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).maxLines(2)
                 }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-                .backgroundColor(COLOR_CARD).borderRadius(14)
+                .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
               }
             }, (item: TrendIndicator, index: number) => `${item.item_name ?? index}`)
             ForEach(this.trendsData.suggestions ?? [], (suggestion: string, index: number) => {
-              Text(`· ${suggestion}`).fontSize(11).fontColor(COLOR_INK)
+              Text(`· ${suggestion}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }, (suggestion: string, index: number) => `${index}`)
           }.padding({ left: 16, right: 16, bottom: 80 })
         }.layoutWeight(1)
@@ -13459,122 +13519,122 @@ onboardingView(): void {
   private devicesView(): void {
     Column({ space: 10 }) {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'me'; })
         Column({ space: 2 }) {
-          Text('DEVICES & DATA').fontSize(9).fontColor(COLOR_SUB)
-          Text($r('app.string.devices_data')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text('DEVICES & DATA').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+          Text($r('app.string.devices_data')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         }.alignItems(HorizontalAlign.Start)
         Blank()
-        Text($r('app.string.hui_38108eaa1d32')).fontSize(12).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.loadDevices(); })
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       if (this.devicesUpdatedLabel.length > 0) {
-        Text(this.devicesUpdatedLabel).fontSize(9).fontColor(COLOR_MUTED)
+        Text(this.devicesUpdatedLabel).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').padding({ left: 16 })
       }
       Column({ space: 8 }) {
-        Text($r('app.string.ui_xiaozhi_device')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.ui_xiaozhi_device')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Text($r('app.string.ui_xiaozhi_bind_desc'))
-          .fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(14)
         TextInput({ placeholder: $r('app.string.ui_device_name_ph'), text: this.devicePairName })
-          .height(38).fontSize(11)
+          .height(38).fontSize(Tokens.FONT_CAPTION)
           .onChange((v: string) => { this.devicePairName = v; })
-        Button(this.devicePairBusy ? $r('app.string.ui_processing') : $r('app.string.ui_gen_pair_code')).height(38).width('100%').fontSize(11)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button(this.devicePairBusy ? $r('app.string.ui_processing') : $r('app.string.ui_gen_pair_code')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.devicePairBusy)
           .onClick(() => { this.createDevicePairCode(); })
         if (this.devicePairCode.length > 0) {
-          Text(this.devicePairCode).fontSize(30).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
+          Text(this.devicePairCode).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
           if (this.devicePairExpires.length > 0) {
-            Text(`有效期至 ${this.devicePairExpires}`).fontSize(9).fontColor(COLOR_SUB)
+            Text(`有效期至 ${this.devicePairExpires}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
         }
         TextInput({ placeholder: $r('app.string.ui_pair_code_ph'), text: this.devicePairInput })
-          .height(38).fontSize(11).type(InputType.Number)
+          .height(38).fontSize(Tokens.FONT_CAPTION).type(InputType.Number)
           .onChange((v: string) => { this.devicePairInput = v; })
-        Button(this.devicePairBusy ? $r('app.string.ui_pairing') : $r('app.string.ui_complete_pairing')).height(38).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button(this.devicePairBusy ? $r('app.string.ui_pairing') : $r('app.string.ui_complete_pairing')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .enabled(!this.devicePairBusy)
           .onClick(() => { this.pairDeviceByInput(); })
       }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-      .backgroundColor(COLOR_CARD).borderRadius(16).margin({ top: 10 })
+      .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
       Column({ space: 8 }) {
         Row() {
-          Text($r('app.string.hui_c26b7c3462c0')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_c26b7c3462c0')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .layoutWeight(1)
-          Button(this.bleScanning ? $r('app.string.ui_stop_scan') : $r('app.string.ui_scan')).fontSize(10).height(32)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Button(this.bleScanning ? $r('app.string.ui_stop_scan') : $r('app.string.ui_scan')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.startBleScan(); })
         }.width('100%')
         if (this.bleStatus.length > 0) {
-          Text(this.bleStatus).fontSize(10).fontColor(COLOR_SUB)
+          Text(this.bleStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         }
         if (this.bleHeartRate.length > 0) {
           Text(this.tpl($r('app.string.tpl_heart_rate'), [`${this.bleHeartRate}`, `${this.bleConnectedName}`]))
-            .fontSize(12).fontColor(COLOR_PURPLE)
+            .fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
         }
         if (this.bleBloodPressure.length > 0) {
-          Text(this.tpl($r('app.string.tpl_bp'), [`${this.bleBloodPressure}`])).fontSize(12).fontColor(COLOR_PURPLE)
+          Text(this.tpl($r('app.string.tpl_bp'), [`${this.bleBloodPressure}`])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
         }
         if (this.bleSpo2.length > 0) {
-          Text(this.tpl($r('app.string.tpl_spo2'), [`${this.bleSpo2}`])).fontSize(12).fontColor(COLOR_PURPLE)
+          Text(this.tpl($r('app.string.tpl_spo2'), [`${this.bleSpo2}`])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
         }
         if (this.bleWeight.length > 0) {
-          Text(this.tpl($r('app.string.tpl_weight'), [`${this.bleWeight}`])).fontSize(12).fontColor(COLOR_PURPLE)
+          Text(this.tpl($r('app.string.tpl_weight'), [`${this.bleWeight}`])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
         }
         if (this.bleTemperature.length > 0) {
-          Text(this.tpl($r('app.string.tpl_temperature'), [`${this.bleTemperature}`])).fontSize(12).fontColor(COLOR_PURPLE)
+          Text(this.tpl($r('app.string.tpl_temperature'), [`${this.bleTemperature}`])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
         }
         if (this.bleGlucose.length > 0) {
-          Text(this.tpl($r('app.string.tpl_glucose'), [`${this.bleGlucose}`])).fontSize(12).fontColor(COLOR_PURPLE)
+          Text(this.tpl($r('app.string.tpl_glucose'), [`${this.bleGlucose}`])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
         }
         ForEach(this.bleDevices, (device: BleDeviceInfo) => {
           Column({ space: 2 }) {
-            Text(device.name).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text(`${device.services} · ${device.rssi} dBm · ${device.deviceId}`).fontSize(9)
+            Text(device.name).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(`${device.services} · ${device.rssi} dBm · ${device.deviceId}`).fontSize(Tokens.FONT_EYEBROW)
               .fontColor(COLOR_SUB)
           }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(12)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           .onClick(() => { this.connectBle(device); })
         }, (device: BleDeviceInfo, index: number) => device.deviceId)
-        Text($r('app.string.hui_f000094b4fcd')).fontSize(9).fontColor(COLOR_SUB)
-      }.padding(14).width('100%').backgroundColor('#F4F2FF').borderRadius(16)
+        Text($r('app.string.hui_f000094b4fcd')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+      }.padding(14).width('100%').backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (this.devices.length === 0 && !this.detailLoading) {
-        Text($r('app.string.hui_ec3c7af0ccf1')).fontSize(12).fontColor(COLOR_SUB).padding(16)
+        Text($r('app.string.hui_ec3c7af0ccf1')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).padding(16)
       }
       if (this.devices.length > 0) {
         Scroll() {
           Column({ space: 8 }) {
             ForEach(this.devices, (device: DeviceInfo) => {
               Column({ space: 4 }) {
-                Text(device.name ?? $r('app.string.ui_unnamed_device')).fontSize(14).fontWeight(FontWeight.Bold)
+                Text(device.name ?? $r('app.string.ui_unnamed_device')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK)
-                Text(`${device.platform ?? ''} · ${device.device_model ?? ''}`).fontSize(10)
+                Text(`${device.platform ?? ''} · ${device.device_model ?? ''}`).fontSize(Tokens.FONT_CAPTION)
                   .fontColor(COLOR_SUB)
                 Row() {
                   Text(this.tpl($r('app.string.tpl_device_status'), [`${device.status ?? this.textOf($r('app.string.w_unknown'))}`, `${device.last_sync_at ?? '--'}`]))
-                    .fontSize(10).fontColor(COLOR_PURPLE).layoutWeight(1)
+                    .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).layoutWeight(1)
                   if ((device.status ?? '') !== 'revoked') {
-                    Text($r('app.string.ui_unbind')).fontSize(10).fontColor('#B42318')
+                    Text($r('app.string.ui_unbind')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH)
                       .padding({ left: 8, right: 8, top: 4, bottom: 4 })
-                      .backgroundColor('#FFF1F0').borderRadius(10)
+                      .backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_INPUT)
                       .onClick(() => { this.confirmUnbindDevice(device); })
                   }
                 }.width('100%').alignItems(VerticalAlign.Center)
                 if ((device.status ?? '') === 'pending' && (device.pairing_code ?? '').length > 0) {
                   Text(`配对码 · ${device.pairing_code}`)
-                    .fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
+                    .fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
                   if ((device.pairing_expires_at ?? '').length > 0) {
-                    Text(`有效期至 ${device.pairing_expires_at}`).fontSize(9).fontColor(COLOR_SUB)
+                    Text(`有效期至 ${device.pairing_expires_at}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                   }
                 }
               }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(16)
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
             }, (device: DeviceInfo, index: number) => device.id ?? `${index}`)
             Text($r('app.string.hui_e44d78b62909'))
-              .fontSize(10).fontColor(COLOR_SUB).padding({ top: 8 })
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).padding({ top: 8 })
           }.padding({ left: 16, right: 16, bottom: 80 })
         }.layoutWeight(1)
       }
@@ -13586,55 +13646,55 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'clinical'; })
-          Text($r('app.string.hui_a821c2342f2f')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_a821c2342f2f')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
         Row({ space: 8 }) {
-          Button('PHQ-9').layoutWeight(1).height(36)
-            .backgroundColor(this.mentalInstrument === 'PHQ-9' ? COLOR_PURPLE : '#F4F2FF')
-            .fontColor(this.mentalInstrument === 'PHQ-9' ? '#FFFFFF' : COLOR_PURPLE)
+          Button('PHQ-9').layoutWeight(1).height(Tokens.BTN_H_SMALL)
+            .backgroundColor(this.mentalInstrument === 'PHQ-9' ? COLOR_PURPLE : Tokens.BG)
+            .fontColor(this.mentalInstrument === 'PHQ-9' ? Tokens.SURFACE : COLOR_PURPLE)
             .onClick(() => { this.switchInstrument('PHQ-9'); })
-          Button('GAD-7').layoutWeight(1).height(36)
-            .backgroundColor(this.mentalInstrument === 'GAD-7' ? COLOR_PURPLE : '#F4F2FF')
-            .fontColor(this.mentalInstrument === 'GAD-7' ? '#FFFFFF' : COLOR_PURPLE)
+          Button('GAD-7').layoutWeight(1).height(Tokens.BTN_H_SMALL)
+            .backgroundColor(this.mentalInstrument === 'GAD-7' ? COLOR_PURPLE : Tokens.BG)
+            .fontColor(this.mentalInstrument === 'GAD-7' ? Tokens.SURFACE : COLOR_PURPLE)
             .onClick(() => { this.switchInstrument('GAD-7'); })
         }
-        Text($r('app.string.hui_b4b7603f32a3')).fontSize(10).fontColor(COLOR_SUB)
+        Text($r('app.string.hui_b4b7603f32a3')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         ForEach(this.mentalQuestions(), (question: string, index: number) => {
           Column({ space: 4 }) {
-            Text(`${index + 1}. ${question}`).fontSize(12).fontColor(COLOR_INK)
+            Text(`${index + 1}. ${question}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
             Row({ space: 4 }) {
               ForEach([0, 1, 2, 3], (score: number) => {
                 Text([$r('app.string.ui_never'), $r('app.string.ui_a_few_days'), $r('app.string.ui_over_half'), $r('app.string.ui_almost_daily')][score])
-                  .fontSize(9)
+                  .fontSize(Tokens.FONT_EYEBROW)
                   .padding({ left: 5, right: 5, top: 4, bottom: 4 })
-                  .backgroundColor((this.mentalAnswers[index] ?? 0) === score ? '#DCD5FF' : '#F4F2FF')
-                  .fontColor(COLOR_PURPLE).borderRadius(8)
+                  .backgroundColor((this.mentalAnswers[index] ?? 0) === score ? Tokens.LILAC : Tokens.BG)
+                  .fontColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.setMentalAnswer(index, score); })
               }, (score: number) => `${index}-${score}`)
             }
           }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(12)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }, (question: string, index: number) => `${index}`)
         Button(this.clinicalLoading ? $r('app.string.ui_calculating') : $r('app.string.ui_submit_calc'))
-          .height(40).width('100%').backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .height(Tokens.BTN_H_GHOST).width('100%').backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.clinicalLoading)
           .onClick(() => { this.submitMental(); })
         AiProgressRow({ running: this.clinicalLoading, template: this.textOf($r('app.string.an_percent')) })
         if (this.mentalResult.score !== undefined) {
           Column({ space: 4 }) {
-            Text(this.tpl($r('app.string.tpl_score'), [`${this.mentalResult.score}`])).fontSize(16).fontWeight(FontWeight.Bold)
+            Text(this.tpl($r('app.string.tpl_score'), [`${this.mentalResult.score}`])).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE)
             Text(this.tpl($r('app.string.tpl_mental_severity'), [`${this.mentalResult.severity ?? this.mentalResult.level ?? '--'}`, `${this.mentalResult.max_score !== undefined ? this.tpl($r('app.string.tpl_mental_score'), [`${this.mentalResult.score ?? 0}`, `${this.mentalResult.max_score}`]) : ''}`]))
-              .fontSize(12).fontColor(COLOR_INK)
-            Text(this.mentalResult.interpretation ?? this.mentalResult.advice ?? '').fontSize(11).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+            Text(this.mentalResult.interpretation ?? this.mentalResult.advice ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             ForEach(this.mentalResult.suggestions ?? [], (suggestion: string) => {
-              Text(`· ${suggestion}`).fontSize(11).fontColor(COLOR_INK)
+              Text(`· ${suggestion}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }, (suggestion: string, index: number) => `${index}`)
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(12)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -13645,45 +13705,45 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
-          Text($r('app.string.health_tools')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.health_tools')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.hui_e8365dd4f051')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_e8365dd4f051')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         TextArea({ placeholder: $r('app.string.hmsg_7a1377b1bb31'), text: this.triageText })
           .onChange((v: string) => { this.triageText = v; }).height(80)
-        Button($r('app.string.hui_6cc83276d3f6')).height(38).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.hui_6cc83276d3f6')).height(Tokens.BTN_H_GHOST).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.runTriage(); })
         if (this.triageResult.level) {
-          Text(this.tpl($r('app.string.tpl_triage'), [`${this.triageResult.level}`])).fontSize(12).fontColor(COLOR_PURPLE)
-          Text(this.triageResult.emergency_advice ?? this.triageResult.advice ?? '').fontSize(11).fontColor(COLOR_INK)
+          Text(this.tpl($r('app.string.tpl_triage'), [`${this.triageResult.level}`])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
+          Text(this.triageResult.emergency_advice ?? this.triageResult.advice ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           ForEach(this.triageResult.actions ?? [], (action: string) => {
-            Text(`· ${action}`).fontSize(11).fontColor(COLOR_SUB)
+            Text(`· ${action}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }, (action: string, index: number) => `${index}`)
         }
-        Button($r('app.string.hui_90f9f722b9ca')).height(38).backgroundColor('#F4F2FF')
+        Button($r('app.string.hui_90f9f722b9ca')).height(Tokens.BTN_H_GHOST).backgroundColor(Tokens.BG)
           .fontColor(COLOR_PURPLE).margin({ top: 6 })
           .onClick(() => { this.openTongue(); })
-        Button($r('app.string.hui_83a7d9ceab95')).height(38).backgroundColor('#F4F2FF')
+        Button($r('app.string.hui_83a7d9ceab95')).height(Tokens.BTN_H_GHOST).backgroundColor(Tokens.BG)
           .fontColor(COLOR_PURPLE).margin({ top: 6 })
           .onClick(() => { this.openSoap(); })
-        Button($r('app.string.hui_e70f7a88d16c')).height(38).backgroundColor('#F4F2FF')
+        Button($r('app.string.hui_e70f7a88d16c')).height(Tokens.BTN_H_GHOST).backgroundColor(Tokens.BG)
           .fontColor(COLOR_PURPLE).margin({ top: 6 })
           .onClick(() => { this.page = 'mental'; })
-        Text($r('app.string.hui_595532224e21')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_595532224e21')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           .margin({ top: 6 })
         TextInput({ placeholder: $r('app.string.hmsg_5cd55b45d25f'), text: this.medText })
           .onChange((v: string) => { this.medText = v; }).height(44)
-        Button($r('app.string.hui_ed58a95ba831')).height(38).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.hui_ed58a95ba831')).height(Tokens.BTN_H_GHOST).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.runMedication(); })
         if (this.medResult.risk_level) {
-          Text(this.tpl($r('app.string.tpl_risk'), [`${this.medResult.risk_level}`])).fontSize(12).fontColor(COLOR_PURPLE)
+          Text(this.tpl($r('app.string.tpl_risk'), [`${this.medResult.risk_level}`])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           ForEach(this.medResult.advice ?? [], (advice: string) => {
-            Text(`· ${advice}`).fontSize(11).fontColor(COLOR_INK)
+            Text(`· ${advice}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           }, (advice: string, index: number) => `${index}`)
         }
-        Text($r('app.string.hui_81ffc26ce4c1')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_81ffc26ce4c1')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           .margin({ top: 6 })
         Row({ space: 8 }) {
           TextInput({ placeholder: $r('app.string.hmsg_28c02ea68433'), text: this.clinicalAge })
@@ -13692,19 +13752,19 @@ onboardingView(): void {
           TextInput({ placeholder: $r('app.string.hmsg_fe8aa4ef93bd'), text: this.clinicalSex })
             .onChange((v: string) => { this.clinicalSex = v; }).layoutWeight(1).height(40)
         }
-        Button($r('app.string.hui_953229c1f70b')).height(38).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.hui_953229c1f70b')).height(Tokens.BTN_H_GHOST).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.loadPreventive(); })
         ForEach(this.preventiveItems, (item: PreventiveItem) => {
           Column({ space: 2 }) {
-            Text(item.title ?? item.name ?? '').fontSize(12).fontWeight(FontWeight.Bold)
+            Text(item.title ?? item.name ?? '').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
-            Text(item.description ?? item.advice ?? '').fontSize(11).fontColor(COLOR_SUB)
+            Text(item.description ?? item.advice ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(12)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }, (item: PreventiveItem, index: number) => `${index}`)
         AiProgressRow({ running: this.clinicalLoading, template: this.textOf($r('app.string.an_percent')) })
         if (this.error.length > 0) {
-          Text(localizeError(this.error)).fontSize(10).fontColor('#D95F1A')
+          Text(localizeError(this.error)).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM)
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -13715,147 +13775,147 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.hui_183414408d44')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_183414408d44')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.refreshModelData(); })
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.hui_d5474e1393f7'))
-          .fontSize(10).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         Column({ space: 4 }) {
-          Text($r('app.string.hui_7f06ec27ae46')).fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_7f06ec27ae46')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text(this.modelName.length > 0 ? `${this.modelName}  (${this.modelId})` : $r('app.string.ui_sys_default_model'))
-            .fontSize(11).fontColor(COLOR_PURPLE)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           if (this.modelProvider.length > 0) {
-            Text(this.tpl($r('app.string.tpl_supplier'), [`${this.modelProvider}`])).fontSize(9).fontColor(COLOR_SUB)
+            Text(this.tpl($r('app.string.tpl_supplier'), [`${this.modelProvider}`])).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
         }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(14)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         Row({ space: 6 }) {
           TextInput({ placeholder: 'temperature', text: this.modelTemperature })
-            .onChange((v: string) => { this.modelTemperature = v; }).height(34).fontSize(10).layoutWeight(1)
+            .onChange((v: string) => { this.modelTemperature = v; }).height(34).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
           TextInput({ placeholder: 'top_p', text: this.modelTopP })
-            .onChange((v: string) => { this.modelTopP = v; }).height(34).fontSize(10).layoutWeight(1)
+            .onChange((v: string) => { this.modelTopP = v; }).height(34).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
           TextInput({ placeholder: 'max_tokens', text: this.modelMaxTokens })
-            .onChange((v: string) => { this.modelMaxTokens = v; }).height(34).fontSize(10).layoutWeight(1)
+            .onChange((v: string) => { this.modelMaxTokens = v; }).height(34).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
         }.width('100%')
         Row({ space: 8 }) {
-          Button($r('app.string.models')).height(32).fontSize(11).layoutWeight(1)
-            .backgroundColor(this.modelManageMode === 'provider' ? '#F4F2FF' : COLOR_PURPLE)
-            .fontColor(this.modelManageMode === 'provider' ? COLOR_PURPLE : '#FFFFFF')
+          Button($r('app.string.models')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+            .backgroundColor(this.modelManageMode === 'provider' ? Tokens.BG : COLOR_PURPLE)
+            .fontColor(this.modelManageMode === 'provider' ? COLOR_PURPLE : Tokens.SURFACE)
             .onClick(() => { this.modelManageMode = 'choose'; })
-          Button($r('app.string.hui_96861813fa96')).height(32).fontSize(11).layoutWeight(1)
-            .backgroundColor(this.modelManageMode === 'provider' ? COLOR_PURPLE : '#F4F2FF')
-            .fontColor(this.modelManageMode === 'provider' ? '#FFFFFF' : COLOR_PURPLE)
+          Button($r('app.string.hui_96861813fa96')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+            .backgroundColor(this.modelManageMode === 'provider' ? COLOR_PURPLE : Tokens.BG)
+            .fontColor(this.modelManageMode === 'provider' ? Tokens.SURFACE : COLOR_PURPLE)
             .onClick(() => { this.modelManageMode = 'provider'; })
         }.width('100%')
         if (this.modelManageMode === 'provider') {
           Column({ space: 8 }) {
-            Text($r('app.string.hui_a6cc75c182f1')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.hui_a6cc75c182f1')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             TextInput({ placeholder: $r('app.string.hmsg_bfe3206090f1'), text: this.providerNewName })
-              .onChange((v: string) => { this.providerNewName = v; }).height(38).fontSize(11)
+              .onChange((v: string) => { this.providerNewName = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
             TextInput({ placeholder: $r('app.string.hmsg_75ae6a8a7dd1'), text: this.providerNewLabel })
-              .onChange((v: string) => { this.providerNewLabel = v; }).height(38).fontSize(11)
+              .onChange((v: string) => { this.providerNewLabel = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
             TextInput({ placeholder: $r('app.string.hmsg_6c14e3750d21'), text: this.providerNewBase })
-              .onChange((v: string) => { this.providerNewBase = v; }).height(38).fontSize(11)
+              .onChange((v: string) => { this.providerNewBase = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
             Button(this.modelManageBusy ? $r('app.string.ui_processing') : $r('app.string.ui_create_supplier'))
-              .width('100%').height(38).fontSize(11).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .width('100%').height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.modelManageBusy)
               .onClick(() => { this.createCustomProvider(); })
-          }.padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(14)
+          }.padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }
         if (this.modelManageMode === 'config') {
           Column({ space: 8 }) {
             Row() {
-              Text(this.tpl($r('app.string.tpl_config'), [`${this.modelManageProvider}`])).fontSize(13).fontWeight(FontWeight.Bold)
+              Text(this.tpl($r('app.string.tpl_config'), [`${this.modelManageProvider}`])).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_INK).layoutWeight(1)
-              Text($r('app.string.hui_5d5815647c76')).fontSize(10).fontColor(COLOR_SUB)
+              Text($r('app.string.hui_5d5815647c76')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 .onClick(() => { this.modelManageMode = 'choose'; })
             }.width('100%')
             TextInput({ placeholder: 'API Key', text: this.modelApiKey })
-              .onChange((v: string) => { this.modelApiKey = v; }).height(38).fontSize(11)
+              .onChange((v: string) => { this.modelApiKey = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
               .type(InputType.Password)
             TextInput({ placeholder: $r('app.string.hmsg_3bf58a94057f'), text: this.modelBaseUrl })
-              .onChange((v: string) => { this.modelBaseUrl = v; }).height(38).fontSize(11)
+              .onChange((v: string) => { this.modelBaseUrl = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
             Row({ space: 8 }) {
-              Button(this.modelManageBusy ? $r('app.string.hp_onb_submitting') : $r('app.string.hp_uc_save')).height(34).fontSize(10).layoutWeight(1)
-                .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              Button(this.modelManageBusy ? $r('app.string.hp_onb_submitting') : $r('app.string.hp_uc_save')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+                .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                 .enabled(!this.modelManageBusy)
                 .onClick(() => { this.saveProviderConfig(); })
-              Button(this.modelManageBusy ? $r('app.string.ui_verifying_key') : $r('app.string.ui_verify_key')).height(34).fontSize(10).layoutWeight(1)
-                .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              Button(this.modelManageBusy ? $r('app.string.ui_verifying_key') : $r('app.string.ui_verify_key')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+                .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                 .enabled(!this.modelManageBusy)
                 .onClick(() => { this.verifyProviderKey(); })
             }.width('100%')
             if (this.modelVerifyMessage.length > 0) {
-              Text(this.modelVerifyMessage).fontSize(10)
-                .fontColor(this.modelVerifyMessage.includes(this.textOf($r('app.string.ui_pass'))) || this.modelVerifyMessage.includes(this.textOf($r('app.string.care_saved'))) ? '#067647' : '#B42318')
+              Text(this.modelVerifyMessage).fontSize(Tokens.FONT_CAPTION)
+                .fontColor(this.modelVerifyMessage.includes(this.textOf($r('app.string.ui_pass'))) || this.modelVerifyMessage.includes(this.textOf($r('app.string.care_saved'))) ? Tokens.GREEN : Tokens.RISK_HIGH)
             }
-            Divider().color('#EDEBFA')
-            Text($r('app.string.hui_a5ddc0524d43')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Divider().color(Tokens.LAVENDER)
+            Text($r('app.string.hui_a5ddc0524d43')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             TextInput({ placeholder: $r('app.string.hmsg_0bcc310d05f0'), text: this.modelManageName })
-              .onChange((v: string) => { this.modelManageName = v; }).height(38).fontSize(11)
+              .onChange((v: string) => { this.modelManageName = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
             TextInput({ placeholder: $r('app.string.hmsg_8e759b9280c5'), text: this.modelManageLabel })
-              .onChange((v: string) => { this.modelManageLabel = v; }).height(38).fontSize(11)
+              .onChange((v: string) => { this.modelManageLabel = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
             Row({ space: 6 }) {
               ForEach(['llm', 'multimodal', 'embedding', 'rerank', 'image', 'audio'], (type: string) => {
-                Text(type).fontSize(9)
-                  .fontColor(this.modelManageType === type ? '#FFFFFF' : COLOR_PURPLE)
-                  .backgroundColor(this.modelManageType === type ? COLOR_PURPLE : '#F4F2FF')
-                  .padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(9)
+                Text(type).fontSize(Tokens.FONT_EYEBROW)
+                  .fontColor(this.modelManageType === type ? Tokens.SURFACE : COLOR_PURPLE)
+                  .backgroundColor(this.modelManageType === type ? COLOR_PURPLE : Tokens.BG)
+                  .padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.modelManageType = type; })
               }, (type: string) => type)
             }.width('100%')
             Button(this.modelManageBusy ? $r('app.string.hp_onb_submitting') : (this.editingModelId.length > 0 ? $r('app.string.ui_save_model') : $r('app.string.ui_add_model')))
-              .width('100%').height(36).fontSize(11).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .width('100%').height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.modelManageBusy)
               .onClick(() => { this.createCustomModel(); })
-          }.padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(14)
+          }.padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }
         ForEach(this.modelProviders, (provider: ModelProviderItem) => {
           Column({ space: 5 }) {
             Row() {
-              Text(provider.label ?? provider.name ?? provider.id ?? $r('app.string.ui_supplier')).fontSize(12)
+              Text(provider.label ?? provider.name ?? provider.id ?? $r('app.string.ui_supplier')).fontSize(Tokens.FONT_BODY)
                 .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
               if (provider.is_builtin === false) {
-                Text($r('app.string.hui_3755f56f2f83')).fontSize(9).fontColor('#D95F1A').margin({ right: 10 })
+                Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM).margin({ right: 10 })
                   .onClick(() => { this.deleteCustomProvider(provider); })
               }
-              Text($r('app.string.hui_d7d7ce790b9a')).fontSize(10).fontColor(COLOR_PURPLE)
+              Text($r('app.string.hui_d7d7ce790b9a')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.chooseProviderForConfig(provider); })
             }.width('100%')
             ForEach(provider.models ?? [], (model: ModelItem) => {
               Row() {
-                Text(`${model.name ?? model.model_name ?? model.id ?? ''}`).fontSize(10).fontColor(COLOR_SUB)
+                Text(`${model.name ?? model.model_name ?? model.id ?? ''}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                   .layoutWeight(1)
                 if ((model.model_config_id ?? '').length > 0) {
-                  Text($r('app.string.hui_a7f814c0a40d')).fontSize(9).fontColor(COLOR_PURPLE).margin({ right: 8 })
+                  Text($r('app.string.hui_a7f814c0a40d')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE).margin({ right: 8 })
                     .onClick(() => { this.editCustomModel(model); })
-                  Text($r('app.string.hui_3755f56f2f83')).fontSize(9).fontColor('#D95F1A').margin({ right: 8 })
+                  Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM).margin({ right: 8 })
                     .onClick(() => { this.deleteCustomModel(model); })
                 }
                 if (this.modelId === (model.model_id ?? model.id ?? '')) {
-                  Text($r('app.string.hui_f24ddc2bef8f')).fontSize(9).fontColor('#067647')
+                  Text($r('app.string.hui_f24ddc2bef8f')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.GREEN)
                 } else {
-                  Text($r('app.string.hui_70b208202ce5')).fontSize(9).fontColor(COLOR_PURPLE)
+                  Text($r('app.string.hui_70b208202ce5')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.selectModel(provider, model); })
                 }
               }.width('100%')
             }, (model: ModelItem, index: number) => model.model_id ?? model.id ?? `${index}`)
           }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(12)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }, (provider: ModelProviderItem, index: number) => provider.id ?? provider.name ?? `${index}`)
         if (this.customProviders().length > 0) {
-          Text($r('app.string.hui_eecf139e11d5')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_eecf139e11d5')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .width('100%').margin({ top: 6 })
           ForEach(this.customProviders(), (provider: ProviderConfigItem) => {
             Column({ space: 4 }) {
               Row() {
-                Text(provider.label ?? provider.name ?? $r('app.string.ui_custom_supplier')).fontSize(12)
+                Text(provider.label ?? provider.name ?? $r('app.string.ui_custom_supplier')).fontSize(Tokens.FONT_BODY)
                   .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
-                Text($r('app.string.hui_d7d7ce790b9a')).fontSize(9).fontColor(COLOR_PURPLE).margin({ right: 10 })
+                Text($r('app.string.hui_d7d7ce790b9a')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE).margin({ right: 10 })
                   .onClick(() => {
                     const target: ModelProviderItem = {
                       id: provider.id,
@@ -13865,7 +13925,7 @@ onboardingView(): void {
                     };
                     this.chooseProviderForConfig(target);
                   })
-                Text($r('app.string.hui_3755f56f2f83')).fontSize(9).fontColor('#D95F1A')
+                Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM)
                   .onClick(() => {
                     const target: ModelProviderItem = {
                       id: provider.id,
@@ -13877,14 +13937,14 @@ onboardingView(): void {
                   })
               }.width('100%')
               ForEach(provider.models ?? [], (model: ModelItem) => {
-                Text(model.model_name ?? model.name ?? model.id ?? '').fontSize(10)
+                Text(model.model_name ?? model.name ?? model.id ?? '').fontSize(Tokens.FONT_CAPTION)
                   .fontColor(COLOR_SUB)
               }, (model: ModelItem, index: number) => `${model.id ?? ''}-${index}`)
-            }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(12)
+            }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (provider: ProviderConfigItem, index: number) => `${provider.id ?? ''}-${index}`)
         }
         Text($r('app.string.hui_f9301cbf146e'))
-          .fontSize(9).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
   }
@@ -13894,49 +13954,49 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.hui_1ded56371d1a')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_1ded56371d1a')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
         Column({ space: 6 }) {
-          Text($r('app.string.hui_396c4b7ade31')).fontSize(22).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text(`HarmonyOS · v${this.appVersionName}`).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.hui_396c4b7ade31')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text(`HarmonyOS · v${this.appVersionName}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Text($r('app.string.hui_4e970631b4a1'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.hui_4ca624a6d275')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_4ca624a6d275')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.hui_a682ed7a7195'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           Text($r('app.string.hui_f47e01715d79'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           Text($r('app.string.hui_d0b0950e9f9c'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           Text($r('app.string.hui_89e2190d802d'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           Text($r('app.string.hui_e82379264531'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           Text($r('app.string.hui_e961612a3539'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           Text($r('app.string.hui_1025a260cb9b'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           Text($r('app.string.hui_826abe03b659'))
-            .fontSize(11).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
-          Text($r('app.string.hui_86e118291ed4')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text('https://tend.ldityun.com').fontSize(10).fontColor(COLOR_SUB)
-          Text(this.tpl($r('app.string.tpl_version'), [`${this.appVersionName}`])).fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.hui_86e118291ed4')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text('https://tend.ldityun.com').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+          Text(this.tpl($r('app.string.tpl_version'), [`${this.appVersionName}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
-        Button($r('app.string.os_monitor')).height(42).width('100%').fontSize(12)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        Button($r('app.string.os_monitor')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'monitor'; })
-        Button($r('app.string.upd_check')).height(42).width('100%').fontSize(12)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.upd_check')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.page = 'updates'; })
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -13947,41 +14007,41 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'soap'; })
-          Text($r('app.string.hui_6954c60cb8f5')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_6954c60cb8f5')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_188896795f1d')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_188896795f1d')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.exportSelectedConsultation(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading) {
           Column({ space: 5 }) {
-            Text(this.selectedConsultationRecord.chief_complaint ?? $r('app.string.ui_consult_records')).fontSize(16)
+            Text(this.selectedConsultationRecord.chief_complaint ?? $r('app.string.ui_consult_records')).fontSize(Tokens.FONT_SECTION)
               .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             Text(`${this.selectedConsultationRecord.created_at ?? ''} · ${this.selectedConsultationRecord.status ?? ''}`)
-              .fontSize(10).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             Text(this.tpl($r('app.string.tpl_triage'), [`${this.selectedConsultationRecord.triage_level ?? this.textOf($r('app.string.w_not_graded'))}`]))
-              .fontSize(10).fontColor(COLOR_PURPLE)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           ForEach(['subjective', 'objective', 'assessment', 'plan'], (section: string) => {
             Column({ space: 3 }) {
               Text(section === 'subjective' ? $r('app.string.ui_soap_s') : section === 'objective' ? $r('app.string.ui_soap_o') :
                 section === 'assessment' ? $r('app.string.ui_soap_a') : $r('app.string.ui_soap_p'))
-                .fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+                .fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
               Text(section === 'subjective' ? (this.selectedConsultationRecord.subjective ?? '') :
                 section === 'objective' ? (this.selectedConsultationRecord.objective ?? '') :
                 section === 'assessment' ? (this.selectedConsultationRecord.assessment ?? '') :
                 (this.selectedConsultationRecord.plan ?? ''))
-                .fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
             }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(12)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (section: string) => section)
           if (this.consultationMarkdown.length > 0) {
-            Text($r('app.string.hui_7c107cebfcc3')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text(this.consultationMarkdown).fontSize(9).fontColor(COLOR_SUB)
-              .padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(10)
+            Text($r('app.string.hui_7c107cebfcc3')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(this.consultationMarkdown).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+              .padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
@@ -13993,61 +14053,61 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'clinical'; })
-          Text($r('app.string.hui_74b9e25cb5ac')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_74b9e25cb5ac')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openTongueDatasets(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.tongueDatasetLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.tongueDatasetLoading) {
           Column({ space: 4 }) {
-            Text(this.tpl($r('app.string.tpl_tongue_datasets'), [`${this.tongueStats.dataset_count ?? 0}`])).fontSize(18)
+            Text(this.tpl($r('app.string.tpl_tongue_datasets'), [`${this.tongueStats.dataset_count ?? 0}`])).fontSize(Tokens.FONT_METRIC)
               .fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.tpl($r('app.string.tpl_tongue_samples_total'), [`${this.tongueStats.total_samples ?? 0}`])).fontSize(11).fontColor(COLOR_SUB)
+            Text(this.tpl($r('app.string.tpl_tongue_samples_total'), [`${this.tongueStats.total_samples ?? 0}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           ForEach(this.tongueDatasetNames(), (name: string) => {
             Row() {
-              Text(name).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
-              Text(this.tpl($r('app.string.tpl_tongue_count'), [`${this.tongueStats.datasets?.[name]?.count ?? 0}`])).fontSize(10).fontColor(COLOR_SUB)
-            }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(10)
+              Text(name).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+              Text(this.tpl($r('app.string.tpl_tongue_count'), [`${this.tongueStats.datasets?.[name]?.count ?? 0}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+            }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (name: string) => name)
           if ((this.tongueBenchmark.available ?? false) === true) {
-            Text($r('app.string.hui_aef6cb305a57')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.hui_aef6cb305a57')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .width('100%').margin({ top: 4 })
             ForEach(this.tongueBenchmarkNames(), (name: string) => {
-              Text(this.tpl($r('app.string.tpl_tongue_benchmark'), [`${name}`, `${this.tongueBenchmark.datasets?.[name]?.samples ?? 0}`])).fontSize(10)
+              Text(this.tpl($r('app.string.tpl_tongue_benchmark'), [`${name}`, `${this.tongueBenchmark.datasets?.[name]?.samples ?? 0}`])).fontSize(Tokens.FONT_CAPTION)
                 .fontColor(COLOR_SUB).width('100%')
             }, (name: string) => name)
           }
-          Text($r('app.string.hui_019cb5b8b5b4')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_019cb5b8b5b4')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .width('100%').margin({ top: 4 })
           ForEach(this.tongueSamples, (sample: TongueSampleItem) => {
             Row({ space: 8 }) {
               if ((sample.image_url ?? '').length > 0) {
                 Image(this.tongueImageUrl(sample.image_url ?? ''))
-                  .width(72).height(72).borderRadius(8).objectFit(ImageFit.Cover)
-                  .backgroundColor('#F4F2FF')
+                  .width(72).height(72).borderRadius(Tokens.RADIUS_INPUT).objectFit(ImageFit.Cover)
+                  .backgroundColor(Tokens.BG)
               }
               Column({ space: 2 }) {
                 Text(this.tpl($r('app.string.tpl_tongue_sample'), [`${sample.dataset ?? this.textOf($r('app.string.w_dataset'))}`, `${sample.split ?? this.textOf($r('app.string.w_unlabeled'))}`, `${sample.gender ?? ''}`]))
-                  .fontSize(11).fontColor(COLOR_INK)
-                Text((sample.labels ?? []).join('、')).fontSize(10).fontColor(COLOR_PURPLE)
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+                Text((sample.labels ?? []).join('、')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-            }.padding(8).width('100%').backgroundColor(COLOR_CARD).borderRadius(10)
+            }.padding(8).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (sample: TongueSampleItem, index: number) => `${sample.id ?? ''}-${index}`)
           Row({ space: 8 }) {
-            Button($r('app.string.hui_b41561d80765')).height(34).fontSize(10).layoutWeight(1)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.hui_b41561d80765')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadTongueSamplePage(false); })
-            Button($r('app.string.hui_67a246a344ae')).height(34).fontSize(10).layoutWeight(1)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.hui_67a246a344ae')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadTongueSamplePage(true); })
           }.width('100%')
           Text(this.tpl($r('app.string.tpl_tongue_total_offset'), [`${this.tongueSampleTotal}`, `${this.tongueDatasetOffset}`]))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -14058,9 +14118,9 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'clinical'; })
-          Text($r('app.string.hui_4d7707edde19')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_4d7707edde19')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
         TextInput({ placeholder: $r('app.string.hmsg_bbeec9b14698'), text: this.soapChief })
@@ -14079,40 +14139,40 @@ onboardingView(): void {
             .onChange((v: string) => { this.soapSex = v; }).layoutWeight(1).height(40)
         }
         Button(this.clinicalLoading ? $r('app.string.ui_generating') : $r('app.string.ui_soap_record'))
-          .height(40).width('100%').backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .height(Tokens.BTN_H_GHOST).width('100%').backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.clinicalLoading)
           .onClick(() => { this.submitSoap(); })
         AiProgressRow({ running: this.clinicalLoading, template: this.textOf($r('app.string.an_percent')) })
         if (this.soapResult.id) {
           Column({ space: 6 }) {
-            Text(this.tpl($r('app.string.tpl_status'), [`${this.soapResult.status ?? '--'}`])).fontSize(11).fontColor(COLOR_SUB)
-            Text('Subjective').fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.soapResult.subjective ?? '').fontSize(11).fontColor(COLOR_INK)
-            Text('Objective').fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.soapResult.objective ?? '').fontSize(11).fontColor(COLOR_INK)
-            Text('Assessment').fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.soapResult.assessment ?? '').fontSize(11).fontColor(COLOR_INK)
-            Text('Plan').fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.soapResult.plan ?? '').fontSize(11).fontColor(COLOR_INK)
+            Text(this.tpl($r('app.string.tpl_status'), [`${this.soapResult.status ?? '--'}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+            Text('Subjective').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.soapResult.subjective ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+            Text('Objective').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.soapResult.objective ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+            Text('Assessment').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.soapResult.assessment ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+            Text('Plan').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.soapResult.plan ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(12)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }
-        Text($r('app.string.hui_6e029eb2f7ab')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_6e029eb2f7ab')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           .margin({ top: 6 })
         ForEach(this.consultations, (record: ConsultationRecord) => {
           Column({ space: 3 }) {
-            Text(record.chief_complaint ?? $r('app.string.ui_consult_records')).fontSize(12).fontWeight(FontWeight.Bold)
+            Text(record.chief_complaint ?? $r('app.string.ui_consult_records')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
               .onClick(() => { this.openConsultationRecord(record); })
-            Text(`${record.created_at ?? ''} · ${record.status ?? ''}`).fontSize(10)
+            Text(`${record.created_at ?? ''} · ${record.status ?? ''}`).fontSize(Tokens.FONT_CAPTION)
               .fontColor(COLOR_SUB)
-            Text($r('app.string.hui_b12ffe6600fe')).fontSize(9).fontColor(COLOR_PURPLE)
+            Text($r('app.string.hui_b12ffe6600fe')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
               .onClick(() => { this.openConsultationRecord(record); })
             if (record.plan) {
-              Text(record.plan).fontSize(10).fontColor(COLOR_INK).maxLines(2)
+              Text(record.plan).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).maxLines(2)
             }
           }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(12)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }, (record: ConsultationRecord, index: number) => record.id ?? `${index}`)
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -14123,31 +14183,31 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'coaches'; })
-          Text($r('app.string.hui_ad2a7710a6ff')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_ad2a7710a6ff')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading) {
-          Text(this.selectedCoach.realName ?? $r('app.string.coach')).fontSize(20)
+          Text(this.selectedCoach.realName ?? $r('app.string.coach')).fontSize(Tokens.FONT_METRIC)
             .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).width('100%')
           Text(this.tpl($r('app.string.tpl_coach_meta'), [`${this.selectedCoach.city ?? ''}`, `${this.selectedCoach.yearsExperience ?? 0}`, `${this.selectedCoach.isOnline ? this.textOf($r('app.string.w_online')) : this.textOf($r('app.string.w_offline'))}`]))
-            .fontSize(11).fontColor(COLOR_SUB).width('100%')
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           Text(this.tpl($r('app.string.tpl_coach_rating'), [`${this.selectedCoach.rating ?? '--'}`, `${this.selectedCoach.consultationCount ?? 0}`]))
-            .fontSize(11).fontColor(COLOR_PURPLE).width('100%')
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).width('100%')
           if ((this.selectedCoach.specialties ?? []).length > 0) {
             Text(this.tpl($r('app.string.tpl_coach_specialties'), [`${(this.selectedCoach.specialties ?? []).join(this.textOf($r('app.string.w_list_sep')))}`]))
-              .fontSize(11).fontColor(COLOR_INK).width('100%')
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%')
           }
-          Text(this.selectedCoach.introduction ?? '').fontSize(11).lineHeight(18)
+          Text(this.selectedCoach.introduction ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(18)
             .fontColor(COLOR_INK).width('100%')
-          Text($r('app.string.hui_da76744b0d4a')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_da76744b0d4a')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .margin({ top: 8 })
           TextArea({ placeholder: $r('app.string.hmsg_e5b9866ff71d'), text: this.coachQuestion })
             .onChange((v: string) => { this.coachQuestion = v; }).height(100)
           Button(this.coachSubmitting ? $r('app.string.ct_submitting') : $r('app.string.ui_submit_consult'))
-            .width('100%').height(40).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .width('100%').height(Tokens.BTN_H_GHOST).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.coachSubmitting)
             .onClick(() => { this.submitCoachQuestion(); })
         }
@@ -14159,26 +14219,26 @@ onboardingView(): void {
   private coachConsultationsView(): void {
     Column({ space: 10 }) {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'coaches'; })
-        Text($r('app.string.hui_3507dd0bd43a')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.hui_3507dd0bd43a')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading && this.myConsultations.length === 0) {
-        Text($r('app.string.hui_53a7f806c951')).fontSize(12).fontColor(COLOR_SUB).padding(16)
+        Text($r('app.string.hui_53a7f806c951')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).padding(16)
       } else if (this.myConsultations.length > 0) {
         Scroll() {
           Column({ space: 8 }) {
             ForEach(this.myConsultations, (consultation: CoachConsultation) => {
               Column({ space: 3 }) {
-                Text(consultation.title ?? $r('app.string.ui_care_consult')).fontSize(14).fontWeight(FontWeight.Bold)
+                Text(consultation.title ?? $r('app.string.ui_care_consult')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK)
-                Text(`${consultation.coach_name ?? ''} · ${consultation.status ?? ''}`).fontSize(10)
+                Text(`${consultation.coach_name ?? ''} · ${consultation.status ?? ''}`).fontSize(Tokens.FONT_CAPTION)
                   .fontColor(COLOR_SUB)
-                Text(consultation.question ?? '').fontSize(11).fontColor(COLOR_INK).maxLines(2)
+                Text(consultation.question ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).maxLines(2)
               }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(16)
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => {
                 if (consultation.id) {
                   this.openConsultation(consultation.id);
@@ -14195,27 +14255,27 @@ onboardingView(): void {
   private coachConsultationDetailView(): void {
     Column() {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'coachConsultations'; })
-        Text(this.selectedConsultation.title ?? $r('app.string.ui_consult_detail')).fontSize(18)
+        Text(this.selectedConsultation.title ?? $r('app.string.ui_consult_detail')).fontSize(Tokens.FONT_METRIC)
           .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
       }.padding({ left: 12, right: 16, top: 14, bottom: 10 })
       Scroll() {
         Column({ space: 8 }) {
-          Text(this.tpl($r('app.string.tpl_status'), [`${this.selectedConsultation.status ?? '--'}`])).fontSize(11)
+          Text(this.tpl($r('app.string.tpl_status'), [`${this.selectedConsultation.status ?? '--'}`])).fontSize(Tokens.FONT_CAPTION)
             .fontColor(COLOR_SUB).width('100%')
-          Text(this.selectedConsultation.question ?? '').fontSize(12).fontColor(COLOR_INK)
+          Text(this.selectedConsultation.question ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
             .width('100%')
           ForEach(this.selectedConsultation.messages ?? [], (message: CoachMessage) => {
             Row() {
               if (message.sender_role === 'user') {
                 Blank()
               }
-              Text(message.content ?? '').fontSize(12).padding(10)
+              Text(message.content ?? '').fontSize(Tokens.FONT_BODY).padding(10)
                 .backgroundColor(message.sender_role === 'user' ? COLOR_PURPLE : COLOR_CARD)
-                .fontColor(message.sender_role === 'user' ? '#FFFFFF' : COLOR_INK)
-                .borderRadius(12).constraintSize({ maxWidth: '80%' })
+                .fontColor(message.sender_role === 'user' ? Tokens.SURFACE : COLOR_INK)
+                .borderRadius(Tokens.RADIUS_INPUT).constraintSize({ maxWidth: '80%' })
               if (message.sender_role !== 'user') {
                 Blank()
               }
@@ -14223,8 +14283,8 @@ onboardingView(): void {
           }, (message: CoachMessage, index: number) => message.id ?? `${index}`)
           if (this.selectedConsultation.final_advice) {
             Text(this.tpl($r('app.string.tpl_coach_advice'), [`${this.selectedConsultation.final_advice}`]))
-              .fontSize(12).fontColor(COLOR_INK).padding(10).width('100%')
-              .backgroundColor('#E8F7EF').borderRadius(12)
+              .fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).padding(10).width('100%')
+              .backgroundColor(Tokens.MINT).borderRadius(Tokens.RADIUS_INPUT)
           }
         }.padding({ left: 16, right: 16, bottom: 20 })
       }.layoutWeight(1)
@@ -14232,7 +14292,7 @@ onboardingView(): void {
         TextInput({ placeholder: $r('app.string.hmsg_bfa073ae7d4c'), text: this.coachMessageText })
           .onChange((v: string) => { this.coachMessageText = v; })
           .layoutWeight(1).height(42)
-        Button($r('app.string.hui_1214d633a448')).height(42).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.hui_1214d633a448')).height(Tokens.BTN_H_GHOST).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.sendCoachMessage(); })
       }.padding({ left: 12, right: 12, top: 8, bottom: 16 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -14248,143 +14308,143 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => {
               this.stopArchiveAutoRefresh();
               this.page = this.archiveBackPage || 'me';
             })
           Column({ space: 2 }) {
-            Text('HEALTH ARCHIVE').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.arc_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('HEALTH ARCHIVE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.arc_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadMemberArchive(true); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
-        Text($r('app.string.arc_subtitle')).fontSize(11).fontColor(COLOR_SUB)
+        Text($r('app.string.arc_subtitle')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           .width('100%').padding({ left: 16 })
         Text(this.tpl($r('app.string.arc_version'),
           [`${this.archivePeriodLabel(this.archivePeriod)} · ${this.archive.updated_at ?? '--'}`]))
-          .fontSize(9).fontColor(COLOR_MUTED).width('100%').padding({ left: 16 })
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).width('100%').padding({ left: 16 })
         Row({ space: 8 }) {
           ForEach(this.archivePeriods(), (period: string) => {
-            Button(this.archivePeriodLabel(period)).fontSize(12).height(36).layoutWeight(1)
-              .backgroundColor(this.archivePeriod === period ? COLOR_PURPLE : '#F4F2FF')
-              .fontColor(this.archivePeriod === period ? '#FFFFFF' : COLOR_PURPLE)
+            Button(this.archivePeriodLabel(period)).fontSize(Tokens.FONT_BODY).height(Tokens.BTN_H_SMALL).layoutWeight(1)
+              .backgroundColor(this.archivePeriod === period ? COLOR_PURPLE : Tokens.BG)
+              .fontColor(this.archivePeriod === period ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.reloadArchivePeriod(period); })
           }, (period: string) => `arc-period-${period}`)
         }.width('100%').padding({ left: 16, right: 16 })
         AiProgressRow({ running: this.archiveLoading, template: this.textOf($r('app.string.an_archive')) })
         if (this.archiveError.length > 0) {
           Row({ space: 10 }) {
-            Text(this.archiveError).fontSize(11).fontColor(COLOR_ORANGE).layoutWeight(1)
-            Button(this.textOf($r('app.string.pf_retry'))).fontSize(11).height(30)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Text(this.archiveError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE).layoutWeight(1)
+            Button(this.textOf($r('app.string.pf_retry'))).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.loadMemberArchive(true); })
           }.width('100%').padding({ left: 16, right: 16 })
         }
         if ((this.archive.score ?? 0) > 0 || (this.archive.summary ?? '').length > 0) {
           Column({ space: 4 }) {
-            Text(`${this.archivePeriodLabel(this.archivePeriod)}综合评分`).fontSize(11).fontColor(COLOR_SUB)
+            Text(`${this.archivePeriodLabel(this.archivePeriod)}综合评分`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             Row({ space: 8 }) {
-              Text(`${this.archive.score ?? 0}`).fontSize(40).fontWeight(FontWeight.Bold)
+              Text(`${this.archive.score ?? 0}`).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold)
                 .fontColor(this.archiveScoreColor())
               Column({ space: 2 }) {
                 if (this.archiveScoreLabel().length > 0) {
-                  Text(this.archiveScoreLabel()).fontSize(13)
+                  Text(this.archiveScoreLabel()).fontSize(Tokens.FONT_BODY)
                     .fontWeight(FontWeight.Medium).fontColor(this.archiveScoreColor())
                 }
                 if ((this.archive.start ?? '').length > 0) {
                   Text(`${this.archive.start ?? ''} ~ ${this.archive.end ?? ''}`)
-                    .fontSize(9).fontColor(COLOR_MUTED)
+                    .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
                 }
               }.alignItems(HorizontalAlign.Start)
             }.width('100%')
             if ((this.archive.summary ?? '').length > 0) {
-              Text(this.archive.summary ?? '').fontSize(11).lineHeight(17).fontColor(COLOR_INK)
+              Text(this.archive.summary ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(17).fontColor(COLOR_INK)
             }
             Text((this.archive.score_delta_note ?? '').length > 0 ?
               (this.archive.score_delta_note ?? '') : this.textOf($r('app.string.arc_score_note')))
-              .fontSize(9).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             if (this.archiveRiskCapReason().length > 0) {
               Row({ space: 8 }) {
-                Text($r('app.string.sc_risk_cap')).fontSize(10).fontWeight(FontWeight.Bold)
+                Text($r('app.string.sc_risk_cap')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK).layoutWeight(1)
-                Text(this.archiveRiskCapLabel()).fontSize(9).fontColor('#FFFFFF')
+                Text(this.archiveRiskCapLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
                   .backgroundColor(this.riskLevelColor(this.archiveRiskCapLevel()))
-                  .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(8)
+                  .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
               }.width('100%')
-              Text(this.archiveRiskCapReason()).fontSize(10).fontColor(COLOR_INK)
+              Text(this.archiveRiskCapReason()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               if (this.archiveEvidenceLines().length > 0) {
-                Text($r('app.string.sc_basis')).fontSize(9).fontWeight(FontWeight.Bold)
+                Text($r('app.string.sc_basis')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_PURPLE)
                 ForEach(this.archiveEvidenceLines(), (line: string) => {
-                  Text(`· ${line}`).fontSize(9).fontColor(COLOR_SUB)
+                  Text(`· ${line}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                 }, (line: string, index: number) => `ae-${index}`)
               }
             }
             if (this.archiveAdequacyHint().length > 0) {
               Text(`${this.textOf($r('app.string.sc_hint'))} · ${this.archiveAdequacyHint()}`)
-                .fontSize(9).fontColor(COLOR_HERMES)
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_HERMES)
             }
           }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(20)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         if ((this.archive.focus ?? []).length > 0 || this.archive.counts !== undefined) {
           Column({ space: 5 }) {
-            Text($r('app.string.ui_period_analysis')).fontSize(13).fontWeight(FontWeight.Bold)
+            Text($r('app.string.ui_period_analysis')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
             ForEach(this.archive.focus ?? [], (line: string) => {
-              Text(`· ${line}`).fontSize(11).lineHeight(17).fontColor(COLOR_INK)
+              Text(`· ${line}`).fontSize(Tokens.FONT_CAPTION).lineHeight(17).fontColor(COLOR_INK)
             }, (line: string, index: number) => `arc-focus-${index}`)
             if (this.archive.counts !== undefined) {
               Row() {
                 Text(this.tpl($r('app.string.arc_count_events'),
-                  [`${this.archive.counts?.events ?? 0}`])).fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
+                  [`${this.archive.counts?.events ?? 0}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).layoutWeight(1)
                 Text(this.tpl($r('app.string.arc_count_checkups'),
-                  [`${this.archive.counts?.checkups ?? 0}`])).fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
+                  [`${this.archive.counts?.checkups ?? 0}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).layoutWeight(1)
               }.width('100%')
               Row() {
                 Text(this.tpl($r('app.string.arc_count_abnormal'),
-                  [`${this.archive.counts?.abnormal_reports ?? 0}`])).fontSize(11)
+                  [`${this.archive.counts?.abnormal_reports ?? 0}`])).fontSize(Tokens.FONT_CAPTION)
                   .fontColor((this.archive.counts?.abnormal_reports ?? 0) > 0 ? COLOR_ORANGE : COLOR_INK)
                   .layoutWeight(1)
                 Text(this.tpl($r('app.string.arc_count_documents'),
-                  [`${this.archive.counts?.documents ?? 0}`])).fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
+                  [`${this.archive.counts?.documents ?? 0}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).layoutWeight(1)
               }.width('100%')
             }
           }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(20)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         if (this.archiveEmpty()) {
-          Text($r('app.string.arc_empty')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.arc_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .width('100%').padding({ left: 16, right: 16 })
         }
         Column({ space: 5 }) {
-          Text($r('app.string.ui_daily_health_records')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_daily_health_records')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.archiveDailyItems.length === 0) {
             Text($r('app.string.ui_no_daily_summary'))
-              .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
           } else {
             ForEach(this.archiveDailyItems, (item: TimelineItem) => {
               Column({ space: 2 }) {
-                Text(item.title ?? $r('app.string.ui_daily_health_records')).fontSize(11).fontColor(COLOR_INK)
-                Text(item.event_time ?? '').fontSize(9).fontColor(COLOR_MUTED)
+                Text(item.title ?? $r('app.string.ui_daily_health_records')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+                Text(item.event_time ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
                 if ((item.summary ?? '').length > 0) {
-                  Text(item.summary ?? '').fontSize(9).fontColor(COLOR_SUB).lineHeight(14).maxLines(3)
+                  Text(item.summary ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(14).maxLines(3)
                 }
               }.alignItems(HorizontalAlign.Start).width('100%').padding({ top: 4, bottom: 4 })
             }, (item: TimelineItem, index: number) => `daily-${index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         if (this.archiveUpdatedLabel.length > 0) {
           Text(this.tpl($r('app.string.arc_updated'), [`${this.archiveUpdatedLabel}`]))
-            .fontSize(9).fontColor(COLOR_SUB).width('100%').padding({ left: 16 })
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).width('100%').padding({ left: 16 })
         }
         Text($r('app.string.ui_score_dynamic'))
-          .fontSize(9).fontColor(COLOR_MUTED).width('100%').padding({ left: 16, right: 16 })
-        Text($r('app.string.arc_cached')).fontSize(9).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).width('100%').padding({ left: 16, right: 16 })
+        Text($r('app.string.arc_cached')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           .width('100%').padding({ left: 16, right: 16 })
       }.padding({ bottom: 90 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -14395,59 +14455,59 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.fa_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.fa_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.pollFamilyAlerts(true); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
-        Text($r('app.string.fa_subtitle')).fontSize(11).fontColor(COLOR_SUB)
+        Text($r('app.string.fa_subtitle')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           .width('100%').padding({ left: 16 })
         Row({ space: 8 }) {
           Text(this.notifyEnabled ? $r('app.string.fa_notify_on') : $r('app.string.fa_notify_off'))
-            .fontSize(10).fontColor(this.notifyEnabled ? COLOR_GREEN : COLOR_ORANGE).layoutWeight(1)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(this.notifyEnabled ? COLOR_GREEN : COLOR_ORANGE).layoutWeight(1)
           if (!this.notifyEnabled) {
-            Text($r('app.string.fa_notify_enable')).fontSize(10).fontColor(COLOR_PURPLE)
+            Text($r('app.string.fa_notify_enable')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.enableFamilyAlertNotify(); })
           }
         }.width('100%').padding({ left: 16, right: 16 })
         Row() {
           Text(this.tpl($r('app.string.fa_polling'), [`${FAMILY_ALERT_POLL_MS / 1000}`]))
-            .fontSize(9).fontColor(COLOR_MUTED).layoutWeight(1)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).layoutWeight(1)
           Text(this.tpl($r('app.string.fa_count'), [`${this.familyAlertCount}`]))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }.width('100%').padding({ left: 16, right: 16 })
-        Text($r('app.string.fa_all_members')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.fa_all_members')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').padding({ left: 16 })
         AiProgressRow({ running: this.familyAlertLoading, template: this.textOf($r('app.string.an_loading')) })
         if (this.familyAlertError.length > 0) {
-          Text(this.familyAlertError).fontSize(11).fontColor(COLOR_ORANGE)
+          Text(this.familyAlertError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE)
             .width('100%').padding({ left: 16, right: 16 })
         }
         if (this.familyAlerts.length === 0) {
-          Text($r('app.string.fa_empty')).fontSize(12).fontColor(COLOR_SUB)
+          Text($r('app.string.fa_empty')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
             .width('100%').padding({ left: 16, top: 8 })
         } else {
           ForEach(this.familyAlerts, (alert: FamilyAlertItem) => {
             Column({ space: 4 }) {
               Row({ space: 8 }) {
-                Text(this.familyAlertSeverityLabel(alert.severity ?? '')).fontSize(9).fontColor('#FFFFFF')
+                Text(this.familyAlertSeverityLabel(alert.severity ?? '')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
                   .backgroundColor(this.familyAlertSeverityColor(alert.severity ?? ''))
-                  .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(8)
+                  .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
                 Text((alert.member_name ?? '').length > 0 ? (alert.member_name ?? '') :
                   this.textOf($r('app.string.fa_member')))
-                  .fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
-                Text(this.familyAlertTime(alert)).fontSize(9).fontColor(COLOR_MUTED)
+                  .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+                Text(this.familyAlertTime(alert)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
               }.width('100%')
               if ((alert.title ?? '').length > 0) {
-                Text(alert.title ?? '').fontSize(12).fontColor(COLOR_INK)
+                Text(alert.title ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
               }
               if ((alert.body ?? '').length > 0) {
-                Text(alert.body ?? '').fontSize(11).lineHeight(16).fontColor(COLOR_SUB)
+                Text(alert.body ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(16).fontColor(COLOR_SUB)
               }
             }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(16)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }, (alert: FamilyAlertItem, index: number) => alert.id ?? `fa-${index}`)
         }
       }.padding({ left: 16, right: 16, bottom: 90 })
@@ -14459,43 +14519,43 @@ onboardingView(): void {
     Column({ space: 3 }) {
       if ((item.tongue_color ?? '').length > 0) {
         Text(`${this.textOf($r('app.string.tg_tongue_color'))} · ${item.tongue_color ?? ''}`)
-          .fontSize(10).fontColor(COLOR_INK)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
       }
       if ((item.tongue_shape ?? '').length > 0) {
         Text(`${this.textOf($r('app.string.tg_tongue_shape'))} · ${item.tongue_shape ?? ''}`)
-          .fontSize(10).fontColor(COLOR_INK)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
       }
       if ((item.coating_color ?? '').length > 0) {
         Text(`${this.textOf($r('app.string.tg_coating_color'))} · ${item.coating_color ?? ''}`)
-          .fontSize(10).fontColor(COLOR_INK)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
       }
       if ((item.coating_texture ?? '').length > 0) {
         Text(`${this.textOf($r('app.string.tg_coating_texture'))} · ${item.coating_texture ?? ''}`)
-          .fontSize(10).fontColor(COLOR_INK)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
       }
       if ((item.analysis ?? '').length > 0) {
-        Text($r('app.string.tg_analysis_title')).fontSize(10).fontWeight(FontWeight.Bold)
+        Text($r('app.string.tg_analysis_title')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
           .fontColor(COLOR_PURPLE).padding({ top: 3 })
-        Text(item.analysis ?? '').fontSize(11).lineHeight(17).fontColor(COLOR_INK)
+        Text(item.analysis ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(17).fontColor(COLOR_INK)
       }
       if ((item.syndrome_hints ?? []).length > 0) {
-        Text($r('app.string.tg_hints_title')).fontSize(10).fontWeight(FontWeight.Bold)
+        Text($r('app.string.tg_hints_title')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
           .fontColor(COLOR_PURPLE).padding({ top: 3 })
-        Text((item.syndrome_hints ?? []).join(' · ')).fontSize(10).fontColor(COLOR_INK)
+        Text((item.syndrome_hints ?? []).join(' · ')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
       }
       if ((item.suggestions ?? []).length > 0) {
-        Text($r('app.string.tg_suggestions_title')).fontSize(10).fontWeight(FontWeight.Bold)
+        Text($r('app.string.tg_suggestions_title')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
           .fontColor(COLOR_PURPLE).padding({ top: 3 })
         ForEach(item.suggestions ?? [], (line: string) => {
-          Text(`· ${line}`).fontSize(10).fontColor(COLOR_INK)
+          Text(`· ${line}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
         }, (line: string, index: number) => `tgd-sug-${index}`)
       }
       Text(`${this.textOf($r('app.string.tg_record_time'))} ${this.tongueAnalyzedAt(item)}`)
-        .fontSize(9).fontColor(COLOR_MUTED).padding({ top: 3 })
+        .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).padding({ top: 3 })
       if ((item.tongue_shape ?? '').length === 0 && (item.coating_texture ?? '').length === 0) {
-        Text($r('app.string.tg_fields_missing')).fontSize(9).fontColor(COLOR_SUB)
+        Text($r('app.string.tg_fields_missing')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
-      Text($r('app.string.tg_disclaimer')).fontSize(9).fontColor(COLOR_SUB)
+      Text($r('app.string.tg_disclaimer')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
     }.alignItems(HorizontalAlign.Start).width('100%').padding({ top: 4 })
   }
 
@@ -14744,122 +14804,122 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.care_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.care_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').height(48).alignItems(VerticalAlign.Center)
 
         if (this.careLoading) {
-          Text($r('app.string.ui_reading')).fontSize(12).fontColor(COLOR_SUB).width('100%')
+          Text($r('app.string.ui_reading')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).width('100%')
         }
         Column({ space: 6 }) {
-          Text($r('app.string.care_week')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_week')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
           if (this.careHeadline.length > 0) {
-            Text(this.careHeadline).fontSize(16).fontColor(COLOR_INK).width('100%')
+            Text(this.careHeadline).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK).width('100%')
           }
           if (this.careOneLine.length > 0) {
-            Text(this.careOneLine).fontSize(11).fontColor(COLOR_SUB).width('100%')
+            Text(this.careOneLine).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           }
           ForEach(this.careItems, (item: string) => {
-            Text('· ' + item).fontSize(11).fontColor(COLOR_INK).width('100%')
+            Text('· ' + item).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%')
           })
           if (this.careSuggestion.length > 0) {
-            Text($r('app.string.ui_week_tip_prefix') + this.careSuggestion).fontSize(11).fontColor(COLOR_SUB).width('100%')
+            Text($r('app.string.ui_week_tip_prefix') + this.careSuggestion).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           }
           if (!this.careLoaded && !this.careLoading) {
-            Text($r('app.string.ui_no_content')).fontSize(11).fontColor(COLOR_SUB).width('100%')
+            Text($r('app.string.ui_no_content')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           }
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 8 }) {
-          Text($r('app.string.care_checkin')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
-          Text($r('app.string.care_checkin_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
+          Text($r('app.string.care_checkin')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_checkin_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           Row({ space: 8 }) {
             ForEach(['wake', 'leave', 'return', 'safe'], (type: string) => {
               Text(this.careCheckInLabel(type))
-                .fontSize(11).fontColor(COLOR_INK)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                 .padding({ left: 12, right: 12, top: 8, bottom: 8 })
-                .backgroundColor('#FFFFFF').borderRadius(18)
+                .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_CARD)
                 .onClick(() => { this.careCheckIn(type); })
             })
           }.width('100%')
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 6 }) {
-          Text($r('app.string.care_messages')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_messages')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
           if (this.careMessages.length > 0) {
             ForEach(this.careMessages, (item: string) => {
-              Text(item).fontSize(11).fontColor(COLOR_INK).width('100%')
+              Text(item).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%')
             })
           } else {
-            Text($r('app.string.care_no_messages')).fontSize(11).fontColor(COLOR_SUB).width('100%')
+            Text($r('app.string.care_no_messages')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           }
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 6 }) {
-          Text($r('app.string.care_festivals')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_festivals')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
           if (this.careCelebrations.length > 0) {
             ForEach(this.careCelebrations, (item: string) => {
-              Text('· ' + item).fontSize(11).fontColor(COLOR_INK).width('100%')
+              Text('· ' + item).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%')
             })
           } else {
-            Text($r('app.string.care_none_upcoming')).fontSize(11).fontColor(COLOR_SUB).width('100%')
+            Text($r('app.string.care_none_upcoming')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           }
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 8 }) {
-          Text($r('app.string.care_sos')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
-          Text($r('app.string.care_sos_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
-          Text($r('app.string.care_notify')).fontSize(11).fontColor('#FFFFFF')
+          Text($r('app.string.care_sos')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_sos_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
+          Text($r('app.string.care_notify')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
             .padding({ left: 16, right: 16, top: 8, bottom: 8 })
-            .backgroundColor(COLOR_HERMES).borderRadius(18)
+            .backgroundColor(COLOR_HERMES).borderRadius(Tokens.RADIUS_CARD)
             .onClick(() => { this.confirmSos(); })
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 8 }) {
-          Text($r('app.string.care_dialect')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
-          Text($r('app.string.care_dialect_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
+          Text($r('app.string.care_dialect')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_dialect_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           Row({ space: 8 }) {
             ForEach(['mandarin', 'yue', 'sichuan'], (value: string) => {
               Text(this.careDialectLabel(value))
-                .fontSize(11)
-                .fontColor(this.careDialect === value ? '#FFFFFF' : COLOR_INK)
-                .backgroundColor(this.careDialect === value ? COLOR_PURPLE : '#FFFFFF')
-                .padding({ left: 12, right: 12, top: 8, bottom: 8 }).borderRadius(18)
+                .fontSize(Tokens.FONT_CAPTION)
+                .fontColor(this.careDialect === value ? Tokens.SURFACE : COLOR_INK)
+                .backgroundColor(this.careDialect === value ? COLOR_PURPLE : Tokens.SURFACE)
+                .padding({ left: 12, right: 12, top: 8, bottom: 8 }).borderRadius(Tokens.RADIUS_CARD)
                 .onClick(() => { this.saveCareDialect(value); })
             })
           }.width('100%')
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 8 }) {
-          Text($r('app.string.care_privacy')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
-          Text($r('app.string.care_privacy_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
+          Text($r('app.string.care_privacy')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_privacy_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           Row() {
             Text(this.textOf($r('app.string.ui_outdoor_prefix')) + this.textOf(this.careLocationEnabled ? $r('app.string.care_on') : $r('app.string.care_off')))
-              .fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).layoutWeight(1)
             Text(this.careLocationEnabled ? $r('app.string.care_withdraw') : $r('app.string.care_regrant'))
-              .fontSize(11).fontColor(COLOR_PURPLE)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.toggleCarePrivacy(); })
           }.width('100%')
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 8 }) {
-          Text($r('app.string.care_burnout')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
-          Text($r('app.string.care_burnout_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
+          Text($r('app.string.care_burnout')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_burnout_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           if (this.careBurnoutLast.length > 0) {
-            Text(this.careBurnoutLast).fontSize(11).fontColor(COLOR_SUB).width('100%')
+            Text(this.careBurnoutLast).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           }
           ForEach(this.careBurnoutQuestions, (question: string, index: number) => {
             Column({ space: 4 }) {
-              Text(question).fontSize(11).fontColor(COLOR_INK).width('100%')
+              Text(question).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%')
               Row({ space: 4 }) {
                 ForEach([0, 1, 2, 3, 4], (value: number) => {
                   Text(value === 0 ? $r('app.string.bo_opt0') : value === 1 ? $r('app.string.bo_opt1') : value === 2 ? $r('app.string.bo_opt2') : value === 3 ? $r('app.string.bo_opt3') : $r('app.string.bo_opt4'))
-                    .fontSize(9)
-                    .fontColor(this.careBurnoutAnswers[index] === value ? '#FFFFFF' : COLOR_INK)
-                    .backgroundColor(this.careBurnoutAnswers[index] === value ? COLOR_PURPLE : '#FFFFFF')
-                    .padding({ left: 6, right: 6, top: 4, bottom: 4 }).borderRadius(10)
+                    .fontSize(Tokens.FONT_EYEBROW)
+                    .fontColor(this.careBurnoutAnswers[index] === value ? Tokens.SURFACE : COLOR_INK)
+                    .backgroundColor(this.careBurnoutAnswers[index] === value ? COLOR_PURPLE : Tokens.SURFACE)
+                    .padding({ left: 6, right: 6, top: 4, bottom: 4 }).borderRadius(Tokens.RADIUS_INPUT)
                     .onClick(() => {
                       const copy = this.careBurnoutAnswers.slice();
                       copy[index] = value;
@@ -14869,47 +14929,47 @@ onboardingView(): void {
               }.width('100%')
             }.width('100%')
           })
-          Text($r('app.string.care_submit')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.care_submit')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.submitCareBurnout(); })
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 6 }) {
-          Text($r('app.string.care_referral')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_referral')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
           if (this.careReferralTitle.length > 0) {
-            Text(this.careReferralTitle).fontSize(12).fontColor(COLOR_INK).width('100%')
+            Text(this.careReferralTitle).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).width('100%')
           }
           ForEach(this.careReferralLines, (line: string) => {
-            Text(line).fontSize(10).fontColor(COLOR_SUB).width('100%')
+            Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           })
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 8 }) {
-          Text($r('app.string.care_first_check')).fontSize(14).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
-          Text($r('app.string.care_first_check_hint')).fontSize(11).fontColor(COLOR_SUB).width('100%')
+          Text($r('app.string.care_first_check')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.care_first_check_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           Row({ space: 8 }) {
             Text(this.firstCheckFace.length > 0 ? $r('app.string.fk_face_done') : $r('app.string.care_take_face'))
-              .fontSize(11).fontColor(COLOR_INK).padding({ left: 12, right: 12, top: 8, bottom: 8 })
-              .backgroundColor('#FFFFFF').borderRadius(18)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).padding({ left: 12, right: 12, top: 8, bottom: 8 })
+              .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.pickFirstCheckImage(false); })
             Text(this.firstCheckTongue.length > 0 ? $r('app.string.fk_tongue_done') : $r('app.string.care_take_tongue'))
-              .fontSize(11).fontColor(COLOR_INK).padding({ left: 12, right: 12, top: 8, bottom: 8 })
-              .backgroundColor('#FFFFFF').borderRadius(18)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).padding({ left: 12, right: 12, top: 8, bottom: 8 })
+              .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.pickFirstCheckImage(true); })
           }.width('100%')
           Text(this.firstCheckBusy ? $r('app.string.care_analyzing') : $r('app.string.care_submit_analysis'))
-            .fontSize(11).fontColor('#FFFFFF').padding({ left: 16, right: 16, top: 8, bottom: 8 })
-            .backgroundColor(COLOR_PURPLE).borderRadius(18)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE).padding({ left: 16, right: 16, top: 8, bottom: 8 })
+            .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
             .onClick(() => { this.submitFirstCheck(); })
           if (this.firstCheckSummary.length > 0) {
-            Text(this.firstCheckSummary).fontSize(10).fontColor(COLOR_INK).width('100%')
+            Text(this.firstCheckSummary).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%')
           }
           if (this.firstCheckHistory.length > 0) {
-            Text($r('app.string.care_history')).fontSize(11).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
+            Text($r('app.string.care_history')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).width('100%')
             ForEach(this.firstCheckHistory, (item: string) => {
-              Text(item).fontSize(10).fontColor(COLOR_SUB).width('100%')
+              Text(item).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
             })
           }
-        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
       }.width('100%').padding(16)
     }.width('100%').height('100%')
@@ -15282,56 +15342,56 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'care'; })
           Column({ space: 2 }) {
-            Text('DAILY FIRST CHECK').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.care_first_check')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('DAILY FIRST CHECK').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.care_first_check')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.care_first_check_hint')).fontSize(11).fontColor(COLOR_SUB).lineHeight(17)
+        Text($r('app.string.care_first_check_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(17)
         Column({ space: 8 }) {
           Row({ space: 8 }) {
-            Button(this.firstCheckFace.length > 0 ? $r('app.string.fk_face_done') : $r('app.string.care_take_face')).height(40).layoutWeight(1)
-              .fontSize(11).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button(this.firstCheckFace.length > 0 ? $r('app.string.fk_face_done') : $r('app.string.care_take_face')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+              .fontSize(Tokens.FONT_CAPTION).backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.pickFirstCheckImage(false); })
-            Button(this.firstCheckTongue.length > 0 ? $r('app.string.fk_tongue_done') : $r('app.string.care_take_tongue')).height(40).layoutWeight(1)
-              .fontSize(11).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button(this.firstCheckTongue.length > 0 ? $r('app.string.fk_tongue_done') : $r('app.string.care_take_tongue')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+              .fontSize(Tokens.FONT_CAPTION).backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.pickFirstCheckImage(true); })
           }.width('100%')
           Button(this.firstCheckBusy ? $r('app.string.care_analyzing') :
-            $r('app.string.care_submit_analysis')).height(42).width('100%').fontSize(12)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            $r('app.string.care_submit_analysis')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.firstCheckBusy)
             .onClick(() => { this.submitFirstCheck(); })
           if (this.firstCheckSummary.length > 0) {
-            Text(this.firstCheckSummary).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            Text(this.firstCheckSummary).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.fk_result_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.fk_result_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.fk_result_sub'))
-            .fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(14)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
           Row() {
-            Text($r('app.string.care_history')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.care_history')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .layoutWeight(1)
-            Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadFirstCheckHistory(); })
           }.width('100%')
           if (this.firstCheckHistory.length === 0) {
-            Text($r('app.string.fk_history_empty')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.fk_history_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.firstCheckHistory, (item: string) => {
-              Text(item).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+              Text(item).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
             }, (item: string, index: number) => `fch-${index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -15342,37 +15402,37 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('EMERGENCY').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.care_sos')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('EMERGENCY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.care_sos')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.ss_intro'))
-          .fontSize(11).fontColor(COLOR_INK).lineHeight(18)
-        Button(this.sosBusy ? $r('app.string.ss_notifying') : $r('app.string.ss_notify')).height(48).width('100%').fontSize(14)
-          .backgroundColor('#D95F1A').fontColor('#FFFFFF')
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
+        Button(this.sosBusy ? $r('app.string.ss_notifying') : $r('app.string.ss_notify')).height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_SECTION)
+          .backgroundColor(Tokens.RISK_MEDIUM).fontColor(Tokens.SURFACE)
           .enabled(!this.sosBusy)
           .onClick(() => { this.sendCareSosIndependent(); })
-        Button($r('app.string.ss_call_120')).height(44).width('100%').fontSize(12)
-          .backgroundColor('#FFF1E8').fontColor('#B65A1A')
+        Button($r('app.string.ss_call_120')).height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(Tokens.PEACH).fontColor(Tokens.WARNING)
           .onClick(() => {
             const want: Want = { action: 'ohos.want.action.dial', uri: 'tel:120' };
             this.context().startAbility(want).catch(() => {
               promptAction.showToast({ message: $r('app.string.ss_manual_120') });
             });
           })
-        Button($r('app.string.ss_call_family')).height(44).width('100%').fontSize(12)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.ss_call_family')).height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'familyRecords'; })
         if (this.sosStatus.length > 0) {
-          Text(this.sosStatus).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+          Text(this.sosStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         Text($r('app.string.ss_note'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -15397,29 +15457,29 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('CHECK IN').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.care_checkin')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('CHECK IN').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.care_checkin')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.ci_hint')).fontSize(11).fontColor(COLOR_SUB)
+        Text($r('app.string.ci_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         Column({ space: 10 }) {
           ForEach(['wake', 'leave', 'return', 'safe'], (type: string) => {
-            Button(this.careCheckInLabel(type)).height(48).width('100%').fontSize(13)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button(this.careCheckInLabel(type)).height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.checkInBusy)
               .onClick(() => { this.doCheckIn(type); })
           }, (type: string) => `ci-${type}`)
         }.width('100%')
         if (this.checkInStatus.length > 0) {
-          Text(this.checkInStatus).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+          Text(this.checkInStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         Text($r('app.string.ci_note'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -15444,32 +15504,32 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('DIALECT').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.care_dialect')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('DIALECT').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.care_dialect')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text(this.dialectBusy ? $r('app.string.hp_onb_submitting') : '').fontSize(10).fontColor(COLOR_SUB)
+          Text(this.dialectBusy ? $r('app.string.hp_onb_submitting') : '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.care_dialect_hint')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+        Text($r('app.string.care_dialect_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         Column({ space: 8 }) {
           ForEach(['mandarin', 'yue', 'sichuan'], (value: string) => {
             Row() {
-              Text(this.careDialectLabel(value)).fontSize(13).fontColor(COLOR_INK).layoutWeight(1)
+              Text(this.careDialectLabel(value)).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).layoutWeight(1)
               Text(this.careDialect === value ? $r('app.string.hui_25e74dceac64') : $r('app.string.hui_70b208202ce5'))
-                .fontSize(10)
-                .fontColor(this.careDialect === value ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(this.careDialect === value ? COLOR_PURPLE : '#F4F2FF')
-                .padding({ left: 10, right: 10, top: 4, bottom: 4 }).borderRadius(12)
+                .fontSize(Tokens.FONT_CAPTION)
+                .fontColor(this.careDialect === value ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(this.careDialect === value ? COLOR_PURPLE : Tokens.BG)
+                .padding({ left: 10, right: 10, top: 4, bottom: 4 }).borderRadius(Tokens.RADIUS_INPUT)
             }
-            .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(14)
+            .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
             .onClick(() => { this.chooseDialect(value); })
           }, (value: string) => `dl-${value}`)
         }.width('100%')
         Text($r('app.string.dl_note'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -15489,15 +15549,15 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('MORE').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.hp_section_other')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('MORE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.hp_section_other')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.os_intro')).fontSize(11).fontColor(COLOR_SUB)
+        Text($r('app.string.os_intro')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         this.meSectionTitle(this.textOf($r('app.string.os_group_care')))
         Column() {
           this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.os_share_card')),
@@ -15521,7 +15581,7 @@ onboardingView(): void {
           this.meRow($r('app.media.hp_shield_purple'), this.textOf($r('app.string.care_first_check')),
             this.textOf($r('app.string.fk_sub')), 'firstCheck')
         }.width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 1, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
 
         this.meSectionTitle(this.textOf($r('app.string.os_group_health')))
         Column() {
@@ -15540,7 +15600,7 @@ onboardingView(): void {
           this.meRow($r('app.media.hp_folder_purple'), this.textOf($r('app.string.care_referral')),
             this.textOf($r('app.string.rp_sub')), 'referralPack')
         }.width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 1, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
 
         this.meSectionTitle(this.textOf($r('app.string.os_group_voice')))
         Column() {
@@ -15553,7 +15613,7 @@ onboardingView(): void {
           this.meRow($r('app.media.hp_sparkle_orange'), this.textOf($r('app.string.os_child_mode')),
             this.textOf(this.childModeOn ? $r('app.string.os_child_on') : $r('app.string.os_child_off')), 'childMode')
         }.width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 1, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
 
         this.meSectionTitle(this.textOf($r('app.string.os_group_settings')))
         Column() {
@@ -15566,7 +15626,7 @@ onboardingView(): void {
           this.meRow($r('app.media.hp_settings_purple'), this.textOf($r('app.string.os_monitor')),
             this.textOf($r('app.string.os_monitor_sub')), 'monitor')
         }.width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 1, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
       }.padding({ left: 20, right: 20, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
   }
@@ -15577,66 +15637,66 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('PRIVATE KNOWLEDGE').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.kb_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('PRIVATE KNOWLEDGE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.kb_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadPrivateKb(); })
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.kb_intro')).fontSize(10).fontColor(COLOR_SUB)
+        Text($r('app.string.kb_intro')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         Column({ space: 8 }) {
-          Text($r('app.string.kb_ask_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text($r('app.string.kb_ask_sub')).fontSize(9).fontColor(COLOR_SUB)
+          Text($r('app.string.kb_ask_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.kb_ask_sub')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           Row({ space: 8 }) {
             TextInput({ placeholder: $r('app.string.kb_ask_hint'), text: this.kbQuery })
-              .onChange((v: string) => { this.kbQuery = v; }).height(40).fontSize(11).layoutWeight(1)
-            Button(this.kbBusy ? $r('app.string.kb_asking') : $r('app.string.kb_ask_action')).height(40).fontSize(11)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .onChange((v: string) => { this.kbQuery = v; }).height(40).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+            Button(this.kbBusy ? $r('app.string.kb_asking') : $r('app.string.kb_ask_action')).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.kbBusy)
               .onClick(() => { this.askPrivateKb(); })
           }.width('100%')
           if (this.kbAnswer.length > 0) {
-            Text(this.kbAnswer).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            Text(this.kbAnswer).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         if (this.kbWiki.length > 0) {
           Column({ space: 4 }) {
-            Text('RAG-Wiki').fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text(this.kbWiki).fontSize(10).fontColor(COLOR_INK).lineHeight(17)
+            Text('RAG-Wiki').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(this.kbWiki).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(16)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         Column({ space: 6 }) {
           Text(`我的资料 · ${this.kbDocs.length}`)
-            .fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.kbDocs.length === 0) {
             Text($r('app.string.kb_docs_empty'))
-              .fontSize(10).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.kbDocs, (line: string) => {
-              Text(line).fontSize(10).fontColor(COLOR_INK).maxLines(2)
+              Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).maxLines(2)
             }, (line: string, index: number) => `kb-${index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.kb_note_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.kb_note_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           TextInput({ placeholder: $r('app.string.kb_note_title_hint'), text: this.kbNoteTitle })
-            .onChange((v: string) => { this.kbNoteTitle = v; }).height(38).fontSize(11)
+            .onChange((v: string) => { this.kbNoteTitle = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
           TextArea({ placeholder: $r('app.string.kb_note_content_hint'), text: this.kbNoteContent })
-            .onChange((v: string) => { this.kbNoteContent = v; }).height(90).fontSize(11)
-          Button($r('app.string.kb_note_save')).height(40).width('100%').fontSize(11)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .onChange((v: string) => { this.kbNoteContent = v; }).height(90).fontSize(Tokens.FONT_CAPTION)
+          Button($r('app.string.kb_note_save')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.addPrivateNote(); })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.kb_enc_note'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -15647,26 +15707,26 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('COMMUNICATION LOG').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.cm_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('COMMUNICATION LOG').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.cm_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadCommunicationRecords(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.commBusy, template: this.textOf($r('app.string.an_loading')) })
         Text(this.commCount > 0 ? `共 ${this.commCount} 条问答` : $r('app.string.cm_title'))
-          .fontSize(11).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         if (!this.commBusy && this.commItems.length === 0) {
           Text($r('app.string.cm_empty'))
-            .fontSize(11).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         } else {
           ForEach(this.commItems, (line: string) => {
-            Text(line).fontSize(11).fontColor(COLOR_INK).padding(12).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(14)
+            Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).padding(12).width('100%')
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (line: string, index: number) => `comm-${index}`)
         }
       }.padding({ left: 16, right: 16, bottom: 90 })
@@ -15679,40 +15739,40 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('LINGDONG ROBOT').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.rb_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('LINGDONG ROBOT').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.rb_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
         Column({ space: 8 }) {
-          Text($r('app.string.rb_device_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.rb_device_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.rb_hint'))
-            .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
           TextInput({ placeholder: $r('app.string.rb_hint_ph'), text: this.robotDeviceId })
-            .onChange((v: string) => { this.robotDeviceId = v; }).height(40).fontSize(11)
-          Button(this.robotBusy ? $r('app.string.rb_pairing') : $r('app.string.rb_pair')).height(40).width('100%').fontSize(11)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .onChange((v: string) => { this.robotDeviceId = v; }).height(40).fontSize(Tokens.FONT_CAPTION)
+          Button(this.robotBusy ? $r('app.string.rb_pairing') : $r('app.string.rb_pair')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.robotBusy)
             .onClick(() => { this.robotPair(); })
           if (this.robotStatus.length > 0) {
-            Text(this.robotStatus).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            Text(this.robotStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.rb_mine')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.rb_mine')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.robotBindings.length === 0) {
-            Text($r('app.string.rb_empty')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.rb_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.robotBindings, (line: string) => {
-              Text(line).fontSize(10).fontColor(COLOR_INK)
+              Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }, (line: string, index: number) => `robot-${index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -15723,33 +15783,33 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('WEEKLY STORY').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.care_week')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('WEEKLY STORY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.care_week')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadWeeklyStory(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.weeklyStoryBusy, template: this.textOf($r('app.string.an_loading')) })
         if (!this.weeklyStoryBusy && this.weeklyStoryLines.length === 0) {
-          Text($r('app.string.ws_empty')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.ws_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         } else {
           Column({ space: 4 }) {
             ForEach(this.weeklyStoryLines, (line: string) => {
-              Text(line).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+              Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
             }, (line: string, index: number) => `ws-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(16)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         if (this.weeklyStoryTip.length > 0) {
           Column({ space: 4 }) {
-            Text($r('app.string.ws_tip')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.weeklyStoryTip).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
+            Text($r('app.string.ws_tip')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.weeklyStoryTip).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(16)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -15761,46 +15821,46 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('FAMILY').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.fc_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('FAMILY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.fc_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadFamilyCare(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.familyMsgBusy, template: this.textOf($r('app.string.an_loading')) })
         Column({ space: 8 }) {
-          Text($r('app.string.care_messages')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.care_messages')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.familyMsgLines.length === 0) {
-            Text($r('app.string.care_no_messages')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.care_no_messages')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.familyMsgLines, (line: string) => {
-              Text(line).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+              Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
             }, (line: string, index: number) => `fm-${index}`)
           }
           Row({ space: 8 }) {
             TextInput({ placeholder: $r('app.string.fc_msg_ph'), text: this.familyMsgInput })
-              .onChange((v: string) => { this.familyMsgInput = v; }).height(38).fontSize(11).layoutWeight(1)
-            Button($r('app.string.hp_chat_send')).height(38).fontSize(11)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              .onChange((v: string) => { this.familyMsgInput = v; }).height(38).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+            Button($r('app.string.hp_chat_send')).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.sendFamilyMessage(); })
           }.width('100%').margin({ top: 6 })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.fc_fest_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.fc_fest_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.familyFestLines.length === 0) {
-            Text($r('app.string.fc_fest_empty')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.fc_fest_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.familyFestLines, (line: string) => {
-              Text('· ' + line).fontSize(11).fontColor(COLOR_INK)
+              Text('· ' + line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }, (line: string, index: number) => `ff-${index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -15811,25 +15871,25 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('CAREGIVER SCRIPTS').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.cs_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('CAREGIVER SCRIPTS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.cs_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadCaregiverScripts(); })
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.cs_sub'))
-          .fontSize(10).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         AiProgressRow({ running: this.scriptBusy, template: this.textOf($r('app.string.an_loading')) })
         if (!this.scriptBusy && this.scriptLines.length === 0) {
-          Text($r('app.string.cs_empty')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.cs_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         } else {
           ForEach(this.scriptLines, (line: string) => {
-            Text(line).fontSize(11).fontColor(COLOR_INK).lineHeight(18).padding(12).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(14)
+            Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18).padding(12).width('100%')
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (line: string, index: number) => `sc-${index}`)
         }
       }.padding({ left: 16, right: 16, bottom: 90 })
@@ -15842,26 +15902,26 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('CAREGIVER CHECK').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.bo_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('CAREGIVER CHECK').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.bo_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.bo_sub')).fontSize(10).fontColor(COLOR_SUB)
+        Text($r('app.string.bo_sub')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         AiProgressRow({ running: this.burnoutBusy, template: this.textOf($r('app.string.an_loading')) })
         ForEach(this.burnoutQuestions, (question: string, index: number) => {
           Column({ space: 6 }) {
-            Text(question).fontSize(11).fontColor(COLOR_INK)
+            Text(question).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             Row({ space: 4 }) {
               ForEach([0, 1, 2, 3, 4], (value: number) => {
                 Text(value === 0 ? $r('app.string.bo_opt0') : value === 1 ? $r('app.string.bo_opt1') : value === 2 ? $r('app.string.bo_opt2') : value === 3 ? $r('app.string.bo_opt3') : $r('app.string.bo_opt4'))
-                  .fontSize(9)
-                  .fontColor(this.burnoutAnswers[index] === value ? '#FFFFFF' : COLOR_INK)
-                  .backgroundColor(this.burnoutAnswers[index] === value ? COLOR_PURPLE : '#FFFFFF')
-                  .padding({ left: 8, right: 8, top: 5, bottom: 5 }).borderRadius(10)
+                  .fontSize(Tokens.FONT_EYEBROW)
+                  .fontColor(this.burnoutAnswers[index] === value ? Tokens.SURFACE : COLOR_INK)
+                  .backgroundColor(this.burnoutAnswers[index] === value ? COLOR_PURPLE : Tokens.SURFACE)
+                  .padding({ left: 8, right: 8, top: 5, bottom: 5 }).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => {
                     const copy = this.burnoutAnswers.slice();
                     copy[index] = value;
@@ -15870,14 +15930,14 @@ onboardingView(): void {
               }, (value: number) => `b-${index}-${value}`)
             }.width('100%')
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }, (question: string, index: number) => `bq-${index}`)
-        Button($r('app.string.care_submit')).height(40).width('100%').fontSize(12)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.care_submit')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.submitCaregiverBurnout(); })
         if (this.burnoutResult.length > 0) {
-          Text(this.burnoutResult).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+          Text(this.burnoutResult).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -15889,43 +15949,43 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('PRIVACY').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.care_privacy')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('PRIVACY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.care_privacy')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadPrivacyStatus(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.privacyReading, template: this.textOf($r('app.string.an_loading')) })
         Text(this.privacyRows.length > 0 ? this.privacyRows[0] : $r('app.string.pv_reading'))
-          .fontSize(11).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         Column({ space: 10 }) {
           Row() {
             Column({ space: 2 }) {
-              Text($r('app.string.care_location')).fontSize(12).fontColor(COLOR_INK)
+              Text($r('app.string.care_location')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
               Text(this.careLocationEnabled ? $r('app.string.pv_loc_on') : $r('app.string.pv_loc_off'))
-                .fontSize(9).fontColor(COLOR_SUB)
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-            Button(this.careLocationEnabled ? $r('app.string.pv_loc_off_action') : $r('app.string.care_regrant')).height(32).fontSize(10)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button(this.careLocationEnabled ? $r('app.string.pv_loc_off_action') : $r('app.string.care_regrant')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.toggleCarePrivacy(); })
           }.width('100%')
           Divider().color(COLOR_BORDER)
           Row() {
             Column({ space: 2 }) {
-              Text($r('app.string.pv_health_title')).fontSize(12).fontColor(COLOR_INK)
-              Text($r('app.string.pv_health_sub')).fontSize(9).fontColor(COLOR_SUB)
+              Text($r('app.string.pv_health_title')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
+              Text($r('app.string.pv_health_sub')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-            Button($r('app.string.pv_revoke')).height(32).fontSize(10)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.pv_revoke')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.revokeHealthConsent(); })
           }.width('100%')
-        }.padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+        }.padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.pv_mic_note'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -15936,25 +15996,25 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'chat'; })
           Column({ space: 2 }) {
-            Text('MEDICINE CONSULT').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.mc_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('MEDICINE CONSULT').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.mc_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.mc_intro'))
-          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         TextArea({ placeholder: $r('app.string.mc_hint'), text: this.medicineQuestion })
-          .onChange((v: string) => { this.medicineQuestion = v; }).height(100).fontSize(11)
-        Button(this.medicineBusy ? $r('app.string.mc_busy') : $r('app.string.mc_action')).height(42).width('100%').fontSize(12)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .onChange((v: string) => { this.medicineQuestion = v; }).height(100).fontSize(Tokens.FONT_CAPTION)
+        Button(this.medicineBusy ? $r('app.string.mc_busy') : $r('app.string.mc_action')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.medicineBusy)
           .onClick(() => { this.askMedicine(); })
         if (this.medicineReply.length > 0) {
-          Text(this.medicineReply).fontSize(11).fontColor(COLOR_INK).lineHeight(19)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+          Text(this.medicineReply).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(19)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -15966,26 +16026,26 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
           Column({ space: 2 }) {
-            Text('REFERRAL PACK').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.care_referral')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('REFERRAL PACK').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.care_referral')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadReferralPack(); })
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.rp_intro'))
-          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         AiProgressRow({ running: this.referralPackBusy, template: this.textOf($r('app.string.an_loading')) })
         if (!this.referralPackBusy && this.referralPackLines.length === 0) {
           Text($r('app.string.rp_empty'))
-            .fontSize(11).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         } else {
           ForEach(this.referralPackLines, (line: string) => {
-            Text(line).fontSize(11).fontColor(COLOR_INK).lineHeight(18).padding(10).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(12)
+            Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18).padding(10).width('100%')
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (line: string, index: number) => `rp-${index}`)
         }
       }.padding({ left: 16, right: 16, bottom: 90 })
@@ -15997,23 +16057,23 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.tongueBackPage || 'clinical'; })
-          Text($r('app.string.tg_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.tg_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.tg_pick_hint')).fontSize(10).fontColor(COLOR_SUB)
+        Text($r('app.string.tg_pick_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         if (this.tongueUri.length > 0) {
-          Image(this.tongueUri).width('100%').height(220).borderRadius(16)
+          Image(this.tongueUri).width('100%').height(220).borderRadius(Tokens.RADIUS_CARD)
             .objectFit(ImageFit.Cover)
         }
         Row({ space: 8 }) {
-          Button($r('app.string.tg_camera')).height(42).layoutWeight(1)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Button($r('app.string.tg_camera')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.tongueLoading && !this.tongueProcessing)
             .onClick(() => { this.pickTonguePhoto(true); })
-          Button($r('app.string.tg_album')).height(42).layoutWeight(1)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.tg_album')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .enabled(!this.tongueLoading && !this.tongueProcessing)
             .onClick(() => { this.pickTonguePhoto(false); })
         }.width('100%')
@@ -16021,116 +16081,116 @@ onboardingView(): void {
           Column({ space: 6 }) {
             Text(this.tongueProcessing ? this.textOf($r('app.string.tg_processing')) :
               this.tpl($r('app.string.tg_analyzing'), [`${this.tongueProgress}`]))
-              .fontSize(11).fontColor(COLOR_ORANGE)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE)
             Progress({ value: this.tongueProgress, total: 100, type: ProgressType.Linear })
               .width('100%').height(6).color(COLOR_ORANGE)
           }.alignItems(HorizontalAlign.Start).width('100%')
-          .padding(12).backgroundColor(COLOR_CARD).borderRadius(12)
+          .padding(12).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }
         if ((this.tongueResult.analysis ?? '').length > 0) {
           Column({ space: 4 }) {
-            Text($r('app.string.tg_result_title')).fontSize(13).fontWeight(FontWeight.Bold)
+            Text($r('app.string.tg_result_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
             Text(`${this.textOf($r('app.string.tg_tongue_color'))} · ${this.tongueResult.tongue_color ?? ''}`)
-              .fontSize(11).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             Text(`${this.textOf($r('app.string.tg_tongue_shape'))} · ${this.tongueResult.tongue_shape ?? ''}`)
-              .fontSize(11).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             Text(`${this.textOf($r('app.string.tg_coating_color'))} · ${this.tongueResult.coating_color ?? ''}`)
-              .fontSize(11).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             Text(`${this.textOf($r('app.string.tg_coating_texture'))} · ${this.tongueResult.coating_texture ?? ''}`)
-              .fontSize(11).fontColor(COLOR_INK)
-            Text(this.tongueResult.analysis ?? '').fontSize(11).lineHeight(18).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+            Text(this.tongueResult.analysis ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(18).fontColor(COLOR_INK)
             if ((this.tongueResult.syndrome_hints ?? []).length > 0) {
-              Text($r('app.string.tg_syndrome')).fontSize(11).fontWeight(FontWeight.Bold)
+              Text($r('app.string.tg_syndrome')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
               ForEach(this.tongueResult.syndrome_hints ?? [], (hint: string) => {
-                Text(`· ${hint}`).fontSize(11).fontColor(COLOR_PURPLE)
+                Text(`· ${hint}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               }, (hint: string, index: number) => `tg-hint-${index}`)
             }
             if ((this.tongueResult.suggestions ?? []).length > 0) {
-              Text($r('app.string.tg_suggestions_title')).fontSize(11).fontWeight(FontWeight.Bold)
+              Text($r('app.string.tg_suggestions_title')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
               ForEach(this.tongueResult.suggestions ?? [], (line: string) => {
-                Text(`· ${line}`).fontSize(11).fontColor(COLOR_INK)
+                Text(`· ${line}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               }, (line: string, index: number) => `tg-sug-${index}`)
             }
-            Text($r('app.string.tg_disclaimer')).fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.tg_disclaimer')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(12)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }
         if (this.tongueNotSaved) {
           Column({ space: 5 }) {
-            Text($r('app.string.tg_not_saved')).fontSize(11).fontWeight(FontWeight.Bold)
+            Text($r('app.string.tg_not_saved')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_HERMES)
-            Text($r('app.string.tg_not_saved_hint')).fontSize(10).fontColor(COLOR_INK)
-            Button($r('app.string.tg_retry_analysis')).height(36).width('100%')
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Text($r('app.string.tg_not_saved_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+            Button($r('app.string.tg_retry_analysis')).height(Tokens.BTN_H_SMALL).width('100%')
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => {
                 if (this.tongueUri.length > 0) {
                   this.analyzeTonguePhoto(this.tongueUri);
                 }
               })
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-          .backgroundColor('#FFF1E8').borderRadius(12)
+          .backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_INPUT)
         }
         Row() {
-          Text($r('app.string.tg_history_title')).fontSize(13).fontWeight(FontWeight.Bold)
+          Text($r('app.string.tg_history_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK).layoutWeight(1)
           if (this.tongueHistory.length > 0) {
             Text(this.tpl($r('app.string.tg_history_total'), [`${this.tongueTotal}`]))
-              .fontSize(9).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
         }.width('100%').padding({ top: 6 })
         if (this.tongueHistory.length > 0) {
-          Text($r('app.string.tg_expand_hint')).fontSize(9).fontColor(COLOR_MUTED)
+          Text($r('app.string.tg_expand_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }
         if (this.tongueUpdatedLabel.length > 0) {
-          Text(this.tongueUpdatedLabel).fontSize(9).fontColor(COLOR_MUTED)
+          Text(this.tongueUpdatedLabel).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }
         AiProgressRow({ running: this.tongueHistoryLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.tongueHistoryLoading && this.tongueHistory.length === 0) {
-          Text($r('app.string.tg_history_empty')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.tg_history_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         } else if (this.tongueHistory.length > 0) {
           ForEach(this.tongueHistoryDates(), (day: string) => {
             Column({ space: 6 }) {
-              Text(this.tongueGroupLabel(day)).fontSize(11).fontWeight(FontWeight.Bold)
+              Text(this.tongueGroupLabel(day)).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
               ForEach(this.tongueHistoryOfDate(day), (item: TongueHistoryItem) => {
                 Column({ space: 3 }) {
                   Row({ space: 6 }) {
-                    Text(this.tongueHistoryTime(item.created_at ?? '')).fontSize(10)
+                    Text(this.tongueHistoryTime(item.created_at ?? '')).fontSize(Tokens.FONT_CAPTION)
                       .fontWeight(FontWeight.Medium).fontColor(COLOR_SUB).layoutWeight(1)
                     Text(`${this.textOf($r('app.string.tg_tongue_color'))} ${this.tongueHistory[0].tongue_color ?? '--'} · ${this.textOf($r('app.string.tg_coating_color'))} ${this.tongueHistory[0].coating_color ?? '--'}`)
                       .fontColor(COLOR_SUB)
-                    Text(this.isTongueExpanded(item) ? '▴' : '▾').fontSize(10)
+                    Text(this.isTongueExpanded(item) ? '▴' : '▾').fontSize(Tokens.FONT_CAPTION)
                       .fontColor(COLOR_PURPLE)
                   }.width('100%')
                   if ((item.analysis_summary ?? item.analysis ?? '').length > 0) {
-                    Text((item.analysis_summary ?? item.analysis ?? '')).fontSize(10)
+                    Text((item.analysis_summary ?? item.analysis ?? '')).fontSize(Tokens.FONT_CAPTION)
                       .fontColor(COLOR_INK)
                       .maxLines(this.isTongueExpanded(item) ? 12 : 2)
                       .textOverflow({ overflow: TextOverflow.Ellipsis })
                   } else if ((item.syndrome_hints ?? []).length > 0) {
-                    Text((item.syndrome_hints ?? []).join(' · ')).fontSize(10)
+                    Text((item.syndrome_hints ?? []).join(' · ')).fontSize(Tokens.FONT_CAPTION)
                       .fontColor(COLOR_PURPLE).maxLines(1)
                   }
                   if (this.isTongueExpanded(item)) {
                     this.tongueHistoryDetail(item)
                   }
                 }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
-                .backgroundColor(COLOR_CARD).borderRadius(12)
+                .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.toggleTongueItem(item.id ?? ''); })
               }, (item: TongueHistoryItem, index: number) => `tg-${day}-${item.id ?? index}`)
             }.alignItems(HorizontalAlign.Start).width('100%')
           }, (day: string) => `tg-day-${day}`)
           if (this.tongueHasMore) {
-            Button($r('app.string.tg_history_more')).height(36).width('100%')
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.tg_history_more')).height(Tokens.BTN_H_SMALL).width('100%')
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadMoreTongueHistory(); })
           }
         }
         if (this.error.length > 0) {
-          Text(localizeError(this.error)).fontSize(10).fontColor('#D95F1A')
+          Text(localizeError(this.error)).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM)
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -16141,37 +16201,37 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
-          Text($r('app.string.hui_432b3447b1fb')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_432b3447b1fb')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openUpdates(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading && this.profileUpdates.length === 0) {
-          Text($r('app.string.hui_7db287d173d4')).fontSize(12).fontColor(COLOR_SUB)
+          Text($r('app.string.hui_7db287d173d4')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
         } else if (this.profileUpdates.length > 0) {
           ForEach(this.profileUpdates, (update: ProfileUpdate) => {
             Column({ space: 4 }) {
-              Text(update.title ?? update.field ?? $r('app.string.ui_profile_update_advice')).fontSize(12)
+              Text(update.title ?? update.field ?? $r('app.string.ui_profile_update_advice')).fontSize(Tokens.FONT_BODY)
                 .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               if (update.summary) {
-                Text(update.summary).fontSize(10).fontColor(COLOR_SUB).maxLines(3)
+                Text(update.summary).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).maxLines(3)
               }
               Row({ space: 8 }) {
-                Text(update.field ?? '').fontSize(9).fontColor(COLOR_SUB).layoutWeight(1)
-                Button($r('app.string.hui_4562024ddec7')).fontSize(10).height(28)
-                  .backgroundColor('#E8F7EF').fontColor('#2E6B57')
+                Text(update.field ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).layoutWeight(1)
+                Button($r('app.string.hui_4562024ddec7')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+                  .backgroundColor(Tokens.MINT).fontColor(Tokens.GREEN)
                   .onClick(() => {
                     if (update.id) this.applyProfileUpdate(update.id);
                   })
-                Button($r('app.string.hui_d84129b8beb2')).fontSize(10).height(28)
-                  .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+                Button($r('app.string.hui_d84129b8beb2')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+                  .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                   .onClick(() => { this.profileUpdates = this.profileUpdates.filter((item: ProfileUpdate) => item.id !== update.id); })
               }.width('100%')
             }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(12)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }, (update: ProfileUpdate, index: number) => update.id ?? `${index}`)
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
@@ -16183,89 +16243,89 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
-          Text($r('app.string.hui_bf9511e6d5f2')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.hui_bf9511e6d5f2')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_f05cd1f881c7')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_f05cd1f881c7')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.rebuildPersona(); })
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.personaLoading, template: this.textOf($r('app.string.an_persona')) })
         if (this.personaEditing) {
           Column({ space: 8 }) {
-            Text($r('app.string.hui_ec38b8e8b562')).fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.hui_ec38b8e8b562')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             TextArea({ text: this.personaSummary })
-              .onChange((v: string) => { this.personaSummary = v; }).height(80).fontSize(11)
+              .onChange((v: string) => { this.personaSummary = v; }).height(80).fontSize(Tokens.FONT_CAPTION)
             Row({ space: 8 }) {
-              Text($r('app.string.hui_6327f51285d1')).fontSize(11).fontColor(COLOR_INK)
+              Text($r('app.string.hui_6327f51285d1')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               ForEach(['low', 'medium', 'high'], (level: string) => {
-                Text(level).fontSize(10)
-                  .fontColor(this.personaLiteracy === level ? '#FFFFFF' : COLOR_PURPLE)
-                  .backgroundColor(this.personaLiteracy === level ? COLOR_PURPLE : '#F4F2FF')
-                  .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(10)
+                Text(level).fontSize(Tokens.FONT_CAPTION)
+                  .fontColor(this.personaLiteracy === level ? Tokens.SURFACE : COLOR_PURPLE)
+                  .backgroundColor(this.personaLiteracy === level ? COLOR_PURPLE : Tokens.BG)
+                  .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.personaLiteracy = level; })
               }, (level: string) => level)
             }.width('100%')
             TextInput({ placeholder: $r('app.string.hmsg_2db39cf01d82'), text: this.personaAdherence })
-              .onChange((v: string) => { this.personaAdherence = v; }).height(36).fontSize(11)
+              .onChange((v: string) => { this.personaAdherence = v; }).height(36).fontSize(Tokens.FONT_CAPTION)
             TextArea({ placeholder: $r('app.string.hmsg_4bce75232e6c'), text: this.personaGoalsText })
-              .onChange((v: string) => { this.personaGoalsText = v; }).height(70).fontSize(11)
+              .onChange((v: string) => { this.personaGoalsText = v; }).height(70).fontSize(Tokens.FONT_CAPTION)
             TextInput({ placeholder: $r('app.string.hmsg_1017bc3c8069'), text: this.personaRiskTags })
-              .onChange((v: string) => { this.personaRiskTags = v; }).height(36).fontSize(11)
+              .onChange((v: string) => { this.personaRiskTags = v; }).height(36).fontSize(Tokens.FONT_CAPTION)
             Row({ space: 8 }) {
-              Button($r('app.string.hui_4d0b4688c787')).height(36).fontSize(11).layoutWeight(1)
-                .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              Button($r('app.string.hui_4d0b4688c787')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+                .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.personaEditing = false; })
-              Button($r('app.string.hui_fadf24dbc5a9')).height(36).fontSize(11).layoutWeight(1)
-                .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              Button($r('app.string.hui_fadf24dbc5a9')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+                .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                 .onClick(() => { this.savePersona(); })
             }.width('100%')
-          }.padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(14)
+          }.padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         } else if ((this.persona.summary ?? '').length === 0) {
-          Text($r('app.string.hui_b728dae549d7')).fontSize(12).fontColor(COLOR_SUB)
-          Button($r('app.string.hui_9146d466ac8c')).height(38).fontSize(11)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Text($r('app.string.hui_b728dae549d7')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
+          Button($r('app.string.hui_9146d466ac8c')).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.rebuildPersona(); })
         } else {
           Column({ space: 6 }) {
-            Text(this.persona.summary ?? '').fontSize(12).fontColor(COLOR_INK)
+            Text(this.persona.summary ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
             Text(this.tpl($r('app.string.tpl_persona'), [`${this.persona.health_literacy ?? this.textOf($r('app.string.w_unassessed'))}`, `${Math.round((this.persona.adherence ?? 0) * 100)}`]))
-              .fontSize(10).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           if ((this.persona.risk_tags ?? []).length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.hui_ea277bcf2114')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text($r('app.string.hui_ea277bcf2114')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               Flex({ wrap: FlexWrap.Wrap }) {
                 ForEach(this.persona.risk_tags ?? [], (tag: string, index: number) => {
-                  Text(tag).fontSize(9).fontColor('#B65A1C').backgroundColor('#FFF1E8')
-                    .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(9).margin(2)
+                  Text(tag).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.WARNING).backgroundColor(Tokens.PEACH)
+                    .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT).margin(2)
                 }, (tag: string, index: number) => `${tag}-${index}`)
               }
             }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(14)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }
           if ((this.persona.concerns ?? []).length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.hui_c2b13591678b')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text($r('app.string.hui_c2b13591678b')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               ForEach(this.persona.concerns ?? [], (concern: PersonaConcern, index: number) => {
                 Text(`· ${concern.topic ?? ''}${concern.count !== undefined ? this.tpl($r('app.string.tpl_concern_mention'), [`${concern.count}`]) : ''}`)
-                  .fontSize(11).fontColor(COLOR_INK)
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               }, (concern: PersonaConcern, index: number) => `${concern.topic ?? ''}-${index}`)
             }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(14)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }
           if ((this.persona.goals ?? []).length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.hui_90b874836baf')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text($r('app.string.hui_90b874836baf')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               ForEach(this.persona.goals ?? [], (goal: PersonaGoalItem, index: number) => {
-                Text(`· ${goal.name ?? ''}`).fontSize(11).fontColor(COLOR_INK)
+                Text(`· ${goal.name ?? ''}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               }, (goal: PersonaGoalItem, index: number) => `${goal.name ?? ''}-${index}`)
             }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-            .backgroundColor(COLOR_CARD).borderRadius(14)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           }
-          Button($r('app.string.hui_dde5b0f72f75')).height(38).fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.hui_dde5b0f72f75')).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.personaEditing = true; })
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
@@ -16276,166 +16336,166 @@ onboardingView(): void {
   private familyView(): void {
     Column({ space: 10 }) {
       Row({ space: 6 }) {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(32)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(32)
           .onClick(() => { this.page = 'records'; })
-        Text($r('app.string.hui_9a92fb3f8583')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
-        Text($r('app.string.hui_3d96750f4657')).fontSize(11).fontColor(COLOR_PURPLE).padding(4)
+        Text($r('app.string.hui_9a92fb3f8583')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+        Text($r('app.string.hui_3d96750f4657')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).padding(4)
           .onClick(() => { this.inviteFamilyAction(); })
-        Text($r('app.string.hui_0cda8d1c7182')).fontSize(11).fontColor(COLOR_PURPLE).padding(4)
+        Text($r('app.string.hui_0cda8d1c7182')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).padding(4)
           .onClick(() => { this.showFamilyCreate = !this.showFamilyCreate; })
-        Text($r('app.string.hui_a7f814c0a40d')).fontSize(11).fontColor(COLOR_PURPLE).padding(4)
+        Text($r('app.string.hui_a7f814c0a40d')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).padding(4)
           .onClick(() => {
             this.familyEditName = this.familyNameValue;
             this.showFamilyEdit = !this.showFamilyEdit;
           })
-        Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE).padding(4)
+        Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).padding(4)
           .onClick(() => { this.openFamily(); })
       }.width('100%').padding({ top: 14, left: 12, right: 12 })
       Row({ space: 8 }) {
-        Button($r('app.string.h3_join_entry')).height(36).layoutWeight(1).fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.h3_join_entry')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openInviteJoin(''); })
         Button(this.inviteRequests.length > 0 ?
           `${this.textOf($r('app.string.h3_review_entry'))} (${this.inviteRequests.length})` :
           this.textOf($r('app.string.h3_review_entry')))
-          .height(36).layoutWeight(1).fontSize(11)
-          .backgroundColor(this.inviteRequests.length > 0 ? COLOR_PURPLE : '#F4F2FF')
-          .fontColor(this.inviteRequests.length > 0 ? '#FFFFFF' : COLOR_PURPLE)
+          .height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(this.inviteRequests.length > 0 ? COLOR_PURPLE : Tokens.BG)
+          .fontColor(this.inviteRequests.length > 0 ? Tokens.SURFACE : COLOR_PURPLE)
           .onClick(() => { this.openInviteReview(); })
       }.width('100%').padding({ left: 16, right: 16 })
       if (this.showFamilyCreate) {
         Column({ space: 6 }) {
           TextInput({ placeholder: $r('app.string.hmsg_adca3e6fd27b'), text: this.familyCreateName })
-            .onChange((v: string) => { this.familyCreateName = v; }).height(36).fontSize(11)
+            .onChange((v: string) => { this.familyCreateName = v; }).height(36).fontSize(Tokens.FONT_CAPTION)
           TextInput({ placeholder: $r('app.string.hmsg_dde95eb32fff'), text: this.familyCreateRemark })
-            .onChange((v: string) => { this.familyCreateRemark = v; }).height(36).fontSize(11)
+            .onChange((v: string) => { this.familyCreateRemark = v; }).height(36).fontSize(Tokens.FONT_CAPTION)
           Button(this.detailLoading ? $r('app.string.ui_creating') : $r('app.string.ui_create_family'))
-            .height(36).fontSize(11).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.detailLoading)
             .onClick(() => { this.createFamilyAction(); })
-        }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(12)
+        }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
       }
       if (this.showFamilyEdit) {
         Column({ space: 6 }) {
           TextInput({ placeholder: $r('app.string.hmsg_3ce41dfa2231'), text: this.familyEditName })
-            .onChange((v: string) => { this.familyEditName = v; }).height(34).fontSize(11)
+            .onChange((v: string) => { this.familyEditName = v; }).height(34).fontSize(Tokens.FONT_CAPTION)
           TextInput({ placeholder: $r('app.string.hmsg_e0361480e3a5'), text: this.familyEditRemark })
-            .onChange((v: string) => { this.familyEditRemark = v; }).height(34).fontSize(11)
+            .onChange((v: string) => { this.familyEditRemark = v; }).height(34).fontSize(Tokens.FONT_CAPTION)
           Row({ space: 8 }) {
-            Button($r('app.string.hui_4d0b4688c787')).height(32).fontSize(10).layoutWeight(1)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.hui_4d0b4688c787')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.showFamilyEdit = false; })
-            Button($r('app.string.hui_fadf24dbc5a9')).height(32).fontSize(10).layoutWeight(1)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button($r('app.string.hui_fadf24dbc5a9')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.editFamilyAction(); })
           }.width('100%')
-        }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(10)
+        }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
       }
       if (this.families.length > 1) {
         Scroll() {
           Row({ space: 6 }) {
             ForEach(this.families, (family: FamilyInfo) => {
-              Text(family.name ?? $r('app.string.hui_9a92fb3f8583')).fontSize(10)
-                .fontColor(family.id === this.selectedFamilyId ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(family.id === this.selectedFamilyId ? COLOR_PURPLE : '#F4F2FF')
-                .padding({ left: 10, right: 10, top: 5, bottom: 5 }).borderRadius(12)
+              Text(family.name ?? $r('app.string.hui_9a92fb3f8583')).fontSize(Tokens.FONT_CAPTION)
+                .fontColor(family.id === this.selectedFamilyId ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(family.id === this.selectedFamilyId ? COLOR_PURPLE : Tokens.BG)
+                .padding({ left: 10, right: 10, top: 5, bottom: 5 }).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.selectFamily(family); })
             }, (family: FamilyInfo, index: number) => family.id ?? `${index}`)
           }.padding({ left: 16, right: 16 })
         }
       }
-      Text(this.familyNameValue || $r('app.string.hp_care_family_placeholder')).fontSize(16).fontWeight(FontWeight.Bold)
+      Text(this.familyNameValue || $r('app.string.hp_care_family_placeholder')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
         .fontColor(COLOR_INK).width('100%').padding({ left: 16 })
       if (this.inviteCode.length > 0) {
         Column({ space: 8 }) {
-          Text($r('app.string.hui_e605800c96c1')).fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text(this.inviteCode).fontSize(24).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_e605800c96c1')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text(this.inviteCode).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
           if (this.inviteShareUrl.length > 0) {
-            Text(this.inviteShareUrl).fontSize(9).fontColor(COLOR_SUB).maxLines(2)
+            Text(this.inviteShareUrl).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).maxLines(2)
           }
           // 二维码：对方扫码后按系统自动拿 APK（鸿蒙 4.x/安卓）或 HAP（鸿蒙 5.0+）
           if (this.inviteQr !== undefined) {
-            Text($r('app.string.f_qr')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.f_qr')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             Image(this.inviteQr).width(168).height(168)
-            Text($r('app.string.inv_qr_hint')).fontSize(9).fontColor(COLOR_MUTED)
+            Text($r('app.string.inv_qr_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           }
           Row({ space: 10 }) {
-            Button($r('app.string.inv_copy_link')).height(40).layoutWeight(1).fontSize(11)
-              .backgroundColor('#FFFFFF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.inv_copy_link')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.SURFACE).fontColor(COLOR_PURPLE)
               .onClick(() => { this.copyMessageText(this.inviteShareUrl); })
-            Button($r('app.string.inv_share')).height(40).layoutWeight(1).fontSize(11)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button($r('app.string.inv_share')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.shareFamilyInvite(); })
           }.width('100%').margin({ top: 4 })
-          Text($r('app.string.hui_cbdbc9e57bb5')).fontSize(9).fontColor(COLOR_SUB)
+          Text($r('app.string.hui_cbdbc9e57bb5')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-        .backgroundColor('#F2EFFF').borderRadius(12)
+        .backgroundColor(Tokens.LAVENDER).borderRadius(Tokens.RADIUS_INPUT)
       }
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading) {
         Scroll() {
           Column({ space: 8 }) {
             Row({ space: 6 }) {
-              Text($r('app.string.hui_c1ee9f019045')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
-              Text($r('app.string.hui_bd09d526e374')).fontSize(10).fontColor(COLOR_PURPLE)
+              Text($r('app.string.hui_c1ee9f019045')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+              Text($r('app.string.hui_bd09d526e374')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.showMemberCreate = !this.showMemberCreate; })
-              Text($r('app.string.hui_3968f1b3aa89')).fontSize(9).fontColor('#D95F1A')
+              Text($r('app.string.hui_3968f1b3aa89')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM)
                 .onClick(() => { this.deleteFamilyAction(); })
             }.width('100%')
             if (this.showMemberCreate) {
               Column({ space: 6 }) {
                 TextInput({ placeholder: $r('app.string.hmsg_7dcc5ec1ee0c'), text: this.memberCreateName })
-                  .onChange((v: string) => { this.memberCreateName = v; }).height(34).fontSize(11)
+                  .onChange((v: string) => { this.memberCreateName = v; }).height(34).fontSize(Tokens.FONT_CAPTION)
                 Row({ space: 6 }) {
                   ForEach(['self', 'spouse', 'child', 'parent', 'other'], (relation: string) => {
                     Text(relation === 'self' ? $r('app.string.ui_self') : relation === 'spouse' ? $r('app.string.ui_spouse') :
                       relation === 'child' ? $r('app.string.ui_child') : relation === 'parent' ? $r('app.string.ui_parents') : $r('app.string.ui_relative'))
-                      .fontSize(9)
-                      .fontColor(this.memberCreateRelation === relation ? '#FFFFFF' : COLOR_PURPLE)
-                      .backgroundColor(this.memberCreateRelation === relation ? COLOR_PURPLE : '#F4F2FF')
-                      .padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(9)
+                      .fontSize(Tokens.FONT_EYEBROW)
+                      .fontColor(this.memberCreateRelation === relation ? Tokens.SURFACE : COLOR_PURPLE)
+                      .backgroundColor(this.memberCreateRelation === relation ? COLOR_PURPLE : Tokens.BG)
+                      .padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
                       .onClick(() => { this.memberCreateRelation = relation; })
                   }, (relation: string) => relation)
                 }.width('100%')
                 Row({ space: 6 }) {
                   TextInput({ placeholder: $r('app.string.hmsg_fe8aa4ef93bd'), text: this.memberCreateGender })
-                    .onChange((v: string) => { this.memberCreateGender = v; }).height(34).fontSize(11).layoutWeight(1)
+                    .onChange((v: string) => { this.memberCreateGender = v; }).height(34).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
                   Row() {
                     Text(this.memberCreateBirth.length > 0 ? this.memberCreateBirth :
                       this.textOf($r('app.string.h6_date_select')))
-                      .fontSize(11).fontColor(this.memberCreateBirth.length > 0 ? COLOR_INK : COLOR_SUB)
+                      .fontSize(Tokens.FONT_CAPTION).fontColor(this.memberCreateBirth.length > 0 ? COLOR_INK : COLOR_SUB)
                   }
                   .height(34).padding({ left: 10, right: 10 }).layoutWeight(2)
-                  .backgroundColor('#FFFFFF').borderRadius(8)
+                  .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.openDatePicker('memberBirth'); })
                 }.width('100%')
-                Button($r('app.string.hui_ea5fba905162')).height(34).fontSize(11)
-                  .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+                Button($r('app.string.hui_ea5fba905162')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION)
+                  .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                   .onClick(() => { this.addFamilyMemberAction(); })
-              }.padding(8).width('100%').backgroundColor(COLOR_CARD).borderRadius(10)
+              }.padding(8).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
             }
             ForEach(this.familyMembers, (member: FamilyMemberInfo) => {
               Column({ space: 3 }) {
                 Row({ space: 6 }) {
-                  Text(member.name ?? $r('app.string.ui_unnamed_member')).fontSize(14).fontWeight(FontWeight.Bold)
+                  Text(member.name ?? $r('app.string.ui_unnamed_member')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                     .fontColor(COLOR_INK).layoutWeight(1)
-                  Text(this.familyRoleLabel(member)).fontSize(9)
-                    .fontColor(this.isFamilyCreator(member) ? '#FFFFFF' : COLOR_PURPLE)
-                    .backgroundColor(this.isFamilyCreator(member) ? COLOR_PURPLE : '#F4F2FF')
-                    .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(8)
+                  Text(this.familyRoleLabel(member)).fontSize(Tokens.FONT_EYEBROW)
+                    .fontColor(this.isFamilyCreator(member) ? Tokens.SURFACE : COLOR_PURPLE)
+                    .backgroundColor(this.isFamilyCreator(member) ? COLOR_PURPLE : Tokens.BG)
+                    .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(Tokens.RADIUS_INPUT)
                   if (member.id === this.memberId) {
-                    Text($r('app.string.hui_25e74dceac64')).fontSize(10).fontColor(COLOR_PURPLE)
+                    Text($r('app.string.hui_25e74dceac64')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                   }
                 }.width('100%')
                 Text(this.tpl($r('app.string.tpl_member_meta'), [`${member.relation ?? ''}`, `${member.age ?? this.textOf($r('app.string.w_age_unfilled'))}`, `${member.gender ?? ''}`]))
-                  .fontSize(10).fontColor(COLOR_SUB)
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 if (member.id && member.id !== this.memberId) {
-                  Button($r('app.string.hui_e14cce449318')).fontSize(10).height(30)
-                    .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+                  Button($r('app.string.hui_e14cce449318')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
+                    .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.switchFamilyMember(member.id ?? ''); })
                 }
               }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(14)
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
             }, (member: FamilyMemberInfo, index: number) => member.id ?? `${index}`)
           }.padding({ left: 16, right: 16, bottom: 80 })
         }.layoutWeight(1)
@@ -16734,171 +16794,171 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'settings'; })
           Column({ space: 2 }) {
-            Text('SMART WEARABLE').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.hp_wearable_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('SMART WEARABLE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.hp_wearable_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
         Column({ space: 6 }) {
-          Text($r('app.string.ui_my_devices')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_my_devices')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.ringCurrentMac.length > 0) {
             Text(`${this.ringCurrentName || $r('app.string.hp_wearable_title')} · 当前设备 · ${this.ringCurrentMac}`)
-              .fontSize(11).fontColor(COLOR_PURPLE_DEEP)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE_DEEP)
           } else if (this.devices.length > 0) {
-            Text(`账号下 ${this.devices.length} 台设备 · 当前未连接`).fontSize(11).fontColor(COLOR_SUB)
+            Text(`账号下 ${this.devices.length} 台设备 · 当前未连接`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
-            Text($r('app.string.ui_no_registered_device')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_no_registered_device')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         if (this.devices.length > 0) {
           Column({ space: 6 }) {
             ForEach(this.devices, (dev: DeviceInfo) => {
               Row() {
                 Column({ space: 2 }) {
-                  Text(dev.name || dev.device_model || $r('app.string.hp_wearable_title')).fontSize(11).fontColor(COLOR_INK)
+                  Text(dev.name || dev.device_model || $r('app.string.hp_wearable_title')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                   Text(`${dev.platform ?? ''} · ${dev.device_model ?? ''} · ${dev.external_id ?? ''}`)
-                    .fontSize(9).fontColor(COLOR_SUB).maxLines(1)
+                    .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).maxLines(1)
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Text((dev.external_id ?? '').toLowerCase() === this.ringCurrentMac.toLowerCase()
                   ? $r('app.string.hui_25e74dceac64') : this.deviceStatusLabel(dev.status ?? ''))
-                  .fontSize(9).fontColor(COLOR_PURPLE_DEEP)
+                  .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
               }.width('100%').padding({ top: 4, bottom: 4 })
               .onClick(() => { this.ringSelectSavedDevice(dev); })
             }, (dev: DeviceInfo, index: number) => `${dev.id}-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(16)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
-        Text($r('app.string.ui_device_unified')).fontSize(11).fontColor(COLOR_SUB)
-        Text(this.ringStatus || 'Tap to scan').fontSize(12).fontColor(COLOR_INK)
+        Text($r('app.string.ui_device_unified')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+        Text(this.ringStatus || 'Tap to scan').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
         Row({ space: 10 }) {
-          Button(this.ringScanning ? $r('app.string.ring_scanning') : $r('app.string.ring_scan')).height(42)
+          Button(this.ringScanning ? $r('app.string.ring_scanning') : $r('app.string.ring_scan')).height(Tokens.BTN_H_GHOST)
             .backgroundColor(COLOR_PURPLE).fontColor(COLOR_CARD)
             .enabled(!this.ringScanning)
             .onClick(() => { this.ringStartScan(); })
-          Button($r('app.string.ring_disconnect')).height(42).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.ring_disconnect')).height(Tokens.BTN_H_GHOST).backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.ringDisconnect(); })
         }
         TextInput({ placeholder: $r('app.string.ui_mac_ph'), text: this.ringManualMac })
-          .height(42).fontSize(11).margin({ top: 8 })
+          .height(42).fontSize(Tokens.FONT_CAPTION).margin({ top: 8 })
           .onChange((v: string) => { this.ringManualMac = v; })
         Row({ space: 8 }) {
-          Button($r('app.string.ui_connect_by_mac')).height(36).layoutWeight(1).fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.ui_connect_by_mac')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.ringConnectByMac(); })
-          Button($r('app.string.ui_unbind_wearable')).height(36).layoutWeight(1).fontSize(11)
-            .backgroundColor('#FFF1E8').fontColor('#B65A1C')
+          Button($r('app.string.ui_unbind_wearable')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.PEACH).fontColor(Tokens.WARNING)
             .onClick(() => { this.ringUnbind(); })
         }.width('100%')
         // 2026-12-12 新功能 2：解绑并清除设备端历史数据（恢复出厂，不可撤销）
-        Button('解绑并清除设备数据').width('100%').height(36).fontSize(11).margin({ top: 8 })
-            .backgroundColor('#FDECEC').fontColor('#B42318')
+        Button('解绑并清除设备数据').width('100%').height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).margin({ top: 8 })
+            .backgroundColor(Tokens.PEACH).fontColor(Tokens.RISK_HIGH)
             .onClick(() => { this.confirmUnbindAndClear(); })
         if (this.ringDevices.length === 0) {
-          Text($r('app.string.ring_no_device')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.ring_no_device')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         } else {
           ForEach(this.ringDevices, (device: BleDevice) => {
-            Button(`${device.deviceName || 'Ring'} · ${device.deviceId} · ${device.rssi} dBm`).width('100%').height(42)
+            Button(`${device.deviceName || 'Ring'} · ${device.deviceId} · ${device.rssi} dBm`).width('100%').height(Tokens.BTN_H_GHOST)
               .backgroundColor(COLOR_CARD).fontColor(COLOR_INK)
               .onClick(() => { this.ringConnect(device); })
           }, (device: BleDevice) => device.deviceId)
         }
         if (this.ringMetrics) {
           Column({ space: 6 }) {
-            Text(this.ringMetrics.steps + ' steps · ' + this.ringMetrics.heartRate + ' bpm').fontSize(11).fontColor(COLOR_INK)
-            Text(this.ringMetricsLine()).fontSize(11).fontColor(COLOR_INK)
-          }.width('100%').padding(10).backgroundColor(COLOR_CARD).borderRadius(12)
+            Text(this.ringMetrics.steps + ' steps · ' + this.ringMetrics.heartRate + ' bpm').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+            Text(this.ringMetricsLine()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+          }.width('100%').padding(10).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }
         // 数据上报到健康档案（pairing_code → ingest_token → /devices/ingest，兜底 /devices/{id}/sync）
         Column({ space: 8 }) {
           Row() {
-            Text($r('app.string.h2_sync_card_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.h2_sync_card_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .layoutWeight(1)
             Text(this.ringSyncAt.length > 0 ? this.ringSyncAt :
-              (this.ringConnected ? $r('app.string.hp_connected') : $r('app.string.ui_disconnected'))).fontSize(9).fontColor(COLOR_SUB)
+              (this.ringConnected ? $r('app.string.hp_connected') : $r('app.string.ui_disconnected'))).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }.width('100%')
           AiProgressRow({ running: this.ringSyncing, template: this.textOf($r('app.string.an_loading')) })
           if (!this.ringSyncing) {
             Text(this.ringSyncStatus.length > 0 ? this.ringSyncStatus :
               $r('app.string.ui_ring_sync_desc'))
-              .fontSize(10).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
-          Button(this.ringSyncing ? $r('app.string.h2_syncing') : $r('app.string.h2_sync_now')).height(40).width('100%').fontSize(12)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Button(this.ringSyncing ? $r('app.string.h2_syncing') : $r('app.string.h2_sync_now')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.ringSyncing)
             .onClick(() => { this.syncRingData(true); })
-          Button($r('app.string.h2_monitor_settings_btn')).height(36).width('100%').fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.h2_monitor_settings_btn')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'monitor'; })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 静息血压实测
         Column({ space: 8 }) {
           Row() {
-            Text($r('app.string.h2_bp_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.h2_bp_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .layoutWeight(1)
             Text(this.bpResult.length > 0 ? this.bpResult : this.bpReading)
-              .fontSize(11).fontColor(this.bpResult.length > 0 ? COLOR_PURPLE : COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(this.bpResult.length > 0 ? COLOR_PURPLE : COLOR_SUB)
           }.width('100%')
           Progress({ value: this.bpProgress, total: 100, type: ProgressType.Linear })
-            .color(COLOR_PURPLE).backgroundColor('#EDEBFA')
+            .color(COLOR_PURPLE).backgroundColor(Tokens.LAVENDER)
           Row({ space: 8 }) {
-            Button(this.bpMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(38).layoutWeight(1).fontSize(11)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button(this.bpMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.bpMeasuring)
               .onClick(() => { this.startBpMeasure(); })
-            Button($r('app.string.h2_stop')).height(38).layoutWeight(1).fontSize(11)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.h2_stop')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .enabled(this.bpMeasuring)
               .onClick(() => { this.stopBpMeasure(); })
           }.width('100%')
           Text($r('app.string.h2_bp_note'))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .visibility(RingSdk.supportsBloodPressure() ? Visibility.Visible : Visibility.None)
         // 体温实测
         Column({ space: 8 }) {
           Row() {
-            Text($r('app.string.h2_temp_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.h2_temp_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .layoutWeight(1)
             Text(this.tempResult.length > 0 ? this.tempResult : this.tempReading)
-              .fontSize(11).fontColor(this.tempResult.length > 0 ? COLOR_PURPLE : COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(this.tempResult.length > 0 ? COLOR_PURPLE : COLOR_SUB)
           }.width('100%')
           Progress({ value: this.tempProgress, total: 100, type: ProgressType.Linear })
-            .color(COLOR_PURPLE).backgroundColor('#EDEBFA')
+            .color(COLOR_PURPLE).backgroundColor(Tokens.LAVENDER)
           Row({ space: 8 }) {
-            Button(this.tempMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(38).layoutWeight(1).fontSize(11)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button(this.tempMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.tempMeasuring)
               .onClick(() => { this.startTempMeasure(); })
-            Button($r('app.string.h2_stop')).height(38).layoutWeight(1).fontSize(11)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.h2_stop')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .enabled(this.tempMeasuring)
               .onClick(() => { this.stopTempMeasure(); })
           }.width('100%')
           Text($r('app.string.h2_temp_note'))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .visibility(RingSdk.supportsTemperature() ? Visibility.Visible : Visibility.None)
-        Button($r('app.string.ui_device_caps_more')).height(36).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.ui_device_caps_more')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'deviceCaps'; })
         Row({ space: 8 }) {
-          Button($r('app.string.hp_cap_women')).height(36).layoutWeight(1).fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.hp_cap_women')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .visibility(RingSdk.supportsWomen() ? Visibility.Visible : Visibility.None)
             .onClick(() => { this.page = 'women'; })
-          Button($r('app.string.ui_measure_ecg_once')).height(36).layoutWeight(1).fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.ui_measure_ecg_once')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .visibility(RingSdk.supportsEcg() ? Visibility.Visible : Visibility.None)
             .onClick(() => { this.page = 'ecg'; })
         }.width('100%')
-        Text($r('app.string.ring_hint')).fontSize(9).fontColor(COLOR_SUB)
+        Text($r('app.string.ring_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }.padding({ left: 16, right: 16, bottom: 80 }).width('100%')
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
   }
@@ -16908,78 +16968,78 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.settings_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.settings_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
         Column({ space: 6 }) {
-          Text($r('app.string.settings_account')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.settings_account')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text(this.tpl($r('app.string.tpl_current_member'), [`${this.accountName || this.textOf($r('app.string.w_unnamed'))}`, `${this.memberId || '--'}`]))
-            .fontSize(10).fontColor(COLOR_SUB)
-          Text($r('app.string.tpl_server_url')).fontSize(10).fontColor(COLOR_SUB)
-          Text(this.tpl($r('app.string.tpl_version'), [`${this.appVersionName}`])).fontSize(10).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+          Text($r('app.string.tpl_server_url')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+          Text(this.tpl($r('app.string.tpl_version'), [`${this.appVersionName}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(14)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         Column({ space: 8 }) {
-          Text($r('app.string.language_label')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.language_label')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Flex({ wrap: FlexWrap.Wrap }) {
             ForEach(this.languageCodes, (code: string, index: number) => {
-              Button(this.languageLabels[index]).height(30).fontSize(10)
-                .backgroundColor(this.language === code ? COLOR_PURPLE : '#F4F2FF')
+              Button(this.languageLabels[index]).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION)
+                .backgroundColor(this.language === code ? COLOR_PURPLE : Tokens.BG)
                 .fontColor(this.language === code ? COLOR_CARD : COLOR_PURPLE)
                 .margin({ right: 6, bottom: 6 })
                 .onClick(() => { this.selectLanguage(code); })
             }, (code: string) => code)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(14)
-        Button($r('app.string.ring_title')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+        Button($r('app.string.ring_title')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'ring'; })
-        Button($r('app.string.h2_monitor_entry')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.h2_monitor_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'monitor'; })
         // 1.2.18：首页/我的重构后，原「我的」入口在此保留全部功能入口
-        Button($r('app.string.coach')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.coach')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openCoaches(); })
-        Button($r('app.string.fa_entry')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.fa_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openFamilyAlerts(); })
-        Button($r('app.string.models')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.models')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openModelSettings(); })
-        Button($r('app.string.upd_check')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.upd_check')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.checkAppUpdate(true); })
-        Button($r('app.string.upd_entry')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.upd_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openInstallHelp(); })
-        Button($r('app.string.h6_morning_settings')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.h6_morning_settings')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'morningSettings'; })
-        Button($r('app.string.h6_referral_title')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.h6_referral_title')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openReferral(); })
         Column({ space: 8 }) {
-          Text($r('app.string.settings_privacy')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.settings_privacy')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.hui_d5ec81af291b'))
-            .fontSize(10).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           Text($r('app.string.hui_2edefd2d6b77'))
-            .fontSize(10).fontColor(COLOR_INK)
-          Text($r('app.string.hui_60f5c19aea2b')).fontSize(10).fontColor('#B42318')
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+          Text($r('app.string.hui_60f5c19aea2b')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(14)
-        Button($r('app.string.settings_about')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
+        Button($r('app.string.settings_about')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'about'; })
-        Button($r('app.string.hui_fd99384600ee')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#FFF1E8').fontColor('#B65A1C')
+        Button($r('app.string.hui_fd99384600ee')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.PEACH).fontColor(Tokens.WARNING)
           .enabled(!this.consentLoading)
           .onClick(() => { this.consentRevokeAction(); })
-        Button($r('app.string.logout')).height(44).width('100%').fontSize(12)
-          .backgroundColor('#FFF1E8').fontColor('#D95F1A')
+        Button($r('app.string.logout')).height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(Tokens.PEACH).fontColor(Tokens.RISK_MEDIUM)
           .onClick(() => { this.logout(); })
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -17113,29 +17173,29 @@ onboardingView(): void {
   @Builder
   private tokenPacksCard(): void {
     Column() {
-      Text($r('app.string.hp_tk_products')).fontSize(15).fontWeight(FontWeight.Medium)
+      Text($r('app.string.hp_tk_products')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
         .fontColor(COLOR_INK).width('100%')
       ForEach(this.tokenPackRows(), (row: string[]) => {
         Row() {
           Column() {
             Row() {
               Text(this.tpl($r('app.string.hp_tk_tokens'), [`${row[2]}`]))
-                .fontSize(18).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
+                .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
               Text(this.tpl($r('app.string.hp_tk_valid_single'), [`${row[7]}`, `${row[6]}`]))
-                .fontSize(9).fontColor(COLOR_SUB).margin({ left: 8 })
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).margin({ left: 8 })
             }.alignItems(VerticalAlign.Center)
             Text(this.tpl($r('app.string.hp_tk_fold'), [`${row[3]}`, `${row[4]}`, `${row[5]}`]))
-              .fontSize(9).fontColor(COLOR_SUB).margin({ top: 3 })
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).margin({ top: 3 })
             Text(this.tpl($r('app.string.hp_tk_daily_limit'), [`${row[8]}`]))
-              .fontSize(8).fontColor(COLOR_MUTED).margin({ top: 2 })
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 2 })
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
           Column() {
-            Text(`¥${row[1]}`).fontSize(24).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+            Text(`¥${row[1]}`).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
             Row() {
               Text(this.tokBuyingCode === row[0] ? $r('app.string.hp_tk_buying')
-                : $r('app.string.hp_tk_buy')).fontSize(11).fontColor('#FFFFFF')
+                : $r('app.string.hp_tk_buy')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
             }
-            .height(32).padding({ left: 14, right: 14 }).borderRadius(16)
+            .height(32).padding({ left: 14, right: 14 }).borderRadius(Tokens.RADIUS_CARD)
             .backgroundColor(COLOR_PURPLE).margin({ top: 4 })
             .onClick(() => {
               if (this.tokProducts.length > 0) {
@@ -17151,15 +17211,15 @@ onboardingView(): void {
           }.alignItems(HorizontalAlign.End)
         }
         .width('100%').padding(14).alignItems(VerticalAlign.Center)
-        .backgroundColor('#FBFAFF').borderRadius(18)
-        .border({ width: 1, color: '#EDEAF8' })
+        .backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_CARD)
+        .border({ width: 1, color: Tokens.BORDER })
         .margin({ top: 8 })
       }, (row: string[], index: number) => `tok-${row[0]}-${index}`)
-      Text($r('app.string.hp_tk_mock_note')).fontSize(8).fontColor(COLOR_MUTED)
+      Text($r('app.string.hp_tk_mock_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         .lineHeight(12).margin({ top: 8 })
     }
     .alignItems(HorizontalAlign.Start).width('100%')
-    .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+    .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .margin({ top: 12 })
   }
@@ -17167,40 +17227,40 @@ onboardingView(): void {
   @Builder
   private tokenRecordsCard(): void {
     Column() {
-      Text($r('app.string.hp_tk_usage')).fontSize(15).fontWeight(FontWeight.Medium)
+      Text($r('app.string.hp_tk_usage')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
         .fontColor(COLOR_INK).width('100%')
       if (this.tokLedger.length === 0) {
-        Text($r('app.string.hp_tk_empty')).fontSize(10).fontColor(COLOR_MUTED).margin({ top: 6 })
+        Text($r('app.string.hp_tk_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_MUTED).margin({ top: 6 })
       }
       ForEach(this.tokLedger.slice(0, 10), (item: string[], index: number) => {
         Row() {
           Text(item[0].length > 0 ? item[0] : this.textOf($r('app.string.hp_tk_ledger_consume')))
-            .fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
-          Text(item[1].length > 0 ? item[1] : '').fontSize(11).fontWeight(FontWeight.Medium)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).layoutWeight(1)
+          Text(item[1].length > 0 ? item[1] : '').fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(item[1].length > 0 && item[1].charAt(0) === '+' ? COLOR_GREEN : COLOR_HERMES)
-          Text(item[2].length > 0 ? item[2] : '').fontSize(9).fontColor(COLOR_MUTED)
+          Text(item[2].length > 0 ? item[2] : '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
             .margin({ left: 8 })
         }.width('100%').height(32).alignItems(VerticalAlign.Center)
       }, (item: string[], index: number) => `lg-${index}`)
       Divider().color(COLOR_BORDER).margin({ top: 6, bottom: 6 })
-      Text($r('app.string.hp_tk_orders')).fontSize(15).fontWeight(FontWeight.Medium)
+      Text($r('app.string.hp_tk_orders')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
         .fontColor(COLOR_INK).width('100%')
       if (this.tokOrders.length === 0) {
-        Text($r('app.string.hp_tk_empty')).fontSize(10).fontColor(COLOR_MUTED).margin({ top: 6 })
+        Text($r('app.string.hp_tk_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_MUTED).margin({ top: 6 })
       }
       ForEach(this.tokOrders.slice(0, 10), (order: string[], index: number) => {
         Row() {
-          Text(order[0] !== undefined ? order[0] : '').fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
-          Text(order[3] !== undefined ? order[3] : '').fontSize(9).fontColor(COLOR_GREEN)
-          Text(order[2] !== undefined ? order[2] : '').fontSize(9).fontColor(COLOR_MUTED)
+          Text(order[0] !== undefined ? order[0] : '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).layoutWeight(1)
+          Text(order[3] !== undefined ? order[3] : '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_GREEN)
+          Text(order[2] !== undefined ? order[2] : '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
             .margin({ left: 8 })
         }.width('100%').height(32).alignItems(VerticalAlign.Center)
       }, (order: string[], index: number) => `ord-${index}`)
-      Text($r('app.string.hp_tk_refund')).fontSize(8).fontColor(COLOR_MUTED)
+      Text($r('app.string.hp_tk_refund')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         .lineHeight(12).margin({ top: 8 })
     }
     .alignItems(HorizontalAlign.Start).width('100%')
-    .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+    .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .margin({ top: 12 })
   }
@@ -17214,34 +17274,34 @@ onboardingView(): void {
         .onClick(() => { this.tokenReqVisible = false; })
       Column() {
         Row() {
-          Text($r('app.string.hp_tk_req_title')).fontSize(18).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_tk_req_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK).layoutWeight(1)
-          Text($r('app.string.hp_tk_cancel')).fontSize(12).fontColor(COLOR_SUB)
+          Text($r('app.string.hp_tk_cancel')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
             .onClick(() => { this.tokenReqVisible = false; })
         }.width('100%')
         Text(this.tpl($r('app.string.hp_tk_req_body'), [`${this.tokenReqRequired}`, `${this.tokBalance}`]))
-          .fontSize(11).fontColor(COLOR_SUB).lineHeight(17).margin({ top: 6 })
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(17).margin({ top: 6 })
         Text(`${this.tokenFeatureLabel(this.tokenReqFeature)} · ${this.tpl($r('app.string.hp_tk_plan_line'), [`${this.tokUsed}`, `${this.tokBalance}`])}`)
-          .fontSize(9).fontColor(COLOR_MUTED).margin({ top: 4 })
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 4 })
         ForEach(this.tokenPackRows(), (row: string[]) => {
           Row() {
-            Text(`¥${row[1]}`).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+            Text(`¥${row[1]}`).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
               .width(56)
             Text(this.tpl($r('app.string.hp_tk_tokens'), [`${row[2]}`]))
-              .fontSize(12).fontColor(COLOR_PURPLE_DEEP).layoutWeight(1)
+              .fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE_DEEP).layoutWeight(1)
             Text(this.tpl($r('app.string.hp_tk_fold'), [`${row[3]}`, `${row[4]}`, `${row[5]}`]))
-              .fontSize(8).fontColor(COLOR_SUB).layoutWeight(2).maxLines(1)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).layoutWeight(2).maxLines(1)
             Row() {
-              Text($r('app.string.hp_tk_buy_retry')).fontSize(10).fontColor('#FFFFFF')
+              Text($r('app.string.hp_tk_buy_retry')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
             }
-            .height(30).padding({ left: 10, right: 10 }).borderRadius(15)
+            .height(30).padding({ left: 10, right: 10 }).borderRadius(Tokens.RADIUS_CARD)
             .backgroundColor(COLOR_PURPLE)
             .onClick(() => { this.mockBuyToken(row[0]); })
           }
           .width('100%').height(44).alignItems(VerticalAlign.Center)
           .border({ width: { bottom: 1 }, color: COLOR_BORDER })
         }, (row: string[], index: number) => `req-${row[0]}-${index}`)
-        Text($r('app.string.hp_tk_mock_note')).fontSize(8).fontColor(COLOR_MUTED).margin({ top: 8 })
+        Text($r('app.string.hp_tk_mock_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 8 })
       }
       .alignItems(HorizontalAlign.Start).width('100%')
       .padding({ left: 20, right: 20, top: 18, bottom: 28 })
@@ -17308,12 +17368,12 @@ onboardingView(): void {
   @Builder
   private benefitQuotaRow(feature: string): void {
     Row() {
-      Text(this.quotaFeatureLabel(feature)).fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
+      Text(this.quotaFeatureLabel(feature)).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
       Text(this.tpl($r('app.string.hp_tk_feature_line'), [
         `${this.quotaFeatureLabel(feature)}`,
         `${this.quotaFeature(feature).used ?? 0}`,
         `${this.quotaFeature(feature).remaining ?? 0}`
-      ])).fontSize(10).fontColor(COLOR_INK)
+      ])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
     }.width('100%').margin({ top: 5 })
   }
 
@@ -17325,27 +17385,27 @@ onboardingView(): void {
       Column() {
         Row() {
           Column() {
-            Text($r('app.string.hp_elder_today')).fontSize(16).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_elder_today')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_SUB)
             Text(this.hpGreeting())
-              .fontSize(32).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).margin({ top: 6 })
-            Text($r('app.string.hp_elder_body')).fontSize(18).fontColor(COLOR_SUB).margin({ top: 6 })
+              .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).margin({ top: 6 })
+            Text($r('app.string.hp_elder_body')).fontSize(Tokens.FONT_METRIC).fontColor(COLOR_SUB).margin({ top: 6 })
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
           Column() {
-            Text($r('app.string.hp_elder_title')).fontSize(14).fontColor('#FFFFFF')
+            Text($r('app.string.hp_elder_title')).fontSize(Tokens.FONT_SECTION).fontColor(Tokens.SURFACE)
           }
           .height(44).padding({ left: 14, right: 14 }).justifyContent(FlexAlign.Center)
-          .backgroundColor(COLOR_PURPLE).borderRadius(22)
+          .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.setElderMode(false); })
         }.width('100%').padding({ top: 10 }).alignItems(VerticalAlign.Center)
         // 大按钮：语音问询（主 CTA）
         Row() {
           Image($r('app.media.hp_mic_white')).width(34).height(34)
-          Text($r('app.string.hp_voice_page_title')).fontSize(26).fontWeight(FontWeight.Bold)
-            .fontColor('#FFFFFF').margin({ left: 14 })
+          Text($r('app.string.hp_voice_page_title')).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold)
+            .fontColor(Tokens.SURFACE).margin({ left: 14 })
         }
         .width('100%').height(96).justifyContent(FlexAlign.Center)
-        .backgroundColor(COLOR_PURPLE).borderRadius(24).margin({ top: 18 })
+        .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 18 })
         .onClick(() => { this.hpOpenVoiceInquiry(); })
         // 2x2 大按钮
         Row({ space: 12 }) {
@@ -17358,7 +17418,7 @@ onboardingView(): void {
         }.width('100%').margin({ top: 12 })
         // 大字健康摘要
         Column() {
-          Text($r('app.string.hp_health_data')).fontSize(20).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_health_data')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Row() {
             this.elderMetric($r('app.string.hp_cap_hr'), this.hpCareMetricValue('heart_rate'))
@@ -17366,12 +17426,12 @@ onboardingView(): void {
             this.elderMetric($r('app.string.hp_care_sleep'), this.hpCareMetricValue('sleep'))
             this.elderMetric($r('app.string.hp_care_steps'), this.hpCareMetricValue('steps'))
           }.width('100%').margin({ top: 10 })
-          Text(this.hpUpdatedLabel()).fontSize(13).fontColor(COLOR_SUB).margin({ top: 8 })
+          Text(this.hpUpdatedLabel()).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 8 })
         }
         .alignItems(HorizontalAlign.Start).width('100%').padding(18)
-        .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 2, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 2, color: COLOR_BORDER })
         .margin({ top: 16 })
-        Text($r('app.string.hp_footer_home')).fontSize(12).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_footer_home')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_MUTED)
           .lineHeight(18).margin({ top: 16 })
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -17384,10 +17444,10 @@ onboardingView(): void {
   private elderBigButton(icon: Resource, label: ResourceStr, target: string): void {
     Column() {
       Image(icon).width(30).height(30)
-      Text(label).fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).margin({ top: 8 })
+      Text(label).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).margin({ top: 8 })
     }
     .layoutWeight(1).height(104).justifyContent(FlexAlign.Center)
-    .backgroundColor(COLOR_CARD).borderRadius(24)
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 2, color: COLOR_BORDER })
     .onClick(() => {
       if (target === 'records') this.page = 'records';
@@ -17401,8 +17461,8 @@ onboardingView(): void {
   @Builder
   private elderMetric(label: ResourceStr, value: string): void {
     Column() {
-      Text(value).fontSize(26).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-      Text(label).fontSize(14).fontColor(COLOR_SUB).margin({ top: 4 })
+      Text(value).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+      Text(label).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_SUB).margin({ top: 4 })
     }.layoutWeight(1).alignItems(HorizontalAlign.Center)
   }
 
@@ -17411,31 +17471,31 @@ onboardingView(): void {
     Column() {
       Text(this.voiceMock ? $r('app.string.hp_voice_mock_title')
         : (this.voiceConfirmText.length > 0 ? this.voiceConfirmText
-          : $r('app.string.hp_voice_archive_ok'))).fontSize(18).fontWeight(FontWeight.Medium)
+          : $r('app.string.hp_voice_archive_ok'))).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
         .fontColor(this.voiceMock ? COLOR_HERMES : COLOR_GREEN).lineHeight(26)
       if (this.voiceMock) {
-        Text($r('app.string.hp_voice_mock_note')).fontSize(13).fontColor(COLOR_SUB)
+        Text($r('app.string.hp_voice_mock_note')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           .lineHeight(18).margin({ top: 6 })
       }
       ForEach(this.voiceResultRows, (row: string[]) => {
         Row() {
-          Text(row[0]).fontSize(15).fontColor(COLOR_SUB).width(110)
-          Text(row[1]).fontSize(17).fontColor(COLOR_INK).layoutWeight(1)
+          Text(row[0]).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_SUB).width(110)
+          Text(row[1]).fontSize(Tokens.FONT_METRIC).fontColor(COLOR_INK).layoutWeight(1)
         }.width('100%').margin({ top: 8 })
       }, (row: string[], index: number) => `vrow-${index}`)
       Row({ space: 12 }) {
-        Text($r('app.string.hp_voice_undo')).fontSize(18).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hp_voice_undo')).fontSize(Tokens.FONT_METRIC).fontColor(COLOR_PURPLE)
           .layoutWeight(1).height(56).textAlign(TextAlign.Center)
-          .backgroundColor('#F4F2FF').borderRadius(18)
+          .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.undoVoiceCommand(); })
-        Text($r('app.string.hp_voice_modify')).fontSize(18).fontColor('#FFFFFF')
+        Text($r('app.string.hp_voice_modify')).fontSize(Tokens.FONT_METRIC).fontColor(Tokens.SURFACE)
           .layoutWeight(1).height(56).textAlign(TextAlign.Center)
-          .backgroundColor(COLOR_PURPLE).borderRadius(18)
+          .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.voiceResultReady = false; this.voiceResultRows = []; this.voiceConfirmText = ''; })
       }.width('100%').margin({ top: 16 })
     }
     .alignItems(HorizontalAlign.Start).width('100%').padding(18)
-    .backgroundColor(COLOR_CARD).borderRadius(24).border({ width: 2, color: COLOR_BORDER })
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 2, color: COLOR_BORDER })
     .margin({ top: 16 })
   }
 
@@ -17539,40 +17599,40 @@ onboardingView(): void {
   private realtimeVoiceView(): void {
     Column() {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.stopRealtimeVoice(); this.page = 'voiceFull'; })
-        Text($r('app.string.ui_realtime_chat')).fontSize(22).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+        Text($r('app.string.ui_realtime_chat')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
         Blank()
-        Text($r('app.string.ui_end')).fontSize(14).fontColor(COLOR_PURPLE)
+        Text($r('app.string.ui_end')).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.stopRealtimeVoice(); this.page = 'voiceFull'; })
       }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
       Blank()
       Stack() {
         Image($r('app.media.hp_mic_white')).width(44).height(44)
       }
-      .width(112).height(112).borderRadius(56).backgroundColor(COLOR_PURPLE)
+      .width(112).height(112).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_PURPLE)
       .shadow({ radius: 20, color: 'rgba(108,92,231,0.35)', offsetY: 6 })
-      Text(this.realtimeStatus).fontSize(18).fontColor(COLOR_SUB)
+      Text(this.realtimeStatus).fontSize(Tokens.FONT_METRIC).fontColor(COLOR_SUB)
         .margin({ top: 18 }).textAlign(TextAlign.Center)
       if (this.realtimeAsr.length > 0) {
-        Text(`你说：${this.realtimeAsr}`).fontSize(16).fontColor(COLOR_INK)
+        Text(`你说：${this.realtimeAsr}`).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
           .width('100%').textAlign(TextAlign.Center).margin({ top: 12 }).maxLines(3)
       }
       if (this.realtimeReply.length > 0) {
         Scroll() {
-          Text(this.realtimeReply).fontSize(17).fontColor(COLOR_INK).lineHeight(26)
+          Text(this.realtimeReply).fontSize(Tokens.FONT_METRIC).fontColor(COLOR_INK).lineHeight(26)
             .width('100%').textAlign(TextAlign.Start)
         }
         .width('100%').constraintSize({ maxHeight: 260 }).margin({ top: 16 })
-        .padding(14).backgroundColor('#FFFFFF').borderRadius(16)
+        .padding(14).backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_CARD)
       }
       Blank()
       Row() {
-        Button($r('app.string.ui_interrupt')).fontSize(16).layoutWeight(1).height(48).backgroundColor('#FFFFFF')
+        Button($r('app.string.ui_interrupt')).fontSize(Tokens.FONT_SECTION).layoutWeight(1).height(Tokens.BTN_H_PRIMARY).backgroundColor(Tokens.SURFACE)
           .fontColor(COLOR_PURPLE)
           .onClick(() => { this.realtimeVoice.interrupt(); })
-        Button($r('app.string.ui_end')).fontSize(16).layoutWeight(1).height(48).backgroundColor(COLOR_PURPLE)
-          .fontColor('#FFFFFF').margin({ left: 12 })
+        Button($r('app.string.ui_end')).fontSize(Tokens.FONT_SECTION).layoutWeight(1).height(Tokens.BTN_H_PRIMARY).backgroundColor(COLOR_PURPLE)
+          .fontColor(Tokens.SURFACE).margin({ left: 12 })
           .onClick(() => { this.stopRealtimeVoice(); this.page = 'voiceFull'; })
       }.width('100%').margin({ bottom: 40 })
     }
@@ -17583,16 +17643,16 @@ onboardingView(): void {
   private voiceFullView(): void {
     Column() {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'chat'; })
-        Text($r('app.string.hp_voice_page_title')).fontSize(22).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_voice_page_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK)
         Blank()
-        Text($r('app.string.ui_realtime_chat')).fontSize(12).fontColor(COLOR_PURPLE).margin({ right: 12 })
+        Text($r('app.string.ui_realtime_chat')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE).margin({ right: 12 })
           .onClick(() => { this.startRealtimeVoice(); })
-        Text($r('app.string.ui_voice_records')).fontSize(12).fontColor(COLOR_PURPLE).margin({ right: 12 })
+        Text($r('app.string.ui_voice_records')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE).margin({ right: 12 })
           .onClick(() => { this.page = 'voiceHistory'; this.loadVoiceHistory(); })
-        Text($r('app.string.hp_voice_text')).fontSize(14).fontColor(COLOR_PURPLE)
+        Text($r('app.string.hp_voice_text')).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'chat'; })
       }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
       Blank()
@@ -17601,11 +17661,11 @@ onboardingView(): void {
           Text(this.voiceParsing ? $r('app.string.hp_voice_parsing')
             : (this.voiceHold ? $r('app.string.hp_voice_listening')
               : (this.speechListening ? $r('app.string.hp_voice_release') : $r('app.string.hp_voice_hold'))))
-            .fontSize(18).fontColor(COLOR_SUB).fontWeight(FontWeight.Medium)
+            .fontSize(Tokens.FONT_METRIC).fontColor(COLOR_SUB).fontWeight(FontWeight.Medium)
           Stack() {
             Image($r('app.media.hp_mic_white')).width(44).height(44)
           }
-          .width(112).height(112).borderRadius(56)
+          .width(112).height(112).borderRadius(Tokens.RADIUS_CARD)
           .backgroundColor(this.voiceHold || this.speechListening ? COLOR_PURPLE_DEEP : COLOR_PURPLE)
           .shadow({ radius: 20, color: 'rgba(108,92,231,0.35)', offsetY: 6 })
           .margin({ top: 20 })
@@ -17623,7 +17683,7 @@ onboardingView(): void {
             }
           })
           if (this.input.length > 0) {
-            Text(this.input).fontSize(17).fontColor(COLOR_INK).maxLines(6)
+            Text(this.input).fontSize(Tokens.FONT_METRIC).fontColor(COLOR_INK).maxLines(6)
               .textOverflow({ overflow: TextOverflow.Ellipsis })
               .width('100%').textAlign(TextAlign.Center).margin({ top: 18 })
           }
@@ -17632,7 +17692,7 @@ onboardingView(): void {
         this.voiceResultCard()
       }
       Blank()
-      Text($r('app.string.hp_caps_hint')).fontSize(11).fontColor(COLOR_MUTED)
+      Text($r('app.string.hp_caps_hint')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_MUTED)
         .width('100%').textAlign(TextAlign.Center).lineHeight(16).margin({ bottom: 40 })
     }
     .width('100%').height('100%').padding({ left: 20, right: 20 })
@@ -17722,9 +17782,9 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'ring'; })
-          Text($r('app.string.hp_caps_title')).fontSize(20).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_caps_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
@@ -17748,9 +17808,9 @@ onboardingView(): void {
             this.textOf($r('app.string.hp_caps_unsupp')), RingSdk.supportsWomen())
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 14 })
-        Text($r('app.string.hp_caps_hint')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_caps_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(14).margin({ top: 12 })
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -17762,8 +17822,8 @@ onboardingView(): void {
   @Builder
   private capabilityRow(label: ResourceStr, value: string, supported: boolean): void {
     Row() {
-      Text(label).fontSize(12).fontColor(COLOR_INK).layoutWeight(1)
-      Text(value).fontSize(11).fontColor(supported ? COLOR_GREEN : COLOR_MUTED)
+      Text(label).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).layoutWeight(1)
+      Text(value).fontSize(Tokens.FONT_CAPTION).fontColor(supported ? COLOR_GREEN : COLOR_MUTED)
     }.width('100%').height(38).alignItems(VerticalAlign.Center)
   }
 
@@ -17772,38 +17832,38 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
-          Text($r('app.string.hp_alert_title')).fontSize(20).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_alert_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         if (this.wearableAnomalies().length === 0) {
-          Text($r('app.string.hp_alert_empty')).fontSize(13).fontColor(COLOR_SUB)
+          Text($r('app.string.hp_alert_empty')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
             .width('100%').padding(20).textAlign(TextAlign.Center)
-            .backgroundColor(COLOR_CARD).borderRadius(20).margin({ top: 14 })
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).margin({ top: 14 })
         } else {
           ForEach(this.wearableAnomalies(), (row: HealthRiskRow) => {
             Row() {
               Column() {
-                Text(row.label).fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-                Text(row.value).fontSize(11).fontColor(COLOR_SUB).margin({ top: 3 })
+                Text(row.label).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+                Text(row.value).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 3 })
               }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-              Text(row.level).fontSize(10).fontColor('#FFFFFF')
+              Text(row.level).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
                 .backgroundColor(row.level.indexOf(this.textOf($r('app.string.ui_high'))) >= 0 || row.level.toLowerCase()
                   .indexOf('high') >= 0 ? COLOR_RED : COLOR_HERMES)
-                .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(10)
+                .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
             }
             .width('100%').padding(14).alignItems(VerticalAlign.Center)
-            .backgroundColor(COLOR_CARD).borderRadius(18)
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
             .border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
           }, (row: HealthRiskRow, index: number) => `anom-${index}`)
         }
         Row() {
-          Text($r('app.string.hp_alert_ack')).fontSize(13).fontColor('#FFFFFF')
+          Text($r('app.string.hp_alert_ack')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
         }
         .width('100%').height(42).justifyContent(FlexAlign.Center)
-        .backgroundColor(COLOR_PURPLE).borderRadius(21).margin({ top: 18 })
+        .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 18 })
         .onClick(() => { this.page = 'home'; })
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -17947,129 +18007,129 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('CONSENT & PRIVACY').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.ui_consent_privacy')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('CONSENT & PRIVACY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_consent_privacy')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.consentRefreshStatus(); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         // 状态卡
         Column() {
-          Text($r('app.string.hp_consent_status')).fontSize(15).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_consent_status')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Row() {
             Text(this.consentStatusData.accepted === true ? $r('app.string.hp_consent_active')
-              : $r('app.string.hp_consent_revoked')).fontSize(11).fontColor('#FFFFFF')
+              : $r('app.string.hp_consent_revoked')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
               .backgroundColor(this.consentStatusData.accepted === true ? COLOR_GREEN : COLOR_HERMES)
-              .padding({ left: 10, right: 10, top: 3, bottom: 3 }).borderRadius(11)
+              .padding({ left: 10, right: 10, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
             Blank()
             if ((this.consentStatusData.accepted_at ?? '').length > 0) {
-              Text(`${this.consentStatusData.accepted_at ?? ''}`).fontSize(9).fontColor(COLOR_MUTED)
+              Text(`${this.consentStatusData.accepted_at ?? ''}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
             }
           }.width('100%').margin({ top: 10 }).alignItems(VerticalAlign.Center)
           Row() {
-            Text($r('app.string.hp_consent_version')).fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
-            Text(this.consentStatusData.version ?? '--').fontSize(10).fontColor(COLOR_INK)
+            Text($r('app.string.hp_consent_version')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
+            Text(this.consentStatusData.version ?? '--').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           }.width('100%').margin({ top: 8 })
           Row({ space: 10 }) {
-            Text($r('app.string.hp_consent_accept')).fontSize(12).fontColor('#FFFFFF')
+            Text($r('app.string.hp_consent_accept')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
               .layoutWeight(1).height(44).textAlign(TextAlign.Center)
-              .backgroundColor(COLOR_PURPLE).borderRadius(22)
+              .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.consentAcceptAction(); })
-            Text($r('app.string.hp_consent_revoke')).fontSize(12).fontColor(COLOR_PURPLE)
+            Text($r('app.string.hp_consent_revoke')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
               .layoutWeight(1).height(44).textAlign(TextAlign.Center)
-              .backgroundColor('#F4F2FF').borderRadius(22)
-              .border({ width: 1, color: '#E6E3F4' })
+              .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
+              .border({ width: 1, color: Tokens.BORDER })
               .onClick(() => { this.consentRevokeAction(); })
           }.width('100%').margin({ top: 14 })
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         // 版本卡（真实 versions）
         Column() {
-          Text($r('app.string.hp_consent_versions')).fontSize(15).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_consent_versions')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           if (this.consentVersionsList.length === 0) {
-            Text($r('app.string.hp_consent_empty_history')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.hp_consent_empty_history')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               .margin({ top: 6 })
           } else {
             ForEach(this.consentVersionsList.slice(0, 3), (v: ConsentVersion) => {
               Column() {
-                Text(`${v.title ?? ''} ${v.version ?? ''}`).fontSize(12).fontWeight(FontWeight.Medium)
+                Text(`${v.title ?? ''} ${v.version ?? ''}`).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
                   .fontColor(COLOR_INK)
                 if ((v.content ?? '').length > 0) {
-                  Text(v.content ?? '').fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+                  Text(v.content ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
                     .margin({ top: 3 }).maxLines(4)
                 }
                 Text(`${this.textOf($r('app.string.hp_consent_effective'))} ${v.effective_at ?? '--'}`)
-                  .fontSize(9).fontColor(COLOR_MUTED).margin({ top: 3 })
+                  .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 3 })
               }.alignItems(HorizontalAlign.Start).width('100%').margin({ top: 8 })
             }, (v: ConsentVersion, index: number) => `cv-${index}`)
           }
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         // 历史卡（真实 history 倒序）
         Column() {
-          Text($r('app.string.hp_consent_history')).fontSize(15).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_consent_history')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           if (this.consentHistoryError.length > 0) {
-            Text(this.consentHistoryError).fontSize(10).fontColor(COLOR_HERMES).margin({ top: 6 })
+            Text(this.consentHistoryError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES).margin({ top: 6 })
           } else if (this.consentHistoryList.length === 0) {
-            Text($r('app.string.hp_consent_empty_history')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.hp_consent_empty_history')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               .margin({ top: 6 })
           } else {
             ForEach(this.consentHistoryList, (item: ConsentHistoryItem) => {
               Row() {
                 Column() {
-                  Text(`${item.version ?? ''}`).fontSize(12).fontColor(COLOR_INK)
+                  Text(`${item.version ?? ''}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
                   Text(`${this.textOf($r('app.string.hp_consent_recorded_at'))} ${item.created_at ?? '--'}`)
-                    .fontSize(9).fontColor(COLOR_MUTED).margin({ top: 2 })
+                    .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 2 })
                   if ((item.revoked_at ?? '').length > 0) {
                     Text(`${this.textOf($r('app.string.hp_consent_revoked_at'))} ${item.revoked_at ?? ''}`)
-                      .fontSize(9).fontColor(COLOR_MUTED).margin({ top: 2 })
+                      .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 2 })
                   }
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                 Text(item.status === 'active' ? $r('app.string.hp_consent_active')
-                  : $r('app.string.hp_consent_revoked')).fontSize(9).fontColor('#FFFFFF')
+                  : $r('app.string.hp_consent_revoked')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
                   .backgroundColor(item.status === 'active' ? COLOR_GREEN : COLOR_HERMES)
-                  .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(10)
+                  .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(Tokens.RADIUS_INPUT)
               }.width('100%').padding({ top: 8, bottom: 8 }).alignItems(VerticalAlign.Center)
               .border({ width: { bottom: 1 }, color: COLOR_BORDER })
             }, (item: ConsentHistoryItem, index: number) => `ch-${index}`)
           }
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         Column({ space: 8 }) {
-          Text($r('app.string.settings_privacy')).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.settings_privacy')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Text($r('app.string.ui_privacy_desc'))
-            .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
           Row({ space: 10 }) {
-            Text($r('app.string.ui_export_data')).fontSize(11).fontColor('#FFFFFF')
+            Text($r('app.string.ui_export_data')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
               .layoutWeight(1).height(42).textAlign(TextAlign.Center)
-              .backgroundColor(COLOR_PURPLE).borderRadius(21)
+              .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.exportPrivacyData(); })
-            Text($r('app.string.ui_delete_my_data')).fontSize(11).fontColor('#B42318')
+            Text($r('app.string.ui_delete_my_data')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH)
               .layoutWeight(1).height(42).textAlign(TextAlign.Center)
-              .backgroundColor('#FFF1F0').borderRadius(21)
+              .backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.confirmDeletePrivacy(); })
           }.width('100%')
           if (this.privacyMessage.length > 0) {
-            Text(this.privacyMessage).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+            Text(this.privacyMessage).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
           }
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
-        Text($r('app.string.hp_footer_profile')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_footer_profile')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(13).margin({ top: 16 })
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -18144,12 +18204,12 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.hp_avatar_title')).fontSize(20).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_avatar_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hp_avatar_cancel')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hp_avatar_cancel')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'me'; })
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         // 预览区（圆形裁剪视窗）
@@ -18162,51 +18222,51 @@ onboardingView(): void {
           } else {
             Column() {
               Image($r('app.media.hp_nav_me_on')).width(64).height(64)
-              Text($r('app.string.hp_avatar_empty')).fontSize(12).fontColor(COLOR_SUB)
+              Text($r('app.string.hp_avatar_empty')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
                 .margin({ top: 10 })
             }.alignItems(HorizontalAlign.Center)
           }
         }
-        .width(260).height(260).borderRadius(130)
+        .width(260).height(260).borderRadius(Tokens.RADIUS_PILL)
         .border({ width: 2, color: COLOR_BORDER })
         .backgroundColor(COLOR_LAVENDER)
         .clip(true).margin({ top: 18 })
         .onClick(() => { this.pickAvatarPhoto(); })
         // 操作按钮
         Row({ space: 10 }) {
-          Text($r('app.string.hp_avatar_pick')).fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hp_avatar_pick')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .layoutWeight(1).height(44).textAlign(TextAlign.Center)
-            .backgroundColor('#F4F2FF').borderRadius(22)
-            .border({ width: 1, color: '#E6E3F4' })
+            .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
+            .border({ width: 1, color: Tokens.BORDER })
             .onClick(() => { this.pickAvatarPhoto(); })
-          Text($r('app.string.hp_avatar_rotate')).fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hp_avatar_rotate')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .layoutWeight(1).height(44).textAlign(TextAlign.Center)
-            .backgroundColor('#F4F2FF').borderRadius(22)
-            .border({ width: 1, color: '#E6E3F4' })
+            .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
+            .border({ width: 1, color: Tokens.BORDER })
             .onClick(() => { this.avatarRotate = (this.avatarRotate + 90) % 360; })
         }.width('100%').margin({ top: 20 })
         Row({ space: 10 }) {
-          Text($r('app.string.hp_avatar_zoom_in')).fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hp_avatar_zoom_in')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .layoutWeight(1).height(44).textAlign(TextAlign.Center)
-            .backgroundColor('#F4F2FF').borderRadius(22)
-            .border({ width: 1, color: '#E6E3F4' })
+            .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
+            .border({ width: 1, color: Tokens.BORDER })
             .onClick(() => { this.avatarScale = Math.min(3, this.avatarScale + 0.2); })
-          Text($r('app.string.hp_avatar_zoom_out')).fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hp_avatar_zoom_out')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .layoutWeight(1).height(44).textAlign(TextAlign.Center)
-            .backgroundColor('#F4F2FF').borderRadius(22)
-            .border({ width: 1, color: '#E6E3F4' })
+            .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
+            .border({ width: 1, color: Tokens.BORDER })
             .onClick(() => { this.avatarScale = Math.max(0.6, this.avatarScale - 0.2); })
         }.width('100%').margin({ top: 10 })
         // 保存
         Row() {
-          Text($r('app.string.hp_avatar_save')).fontSize(14).fontWeight(FontWeight.Medium)
-            .fontColor('#FFFFFF')
+          Text($r('app.string.hp_avatar_save')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
+            .fontColor(Tokens.SURFACE)
         }
         .width('100%').height(42).justifyContent(FlexAlign.Center)
-        .backgroundColor(COLOR_PURPLE).borderRadius(21).margin({ top: 22 })
+        .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 22 })
         .opacity(this.avatarUri.length > 0 ? 1 : 0.55)
         .onClick(() => { this.saveAvatar(); })
-        Text($r('app.string.hp_avatar_note')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_avatar_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(13).margin({ top: 12 })
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -18223,25 +18283,25 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.hp_clinical_tools_title')).fontSize(20).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_clinical_tools_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
-        Text('HEALTH TOOLS').fontSize(9).fontWeight(FontWeight.Medium).letterSpacing(1.44)
+        Text('HEALTH TOOLS').fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium).letterSpacing(1.44)
           .fontColor(COLOR_PURPLE).margin({ top: 6 })
         ForEach(clinicalTools(), (tool: CatalogEntry) => {
           Row() {
             Column() {
-              Text(tool.label).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-              Text(tool.desc).fontSize(10).fontColor(COLOR_SUB).margin({ top: 3 })
+              Text(tool.label).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+              Text(tool.desc).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 3 })
                 .maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
             Image($r('app.media.hp_chevron_muted')).width(16).height(16)
           }
           .width('100%').padding(16).alignItems(VerticalAlign.Center)
-          .backgroundColor(COLOR_CARD).borderRadius(20)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 10 })
           .onClick(() => { this.page = tool.route; })
@@ -18265,24 +18325,24 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
             Text(this.loginRole === 'coach' ? 'COACH SERVICES' : 'ALL SERVICES')
-              .fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.hp_servicehub_title')).fontSize(20).fontWeight(FontWeight.Medium)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.hp_servicehub_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         ForEach(serviceHubSections(this.loginRole === 'coach'), (section: CatalogSection) => {
           Column() {
-            Text(section.title).fontSize(12).fontWeight(FontWeight.Medium).fontColor(COLOR_SUB)
+            Text(section.title).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_SUB)
               .margin({ top: 12 })
             ForEach(section.items, (item: CatalogEntry) => {
               Row() {
-                Text(item.label).fontSize(14).fontColor(COLOR_INK).layoutWeight(1)
-                Text(item.desc).fontSize(9).fontColor(COLOR_MUTED)
+                Text(item.label).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK).layoutWeight(1)
+                Text(item.desc).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
                   .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).margin({ right: 8 })
                 Image($r('app.media.hp_chevron_muted')).width(14).height(14)
               }
@@ -18292,14 +18352,14 @@ onboardingView(): void {
             }, (item: CatalogEntry) => `svc-${item.route}`)
           }.alignItems(HorizontalAlign.Start).width('100%')
         }, (section: CatalogSection) => `sec-${section.title}`)
-        Text($r('app.string.ui_identity')).fontSize(12).fontWeight(FontWeight.Medium).fontColor(COLOR_SUB)
+        Text($r('app.string.ui_identity')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_SUB)
           .margin({ top: 18 })
         Row() {
           Column({ space: 2 }) {
             Text(this.loginRole === 'coach' ? $r('app.string.ui_user_login_entry') : $r('app.string.ui_coach_login_entry'))
-              .fontSize(14).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
             Text(this.loginRole === 'coach' ? $r('app.string.ui_switch_user') : $r('app.string.ui_switch_coach'))
-              .fontSize(9).fontColor(COLOR_MUTED)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
           Image($r('app.media.hp_chevron_muted')).width(14).height(14)
         }
@@ -18537,97 +18597,97 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'serviceHub'; })
-          Text($r('app.string.hp_escalation_title')).fontSize(20).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_escalation_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadEscalations(); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         if (this.escError.length > 0) {
-          Text(this.escError).fontSize(10).fontColor(COLOR_HERMES).margin({ top: 10 })
+          Text(this.escError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES).margin({ top: 10 })
         }
         // 对齐 Android UserEscalationActivity：「我想申请」表单
         Column({ space: 8 }) {
-          Text($r('app.string.ui_want_apply')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_want_apply')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.ui_escalation_intro'))
-            .fontSize(9).fontColor(COLOR_SUB).lineHeight(15)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(15)
           TextInput({ placeholder: $r('app.string.ui_situation_ph'), text: this.escalationReason })
-            .height(44).fontSize(11).backgroundColor('#FBFAFF').borderRadius(12)
+            .height(44).fontSize(Tokens.FONT_CAPTION).backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
             .onChange((v: string) => { this.escalationReason = v; })
           TextInput({ placeholder: $r('app.string.ui_contact_ph'), text: this.escalationContact })
-            .height(44).fontSize(11).backgroundColor('#FBFAFF').borderRadius(12)
+            .height(44).fontSize(Tokens.FONT_CAPTION).backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
             .onChange((v: string) => { this.escalationContact = v; })
           Row({ space: 6 }) {
             ForEach(['normal', 'urgent'], (level: string) => {
-              Text(level === 'normal' ? $r('app.string.ui_normal_risk') : $r('app.string.ui_urgency')).fontSize(10)
-                .fontColor(this.escalationLevel === level ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(this.escalationLevel === level ? COLOR_PURPLE : '#F4F2FF')
-                .padding({ left: 12, right: 12, top: 6, bottom: 6 }).borderRadius(14)
+              Text(level === 'normal' ? $r('app.string.ui_normal_risk') : $r('app.string.ui_urgency')).fontSize(Tokens.FONT_CAPTION)
+                .fontColor(this.escalationLevel === level ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(this.escalationLevel === level ? COLOR_PURPLE : Tokens.BG)
+                .padding({ left: 12, right: 12, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.escalationLevel = level; })
             }, (level: string) => `esc-level-${level}`)
           }.width('100%')
-          Button(this.escalationLoading ? $r('app.string.ct_submitting') : $r('app.string.ui_submit_apply')).height(42).width('100%').fontSize(12)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Button(this.escalationLoading ? $r('app.string.ct_submitting') : $r('app.string.ui_submit_apply')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.escalationLoading)
             .onClick(() => { this.submitEscalation(); })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16).margin({ top: 10 })
-        Text($r('app.string.ui_my_requests')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
+        Text($r('app.string.ui_my_requests')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           .margin({ top: 14 })
         if (this.escList.length === 0 && !this.escBusy) {
-          Text($r('app.string.hp_esc_empty')).fontSize(11).fontColor(COLOR_SUB).margin({ top: 16 })
+          Text($r('app.string.hp_esc_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 16 })
         }
         ForEach(this.escList, (ticket: EscalationTicket) => {
           Column() {
             Row() {
-              Text(ticket.reason ?? ticket.id ?? '--').fontSize(13).fontWeight(FontWeight.Medium)
+              Text(ticket.reason ?? ticket.id ?? '--').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK).layoutWeight(1).maxLines(2)
-              Text(ticket.status ?? '').fontSize(9).fontColor('#FFFFFF')
+              Text(ticket.status ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
                 .backgroundColor(COLOR_HERMES).padding({ left: 8, right: 8, top: 2, bottom: 2 })
-                .borderRadius(10)
+                .borderRadius(Tokens.RADIUS_INPUT)
             }.width('100%')
             Row() {
               Text(`${this.textOf($r('app.string.hp_esc_level'))}: ${ticket.level_label ?? ticket.level ?? '--'}`)
-                .fontSize(9).fontColor(COLOR_SUB).layoutWeight(1)
-              Text(ticket.created_at ?? '').fontSize(9).fontColor(COLOR_MUTED)
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).layoutWeight(1)
+              Text(ticket.created_at ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
             }.width('100%').margin({ top: 6 })
           }
           .alignItems(HorizontalAlign.Start).width('100%').padding(14)
-          .backgroundColor(COLOR_CARD).borderRadius(18)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: this.escSelectedId === (ticket.id ?? '') ? COLOR_PURPLE : COLOR_BORDER })
           .margin({ top: 10 })
           .onClick(() => { this.openEscalationTicket(ticket.id ?? ''); })
         }, (ticket: EscalationTicket, index: number) => `esc-${ticket.id ?? index}`)
         if (this.escSelectedId.length > 0) {
           Column() {
-            Text($r('app.string.hp_esc_status')) .fontSize(12).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_esc_status')) .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK)
             Text(`${this.escDetail.ticket?.status ?? ''} · ${this.escDetail.assignee ?? '--'}`)
-              .fontSize(10).fontColor(COLOR_SUB).margin({ top: 4 })
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 4 })
             ForEach(this.escDetail.notes ?? [], (note: EscalationNote) => {
               Column() {
-                Text(note.content ?? '').fontSize(10).fontColor(COLOR_INK)
-                Text(`${note.author ?? ''} ${note.created_at ?? ''}`).fontSize(8)
+                Text(note.content ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
+                Text(`${note.author ?? ''} ${note.created_at ?? ''}`).fontSize(Tokens.FONT_EYEBROW)
                   .fontColor(COLOR_MUTED).margin({ top: 2 })
               }.alignItems(HorizontalAlign.Start).width('100%').margin({ top: 8 })
             }, (note: EscalationNote, index: number) => `note-${index}`)
             TextInput({ placeholder: $r('app.string.hp_esc_note'), text: this.escNoteText })
-              .height(44).fontSize(12).backgroundColor('#FBFAFF').borderRadius(12)
+              .height(44).fontSize(Tokens.FONT_BODY).backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
               .border({ width: 1, color: COLOR_BORDER }).padding({ left: 12, right: 12 })
               .onChange((v: string) => { this.escNoteText = v; }).margin({ top: 12 })
-            Text($r('app.string.hp_esc_add_note')).fontSize(11).fontColor(COLOR_PURPLE)
+            Text($r('app.string.hp_esc_add_note')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .width('100%').height(38).textAlign(TextAlign.Center)
-              .backgroundColor('#F4F2FF').borderRadius(19).margin({ top: 8 })
+              .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD).margin({ top: 8 })
               .onClick(() => { this.addEscalationNote(); })
-            Text($r('app.string.hp_esc_close')).fontSize(12).fontColor('#FFFFFF')
+            Text($r('app.string.hp_esc_close')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
               .width('100%').height(42).textAlign(TextAlign.Center)
-              .backgroundColor(COLOR_PURPLE).borderRadius(21).margin({ top: 10 })
+              .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
               .onClick(() => { this.closeEscalation(); })
           }
           .alignItems(HorizontalAlign.Start).width('100%').padding(16)
-          .backgroundColor(COLOR_CARD).borderRadius(20)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         }
       }
@@ -18643,35 +18703,35 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'serviceHub'; })
-          Text($r('app.string.hp_uc_title')).fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.hp_uc_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadCoachMainData(); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
-        Text($r('app.string.ui_coach_workbench_sub')).fontSize(12).fontColor(COLOR_SUB)
+        Text($r('app.string.ui_coach_workbench_sub')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           .margin({ top: 8, bottom: 10 })
         if (this.coachMainBusy) {
           AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_syncing_workbench')) })
         }
         if (this.coachMainError.length > 0) {
-          Text(this.coachMainError).fontSize(11).fontColor(COLOR_ORANGE).lineHeight(17)
+          Text(this.coachMainError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE).lineHeight(17)
         }
         Column() {
           Row() {
-            Text(this.profProfile.display_name ?? $r('app.string.coach')).fontSize(17).fontWeight(FontWeight.Bold)
+            Text(this.profProfile.display_name ?? $r('app.string.coach')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK).layoutWeight(1)
             Text(this.profProfile.status === 'approved' ? $r('app.string.ui_verified') :
-              (this.profProfile.status ?? $r('app.string.ui_unverified'))).fontSize(10)
-              .fontColor(COLOR_PURPLE_DEEP).backgroundColor('#F0EDFF')
-              .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(12)
+              (this.profProfile.status ?? $r('app.string.ui_unverified'))).fontSize(Tokens.FONT_CAPTION)
+              .fontColor(COLOR_PURPLE_DEEP).backgroundColor(Tokens.LAVENDER)
+              .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(Tokens.RADIUS_INPUT)
           }.width('100%')
-          Text(this.profProfile.title ?? $r('app.string.coach')).fontSize(11).fontColor(COLOR_SUB).margin({ top: 4 })
-          Text(this.profProfile.introduction ?? this.textOf($r('app.string.ui_coach_specialties'))).fontSize(10)
+          Text(this.profProfile.title ?? $r('app.string.coach')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 4 })
+          Text(this.profProfile.introduction ?? this.textOf($r('app.string.ui_coach_specialties'))).fontSize(Tokens.FONT_CAPTION)
             .fontColor(COLOR_SUB).maxLines(2).margin({ top: 4 })
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
-        .backgroundColor(COLOR_CARD).borderRadius(22).border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
         Row({ space: 10 }) {
           this.coachStatCard(this.textOf($r('app.string.ui_pending_consult')), `${this.coachPendingCount()}`)
           this.coachStatCard(this.textOf($r('app.string.ui_in_progress')), `${this.coachActiveCount()}`)
@@ -18681,37 +18741,37 @@ onboardingView(): void {
           this.coachStatCard(this.textOf($r('app.string.ui_tickets_overdue')), `${this.profEscStats.overdue ?? 0}`)
         }.width('100%').margin({ top: 10 })
         Text(`工单 ${this.profEscStats.total ?? 0} 个 · 处理中 ${this.profEscStats.in_progress ?? 0} · 已关闭 ${this.profEscStats.closed ?? 0}`)
-          .fontSize(10).fontColor(COLOR_SUB).margin({ top: 8 })
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 8 })
         Column({ space: 8 }) {
-          Text($r('app.string.ui_recent_consults')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_recent_consults')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.profConsults.length === 0) {
-            Text($r('app.string.ui_no_consult_records')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_no_consult_records')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.profConsults.slice(0, 5), (item: ProfessionalConsultation) => {
               Row() {
                 Column({ space: 2 }) {
-                  Text(item.title ?? (item.question ?? $r('app.string.ui_consult'))).fontSize(12).fontColor(COLOR_INK)
+                  Text(item.title ?? (item.question ?? $r('app.string.ui_consult'))).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
                     .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
                   Text(`${item.user_name ?? item.member_name ?? $r('app.string.ui_user_role')} · ${item.status ?? 'open'}`)
-                    .fontSize(9).fontColor(COLOR_SUB)
+                    .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                 }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-                Text(item.status ?? 'open').fontSize(9).fontColor(COLOR_PURPLE_DEEP)
-                  .backgroundColor('#F0EDFF').padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(10)
+                Text(item.status ?? 'open').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
+                  .backgroundColor(Tokens.LAVENDER).padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
               }.width('100%').padding({ top: 6, bottom: 6 })
               .onClick(() => { this.openProConsultation(item); })
             }, (item: ProfessionalConsultation, index: number) => item.id ?? `${index}`)
           }
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
-        .backgroundColor(COLOR_CARD).borderRadius(22).border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
         Column() {
           this.coachMainRow(this.textOf($r('app.string.ui_workbench_consult')), 'coachConsultations')
           this.coachMainRow(this.textOf($r('app.string.hp_escalation_title')), 'escalations')
           this.coachMainRow(this.textOf($r('app.string.ui_coach_profile_auth')), 'coachRegistration')
           this.coachMainRow(this.textOf($r('app.string.ui_back_servicehub')), 'serviceHub')
         }.width('100%').padding({ left: 16, right: 16 }).backgroundColor(COLOR_CARD)
-        .borderRadius(22).border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
+        .borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         Text($r('app.string.ui_coach_data_source'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 12 })
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 12 })
       }.width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, bottom: 40 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
   }
@@ -18719,16 +18779,16 @@ onboardingView(): void {
   @Builder
   private coachStatCard(label: string, value: string): void {
     Column({ space: 4 }) {
-      Text(label).fontSize(10).fontColor(COLOR_SUB)
-      Text(value).fontSize(22).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
+      Text(label).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+      Text(value).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
     }.alignItems(HorizontalAlign.Start).layoutWeight(1).padding(14)
-    .backgroundColor(COLOR_CARD).borderRadius(18).border({ width: 1, color: COLOR_BORDER })
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
   }
 
   @Builder
   private coachMainRow(label: string, target: string): void {
     Row() {
-      Text(label).fontSize(13).fontColor(COLOR_INK).layoutWeight(1)
+      Text(label).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).layoutWeight(1)
       Image($r('app.media.hp_chevron_muted')).width(14).height(14)
     }.width('100%').height(52).alignItems(VerticalAlign.Center)
     .border({ width: { bottom: 1 }, color: COLOR_BORDER })
@@ -18745,67 +18805,67 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'coachMain'; })
-          Text($r('app.string.ui_consult_detail')).fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_consult_detail')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadProConsultation(); })
         }.width('100%').padding({ top: 14 })
         if (this.proConsultBusy) {
           AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_syncing_consult')) })
         }
         if (this.proConsultError.length > 0) {
-          Text(this.proConsultError).fontSize(11).fontColor(COLOR_ORANGE).lineHeight(17)
+          Text(this.proConsultError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE).lineHeight(17)
         }
         Column({ space: 4 }) {
           Text(this.selectedProConsultation.title ?? (this.selectedProConsultation.question ?? $r('app.string.ui_consult')))
-            .fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text(`${this.proConsultDetail.consultation?.user_name ?? this.proConsultDetail.consultation?.member_name ?? $r('app.string.ui_user_role')} · ${this.proConsultDetail.consultation?.status ?? this.selectedProConsultation.status ?? 'open'}`)
-            .fontSize(10).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Text(this.proConsultDetail.consultation?.question ?? this.selectedProConsultation.question ?? '')
-            .fontSize(11).fontColor(COLOR_INK).lineHeight(17).margin({ top: 4 })
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17).margin({ top: 4 })
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
-        .backgroundColor(COLOR_CARD).borderRadius(20).border({ width: 1, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
         Column({ space: 8 }) {
-          Text($r('app.string.ui_msg_records')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_msg_records')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if ((this.proConsultDetail.messages ?? []).length === 0) {
-            Text($r('app.string.ui_no_messages')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_no_messages')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.proConsultDetail.messages ?? [], (message: ProfessionalMessage) => {
               Column({ space: 3 }) {
-                Text(message.role ?? message.sender ?? $r('app.string.ui_user_role')).fontSize(9).fontColor(COLOR_MUTED)
-                Text(message.content ?? '').fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+                Text(message.role ?? message.sender ?? $r('app.string.ui_user_role')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
+                Text(message.content ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
               }.alignItems(HorizontalAlign.Start).width('100%').padding(10)
-              .backgroundColor('#F7F5FF').borderRadius(12)
+              .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
             }, (message: ProfessionalMessage, index: number) => message.id ?? `${index}`)
           }
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
-        .backgroundColor(COLOR_CARD).borderRadius(20).border({ width: 1, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
         Column({ space: 8 }) {
-          Text($r('app.string.ui_reply_user')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_reply_user')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           TextInput({ text: this.proReplyText, placeholder: $r('app.string.ui_reply_ph') })
-            .fontSize(12).height(44).backgroundColor('#F7F5FF').borderRadius(12)
+            .fontSize(Tokens.FONT_BODY).height(44).backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
             .onChange((value: string) => { this.proReplyText = value; })
           Row() {
-            Text($r('app.string.ui_send_reply')).fontSize(12).fontColor('#FFFFFF')
+            Text($r('app.string.ui_send_reply')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
           }.width('100%').height(42).justifyContent(FlexAlign.Center)
-          .backgroundColor(COLOR_PURPLE).borderRadius(21)
+          .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.sendProReply(); })
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
-        .backgroundColor(COLOR_CARD).borderRadius(20).border({ width: 1, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
         Column({ space: 8 }) {
-          Text($r('app.string.ui_end_consult_advice')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_end_consult_advice')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           TextInput({ text: this.proFinalAdvice, placeholder: $r('app.string.ui_final_advice_ph') })
-            .fontSize(12).height(44).backgroundColor('#F7F5FF').borderRadius(12)
+            .fontSize(Tokens.FONT_BODY).height(44).backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
             .onChange((value: string) => { this.proFinalAdvice = value; })
           Row() {
-            Text($r('app.string.ui_end_submit_advice')).fontSize(12).fontColor('#FFFFFF')
+            Text($r('app.string.ui_end_submit_advice')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
           }.width('100%').height(42).justifyContent(FlexAlign.Center)
-          .backgroundColor(COLOR_GREEN).borderRadius(21)
+          .backgroundColor(COLOR_GREEN).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.finalizeProConsultation(); })
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
-        .backgroundColor(COLOR_CARD).borderRadius(20).border({ width: 1, color: COLOR_BORDER })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
       }.width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, bottom: 40 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
   }
@@ -18815,62 +18875,62 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'serviceHub'; })
-          Text($r('app.string.hp_coach_reg_title')).fontSize(20).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_coach_reg_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadProfessionalProfile(); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         Column() {
           Row() {
-            Text($r('app.string.hp_prof_status')).fontSize(11).fontColor(COLOR_SUB).layoutWeight(1)
-            Text(this.profProfile.status ?? 'none').fontSize(10).fontColor('#FFFFFF')
+            Text($r('app.string.hp_prof_status')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
+            Text(this.profProfile.status ?? 'none').fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
               .backgroundColor(this.profProfile.status === 'approved' ? COLOR_GREEN : COLOR_HERMES)
-              .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(10)
+              .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(Tokens.RADIUS_INPUT)
           }.width('100%')
           if ((this.profProfile.status_reason ?? '').length > 0) {
-            Text(this.profProfile.status_reason ?? '').fontSize(9).fontColor(COLOR_SUB)
+            Text(this.profProfile.status_reason ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               .margin({ top: 4 })
           }
           TextInput({ placeholder: $r('app.string.hp_prof_name'), text: this.profName })
-            .height(46).fontSize(13).backgroundColor('#FBFAFF').borderRadius(12)
+            .height(46).fontSize(Tokens.FONT_BODY).backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
             .border({ width: 1, color: COLOR_BORDER }).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.profName = v; }).margin({ top: 10 })
           TextInput({ placeholder: $r('app.string.hp_prof_title'), text: this.profTitle })
-            .height(46).fontSize(13).backgroundColor('#FBFAFF').borderRadius(12)
+            .height(46).fontSize(Tokens.FONT_BODY).backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
             .border({ width: 1, color: COLOR_BORDER }).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.profTitle = v; }).margin({ top: 10 })
           TextInput({ placeholder: $r('app.string.hp_prof_specialties'), text: this.profSpecialties })
-            .height(46).fontSize(13).backgroundColor('#FBFAFF').borderRadius(12)
+            .height(46).fontSize(Tokens.FONT_BODY).backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
             .border({ width: 1, color: COLOR_BORDER }).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.profSpecialties = v; }).margin({ top: 10 })
           TextInput({ placeholder: $r('app.string.hp_prof_intro'), text: this.profIntro })
-            .height(46).fontSize(13).backgroundColor('#FBFAFF').borderRadius(12)
+            .height(46).fontSize(Tokens.FONT_BODY).backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
             .border({ width: 1, color: COLOR_BORDER }).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.profIntro = v; }).margin({ top: 10 })
           TextInput({ placeholder: $r('app.string.hp_prof_price'), text: this.profPrice })
-            .height(46).fontSize(13).type(InputType.Number).backgroundColor('#FBFAFF').borderRadius(12)
+            .height(46).fontSize(Tokens.FONT_BODY).type(InputType.Number).backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
             .border({ width: 1, color: COLOR_BORDER }).padding({ left: 12, right: 12 })
             .onChange((v: string) => { this.profPrice = v; }).margin({ top: 10 })
           if (this.profError.length > 0) {
-            Text(this.profError).fontSize(10).fontColor('#B42318').margin({ top: 8 })
+            Text(this.profError).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH).margin({ top: 8 })
           }
           Row() {
-            Text($r('app.string.hp_uc_save')).fontSize(13).fontColor('#FFFFFF')
+            Text($r('app.string.hp_uc_save')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
           }
           .width('100%').height(42).justifyContent(FlexAlign.Center)
-          .backgroundColor(COLOR_PURPLE).borderRadius(21).margin({ top: 14 })
+          .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 14 })
           .opacity(this.profBusy ? 0.6 : 1)
           .onClick(() => { this.saveProfessionalProfile(); })
-          Text($r('app.string.hp_uc_submit')).fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hp_uc_submit')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .width('100%').height(42).textAlign(TextAlign.Center)
-            .backgroundColor('#F4F2FF').borderRadius(21).margin({ top: 10 })
+            .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
             .onClick(() => { this.submitProfessionalProfile(); })
         }
         .alignItems(HorizontalAlign.Start).width('100%').padding(16)
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -18890,11 +18950,11 @@ onboardingView(): void {
   @Builder
   private ucFeatureCard(label: ResourceStr, desc: string, target: string): void {
     Column() {
-      Text(label).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-      Text(desc).fontSize(10).fontColor(COLOR_SUB).lineHeight(16).margin({ top: 4 })
+      Text(label).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+      Text(desc).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16).margin({ top: 4 })
     }
     .alignItems(HorizontalAlign.Start).width('100%').padding(16)
-    .backgroundColor(COLOR_CARD).borderRadius(20)
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
     .onClick(() => { this.ucTab = target; })
   }
@@ -18904,30 +18964,30 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text('COACH CARE').fontSize(9).fontWeight(FontWeight.Medium).letterSpacing(1.44)
+          Text('COACH CARE').fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium).letterSpacing(1.44)
             .fontColor(COLOR_PURPLE).layoutWeight(1)
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
-        Text(this.ucTitle()).fontSize(24).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+        Text(this.ucTitle()).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           .margin({ top: 4 })
         if (this.ucTab === 'dashboard') {
           Stack({ alignContent: Alignment.TopEnd }) {
             Column()
-              .width(120).height(120).borderRadius(60).backgroundColor('#DCD5FF').opacity(0.35)
+              .width(120).height(120).borderRadius(Tokens.RADIUS_CARD).backgroundColor(Tokens.LILAC).opacity(0.35)
               .position({ right: -30, top: -40 })
             Column() {
-              Text('WELCOME BACK').fontSize(9).fontWeight(FontWeight.Medium).letterSpacing(1.26)
+              Text('WELCOME BACK').fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium).letterSpacing(1.26)
                 .fontColor(COLOR_PURPLE)
               Text(this.accountName.length > 0 ? this.accountName : '--')
-                .fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).margin({ top: 6 })
-              Text($r('app.string.hp_uc_sub')).fontSize(10).fontColor(COLOR_SUB).margin({ top: 4 })
+                .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK).margin({ top: 6 })
+              Text($r('app.string.hp_uc_sub')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 4 })
             }.alignItems(HorizontalAlign.Start).padding(20)
           }
-          .width('100%').borderRadius(28).clip(true).margin({ top: 14 })
-          .linearGradient({ angle: 90, colors: [['#E9E3FF', 0.0], ['#F1EEFF', 0.55], ['#EAF8F4', 1.0]] })
+          .width('100%').borderRadius(Tokens.RADIUS_CARD).clip(true).margin({ top: 14 })
+          .linearGradient({ angle: 90, colors: [[Tokens.LAVENDER, 0.0], [Tokens.LAVENDER, 0.55], [Tokens.BG, 1.0]] })
           Row() {
-            Text($r('app.string.hp_uc_work')).fontSize(12).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_uc_work')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_SUB).layoutWeight(1)
           }.width('100%').margin({ top: 16 })
           this.ucFeatureCard($r('app.string.hp_uc_consult'),
@@ -18936,9 +18996,9 @@ onboardingView(): void {
           this.ucFeatureCard($r('app.string.hp_uc_escalation'),
             this.textOf($r('app.string.hp_uc_empty')), 'escalations')
           this.ucFeatureCard($r('app.string.hp_uc_profile'), '--', 'profile')
-          Text($r('app.string.hp_uc_logout')).fontSize(12).fontColor(COLOR_HERMES)
+          Text($r('app.string.hp_uc_logout')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_HERMES)
             .width('100%').height(44).textAlign(TextAlign.Center)
-            .backgroundColor('#FFF1EE').borderRadius(22).margin({ top: 18 })
+            .backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_CARD).margin({ top: 18 })
             .onClick(() => {
               AlertDialog.show({
                 title: this.textOf($r('app.string.hp_uc_logout')),
@@ -18954,24 +19014,24 @@ onboardingView(): void {
               });
             })
         } else if (this.ucTab === 'consultations') {
-          Text($r('app.string.hp_uc_empty')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.hp_uc_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .lineHeight(17).margin({ top: 16 })
         } else if (this.ucTab === 'escalations') {
-          Text($r('app.string.hp_uc_empty')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.hp_uc_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .lineHeight(17).margin({ top: 16 })
         } else {
-          Text($r('app.string.hp_uc_profile')).fontSize(12).fontColor(COLOR_SUB).margin({ top: 16 })
-          Text($r('app.string.hp_pending_online')).fontSize(10).fontColor(COLOR_MUTED)
+          Text($r('app.string.hp_uc_profile')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 16 })
+          Text($r('app.string.hp_pending_online')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_MUTED)
             .lineHeight(16).margin({ top: 8 })
           Row() {
-            Text($r('app.string.hp_uc_save')).fontSize(13).fontColor('#FFFFFF')
+            Text($r('app.string.hp_uc_save')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
           }
           .width('100%').height(42).justifyContent(FlexAlign.Center)
-          .backgroundColor(COLOR_PURPLE).borderRadius(21).margin({ top: 16 })
+          .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 16 })
           .onClick(() => { promptAction.showToast({ message: this.textOf($r('app.string.hp_pending_online')) }); })
-          Text($r('app.string.hp_uc_submit')).fontSize(12).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hp_uc_submit')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .width('100%').height(42).textAlign(TextAlign.Center)
-            .backgroundColor('#F4F2FF').borderRadius(21).margin({ top: 10 })
+            .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
             .onClick(() => { promptAction.showToast({ message: this.textOf($r('app.string.hp_pending_online')) }); })
         }
       }
@@ -18985,7 +19045,7 @@ onboardingView(): void {
   @Builder
   private uuRow(label: ResourceStr, target: string): void {
     Row() {
-      Text(label).fontSize(14).fontColor(COLOR_INK).layoutWeight(1)
+      Text(label).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK).layoutWeight(1)
       Image($r('app.media.hp_chevron_muted')).width(14).height(14)
     }
     .width('100%').height(52).alignItems(VerticalAlign.Center)
@@ -19001,12 +19061,12 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.hp_uu_dashboard')).fontSize(9).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_uu_dashboard')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
             .letterSpacing(1.44).fontColor(COLOR_PURPLE).layoutWeight(1)
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
-        Text($r('app.string.hp_uu_title')).fontSize(24).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_uu_title')).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 4, bottom: 6 })
         this.uuRow($r('app.string.hp_care_edit'), 'profileEdit')
         this.uuRow($r('app.string.health_records'), 'records')
@@ -19031,36 +19091,36 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('MEMBERSHIP').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.hui_2efda4632a73')).fontSize(20).fontWeight(FontWeight.Medium)
+            Text('MEMBERSHIP').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.hui_2efda4632a73')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadProfile(); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         // ===== 当前套餐 =====
         Column() {
-          Text($r('app.string.hp_tk_plan_title')).fontSize(15).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_tk_plan_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Text(this.tpl($r('app.string.tpl_membership_status'),
             [`${this.membership.status ?? this.textOf($r('app.string.w_unknown'))}`]))
-            .fontSize(11).fontColor(COLOR_SUB).margin({ top: 3 })
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 3 })
           if (this.hasAnyQuotaFeature()) {
-            Text(this.membershipSummaryLine()).fontSize(10).fontColor(COLOR_PURPLE_DEEP)
+            Text(this.membershipSummaryLine()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE_DEEP)
               .margin({ top: 3 })
             Row() {
               Text(this.tpl($r('app.string.hp_tk_plan_line'),
                 [`${this.membership.days_left ?? 0}`, `${this.membership.days_left ?? 0}`]))
-                .fontSize(9).fontColor(COLOR_MUTED).layoutWeight(1)
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).layoutWeight(1)
             }.width('100%').margin({ top: 4 })
           } else {
-            Text($r('app.string.m_no_quota')).fontSize(10).fontColor(COLOR_SUB).margin({ top: 3 })
+            Text($r('app.string.m_no_quota')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 3 })
           }
-          Text($r('app.string.hp_tk_entry_link')).fontSize(11).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_tk_entry_link')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE).margin({ top: 8 })
             .onClick(() => {
               this.tokenReqFeature = 'chat';
@@ -19069,48 +19129,48 @@ onboardingView(): void {
             })
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         // ===== 当前权益（剩余天数/有效期/额度三行/家庭席位）=====
         Column() {
           Row() {
-            Text($r('app.string.hp_benefits_title')).fontSize(15).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_benefits_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK).layoutWeight(1)
             if (this.membership.trial === true) {
-              Text($r('app.string.hp_benefit_trial')).fontSize(9).fontColor('#FFFFFF')
+              Text($r('app.string.hp_benefit_trial')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
                 .backgroundColor(COLOR_PURPLE).padding({ left: 8, right: 8, top: 2, bottom: 2 })
-                .borderRadius(10)
+                .borderRadius(Tokens.RADIUS_INPUT)
             }
           }.width('100%').alignItems(VerticalAlign.Center)
           Text(membershipValidityText(this.membership.days_left ?? 0,
-            this.membership.expires_at ?? '')).fontSize(11).fontWeight(FontWeight.Medium)
+            this.membership.expires_at ?? '')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE_DEEP).margin({ top: 8 })
           Row() {
-            Text($r('app.string.hp_benefit_seats')).fontSize(11).fontColor(COLOR_SUB).layoutWeight(1)
+            Text($r('app.string.hp_benefit_seats')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
             Text(membershipSeatsText(this.membership.plan_type ?? '',
-              this.membership.quota?.seats ?? 0)).fontSize(11).fontColor(COLOR_INK)
+              this.membership.quota?.seats ?? 0)).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           }.width('100%').margin({ top: 6 })
           Divider().color(COLOR_BORDER).margin({ top: 8, bottom: 6 })
-          Text($r('app.string.hp_benefit_quota')).fontSize(10).fontWeight(FontWeight.Medium)
+          Text($r('app.string.hp_benefit_quota')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           if (this.benefitsQuotaRows().length > 0) {
             ForEach(this.benefitsQuotaRows(), (row: QuotaRow) => {
-              Text(row.text).fontSize(10).fontColor(COLOR_INK).margin({ top: 5 })
+              Text(row.text).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).margin({ top: 5 })
             }, (row: QuotaRow) => `q-${row.key}`)
           } else {
-            Text(membershipNoQuotaHint()).fontSize(10).fontColor(COLOR_SUB).margin({ top: 4 })
+            Text(membershipNoQuotaHint()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 4 })
           }
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         // ===== TOKEN 余额 =====
         Column() {
           Row() {
-            Text($r('app.string.hp_tk_balance')).fontSize(15).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_tk_balance')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK).layoutWeight(1)
             Text(this.tpl($r('app.string.hp_tk_tokens'), [`${this.tokBalance}`]))
-              .fontSize(24).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
+              .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
           }
           .width('100%').alignItems(VerticalAlign.Center)
           .gesture(LongPressGesture().onAction(() => {
@@ -19119,44 +19179,44 @@ onboardingView(): void {
             this.tokenReqRequired = 1;
             this.tokenReqVisible = true;
           }))
-          Text(this.tokenBalanceSummary()).fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
-          Text($r('app.string.ui_token_center_arrow')).fontSize(10).fontColor(COLOR_PURPLE).margin({ top: 8 })
+          Text(this.tokenBalanceSummary()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).margin({ top: 2 })
+          Text($r('app.string.ui_token_center_arrow')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).margin({ top: 8 })
             .onClick(() => { this.loadTokenData(); this.page = 'tokenCenter'; })
           Row() {
             Text(this.tpl($r('app.string.hp_tk_total_bought'), [`${this.tokPurchased}`]))
-              .fontSize(9).fontColor(COLOR_GREEN).layoutWeight(1)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_GREEN).layoutWeight(1)
             Text(this.tpl($r('app.string.hp_tk_total_used'), [`${this.tokUsed}`]))
-              .fontSize(9).fontColor(COLOR_MUTED)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           }.width('100%').margin({ top: 6 })
         }
         .alignItems(HorizontalAlign.Start).width('100%')
-        .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+        .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
         // ===== 购买 TOKEN（5 档） =====
         this.tokenPacksCard()
         // ===== 流水 / 订单 =====
         this.tokenRecordsCard()
         // ===== 会员套餐 =====
-        Text($r('app.string.ui_member_plans')).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+        Text($r('app.string.ui_member_plans')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           .margin({ top: 18 })
         // ===== 套餐购买/续费（保留原有） =====
         Row({ space: 8 }) {
-          Button($r('app.string.m_personal')).fontSize(12).height(38).layoutWeight(1)
-            .backgroundColor(this.membershipPlanType === 'personal' ? COLOR_PURPLE : '#F4F2FF')
-            .fontColor(this.membershipPlanType === 'personal' ? '#FFFFFF' : COLOR_PURPLE)
+          Button($r('app.string.m_personal')).fontSize(Tokens.FONT_BODY).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+            .backgroundColor(this.membershipPlanType === 'personal' ? COLOR_PURPLE : Tokens.BG)
+            .fontColor(this.membershipPlanType === 'personal' ? Tokens.SURFACE : COLOR_PURPLE)
             .onClick(() => { this.membershipPlanType = 'personal'; this.syncMembershipSelection(); })
-          Button($r('app.string.m_family')).fontSize(12).height(38).layoutWeight(1)
-            .backgroundColor(this.membershipPlanType === 'family' ? COLOR_PURPLE : '#F4F2FF')
-            .fontColor(this.membershipPlanType === 'family' ? '#FFFFFF' : COLOR_PURPLE)
+          Button($r('app.string.m_family')).fontSize(Tokens.FONT_BODY).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+            .backgroundColor(this.membershipPlanType === 'family' ? COLOR_PURPLE : Tokens.BG)
+            .fontColor(this.membershipPlanType === 'family' ? Tokens.SURFACE : COLOR_PURPLE)
             .onClick(() => { this.membershipPlanType = 'family'; this.syncMembershipSelection(); })
         }.width('100%').padding({ left: 16, right: 16 }).margin({ top: 16 })
         Scroll() {
           Row({ space: 8 }) {
             ForEach(this.membershipTiers(), (tier: number) => {
-              Text(this.tpl($r('app.string.m_price_year'), [`${tier}`])).fontSize(11)
-                .fontColor(this.selectedPlanTier() === tier ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(this.selectedPlanTier() === tier ? COLOR_PURPLE : '#F4F2FF')
-                .padding({ left: 12, right: 12, top: 8, bottom: 8 }).borderRadius(17)
+              Text(this.tpl($r('app.string.m_price_year'), [`${tier}`])).fontSize(Tokens.FONT_CAPTION)
+                .fontColor(this.selectedPlanTier() === tier ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(this.selectedPlanTier() === tier ? COLOR_PURPLE : Tokens.BG)
+                .padding({ left: 12, right: 12, top: 8, bottom: 8 }).borderRadius(Tokens.RADIUS_CARD)
                 .onClick(() => { this.membershipTier = tier; })
             }, (tier: number) => `tier-${tier}`)
           }.padding({ left: 16, right: 16 })
@@ -19166,70 +19226,70 @@ onboardingView(): void {
           Column() {
             Text(this.membershipPlanType === 'family' ?
               this.textOf($r('app.string.m_family')) : this.textOf($r('app.string.m_personal')))
-              .fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
             Text(this.membershipPlanType === 'family' ?
               this.tpl($r('app.string.m_price_person'),
                 [`${(this.selectedPlanUnitCents() / 100).toFixed(0)}`]) :
               this.tpl($r('app.string.m_price_year'),
                 [`${(this.selectedPlanUnitCents() / 100).toFixed(0)}`]))
-              .fontSize(24).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE).margin({ top: 4 })
-            Text(this.selectedPlanQuotaLine()).fontSize(9).fontColor(COLOR_SUB).margin({ top: 3 })
+              .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE).margin({ top: 4 })
+            Text(this.selectedPlanQuotaLine()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).margin({ top: 3 })
             if (this.membershipPlanType === 'family') {
-              Text(this.selectedPlanFamilyBonusLine()).fontSize(9).fontColor(COLOR_PURPLE)
+              Text(this.selectedPlanFamilyBonusLine()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
                 .margin({ top: 2 })
             }
             if (this.membershipPlanType === 'family') {
-              Text($r('app.string.m_family_hint')).fontSize(9).fontColor(COLOR_SUB)
+              Text($r('app.string.m_family_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                 .lineHeight(13).margin({ top: 4 })
-              Text($r('app.string.m_family_bonus_title')).fontSize(9).fontColor(COLOR_GREEN)
+              Text($r('app.string.m_family_bonus_title')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_GREEN)
                 .lineHeight(13).margin({ top: 2 })
             }
             if (this.selectedPlanFeatureLimit('ai_chat') > 0) {
-              Text($r('app.string.m_plan_quota_title')).fontSize(12).fontWeight(FontWeight.Medium)
+              Text($r('app.string.m_plan_quota_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
                 .fontColor(COLOR_INK).margin({ top: 10 })
               Row() {
-                Text($r('app.string.m_feature_ai')).fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
+                Text($r('app.string.m_feature_ai')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
                 Text(this.tpl($r('app.string.m_plan_quota_line'),
-                  [`${this.selectedPlanFeatureLimit('ai_chat')}`])).fontSize(10).fontColor(COLOR_INK)
+                  [`${this.selectedPlanFeatureLimit('ai_chat')}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               }.width('100%').margin({ top: 3 })
               Row() {
-                Text($r('app.string.m_feature_report')).fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
+                Text($r('app.string.m_feature_report')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
                 Text(this.tpl($r('app.string.m_plan_quota_line'),
-                  [`${this.selectedPlanFeatureLimit('report_parse')}`])).fontSize(10).fontColor(COLOR_INK)
+                  [`${this.selectedPlanFeatureLimit('report_parse')}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               }.width('100%').margin({ top: 2 })
               Row() {
-                Text($r('app.string.m_feature_analysis')).fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
+                Text($r('app.string.m_feature_analysis')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
                 Text(this.tpl($r('app.string.m_plan_quota_line'),
-                  [`${this.selectedPlanFeatureLimit('health_analysis')}`])).fontSize(10).fontColor(COLOR_INK)
+                  [`${this.selectedPlanFeatureLimit('health_analysis')}`])).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               }.width('100%').margin({ top: 2 })
-              Text($r('app.string.m_quota_note')).fontSize(8).fontColor(COLOR_MUTED)
+              Text($r('app.string.m_quota_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
                 .lineHeight(11).margin({ top: 4 })
             }
             Row() {
               Text(this.membershipBusy ? $r('app.string.m_busy') :
                 ((this.membership.tier_yuan ?? 0) === this.selectedPlanTier() ?
                   $r('app.string.m_renew') : $r('app.string.m_buy')))
-                .fontSize(13).fontColor('#FFFFFF')
+                .fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
             }
             .width('100%').height(42).justifyContent(FlexAlign.Center)
-            .backgroundColor(COLOR_PURPLE).borderRadius(21).margin({ top: 8 })
+            .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 8 })
             .enabled(!this.membershipBusy)
             .onClick(() => { this.purchasePlan(this.membershipPlanType); })
           }
           .alignItems(HorizontalAlign.Start).width('100%')
-          .padding(16).backgroundColor(COLOR_CARD).borderRadius(24)
+          .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 12 })
         }
         Column({ space: 4 }) {
-          Text($r('app.string.ui_note')).fontSize(15).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_note')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Text($r('app.string.ui_member_sim_note'))
-            .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20).margin({ top: 12 })
-        Text($r('app.string.m_price_only_hint')).fontSize(9).fontColor(COLOR_MUTED)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).margin({ top: 12 })
+        Text($r('app.string.m_price_only_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .margin({ top: 12 })
-        Text($r('app.string.hp_tk_refund')).fontSize(8).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_tk_refund')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(12).margin({ top: 8 })
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -19244,19 +19304,19 @@ onboardingView(): void {
     Scroll() {
       Column() {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'membership'; })
-          Text($r('app.string.ui_token_center')).fontSize(20).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          Text($r('app.string.ui_token_center')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTokenData(); })
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         Row() {
-          Text($r('app.string.hp_tk_balance')).fontSize(13).fontColor(COLOR_SUB).layoutWeight(1)
+          Text($r('app.string.hp_tk_balance')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).layoutWeight(1)
           Text(this.tpl($r('app.string.hp_tk_tokens'), [`${this.tokBalance}`]))
-            .fontSize(26).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
+            .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
         }.width('100%').padding({ left: 20, right: 20, top: 18, bottom: 6 })
-        Text(this.tokenBalanceSummary()).fontSize(10).fontColor(COLOR_SUB)
+        Text(this.tokenBalanceSummary()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           .width('100%').padding({ left: 20, right: 20, bottom: 10 })
         this.tokenPacksCard()
         this.tokenRecordsCard()
@@ -19269,30 +19329,30 @@ onboardingView(): void {
   private coachesView(): void {
     Column({ space: 10 }) {
       Row() {
-        Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+        Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'me'; })
-        Text($r('app.string.coach')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text($r('app.string.coach')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
-        Text($r('app.string.my_consultations')).fontSize(12).fontColor(COLOR_PURPLE)
+        Text($r('app.string.my_consultations')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openMyConsultations(); })
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading && this.coaches.length === 0) {
-        Text($r('app.string.no_coach')).fontSize(12).fontColor(COLOR_SUB).padding(16)
+        Text($r('app.string.no_coach')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).padding(16)
       } else if (this.coaches.length > 0) {
         Scroll() {
           Column({ space: 8 }) {
             ForEach(this.coaches, (coach: CoachListItem) => {
               Column({ space: 3 }) {
-                Text(coach.realName ?? $r('app.string.coach')).fontSize(14).fontWeight(FontWeight.Bold)
+                Text(coach.realName ?? $r('app.string.coach')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK)
-                Text(this.tpl($r('app.string.tpl_coach_meta_short'), [`${coach.city ?? ''}`, `${coach.yearsExperience ?? 0}`])).fontSize(10)
+                Text(this.tpl($r('app.string.tpl_coach_meta_short'), [`${coach.city ?? ''}`, `${coach.yearsExperience ?? 0}`])).fontSize(Tokens.FONT_CAPTION)
                   .fontColor(COLOR_SUB)
-                Text(coach.introduction ?? '').fontSize(11).fontColor(COLOR_INK).maxLines(2)
+                Text(coach.introduction ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).maxLines(2)
                 Text(this.tpl($r('app.string.tpl_coach_online_rating'), [`${coach.isOnline ? this.textOf($r('app.string.w_online')) : this.textOf($r('app.string.w_offline'))}`, `${coach.rating ?? '--'}`]))
-                  .fontSize(10).fontColor(COLOR_PURPLE)
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-              .backgroundColor(COLOR_CARD).borderRadius(16)
+              .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => {
                 if (coach.accountId) {
                   this.openCoachDetail(coach.accountId);
@@ -19398,71 +19458,654 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text(this.textOf($r('app.string.sc_title'))).fontSize(20).fontWeight(FontWeight.Bold)
+          Text(this.textOf($r('app.string.sc_title'))).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         Row({ space: 8 }) {
-          Text(this.textOf($r('app.string.sc_daily'))).fontSize(12).height(34).layoutWeight(1)
+          Text(this.textOf($r('app.string.sc_daily'))).fontSize(Tokens.FONT_BODY).height(34).layoutWeight(1)
             .textAlign(TextAlign.Center)
-            .fontColor(this.shareTab === 'daily' ? '#FFFFFF' : COLOR_PURPLE)
-            .backgroundColor(this.shareTab === 'daily' ? COLOR_PURPLE : '#F4F2FF').borderRadius(17)
+            .fontColor(this.shareTab === 'daily' ? Tokens.SURFACE : COLOR_PURPLE)
+            .backgroundColor(this.shareTab === 'daily' ? COLOR_PURPLE : Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
             .onClick(() => { this.shareTab = 'daily'; })
-          Text(this.textOf($r('app.string.sc_weekly'))).fontSize(12).height(34).layoutWeight(1)
+          Text(this.textOf($r('app.string.sc_weekly'))).fontSize(Tokens.FONT_BODY).height(34).layoutWeight(1)
             .textAlign(TextAlign.Center)
-            .fontColor(this.shareTab === 'weekly' ? '#FFFFFF' : COLOR_PURPLE)
-            .backgroundColor(this.shareTab === 'weekly' ? COLOR_PURPLE : '#F4F2FF').borderRadius(17)
+            .fontColor(this.shareTab === 'weekly' ? Tokens.SURFACE : COLOR_PURPLE)
+            .backgroundColor(this.shareTab === 'weekly' ? COLOR_PURPLE : Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
             .onClick(() => { this.shareTab = 'weekly'; })
         }.width('100%').padding({ left: 16, right: 16 })
         Column({ space: 6 }) {
-          Text(this.textOf($r('app.string.sc_brand_note'))).fontSize(10).fontColor(COLOR_PURPLE)
+          Text(this.textOf($r('app.string.sc_brand_note'))).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           Text(this.shareTab === 'daily' ? this.textOf($r('app.string.sc_today_title'))
-            : this.textOf($r('app.string.sc_week_title'))).fontSize(18).fontWeight(FontWeight.Bold)
+            : this.textOf($r('app.string.sc_week_title'))).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
-          Text(this.shareCardDateLabel()).fontSize(9).fontColor(COLOR_MUTED)
+          Text(this.shareCardDateLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           if ((this.shareMaskName ? '' : this.accountName).length > 0) {
-            Text(this.accountName).fontSize(12).fontColor(COLOR_SUB)
+            Text(this.accountName).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           }
           ForEach(this.shareCardSummaryLines(), (line: string) => {
-            Text(line).fontSize(12).fontColor(COLOR_INK).width('100%')
+            Text(line).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).width('100%')
           }, (line: string, index: number) => `sc-line-${index}`)
           if ((this.archive.summary ?? '').length > 0) {
-            Text(this.archive.summary ?? '').fontSize(11).fontColor(COLOR_INK).maxLines(4)
+            Text(this.archive.summary ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).maxLines(4)
           }
           if ((this.referral.code ?? '').length > 0 && !this.shareMaskName) {
             Text(this.tpl($r('app.string.sc_invite'), [`${this.referral.code}`]))
-              .fontSize(11).fontColor(COLOR_PURPLE)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           }
-          Text(this.textOf($r('app.string.sc_disclaimer'))).fontSize(8).fontColor(COLOR_MUTED)
+          Text(this.textOf($r('app.string.sc_disclaimer'))).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }
         .id('shareCardRoot')
         .alignItems(HorizontalAlign.Start).padding(18).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .padding({ left: 16, right: 16 })
         Row({ space: 8 }) {
-          Text(this.textOf($r('app.string.sc_privacy_name'))).fontSize(11)
+          Text(this.textOf($r('app.string.sc_privacy_name'))).fontSize(Tokens.FONT_CAPTION)
             .fontColor(this.shareMaskName ? COLOR_PURPLE : COLOR_SUB)
-            .backgroundColor(this.shareMaskName ? '#F0EDFF' : '#FFFFFF').borderRadius(14)
+            .backgroundColor(this.shareMaskName ? Tokens.LAVENDER : Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
             .padding({ left: 10, right: 10, top: 6, bottom: 6 })
             .onClick(() => { this.shareMaskName = !this.shareMaskName; })
-          Text(this.textOf($r('app.string.sc_privacy_metrics'))).fontSize(11)
+          Text(this.textOf($r('app.string.sc_privacy_metrics'))).fontSize(Tokens.FONT_CAPTION)
             .fontColor(this.shareMaskMetrics ? COLOR_PURPLE : COLOR_SUB)
-            .backgroundColor(this.shareMaskMetrics ? '#F0EDFF' : '#FFFFFF').borderRadius(14)
+            .backgroundColor(this.shareMaskMetrics ? Tokens.LAVENDER : Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
             .padding({ left: 10, right: 10, top: 6, bottom: 6 })
             .onClick(() => { this.shareMaskMetrics = !this.shareMaskMetrics; })
         }.width('100%').padding({ left: 16, right: 16 })
         Row({ space: 10 }) {
-          Button(this.textOf($r('app.string.sc_save_action'))).height(42).layoutWeight(1)
-            .fontSize(13).backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button(this.textOf($r('app.string.sc_save_action'))).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+            .fontSize(Tokens.FONT_BODY).backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .enabled(!this.shareSaving)
             .onClick(() => { this.shareCardSave(); })
-          Button(this.textOf($r('app.string.sc_share_action'))).height(42).layoutWeight(1)
-            .fontSize(13).backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Button(this.textOf($r('app.string.sc_share_action'))).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+            .fontSize(Tokens.FONT_BODY).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.shareCardShare(); })
         }.width('100%').padding({ left: 16, right: 16 })
       }.padding({ bottom: 90 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
+  }
+
+
+  // ===================== 对齐 Android LiveLocationActivity：当前位置查询 =====================
+
+
+  // ===================== 对齐 Android HealthAnalysisActivity：健康分析 =====================
+
+  @Builder
+  private healthAnalysisView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'home'; })
+          Column({ space: 2 }) {
+            Text('HEALTH ANALYSIS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ha_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text(this.haLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32'))
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadHealthAnalysis(); })
+        }.width('100%').padding({ top: 14 }).alignItems(VerticalAlign.Center)
+        Text($r('app.string.ha_intro')).fontSize(Tokens.FONT_CAPTION)
+          .fontColor(COLOR_SUB).lineHeight(16)
+        if (this.haSections.length === 0 && !this.haLoading) {
+          Text($r('app.string.ha_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+        }
+        ForEach(this.haSections, (row: string[]) => {
+          Column({ space: 6 }) {
+            Text(row[0]).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+            Text(row[1]).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+          .border({ width: 1, color: COLOR_BORDER })
+        }, (row: string[], index: number) => `ha-${index}`)
+        Text($r('app.string.ha_note')).fontSize(Tokens.FONT_EYEBROW)
+          .fontColor(COLOR_MUTED).lineHeight(14)
+      }.width('100%').padding({ left: 16, right: 16, bottom: 100 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  private async loadHealthAnalysis(): Promise<void> {
+    if (this.memberId.length === 0) return;
+    this.haLoading = true;
+    try {
+      const text = await this.api.analysisOverview(this.memberId);
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const rows: string[][] = [];
+      const summary = `${data?.summary ?? ''}`.trim();
+      if (summary.length > 0) {
+        rows.push([this.textOf($r('app.string.ha_summary')), summary]);
+      }
+      const items = (data?.items ?? []) as Record<string, Object>[];
+      for (const item of items) {
+        const label = `${item.label ?? ''}`.trim();
+        const value = `${item.text ?? item.value ?? ''}`.trim();
+        if (label.length > 0) rows.push([label, value]);
+      }
+      this.haSections = rows;
+    } catch (e) {
+      this.haSections = [];
+    } finally {
+      this.haLoading = false;
+    }
+  }
+
+  // ===================== 对齐 Android XiaozhiBindActivity：语音设备绑定 =====================
+
+  @Builder
+  private xiaozhiBindView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'devices'; })
+          Column({ space: 2 }) {
+            Text('VOICE DEVICE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.xz_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 }).alignItems(VerticalAlign.Center)
+        Column({ space: 8 }) {
+          Text($r('app.string.xz_step')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
+            .fontColor(COLOR_INK)
+          Text($r('app.string.xz_hint')).fontSize(Tokens.FONT_CAPTION)
+            .fontColor(COLOR_SUB).lineHeight(16)
+          if (this.xzCode.length > 0) {
+            Text(this.xzCode).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_PURPLE_DEEP).letterSpacing(8)
+              .width('100%').textAlign(TextAlign.Center).margin({ top: 8 })
+            Text(this.tpl($r('app.string.xz_valid'), [this.xzExpire])).fontSize(Tokens.FONT_EYEBROW)
+              .fontColor(COLOR_MUTED).width('100%').textAlign(TextAlign.Center)
+          }
+          Button(this.xzBusy ? $r('app.string.hp_onb_submitting') : $r('app.string.xz_generate'))
+            .height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
+            .enabled(!this.xzBusy)
+            .onClick(() => { this.generateXiaozhiCode(); })
+          if (this.xzStatus.length > 0) {
+            Text(this.xzStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        .border({ width: 1, color: COLOR_BORDER })
+        Text($r('app.string.xz_note')).fontSize(Tokens.FONT_EYEBROW)
+          .fontColor(COLOR_MUTED).lineHeight(14)
+      }.width('100%').padding({ left: 16, right: 16, bottom: 100 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  private async generateXiaozhiCode(): Promise<void> {
+    if (this.memberId.length === 0) {
+      promptAction.showToast({ message: this.textOf($r('app.string.ll_no_member')) });
+      return;
+    }
+    this.xzBusy = true;
+    try {
+      const text = await this.api.voiceDeviceCode(this.memberId);
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      this.xzCode = `${data?.code ?? data?.pair_code ?? ''}`;
+      this.xzExpire = `${data?.expires_at ?? ''}`;
+      this.xzStatus = this.xzCode.length > 0
+        ? this.textOf($r('app.string.xz_ok')) : this.textOf($r('app.string.xz_failed'));
+    } catch (e) {
+      this.xzStatus = this.textOf($r('app.string.xz_failed')) + `${e}`;
+    } finally {
+      this.xzBusy = false;
+    }
+  }
+
+  // ===================== 对齐 Android CoachEscalationsActivity：升级工单 =====================
+
+  @Builder
+  private coachEscalationsView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'coachMain'; })
+          Column({ space: 2 }) {
+            Text('ESCALATIONS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.es_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text(this.escalationLoading ? $r('app.string.rd_loading') : $r('app.string.g_refresh'))
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadEscalations(); })
+        }.width('100%').padding({ top: 14 }).alignItems(VerticalAlign.Center)
+        Text($r('app.string.es_intro')).fontSize(Tokens.FONT_CAPTION)
+          .fontColor(COLOR_SUB).lineHeight(16)
+        if (this.escalations.length === 0 && !this.escalationLoading) {
+          Text($r('app.string.es_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+        }
+        ForEach(this.escalations, (ticket: EscalationTicket) => {
+          Column({ space: 6 }) {
+            Text(`${ticket.level ?? ''} · ${ticket.status ?? ''}`)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
+            Text(ticket.reason ?? '')
+              .fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).lineHeight(16)
+            Text(`${ticket.created_at ?? ''}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
+          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+          .border({ width: 1, color: COLOR_BORDER })
+        }, (ticket: EscalationTicket, index: number) => `esc-${index}`)
+      }.width('100%').padding({ left: 16, right: 16, bottom: 100 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+
+  // ===================== 对齐 Android MedicationRecordActivity：每日用药记录 =====================
+
+  @Builder
+  private medicationRecordView(): void {
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'goals'; })
+          Column({ space: 2 }) {
+            Text('MEDICATION RECORD').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.mr_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 }).alignItems(VerticalAlign.Center)
+        // 表单卡
+        Column({ space: 8 }) {
+          Text($r('app.string.mr_form_title')).fontSize(Tokens.FONT_SECTION)
+            .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text(`${this.mrDate}  ${this.mrTime}`).fontSize(Tokens.FONT_SECTION)
+            .fontColor(COLOR_PURPLE_DEEP)
+          Button($r('app.string.mr_edit_time')).height(Tokens.BTN_H_SMALL).width('100%')
+            .fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.mrEditTime = true; })
+          TextInput({ placeholder: $r('app.string.mr_content_ph'), text: this.mrContent })
+            .fontSize(Tokens.FONT_BODY).height(80)
+            .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
+            .onChange((v: string) => { this.mrContent = v; })
+          if (this.mrFileName.length > 0) {
+            Text(this.mrParsedText.length > 0
+              ? `${this.textOf($r('app.string.mr_uploaded'))}${this.mrFileName}${this.textOf($r('app.string.mr_parsed'))}`
+              : `${this.textOf($r('app.string.mr_uploaded'))}${this.mrFileName}${this.textOf($r('app.string.mr_unparsed'))}`)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_GREEN)
+          }
+          Button(this.mrUploading ? $r('app.string.mr_uploading') : $r('app.string.mr_upload'))
+            .height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
+            .enabled(!this.mrUploading)
+            .onClick(() => { this.pickMedicationFile(); })
+          Button(this.mrSaving ? $r('app.string.mr_saving') : $r('app.string.mr_save'))
+            .height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
+            .enabled(!this.mrSaving && !this.mrUploading)
+            .onClick(() => { this.saveMedicationRecord(); })
+        }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        .border({ width: 1, color: COLOR_BORDER })
+        // 记录卡
+        Column({ space: 8 }) {
+          Row() {
+            Text($r('app.string.mr_list_title')).fontSize(Tokens.FONT_SECTION)
+              .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+            Text(this.tpl($r('app.string.mr_count'), [`${this.mrRecords.length}`]))
+              .fontSize(Tokens.FONT_SECTION).fontColor(COLOR_PURPLE_DEEP)
+          }.width('100%')
+          if (this.mrRecords.length === 0) {
+            Text($r('app.string.mr_empty')).fontSize(Tokens.FONT_BODY)
+              .fontColor(COLOR_SUB).lineHeight(16)
+          } else {
+            ForEach(this.mrRecords, (item: MedicationRecordItem) => {
+              Column({ space: 4 }) {
+                Row() {
+                  Text(`${item.record_date ?? ''} ${item.record_time ?? ''}`)
+                    .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
+                    .fontColor(COLOR_INK).layoutWeight(1)
+                  Text($r('app.string.mr_delete')).fontSize(Tokens.FONT_CAPTION)
+                    .fontColor(COLOR_PURPLE)
+                    .onClick(() => { this.deleteMedicationRecord(item.id ?? ''); })
+                }.width('100%')
+                Text((item.content ?? '').length > 0 ? item.content ?? ''
+                  : this.textOf($r('app.string.mr_uploaded_prescription')))
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(15)
+                if ((item.parsed_text ?? '').length > 0) {
+                  Text($r('app.string.mr_parsed_flag')).fontSize(Tokens.FONT_EYEBROW)
+                    .fontColor(COLOR_GREEN)
+                }
+              }.alignItems(HorizontalAlign.Start).width('100%')
+              .padding({ top: 8, bottom: 8 })
+              .border({ width: { bottom: 1 }, color: COLOR_BORDER })
+            }, (item: MedicationRecordItem, index: number) => `mr-${item.id ?? index}`)
+          }
+        }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        .border({ width: 1, color: COLOR_BORDER })
+      }.width('100%').padding({ left: 18, right: 18, bottom: 100 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  private async loadMedicationRecords(): Promise<void> {
+    if (this.memberId.length === 0) {
+      this.mrStatus = this.textOf($r('app.string.mr_no_member'));
+      this.mrRecords = [];
+      return;
+    }
+    try {
+      const text = await this.api.medicationRecords(this.memberId);
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      const collected: MedicationRecordItem[] = [];
+      const rawItems = data?.items;
+      if (rawItems !== undefined) {
+        const list = rawItems as MedicationRecordItem[];
+        for (const one of list) {
+          collected.push(one);
+        }
+      }
+      this.mrRecords = collected;
+    } catch (e) {
+      this.mrRecords = [];
+      this.mrStatus = this.textOf($r('app.string.mr_load_failed'));
+    }
+  }
+
+  private async saveMedicationRecord(): Promise<void> {
+    if (this.mrSaving) return;
+    if (this.mrContent.trim().length === 0 && this.mrParsedText.length === 0) {
+      promptAction.showToast({ message: this.textOf($r('app.string.mr_need_content')) });
+      return;
+    }
+    this.mrSaving = true;
+    try {
+      const body: Record<string, Object> = {
+        'content': this.mrContent.trim().length > 0 ? this.mrContent.trim() : this.mrParsedText,
+        'record_date': this.mrDate,
+        'record_time': this.mrTime,
+        'source': 'manual'
+      };
+      await this.api.createMedicationRecord(this.memberId, JSON.stringify(body));
+      promptAction.showToast({ message: this.textOf($r('app.string.mr_saved')) });
+      this.mrContent = '';
+      this.mrParsedText = '';
+      this.mrFileName = '';
+      this.resetMedicationTime();
+      await this.loadMedicationRecords();
+    } catch (e) {
+      promptAction.showToast({ message: `${this.textOf($r('app.string.mr_save_failed'))}${e}` });
+    } finally {
+      this.mrSaving = false;
+    }
+  }
+
+  private async deleteMedicationRecord(recordId: string): Promise<void> {
+    if (recordId.length === 0) return;
+    try {
+      await this.api.deleteMedicationRecord(this.memberId, recordId);
+      promptAction.showToast({ message: this.textOf($r('app.string.mr_deleted')) });
+      await this.loadMedicationRecords();
+    } catch (e) {
+      promptAction.showToast({ message: `${this.textOf($r('app.string.mr_delete_failed'))}${e}` });
+    }
+  }
+
+  private resetMedicationTime(): void {
+    const now = new Date();
+    const pad = (n: number): string => n < 10 ? `0${n}` : `${n}`;
+    this.mrDate = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    this.mrTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  }
+
+  private async pickMedicationFile(): Promise<void> {
+    try {
+      const docPicker = new picker.DocumentViewPicker();
+      const uris = await docPicker.select({ maxSelectNumber: 1 });
+      if (uris.length === 0) return;
+      this.mrUploading = true;
+      this.mrFileName = uris[0].split('/').pop() ?? 'prescription';
+      const doc: HealthDocument =
+        await this.api.uploadDocument(this.memberId, uris[0], this.mrFileName, 'prescription');
+      this.mrDocumentId = doc.id ?? '';
+      promptAction.showToast({ message: this.textOf($r('app.string.mr_uploaded_parsing')) });
+      this.pollMedicationParsed(0);
+    } catch (e) {
+      promptAction.showToast({ message: `${this.textOf($r('app.string.mr_upload_failed'))}${e}` });
+    } finally {
+      this.mrUploading = false;
+    }
+  }
+
+  private async pollMedicationParsed(attempt: number): Promise<void> {
+    if (attempt > 20 || this.mrDocumentId.length === 0) return;
+    try {
+      const doc: HealthDocument = await this.api.document(this.mrDocumentId);
+      const status = doc.status ?? '';
+      if (status === 'parsed' || status === 'failed') {
+        const raw = doc.raw_text ?? '';
+        if (raw.length > 0) {
+          this.mrParsedText = raw;
+          if (this.mrContent.trim().length === 0) {
+            this.mrContent = raw.length > 200 ? raw.substring(0, 200) : raw;
+          }
+        }
+        return;
+      }
+      await new Promise<void>((resolve: () => void) => {
+        setTimeout(() => { resolve(); }, 1500);
+      });
+      this.pollMedicationParsed(attempt + 1);
+    } catch (e) {
+      // 解析是增强项，失败不影响手动填写
+    }
+  }
+
+  @Builder
+  private liveLocationView(): void {
+    Scroll() {
+      Column({ space: 10 }) {
+        Row() {
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
+            .onClick(() => { this.page = 'elderLocation'; })
+          Column({ space: 2 }) {
+            Text('LIVE LOCATION').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ll_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text(this.liveLocLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32'))
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
+            .onClick(() => { this.loadLiveLocationMembers(); })
+        }.width('100%').padding({ top: 14 }).alignItems(VerticalAlign.Center)
+        Text($r('app.string.ll_intro'))
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
+        if (this.liveLocStatus.length > 0) {
+          Text(this.liveLocStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
+        }
+        if (this.liveLocMembers.length === 0 && !this.liveLocLoading) {
+          Text($r('app.string.ll_no_member')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+        } else {
+          Text(this.tpl($r('app.string.ll_member_count'), [`${this.liveLocMembers.length}`]))
+            .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+          ForEach(this.liveLocMembers, (member: FamilyMemberInfo) => {
+            Column({ space: 6 }) {
+              Text(`${member.name ?? $r('app.string.fa_member')}${member.is_self === true
+                ? this.textOf($r('app.string.ll_self')) : ''}`)
+                .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+              Text(this.liveLocSummary(member))
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(14)
+              Button(this.liveLocBusy === (member.id ?? '') ? $r('app.string.ll_querying')
+                : $r('app.string.ll_query'))
+                .height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+                .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
+                .enabled(this.liveLocBusy.length === 0)
+                .onClick(() => { this.requestLiveLocation(member.id ?? '', member.name ?? ''); })
+            }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+            .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+            .border({ width: 1, color: COLOR_BORDER })
+          }, (member: FamilyMemberInfo) => member.id ?? '')
+        }
+        if (this.liveLocHasResult) {
+          Column({ space: 6 }) {
+            Text($r('app.string.ll_result_title')).fontSize(Tokens.FONT_SECTION)
+              .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(this.liveLocResultLine()).fontSize(Tokens.FONT_CAPTION)
+              .fontWeight(FontWeight.Medium).fontColor(COLOR_INK).lineHeight(16)
+            if ((this.liveLocRecord.address ?? '').length > 0) {
+              Text(this.liveLocRecord.address ?? '').fontSize(Tokens.FONT_BODY)
+                .fontColor(COLOR_SUB).lineHeight(16)
+            }
+            Text(this.liveLocCoordLine()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
+            Button($r('app.string.ll_navigate')).height(Tokens.BTN_H_PRIMARY).width('100%')
+              .fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
+              .onClick(() => { this.navigateToLiveLocation(); })
+          }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+          .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
+        }
+      }.width('100%').padding({ left: 18, right: 18, bottom: 100 })
+    }.width('100%').height('100%').backgroundColor(COLOR_BG)
+  }
+
+  /** 读取家庭里开启外出定位的成员（对齐 Android /api/v1/locations/family/members）。 */
+  private async loadLiveLocationMembers(): Promise<void> {
+    this.liveLocLoading = true;
+    this.liveLocStatus = '';
+    try {
+      this.liveLocMembers = await this.api.locationFamilyMembers();
+      if (this.liveLocMembers.length === 0) {
+        this.liveLocStatus = this.textOf($r('app.string.ll_no_member'));
+      }
+    } catch (e) {
+      this.liveLocStatus = this.textOf($r('app.string.ll_load_failed')) + `${e}`;
+      this.liveLocMembers = [];
+    } finally {
+      this.liveLocLoading = false;
+    }
+  }
+
+  /** 成员卡上的「最近定位」摘要。 */
+  private liveLocSummary(member: FamilyMemberInfo): string {
+    const at = member.location_updated_at ?? '';
+    if (at.length === 0) return this.textOf($r('app.string.ll_no_record'));
+    const parts: string[] = [this.textOf($r('app.string.ll_recent')) + this.localTimeLabel(at)];
+    return parts.join('');
+  }
+
+  private liveLocResultLine(): string {
+    const parts: string[] = [`${this.liveLocName} · ${this.localTimeLabel(this.liveLocRecord.recorded_at ?? '')}`];
+    const acc = this.liveLocRecord.accuracy_m ?? -1;
+    if (acc >= 0) parts.push(`${this.textOf($r('app.string.ll_accuracy'))}${Math.round(acc)}${this.textOf($r('app.string.ll_meter'))}`);
+    const dist = this.liveLocRecord.distance_from_home_m ?? -1;
+    if (dist >= 0) parts.push(`${this.textOf($r('app.string.ll_from_home'))}${Math.round(dist)}${this.textOf($r('app.string.ll_meter'))}`);
+    return parts.join(' · ');
+  }
+
+  private liveLocCoordLine(): string {
+    const lat = this.liveLocRecord.lat ?? 0;
+    const lng = this.liveLocRecord.lng ?? 0;
+    return `坐标 ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+  }
+
+  /** 发起实时查询 → 轮询（3s × 40 次，对齐 Android MAX_POLLS）。 */
+  private async requestLiveLocation(memberId: string, name: string): Promise<void> {
+    if (memberId.length === 0 || this.liveLocBusy.length > 0) return;
+    this.liveLocBusy = memberId;
+    this.liveLocHasResult = false;
+    this.liveLocStatus = this.tpl($r('app.string.ll_requesting'), [name]);
+    try {
+      const data: LocationLiveData = await this.api.requestLiveLocation(memberId);
+      const requestId = data.request_id ?? '';
+      if (requestId.length === 0) {
+        this.liveLocStatus = this.textOf($r('app.string.ll_request_empty'));
+        return;
+      }
+      this.liveLocMemberId = memberId;
+      this.liveLocName = name;
+      this.liveLocRequestId = requestId;
+      this.liveLocPolls = 0;
+      this.liveLocStatus = this.tpl($r('app.string.ll_waiting'), [name]);
+      this.pollLiveLocation();
+    } catch (e) {
+      this.liveLocStatus = this.textOf($r('app.string.ll_failed')) + `${e}`;
+    } finally {
+      this.liveLocBusy = '';
+    }
+  }
+
+  private async pollLiveLocation(): Promise<void> {
+    if (this.liveLocPolls >= 40) {
+      this.liveLocStatus = this.textOf($r('app.string.ll_timeout'));
+      return;
+    }
+    this.liveLocPolls++;
+    await new Promise<void>((resolve: () => void) => {
+      setTimeout(() => { resolve(); }, 3000);
+    });
+    try {
+      const data: LocationLiveData = await this.api.liveLocationResult(
+        this.liveLocMemberId, this.liveLocRequestId);
+      const record = data.record;
+      if (record !== undefined) {
+        this.liveLocRecord = record;
+        this.liveLocHasResult = true;
+        this.liveLocStatus = this.tpl($r('app.string.ll_got'), [this.liveLocName]);
+        return;
+      }
+      if ((data.status ?? '') === 'expired') {
+        this.liveLocStatus = this.textOf($r('app.string.ll_expired'));
+        return;
+      }
+      this.pollLiveLocation();
+    } catch (e) {
+      this.pollLiveLocation();
+    }
+  }
+
+  /** 打开系统地图导航（对齐 Android geo: Intent）。 */
+  private navigateToLiveLocation(): void {
+    const lat = this.liveLocRecord.lat ?? 0;
+    const lng = this.liveLocRecord.lng ?? 0;
+    if (lat === 0 && lng === 0) return;
+    const uri = `geo:${lat},${lng}?q=${lat},${lng}(${encodeURIComponent(this.liveLocName)})`;
+    try {
+      const ctx = this.context();
+      ctx.startAbility({
+        action: 'ohos.want.action.viewData',
+        uri: uri
+      }).catch(() => {
+        // 高德地图兜底
+        ctx.startAbility({
+          action: 'ohos.want.action.viewData',
+          uri: `https://uri.amap.com/marker?position=${lng},${lat}&name=${encodeURIComponent(this.liveLocName)}`
+        }).catch(() => {
+          promptAction.showToast({ message: this.textOf($r('app.string.ll_no_map')) });
+        });
+      });
+    } catch (e) {
+      promptAction.showToast({ message: this.textOf($r('app.string.ll_no_map')) });
+    }
+  }
+
+  /** 把后端 UTC 裸时间转成本地 MM-dd HH:mm（对齐 Android parseLocal）。 */
+  private localTimeLabel(raw: string): string {
+    if (raw.length === 0) return '';
+    try {
+      const normalized = raw.replace(' ', 'T');
+      const hasZone = /Z$|[+-]\d{2}:?\d{2}$/.test(normalized);
+      const date = new Date(hasZone ? normalized : `${normalized}Z`);
+      if (isNaN(date.getTime())) {
+        return raw.length >= 16 ? raw.substring(5, 16).replace('T', ' ') : raw;
+      }
+      const pad = (n: number): string => n < 10 ? `0${n}` : `${n}`;
+      return `${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    } catch (e) {
+      return raw;
+    }
   }
 
   @Builder
@@ -19470,29 +20113,33 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.ia_elder_location')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ia_elder_location')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .layoutWeight(1)
+          // 2026-12-13 对齐 Android ElderLocationActivity header 的「实时查询」按钮
+          Text($r('app.string.ll_query')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
+            .margin({ right: 10 })
+            .onClick(() => { this.page = 'liveLocation'; this.loadLiveLocationMembers(); })
           if (this.elderLocLoading) {
-            Text($r('app.string.ui_loading_dots')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_loading_dots')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.ui_elder_scope'))
-          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         if (this.elderLocMembers.length === 0 && !this.elderLocLoading) {
           Text(this.elderLocStatus.length > 0 ? this.elderLocStatus : $r('app.string.ui_no_settable_family'))
-            .fontSize(11).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         } else {
-          Text($r('app.string.ui_choose_elder')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_choose_elder')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Flex({ wrap: FlexWrap.Wrap }) {
             ForEach(this.elderLocMembers, (member: FamilyMemberInfo, index: number) => {
               Text(`${member.name ?? $r('app.string.fa_member')}${this.elderLocationAge(member) > 0
                 ? ` · ${this.elderLocationAge(member)}岁` : $r('app.string.ui_age_unfilled')}`)
-                .fontSize(10).height(30).padding({ left: 10, right: 10 })
-                .borderRadius(15)
-                .fontColor(index === this.elderLocMemberIndex ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(index === this.elderLocMemberIndex ? COLOR_PURPLE : '#F4F2FF')
+                .fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 10, right: 10 })
+                .borderRadius(Tokens.RADIUS_CARD)
+                .fontColor(index === this.elderLocMemberIndex ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(index === this.elderLocMemberIndex ? COLOR_PURPLE : Tokens.BG)
                 .margin({ right: 6, bottom: 6 })
                 .onClick(() => { this.loadElderLocationSetting(index); })
             }, (member: FamilyMemberInfo, index: number) => member.id ?? `${index}`)
@@ -19500,68 +20147,68 @@ onboardingView(): void {
         }
         Column({ space: 10 }) {
           Row() {
-            Text($r('app.string.ui_record_notify_family')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.ui_record_notify_family')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .layoutWeight(1)
             Toggle({ type: ToggleType.Switch, isOn: this.elderLocEnabled })
               .selectedColor(COLOR_PURPLE)
               .onChange((checked: boolean) => { this.elderLocEnabled = checked; })
           }.width('100%')
-          Text($r('app.string.ui_home_pos_required')).fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.ui_home_pos_required')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           TextInput({ placeholder: $r('app.string.ui_home_addr'), text: this.elderLocAddress })
-            .height(42).fontSize(11)
+            .height(42).fontSize(Tokens.FONT_CAPTION)
             .onChange((value: string) => { this.elderLocAddress = value; })
-          Button($r('app.string.ui_set_home_here')).height(38).width('100%').fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.ui_set_home_here')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.useElderCurrentLocation(); })
           if (this.elderLocHomeLat !== 0 || this.elderLocHomeLng !== 0) {
             Text(`家庭坐标：${this.elderLocHomeLat.toFixed(5)}, ${this.elderLocHomeLng.toFixed(5)}`)
-              .fontSize(9).fontColor(COLOR_MUTED)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           }
-          Text($r('app.string.ui_radius_m')).fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.ui_radius_m')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           TextInput({ placeholder: '300', text: this.elderLocRadius })
-            .height(42).fontSize(11)
+            .height(42).fontSize(Tokens.FONT_CAPTION)
             .onChange((value: string) => { this.elderLocRadius = value; })
-          Text($r('app.string.ui_min_age')).fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.ui_min_age')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           TextInput({ placeholder: '65', text: this.elderLocMinAge })
-            .height(42).fontSize(11)
+            .height(42).fontSize(Tokens.FONT_CAPTION)
             .onChange((value: string) => { this.elderLocMinAge = value; })
-          Text($r('app.string.ui_record_interval')).fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.ui_record_interval')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           TextInput({ placeholder: '30', text: this.elderLocInterval })
-            .height(42).fontSize(11)
+            .height(42).fontSize(Tokens.FONT_CAPTION)
             .onChange((value: string) => { this.elderLocInterval = value; })
           Text($r('app.string.ui_default_300m'))
-            .fontSize(9).fontColor(COLOR_MUTED)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
-        Button(this.elderLocBusy ? $r('app.string.hp_onb_submitting') : $r('app.string.ui_save_settings')).height(44).width('100%').fontSize(13)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        Button(this.elderLocBusy ? $r('app.string.hp_onb_submitting') : $r('app.string.ui_save_settings')).height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.elderLocBusy && this.elderLocMembers.length > 0)
           .onClick(() => { this.saveElderLocation(); })
         if (this.elderLocStatus.length > 0) {
-          Text(this.elderLocStatus).fontSize(10).fontColor(COLOR_SUB).lineHeight(15)
+          Text(this.elderLocStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(15)
         }
         Text($r('app.string.ui_elder_off_note'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
-        Button($r('app.string.elder_geo_entry')).height(38).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
+        Button($r('app.string.elder_geo_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'geofence'; this.loadGeofences(); })
         // ===== 对齐 Android ElderLocationRecordsActivity：一周外出记录（最近 30 条） =====
         Column({ space: 8 }) {
           Row() {
-            Text($r('app.string.elder_week_records')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text($r('app.string.elder_week_records')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               .layoutWeight(1)
-            Text(this.elderLocRecordsLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            Text(this.elderLocRecordsLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadElderLocationRecords(); })
           }.width('100%')
           if (!this.elderLocRecordsLoading && this.elderLocRecords.length === 0) {
-            Text($r('app.string.elder_week_empty')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.elder_week_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.elderLocRecords, (line: string) => {
-              Text(line).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+              Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
             }, (line: string, index: number) => `elr-${index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16).margin({ top: 12 })
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).margin({ top: 12 })
       }.width('100%').padding({ left: 16, right: 16, bottom: 100 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -19595,40 +20242,40 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'elderLocation'; })
           Column({ space: 2 }) {
-            Text('GEOFENCE').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.gf_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('GEOFENCE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.gf_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text(this.geoFenceLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text(this.geoFenceLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadGeofences(); })
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.gf_intro'))
-          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         Column({ space: 8 }) {
-          Text($r('app.string.gf_add_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.gf_add_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           TextInput({ placeholder: $r('app.string.gf_name_ph'), text: this.geoFenceName })
-            .onChange((v: string) => { this.geoFenceName = v; }).height(40).fontSize(11)
+            .onChange((v: string) => { this.geoFenceName = v; }).height(40).fontSize(Tokens.FONT_CAPTION)
           TextInput({ placeholder: $r('app.string.gf_radius_ph'), text: this.geoFenceRadius })
-            .onChange((v: string) => { this.geoFenceRadius = v; }).height(40).fontSize(11)
-          Button($r('app.string.gf_add_action')).height(40).width('100%').fontSize(11)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .onChange((v: string) => { this.geoFenceRadius = v; }).height(40).fontSize(Tokens.FONT_CAPTION)
+          Button($r('app.string.gf_add_action')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.addGeofenceAtCurrentLocation(); })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.gf_list_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.gf_list_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (!this.geoFenceLoading && this.geoFences.length === 0) {
-            Text($r('app.string.gf_empty')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.gf_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.geoFences, (line: string) => {
-              Text(line).fontSize(11).fontColor(COLOR_INK)
+              Text(line).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }, (line: string, index: number) => `gf-${index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -19695,33 +20342,33 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'constitutionAnalysis'; })
           Column({ space: 2 }) {
-            Text('CONSTITUTION CHECK').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.ct_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('CONSTITUTION CHECK').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ct_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
         }.width('100%').padding({ top: 14 })
         Column({ space: 6 }) {
-          Text($r('app.string.ct_intro_title')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ct_intro_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text(this.textOf($r('app.string.ct_lead'))
             + this.textOf($r('app.string.ct_disclaimer')))
-            .fontSize(9).fontColor(COLOR_SUB).lineHeight(15).margin({ top: 6 })
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(15).margin({ top: 6 })
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         ForEach(this.constitutionQuestions(), (question: string, index: number) => {
           Column({ space: 8 }) {
-            Text(`${index + 1}. ${question}`).fontSize(11).fontColor(COLOR_INK).lineHeight(16)
+            Text(`${index + 1}. ${question}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
             Row({ space: 4 }) {
               ForEach(this.constitutionOptionLabels(), (option: string, optionIndex: number) => {
-                Text(option).fontSize(9)
-                  .fontColor(this.constitutionAnswers[index] === optionIndex + 1 ? '#FFFFFF' : COLOR_SUB)
+                Text(option).fontSize(Tokens.FONT_EYEBROW)
+                  .fontColor(this.constitutionAnswers[index] === optionIndex + 1 ? Tokens.SURFACE : COLOR_SUB)
                   .backgroundColor(this.constitutionAnswers[index] === optionIndex + 1
-                    ? COLOR_PURPLE : '#F4F2FF')
+                    ? COLOR_PURPLE : Tokens.BG)
                   .textAlign(TextAlign.Center)
                   .padding({ top: 7, bottom: 7 })
-                  .layoutWeight(1).borderRadius(10)
+                  .layoutWeight(1).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => {
                     const copy = this.constitutionAnswers.slice();
                     copy[index] = optionIndex + 1;
@@ -19730,20 +20377,20 @@ onboardingView(): void {
               }, (option: string, optionIndex: number) => `copt-${index}-${optionIndex}`)
             }.width('100%')
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }, (question: string, index: number) => `cq-${index}`)
         Text(`已答 ${this.constitutionAnswered()}/${this.constitutionQuestions().length}`)
-          .fontSize(9).fontColor(COLOR_MUTED).width('100%')
-        Button(this.constitutionBusy ? $r('app.string.ct_submitting') : $r('app.string.ct_submit')).height(44).width('100%').fontSize(13)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).width('100%')
+        Button(this.constitutionBusy ? $r('app.string.ct_submitting') : $r('app.string.ct_submit')).height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.constitutionBusy)
           .onClick(() => { this.submitConstitutionTest(); })
         if (this.constitutionResult.length > 0) {
-          Text(this.constitutionResult).fontSize(11).fontColor(COLOR_INK).lineHeight(18)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16).margin({ top: 8 })
+          Text(this.constitutionResult).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).margin({ top: 8 })
         }
         Text($r('app.string.ct_note'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 8 })
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14).margin({ top: 8 })
       }.padding({ left: 18, right: 18, bottom: 30 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -19882,94 +20529,94 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { CloudVoice.stop(); this.page = 'me'; })
-          Text($r('app.string.ia_voice_robot')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ia_voice_robot')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .layoutWeight(1)
           if (this.voiceRobotLoading) {
-            Text($r('app.string.ui_loading_dots')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_loading_dots')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
-            Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+            Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadVoiceRobot(); })
           }
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.ui_one_voice_per_account'))
-          .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         if ((this.voiceRobot.voice_name ?? '').length > 0) {
           Column({ space: 4 }) {
             Text(`当前音色：${this.voiceRobot.voice_name ?? ''}`)
-              .fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
+              .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE_DEEP)
             Text(`${this.voiceRobot.voice_gender ?? ''} · ${this.voiceRobot.voice_age ?? ''} · 腾讯云`)
-              .fontSize(9).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-          .backgroundColor('#F4F2FF').borderRadius(16)
+          .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
         }
         ForEach((this.voiceRobot.presets ?? []) as VoicePreset[], (item: VoicePreset) => {
           Row() {
             Column({ space: 3 }) {
-              Text(item.name).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text(item.name).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               Text(`${item.gender ?? ''} · ${item.age ?? ''} · ${item.tone ?? ''}`)
-                .fontSize(9).fontColor(COLOR_SUB)
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
             if (item.id === this.voiceRobot.voice_id) {
-              Text($r('app.string.hui_25e74dceac64')).fontSize(9).fontColor('#FFFFFF')
+              Text($r('app.string.hui_25e74dceac64')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
                 .padding({ left: 8, right: 8, top: 3, bottom: 3 })
-                .backgroundColor(COLOR_PURPLE).borderRadius(10)
+                .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_INPUT)
             }
           }.width('100%').padding(14)
-          .backgroundColor(item.id === this.voiceRobot.voice_id ? '#F1EEFF' : COLOR_CARD)
-          .borderRadius(16)
+          .backgroundColor(item.id === this.voiceRobot.voice_id ? Tokens.LAVENDER : COLOR_CARD)
+          .borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.chooseVoicePreset(item.id); })
         }, (item: VoicePreset) => item.id)
         Row({ space: 10 }) {
-          Button(this.voicePreviewing ? $r('app.string.h6_previewing') : $r('app.string.ui_try_current_voice')).height(42).layoutWeight(1)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Button(this.voicePreviewing ? $r('app.string.h6_previewing') : $r('app.string.ui_try_current_voice')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.voicePreviewing)
             .onClick(() => { this.previewCurrentVoice(); })
-          Button($r('app.string.h2_stop')).height(42).layoutWeight(1)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.h2_stop')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { CloudVoice.stop(); })
         }.width('100%')
-        Button(this.voiceSampleBusy ? $r('app.string.ui_uploading') : $r('app.string.ui_upload_sample')).height(38).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button(this.voiceSampleBusy ? $r('app.string.ui_uploading') : $r('app.string.ui_upload_sample')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .enabled(!this.voiceSampleBusy)
           .onClick(() => { this.pickVoiceSample(); })
         if (this.voiceSampleNote.length > 0) {
-          Text(this.voiceSampleNote).fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
+          Text(this.voiceSampleNote).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(14)
         }
         Column({ space: 8 }) {
-          Text($r('app.string.ui_offline_pack')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_offline_pack')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.ui_offline_pack_desc'))
-            .fontSize(9).fontColor(COLOR_SUB).lineHeight(14)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).lineHeight(14)
           if (this.voicePackTotal > 0) {
             Progress({ value: this.voicePackDone, total: this.voicePackTotal, type: ProgressType.Linear })
-              .color(COLOR_PURPLE).backgroundColor('#EEECFF').height(6).width('100%')
-            Text(`${this.voicePackDone}/${this.voicePackTotal}`).fontSize(9).fontColor(COLOR_SUB)
+              .color(COLOR_PURPLE).backgroundColor(Tokens.LAVENDER).height(6).width('100%')
+            Text(`${this.voicePackDone}/${this.voicePackTotal}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
           Row({ space: 10 }) {
-            Button(this.voicePackBusy ? $r('app.string.ui_downloading') : $r('app.string.ui_download_offline')).height(38).layoutWeight(1).fontSize(11)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button(this.voicePackBusy ? $r('app.string.ui_downloading') : $r('app.string.ui_download_offline')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.voicePackBusy)
               .onClick(() => { this.downloadVoicePack(); })
-            Button(this.voiceOffline ? $r('app.string.ui_offline_on') : $r('app.string.ui_offline_off')).height(38).layoutWeight(1).fontSize(11)
-              .backgroundColor(this.voiceOffline ? COLOR_GREEN : '#F4F2FF')
-              .fontColor(this.voiceOffline ? '#FFFFFF' : COLOR_PURPLE)
+            Button(this.voiceOffline ? $r('app.string.ui_offline_on') : $r('app.string.ui_offline_off')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(this.voiceOffline ? COLOR_GREEN : Tokens.BG)
+              .fontColor(this.voiceOffline ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.toggleVoiceOffline(); })
           }.width('100%')
           if (this.voicePackDone > 0) {
-            Button($r('app.string.ui_try_offline_voice')).height(34).width('100%').fontSize(10)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.ui_try_offline_voice')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.previewOfflinePack(); })
           }
           if (this.voicePackMessage.length > 0) {
-            Text(this.voicePackMessage).fontSize(9).fontColor(COLOR_SUB)
+            Text(this.voicePackMessage).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text(this.voiceRobot.voice_clone_note ?? '')
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
         Text($r('app.string.ui_cloud_tts_fallback'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.width('100%').padding({ left: 16, right: 16, bottom: 100 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -19978,30 +20625,30 @@ onboardingView(): void {
   private wakePhraseView(): void {
     Scroll() {
       Column() {
-        Text('VOICE · WAKE WORD').fontSize(9).fontWeight(FontWeight.Medium)
+        Text('VOICE · WAKE WORD').fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
           .letterSpacing(1.44).fontColor(COLOR_PURPLE)
-        Text($r('app.string.ia_wake_word')).fontSize(24).fontWeight(FontWeight.Medium)
+        Text($r('app.string.ia_wake_word')).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 6 })
-        Text($r('app.string.ui_wake_default_note')).fontSize(11)
+        Text($r('app.string.ui_wake_default_note')).fontSize(Tokens.FONT_CAPTION)
           .fontColor(COLOR_SUB).lineHeight(17).margin({ top: 8 })
-        Text($r('app.string.ui_custom_wake')).fontSize(13).fontWeight(FontWeight.Medium)
+        Text($r('app.string.ui_custom_wake')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 22 })
         TextInput({ placeholder: $r('app.string.ui_wake_default'), text: this.wakePhraseValue })
-          .height(50).fontSize(15).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .height(50).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           .border({ width: 1, color: COLOR_BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.wakePhraseValue = v; }).margin({ top: 8 })
-        Text($r('app.string.ui_custom_end')).fontSize(13).fontWeight(FontWeight.Medium)
+        Text($r('app.string.ui_custom_end')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 18 })
         TextInput({ placeholder: $r('app.string.ui_end_phrase'), text: this.wakeEndValue })
-          .height(50).fontSize(15).fontColor(COLOR_INK)
-          .backgroundColor(COLOR_CARD).borderRadius(14)
+          .height(50).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           .border({ width: 1, color: COLOR_BORDER }).padding({ left: 14, right: 14 })
           .onChange((v: string) => { this.wakeEndValue = v; }).margin({ top: 8 })
         Row() {
           Column() {
-            Text($r('app.string.ui_bg_wake')).fontSize(13).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
-            Text($r('app.string.ui_bg_wake_note')).fontSize(9)
+            Text($r('app.string.ui_bg_wake')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+            Text($r('app.string.ui_bg_wake_note')).fontSize(Tokens.FONT_EYEBROW)
               .fontColor(COLOR_SUB).margin({ top: 3 })
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
           Toggle({ type: ToggleType.Switch, isOn: this.wakeEnabled })
@@ -20010,17 +20657,17 @@ onboardingView(): void {
         }.width('100%').margin({ top: 18 }).alignItems(VerticalAlign.Center)
         Row() {
           Button($r('app.string.ui_reset_default'))
-            .fontSize(13).fontColor(COLOR_PURPLE)
-            .backgroundColor('#F0EDFF').borderRadius(20)
-            .layoutWeight(1).height(44)
+            .fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
+            .backgroundColor(Tokens.LAVENDER).borderRadius(Tokens.RADIUS_CARD)
+            .layoutWeight(1).height(Tokens.BTN_H_PRIMARY)
             .onClick(() => { this.wakePhraseValue = this.textOf($r('app.string.ui_wake_default')); this.wakeEndValue = this.textOf($r('app.string.ui_end_phrase')); })
           Button($r('app.string.ui_save_wake'))
-            .fontSize(13).fontColor('#FFFFFF')
-            .backgroundColor(COLOR_PURPLE).borderRadius(20)
-            .layoutWeight(1).height(44).margin({ left: 12 })
+            .fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
+            .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
+            .layoutWeight(1).height(Tokens.BTN_H_PRIMARY).margin({ left: 12 })
             .onClick(() => { this.saveWakePhrases(); })
         }.width('100%').margin({ top: 24 })
-        Text($r('app.string.ui_wake_sync_note')).fontSize(9)
+        Text($r('app.string.ui_wake_sync_note')).fontSize(Tokens.FONT_EYEBROW)
           .fontColor(COLOR_MUTED).margin({ top: 14 })
       }
       .width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, top: 22, bottom: 40 })
@@ -20030,7 +20677,7 @@ onboardingView(): void {
 
   @Builder
   private meSectionTitle(title: string): void {
-    Text(title).fontSize(9).fontWeight(FontWeight.Medium)
+    Text(title).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
       .letterSpacing(1.08).fontColor(COLOR_MUTED).margin({ top: 18, bottom: 6 })
   }
 
@@ -20039,14 +20686,14 @@ onboardingView(): void {
     Row() {
       Image(icon).width(18).height(18)
       Column() {
-        Text(title).fontSize(12).fontColor(COLOR_INK)
+        Text(title).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
         if (subtitle.length > 0) {
-          Text(subtitle).fontSize(9).fontColor(COLOR_SUB).margin({ top: 2 })
+          Text(subtitle).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).margin({ top: 2 })
             .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
         }
       }.alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
       if (trailing.length > 0) {
-        Text(trailing).fontSize(9).fontColor(COLOR_MUTED).margin({ right: 6 }).maxLines(1)
+        Text(trailing).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ right: 6 }).maxLines(1)
       }
       Image($r('app.media.hp_chevron_muted')).width(14).height(14)
     }
@@ -20079,6 +20726,15 @@ onboardingView(): void {
       case 'safety': this.showSafetyBoundary(); break;
       case 'consent': this.page = 'consentPrivacy'; this.consentRefreshStatus(); break;
       case 'elderLocation': this.openElderLocation(); break;
+      case 'healthAnalysis': this.page = 'healthAnalysis'; this.loadHealthAnalysis(); break;
+      case 'xiaozhiBind': this.page = 'xiaozhiBind'; break;
+      case 'coachEscalations': this.page = 'coachEscalations'; this.loadEscalations(); break;
+      case 'medicationRecord':
+        this.resetMedicationTime();
+        this.page = 'medicationRecord';
+        this.loadMedicationRecords();
+        break;
+      case 'liveLocation': this.page = 'liveLocation'; this.loadLiveLocationMembers(); break;
       case 'language': this.page = 'settings'; break;
       case 'elderMode':
         this.setElderMode(!this.elderlyMode);
@@ -20193,23 +20849,23 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 10 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.ia_search')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ia_search')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').height(48).alignItems(VerticalAlign.Center)
         TextInput({ placeholder: $r('app.string.ia_search_hint'), text: this.meQuery })
-          .width('100%').height(44).fontSize(14)
-          .backgroundColor(COLOR_CARD).borderRadius(22)
+          .width('100%').height(44).fontSize(Tokens.FONT_SECTION)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .onChange((value: string) => { this.meQuery = value; })
         if (this.meQuery.trim().length === 0 && this.meRecent.length > 0) {
           Column() {
-            Text($r('app.string.ia_recent')).fontSize(11).fontColor(COLOR_MUTED)
+            Text($r('app.string.ia_recent')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_MUTED)
               .width('100%').padding({ left: 16, top: 10, bottom: 4 })
             ForEach(this.meRecent, (title: string, index: number) => {
               Row() {
-                Text(title).fontSize(13).fontColor(COLOR_INK).layoutWeight(1)
+                Text(title).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).layoutWeight(1)
                 Image($r('app.media.hp_chevron_muted')).width(14).height(14)
               }
               .width('100%').height(46).padding({ left: 16, right: 16 })
@@ -20222,17 +20878,17 @@ onboardingView(): void {
               }
             }, (title: string) => title)
           }
-          .width('100%').backgroundColor(COLOR_CARD).borderRadius(24)
+          .width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
         }
         if (this.filteredMeSearchEntries().length === 0) {
-          Text($r('app.string.ia_no_result')).fontSize(12).fontColor(COLOR_MUTED)
+          Text($r('app.string.ia_no_result')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_MUTED)
             .width('100%').textAlign(TextAlign.Center).margin({ top: 20 })
         } else {
           Column() {
             ForEach(this.filteredMeSearchEntries(), (item: string[], index: number) => {
               Row() {
-                Text(this.meEntryTitle(item[1])).fontSize(13).fontColor(COLOR_INK)
+                Text(this.meEntryTitle(item[1])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
                   .layoutWeight(1)
                 Image($r('app.media.hp_chevron_muted')).width(14).height(14)
               }
@@ -20244,7 +20900,7 @@ onboardingView(): void {
             }, (item: string[]) => item[1])
           }
           .width('100%').padding({ left: 16, right: 16 })
-          .backgroundColor(COLOR_CARD).borderRadius(24)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER })
         }
       }
@@ -20259,72 +20915,72 @@ onboardingView(): void {
   private meView(): void {
     Scroll() {
       Column() {
-        Text('MY CARE SPACE').fontSize(9).fontWeight(FontWeight.Medium)
+        Text('MY CARE SPACE').fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
           .letterSpacing(1.44).fontColor(COLOR_PURPLE)
-        Text($r('app.string.hp_me_title')).fontSize(24).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_me_title')).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).margin({ top: 4 })
         // ③ 搜索功能（Android reorganizeProfileMenu 把它插到 index 2）
         Row({ space: 8 }) {
           Image($r('app.media.hp_sparkle_purple')).width(16).height(16)
-          Text($r('app.string.ia_search')).fontSize(12).fontColor(COLOR_SUB)
+          Text($r('app.string.ia_search')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
             .layoutWeight(1)
-          Text($r('app.string.ia_search_sub')).fontSize(9).fontColor(COLOR_MUTED)
+          Text($r('app.string.ia_search_sub')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }
         .width('100%').height(40).padding({ left: 14, right: 14 }).margin({ top: 12 })
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
         .onClick(() => { this.page = 'meSearch'; })
         // ① 账号 hero 卡
         Stack({ alignContent: Alignment.TopStart }) {
           Column()
-            .width(150).height(150).borderRadius(75).backgroundColor(COLOR_MINT).opacity(0.4)
+            .width(150).height(150).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_MINT).opacity(0.4)
             .position({ right: -34, top: -50 })
           Row() {
             Text(this.accountName.length > 0 ? this.accountName.substring(0, 1) : this.textOf($r('app.string.ui_ling')))
-              .fontSize(24).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
-              .width(62).height(62).borderRadius(31).textAlign(TextAlign.Center)
-              .linearGradient({ angle: 0, colors: [['#DCD5FF', 0.0], ['#C9C0FF', 1.0]] })
+              .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE_DEEP)
+              .width(62).height(62).borderRadius(Tokens.RADIUS_CARD).textAlign(TextAlign.Center)
+              .linearGradient({ angle: 0, colors: [[Tokens.LILAC, 0.0], [Tokens.LILAC, 1.0]] })
             Column() {
               Text(this.accountName.length > 0 ? this.accountName
                 : this.textOf($r('app.string.hp_default_name')))
-                .fontSize(18).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
+                .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
               Text(this.phone.length > 0
                 ? (this.phone.indexOf('@') >= 0 ? this.phone
                   : this.tpl($r('app.string.me_phone_prefix'), [this.phone]))
                 : this.textOf($r('app.string.hp_phone_unbound')))
-                .fontSize(10).fontColor(COLOR_SUB).margin({ top: 3 })
-              Text($r('app.string.hp_tag_trial')).fontSize(9).fontColor(COLOR_PURPLE_DEEP)
-                .backgroundColor('#F0EDFF').borderRadius(10)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 3 })
+              Text($r('app.string.hp_tag_trial')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
+                .backgroundColor(Tokens.LAVENDER).borderRadius(Tokens.RADIUS_INPUT)
                 .padding({ left: 8, right: 8, top: 4, bottom: 4 }).margin({ top: 8 })
             }
             .alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 14 })
             Stack() {
               Image($r('app.media.hp_edit_ink')).width(18).height(18)
             }
-            .width(34).height(34).borderRadius(17).backgroundColor(COLOR_CARD)
+            .width(34).height(34).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
             .onClick(() => { this.page = 'profileEdit'; })
           }
           .width('100%').padding(20).alignItems(VerticalAlign.Center)
         }
-        .width('100%').borderRadius(30).clip(true).margin({ top: 18 })
-        .linearGradient({ angle: 90, colors: [['#E9E3FF', 0.0], ['#F1EEFF', 0.5], ['#EAF8F4', 1.0]] })
+        .width('100%').borderRadius(Tokens.RADIUS_CARD).clip(true).margin({ top: 18 })
+        .linearGradient({ angle: 90, colors: [[Tokens.LAVENDER, 0.0], [Tokens.LAVENDER, 0.5], [Tokens.BG, 1.0]] })
         // ② 我的家庭
         Row() {
           Stack() {
             Image($r('app.media.hp_family_purple')).width(19).height(19)
           }
-          .width(40).height(40).borderRadius(20).backgroundColor(COLOR_LAVENDER)
+          .width(40).height(40).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_LAVENDER)
           Column() {
-            Text($r('app.string.hp_family_title')).fontSize(13).fontWeight(FontWeight.Medium)
+            Text($r('app.string.hp_family_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_INK)
             Text($r('app.string.hp_family_sub'))
-              .fontSize(10).fontColor(COLOR_SUB).margin({ top: 2 })
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 2 })
           }
           .alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
           Image($r('app.media.hp_chevron_muted')).width(14).height(14)
         }
         .width('100%').padding(16).alignItems(VerticalAlign.Center)
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
         .margin({ top: 14 })
         .onClick(() => { this.openFamilyRecords(); })
@@ -20343,7 +20999,7 @@ onboardingView(): void {
             this.textOf($r('app.string.fk_sub')), 'firstCheck')
         }
         .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
 
         // ⑤ 健康档案与计划（Android health_group_card）
@@ -20365,7 +21021,7 @@ onboardingView(): void {
             this.textOf($r('app.string.kb_sub')), 'privateKb')
         }
         .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
 
         // ⑥ 语音与设备（Android voice_device_group_card）
@@ -20394,7 +21050,7 @@ onboardingView(): void {
             this.textOf($r('app.string.rb_sub')), 'robotBind')
         }
         .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
 
 
@@ -20420,7 +21076,7 @@ onboardingView(): void {
             this.textOf($r('app.string.bo_sub')), 'burnout', '')
         }
         .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
 
         // ⑫ 设置与帮助（Android settings_group_card；2026-12-12 对齐补入）
@@ -20442,11 +21098,11 @@ onboardingView(): void {
             Stack() {
               Image($r('app.media.hp_settings_purple')).width(18).height(18)
             }
-            .width(34).height(34).borderRadius(17).backgroundColor(COLOR_LAVENDER)
+            .width(34).height(34).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_LAVENDER)
             Column() {
-              Text(this.textOf($r('app.string.me_bg_monitor'))).fontSize(13).fontColor(COLOR_INK)
+              Text(this.textOf($r('app.string.me_bg_monitor'))).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
                 .fontWeight(FontWeight.Medium)
-              Text(this.textOf($r('app.string.me_bg_monitor_sub'))).fontSize(10).fontColor(COLOR_SUB)
+              Text(this.textOf($r('app.string.me_bg_monitor_sub'))).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 .margin({ top: 3 })
             }
             .alignItems(HorizontalAlign.Start).layoutWeight(1).margin({ left: 12 })
@@ -20457,14 +21113,14 @@ onboardingView(): void {
           Divider().color(COLOR_BORDER)
           Row() {
             Image($r('app.media.hp_logout_red')).width(18).height(18)
-            Text(this.textOf($r('app.string.hp_logout'))).fontSize(12).fontColor(COLOR_RED)
+            Text(this.textOf($r('app.string.hp_logout'))).fontSize(Tokens.FONT_BODY).fontColor(COLOR_RED)
               .layoutWeight(1).margin({ left: 12 })
           }
           .width('100%').height(52).alignItems(VerticalAlign.Center)
           .onClick(() => { this.logout(); })
         }
         .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
 
         // ⑦ 其他（Android other_services_card）
@@ -20474,17 +21130,17 @@ onboardingView(): void {
             this.textOf($r('app.string.me_sub_other')), 'otherServices')
         }
         .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
 
         // ⑧ 全部服务（Android btnAllServices，52dp 宽按钮）
         Row() {
-          Text(this.textOf($r('app.string.hp_services'))).fontSize(13).fontColor(COLOR_INK)
+          Text(this.textOf($r('app.string.hp_services'))).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
             .layoutWeight(1)
           Image($r('app.media.hp_chevron_muted')).width(14).height(14)
         }
         .width('100%').height(52).padding({ left: 16, right: 16 }).margin({ top: 10 })
-        .backgroundColor('#F4F2FF').borderRadius(14)
+        .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
         .onClick(() => { this.page = 'serviceHub'; })
 
         // ⑨ 康养服务（Android service_group_card）
@@ -20498,7 +21154,7 @@ onboardingView(): void {
             this.textOf($r('app.string.hp_referral_sub')), 'referral')
         }
         .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
 
         // ⑩ 关于（Android about_group_card）
@@ -20512,17 +21168,17 @@ onboardingView(): void {
           Divider().color(COLOR_BORDER)
           Row() {
             Image($r('app.media.hp_logout_red')).width(18).height(18)
-            Text(this.textOf($r('app.string.hp_logout'))).fontSize(12).fontColor(COLOR_RED)
+            Text(this.textOf($r('app.string.hp_logout'))).fontSize(Tokens.FONT_BODY).fontColor(COLOR_RED)
               .layoutWeight(1).margin({ left: 12 })
           }
           .width('100%').height(52).alignItems(VerticalAlign.Center)
           .onClick(() => { this.logout(); })
         }
         .width('100%').padding({ left: 16, right: 16 })
-        .backgroundColor(COLOR_CARD).borderRadius(24)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
 
-        Text($r('app.string.hp_footer_profile')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_footer_profile')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .width('100%').textAlign(TextAlign.Center).lineHeight(13)
           .margin({ top: 24 })
       }
@@ -20538,23 +21194,23 @@ onboardingView(): void {
     Column() {
       Column({ space: 12 }) {
         Row({ space: 8 }) {
-          Text('NEW').fontSize(10).fontColor('#FFFFFF').backgroundColor(COLOR_HERMES)
-            .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(8)
+          Text('NEW').fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE).backgroundColor(COLOR_HERMES)
+            .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
           Text(this.tpl($r('app.string.upd_found_title'), [`${this.updateLatestVersion}`]))
-            .fontSize(17).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+            .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
         }.width('100%').alignItems(VerticalAlign.Center)
         Text(this.tpl($r('app.string.upd_current'), [`${this.appVersionName}`]))
-          .fontSize(11).fontColor(COLOR_SUB).width('100%')
-        Text($r('app.string.upd_found_body')).fontSize(11).fontColor(COLOR_INK).width('100%').lineHeight(18)
-        Button($r('app.string.upd_view_help')).width('100%').height(44).fontSize(13)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
+        Text($r('app.string.upd_found_body')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%').lineHeight(18)
+        Button($r('app.string.upd_view_help')).width('100%').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.openInstallHelp(); })
-        Button($r('app.string.upd_later')).width('100%').height(40).fontSize(12)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.upd_later')).width('100%').height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_BODY)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.updatePromptVisible = false; })
       }
       .alignItems(HorizontalAlign.Start)
-      .padding(20).width('88%').backgroundColor(COLOR_CARD).borderRadius(20)
+      .padding(20).width('88%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     }
     .width('100%').height('100%')
     .justifyContent(FlexAlign.Center)
@@ -20566,53 +21222,53 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 14 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
-          Text($r('app.string.ih_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ih_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         }.width('100%').padding({ top: 14 })
-        Text($r('app.string.ih_intro')).fontSize(11).fontColor(COLOR_SUB).lineHeight(18)
+        Text($r('app.string.ih_intro')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(18)
         Column({ space: 8 }) {
           Text(this.tpl($r('app.string.upd_current'), [`${this.appVersionName}`]))
-            .fontSize(12).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
           AiProgressRow({ running: this.updateCheckLoading, template: this.textOf($r('app.string.an_loading')) })
-          Button($r('app.string.upd_check')).width('100%').height(40).fontSize(12)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.upd_check')).width('100%').height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_BODY)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.checkAppUpdate(true); })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.ih_next_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text($r('app.string.ih_step1')).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
-          Text($r('app.string.ih_step2')).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
-          Text($r('app.string.ih_step3')).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
-          Text(this.installCommand()).fontSize(10).fontColor('#334155')
-            .padding(10).width('100%').backgroundColor('#F1F5F9').borderRadius(10)
-          Button($r('app.string.ih_copy_cmd')).width('100%').height(38).fontSize(12)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          Text($r('app.string.ih_next_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ih_step1')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
+          Text($r('app.string.ih_step2')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
+          Text($r('app.string.ih_step3')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
+          Text(this.installCommand()).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.VOICE_SOFT)
+            .padding(10).width('100%').backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
+          Button($r('app.string.ih_copy_cmd')).width('100%').height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.copyInstallCommand(); })
-          Text($r('app.string.ih_market')).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
-          Text($r('app.string.upd_dev_tip')).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          Text($r('app.string.ih_market')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
+          Text($r('app.string.upd_dev_tip')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.ih_old_title')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text($r('app.string.ih_old_body')).fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+          Text($r('app.string.ih_old_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ih_old_body')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
           Text(this.tpl($r('app.string.ih_help_url'), [this.installHelpUrl()]))
-            .fontSize(10).fontColor(COLOR_SUB).width('100%')
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width('100%')
           Row({ space: 8 }) {
-            Button($r('app.string.ih_copy_url')).layoutWeight(1).height(38).fontSize(11)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.ih_copy_url')).layoutWeight(1).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.copyInstallHelpUrl(); })
-            Button($r('app.string.upd_view_help')).layoutWeight(1).height(38).fontSize(11)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button($r('app.string.upd_view_help')).layoutWeight(1).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.openExternalUrl(this.installHelpUrl()); })
           }.width('100%')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
-        Text($r('app.string.ih_note')).fontSize(9).fontColor(COLOR_MUTED).lineHeight(15)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        Text($r('app.string.ih_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(15)
           .padding({ bottom: 60 })
       }.padding({ left: 16, right: 16, top: 10 }).width('100%')
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
@@ -20623,34 +21279,34 @@ onboardingView(): void {
   private dailyReportCard(): void {
     Column() {
       Row() {
-        Text($r('app.string.hp_dr_home_title')).fontSize(13).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_dr_home_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).layoutWeight(1)
         if (this.drReportDone()) {
-          Text($r('app.string.hp_dr_home_reported')).fontSize(9).fontWeight(FontWeight.Medium)
-            .fontColor('#FFFFFF').backgroundColor(COLOR_GREEN)
-            .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(10)
+          Text($r('app.string.hp_dr_home_reported')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
+            .fontColor(Tokens.SURFACE).backgroundColor(COLOR_GREEN)
+            .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(Tokens.RADIUS_INPUT)
         }
       }.width('100%').alignItems(VerticalAlign.Center)
       Text(this.drReportDone() && this.drReportSummary.length > 0 ? this.drReportSummary
         : this.textOf($r('app.string.hp_dr_home_subtitle')))
-        .fontSize(10).fontColor(COLOR_SUB).margin({ top: 4 })
+        .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ top: 4 })
       Row() {
         Text(this.drReportDone() ? $r('app.string.hp_dr_home_continue')
-          : $r('app.string.hp_dr_home_go')).fontSize(13).fontWeight(FontWeight.Medium)
-          .fontColor('#FFFFFF')
+          : $r('app.string.hp_dr_home_go')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
+          .fontColor(Tokens.SURFACE)
       }
       .width('100%').height(46).justifyContent(FlexAlign.Center)
-      .backgroundColor(COLOR_PURPLE).borderRadius(23).margin({ top: 8 })
+      .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 8 })
       .onClick(() => { this.openDailyReport(false); })
       Row() {
-        Text($r('app.string.dr_voice')).fontSize(10).fontColor(COLOR_PURPLE)
+        Text($r('app.string.dr_voice')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openDailyReport(true); })
       }
       .width('100%').justifyContent(FlexAlign.End).margin({ top: 6 })
     }
     .alignItems(HorizontalAlign.Start)
     .padding({ left: 16, right: 16, top: 14, bottom: 14 })
-    .width('100%').backgroundColor(COLOR_CARD).borderRadius(22)
+    .width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border(this.drReportDone() ? { width: 1, color: COLOR_BORDER }
       : { width: 1, color: COLOR_HERMES })
     .margin({ top: 12 })
@@ -20660,32 +21316,32 @@ onboardingView(): void {
   private todayRemindersCard(): void {
     Column() {
       Row() {
-        Text($r('app.string.hp_companion_title')).fontSize(14).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_companion_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).layoutWeight(1)
-        Text($r('app.string.hp_companion_hint')).fontSize(8).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_companion_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
       }.width('100%').alignItems(VerticalAlign.Center)
       if (this.sedentaryShouldRemind) {
         Column({ space: 6 }) {
           Text(this.sedentaryMessage.length > 0 ? this.sedentaryMessage :
             this.tpl($r('app.string.rem_sedentary'), [`${this.sedentaryMinutes}`]))
-            .fontSize(11).fontWeight(FontWeight.Medium).fontColor('#D95F1A')
+            .fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium).fontColor(Tokens.RISK_MEDIUM)
           Row({ space: 8 }) {
-            Text($r('app.string.rem_moved')).fontSize(10).fontColor('#FFFFFF')
+            Text($r('app.string.rem_moved')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
               .backgroundColor(COLOR_HERMES).padding({ left: 10, right: 10, top: 4, bottom: 4 })
-              .borderRadius(12).onClick(() => { this.markSedentaryMoved(); })
-            Text($r('app.string.rem_report')).fontSize(10).fontColor(COLOR_HERMES)
-              .backgroundColor('#FFFFFF').padding({ left: 10, right: 10, top: 4, bottom: 4 })
-              .borderRadius(12).onClick(() => { this.openDailyReport(false); })
+              .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.markSedentaryMoved(); })
+            Text($r('app.string.rem_report')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES)
+              .backgroundColor(Tokens.SURFACE).padding({ left: 10, right: 10, top: 4, bottom: 4 })
+              .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.openDailyReport(false); })
           }.width('100%').margin({ top: 4 })
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(10).width('100%').backgroundColor('#FFF1E0').borderRadius(12)
+        .padding(10).width('100%').backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_INPUT)
         .margin({ top: 8 })
       }
       ForEach(this.hpCompanionRows(), (row: string[], index: number) => {
         Row() {
-          Text(row[0]).fontSize(12).fontColor(COLOR_SUB).layoutWeight(1)
-          Text(row[1]).fontSize(11).fontWeight(FontWeight.Bold)
+          Text(row[0]).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).layoutWeight(1)
+          Text(row[1]).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
             .fontColor(row[2] === '1' ? COLOR_GREEN : COLOR_MUTED)
         }
         .width('100%').padding({ top: 7, bottom: 7 })
@@ -20694,12 +21350,12 @@ onboardingView(): void {
         Divider().color(COLOR_BORDER).margin({ top: 2, bottom: 4 })
         ForEach(this.reminderTips.slice(0, 3), (item: ReminderItem, index: number) => {
           Row() {
-            Text(item.time ?? '').fontSize(10).fontColor(COLOR_HERMES).width(44)
-            Text(item.title ?? '').fontSize(10).fontColor(COLOR_INK)
+            Text(item.time ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES).width(44)
+            Text(item.title ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               .layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
             if (this.reminderTips.length > 3 && index === 2) {
               Text(this.reminderExpanded ? $r('app.string.rem_less') : $r('app.string.rem_more'))
-                .fontSize(10).fontColor(COLOR_PURPLE)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.reminderExpanded = !this.reminderExpanded; })
             }
           }.width('100%').padding({ top: 2, bottom: 2 })
@@ -20708,7 +21364,7 @@ onboardingView(): void {
     }
     .alignItems(HorizontalAlign.Start).width('100%')
     .padding({ left: 16, right: 16, top: 14, bottom: 14 })
-    .backgroundColor(COLOR_CARD).borderRadius(22)
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .margin({ top: 12 })
   }
@@ -20727,60 +21383,60 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.dailyReportBackPage || 'home'; })
           Column({ space: 2 }) {
-            Text('DAILY REPORT').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.dr_entry_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text(this.todayDateString()).fontSize(10).fontColor(COLOR_SUB)
+            Text('DAILY REPORT').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.dr_entry_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(this.todayDateString()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }.alignItems(HorizontalAlign.Start).layoutWeight(1)
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.dailyReportLoading, template: this.textOf($r('app.string.an_loading')) })
         // 语音上报
         Column({ space: 6 }) {
           Row({ space: 8 }) {
-            Button(this.drVoiceListening ? '■' : '🎤').width(40).height(40).fontSize(16)
-              .backgroundColor(this.drVoiceListening ? COLOR_HERMES : '#F4F2FF')
-              .fontColor(this.drVoiceListening ? '#FFFFFF' : COLOR_PURPLE)
+            Button(this.drVoiceListening ? '■' : '🎤').width(40).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_SECTION)
+              .backgroundColor(this.drVoiceListening ? COLOR_HERMES : Tokens.BG)
+              .fontColor(this.drVoiceListening ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.startDailyReportVoice(); })
-            Text($r('app.string.dr_voice_tip')).fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
+            Text($r('app.string.dr_voice_tip')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
           }.width('100%')
           if (this.drVoiceListening) {
-            Text($r('app.string.dr_voice_input')).fontSize(10).fontColor(COLOR_HERMES)
+            Text($r('app.string.dr_voice_input')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES)
           }
         }
         .alignItems(HorizontalAlign.Start).padding(12).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 饮食
         Column({ space: 8 }) {
-          Text($r('app.string.dr_meals')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.dr_meals')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           TextInput({ placeholder: $r('app.string.dr_breakfast'), text: this.drBreakfast })
-            .onChange((v: string) => { this.drBreakfast = v; }).height(38).fontSize(11)
-            .backgroundColor('#F7F5FF')
+            .onChange((v: string) => { this.drBreakfast = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG)
           TextInput({ placeholder: $r('app.string.dr_lunch'), text: this.drLunch })
-            .onChange((v: string) => { this.drLunch = v; }).height(38).fontSize(11)
-            .backgroundColor('#F7F5FF')
+            .onChange((v: string) => { this.drLunch = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG)
           TextInput({ placeholder: $r('app.string.dr_dinner'), text: this.drDinner })
-            .onChange((v: string) => { this.drDinner = v; }).height(38).fontSize(11)
-            .backgroundColor('#F7F5FF')
+            .onChange((v: string) => { this.drDinner = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG)
           TextInput({ placeholder: $r('app.string.dr_snacks'), text: this.drSnacks })
-            .onChange((v: string) => { this.drSnacks = v; }).height(38).fontSize(11)
-            .backgroundColor('#F7F5FF')
-          Text(this.drMealTags().join(' / ')).fontSize(9).fontColor(COLOR_MUTED)
+            .onChange((v: string) => { this.drSnacks = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG)
+          Text(this.drMealTags().join(' / ')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 活动与康养运动
         Column({ space: 8 }) {
-          Text($r('app.string.dr_activity')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.dr_activity')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Flex({ wrap: FlexWrap.Wrap }) {
             ForEach(this.drActivityLabels(), (label: string, index: number) => {
-              Text(label).fontSize(11).padding({ left: 10, right: 10, top: 5, bottom: 5 })
+              Text(label).fontSize(Tokens.FONT_CAPTION).padding({ left: 10, right: 10, top: 5, bottom: 5 })
                 .margin({ right: 6, top: 4 })
                 .backgroundColor(this.drChipBackground(
                   this.drActivityTags.includes(this.drActivityCanonical()[index])))
                 .fontColor(this.drChipColor(
                   this.drActivityTags.includes(this.drActivityCanonical()[index])))
-                .borderRadius(14)
+                .borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => {
                   this.drActivityTags = this.toggleTag(this.drActivityTags,
                     this.drActivityCanonical()[index]);
@@ -20788,15 +21444,15 @@ onboardingView(): void {
             }, (label: string, index: number) => `act-${index}`)
           }.width('100%')
           Text(this.tpl($r('app.string.dr_duration'), [`${this.drDuration}`]))
-            .fontSize(10).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Slider({ value: this.drDuration, min: 0, max: 180, step: 5 })
             .onChange((v: number) => { this.drDuration = Math.round(v); })
             .width('100%').selectedColor(COLOR_HERMES)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 康养
         Column({ space: 8 }) {
-          Text($r('app.string.ui_care_nursing')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_care_nursing')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Flex({ wrap: FlexWrap.Wrap }) {
             ForEach([
               { value: 'meditation', label: $r('app.string.ui_meditation') },
@@ -20804,81 +21460,81 @@ onboardingView(): void {
               { value: 'foot_soak', label: $r('app.string.ui_foot_soak') },
               { value: 'stretch', label: $r('app.string.ui_stretch') }
             ], (item: Record<string, string>) => {
-              Text(item.label).fontSize(10).height(28).padding({ left: 12, right: 12 })
-                .borderRadius(14)
-                .fontColor(this.drWellness.includes(item.value) ? '#FFFFFF' : COLOR_PURPLE)
-                .backgroundColor(this.drWellness.includes(item.value) ? COLOR_PURPLE : '#F4F2FF')
+              Text(item.label).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
+                .borderRadius(Tokens.RADIUS_INPUT)
+                .fontColor(this.drWellness.includes(item.value) ? Tokens.SURFACE : COLOR_PURPLE)
+                .backgroundColor(this.drWellness.includes(item.value) ? COLOR_PURPLE : Tokens.BG)
                 .margin({ right: 6, bottom: 6 })
                 .onClick(() => { this.toggleWellness(item.value); })
             }, (item: Record<string, string>) => item.value)
           }.width('100%')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 身体感觉
         Column({ space: 8 }) {
-          Text($r('app.string.dr_symptoms')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.dr_symptoms')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Flex({ wrap: FlexWrap.Wrap }) {
             ForEach(this.drSymptomLabels(), (label: string, index: number) => {
-              Text(label).fontSize(11).padding({ left: 10, right: 10, top: 5, bottom: 5 })
+              Text(label).fontSize(Tokens.FONT_CAPTION).padding({ left: 10, right: 10, top: 5, bottom: 5 })
                 .margin({ right: 6, top: 4 })
                 .backgroundColor(this.drChipBackground(
                   this.drSymptomTags.includes(this.drSymptomCanonical()[index])))
                 .fontColor(this.drChipColor(
                   this.drSymptomTags.includes(this.drSymptomCanonical()[index])))
-                .borderRadius(14)
+                .borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => {
                   this.drSymptomTags = this.toggleTag(this.drSymptomTags,
                     this.drSymptomCanonical()[index]);
                 })
             }, (label: string, index: number) => `sym-${index}`)
           }.width('100%')
-          Text($r('app.string.dr_severity')).fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.dr_severity')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Row({ space: 6 }) {
             ForEach(this.drSeverityLabels(), (label: string, index: number) => {
-              Text(label).fontSize(11).padding({ left: 12, right: 12, top: 5, bottom: 5 })
+              Text(label).fontSize(Tokens.FONT_CAPTION).padding({ left: 12, right: 12, top: 5, bottom: 5 })
                 .backgroundColor(this.drChipBackground(this.drSeverity === this.drSeverityCanonical()[index]))
                 .fontColor(this.drChipColor(this.drSeverity === this.drSeverityCanonical()[index]))
-                .borderRadius(14)
+                .borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.drSeverity = this.drSeverityCanonical()[index]; })
             }, (label: string, index: number) => `sev-${index}`)
           }.width('100%')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 心情与睡眠
         Column({ space: 8 }) {
-          Text($r('app.string.dr_mood')).fontSize(12).fontColor(COLOR_SUB)
+          Text($r('app.string.dr_mood')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           Row({ space: 6 }) {
             ForEach(this.drMoodLabels(), (label: string, index: number) => {
-              Text(label).fontSize(11).padding({ left: 12, right: 12, top: 5, bottom: 5 })
+              Text(label).fontSize(Tokens.FONT_CAPTION).padding({ left: 12, right: 12, top: 5, bottom: 5 })
                 .backgroundColor(this.drChipBackground(this.drMood === this.drMoodCanonical()[index]))
                 .fontColor(this.drChipColor(this.drMood === this.drMoodCanonical()[index]))
-                .borderRadius(14)
+                .borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.drMood = this.drMoodCanonical()[index]; })
             }, (label: string, index: number) => `mood-${index}`)
           }.width('100%')
-          Text($r('app.string.dr_sleep_feel')).fontSize(12).fontColor(COLOR_SUB)
+          Text($r('app.string.dr_sleep_feel')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           Row({ space: 6 }) {
             ForEach(this.drSleepLabels(), (label: string, index: number) => {
-              Text(label).fontSize(11).padding({ left: 12, right: 12, top: 5, bottom: 5 })
+              Text(label).fontSize(Tokens.FONT_CAPTION).padding({ left: 12, right: 12, top: 5, bottom: 5 })
                 .backgroundColor(this.drChipBackground(this.drSleepFeeling === this.drSleepCanonical()[index]))
                 .fontColor(this.drChipColor(this.drSleepFeeling === this.drSleepCanonical()[index]))
-                .borderRadius(14)
+                .borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.drSleepFeeling = this.drSleepCanonical()[index]; })
             }, (label: string, index: number) => `sleep-${index}`)
           }.width('100%')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 备注
         Column({ space: 8 }) {
-          Text($r('app.string.dr_notes')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.dr_notes')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           TextArea({ placeholder: $r('app.string.dr_notes_placeholder'), text: this.drNotes })
-            .onChange((v: string) => { this.drNotes = v; }).height(88).fontSize(11)
-            .backgroundColor('#F7F5FF')
+            .onChange((v: string) => { this.drNotes = v; }).height(88).fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Button(this.dailyReportSaving ? $r('app.string.an_loading') : $r('app.string.dr_save'))
-          .width('100%').height(46).fontSize(13)
-          .backgroundColor(COLOR_HERMES).fontColor('#FFFFFF')
+          .width('100%').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_HERMES).fontColor(Tokens.SURFACE)
           .enabled(!this.dailyReportSaving)
           .onClick(() => { this.saveDailyReportNow(); })
           .margin({ bottom: 30 })
@@ -20907,13 +21563,13 @@ onboardingView(): void {
           $r('app.media.hp_nav_me_off'))
       }
       .width('100%').height(62)
-      .backgroundColor(COLOR_CARD).borderRadius(31)
+      .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       .shadow({ radius: 18, color: 'rgba(32,33,47,0.12)', offsetY: 4 })
       .margin({ left: 20, right: 20, top: 24 })
       Column() {
         Image($r('app.media.hp_mic_white')).width(24).height(24)
       }
-      .width(60).height(60).borderRadius(30).backgroundColor(COLOR_PURPLE)
+      .width(60).height(60).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_PURPLE)
       .shadow({ radius: 14, color: 'rgba(108,92,231,0.35)', offsetY: 4 })
       .onClick(() => { this.hpOpenVoiceInquiry(); })
     }
@@ -20924,7 +21580,7 @@ onboardingView(): void {
   private navItem(label: ResourceStr, target: string, iconOn: Resource, iconOff: Resource): void {
     Column() {
       Image(this.page === target ? iconOn : iconOff).width(24).height(24)
-      Text(label).fontSize(10).margin({ top: 3 })
+      Text(label).fontSize(Tokens.FONT_CAPTION).margin({ top: 3 })
         .fontColor(this.page === target ? COLOR_PURPLE : COLOR_SUB)
         .fontWeight(this.page === target ? FontWeight.Medium : FontWeight.Normal)
     }
@@ -20947,22 +21603,22 @@ onboardingView(): void {
   private homeHealthCard(): void {
     Column() {
       Row() {
-        Text($r('app.string.hp_health_data')).fontSize(15).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_health_data')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).layoutWeight(1)
-        Text(this.hpBatteryLabel()).fontSize(9).fontColor(COLOR_PURPLE_DEEP)
+        Text(this.hpBatteryLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
       }.width('100%').alignItems(VerticalAlign.Center)
       Row() {
-        Text($r('app.string.ui_constitution_analysis')).fontSize(9).fontColor(COLOR_PURPLE_DEEP)
+        Text($r('app.string.ui_constitution_analysis')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-          .backgroundColor(COLOR_LAVENDER).borderRadius(12)
+          .backgroundColor(COLOR_LAVENDER).borderRadius(Tokens.RADIUS_INPUT)
           .onClick(() => { this.openConstitutionAnalysis(); })
-        Text($r('app.string.ui_partial_recent')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.ui_partial_recent')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .layoutWeight(1).textAlign(TextAlign.End)
-        Text(this.hpUpdatedLabel()).fontSize(9).fontColor(COLOR_MUTED).margin({ left: 6 })
+        Text(this.hpUpdatedLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ left: 6 })
       }.width('100%').alignItems(VerticalAlign.Center).margin({ top: 8 })
       AiProgressRow({ running: this.homeSummaryLoading, template: this.textOf($r('app.string.an_loading')) })
       if (this.homeSummaryError.length > 0) {
-        Text(this.homeSummaryError).fontSize(10).fontColor(COLOR_ORANGE).margin({ top: 6 })
+        Text(this.homeSummaryError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE).margin({ top: 6 })
       }
       Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
         ForEach(this.homeMetricCells(), (cell: HomeMetricCell) => {
@@ -20971,28 +21627,28 @@ onboardingView(): void {
       }
       .width('100%').margin({ top: 12 })
       if (this.hpMetricsAllEmpty()) {
-        Text($r('app.string.hp_home_metrics_hint')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_home_metrics_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .margin({ top: 10 })
       }
       if (this.hasRecentFallback()) {
-        Text($r('app.string.hp_fb_partial_recent_hint')).fontSize(9).fontColor(COLOR_MUTED)
+        Text($r('app.string.hp_fb_partial_recent_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .margin({ top: 6 })
       }
       this.homeMoreMetrics()
       Row() {
-        Text($r('app.string.hp_health_ai_detail')).fontSize(12).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_health_ai_detail')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_PURPLE_DEEP)
       }
       .width('100%').height(42).justifyContent(FlexAlign.Center)
-      .backgroundColor(COLOR_CARD).borderRadius(22)
+      .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       .border({ width: 1, color: COLOR_BORDER })
       .margin({ top: 8 })
       .onClick(() => { this.openHealthStatus(false); })
-      Text($r('app.string.hp_wearable_caveat')).fontSize(8).fontColor(COLOR_MUTED)
+      Text($r('app.string.hp_wearable_caveat')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         .lineHeight(12).margin({ top: 8 })
     }
     .alignItems(HorizontalAlign.Start)
-    .padding(18).width('100%').backgroundColor(COLOR_CARD).borderRadius(24)
+    .padding(18).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER })
     .margin({ top: 14 })
   }
@@ -21004,29 +21660,29 @@ onboardingView(): void {
         Stack() {
           Image(this.hpMetricIcon(cell.type)).width(15).height(15)
         }
-        .width(28).height(28).borderRadius(14)
+        .width(28).height(28).borderRadius(Tokens.RADIUS_INPUT)
         .backgroundColor(this.hpMetricIconBg(cell.type))
-        Text(cell.label).fontSize(10).fontColor(COLOR_SUB).margin({ left: 8 })
+        Text(cell.label).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ left: 8 })
       }.width('100%').alignItems(VerticalAlign.Center)
       Row() {
-        Text(cell.value).fontSize(18).fontWeight(FontWeight.Bold)
+        Text(cell.value).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
           .fontColor(cell.abnormal ? COLOR_HERMES : COLOR_INK)
         if (cell.unit.length > 0) {
-          Text(cell.unit).fontSize(9).fontColor(COLOR_MUTED).margin({ left: 3 })
+          Text(cell.unit).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ left: 3 })
         }
       }
       .width('100%').margin({ top: 8 })
       if (cell.extra.length > 0) {
-        Text(cell.extra).fontSize(8).fontColor(COLOR_MUTED).maxLines(2).margin({ top: 2 })
+        Text(cell.extra).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).maxLines(2).margin({ top: 2 })
       }
       if (cell.time.length > 0) {
-        Text(cell.time).fontSize(8).fontColor(COLOR_MUTED).margin({ top: 3 })
+        Text(cell.time).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 3 })
       }
     }
     .alignItems(HorizontalAlign.Start)
     .width('48.4%').padding(12).margin({ bottom: 8 })
-    .backgroundColor('#FBFAFF').borderRadius(18)
-    .border({ width: 1, color: '#EDEAF8' })
+    .backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_CARD)
+    .border({ width: 1, color: Tokens.BORDER })
     .onClick(() => { this.openMetricDetail(cell.type, cell.label, cell.unit); })
   }
 
@@ -21035,14 +21691,14 @@ onboardingView(): void {
   private homeMoreMetrics(): void {
     Column() {
       Row() {
-        Text($r('app.string.hp_more_metrics')).fontSize(12).fontWeight(FontWeight.Medium)
+        Text($r('app.string.hp_more_metrics')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK).layoutWeight(1)
         Text(this.extraExpanded ? this.textOf($r('app.string.rem_less'))
           : this.textOf($r('app.string.hp_more')))
-          .fontSize(12).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE)
+          .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE)
       }
       .width('100%').height(52).padding({ left: 16, right: 16 })
-      .backgroundColor('#F2EEFF').borderRadius(22)
+      .backgroundColor(Tokens.LAVENDER).borderRadius(Tokens.RADIUS_CARD)
       .onClick(() => { this.extraExpanded = !this.extraExpanded; })
       if (this.extraExpanded) {
         Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
@@ -21063,25 +21719,25 @@ onboardingView(): void {
         Stack() {
           Image(this.hpMetricIcon(card.type)).width(15).height(15)
         }
-        .width(28).height(28).borderRadius(14)
+        .width(28).height(28).borderRadius(Tokens.RADIUS_INPUT)
         .backgroundColor(this.hpMetricIconBg(card.type))
-        Text(card.label).fontSize(10).fontColor(COLOR_SUB).margin({ left: 8 })
+        Text(card.label).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).margin({ left: 8 })
       }.width('100%').alignItems(VerticalAlign.Center)
       Row() {
-        Text(card.value).fontSize(18).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text(card.value).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         if (card.unit.length > 0) {
-          Text(card.unit).fontSize(9).fontColor(COLOR_MUTED).margin({ left: 3 })
+          Text(card.unit).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ left: 3 })
         }
       }
       .width('100%').margin({ top: 8 })
       if (card.time.length > 0) {
-        Text(card.time).fontSize(8).fontColor(COLOR_MUTED).margin({ top: 3 })
+        Text(card.time).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ top: 3 })
       }
     }
     .alignItems(HorizontalAlign.Start)
     .width('48.4%').padding(12).margin({ bottom: 8 })
-    .backgroundColor('#FBFAFF').borderRadius(18)
-    .border({ width: 1, color: '#EDEAF8' })
+    .backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_CARD)
+    .border({ width: 1, color: Tokens.BORDER })
     .onClick(() => {
       if (card.type === 'ecg_button') {
         this.openEcg();
@@ -21098,35 +21754,35 @@ onboardingView(): void {
   @Builder
   private healthTongueCard(): void {
     Column({ space: 6 }) {
-      Text($r('app.string.ui_tongue_constitution')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+      Text($r('app.string.ui_tongue_constitution')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
       if (this.tongueHistoryLoading) {
         AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_reading_tongue')) })
       } else if (this.tongueHistory.length === 0) {
         Text($r('app.string.ui_no_tongue_records'))
-          .fontSize(11).fontColor(COLOR_SUB).lineHeight(17)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(17)
       } else {
         Text(this.tongueHistory[0].analysis_summary ?? this.tongueHistory[0].model_summary ?? this.textOf($r('app.string.ui_tongue_recorded')))
-          .fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
         if ((this.tongueHistory[0].syndrome_hints ?? []).length > 0) {
           ForEach(this.tongueHistory[0].syndrome_hints ?? [], (hint: string) => {
-            Text(`· ${hint}`).fontSize(10).fontColor(COLOR_PURPLE_DEEP)
+            Text(`· ${hint}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE_DEEP)
           }, (hint: string, index: number) => `th-${index}`)
         }
         Text(`${this.textOf($r('app.string.tg_tongue_color'))} ${this.tongueHistory[0].tongue_color ?? '--'} · ${this.textOf($r('app.string.tg_coating_color'))} ${this.tongueHistory[0].coating_color ?? '--'}`)
-          .fontSize(9).fontColor(COLOR_MUTED)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
       }
       Text(`${this.textOf($r('app.string.tg_constitution_prefix'))}${(this.dossier.profile?.constitution ?? '').length > 0 ? this.dossier.profile?.constitution : this.textOf($r('app.string.w_unassessed'))}`)
-        .fontSize(9).fontColor(COLOR_SUB)
+        .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       Button($r('app.string.ui_tongue_shortcut'))
-        .width('100%').height(38).fontSize(11)
-        .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        .width('100%').height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
+        .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
         .onClick(() => {
           this.page = 'tongue';
           this.loadTongueHistory(1);
         })
     }
     .alignItems(HorizontalAlign.Start)
-    .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+    .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
   }
 
   private radarLabels(): string[] {
@@ -21171,62 +21827,62 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
           Column({ space: 2 }) {
-            Text('CONSTITUTION ANALYSIS').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.ui_constitution_analysis')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('CONSTITUTION ANALYSIS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_constitution_analysis')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }.alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.hui_38108eaa1d32')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTongueHistory(1); this.loadHealthStatus(true); })
         }.width('100%').padding({ top: 14 })
         Column({ space: 4 }) {
           Row() {
             Column({ space: 3 }) {
-              Text($r('app.string.ui_overall_score')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-              Text($r('app.string.ui_combined_basis')).fontSize(9).fontColor(COLOR_SUB)
+              Text($r('app.string.ui_overall_score')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text($r('app.string.ui_combined_basis')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               if ((this.healthOverview.summary ?? '').length > 0) {
-                Text(this.healthOverview.summary ?? '').fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+                Text(this.healthOverview.summary ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
               }
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
             Column({ space: 2 }) {
               Text(this.healthOverview.score === undefined ? '--' : `${this.healthOverview.score}`)
-                .fontSize(34).fontWeight(FontWeight.Bold).fontColor(this.scoreColor())
-              Text(this.healthScoreLabel()).fontSize(9).fontColor(this.scoreColor())
+                .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold).fontColor(this.scoreColor())
+              Text(this.healthScoreLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(this.scoreColor())
             }.alignItems(HorizontalAlign.End)
           }.width('100%')
           Text($r('app.string.ui_score_basis'))
-            .fontSize(8).fontColor(COLOR_MUTED)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
-          Text($r('app.string.ui_six_dim_radar')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text($r('app.string.ui_radar_basis')).fontSize(9).fontColor(COLOR_MUTED)
+          Text($r('app.string.ui_six_dim_radar')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_radar_basis')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           HealthRadarView({ values: this.radarValues(), labels: this.radarLabels() })
         }.alignItems(HorizontalAlign.Center).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
-          Text($r('app.string.ui_organs')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text($r('app.string.ui_organ_basis')).fontSize(9).fontColor(COLOR_MUTED)
+          Text($r('app.string.ui_organs')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_organ_basis')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           HealthRadarView({
             values: this.organScores(),
             labels: [this.textOf($r('app.string.ui_organ_liver')), this.textOf($r('app.string.ui_organ_heart')), this.textOf($r('app.string.ui_organ_spleen')), this.textOf($r('app.string.ui_organ_lung')), this.textOf($r('app.string.ui_organ_kidney')), this.textOf($r('app.string.ui_organ_gall'))],
-            accent: '#B4894A'
+            accent: Tokens.WARNING
           })
         }.alignItems(HorizontalAlign.Center).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         this.healthTongueCard()
         Column({ space: 6 }) {
-          Text($r('app.string.ui_tcm_constitution')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_tcm_constitution')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text((this.dossier.profile?.constitution ?? '').length > 0
             ? `当前体质：${this.dossier.profile?.constitution}`
             : $r('app.string.ui_no_constitution'))
-            .fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
           Text($r('app.string.ui_tongue_weight'))
-            .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
-          Button($r('app.string.constitution_test_entry')).height(40).width('100%').fontSize(11)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF').margin({ top: 8 })
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
+          Button($r('app.string.constitution_test_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE).margin({ top: 8 })
             .onClick(() => {
               const empty: number[] = [];
               for (let i = 0; i < this.constitutionQuestions().length; i++) empty.push(0);
@@ -21235,63 +21891,63 @@ onboardingView(): void {
               this.page = 'constitutionTest';
             })
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
-          Text($r('app.string.ui_body_signal')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_body_signal')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text(`更新于 ${this.homeUpdatedLabel.length > 0 ? this.homeUpdatedLabel : $r('app.string.hp_home_waiting_sync')}`)
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           if (this.wearableStaleLabel.length > 0) {
             Text(`${$r('app.string.hp_wearable_stale')}${this.wearableStaleLabel}`)
-              .fontSize(9).fontColor(COLOR_ORANGE).fontWeight(FontWeight.Medium)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_ORANGE).fontWeight(FontWeight.Medium)
           }
           ForEach(this.homeMetricCells(), (cell: HomeMetricCell) => {
             this.overviewRow(cell)
           }, (cell: HomeMetricCell, index: number) => `body-${cell.type}-${index}`)
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
-          Text($r('app.string.ui_daily_data_evidence')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_daily_data_evidence')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if ((this.dailyReport.symptoms ?? []).length === 0 && (this.dailyReport.sleep_feel ?? '').length === 0) {
             Text($r('app.string.ui_no_daily_report'))
-              .fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
           } else {
             ForEach(this.dailyReport.symptoms ?? [], (s: DailyReportSymptom) => {
               Text(`· ${s.name ?? ''}${(s.severity ?? '').length > 0 ? '（' + s.severity + '）' : ''}`)
-                .fontSize(10).fontColor(COLOR_INK)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }, (s: DailyReportSymptom, index: number) => `sym-${index}`)
             if ((this.dailyReport.sleep_feel ?? '').length > 0) {
-              Text(`· 睡眠感受：${this.dailyReport.sleep_feel}`).fontSize(10).fontColor(COLOR_INK)
+              Text(`· 睡眠感受：${this.dailyReport.sleep_feel}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }
           }
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
-          Text($r('app.string.ui_personal_advice')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_personal_advice')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if ((this.healthOverview.recommendations ?? []).length === 0) {
-            Text($r('app.string.ui_no_personal_advice')).fontSize(10).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_no_personal_advice')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.healthOverview.recommendations ?? [], (item: string) => {
-              Text(`· ${item}`).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+              Text(`· ${item}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
             }, (item: string, index: number) => `reg-${index}`)
           }
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.ui_ai_ref')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_ai_ref')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.healthAiLoading) {
             AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_generating_ref')) })
           } else {
             Text((this.healthAi.overall ?? '').length > 0 ? this.healthAi.overall : $r('app.string.ui_no_ai_ref'))
-              .fontSize(11).fontColor(COLOR_INK).lineHeight(17)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(17)
           }
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(20)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Button($r('app.string.hp_health_ai_detail'))
-          .width('100%').height(44).fontSize(12)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .width('100%').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openHealthStatus(false); })
         Text($r('app.string.ui_tcm_disclaimer'))
-          .fontSize(9).fontColor(COLOR_MUTED).lineHeight(14)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.width('100%').height('100%').backgroundColor(COLOR_BG)
   }
@@ -21301,38 +21957,38 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => {
               this.showBrief = false;
               this.page = 'home';
               this.loadHomeSummary();
             })
           Column({ space: 2 }) {
-            Text('HEALTH STATUS').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.ui_health_status')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('HEALTH STATUS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_health_status')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadHealthStatus(true); })
         }
         .width('100%').padding({ top: 14 })
         Column({ space: 8 }) {
           Row() {
             Column({ space: 3 }) {
-              Text($r('app.string.h2_comprehensive_score')).fontSize(15).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text($r('app.string.h2_comprehensive_score')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
               AiProgressRow({ running: this.healthOverviewLoading, template: this.textOf($r('app.string.an_health_status')) })
               if (!this.healthOverviewLoading) {
-                Text(this.generatedAtLabel()).fontSize(9).fontColor(COLOR_SUB)
+                Text(this.generatedAtLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               }
               if ((this.healthOverview.summary ?? '').length > 0 ||
                 this.healthOverviewError.length > 0) {
                 Text((this.healthOverview.summary ?? '').length > 0 ?
                   (this.healthOverview.summary ?? '') : this.healthOverviewError)
-                  .fontSize(11).fontColor(COLOR_INK)
+                  .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
               }
               if (this.healthOverviewError.length > 0 && !this.healthOverviewLoading) {
-                Text($r('app.string.g_refresh')).fontSize(10).fontColor(COLOR_PURPLE)
+                Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                   .margin({ top: 6 })
                   .onClick(() => { this.loadHealthStatus(true); })
               }
@@ -21341,46 +21997,46 @@ onboardingView(): void {
             .layoutWeight(1)
             Column({ space: 2 }) {
               Text(this.healthOverview.score === undefined ? '--' : `${this.healthOverview.score}`)
-                .fontSize(40).fontWeight(FontWeight.Bold).fontColor(this.scoreColor())
-              Text(this.healthScoreLabel()).fontSize(10).fontWeight(FontWeight.Medium)
+                .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold).fontColor(this.scoreColor())
+              Text(this.healthScoreLabel()).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
                 .fontColor(this.scoreColor())
             }
           }
           .width('100%')
           if (this.healthScoreNote().length > 0) {
-            Text(this.healthScoreNote()).fontSize(9).fontColor(COLOR_SUB)
+            Text(this.healthScoreNote()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
           if (this.healthUpdatedLabel.length > 0) {
-            Text(this.healthUpdatedLabel).fontSize(9).fontColor(COLOR_MUTED)
+            Text(this.healthUpdatedLabel).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           }
           if (this.healthRiskCapReason().length > 0) {
             Row({ space: 8 }) {
-              Text($r('app.string.sc_risk_cap')).fontSize(10).fontWeight(FontWeight.Bold)
+              Text($r('app.string.sc_risk_cap')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_INK).layoutWeight(1)
-              Text(this.healthRiskCapLabel()).fontSize(9).fontColor('#FFFFFF')
+              Text(this.healthRiskCapLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
                 .backgroundColor(this.riskLevelColor(this.healthRiskCapLevel()))
-                .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(8)
+                .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
             }.width('100%')
-            Text(this.healthRiskCapReason()).fontSize(10).fontColor(COLOR_INK)
+            Text(this.healthRiskCapReason()).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             if (this.healthEvidenceLines().length > 0) {
-              Text($r('app.string.sc_basis')).fontSize(9).fontWeight(FontWeight.Bold)
+              Text($r('app.string.sc_basis')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
               ForEach(this.healthEvidenceLines(), (line: string) => {
-                Text(`· ${line}`).fontSize(9).fontColor(COLOR_SUB)
+                Text(`· ${line}`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               }, (line: string, index: number) => `he-${index}`)
             }
           }
           if (this.healthAdequacyHint().length > 0) {
             Text(`${this.textOf($r('app.string.sc_hint'))} · ${this.healthAdequacyHint()}`)
-              .fontSize(9).fontColor(COLOR_HERMES)
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_HERMES)
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.h2_focus_risks')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_focus_risks')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if (this.healthRiskRows().length === 0) {
-            Text($r('app.string.h2_no_abnormal')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.h2_no_abnormal')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.healthRiskRows(), (row: HealthRiskRow) => {
               this.riskRow(row)
@@ -21388,11 +22044,11 @@ onboardingView(): void {
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
-          Text($r('app.string.h2_dimensions')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_dimensions')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if ((this.healthOverview.dimensions ?? []).length === 0) {
-            Text($r('app.string.h2_no_dimensions')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.h2_no_dimensions')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.healthOverview.dimensions ?? [], (dim: HealthDimension) => {
               this.dimensionRow(dim)
@@ -21400,14 +22056,14 @@ onboardingView(): void {
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         this.todayRemindersCard()
         this.healthTongueCard()
         Column({ space: 4 }) {
-          Text($r('app.string.h2_ai_analysis')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_ai_analysis')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           AiProgressRow({ running: this.healthAiLoading, template: this.textOf($r('app.string.an_ai_overview')) })
           if (!this.healthAiLoading && this.healthAiError.length > 0) {
-            Text(this.healthAiError).fontSize(11).fontColor(COLOR_ORANGE)
+            Text(this.healthAiError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE)
           } else if (!this.healthAiLoading) {
             this.aiBlock(this.textOf($r('app.string.ui_overall')), this.healthAi.overall ?? '')
             this.aiBlock(this.textOf($r('app.string.ui_body_state')), this.healthAi.body_quality ?? '')
@@ -21417,15 +22073,15 @@ onboardingView(): void {
             this.aiListBlock(this.textOf($r('app.string.sc_label_attention')), this.healthAi.watch_items ?? [], true)
             if ((this.healthAi.model ?? '').length > 0 || this.healthAi.fallback === true) {
               Text(this.tpl($r('app.string.tpl_ai_model'), [`${this.healthAi.model ?? ''}`, `${this.healthAi.fallback === true ? this.textOf($r('app.string.w_rule_fallback')) : ''}`]))
-                .fontSize(8).fontColor(COLOR_MUTED).padding({ top: 8 })
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).padding({ top: 8 })
             }
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Button($r('app.string.h2_brief_button'))
-          .width('100%').height(46).fontSize(13)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          .width('100%').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => {
             if (this.healthAiLoading) {
               promptAction.showToast({ message: $r('app.string.h2_ai_generating') });
@@ -21434,46 +22090,46 @@ onboardingView(): void {
             this.showBrief = true;
           })
         Column({ space: 6 }) {
-          Text($r('app.string.h2_metrics_overview')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_metrics_overview')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text(this.tpl($r('app.string.tpl_wearable_note'), [`${this.homeUpdatedLabel.length > 0 ? this.homeUpdatedLabel : this.textOf($r('app.string.w_unsynced'))}`]))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           ForEach(this.homeMetricCells(), (cell: HomeMetricCell) => {
             this.overviewRow(cell)
           }, (cell: HomeMetricCell, index: number) => `${cell.type}-${index}`)
           if (this.hasRecentFallback()) {
-            Text($r('app.string.wl_partial_hint')).fontSize(9).fontColor(COLOR_HERMES)
+            Text($r('app.string.wl_partial_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_HERMES)
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.h2_weaknesses')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_weaknesses')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           if ((this.healthOverview.weaknesses ?? []).length === 0 &&
             (this.healthOverview.recommendations ?? []).length === 0) {
-            Text($r('app.string.h2_weakness_none')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.h2_weakness_none')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else {
             ForEach(this.healthOverview.weaknesses ?? [], (item: string) => {
-              Text(`· ${item}`).fontSize(11).fontColor(COLOR_INK)
+              Text(`· ${item}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }, (item: string, index: number) => `w-${index}`)
             if ((this.healthOverview.recommendations ?? []).length > 0) {
-              Text($r('app.string.h2_priority_suggestions')).fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              Text($r('app.string.h2_priority_suggestions')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
                 .padding({ top: 4 })
               ForEach(this.healthOverview.recommendations ?? [], (item: string) => {
-                Text(`· ${item}`).fontSize(11).fontColor(COLOR_ORANGE)
+                Text(`· ${item}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE)
               }, (item: string, index: number) => `r-${index}`)
             }
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
-          Text($r('app.string.hp_wearable_caveat')).fontSize(9).fontColor(COLOR_SUB)
+          Text($r('app.string.hp_wearable_caveat')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             .lineHeight(14)
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+        .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.h2_health_disclaimer'))
-          .fontSize(9).fontColor(COLOR_SUB).padding({ top: 4 })
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).padding({ top: 4 })
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -21484,11 +22140,11 @@ onboardingView(): void {
   private riskRow(row: HealthRiskRow): void {
     Column({ space: 2 }) {
       Row() {
-        Text(row.label).fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
-        Text(row.value).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_ORANGE)
+        Text(row.label).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
+        Text(row.value).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_ORANGE)
       }
       .width('100%')
-      Text(row.level).fontSize(8).fontColor(COLOR_ORANGE)
+      Text(row.level).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_ORANGE)
     }
     .alignItems(HorizontalAlign.Start).width('100%').padding({ top: 5, bottom: 5 })
     .onClick(() => {
@@ -21502,15 +22158,15 @@ onboardingView(): void {
   private dimensionRow(dim: HealthDimension): void {
     Column({ space: 4 }) {
       Row() {
-        Text(dim.label ?? $r('app.string.ui_dimension')).fontSize(11).fontColor(COLOR_INK).layoutWeight(1)
-        Text(`${dim.score ?? 0}/100`).fontSize(11).fontWeight(FontWeight.Bold)
+        Text(dim.label ?? $r('app.string.ui_dimension')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).layoutWeight(1)
+        Text(`${dim.score ?? 0}/100`).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
           .fontColor(this.dimensionColor(dim.score ?? 0))
       }
       .width('100%')
       Progress({ value: dim.score ?? 0, total: 100, type: ProgressType.Linear })
-        .color(this.dimensionColor(dim.score ?? 0)).backgroundColor('#EDEBFA')
+        .color(this.dimensionColor(dim.score ?? 0)).backgroundColor(Tokens.LAVENDER)
       if ((dim.detail ?? '').length > 0) {
-        Text(dim.detail ?? '').fontSize(9).fontColor(COLOR_SUB)
+        Text(dim.detail ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
     }
     .alignItems(HorizontalAlign.Start).width('100%').padding({ top: 6, bottom: 6 })
@@ -21520,8 +22176,8 @@ onboardingView(): void {
   private aiBlock(title: string, text: string): void {
     if (text.trim().length > 0) {
       Column({ space: 2 }) {
-        Text(title).fontSize(11).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-        Text(text.trim()).fontSize(12).fontColor(COLOR_INK)
+        Text(title).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+        Text(text.trim()).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
       }
       .alignItems(HorizontalAlign.Start).width('100%').padding({ top: 6 })
     }
@@ -21531,10 +22187,10 @@ onboardingView(): void {
   private aiListBlock(title: string, items: string[], danger: boolean): void {
     if (items.length > 0) {
       Column({ space: 3 }) {
-        Text(title).fontSize(11).fontWeight(FontWeight.Bold)
+        Text(title).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
           .fontColor(danger ? COLOR_ORANGE : COLOR_PURPLE)
         ForEach(items, (item: string) => {
-          Text(`· ${item}`).fontSize(12).fontColor(danger ? COLOR_ORANGE : COLOR_INK)
+          Text(`· ${item}`).fontSize(Tokens.FONT_BODY).fontColor(danger ? COLOR_ORANGE : COLOR_INK)
         }, (item: string, index: number) => `${index}`)
       }
       .alignItems(HorizontalAlign.Start).width('100%').padding({ top: 6 })
@@ -21545,13 +22201,13 @@ onboardingView(): void {
   private overviewRow(cell: HomeMetricCell): void {
     Row() {
       Column({ space: 2 }) {
-        Text(cell.label).fontSize(11).fontColor(COLOR_SUB)
+        Text(cell.label).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         if (cell.time.length > 0) {
-          Text(cell.time).fontSize(8).fontColor(COLOR_MUTED)
+          Text(cell.time).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }
       }.alignItems(HorizontalAlign.Start).layoutWeight(1)
       Text(`${cell.value}${cell.unit.length > 0 && cell.value !== '--' ? ' ' + cell.unit : ''}`)
-        .fontSize(13).fontWeight(FontWeight.Bold)
+        .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
         .fontColor(cell.abnormal ? COLOR_ORANGE : COLOR_INK)
     }
     .width('100%').padding({ top: 6, bottom: 6 })
@@ -21568,32 +22224,32 @@ onboardingView(): void {
       Scroll() {
         Column({ space: 10 }) {
           Row() {
-            Text('BRIEF').fontSize(9).fontColor(COLOR_SUB).layoutWeight(1)
-            Text($r('app.string.h2_close')).fontSize(11).fontColor(COLOR_PURPLE)
+            Text('BRIEF').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).layoutWeight(1)
+            Text($r('app.string.h2_close')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.showBrief = false; })
           }
           .width('100%')
-          Text($r('app.string.h2_brief_title')).fontSize(22).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text($r('app.string.h2_brief_subtitle')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.h2_brief_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_brief_subtitle')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Column({ space: 4 }) {
-            Text($r('app.string.h2_conclusion')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.briefConclusion()).fontSize(12).fontColor(COLOR_INK)
+            Text($r('app.string.h2_conclusion')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.briefConclusion()).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start).width('100%')
           Column({ space: 4 }) {
-            Text($r('app.string.h2_basis')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.briefBasis()).fontSize(12).fontColor(COLOR_INK)
+            Text($r('app.string.h2_basis')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.briefBasis()).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start).width('100%')
           Column({ space: 4 }) {
-            Text($r('app.string.h2_action')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_ORANGE)
-            Text(this.briefAction()).fontSize(12).fontColor(COLOR_INK)
+            Text($r('app.string.h2_action')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_ORANGE)
+            Text(this.briefAction()).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start).width('100%')
           Text($r('app.string.h2_brief_note'))
-            .fontSize(9).fontColor(COLOR_SUB).padding({ top: 6 })
-          Button($r('app.string.h2_got_it')).width('100%').height(44).fontSize(13)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).padding({ top: 6 })
+          Button($r('app.string.h2_got_it')).width('100%').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.showBrief = false; })
         }
         .alignItems(HorizontalAlign.Start)
@@ -21615,11 +22271,11 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
           Column({ space: 2 }) {
-            Text('ECG').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.h2_ecg_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('ECG').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.h2_ecg_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
         }
@@ -21628,30 +22284,30 @@ onboardingView(): void {
           Row() {
             Text(this.ringConnected ? $r('app.string.ui_ring_connected_ecg') :
               $r('app.string.ui_ring_not_connected_ecg'))
-              .fontSize(11).fontColor(this.ringConnected ? COLOR_GREEN : COLOR_ORANGE)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(this.ringConnected ? COLOR_GREEN : COLOR_ORANGE)
               .layoutWeight(1)
-            Text($r('app.string.h2_go_connect')).fontSize(11).fontColor(COLOR_PURPLE)
+            Text($r('app.string.h2_go_connect')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.page = 'ring'; })
           }
           .width('100%')
           if (this.ecgError.length > 0) {
-            Text(this.ecgError).fontSize(10).fontColor(COLOR_ORANGE)
+            Text(this.ecgError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE)
           }
           Row({ space: 10 }) {
-            Button(this.ecgMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(44).layoutWeight(1)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF').fontSize(13)
+            Button(this.ecgMeasuring ? $r('app.string.h2_measuring') : $r('app.string.h2_start_measure')).height(Tokens.BTN_H_PRIMARY).layoutWeight(1)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE).fontSize(Tokens.FONT_BODY)
               .enabled(!this.ecgMeasuring && this.ringConnected)
               .onClick(() => { this.startEcgMeasure(); })
-            Button($r('app.string.h2_stop')).height(44).layoutWeight(1)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE).fontSize(13)
+            Button($r('app.string.h2_stop')).height(Tokens.BTN_H_PRIMARY).layoutWeight(1)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE).fontSize(Tokens.FONT_BODY)
               .enabled(this.ecgMeasuring)
               .onClick(() => { this.stopEcgMeasure(); })
           }
           .width('100%')
           Progress({ value: this.ecgProgress, total: 100, type: ProgressType.Linear })
-            .color(COLOR_PURPLE).backgroundColor('#EDEBFA')
+            .color(COLOR_PURPLE).backgroundColor(Tokens.LAVENDER)
           Text(this.tpl($r('app.string.tpl_ecg_progress'), [`${Math.round(this.ecgProgress)}`, `${this.ecgSamples.length}`]))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           Row({ space: 12 }) {
             this.ecgStat(this.textOf($r('app.string.hp_cap_hr')), this.ecgHr > 0 ? `${Math.round(this.ecgHr)}` : '--', 'bpm')
             this.ecgStat('HRV', this.ecgHrv > 0 ? `${Math.round(this.ecgHrv)}` : '--', 'ms')
@@ -21661,29 +22317,29 @@ onboardingView(): void {
           .width('100%').padding({ top: 4 })
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.h2_live_waveform')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_live_waveform')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Canvas(this.ecgContext)
             .width('100%').height(120)
-            .backgroundColor('#0F172A')
-            .borderRadius(12)
+            .backgroundColor(Tokens.VOICE_BG)
+            .borderRadius(Tokens.RADIUS_INPUT)
             .onReady(() => { this.drawEcgWaveform(); })
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         if (this.ecgResultText.length > 0) {
           Column({ space: 8 }) {
-            Text($r('app.string.h2_result')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text(this.ecgResultText).fontSize(11).fontColor(COLOR_INK)
+            Text($r('app.string.h2_result')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text(this.ecgResultText).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             AiProgressRow({ running: this.ecgAiLoading, template: this.textOf($r('app.string.an_ecg_ai')) })
             Row({ space: 10 }) {
-              Button(this.ecgAiLoading ? $r('app.string.ui_ai_reading') : $r('app.string.ui_ai_exclusive')).height(40).layoutWeight(1)
-                .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF').fontSize(12)
+              Button(this.ecgAiLoading ? $r('app.string.ui_ai_reading') : $r('app.string.ui_ai_exclusive')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+                .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE).fontSize(Tokens.FONT_BODY)
                 .enabled(!this.ecgAiLoading)
                 .onClick(() => { this.requestEcgAi(); })
-              Button($r('app.string.h2_archive')).height(40).layoutWeight(1)
-                .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE).fontSize(12)
+              Button($r('app.string.h2_archive')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
+                .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE).fontSize(Tokens.FONT_BODY)
                 .onClick(() => {
                   this.archiveEcg();
                   promptAction.showToast({ message: $r('app.string.h2_archived') });
@@ -21692,18 +22348,18 @@ onboardingView(): void {
             .width('100%')
           }
           .alignItems(HorizontalAlign.Start)
-          .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+          .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         if (this.ecgAiReply.length > 0) {
           Column({ space: 6 }) {
-            Text($r('app.string.h2_ai_interpretation')).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text(this.ecgAiReply).fontSize(11).fontColor(COLOR_INK)
+            Text($r('app.string.h2_ai_interpretation')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text(this.ecgAiReply).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
-          .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+          .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         Text($r('app.string.h2_ecg_disclaimer'))
-          .fontSize(9).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -21713,10 +22369,10 @@ onboardingView(): void {
   @Builder
   private ecgStat(label: string, value: string, unit: string): void {
     Column({ space: 2 }) {
-      Text(label).fontSize(9).fontColor(COLOR_SUB)
+      Text(label).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       Row({ space: 2 }) {
-        Text(value).fontSize(16).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-        Text(unit).fontSize(8).fontColor(COLOR_SUB)
+        Text(value).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+        Text(unit).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
     }
     .alignItems(HorizontalAlign.Start)
@@ -21729,56 +22385,56 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.metricDetailBackPage || 'home'; })
           Column({ space: 2 }) {
-            Text('METRIC DETAIL').fontSize(9).fontColor(COLOR_SUB)
+            Text('METRIC DETAIL').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text(this.extraMetricLabel.length > 0 ? this.extraMetricLabel :
           $r('app.string.h2_metric_detail'))
-              .fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+              .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
         }
         .width('100%').padding({ top: 14 })
         Column({ space: 6 }) {
-          Text(this.extraMetricLatest).fontSize(30).fontWeight(FontWeight.Bold)
+          Text(this.extraMetricLatest).fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
           if (this.extraMetricLatestAt.length > 0) {
-            Text(this.extraMetricLatestAt).fontSize(10).fontColor(COLOR_SUB)
+            Text(this.extraMetricLatestAt).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
-          Text(this.extraMetricAdvice).fontSize(10).fontColor(COLOR_SUB).lineHeight(16)
+          Text(this.extraMetricAdvice).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
           AiProgressRow({ running: this.extraMetricLoading, template: this.textOf($r('app.string.an_loading')) })
           if (!this.extraMetricLoading) {
-            Text(this.extraMetricStats).fontSize(11).fontColor(COLOR_INK)
+            Text(this.extraMetricStats).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           }
           ForEach(this.extraMetricRows, (row: MetricPointRow) => {
             Row() {
               Text(row.time.length > 0 ? row.time : $r('app.string.ui_time_unknown'))
-                .fontSize(10).fontColor(COLOR_SUB).layoutWeight(1)
-              Text(row.value).fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+                .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
+              Text(row.value).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             }
             .width('100%').padding({ top: 5, bottom: 5 })
           }, (row: MetricPointRow, index: number) => `${index}`)
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
           Row({ space: 8 }) {
-            Button($r('app.string.hp_chart_1d')).height(32).layoutWeight(1).fontSize(11)
-              .backgroundColor(this.chartDays === 1 ? COLOR_PURPLE : '#F4F2FF')
-              .fontColor(this.chartDays === 1 ? '#FFFFFF' : COLOR_PURPLE)
+            Button($r('app.string.hp_chart_1d')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(this.chartDays === 1 ? COLOR_PURPLE : Tokens.BG)
+              .fontColor(this.chartDays === 1 ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.loadMetricChart(this.extraMetricType, 1); })
-            Button($r('app.string.h2_chart_7d')).height(32).layoutWeight(1).fontSize(11)
-              .backgroundColor(this.chartDays === 7 ? COLOR_PURPLE : '#F4F2FF')
-              .fontColor(this.chartDays === 7 ? '#FFFFFF' : COLOR_PURPLE)
+            Button($r('app.string.h2_chart_7d')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(this.chartDays === 7 ? COLOR_PURPLE : Tokens.BG)
+              .fontColor(this.chartDays === 7 ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.loadMetricChart(this.extraMetricType, 7); })
-            Button($r('app.string.h2_chart_30d')).height(32).layoutWeight(1).fontSize(11)
-              .backgroundColor(this.chartDays === 30 ? COLOR_PURPLE : '#F4F2FF')
-              .fontColor(this.chartDays === 30 ? '#FFFFFF' : COLOR_PURPLE)
+            Button($r('app.string.h2_chart_30d')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+              .backgroundColor(this.chartDays === 30 ? COLOR_PURPLE : Tokens.BG)
+              .fontColor(this.chartDays === 30 ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.loadMetricChart(this.extraMetricType, 30); })
           }
           .width('100%')
@@ -21790,126 +22446,126 @@ onboardingView(): void {
             if (this.chartRows.length > 0) {
               Row({ space: 10 }) {
                 if (this.extraMetricType === 'blood_pressure') {
-                  Text($r('app.string.ui_systolic')).fontSize(9).fontColor(COLOR_PURPLE)
-                  Text($r('app.string.ui_diastolic')).fontSize(9).fontColor('#2E6B57')
+                  Text($r('app.string.ui_systolic')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
+                  Text($r('app.string.ui_diastolic')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.GREEN)
                 }
                 Blank()
-                Text(this.chartRows[0].label).fontSize(9).fontColor(COLOR_SUB)
-                Text(this.chartRows[this.chartRows.length - 1].label).fontSize(9).fontColor(COLOR_SUB)
+                Text(this.chartRows[0].label).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+                Text(this.chartRows[this.chartRows.length - 1].label).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               }
               .width('100%')
             }
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
           Text(this.chartDays === 7 ? $r('app.string.h2_week_summary') :
             this.chartDays === 30 ? $r('app.string.h2_month_summary') :
-            $r('app.string.hp_metric_stats_title')).fontSize(13).fontWeight(FontWeight.Bold)
+            $r('app.string.hp_metric_stats_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
           Text(this.chartStats.length > 0 ? this.chartStats :
             this.textOf($r('app.string.h2_chart_empty')))
-            .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
           if (this.chartDelta.length > 0) {
             Text(`${this.textOf($r('app.string.h2_prev_day'))} ${this.chartDelta}`)
-              .fontSize(10).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 6 }) {
-          Text($r('app.string.hp_metric_advice_title')).fontSize(13).fontWeight(FontWeight.Bold)
+          Text($r('app.string.hp_metric_advice_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
           Text(this.extraMetricAdvice.length > 0 ? this.extraMetricAdvice :
-            this.textOf($r('app.string.hp_metric_advice_empty'))).fontSize(10).fontColor(COLOR_SUB)
+            this.textOf($r('app.string.hp_metric_advice_empty'))).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .lineHeight(16)
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         if (this.metricProfileTags().length > 0) {
           Column({ space: 6 }) {
-            Text(this.textOf($r('app.string.h2_metric_profile_title'))).fontSize(13)
+            Text(this.textOf($r('app.string.h2_metric_profile_title'))).fontSize(Tokens.FONT_BODY)
               .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-            Text(this.metricProfileTags().join(' · ')).fontSize(10).fontColor(COLOR_PURPLE)
+            Text(this.metricProfileTags().join(' · ')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .lineHeight(16)
             ForEach(this.metricProfileAdvice(this.extraMetricType), (line: string) => {
-              Text(`• ${line}`).fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+              Text(`• ${line}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
             }, (line: string, index: number) => `${index}-${line}`)
           }
           .alignItems(HorizontalAlign.Start)
-          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         if (this.extraMetricType === 'blood_pressure') {
           Column({ space: 8 }) {
-            Text($r('app.string.h2_bp_calib_title')).fontSize(13).fontWeight(FontWeight.Bold)
+            Text($r('app.string.h2_bp_calib_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
-            Text($r('app.string.h2_bp_calib_desc')).fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.h2_bp_calib_desc')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Row() {
-              Text($r('app.string.h2_bp_original')).fontSize(10).fontColor(COLOR_SUB)
+              Text($r('app.string.h2_bp_original')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 .layoutWeight(1)
-              Text(this.bpText().length > 0 ? this.bpText() : '--').fontSize(12)
+              Text(this.bpText().length > 0 ? this.bpText() : '--').fontSize(Tokens.FONT_BODY)
                 .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             }
             .width('100%')
             if (this.bpCalib !== null) {
               Row() {
-                Text($r('app.string.h2_bp_calib_estimate')).fontSize(10).fontColor(COLOR_SUB)
+                Text($r('app.string.h2_bp_calib_estimate')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                   .layoutWeight(1)
-                Text(this.calibratedBpText()).fontSize(14).fontWeight(FontWeight.Bold)
+                Text(this.calibratedBpText()).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_PURPLE)
                 Text(` ${this.bpCalib.sysOffset >= 0 ? '+' : ''}${this.bpCalib.sysOffset}` +
                   `/${this.bpCalib.diaOffset}`)
-                  .fontSize(9).fontColor(COLOR_SUB)
+                  .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               }
               .width('100%')
               Row() {
-                Text($r('app.string.h2_bp_confidence')).fontSize(10).fontColor(COLOR_SUB)
+                Text($r('app.string.h2_bp_confidence')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                   .layoutWeight(1)
-                Text(BpCalibration.confidenceStars(this.bpCalib)).fontSize(12)
+                Text(BpCalibration.confidenceStars(this.bpCalib)).fontSize(Tokens.FONT_BODY)
                   .fontColor(COLOR_PURPLE)
               }
               .width('100%')
             }
             Row({ space: 8 }) {
               TextInput({ placeholder: this.textOf($r('app.string.h2_bp_calib_ref_sys')), text: this.calibRefSys })
-                .onChange((v: string) => { this.calibRefSys = v; }).height(36).fontSize(11).layoutWeight(1)
+                .onChange((v: string) => { this.calibRefSys = v; }).height(36).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
               TextInput({ placeholder: this.textOf($r('app.string.h2_bp_calib_ref_dia')), text: this.calibRefDia })
-                .onChange((v: string) => { this.calibRefDia = v; }).height(36).fontSize(11).layoutWeight(1)
+                .onChange((v: string) => { this.calibRefDia = v; }).height(36).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
             }
             .width('100%')
             Row({ space: 8 }) {
-              Button($r('app.string.h2_bp_calib_apply')).height(36).layoutWeight(1).fontSize(11)
-                .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+              Button($r('app.string.h2_bp_calib_apply')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                 .enabled(!this.calibSaving)
                 .onClick(() => { this.applyBpCalibration(); })
-              Button($r('app.string.h2_bp_calib_clear')).height(36).layoutWeight(1).fontSize(11)
-                .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+              Button($r('app.string.h2_bp_calib_clear')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.clearBpCalibration(); })
             }
             .width('100%')
           }
           .alignItems(HorizontalAlign.Start)
-          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         }
         Row({ space: 10 }) {
-          Button($r('app.string.h2_ai_followup')).height(42).layoutWeight(1).fontSize(12)
+          Button($r('app.string.h2_ai_followup')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
 
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.openMetricAi(this.extraMetricType, this.extraMetricLabel); })
-          Button($r('app.string.h2_health_status_title')).height(42).layoutWeight(1).fontSize(12)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.h2_health_status_title')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openHealthStatus(false); })
         }
         .width('100%')
         Column({ space: 4 }) {
-          Text($r('app.string.hp_wearable_caveat')).fontSize(9).fontColor(COLOR_SUB)
+          Text($r('app.string.hp_wearable_caveat')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             .lineHeight(14)
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+        .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.h2_metric_source_note'))
-          .fontSize(9).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -21923,37 +22579,37 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
           Column({ space: 2 }) {
-            Text('WOMEN HEALTH').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.h2_women_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('WOMEN HEALTH').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.h2_women_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.h2_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.h2_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openWomen(); })
         }
         .width('100%').padding({ top: 14 })
         Column({ space: 8 }) {
           AiProgressRow({ running: this.womenLoading, template: this.textOf($r('app.string.an_loading')) })
           if (this.womenStatusText.length > 0) {
-            Text(this.womenStatusText).fontSize(12).fontColor(COLOR_INK)
+            Text(this.womenStatusText).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
           }
           if (this.womenDetailText.length > 0) {
-            Text(this.womenDetailText).fontSize(11).fontColor(COLOR_INK)
+            Text(this.womenDetailText).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
-        Button($r('app.string.h2_women_ai')).width('100%').height(44)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF').fontSize(12)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        Button($r('app.string.h2_women_ai')).width('100%').height(Tokens.BTN_H_PRIMARY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE).fontSize(Tokens.FONT_BODY)
           .onClick(() => {
             this.input = this.textOf($r('app.string.ui_period_question'));
             this.page = 'chat';
           })
         Text($r('app.string.h2_women_note'))
-          .fontSize(9).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -21967,47 +22623,47 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'settings'; })
           Column({ space: 2 }) {
-            Text('MONITOR').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.h2_monitor_entry')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('MONITOR').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.h2_monitor_entry')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
         }
         .width('100%').padding({ top: 14 })
         Column({ space: 8 }) {
-          Text($r('app.string.h2_notifications')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_notifications')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.h2_monitor_alert_rules'))
-            .fontSize(10).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Text(this.notifyEnabled ? this.textOf($r('app.string.h2_notify_on')) :
             this.textOf($r('app.string.h2_notify_off')))
-            .fontSize(11).fontColor(this.notifyEnabled ? COLOR_GREEN : COLOR_ORANGE)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(this.notifyEnabled ? COLOR_GREEN : COLOR_ORANGE)
           Button(this.notifyEnabled ? $r('app.string.h2_recheck_notify') :
-            $r('app.string.h2_enable_notify')).height(40).width('100%').fontSize(12)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            $r('app.string.h2_enable_notify')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.requestNotificationPermission(); })
-          Button($r('app.string.h2_check_once')).height(38).width('100%').fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.h2_check_once')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.runMonitorTick(); })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.h2_bg_monitor')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h2_bg_monitor')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.h2_monitor_bg_desc'))
-            .fontSize(10).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Text(this.monitorStatus.length > 0 ? this.monitorStatus :
             (this.bgRunning ? this.textOf($r('app.string.h2_bg_on')) :
               this.textOf($r('app.string.h2_bg_off'))))
-            .fontSize(11).fontColor(this.bgRunning ? COLOR_GREEN : COLOR_SUB)
-          Button(this.bgRunning ? $r('app.string.h2_stop_bg') : $r('app.string.h2_start_bg')).height(40).width('100%').fontSize(12)
-            .backgroundColor(this.bgRunning ? '#FFF1E8' : COLOR_PURPLE)
-            .fontColor(this.bgRunning ? '#D95F1A' : '#FFFFFF')
+            .fontSize(Tokens.FONT_CAPTION).fontColor(this.bgRunning ? COLOR_GREEN : COLOR_SUB)
+          Button(this.bgRunning ? $r('app.string.h2_stop_bg') : $r('app.string.h2_start_bg')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+            .backgroundColor(this.bgRunning ? Tokens.PEACH : COLOR_PURPLE)
+            .fontColor(this.bgRunning ? Tokens.RISK_MEDIUM : Tokens.SURFACE)
             .onClick(() => { this.toggleBackgroundMonitor(); })
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.h2_monitor_bg_note'))
-          .fontSize(9).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -22021,50 +22677,50 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'family'; })
           Column({ space: 2 }) {
-            Text('JOIN FAMILY').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.h3_join_title')).fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+            Text('JOIN FAMILY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.h3_join_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
         }
         .width('100%').padding({ top: 14 })
-        Text($r('app.string.h3_join_subtitle')).fontSize(11).fontColor(COLOR_SUB)
+        Text($r('app.string.h3_join_subtitle')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         Column({ space: 8 }) {
           TextInput({ placeholder: $r('app.string.h3_invite_code'), text: this.joinCode })
             .onChange((v: string) => { this.joinCode = v.toUpperCase(); })
-            .height(44).fontSize(13)
+            .height(44).fontSize(Tokens.FONT_BODY)
           Button(this.joinSubmitting ? $r('app.string.h3_join_submitting') : $r('app.string.h3_submit_join'))
-            .height(44).width('100%').fontSize(13)
-            .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            .height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.joinSubmitting)
             .onClick(() => { this.submitJoinRequest(); })
           if (this.joinStatusText.length > 0) {
-            Text(this.joinStatusText).fontSize(11)
+            Text(this.joinStatusText).fontSize(Tokens.FONT_CAPTION)
               .fontColor(this.joinStatusTone === 'ok' ? COLOR_GREEN :
                 (this.joinStatusTone === 'error' ? COLOR_RED : COLOR_ORANGE))
           }
-          Text($r('app.string.h3_code_hint')).fontSize(9).fontColor(COLOR_SUB)
+          Text($r('app.string.h3_code_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.h3_my_requests')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h3_my_requests')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           AiProgressRow({ running: this.myInviteLoading, template: this.textOf($r('app.string.an_loading')) })
           if (!this.myInviteLoading && this.myInviteRequests.length === 0) {
-            Text($r('app.string.h3_join_none')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.h3_join_none')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else if (this.myInviteRequests.length > 0) {
             ForEach(this.myInviteRequests, (request: MyInviteRequestItem) => {
               Row() {
                 Column({ space: 2 }) {
-                  Text(request.family_name ?? '--').fontSize(12).fontWeight(FontWeight.Bold)
+                  Text(request.family_name ?? '--').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                     .fontColor(COLOR_INK)
-                  Text(request.created_at ?? '').fontSize(9).fontColor(COLOR_SUB)
+                  Text(request.created_at ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
                 }
                 .alignItems(HorizontalAlign.Start)
                 .layoutWeight(1)
-                Text(this.inviteStatusLabel(request.status ?? '')).fontSize(10)
+                Text(this.inviteStatusLabel(request.status ?? '')).fontSize(Tokens.FONT_CAPTION)
                   .fontColor(this.inviteStatusColor(request.status ?? ''))
               }
               .width('100%').padding({ top: 6, bottom: 6 })
@@ -22072,9 +22728,9 @@ onboardingView(): void {
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
-        Button($r('app.string.h3_go_review')).height(40).width('100%').fontSize(12)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        Button($r('app.string.h3_go_review')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openInviteReview(); })
       }
       .padding({ left: 16, right: 16, bottom: 90 })
@@ -22089,63 +22745,63 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'family'; })
           Column({ space: 2 }) {
-            Text('REVIEW').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.h3_review_title')).fontSize(20).fontWeight(FontWeight.Bold)
+            Text('REVIEW').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.h3_review_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.h3_review_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.h3_review_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadInviteRequests(); })
         }
         .width('100%').padding({ top: 14 })
         Text(this.textOf($r('app.string.h3_review_pending_count')) + ` ${this.inviteRequests.length}`)
-          .fontSize(11).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         AiProgressRow({ running: this.inviteRequestsLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.inviteRequestsLoading && this.inviteRequestsError.length > 0) {
-          Text(this.inviteRequestsError).fontSize(11).fontColor(COLOR_RED)
-          Button($r('app.string.h3_review_refresh')).height(36).width('100%').fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Text(this.inviteRequestsError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_RED)
+          Button($r('app.string.h3_review_refresh')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadInviteRequests(); })
         } else if (this.inviteRequests.length === 0) {
           Column({ space: 6 }) {
-            Text($r('app.string.h3_review_empty')).fontSize(12).fontColor(COLOR_SUB)
+            Text($r('app.string.h3_review_empty')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           }
           .alignItems(HorizontalAlign.Start)
-          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         } else {
           ForEach(this.inviteRequests, (request: InviteRequestItem) => {
             Column({ space: 6 }) {
               Row() {
-                Text(request.display_name ?? '--').fontSize(14).fontWeight(FontWeight.Bold)
+                Text(request.display_name ?? '--').fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
                   .fontColor(COLOR_INK).layoutWeight(1)
-                Text(request.family_name ?? '').fontSize(9).fontColor(COLOR_SUB)
+                Text(request.family_name ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               }
               .width('100%')
-              Text(this.inviteRequestMeta(request)).fontSize(10).fontColor(COLOR_SUB)
-              Text(this.inviteRequestTime(request)).fontSize(9).fontColor(COLOR_SUB)
+              Text(this.inviteRequestMeta(request)).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+              Text(this.inviteRequestTime(request)).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
               Row({ space: 8 }) {
-                Button($r('app.string.h3_approve')).height(34).layoutWeight(1).fontSize(11)
-                  .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+                Button($r('app.string.h3_approve')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                  .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                   .enabled(this.inviteReviewBusy.length === 0)
                   .onClick(() => { this.reviewInvite(request.request_id ?? '', true); })
-                Button($r('app.string.h3_reject')).height(34).layoutWeight(1).fontSize(11)
-                  .backgroundColor('#FFF1E8').fontColor('#D95F1A')
+                Button($r('app.string.h3_reject')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                  .backgroundColor(Tokens.PEACH).fontColor(Tokens.RISK_MEDIUM)
                   .enabled(this.inviteReviewBusy.length === 0)
                   .onClick(() => { this.reviewInvite(request.request_id ?? '', false); })
               }
               .width('100%')
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }, (request: InviteRequestItem, index: number) => `${request.request_id ?? ''}-${index}`)
         }
         if (!this.notifyEnabled) {
-          Button($r('app.string.h2_enable_notify')).height(38).width('100%').fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.h2_enable_notify')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.requestNotificationPermission(); })
         }
       }
@@ -22165,42 +22821,42 @@ onboardingView(): void {
       Scroll() {
         Column({ space: 10 }) {
           Row() {
-            Text('AI MORNING CARE').fontSize(9).fontColor(COLOR_SUB).layoutWeight(1)
-            Text($r('app.string.h6_close')).fontSize(11).fontColor(COLOR_PURPLE)
+            Text('AI MORNING CARE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).layoutWeight(1)
+            Text($r('app.string.h6_close')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.closeMorningGreeting(); })
           }
           .width('100%')
           Text(`${this.morning.greeting ?? ''}，${this.morning.member_name ?? ''}`)
-            .fontSize(22).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text(this.morning.date ?? '').fontSize(10).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text(this.morning.date ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           if ((this.morning.status_lines ?? []).length > 0) {
-            Text($r('app.string.h6_status_title')).fontSize(12).fontWeight(FontWeight.Bold)
+            Text($r('app.string.h6_status_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE)
             ForEach(this.morning.status_lines ?? [], (line: string) => {
-              Text(`· ${line}`).fontSize(12).fontColor(COLOR_INK)
+              Text(`· ${line}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
             }, (line: string, index: number) => `s-${index}`)
           }
           if ((this.morning.advice ?? []).length > 0) {
-            Text($r('app.string.h6_advice_title')).fontSize(12).fontWeight(FontWeight.Bold)
+            Text($r('app.string.h6_advice_title')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE).padding({ top: 6 })
             ForEach(this.morning.advice ?? [], (line: string, index: number) => {
-              Text(`${index + 1}. ${line}`).fontSize(12).fontColor(COLOR_INK)
+              Text(`${index + 1}. ${line}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
             }, (line: string, index: number) => `a-${index}`)
           }
           Row({ space: 6 }) {
             Checkbox({ name: 'morningVoice' }).select(this.morningVoiceEnabled)
               .onChange((value: boolean) => { this.setMorningVoice(value); })
-            Text($r('app.string.h6_voice_toggle')).fontSize(12).fontColor(COLOR_INK)
+            Text($r('app.string.h6_voice_toggle')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
               .onClick(() => { this.setMorningVoice(!this.morningVoiceEnabled); })
           }
           .width('100%').padding({ top: 8 })
-          Text($r('app.string.h6_voice_hint')).fontSize(9).fontColor(COLOR_SUB)
+          Text($r('app.string.h6_voice_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           Row({ space: 10 }) {
-            Button($r('app.string.g_open')).height(42).layoutWeight(1).fontSize(12)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.g_open')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.closeMorningGreeting(); this.openDailyGuidance(); })
-            Button($r('app.string.h6_got_it')).height(42).layoutWeight(1).fontSize(12)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button($r('app.string.h6_got_it')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.closeMorningGreeting(); })
           }
           .width('100%').padding({ top: 6 })
@@ -22222,83 +22878,83 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
           Column({ space: 2 }) {
-            Text('DAILY CARE').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.h6_daily_care_entry')).fontSize(20).fontWeight(FontWeight.Bold)
+            Text('DAILY CARE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.h6_daily_care_entry')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.h6_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.h6_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTodayReminders(); this.checkNapDetection(); })
         }
         .width('100%').padding({ top: 14 })
-        Button($r('app.string.r_guidance_entry')).height(40).width('100%').fontSize(12)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.r_guidance_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.openDailyGuidance(); })
         if (this.systemReminderStatus.length > 0) {
-          Text(this.systemReminderStatus).fontSize(9).fontColor(COLOR_SUB)
+          Text(this.systemReminderStatus).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }
         Row() {
-          Text($r('app.string.h6_sleep_state')).fontSize(11).fontColor(COLOR_SUB).layoutWeight(1)
+          Text($r('app.string.h6_sleep_state')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
           Text(this.sleepModeToday ? $r('app.string.h6_sleep_on_short') : $r('app.string.h6_sleep_off_short'))
-            .fontSize(11).fontColor(this.sleepModeToday ? COLOR_GREEN : COLOR_ORANGE)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(this.sleepModeToday ? COLOR_GREEN : COLOR_ORANGE)
         }
-        .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Row() {
-          Text($r('app.string.h6_nap_state')).fontSize(11).fontColor(COLOR_SUB).layoutWeight(1)
+          Text($r('app.string.h6_nap_state')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).layoutWeight(1)
           Text(this.napDetected ? $r('app.string.h6_nap_detected_short') : $r('app.string.h6_nap_none'))
-            .fontSize(11).fontColor(this.napDetected ? COLOR_GREEN : COLOR_SUB)
+            .fontSize(Tokens.FONT_CAPTION).fontColor(this.napDetected ? COLOR_GREEN : COLOR_SUB)
         }
-        .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(16)
+        .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.h6_reminders')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h6_reminders')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           AiProgressRow({ running: this.remindersLoading, template: this.textOf($r('app.string.an_loading')) })
           if (!this.remindersLoading && this.dailyReminders.length === 0) {
-            Text($r('app.string.h6_no_reminders')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.h6_no_reminders')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else if (this.dailyReminders.length > 0) {
             ForEach(this.dailyReminders, (item: ReminderItem) => {
               Column({ space: 6 }) {
                 Row() {
-                  Text(item.time ?? '').fontSize(13).fontWeight(FontWeight.Bold)
+                  Text(item.time ?? '').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                     .fontColor(COLOR_PURPLE).width(56)
-                  Text(item.title ?? '').fontSize(13).fontWeight(FontWeight.Bold)
+                  Text(item.title ?? '').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                     .fontColor(COLOR_INK).layoutWeight(1)
                 }
                 .width('100%')
                 if ((item.body ?? '').length > 0) {
-                  Text(item.body ?? '').fontSize(10).fontColor(COLOR_SUB)
+                  Text(item.body ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 }
                 Row({ space: 6 }) {
-                  Button($r('app.string.h6_done')).height(30).layoutWeight(1).fontSize(10)
-                    .backgroundColor('#E8F7EF').fontColor('#2E6B57')
+                  Button($r('app.string.h6_done')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                    .backgroundColor(Tokens.MINT).fontColor(Tokens.GREEN)
                     .onClick(() => { this.handleReminderAction('done', item.id ?? '', item.checkin ?? ''); })
-                  Button($r('app.string.h6_snooze')).height(30).layoutWeight(1).fontSize(10)
-                    .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+                  Button($r('app.string.h6_snooze')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                    .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.handleReminderAction('snooze', item.id ?? '', item.checkin ?? ''); })
                   if ((item.kind ?? '') === 'sleep' || (item.kind ?? '') === 'wind_down') {
-                    Button($r('app.string.h6_sleep_toggle')).height(30).layoutWeight(1).fontSize(10)
-                      .backgroundColor('#FFF1E8').fontColor('#B65A1C')
+                    Button($r('app.string.h6_sleep_toggle')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
+                      .backgroundColor(Tokens.PEACH).fontColor(Tokens.WARNING)
                       .onClick(() => { this.handleReminderAction('sleep', item.id ?? '', item.checkin ?? ''); })
                   }
                 }
                 .width('100%')
               }
               .alignItems(HorizontalAlign.Start)
-              .padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(14)
+              .padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
             }, (item: ReminderItem, index: number) => `${item.id ?? ''}-${index}`)
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(14).width('100%').backgroundColor('#FAF9FF').borderRadius(20)
+        .padding(14).width('100%').backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_CARD)
         if (!this.notifyEnabled) {
-          Button($r('app.string.h2_enable_notify')).height(38).width('100%').fontSize(11)
-            .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+          Button($r('app.string.h2_enable_notify')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.requestNotificationPermission(); })
         }
-        Text($r('app.string.h6_reminder_note')).fontSize(9).fontColor(COLOR_SUB)
+        Text($r('app.string.h6_reminder_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -22312,90 +22968,90 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('SHARE & REWARD').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.h6_referral_title')).fontSize(20).fontWeight(FontWeight.Bold)
+            Text('SHARE & REWARD').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.h6_referral_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
         }
         .width('100%').padding({ top: 14 })
         Text($r('app.string.ui_share_points'))
-          .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
         Column({ space: 4 }) {
-          Text($r('app.string.ui_campaign_rules')).fontSize(13).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
-          Text($r('app.string.ui_points_inviter')).fontSize(9).fontColor(COLOR_INK)
-          Text($r('app.string.ui_points_redeem')).fontSize(9).fontColor(COLOR_INK)
-          Text($r('app.string.ui_points_trial')).fontSize(9).fontColor(COLOR_INK)
-          Text($r('app.string.ui_points_once')).fontSize(9).fontColor(COLOR_INK)
-          Text($r('app.string.ui_points_disclaimer')).fontSize(8).fontColor(COLOR_MUTED)
+          Text($r('app.string.ui_campaign_rules')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_inviter')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_redeem')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_trial')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_once')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_INK)
+          Text($r('app.string.ui_points_disclaimer')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
-        .backgroundColor(COLOR_CARD).borderRadius(16)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.h6_referral_code')).fontSize(10).fontColor(COLOR_SUB)
+          Text($r('app.string.h6_referral_code')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Text((this.referral.code ?? '').length > 0 ? (this.referral.code ?? '') : '------')
-            .fontSize(30).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-          Text(this.referral.share_url ?? '').fontSize(9).fontColor(COLOR_SUB).maxLines(2)
+            .fontSize(Tokens.FONT_TITLE).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+          Text(this.referral.share_url ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).maxLines(2)
           if (this.referralQr !== undefined) {
-            Text($r('app.string.f_qr')).fontSize(10).fontColor(COLOR_SUB).padding({ top: 6 })
+            Text($r('app.string.f_qr')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).padding({ top: 6 })
             Image(this.referralQr).width(168).height(168)
           }
           Row({ space: 10 }) {
-            Button($r('app.string.h6_copy_referral')).height(40).layoutWeight(1).fontSize(12)
-              .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+            Button($r('app.string.h6_copy_referral')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
+              .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.copyReferral(); })
-            Button($r('app.string.f_share')).height(40).layoutWeight(1).fontSize(12)
-              .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+            Button($r('app.string.f_share')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
+              .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.shareBusy)
               .onClick(() => { this.shareReferral(); })
           }
           .width('100%')
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Row({ space: 12 }) {
           Column({ space: 2 }) {
-            Text(`${this.referral.invited_count ?? 0}`).fontSize(22).fontWeight(FontWeight.Bold)
+            Text(`${this.referral.invited_count ?? 0}`).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
-            Text($r('app.string.h6_invited')).fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.h6_invited')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
           .layoutWeight(1).alignItems(HorizontalAlign.Center)
           Column({ space: 2 }) {
             Text(`${this.referral.points_balance ?? 0} ≈ ¥${this.referral.points_value_cny ?? 0}`)
-              .fontSize(18).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-            Text($r('app.string.h6_points')).fontSize(9).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+            Text($r('app.string.h6_points')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
           .layoutWeight(1).alignItems(HorizontalAlign.Center)
         }
-        .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 8 }) {
-          Text($r('app.string.h6_invitees')).fontSize(14).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          Text($r('app.string.h6_invitees')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           AiProgressRow({ running: this.referralLoading, template: this.textOf($r('app.string.an_loading')) })
           if (!this.referralLoading && this.referralInvitees.length === 0) {
-            Text($r('app.string.h6_no_invitees')).fontSize(11).fontColor(COLOR_SUB)
+            Text($r('app.string.h6_no_invitees')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           } else if (this.referralInvitees.length > 0) {
             ForEach(this.referralInvitees, (invitee: ReferralInvitee) => {
               Row() {
                 Column({ space: 2 }) {
-                  Text(invitee.invitee_name ?? '--').fontSize(12).fontWeight(FontWeight.Bold)
+                  Text(invitee.invitee_name ?? '--').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                     .fontColor(COLOR_INK)
-                  Text(this.formatMetricTime(invitee.created_at ?? '')).fontSize(9)
+                  Text(this.formatMetricTime(invitee.created_at ?? '')).fontSize(Tokens.FONT_EYEBROW)
                     .fontColor(COLOR_SUB)
                 }
                 .alignItems(HorizontalAlign.Start)
                 .layoutWeight(1)
-                Text(`+${invitee.points_awarded ?? 0}`).fontSize(11).fontColor(COLOR_PURPLE)
+                Text(`+${invitee.points_awarded ?? 0}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               }
               .width('100%').padding({ top: 6, bottom: 6 })
             }, (invitee: ReferralInvitee, index: number) => `${invitee.created_at ?? ''}-${index}`)
           }
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
-        Text($r('app.string.h6_referral_rules')).fontSize(10).fontColor(COLOR_SUB)
-        Text('https://tend.ldityun.com/referral').fontSize(9).fontColor(COLOR_SUB)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        Text($r('app.string.h6_referral_rules')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+        Text('https://tend.ldityun.com/referral').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -22409,41 +23065,41 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
           Column({ space: 2 }) {
-            Text('MORNING CARE').fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.h6_morning_settings')).fontSize(20).fontWeight(FontWeight.Bold)
+            Text('MORNING CARE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.h6_morning_settings')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
         }
         .width('100%').padding({ top: 14 })
-        Text($r('app.string.h6_morning_settings_desc')).fontSize(11).fontColor(COLOR_SUB)
+        Text($r('app.string.h6_morning_settings_desc')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         Text(this.textOf($r('app.string.ui_morning_time_window'))
           + this.textOf($r('app.string.ui_morning_advice_tail')))
-          .fontSize(10).fontColor(COLOR_INK).lineHeight(16)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
         Row() {
           Column({ space: 2 }) {
-            Text($r('app.string.h6_voice_toggle')).fontSize(14).fontWeight(FontWeight.Bold)
+            Text($r('app.string.h6_voice_toggle')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
-            Text($r('app.string.h6_voice_hint')).fontSize(9).fontColor(COLOR_SUB)
+            Text($r('app.string.h6_voice_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           }
           .alignItems(HorizontalAlign.Start)
           .layoutWeight(1)
           Toggle({ type: ToggleType.Switch, isOn: this.morningVoiceEnabled })
             .onChange((isOn: boolean) => { this.setMorningVoice(isOn); })
         }
-        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+        .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Button(this.morningPreviewBusy ? $r('app.string.h6_previewing') : $r('app.string.h6_preview'))
-          .height(42).width('100%').fontSize(12)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+          .height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.morningPreviewBusy)
           .onClick(() => { this.previewMorningVoice(); })
-        Button($r('app.string.h6_preview_popup')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#F4F2FF').fontColor(COLOR_PURPLE)
+        Button($r('app.string.h6_preview_popup')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.maybeShowMorningGreeting(true); })
-        Text($r('app.string.t_lang_note')).fontSize(9).fontColor(COLOR_SUB)
+        Text($r('app.string.t_lang_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -22457,23 +23113,23 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text($r('app.string.h6_pending_title')).fontSize(22).fontWeight(FontWeight.Bold)
+          Text($r('app.string.h6_pending_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
         }
         .width('100%').padding({ top: 30 })
         Column({ space: 8 }) {
-          Text($r('app.string.h6_pending_family')).fontSize(11).fontColor(COLOR_SUB)
+          Text($r('app.string.h6_pending_family')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Text(this.pendingFamilyName.length > 0 ? this.pendingFamilyName : '--')
-            .fontSize(20).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
-          Text($r('app.string.h6_pending_desc')).fontSize(12).fontColor(COLOR_INK)
+            .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+          Text($r('app.string.h6_pending_desc')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
         }
         .alignItems(HorizontalAlign.Start)
-        .padding(18).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
-        Button($r('app.string.h6_pending_refresh')).height(42).width('100%').fontSize(12)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        .padding(18).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        Button($r('app.string.h6_pending_refresh')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.checkMyInviteStatusAndNotify(); })
-        Button($r('app.string.h6_pending_reapply')).height(40).width('100%').fontSize(11)
-          .backgroundColor('#FFF1F0').fontColor('#B42318')
+        Button($r('app.string.h6_pending_reapply')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
+          .backgroundColor(Tokens.PEACH).fontColor(Tokens.RISK_HIGH)
           .onClick(() => { this.openInviteJoin(''); })
       }
       .padding({ left: 16, right: 16, bottom: 90 })
@@ -22491,9 +23147,9 @@ onboardingView(): void {
         .onClick(() => { this.showDatePicker = false; })
       Column({ space: 10 }) {
         Row() {
-          Text($r('app.string.h6_date_picker_title')).fontSize(16).fontWeight(FontWeight.Bold)
+          Text($r('app.string.h6_date_picker_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK).layoutWeight(1)
-          Text($r('app.string.h6_cancel')).fontSize(12).fontColor(COLOR_SUB)
+          Text($r('app.string.h6_cancel')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
             .onClick(() => { this.showDatePicker = false; })
         }
         .width('100%')
@@ -22511,8 +23167,8 @@ onboardingView(): void {
             })
         }
         .width('100%')
-        Button($r('app.string.h6_confirm')).height(42).width('100%').fontSize(13)
-          .backgroundColor(COLOR_PURPLE).fontColor('#FFFFFF')
+        Button($r('app.string.h6_confirm')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
+          .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.confirmDatePicker(); })
       }
       .alignItems(HorizontalAlign.Start)
@@ -22530,160 +23186,160 @@ onboardingView(): void {
     Scroll() {
       Column({ space: 12 }) {
         Row() {
-          Text('‹').fontSize(28).fontColor(COLOR_INK).width(36)
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.guidanceBackPage || 'dailyCare'; })
           Column({ space: 2 }) {
-            Text("TODAY'S CARE PLAN").fontSize(9).fontColor(COLOR_SUB)
-            Text($r('app.string.ui_today_plan')).fontSize(20).fontWeight(FontWeight.Bold)
+            Text("TODAY'S CARE PLAN").fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.ui_today_plan')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
           }
           .alignItems(HorizontalAlign.Start)
           Blank()
-          Text($r('app.string.g_refresh')).fontSize(11).fontColor(COLOR_PURPLE)
+          Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadGuidance(true); })
         }
         .width('100%').padding({ top: 14 })
         if (this.guidanceNotice.length > 0) {
-          Text(this.guidanceNotice).fontSize(11).fontColor(COLOR_SUB)
+          Text(this.guidanceNotice).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         }
         AiProgressRow({ running: this.guidanceLoading, template: this.textOf($r('app.string.an_guidance')) })
         if (!this.guidanceLoading && this.guidanceError.length > 0) {
-          Text(this.guidanceError).fontSize(11).fontColor(COLOR_RED)
+          Text(this.guidanceError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_RED)
         } else if (!this.guidanceLoading) {
           Column({ space: 6 }) {
-            Text(this.guidanceSlotTag()).fontSize(10).fontWeight(FontWeight.Medium)
+            Text(this.guidanceSlotTag()).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
               .fontColor(COLOR_PURPLE_DEEP)
-            Text(this.guidance.date ?? '').fontSize(9).fontColor(COLOR_SUB)
+            Text(this.guidance.date ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text(this.guidance.headline ?? this.textOf($r('app.string.g_headline')))
-              .fontSize(18).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
+              .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_PURPLE)
             if (this.guidanceUpdatedLabel().length > 0) {
-              Text(this.guidanceUpdatedLabel()).fontSize(9).fontColor(COLOR_MUTED)
+              Text(this.guidanceUpdatedLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
             }
           }
           .alignItems(HorizontalAlign.Start)
-          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(20)
+          .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           if ((this.guidance.basis ?? []).length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.g_basis')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.g_basis')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
               ForEach(this.guidance.basis ?? [], (line: string) => {
-                Text(`· ${line}`).fontSize(12).fontColor(COLOR_INK)
+                Text(`· ${line}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
               }, (line: string, index: number) => `gb-${index}`)
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           if (this.guidanceAdviceRows().length > 0) {
             Column({ space: 6 }) {
-              Text($r('app.string.hp_gd_ai_tag')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.hp_gd_ai_tag')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
               ForEach(this.guidanceAdviceRows(), (advice: GuidanceAdvice) => {
                 Column() {
                   if ((advice.title ?? '').length > 0) {
-                    Text(advice.title ?? '').fontSize(11).fontWeight(FontWeight.Bold)
+                    Text(advice.title ?? '').fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                       .fontColor(COLOR_PURPLE_DEEP)
                   }
                   if ((advice.body ?? '').length > 0) {
-                    Text(advice.body ?? '').fontSize(12).fontColor(COLOR_INK).lineHeight(18)
+                    Text(advice.body ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).lineHeight(18)
                       .margin({ top: 2 })
                   }
                 }.alignItems(HorizontalAlign.Start).width('100%')
               }, (advice: GuidanceAdvice, index: number) => `gv-adv-${index}`)
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           if ((this.guidance.exercise ?? '').length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.g_exercise')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.g_exercise')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
-              Text(this.guidance.exercise ?? '').fontSize(12).fontColor(COLOR_INK)
+              Text(this.guidance.exercise ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           if (this.guidance.meals) {
             Column({ space: 6 }) {
-              Text($r('app.string.g_meals')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.g_meals')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
               Row() {
-                Text($r('app.string.g_breakfast')).fontSize(11).fontColor(COLOR_SUB).width(60)
-                Text(this.guidance.meals?.breakfast ?? '--').fontSize(11).fontColor(COLOR_INK)
+                Text($r('app.string.g_breakfast')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width(60)
+                Text(this.guidance.meals?.breakfast ?? '--').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                   .layoutWeight(1)
               }
               .width('100%')
               Row() {
-                Text($r('app.string.g_lunch')).fontSize(11).fontColor(COLOR_SUB).width(60)
-                Text(this.guidance.meals?.lunch ?? '--').fontSize(11).fontColor(COLOR_INK)
+                Text($r('app.string.g_lunch')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width(60)
+                Text(this.guidance.meals?.lunch ?? '--').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                   .layoutWeight(1)
               }
               .width('100%')
               Row() {
-                Text($r('app.string.g_dinner')).fontSize(11).fontColor(COLOR_SUB).width(60)
-                Text(this.guidance.meals?.dinner ?? '--').fontSize(11).fontColor(COLOR_INK)
+                Text($r('app.string.g_dinner')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width(60)
+                Text(this.guidance.meals?.dinner ?? '--').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                   .layoutWeight(1)
               }
               .width('100%')
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           if ((this.guidance.energy ?? '').length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.g_energy')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.g_energy')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
-              Text(this.guidance.energy ?? '').fontSize(12).fontColor(COLOR_INK)
+              Text(this.guidance.energy ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           if ((this.guidance.personalization ?? []).length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.hp_benefit_seats')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.hp_benefit_seats')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE)
               ForEach(this.guidance.personalization ?? [], (line: string) => {
-                Text(`· ${line}`).fontSize(12).fontColor(COLOR_INK).lineHeight(18)
+                Text(`· ${line}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK).lineHeight(18)
               }, (line: string, index: number) => `gp-${index}`)
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           if ((this.guidance.avoid ?? []).length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.g_avoid')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.g_avoid')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_ORANGE)
               ForEach(this.guidance.avoid ?? [], (line: string) => {
-                Text(`· ${line}`).fontSize(12).fontColor(COLOR_INK)
+                Text(`· ${line}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
               }, (line: string, index: number) => `ga-${index}`)
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           if ((this.guidance.taboo ?? []).length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.g_taboo')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.g_taboo')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_ORANGE)
               ForEach(this.guidance.taboo ?? [], (line: string) => {
-                Text(`· ${line}`).fontSize(12).fontColor(COLOR_INK)
+                Text(`· ${line}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
               }, (line: string, index: number) => `gt-${index}`)
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           if ((this.guidance.watch ?? []).length > 0) {
             Column({ space: 4 }) {
-              Text($r('app.string.g_watch')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.g_watch')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_ORANGE)
               ForEach(this.guidance.watch ?? [], (line: string) => {
-                Text(`· ${line}`).fontSize(12).fontColor(COLOR_INK)
+                Text(`· ${line}`).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
               }, (line: string, index: number) => `gw-${index}`)
             }
             .alignItems(HorizontalAlign.Start)
-            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(16)
+            .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }
           Text((this.guidance.disclaimer ?? '').length > 0 ? (this.guidance.disclaimer ?? '') :
             this.textOf($r('app.string.g_disclaimer')))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }
       }
       .padding({ left: 16, right: 16, bottom: 90 })
@@ -22695,74 +23351,74 @@ onboardingView(): void {
   private riskDetailCard(item: CheckupRiskDetailItem): void {
     Column({ space: 3 }) {
       Row({ space: 6 }) {
-        Text((item.name ?? '').length > 0 ? (item.name ?? '') : '--').fontSize(12)
+        Text((item.name ?? '').length > 0 ? (item.name ?? '') : '--').fontSize(Tokens.FONT_BODY)
           .fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
         if ((item.risk_label ?? item.risk ?? item.risk_level ?? '').length > 0) {
           Text((item.risk_label ?? '').length > 0 ? (item.risk_label ?? '') :
-            this.textOf($r('app.string.c_risk_pending'))).fontSize(9).fontColor('#FFFFFF')
+            this.textOf($r('app.string.c_risk_pending'))).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
             .backgroundColor(this.riskLevelColor(
               this.normalizeRiskLevel(item.risk ?? item.risk_level ?? '')))
-            .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(8)
+            .padding({ left: 8, right: 8, top: 2, bottom: 2 }).borderRadius(Tokens.RADIUS_INPUT)
         }
         if (item.verified === false) {
-          Text($r('app.string.rp_unverified')).fontSize(9).fontColor(COLOR_HERMES)
-            .backgroundColor('#FFF1E8').padding({ left: 6, right: 6, top: 2, bottom: 2 })
-            .borderRadius(8)
+          Text($r('app.string.rp_unverified')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_HERMES)
+            .backgroundColor(Tokens.PEACH).padding({ left: 6, right: 6, top: 2, bottom: 2 })
+            .borderRadius(Tokens.RADIUS_INPUT)
         }
       }.width('100%')
       if ((item.value ?? '').length > 0) {
         Text(`${item.value ?? ''}${(item.unit ?? '').length > 0 ? ' ' + (item.unit ?? '') : ''}`)
-          .fontSize(14).fontWeight(FontWeight.Bold)
+          .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
           .fontColor(this.riskLevelColor(this.normalizeRiskLevel(item.risk ?? item.risk_level ?? '')))
       }
       if ((item.reference ?? '').length > 0) {
         Text(`${this.textOf($r('app.string.rp_reference'))} ${item.reference ?? ''}`)
-          .fontSize(9).fontColor(COLOR_SUB)
+          .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       if ((item.status ?? '').length > 0) {
-        Text(item.status ?? '').fontSize(9).fontColor(COLOR_SUB)
+        Text(item.status ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       if ((item.meaning ?? '').length > 0) {
         Text(`${this.textOf($r('app.string.rp_meaning'))} ${item.meaning ?? ''}`)
-          .fontSize(11).fontColor(COLOR_INK)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
       }
       if ((item.advice ?? '').length > 0) {
         Text(`${this.textOf($r('app.string.rp_advice'))} ${item.advice ?? ''}`)
-          .fontSize(11).fontColor(COLOR_PURPLE)
+          .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
       }
       if ((item.evidence ?? '').length > 0) {
-        Text(`“${item.evidence ?? ''}”`).fontSize(9).fontColor(COLOR_MUTED)
+        Text(`“${item.evidence ?? ''}”`).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
       }
       if ((item.population_comparison ?? '').length > 0) {
-        Text($r('app.string.c_cohort_compare')).fontSize(10).fontWeight(FontWeight.Bold)
+        Text($r('app.string.c_cohort_compare')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
           .fontColor(COLOR_PURPLE).padding({ top: 4 })
-        Text(item.population_comparison ?? '').fontSize(10).lineHeight(16).fontColor(COLOR_INK)
+        Text(item.population_comparison ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(16).fontColor(COLOR_INK)
       }
       if ((item.trend_outlook ?? '').length > 0) {
-        Text($r('app.string.c_cohort_trend')).fontSize(10).fontWeight(FontWeight.Bold)
+        Text($r('app.string.c_cohort_trend')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
           .fontColor(COLOR_PURPLE).padding({ top: 4 })
-        Text(item.trend_outlook ?? '').fontSize(10).lineHeight(16).fontColor(COLOR_INK)
+        Text(item.trend_outlook ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(16).fontColor(COLOR_INK)
       }
       if ((item.control_guidance ?? '').length > 0) {
-        Text($r('app.string.c_cohort_control')).fontSize(10).fontWeight(FontWeight.Bold)
+        Text($r('app.string.c_cohort_control')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
           .fontColor(COLOR_PURPLE).padding({ top: 4 })
-        Text(item.control_guidance ?? '').fontSize(10).lineHeight(16).fontColor(COLOR_INK)
+        Text(item.control_guidance ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(16).fontColor(COLOR_INK)
       }
       if ((item.cohort_disclaimer ?? '').length > 0) {
-        Text(item.cohort_disclaimer ?? '').fontSize(9).fontColor(COLOR_MUTED)
+        Text(item.cohort_disclaimer ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .padding({ top: 3 })
       }
     }
     .alignItems(HorizontalAlign.Start).padding(10).width('100%')
-    .backgroundColor('#FAF9FF').borderRadius(12)
+    .backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_INPUT)
     .margin({ top: 6 })
   }
 
   @Builder
   private riskBadge(analysis: CheckupAnalysis): void {
-    Text(this.riskLabelOf(analysis)).fontSize(9).fontColor('#FFFFFF')
+    Text(this.riskLabelOf(analysis)).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.SURFACE)
       .backgroundColor(this.riskColorOf(analysis))
-      .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(8)
+      .padding({ left: 8, right: 8, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
   }
 
   @Builder
@@ -22774,32 +23430,32 @@ onboardingView(): void {
         Column({ space: 8 }) {
           Row() {
             Column({ space: 2 }) {
-              Text('MEDICAL REPORT INTERPRETATION').fontSize(9).fontColor(COLOR_SUB)
-              Text($r('app.string.c_analysis_title')).fontSize(18).fontWeight(FontWeight.Bold)
+              Text('MEDICAL REPORT INTERPRETATION').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+              Text($r('app.string.c_analysis_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_INK)
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-            Text($r('app.string.c_close')).fontSize(12).fontColor(COLOR_PURPLE)
+            Text($r('app.string.c_close')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
               .onClick(() => { this.showCheckupAnalysis = false; })
           }.width('100%')
           if (this.checkupAnalysisTitle.length > 0) {
-            Text(this.checkupAnalysisTitle).fontSize(11).fontColor(COLOR_SUB)
+            Text(this.checkupAnalysisTitle).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
           Text(this.tpl($r('app.string.c_overall'), [`${this.riskLabelOf(this.checkupAnalysis)}`]))
-            .fontSize(14).fontWeight(FontWeight.Bold)
+            .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
             .fontColor(this.riskColorOf(this.checkupAnalysis))
           if ((this.checkupAnalysis.risk_summary ?? '').length > 0) {
-            Text(this.checkupAnalysis.risk_summary ?? '').fontSize(12).fontColor(COLOR_INK)
+            Text(this.checkupAnalysis.risk_summary ?? '').fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
           }
           if ((this.checkupAnalysis.cohort_summary ?? '').length > 0) {
-            Text(this.checkupAnalysis.cohort_summary ?? '').fontSize(11).lineHeight(17)
+            Text(this.checkupAnalysis.cohort_summary ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(17)
               .fontColor(COLOR_INK).padding({ top: 4 })
           }
           if ((this.checkupAnalysis.cohort_disclaimer ?? '').length > 0) {
             Text(`${this.textOf($r('app.string.c_cohort_note'))} ${this.checkupAnalysis.cohort_disclaimer ?? ''}`)
-              .fontSize(9).fontColor(COLOR_MUTED).padding({ top: 2 })
+              .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).padding({ top: 2 })
           }
           if ((this.checkupAnalysis.risk_detail_items ?? []).length > 0) {
-            Text($r('app.string.rp_key_items')).fontSize(12).fontWeight(FontWeight.Bold)
+            Text($r('app.string.rp_key_items')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE).padding({ top: 8 })
             ForEach(this.checkupAnalysis.risk_detail_items ?? [],
               (item: CheckupRiskDetailItem) => {
@@ -22807,72 +23463,72 @@ onboardingView(): void {
               }, (item: CheckupRiskDetailItem, index: number) => `rd-${index}`)
           } else {
             if ((this.checkupAnalysis.risk_detail ?? '').length > 0) {
-              Text(this.checkupAnalysis.risk_detail ?? '').fontSize(11).fontColor(COLOR_INK)
+              Text(this.checkupAnalysis.risk_detail ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }
             if ((this.checkupAnalysis.item_analyses ?? []).length > 0) {
-              Text($r('app.string.c_item_analysis')).fontSize(12).fontWeight(FontWeight.Bold)
+              Text($r('app.string.c_item_analysis')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
                 .fontColor(COLOR_PURPLE).padding({ top: 8 })
               ForEach(this.checkupAnalysis.item_analyses ?? [], (item: CheckupItemAnalysis, index: number) => {
                 Column({ space: 3 }) {
                   Text(this.tpl($r('app.string.c_item_line'), [`${item.name ?? ''}`, `${item.value ?? ''}`,
                     `${item.unit ?? ''}`, `${item.status ?? ''}`]))
-                    .fontSize(12).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+                    .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
                   if ((item.reference ?? '').length > 0) {
                     Text(this.tpl($r('app.string.c_reference'), [`${item.reference ?? ''}`]))
-                      .fontSize(10).fontColor(COLOR_SUB)
+                      .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                   }
                   if ((item.meaning ?? '').length > 0) {
-                    Text(item.meaning ?? '').fontSize(11).fontColor(COLOR_INK)
+                    Text(item.meaning ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                   }
                   if ((item.advice ?? '').length > 0) {
                     Text(this.tpl($r('app.string.c_item_advice'), [`${item.advice ?? ''}`]))
-                      .fontSize(11).fontColor(COLOR_PURPLE)
+                      .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                   }
                   if ((item.population_comparison ?? '').length > 0) {
-                    Text($r('app.string.c_cohort_compare')).fontSize(10).fontWeight(FontWeight.Bold)
+                    Text($r('app.string.c_cohort_compare')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                       .fontColor(COLOR_PURPLE).padding({ top: 4 })
-                    Text(item.population_comparison ?? '').fontSize(10).lineHeight(16)
+                    Text(item.population_comparison ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(16)
                       .fontColor(COLOR_INK)
                   }
                   if ((item.trend_outlook ?? '').length > 0) {
-                    Text($r('app.string.c_cohort_trend')).fontSize(10).fontWeight(FontWeight.Bold)
+                    Text($r('app.string.c_cohort_trend')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                       .fontColor(COLOR_PURPLE).padding({ top: 4 })
-                    Text(item.trend_outlook ?? '').fontSize(10).lineHeight(16)
+                    Text(item.trend_outlook ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(16)
                       .fontColor(COLOR_INK)
                   }
                   if ((item.control_guidance ?? '').length > 0) {
-                    Text($r('app.string.c_cohort_control')).fontSize(10).fontWeight(FontWeight.Bold)
+                    Text($r('app.string.c_cohort_control')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
                       .fontColor(COLOR_PURPLE).padding({ top: 4 })
-                    Text(item.control_guidance ?? '').fontSize(10).lineHeight(16)
+                    Text(item.control_guidance ?? '').fontSize(Tokens.FONT_CAPTION).lineHeight(16)
                       .fontColor(COLOR_INK)
                   }
                   if ((item.cohort_disclaimer ?? '').length > 0) {
-                    Text(item.cohort_disclaimer ?? '').fontSize(9).fontColor(COLOR_MUTED)
+                    Text(item.cohort_disclaimer ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
                       .padding({ top: 3 })
                   }
                 }.alignItems(HorizontalAlign.Start).width('100%')
                 .padding({ top: 6, bottom: 6 })
-                .border({ width: { bottom: 1 }, color: '#EEEDF5' })
+                .border({ width: { bottom: 1 }, color: Tokens.BORDER })
               }, (item: CheckupItemAnalysis, index: number) => `ia-${index}`)
             }
           }
           if ((this.checkupAnalysis.care_advice ?? []).length > 0) {
-            Text($r('app.string.c_care_section')).fontSize(12).fontWeight(FontWeight.Bold)
+            Text($r('app.string.c_care_section')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_PURPLE).padding({ top: 8 })
             ForEach(this.checkupAnalysis.care_advice ?? [], (line: string, index: number) => {
-              Text(`${index + 1}. ${line}`).fontSize(11).fontColor(COLOR_INK)
+              Text(`${index + 1}. ${line}`).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
             }, (line: string, index: number) => `ca-${index}`)
           }
           if ((this.checkupAnalysis.report_notes ?? []).length > 0) {
             Text(this.tpl($r('app.string.c_notes'), [`${(this.checkupAnalysis.report_notes ?? []).join('、')}`]))
-              .fontSize(10).fontColor(COLOR_SUB)
+              .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
           if ((this.checkupAnalysis.follow_up ?? '').length > 0) {
-            Text(this.checkupAnalysis.follow_up ?? '').fontSize(11).fontColor(COLOR_ORANGE)
+            Text(this.checkupAnalysis.follow_up ?? '').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_ORANGE)
           }
           Text((this.checkupAnalysis.disclaimer ?? '').length > 0 ? (this.checkupAnalysis.disclaimer ?? '') :
             this.textOf($r('app.string.g_disclaimer')))
-            .fontSize(9).fontColor(COLOR_SUB)
+            .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }
         .alignItems(HorizontalAlign.Start)
         .padding({ left: 20, right: 20, top: 18, bottom: 28 })
@@ -22890,7 +23546,7 @@ onboardingView(): void {
         if (this.loading) {
           Column({ space: 12 }) {
             AiProgressRow({ running: this.loading, template: this.textOf($r('app.string.an_loading')) })
-            Text($r('app.string.opening_space')).fontSize(12).fontColor(COLOR_SUB)
+            Text($r('app.string.opening_space')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           }.width('100%').height('100%').justifyContent(FlexAlign.Center).backgroundColor(COLOR_BG)
         } else if (this.page === 'login') {
           this.loginView()
@@ -22993,7 +23649,17 @@ onboardingView(): void {
             this.voiceFullView()
           } else if (this.page === 'voiceRobot') {
             this.voiceRobotView()
-          } else if (this.page === 'elderLocation') {
+          } else if (this.page === 'healthAnalysis') {
+        this.healthAnalysisView()
+      } else if (this.page === 'xiaozhiBind') {
+        this.xiaozhiBindView()
+      } else if (this.page === 'coachEscalations') {
+        this.coachEscalationsView()
+      } else if (this.page === 'medicationRecord') {
+        this.medicationRecordView()
+      } else if (this.page === 'liveLocation') {
+        this.liveLocationView()
+      } else if (this.page === 'elderLocation') {
             this.elderLocationView()
           } else if (this.page === 'realtimeVoice') {
             this.realtimeVoiceView()

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 contract/generate.py 从 contract/strings/*.json 生成，请勿手改。 -->
+<resources>
+  <string name="mr_form_title">新增用药记录</string>
+  <string name="mr_uploaded_prescription">（已上传处方）</string>
+  <string name="mr_save">保存并完成今日用药提醒</string>
+  <string name="mr_uploaded">已上传：</string>
+  <string name="mr_deleted">已删除</string>
+  <string name="mr_list_title">用药记录</string>
+  <string name="mr_uploaded_parsing">已上传，正在后台解析</string>
+  <string name="mr_saving">正在保存…</string>
+  <string name="mr_parsed">（已解析）</string>
+  <string name="mr_saved">用药记录已保存</string>
+  <string name="mr_title">每日用药记录</string>
+  <string name="mr_upload">上传处方图片 / 文档（自动解析）</string>
+  <string name="mr_delete_failed">删除失败：</string>
+  <string name="mr_content_ph">吃了什么药（如：氨氯地平 5mg，早餐后）</string>
+  <string name="mr_load_failed">加载失败</string>
+  <string name="mr_edit_time">修改日期和时间</string>
+  <string name="mr_count">%d 条</string>
+  <string name="mr_parsed_flag">处方已解析</string>
+  <string name="mr_uploading">正在上传…</string>
+  <string name="mr_no_member">还没有成员档案，请先完善资料。</string>
+  <string name="mr_save_failed">保存失败：</string>
+  <string name="mr_unparsed">（未识别文字）</string>
+  <string name="mr_delete">删除</string>
+  <string name="mr_need_content">请填写用药内容或上传处方</string>
+  <string name="mr_upload_failed">上传失败：</string>
+  <string name="mr_empty">还没有用药记录。上方填写后保存即可，一天可以记录多次。</string>
+</resources>

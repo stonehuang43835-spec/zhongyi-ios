@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 由 contract/generate.py 从 contract/strings/*.json 生成，请勿手改。 -->
+<resources>
+  <string name="mr_form_title">Add medication record</string>
+  <string name="mr_uploaded_prescription">(prescription uploaded)</string>
+  <string name="mr_save">Save and complete today’s reminder</string>
+  <string name="mr_uploaded">Uploaded: </string>
+  <string name="mr_deleted">Deleted</string>
+  <string name="mr_list_title">Medication records</string>
+  <string name="mr_uploaded_parsing">Uploaded, parsing in background</string>
+  <string name="mr_saving">Saving…</string>
+  <string name="mr_parsed"> (parsed)</string>
+  <string name="mr_saved">Medication record saved</string>
+  <string name="mr_title">Daily Medication Log</string>
+  <string name="mr_upload">Upload prescription image / document (auto-parse)</string>
+  <string name="mr_delete_failed">Delete failed: </string>
+  <string name="mr_content_ph">What did you take (e.g. amlodipine 5mg after breakfast)</string>
+  <string name="mr_load_failed">Failed to load</string>
+  <string name="mr_edit_time">Change date and time</string>
+  <string name="mr_count">%d records</string>
+  <string name="mr_parsed_flag">Prescription parsed</string>
+  <string name="mr_uploading">Uploading…</string>
+  <string name="mr_no_member">No member profile yet. Please complete your profile first.</string>
+  <string name="mr_save_failed">Save failed: </string>
+  <string name="mr_unparsed"> (no text recognised)</string>
+  <string name="mr_delete">Delete</string>
+  <string name="mr_need_content">Enter medication content or upload a prescription</string>
+  <string name="mr_upload_failed">Upload failed: </string>
+  <string name="mr_empty">No medication records yet. Fill in the form above and save; you can log several times a day.</string>
+</resources>

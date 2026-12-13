@@ -1,0 +1,5738 @@
+{
+ "android": {
+  "AnomalyAlertActivity": {
+   "containers": [],
+   "containerCount": 0,
+   "texts": 0,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [],
+   "colors": []
+  },
+  "AvatarCropActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "row"
+   ],
+   "containerCount": 4,
+   "texts": 3,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    24
+   ],
+   "colors": [
+    "care_white"
+   ]
+  },
+  "BackgroundSettingsActivity": {
+   "containers": [
+    "column",
+    "card",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 4,
+   "texts": 9,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink"
+   ]
+  },
+  "BurnoutActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "scroll",
+    "column",
+    "row",
+    "card",
+    "column"
+   ],
+   "containerCount": 10,
+   "texts": 10,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub"
+   ]
+  },
+  "CaregiverScriptsActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "column"
+   ],
+   "containerCount": 8,
+   "texts": 7,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_purple_deep",
+    "care_sos"
+   ]
+  },
+  "CheckInActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 6,
+   "texts": 4,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg"
+   ]
+  },
+  "ClinicalToolsActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "card",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "column",
+    "row",
+    "card",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 29,
+   "texts": 32,
+   "buttons": 6,
+   "inputs": 7,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    17,
+    20,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_lilac",
+    "care_mint",
+    "care_muted",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "CloudVoiceActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "row",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column"
+   ],
+   "containerCount": 16,
+   "texts": 19,
+   "buttons": 17,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_muted",
+    "care_sub"
+   ]
+  },
+  "CoachConsultationsActivity": {
+   "containers": [
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 18,
+   "texts": 16,
+   "buttons": 3,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "CoachEscalationsActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 26,
+   "texts": 30,
+   "buttons": 5,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    21,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_orange",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_warning",
+    "care_white"
+   ]
+  },
+  "CoachListActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "row",
+    "card",
+    "column",
+    "row",
+    "row",
+    "card",
+    "column"
+   ],
+   "containerCount": 19,
+   "texts": 13,
+   "buttons": 5,
+   "inputs": 3,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "CoachMainActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "row",
+    "card",
+    "row",
+    "card",
+    "column",
+    "card",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 19,
+   "texts": 19,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    12,
+    13,
+    15,
+    19,
+    20,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_online",
+    "care_orange",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_warning"
+   ]
+  },
+  "CoachProfileActivity": {
+   "containers": [
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row"
+   ],
+   "containerCount": 18,
+   "texts": 21,
+   "buttons": 3,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_warning"
+   ]
+  },
+  "CoachRegistrationActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column"
+   ],
+   "containerCount": 8,
+   "texts": 11,
+   "buttons": 1,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_mint",
+    "care_muted",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_sos",
+    "care_sub",
+    "care_surface"
+   ]
+  },
+  "CommunicationRecordsActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 6,
+   "texts": 9,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    24,
+    34
+   ],
+   "colors": [
+    "care_ink",
+    "care_muted",
+    "care_white"
+   ]
+  },
+  "ConsentPrivacyActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "row",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row"
+   ],
+   "containerCount": 17,
+   "texts": 16,
+   "buttons": 5,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    15,
+    16,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_mint",
+    "care_peach",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_warning"
+   ]
+  },
+  "ConstitutionTestActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 13,
+   "texts": 8,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_purple",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "ConsultationChatActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 9,
+   "texts": 8,
+   "buttons": 2,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    12,
+    13
+   ],
+   "colors": [
+    "care_bg",
+    "care_border",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "DailyGuidanceActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "row",
+    "column",
+    "card",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column"
+   ],
+   "containerCount": 18,
+   "texts": 29,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_muted",
+    "care_orange",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub",
+    "care_surface"
+   ]
+  },
+  "DailyReportActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 20,
+   "texts": 14,
+   "buttons": 3,
+   "inputs": 3,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    12,
+    13,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_hermes_orange",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub",
+    "care_white"
+   ]
+  },
+  "DeviceCapabilitiesActivity": {
+   "containers": [
+    "column",
+    "card",
+    "column",
+    "scroll",
+    "row",
+    "row"
+   ],
+   "containerCount": 6,
+   "texts": 18,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_muted",
+    "care_purple_deep"
+   ]
+  },
+  "DevicePwdSetupActivity": {
+   "containers": [
+    "column",
+    "card",
+    "column"
+   ],
+   "containerCount": 3,
+   "texts": 7,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_muted"
+   ]
+  },
+  "DevicesActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "column",
+    "column",
+    "card",
+    "card",
+    "card",
+    "card",
+    "card",
+    "card",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "card",
+    "card",
+    "row"
+   ],
+   "containerCount": 31,
+   "texts": 35,
+   "buttons": 12,
+   "inputs": 2,
+   "dividers": 2,
+   "fontSizes": [
+    9,
+    10,
+    12,
+    14,
+    15,
+    16,
+    18,
+    24,
+    30
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_orange",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sub",
+    "care_surface",
+    "care_warning",
+    "care_white"
+   ]
+  },
+  "DialectActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 7,
+   "texts": 4,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg"
+   ]
+  },
+  "DiseaseStrategyActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column"
+   ],
+   "containerCount": 13,
+   "texts": 16,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    16,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_hermes_orange",
+    "care_ink",
+    "care_muted",
+    "care_purple_deep",
+    "care_sub",
+    "care_surface"
+   ]
+  },
+  "EcgMeasureActivity": {
+   "containers": [
+    "column",
+    "card",
+    "column",
+    "row",
+    "scroll"
+   ],
+   "containerCount": 5,
+   "texts": 10,
+   "buttons": 5,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_hermes_orange",
+    "care_sub"
+   ]
+  },
+  "ElderLocationActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "scroll"
+   ],
+   "containerCount": 7,
+   "texts": 12,
+   "buttons": 5,
+   "inputs": 4,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    24
+   ],
+   "colors": [
+    "care_ink",
+    "care_muted",
+    "care_sub"
+   ]
+  },
+  "ElderLocationHomeActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "scroll",
+    "row",
+    "column"
+   ],
+   "containerCount": 8,
+   "texts": 6,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    12,
+    13,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_purple",
+    "care_sub"
+   ]
+  },
+  "ElderLocationRecordsActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "row",
+    "card",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 12,
+   "texts": 8,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub",
+    "care_white"
+   ]
+  },
+  "ExtraMetricDetailActivity": {
+   "containers": [
+    "column",
+    "card",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 4,
+   "texts": 7,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24,
+    30
+   ],
+   "colors": [
+    "care_bg",
+    "care_purple_deep"
+   ]
+  },
+  "FamilyCareActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "card",
+    "column",
+    "column",
+    "scroll",
+    "column"
+   ],
+   "containerCount": 11,
+   "texts": 13,
+   "buttons": 2,
+   "inputs": 1,
+   "dividers": 2,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_purple_deep",
+    "care_sub"
+   ]
+  },
+  "FamilyJoinRequestsActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "row"
+   ],
+   "containerCount": 8,
+   "texts": 9,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_surface"
+   ]
+  },
+  "FirstCheckActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "column",
+    "scroll",
+    "column"
+   ],
+   "containerCount": 13,
+   "texts": 12,
+   "buttons": 6,
+   "inputs": 0,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink"
+   ]
+  },
+  "FollowUpPlanActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "card",
+    "column"
+   ],
+   "containerCount": 9,
+   "texts": 9,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_sub",
+    "care_surface"
+   ]
+  },
+  "GeofenceActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "scroll",
+    "column",
+    "column"
+   ],
+   "containerCount": 9,
+   "texts": 8,
+   "buttons": 2,
+   "inputs": 2,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_sub"
+   ]
+  },
+  "GoalsTasksActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "column",
+    "column",
+    "card",
+    "card",
+    "card",
+    "row",
+    "card",
+    "row",
+    "column",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "card",
+    "row",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 27,
+   "texts": 25,
+   "buttons": 11,
+   "inputs": 4,
+   "dividers": 3,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    16,
+    20,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_warning"
+   ]
+  },
+  "HealthAnalysisActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "row",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 27,
+   "texts": 38,
+   "buttons": 5,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_border",
+    "care_hermes_orange",
+    "care_ink",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_risk_high",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "HealthArchiveActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 15,
+   "texts": 33,
+   "buttons": 5,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    24,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub",
+    "care_white"
+   ]
+  },
+  "HealthStatusActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "column",
+    "row",
+    "row",
+    "row"
+   ],
+   "containerCount": 22,
+   "texts": 29,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    24,
+    40
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_muted",
+    "care_purple_deep",
+    "care_sub",
+    "care_surface",
+    "care_warning"
+   ]
+  },
+  "HistoryActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "card",
+    "column"
+   ],
+   "containerCount": 16,
+   "texts": 16,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_peach",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface"
+   ]
+  },
+  "InstallPromptActivity": {
+   "containers": [
+    "column",
+    "scroll"
+   ],
+   "containerCount": 2,
+   "texts": 5,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_hermes_orange",
+    "care_muted"
+   ]
+  },
+  "InviteFamilyActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "column",
+    "column",
+    "card",
+    "card",
+    "card",
+    "row",
+    "column",
+    "row",
+    "card",
+    "card",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 21,
+   "texts": 24,
+   "buttons": 10,
+   "inputs": 2,
+   "dividers": 2,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_border",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "JoinFamilyActivity": {
+   "containers": [
+    "column",
+    "card",
+    "column",
+    "scroll",
+    "row"
+   ],
+   "containerCount": 5,
+   "texts": 5,
+   "buttons": 3,
+   "inputs": 3,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_lavender",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub"
+   ]
+  },
+  "LiveLocationActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "card",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column"
+   ],
+   "containerCount": 10,
+   "texts": 10,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_sub"
+   ]
+  },
+  "LoginActivity": {
+   "containers": [],
+   "containerCount": 0,
+   "texts": 0,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [],
+   "colors": [
+    "care_sub",
+    "care_white"
+   ]
+  },
+  "MainActivity": {
+   "containers": [],
+   "containerCount": 0,
+   "texts": 0,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [],
+   "colors": [
+    "care_bg",
+    "care_muted",
+    "care_purple",
+    "care_white"
+   ]
+  },
+  "MedicationRecordActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "card",
+    "card",
+    "card",
+    "row",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 13,
+   "texts": 14,
+   "buttons": 5,
+   "inputs": 1,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    10,
+    12,
+    13,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_purple_deep",
+    "care_surface"
+   ]
+  },
+  "MedicineConsultActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row",
+    "scroll"
+   ],
+   "containerCount": 4,
+   "texts": 6,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "MembershipActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "column",
+    "row",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row"
+   ],
+   "containerCount": 22,
+   "texts": 21,
+   "buttons": 6,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "MetricDetailActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "row",
+    "row",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row",
+    "card",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 35,
+   "texts": 74,
+   "buttons": 3,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    24,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_orange",
+    "care_purple",
+    "care_purple_deep",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "MyCareActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 3,
+   "texts": 2,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_surface"
+   ]
+  },
+  "OnboardingActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "column",
+    "card",
+    "row",
+    "column",
+    "column",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "card",
+    "row",
+    "column",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 38,
+   "texts": 32,
+   "buttons": 8,
+   "inputs": 19,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_surface",
+    "care_white"
+   ]
+  },
+  "OtherServicesActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "row",
+    "column"
+   ],
+   "containerCount": 8,
+   "texts": 6,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_orange",
+    "care_purple",
+    "care_sub"
+   ]
+  },
+  "PendingApprovalActivity": {
+   "containers": [
+    "column",
+    "card",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 4,
+   "texts": 7,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_lavender",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub"
+   ]
+  },
+  "PermissionSetupActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 3,
+   "texts": 7,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_muted"
+   ]
+  },
+  "PrivacyActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column"
+   ],
+   "containerCount": 9,
+   "texts": 7,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 2,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_sub"
+   ]
+  },
+  "PrivateKbActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "row",
+    "card",
+    "column",
+    "column",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "scroll",
+    "row",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 23,
+   "texts": 22,
+   "buttons": 8,
+   "inputs": 6,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_lavender",
+    "care_purple",
+    "care_sos",
+    "care_sub",
+    "care_surface"
+   ]
+  },
+  "RealtimeVoiceActivity": {
+   "containers": [
+    "column",
+    "row",
+    "scroll"
+   ],
+   "containerCount": 3,
+   "texts": 6,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink"
+   ]
+  },
+  "RecordsCenterActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "column",
+    "column",
+    "card",
+    "card",
+    "card",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "column",
+    "card",
+    "row",
+    "column",
+    "row",
+    "card",
+    "row",
+    "column",
+    "row",
+    "card",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "card",
+    "row",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 39,
+   "texts": 67,
+   "buttons": 15,
+   "inputs": 6,
+   "dividers": 5,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    20,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_border",
+    "care_green",
+    "care_hermes_orange",
+    "care_ink",
+    "care_lavender",
+    "care_mint",
+    "care_muted",
+    "care_peach",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sos",
+    "care_sub",
+    "care_surface",
+    "care_warning",
+    "care_white"
+   ]
+  },
+  "ReferralActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column"
+   ],
+   "containerCount": 7,
+   "texts": 7,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_muted"
+   ]
+  },
+  "RegisterActivity": {
+   "containers": [],
+   "containerCount": 0,
+   "texts": 0,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [],
+   "colors": [
+    "care_purple_deep",
+    "care_sub",
+    "care_white"
+   ]
+  },
+  "RobotBindActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "column",
+    "card",
+    "card",
+    "card",
+    "card",
+    "card",
+    "card"
+   ],
+   "containerCount": 12,
+   "texts": 17,
+   "buttons": 7,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    16,
+    17,
+    18,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_sos"
+   ]
+  },
+  "ServiceHubActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "card",
+    "row",
+    "column"
+   ],
+   "containerCount": 7,
+   "texts": 5,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    13,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_orange",
+    "care_purple",
+    "care_sos",
+    "care_sub",
+    "care_surface"
+   ]
+  },
+  "ShareCardActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "scroll",
+    "card",
+    "column",
+    "row"
+   ],
+   "containerCount": 11,
+   "texts": 16,
+   "buttons": 5,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_hermes_orange",
+    "care_muted",
+    "care_purple",
+    "care_purple_deep",
+    "care_soft",
+    "care_sub",
+    "care_white"
+   ]
+  },
+  "SosActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 3,
+   "texts": 5,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": []
+  },
+  "TokenCenterActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column"
+   ],
+   "containerCount": 7,
+   "texts": 21,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_hermes_orange",
+    "care_ink",
+    "care_muted",
+    "care_purple_deep",
+    "care_sub"
+   ]
+  },
+  "TongueActivity": {
+   "containers": [
+    "column",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 15,
+   "texts": 21,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    15,
+    17,
+    24,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_lavender",
+    "care_muted",
+    "care_purple_deep",
+    "care_sub"
+   ]
+  },
+  "UnifiedCoachActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "card",
+    "row",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column"
+   ],
+   "containerCount": 13,
+   "texts": 22,
+   "buttons": 6,
+   "inputs": 3,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    13,
+    14,
+    15,
+    24,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_muted",
+    "care_purple",
+    "care_sos"
+   ]
+  },
+  "UnifiedUserActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "card",
+    "column",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 9,
+   "texts": 13,
+   "buttons": 22,
+   "inputs": 14,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    14,
+    15,
+    24,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_sub"
+   ]
+  },
+  "UserConsultationsActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "card",
+    "column",
+    "row",
+    "row",
+    "card",
+    "column"
+   ],
+   "containerCount": 14,
+   "texts": 11,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    10,
+    11,
+    12,
+    14,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_green",
+    "care_ink",
+    "care_mint",
+    "care_muted",
+    "care_orange",
+    "care_peach",
+    "care_purple_deep",
+    "care_soft",
+    "care_sub",
+    "care_surface"
+   ]
+  },
+  "UserEscalationActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "card",
+    "column",
+    "row",
+    "column",
+    "card",
+    "column"
+   ],
+   "containerCount": 10,
+   "texts": 11,
+   "buttons": 3,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    10,
+    12,
+    15,
+    18,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_sos",
+    "care_sub"
+   ]
+  },
+  "VoiceActivity": {
+   "containers": [],
+   "containerCount": 0,
+   "texts": 0,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [],
+   "colors": [
+    "care_voice_bg",
+    "care_white"
+   ]
+  },
+  "VoiceHistoryActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "column",
+    "row"
+   ],
+   "containerCount": 8,
+   "texts": 8,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_purple",
+    "care_purple_deep",
+    "care_sub"
+   ]
+  },
+  "VoiceRobotActivity": {
+   "containers": [
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "scroll"
+   ],
+   "containerCount": 9,
+   "texts": 11,
+   "buttons": 7,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    14,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_lavender",
+    "care_white"
+   ]
+  },
+  "WakePhraseActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 4,
+   "texts": 6,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    13,
+    24,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_purple"
+   ]
+  },
+  "WeeklyStoryActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "column",
+    "column",
+    "card",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 9,
+   "texts": 7,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_purple_deep"
+   ]
+  },
+  "WomenHealthActivity": {
+   "containers": [
+    "column",
+    "card",
+    "column",
+    "scroll"
+   ],
+   "containerCount": 4,
+   "texts": 5,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    24
+   ],
+   "colors": [
+    "care_bg"
+   ]
+  },
+  "XiaozhiBindActivity": {
+   "containers": [
+    "column",
+    "column",
+    "scroll",
+    "row",
+    "column",
+    "column",
+    "card",
+    "card",
+    "card",
+    "column",
+    "card",
+    "row",
+    "card",
+    "card"
+   ],
+   "containerCount": 14,
+   "texts": 15,
+   "buttons": 9,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    13,
+    15,
+    16,
+    24,
+    34
+   ],
+   "colors": [
+    "care_bg",
+    "care_ink",
+    "care_purple"
+   ]
+  },
+  "YuchengRingActivity": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column",
+    "card",
+    "column",
+    "card",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "scroll",
+    "card",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column",
+    "card",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 25,
+   "texts": 24,
+   "buttons": 11,
+   "inputs": 1,
+   "dividers": 2,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    13,
+    15,
+    24
+   ],
+   "colors": [
+    "care_bg",
+    "care_hermes_orange",
+    "care_ink",
+    "care_lavender",
+    "care_purple",
+    "care_purple_deep",
+    "care_sos",
+    "care_sub",
+    "care_surface"
+   ]
+  }
+ },
+ "harmony": {
+  "anomalyAlertView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row"
+   ],
+   "containerCount": 6,
+   "texts": 7,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "avatarCropView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "stack",
+    "column",
+    "row",
+    "row",
+    "row"
+   ],
+   "containerCount": 8,
+   "texts": 10,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BORDER",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_PILL",
+    "SURFACE"
+   ]
+  },
+  "monitorView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 6,
+   "texts": 10,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RISK_MEDIUM",
+    "SURFACE"
+   ]
+  },
+  "caregiverBurnoutView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 6,
+   "texts": 7,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "caregiverScriptsView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 4,
+   "texts": 7,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_INPUT"
+   ]
+  },
+  "checkInView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 6,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "clinicalToolsView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "row",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 5,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "voiceFullView": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "stack"
+   ],
+   "containerCount": 4,
+   "texts": 8,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "coachConsultationsView": {
+   "containers": [
+    "column",
+    "row",
+    "scroll",
+    "column",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 6,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "coachEscalationsView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 9,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "coachesView": {
+   "containers": [
+    "column",
+    "row",
+    "scroll",
+    "column",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 8,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "coachMainView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 13,
+   "texts": 19,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "LAVENDER",
+    "RADIUS_CARD",
+    "RADIUS_INPUT"
+   ]
+  },
+  "coachDetailView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row"
+   ],
+   "containerCount": 3,
+   "texts": 8,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    11,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "FONT_CAPTION",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "SURFACE"
+   ]
+  },
+  "coachRegistrationView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column"
+   ],
+   "containerCount": 7,
+   "texts": 11,
+   "buttons": 0,
+   "inputs": 5,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_HIGH",
+    "SOFT",
+    "SURFACE"
+   ]
+  },
+  "communicationView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 4,
+   "texts": 7,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_INPUT"
+   ]
+  },
+  "consentPrivacyView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 15,
+   "texts": 29,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BORDER",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_HIGH",
+    "SURFACE"
+   ]
+  },
+  "constitutionTestView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 7,
+   "texts": 10,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "consultationDetailView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 10,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_INPUT"
+   ]
+  },
+  "guidanceView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "stack",
+    "column",
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "stack",
+    "column"
+   ],
+   "containerCount": 30,
+   "texts": 80,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BORDER",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SOFT",
+    "SURFACE"
+   ]
+  },
+  "dailyReportView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "flex",
+    "column",
+    "flex",
+    "column",
+    "flex",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "stack",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "row",
+    "flex",
+    "row",
+    "column",
+    "row",
+    "stack",
+    "row",
+    "column",
+    "row",
+    "flex",
+    "column",
+    "row",
+    "stack",
+    "row",
+    "column"
+   ],
+   "containerCount": 39,
+   "texts": 50,
+   "buttons": 3,
+   "inputs": 4,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BORDER",
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "LAVENDER",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SOFT",
+    "SURFACE"
+   ]
+  },
+  "deviceCapabilitiesView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row"
+   ],
+   "containerCount": 5,
+   "texts": 5,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "devicePwdView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 4,
+   "texts": 9,
+   "buttons": 1,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "GREEN",
+    "RADIUS_CARD",
+    "RISK_HIGH",
+    "SURFACE"
+   ]
+  },
+  "devicesView": {
+   "containers": [
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "scroll",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 11,
+   "texts": 28,
+   "buttons": 3,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_HIGH",
+    "SURFACE"
+   ]
+  },
+  "dialectView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 6,
+   "texts": 8,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "diseaseStrategyView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 7,
+   "texts": 15,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RISK_HIGH"
+   ]
+  },
+  "ecgView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 14,
+   "texts": 16,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "LAVENDER",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE",
+    "VOICE_BG"
+   ]
+  },
+  "elderLocationView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "flex",
+    "column",
+    "row",
+    "column",
+    "row"
+   ],
+   "containerCount": 8,
+   "texts": 21,
+   "buttons": 3,
+   "inputs": 4,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "metricDetailView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "row",
+    "row",
+    "row",
+    "row",
+    "row",
+    "column"
+   ],
+   "containerCount": 21,
+   "texts": 32,
+   "buttons": 7,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "GREEN",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "familyCareView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 7,
+   "texts": 10,
+   "buttons": 1,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "inviteReviewView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "row",
+    "stack",
+    "column",
+    "scroll",
+    "column",
+    "row",
+    "row",
+    "row"
+   ],
+   "containerCount": 15,
+   "texts": 21,
+   "buttons": 6,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RISK_MEDIUM",
+    "SURFACE"
+   ]
+  },
+  "firstCheckView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 9,
+   "texts": 11,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "followUpPlanView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 7,
+   "texts": 13,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RISK_HIGH"
+   ]
+  },
+  "geofenceView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 6,
+   "texts": 9,
+   "buttons": 1,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "goalsView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "row"
+   ],
+   "containerCount": 13,
+   "texts": 22,
+   "buttons": 7,
+   "inputs": 5,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "GREEN",
+    "LAVENDER",
+    "MINT",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_MEDIUM",
+    "SURFACE",
+    "WARNING"
+   ]
+  },
+  "healthAnalysisView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 9,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "archiveView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 15,
+   "texts": 34,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "healthStatusView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "stack",
+    "column",
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 31,
+   "texts": 59,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "LAVENDER",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "historyView": {
+   "containers": [
+    "column",
+    "row",
+    "row",
+    "scroll",
+    "column",
+    "column"
+   ],
+   "containerCount": 6,
+   "texts": 10,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "installHelpView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row"
+   ],
+   "containerCount": 18,
+   "texts": 30,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_MEDIUM",
+    "SURFACE",
+    "VOICE_SOFT"
+   ]
+  },
+  "inviteLandingView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "row",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 8,
+   "buttons": 2,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "GREEN",
+    "MINT",
+    "RADIUS_INPUT",
+    "RISK_HIGH",
+    "SURFACE"
+   ]
+  },
+  "inviteJoinView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 8,
+   "texts": 11,
+   "buttons": 2,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "liveLocationView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 6,
+   "texts": 14,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "loginView": {
+   "containers": [
+    "stack",
+    "scroll",
+    "column",
+    "stack",
+    "row",
+    "column",
+    "stack",
+    "stack",
+    "row",
+    "row",
+    "column",
+    "stack",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column",
+    "row",
+    "stack",
+    "column",
+    "stack",
+    "stack",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "stack"
+   ],
+   "containerCount": 31,
+   "texts": 42,
+   "buttons": 0,
+   "inputs": 3,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "LILAC",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_UNKNOWN",
+    "SOFT",
+    "SURFACE"
+   ]
+  },
+  "homeView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "stack",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 4,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    15,
+    20
+   ],
+   "colors": [
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "RADIUS_CARD"
+   ]
+  },
+  "medicationRecordView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row"
+   ],
+   "containerCount": 9,
+   "texts": 13,
+   "buttons": 3,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "medicineConsultView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 4,
+   "texts": 5,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "membershipView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row",
+    "scroll",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row",
+    "row",
+    "column"
+   ],
+   "containerCount": 21,
+   "texts": 45,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "myCareView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row"
+   ],
+   "containerCount": 17,
+   "texts": 37,
+   "buttons": 5,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "otherServicesView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 8,
+   "texts": 4,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 14,
+   "fontSizes": [
+    9,
+    11,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "pendingHomeView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "stack",
+    "column",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 9,
+   "texts": 6,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    11,
+    12,
+    15,
+    20
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "PEACH",
+    "RADIUS_CARD",
+    "RISK_HIGH",
+    "SURFACE"
+   ]
+  },
+  "permissionSetupView": {
+   "containers": [
+    "scroll",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 4,
+   "texts": 7,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "GREEN",
+    "RADIUS_CARD",
+    "RISK_HIGH",
+    "SURFACE"
+   ]
+  },
+  "privateKbView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 9,
+   "texts": 15,
+   "buttons": 2,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "realtimeVoiceView": {
+   "containers": [
+    "column",
+    "row",
+    "stack",
+    "scroll",
+    "row"
+   ],
+   "containerCount": 5,
+   "texts": 6,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_PRIMARY",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "familyRecordsView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "stack",
+    "column",
+    "column",
+    "scroll",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 23,
+   "texts": 36,
+   "buttons": 7,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BORDER",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "GREEN",
+    "LAVENDER",
+    "MINT",
+    "MUTED",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_HIGH",
+    "RISK_MEDIUM",
+    "SURFACE",
+    "VOICE_BG",
+    "VOICE_SOFT"
+   ]
+  },
+  "referralView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 13,
+   "texts": 25,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "registerView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "stack",
+    "column",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 8,
+   "texts": 9,
+   "buttons": 0,
+   "inputs": 4,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    15,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BORDER",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "LAVENDER",
+    "LILAC",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_MEDIUM",
+    "SURFACE"
+   ]
+  },
+  "robotBindView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 6,
+   "texts": 9,
+   "buttons": 1,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "serviceHubView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "row",
+    "column"
+   ],
+   "containerCount": 8,
+   "texts": 9,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE"
+   ]
+  },
+  "settingsView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "flex",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "stack",
+    "column",
+    "column",
+    "row",
+    "row",
+    "row",
+    "row"
+   ],
+   "containerCount": 23,
+   "texts": 41,
+   "buttons": 13,
+   "inputs": 0,
+   "dividers": 1,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BORDER",
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_HIGH",
+    "RISK_MEDIUM",
+    "SOFT",
+    "SURFACE",
+    "WARNING"
+   ]
+  },
+  "shareCardView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 7,
+   "texts": 14,
+   "buttons": 2,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "LAVENDER",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "sosView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 4,
+   "texts": 6,
+   "buttons": 3,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RISK_MEDIUM",
+    "SURFACE",
+    "WARNING"
+   ]
+  },
+  "tokenCenterView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "row"
+   ],
+   "containerCount": 4,
+   "texts": 6,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_METRIC",
+    "FONT_TITLE"
+   ]
+  },
+  "tongueView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row"
+   ],
+   "containerCount": 11,
+   "texts": 29,
+   "buttons": 4,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_MEDIUM",
+    "SURFACE"
+   ]
+  },
+  "unifiedCoachView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "stack",
+    "column",
+    "column",
+    "row",
+    "row",
+    "row"
+   ],
+   "containerCount": 9,
+   "texts": 15,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "LAVENDER",
+    "LILAC",
+    "PEACH",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "unifiedUserView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row"
+   ],
+   "containerCount": 3,
+   "texts": 3,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    24
+   ],
+   "colors": [
+    "FONT_EYEBROW",
+    "FONT_TITLE"
+   ]
+  },
+  "escalationListView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 10,
+   "texts": 19,
+   "buttons": 1,
+   "inputs": 3,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SOFT",
+    "SURFACE"
+   ]
+  },
+  "chatView": {
+   "containers": [
+    "column",
+    "row",
+    "stack",
+    "column",
+    "row",
+    "column",
+    "stack",
+    "stack",
+    "stack",
+    "column",
+    "row",
+    "row",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "row",
+    "scroll",
+    "row",
+    "row",
+    "row",
+    "stack",
+    "stack",
+    "stack",
+    "column",
+    "row",
+    "row",
+    "row",
+    "row",
+    "row",
+    "stack",
+    "column",
+    "row"
+   ],
+   "containerCount": 43,
+   "texts": 60,
+   "buttons": 1,
+   "inputs": 3,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20
+   ],
+   "colors": [
+    "BG",
+    "BORDER",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "LAVENDER",
+    "LILAC",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_HIGH",
+    "RISK_MEDIUM",
+    "SOFT",
+    "SURFACE",
+    "WARNING"
+   ]
+  },
+  "voiceHistoryView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row",
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row",
+    "row",
+    "column",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column"
+   ],
+   "containerCount": 24,
+   "texts": 38,
+   "buttons": 0,
+   "inputs": 14,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BORDER",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "voiceRobotView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row",
+    "column",
+    "row"
+   ],
+   "containerCount": 9,
+   "texts": 17,
+   "buttons": 6,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "LAVENDER",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "wakePhraseView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column"
+   ],
+   "containerCount": 7,
+   "texts": 12,
+   "buttons": 2,
+   "inputs": 2,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    24
+   ],
+   "colors": [
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "LAVENDER",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "SURFACE"
+   ]
+  },
+  "weeklyStoryView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column"
+   ],
+   "containerCount": 6,
+   "texts": 8,
+   "buttons": 0,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD"
+   ]
+  },
+  "womenView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 7,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "xiaozhiBindView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column"
+   ],
+   "containerCount": 5,
+   "texts": 9,
+   "buttons": 1,
+   "inputs": 0,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    15,
+    20,
+    24
+   ],
+   "colors": [
+    "BTN_H_PRIMARY",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_SECTION",
+    "FONT_TITLE",
+    "RADIUS_CARD",
+    "SURFACE"
+   ]
+  },
+  "ringView": {
+   "containers": [
+    "scroll",
+    "column",
+    "row",
+    "column",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "column",
+    "row",
+    "column",
+    "row",
+    "row",
+    "column",
+    "row",
+    "row",
+    "row"
+   ],
+   "containerCount": 20,
+   "texts": 25,
+   "buttons": 15,
+   "inputs": 1,
+   "dividers": 0,
+   "fontSizes": [
+    9,
+    11,
+    12,
+    20,
+    24
+   ],
+   "colors": [
+    "BG",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
+    "FONT_BODY",
+    "FONT_CAPTION",
+    "FONT_EYEBROW",
+    "FONT_METRIC",
+    "FONT_TITLE",
+    "LAVENDER",
+    "PEACH",
+    "RADIUS_CARD",
+    "RADIUS_INPUT",
+    "RISK_HIGH",
+    "SURFACE",
+    "WARNING"
+   ]
+  }
+ }
+}

@@ -1,6 +1,26 @@
 {
   "string": [
     {
+      "name": "module_desc",
+      "value": "ຄຳອະທິບາຍໂມດູນ"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "ແຟ້ມສຸຂະພາບ Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "ລິງດົ່ງ ກາງຢາງ"
+    },
+    {
+      "name": "voice_reason",
+      "value": "ໃຊ້ສຳລັບການປ້ອນສຽງເນື້ອຫາການປຶກສາສຸຂະພາບ"
+    },
+    {
+      "name": "bluetooth_reason",
+      "value": "ໃຊ້ສຳລັບສະແກນ ແລະ ເຊື່ອມຕໍ່ອຸປະກອນສຸຂະພາບບຼູທູດມາດຕະຖານ"
+    },
+    {
       "name": "nav_home",
       "value": "ມື້ນີ້"
     },
@@ -1265,6 +1285,14 @@
       "value": "ຊື່ສະມາຊິກ/ຊື່ຫຼິ້ນ"
     },
     {
+      "name": "location_reason",
+      "value": "ໃຊ້ສຳລັບສະແກນ ແລະ ເຊື່ອມຕໍ່ອຸປະກອນສຸຂະພາບບຼູທູດ"
+    },
+    {
+      "name": "location_background_reason",
+      "value": "ໃຊ້ເພື່ອຮັບຕຳແໜ່ງຂອງຜູ້ສູງອາຍຸໃນພື້ນຫຼັງຕາມໄລຍະເວລາທີ່ກຳນົດ ແລະແຈ້ງເຕືອນຄອບຄົວເມື່ອອອກນອກ ຫຼືອອກຈາກພື້ນທີ່ປອດໄພ."
+    },
+    {
       "name": "ring_title",
       "value": "ການເຊື່ອມຕໍ່ແຫວນ"
     },
@@ -1323,34 +1351,6 @@
     {
       "name": "ring_connecting",
       "value": "ກຳລັງເຊື່ອມຕໍ່"
-    },
-    {
-      "name": "module_desc",
-      "value": "ຄຳອະທິບາຍໂມດູນ"
-    },
-    {
-      "name": "EntryAbility_desc",
-      "value": "ແຟ້ມສຸຂະພາບ Lingdong Kangyang Cloud"
-    },
-    {
-      "name": "EntryAbility_label",
-      "value": "ລິງດົ່ງ ກາງຢາງ"
-    },
-    {
-      "name": "voice_reason",
-      "value": "ໃຊ້ສຳລັບການປ້ອນສຽງເນື້ອຫາການປຶກສາສຸຂະພາບ"
-    },
-    {
-      "name": "bluetooth_reason",
-      "value": "ໃຊ້ສຳລັບສະແກນ ແລະ ເຊື່ອມຕໍ່ອຸປະກອນສຸຂະພາບບຼູທູດມາດຕະຖານ"
-    },
-    {
-      "name": "location_reason",
-      "value": "ໃຊ້ສຳລັບສະແກນ ແລະ ເຊື່ອມຕໍ່ອຸປະກອນສຸຂະພາບບຼູທູດ"
-    },
-    {
-      "name": "location_background_reason",
-      "value": "ໃຊ້ເພື່ອຮັບຕຳແໜ່ງຂອງຜູ້ສູງອາຍຸໃນພື້ນຫຼັງຕາມໄລຍະເວລາທີ່ກຳນົດ ແລະແຈ້ງເຕືອນຄອບຄົວເມື່ອອອກນອກ ຫຼືອອກຈາກພື້ນທີ່ປອດໄພ."
     },
     {
       "name": "h2_health_data",
@@ -4202,7 +4202,7 @@
     },
     {
       "name": "hp_hero_title",
-      "value": "ມື້ນີ້ ຢາກດູແລ\\nສິ່ງໃດ?"
+      "value": "ມື້ນີ້ ຢາກດູແລ\nສິ່ງໃດ?"
     },
     {
       "name": "hp_hero_body",
@@ -5397,6 +5397,26 @@
       "value": "ແບ່ງປັນບໍ່ສຳເລັດ"
     },
     {
+      "name": "hp_my_care_title",
+      "value": "ການດູແລຂອງຂ້ອຍ"
+    },
+    {
+      "name": "hp_my_care_sub",
+      "value": "ຜູ້ດູແລ AI · ການກະທຳ ແລະ ແຜນວັນນີ້"
+    },
+    {
+      "name": "network_reason",
+      "value": "ໃຊ້ສຳລັບເຂົ້າເຖິງບໍລິການ Lingdong Kangyang Cloud."
+    },
+    {
+      "name": "background_reason",
+      "value": "ໃຊ້ສຳລັບຊິງຂໍ້ມູນສຸຂະພາບຢູ່ພື້ນຫຼັງ."
+    },
+    {
+      "name": "reminder_reason",
+      "value": "ໃຊ້ສຳລັບສົ່ງການແຈ້ງເຕືອນສຸຂະພາບ."
+    },
+    {
       "name": "care_title",
       "value": "ການດູແລສຸຂະພາບ"
     },
@@ -5695,26 +5715,6 @@
     {
       "name": "ia_entry_followup",
       "value": "ແຜນຕິດຕາມ"
-    },
-    {
-      "name": "network_reason",
-      "value": "ໃຊ້ສຳລັບເຂົ້າເຖິງບໍລິການ Lingdong Kangyang Cloud."
-    },
-    {
-      "name": "background_reason",
-      "value": "ໃຊ້ສຳລັບຊິງຂໍ້ມູນສຸຂະພາບຢູ່ພື້ນຫຼັງ."
-    },
-    {
-      "name": "reminder_reason",
-      "value": "ໃຊ້ສຳລັບສົ່ງການແຈ້ງເຕືອນສຸຂະພາບ."
-    },
-    {
-      "name": "hp_my_care_title",
-      "value": "ການດູແລຂອງຂ້ອຍ"
-    },
-    {
-      "name": "hp_my_care_sub",
-      "value": "ຜູ້ດູແລ AI · ການກະທຳ ແລະ ແຜນວັນນີ້"
     },
     {
       "name": "os_intro",
@@ -7635,6 +7635,274 @@
     {
       "name": "inv_share",
       "value": "ແບ່ງປັນຄຳເຊີນ"
+    },
+    {
+      "name": "ll_title",
+      "value": "当前位置查询"
+    },
+    {
+      "name": "ll_intro",
+      "value": "平时每 10–20 分钟定位一次；有急事点「实时查询」，老人手机会立即上报一次精确位置，可直接导航过去。"
+    },
+    {
+      "name": "ll_no_member",
+      "value": "家庭里还没有开启外出定位的成员。"
+    },
+    {
+      "name": "ll_member_count",
+      "value": "共 %d 位成员开启了外出定位"
+    },
+    {
+      "name": "ll_self",
+      "value": "（本人）"
+    },
+    {
+      "name": "ll_query",
+      "value": "实时查询"
+    },
+    {
+      "name": "ll_querying",
+      "value": "查询中…"
+    },
+    {
+      "name": "ll_no_record",
+      "value": "还没有定位记录"
+    },
+    {
+      "name": "ll_recent",
+      "value": "最近："
+    },
+    {
+      "name": "ll_load_failed",
+      "value": "成员读取失败："
+    },
+    {
+      "name": "ll_requesting",
+      "value": "正在请求 %s 的实时位置…"
+    },
+    {
+      "name": "ll_request_empty",
+      "value": "请求没有发出去，请稍后再试。"
+    },
+    {
+      "name": "ll_waiting",
+      "value": "已请求 %s 上报位置，最多等 2 分钟…"
+    },
+    {
+      "name": "ll_failed",
+      "value": "实时查询失败："
+    },
+    {
+      "name": "ll_timeout",
+      "value": "没有等到位置上报，可能老人手机没网或没开定位；可以稍后再试。"
+    },
+    {
+      "name": "ll_got",
+      "value": "已拿到 %s 的实时位置"
+    },
+    {
+      "name": "ll_expired",
+      "value": "请求已过期（2 分钟），可以再点一次「实时查询」。"
+    },
+    {
+      "name": "ll_result_title",
+      "value": "实时查询结果"
+    },
+    {
+      "name": "ll_accuracy",
+      "value": "精度约 "
+    },
+    {
+      "name": "ll_from_home",
+      "value": "距家约 "
+    },
+    {
+      "name": "ll_meter",
+      "value": " 米"
+    },
+    {
+      "name": "ll_navigate",
+      "value": "导航到这个位置"
+    },
+    {
+      "name": "ll_no_map",
+      "value": "没有可用的地图应用"
+    },
+    {
+      "name": "ha_title",
+      "value": "健康分析"
+    },
+    {
+      "name": "ha_intro",
+      "value": "结合你的健康档案、近 3 日记录与最近睡眠生成；仅供日常康养参考，不构成医疗诊断。"
+    },
+    {
+      "name": "ha_empty",
+      "value": "还没有可分析的数据。记录几次血压、睡眠或完成一次首检后，这里会自动生成。"
+    },
+    {
+      "name": "ha_summary",
+      "value": "综合小结"
+    },
+    {
+      "name": "ha_note",
+      "value": "本页由档案、体检记录与可穿戴数据自动分析生成，仅用于日常康养参考，不构成医疗诊断，不替代医生判断。"
+    },
+    {
+      "name": "xz_title",
+      "value": "语音设备绑定"
+    },
+    {
+      "name": "xz_step",
+      "value": "只需一步"
+    },
+    {
+      "name": "xz_hint",
+      "value": "生成 6 位配对码，在设备屏幕的绑定页输入即可把设备绑定到当前家庭。"
+    },
+    {
+      "name": "xz_generate",
+      "value": "生成配对码"
+    },
+    {
+      "name": "xz_valid",
+      "value": "有效期至 %s"
+    },
+    {
+      "name": "xz_ok",
+      "value": "配对码已生成，请到设备上输入"
+    },
+    {
+      "name": "xz_failed",
+      "value": "生成失败："
+    },
+    {
+      "name": "xz_note",
+      "value": "配对码仅用于把语音设备绑定到当前家庭，过期需重新生成。"
+    },
+    {
+      "name": "es_title",
+      "value": "升级工单"
+    },
+    {
+      "name": "es_intro",
+      "value": "当用户在问询中出现高风险信号时，系统会生成升级工单。"
+    },
+    {
+      "name": "es_empty",
+      "value": "暂无升级工单"
+    },
+    {
+      "name": "mr_form_title",
+      "value": "新增用药记录"
+    },
+    {
+      "name": "mr_uploaded_prescription",
+      "value": "（已上传处方）"
+    },
+    {
+      "name": "mr_save",
+      "value": "保存并完成今日用药提醒"
+    },
+    {
+      "name": "mr_uploaded",
+      "value": "已上传："
+    },
+    {
+      "name": "mr_deleted",
+      "value": "已删除"
+    },
+    {
+      "name": "mr_list_title",
+      "value": "用药记录"
+    },
+    {
+      "name": "mr_uploaded_parsing",
+      "value": "已上传，正在后台解析"
+    },
+    {
+      "name": "mr_saving",
+      "value": "正在保存…"
+    },
+    {
+      "name": "mr_parsed",
+      "value": "（已解析）"
+    },
+    {
+      "name": "mr_saved",
+      "value": "用药记录已保存"
+    },
+    {
+      "name": "mr_title",
+      "value": "每日用药记录"
+    },
+    {
+      "name": "mr_upload",
+      "value": "上传处方图片 / 文档（自动解析）"
+    },
+    {
+      "name": "mr_delete_failed",
+      "value": "删除失败："
+    },
+    {
+      "name": "mr_content_ph",
+      "value": "吃了什么药（如：氨氯地平 5mg，早餐后）"
+    },
+    {
+      "name": "mr_load_failed",
+      "value": "加载失败"
+    },
+    {
+      "name": "mr_edit_time",
+      "value": "修改日期和时间"
+    },
+    {
+      "name": "mr_count",
+      "value": "%d 条"
+    },
+    {
+      "name": "mr_parsed_flag",
+      "value": "处方已解析"
+    },
+    {
+      "name": "mr_uploading",
+      "value": "正在上传…"
+    },
+    {
+      "name": "mr_no_member",
+      "value": "还没有成员档案，请先完善资料。"
+    },
+    {
+      "name": "mr_save_failed",
+      "value": "保存失败："
+    },
+    {
+      "name": "mr_unparsed",
+      "value": "（未识别文字）"
+    },
+    {
+      "name": "mr_delete",
+      "value": "删除"
+    },
+    {
+      "name": "mr_need_content",
+      "value": "请填写用药内容或上传处方"
+    },
+    {
+      "name": "mr_upload_failed",
+      "value": "上传失败："
+    },
+    {
+      "name": "mr_empty",
+      "value": "还没有用药记录。上方填写后保存即可，一天可以记录多次。"
+    },
+    {
+      "name": "cancel",
+      "value": "ຍົກເລີກ"
+    },
+    {
+      "name": "ok",
+      "value": "ຕົກລົງ"
     }
   ]
 }

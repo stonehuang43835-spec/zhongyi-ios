@@ -1,6 +1,26 @@
 {
   "string": [
     {
+      "name": "module_desc",
+      "value": "Module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Lingdong Kangyang Cloud health records"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Lingdong Kangyang Cloud"
+    },
+    {
+      "name": "voice_reason",
+      "value": "Used for voice input of health consultation content"
+    },
+    {
+      "name": "bluetooth_reason",
+      "value": "Used to scan and connect standard Bluetooth health devices"
+    },
+    {
       "name": "nav_home",
       "value": "Today"
     },
@@ -1265,6 +1285,14 @@
       "value": "Member name/nickname"
     },
     {
+      "name": "location_reason",
+      "value": "Used to scan and connect Bluetooth health devices"
+    },
+    {
+      "name": "location_background_reason",
+      "value": "Used to get the elder's location in the background at the configured interval and notify family when they go out or leave the safe area."
+    },
+    {
       "name": "ring_title",
       "value": "Ring connection"
     },
@@ -1567,34 +1595,6 @@
     {
       "name": "h2_sync_ring_title",
       "value": "Sync data to health record"
-    },
-    {
-      "name": "module_desc",
-      "value": "Module description"
-    },
-    {
-      "name": "EntryAbility_desc",
-      "value": "Lingdong Kangyang Cloud health records"
-    },
-    {
-      "name": "EntryAbility_label",
-      "value": "Lingdong Kangyang Cloud"
-    },
-    {
-      "name": "voice_reason",
-      "value": "Used for voice input of health consultation content"
-    },
-    {
-      "name": "bluetooth_reason",
-      "value": "Used to scan and connect standard Bluetooth health devices"
-    },
-    {
-      "name": "location_reason",
-      "value": "Used to scan and connect Bluetooth health devices"
-    },
-    {
-      "name": "location_background_reason",
-      "value": "Used to get the elder's location in the background at the configured interval and notify family when they go out or leave the safe area."
     },
     {
       "name": "h2_voice_hint",
@@ -4202,7 +4202,7 @@
     },
     {
       "name": "hp_hero_title",
-      "value": "What would you like\\nto care for today?"
+      "value": "What would you like\nto care for today?"
     },
     {
       "name": "hp_hero_body",
@@ -4210,7 +4210,7 @@
     },
     {
       "name": "hp_start_inquiry",
-      "value": "Start today\\'s wellness consultation"
+      "value": "Start today's wellness consultation"
     },
     {
       "name": "hp_action_voice",
@@ -4222,7 +4222,7 @@
     },
     {
       "name": "hp_action_reminder",
-      "value": "Today\\'s Reminders"
+      "value": "Today's Reminders"
     },
     {
       "name": "hp_action_family",
@@ -4338,7 +4338,7 @@
     },
     {
       "name": "hp_dr_home_title",
-      "value": "Today\\'s report"
+      "value": "Today's report"
     },
     {
       "name": "hp_dr_home_subtitle",
@@ -4530,7 +4530,7 @@
     },
     {
       "name": "hp_chat_quick_sleep",
-      "value": "I\\'ve been sleeping poorly lately"
+      "value": "I've been sleeping poorly lately"
     },
     {
       "name": "hp_chat_quick_throat",
@@ -5405,6 +5405,18 @@
       "value": "AI caregiver · today's actions and plan"
     },
     {
+      "name": "network_reason",
+      "value": "Used to access Lingdong Kangyang Cloud services."
+    },
+    {
+      "name": "background_reason",
+      "value": "Used to sync health data in the background."
+    },
+    {
+      "name": "reminder_reason",
+      "value": "Used to deliver health reminders."
+    },
+    {
       "name": "care_title",
       "value": "Wellness Care"
     },
@@ -5703,18 +5715,6 @@
     {
       "name": "ia_entry_followup",
       "value": "Follow-up Plan"
-    },
-    {
-      "name": "network_reason",
-      "value": "Used to access Lingdong Kangyang Cloud services."
-    },
-    {
-      "name": "background_reason",
-      "value": "Used to sync health data in the background."
-    },
-    {
-      "name": "reminder_reason",
-      "value": "Used to deliver health reminders."
     },
     {
       "name": "os_intro",
@@ -7635,6 +7635,274 @@
     {
       "name": "inv_share",
       "value": "Share invite"
+    },
+    {
+      "name": "ll_title",
+      "value": "Live Location"
+    },
+    {
+      "name": "ll_intro",
+      "value": "Location is recorded every 10-20 minutes. Tap \"Query now\" in an emergency and the phone will report an exact position you can navigate to."
+    },
+    {
+      "name": "ll_no_member",
+      "value": "No family member has enabled outdoor location yet."
+    },
+    {
+      "name": "ll_member_count",
+      "value": "%d members have enabled outdoor location"
+    },
+    {
+      "name": "ll_self",
+      "value": " (me)"
+    },
+    {
+      "name": "ll_query",
+      "value": "Query now"
+    },
+    {
+      "name": "ll_querying",
+      "value": "Querying…"
+    },
+    {
+      "name": "ll_no_record",
+      "value": "No location record yet"
+    },
+    {
+      "name": "ll_recent",
+      "value": "Latest: "
+    },
+    {
+      "name": "ll_load_failed",
+      "value": "Failed to load members: "
+    },
+    {
+      "name": "ll_requesting",
+      "value": "Requesting live location of %s…"
+    },
+    {
+      "name": "ll_request_empty",
+      "value": "The request was not sent. Please try again later."
+    },
+    {
+      "name": "ll_waiting",
+      "value": "Requested %s to report location, waiting up to 2 minutes…"
+    },
+    {
+      "name": "ll_failed",
+      "value": "Live query failed: "
+    },
+    {
+      "name": "ll_timeout",
+      "value": "No location reported. The phone may be offline or location is off; try again later."
+    },
+    {
+      "name": "ll_got",
+      "value": "Received live location of %s"
+    },
+    {
+      "name": "ll_expired",
+      "value": "Request expired (2 minutes). Tap \"Query now\" again."
+    },
+    {
+      "name": "ll_result_title",
+      "value": "Live query result"
+    },
+    {
+      "name": "ll_accuracy",
+      "value": "accuracy ~"
+    },
+    {
+      "name": "ll_from_home",
+      "value": "about "
+    },
+    {
+      "name": "ll_meter",
+      "value": " m from home"
+    },
+    {
+      "name": "ll_navigate",
+      "value": "Navigate to this location"
+    },
+    {
+      "name": "ll_no_map",
+      "value": "No map application available"
+    },
+    {
+      "name": "ha_title",
+      "value": "Health Analysis"
+    },
+    {
+      "name": "ha_intro",
+      "value": "Generated from your health profile, recent 3-day records and latest sleep. For daily wellness reference only, not a medical diagnosis."
+    },
+    {
+      "name": "ha_empty",
+      "value": "No data to analyse yet. Record blood pressure or sleep, or complete a first check to generate it."
+    },
+    {
+      "name": "ha_summary",
+      "value": "Summary"
+    },
+    {
+      "name": "ha_note",
+      "value": "This page is generated from your profile, checkups and wearable data. For daily wellness reference only, not a medical diagnosis."
+    },
+    {
+      "name": "xz_title",
+      "value": "Voice Device Binding"
+    },
+    {
+      "name": "xz_step",
+      "value": "One step only"
+    },
+    {
+      "name": "xz_hint",
+      "value": "Generate a 6-digit pairing code and enter it on the device binding screen to bind the device to this family."
+    },
+    {
+      "name": "xz_generate",
+      "value": "Generate pairing code"
+    },
+    {
+      "name": "xz_valid",
+      "value": "Valid until %s"
+    },
+    {
+      "name": "xz_ok",
+      "value": "Pairing code generated. Enter it on the device."
+    },
+    {
+      "name": "xz_failed",
+      "value": "Generation failed: "
+    },
+    {
+      "name": "xz_note",
+      "value": "The pairing code binds the voice device to this family; regenerate it after expiry."
+    },
+    {
+      "name": "es_title",
+      "value": "Escalations"
+    },
+    {
+      "name": "es_intro",
+      "value": "Escalation tickets are created when a user shows high-risk signals during consultation."
+    },
+    {
+      "name": "es_empty",
+      "value": "No escalation tickets"
+    },
+    {
+      "name": "mr_form_title",
+      "value": "Add medication record"
+    },
+    {
+      "name": "mr_uploaded_prescription",
+      "value": "(prescription uploaded)"
+    },
+    {
+      "name": "mr_save",
+      "value": "Save and complete today’s reminder"
+    },
+    {
+      "name": "mr_uploaded",
+      "value": "Uploaded: "
+    },
+    {
+      "name": "mr_deleted",
+      "value": "Deleted"
+    },
+    {
+      "name": "mr_list_title",
+      "value": "Medication records"
+    },
+    {
+      "name": "mr_uploaded_parsing",
+      "value": "Uploaded, parsing in background"
+    },
+    {
+      "name": "mr_saving",
+      "value": "Saving…"
+    },
+    {
+      "name": "mr_parsed",
+      "value": " (parsed)"
+    },
+    {
+      "name": "mr_saved",
+      "value": "Medication record saved"
+    },
+    {
+      "name": "mr_title",
+      "value": "Daily Medication Log"
+    },
+    {
+      "name": "mr_upload",
+      "value": "Upload prescription image / document (auto-parse)"
+    },
+    {
+      "name": "mr_delete_failed",
+      "value": "Delete failed: "
+    },
+    {
+      "name": "mr_content_ph",
+      "value": "What did you take (e.g. amlodipine 5mg after breakfast)"
+    },
+    {
+      "name": "mr_load_failed",
+      "value": "Failed to load"
+    },
+    {
+      "name": "mr_edit_time",
+      "value": "Change date and time"
+    },
+    {
+      "name": "mr_count",
+      "value": "%d records"
+    },
+    {
+      "name": "mr_parsed_flag",
+      "value": "Prescription parsed"
+    },
+    {
+      "name": "mr_uploading",
+      "value": "Uploading…"
+    },
+    {
+      "name": "mr_no_member",
+      "value": "No member profile yet. Please complete your profile first."
+    },
+    {
+      "name": "mr_save_failed",
+      "value": "Save failed: "
+    },
+    {
+      "name": "mr_unparsed",
+      "value": " (no text recognised)"
+    },
+    {
+      "name": "mr_delete",
+      "value": "Delete"
+    },
+    {
+      "name": "mr_need_content",
+      "value": "Enter medication content or upload a prescription"
+    },
+    {
+      "name": "mr_upload_failed",
+      "value": "Upload failed: "
+    },
+    {
+      "name": "mr_empty",
+      "value": "No medication records yet. Fill in the form above and save; you can log several times a day."
+    },
+    {
+      "name": "cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "ok",
+      "value": "OK"
     }
   ]
 }

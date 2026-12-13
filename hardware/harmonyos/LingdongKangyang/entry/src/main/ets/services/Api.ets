@@ -857,6 +857,8 @@ export interface FamilyMemberInfo {
   role?: string;
   is_creator?: boolean;
   role_label?: string;
+  is_self?: boolean;
+  location_updated_at?: string;
 }
 
 export interface FamilyInfo {
@@ -1971,6 +1973,18 @@ export interface VoiceSampleResult {
   voice_robot?: VoiceRobotData;
 }
 
+export interface MedicationRecordItem {
+  id?: string;
+  content?: string;
+  record_date?: string;
+  record_time?: string;
+  source?: string;
+  document_id?: string;
+  parsed_text?: string;
+  reminder_completed?: boolean;
+  created_at?: string;
+}
+
 export interface LocationSettingData {
   enabled?: boolean;
   notify_family?: boolean;
@@ -2414,6 +2428,53 @@ export class ApiClient implements ApiBpCalibrationPort {
     const envelope = JSON.parse(text) as LocationReverseEnvelope;
     const data = envelope.Data ?? envelope.data;
     return (data?.label ?? data?.name ?? '').trim();
+  }
+
+  /** 语音设备配对码（对齐 Android XiaozhiBindActivity，后端 create_bind_code）。 */
+  async voiceDeviceCode(memberId: string): Promise<string> {
+    const body = JSON.stringify({ member_id: memberId });
+    return await this.request('/api/v1/xiaozhi/device-bind-code',
+      http.RequestMethod.POST, body);
+  }
+
+  /** 用药记录列表（对齐 Android MedicationRecordActivity）。 */
+  async medicationRecords(memberId: string): Promise<string> {
+    return await this.request(`/api/v1/records/members/${memberId}/medication-records?limit=100`,
+      http.RequestMethod.GET);
+  }
+
+  /** 新增用药记录。 */
+  async createMedicationRecord(memberId: string, body: string): Promise<string> {
+    return await this.request(`/api/v1/records/members/${memberId}/medication-records`,
+      http.RequestMethod.POST, body);
+  }
+
+  /** 删除用药记录。 */
+  async deleteMedicationRecord(memberId: string, recordId: string): Promise<string> {
+    return await this.request(`/api/v1/records/members/${memberId}/medication-records/${recordId}`,
+      http.RequestMethod.DELETE);
+  }
+
+  /** 健康分析概览（对齐 Android HealthAnalysisActivity，后端 health_overview）。 */
+  async analysisOverview(memberId: string): Promise<string> {
+    return await this.request(`/api/v1/records/members/${memberId}/health-overview`,
+      http.RequestMethod.GET);
+  }
+
+  /** 家庭里开启外出定位的成员（对齐 Android /api/v1/locations/family/members）。 */
+  async locationFamilyMembers(): Promise<FamilyMemberInfo[]> {
+    const text = await this.request('/api/v1/locations/family/members', http.RequestMethod.GET);
+    const env = JSON.parse(text) as Record<string, Object>;
+    const data = (env.Data ?? env.data) as Record<string, Object> | null;
+    const items: FamilyMemberInfo[] = [];
+    const raw = data?.items;
+    if (raw !== undefined) {
+      const list = raw as FamilyMemberInfo[];
+      for (const one of list) {
+        items.push(one);
+      }
+    }
+    return items;
   }
 
   async locationRecords(memberId: string): Promise<LocationLiveRecord[]> {
