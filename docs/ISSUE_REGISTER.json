@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "updated_at": "2026-12-13 11:55",
+  "updated_at": "2026-12-13 12:25",
   "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
   "issues": [
     {
@@ -3697,6 +3697,53 @@
         "审计：RingDeviceStore/RingConnectionState/k6_connection 为单值槽位；仅 device_pwd/wearable_device_list 按 MAC 分槽",
         "修复后三端均存在 DeviceIdentity（.java/.ets/.swift）",
         "curl 无；部署无关（本次为客户端代码）"
+      ]
+    },
+    {
+      "id": "SIG-001",
+      "title": "APK 长期用 Android Debug 证书签名，鸿蒙 4.2 兼容层与系统升级安装拒绝授权安装",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "Android",
+        "HarmonyOS"
+      ],
+      "symptom": "用户下载 APK 后点安装，系统弹「不允许安装/无法授权安装」，装不上。 鸿蒙 4.2 机型尤其明显。此前一直只出 assembleDebug 产物，从未配过 release 签名。",
+      "root_cause": "app/build.gradle 的 buildTypes 只有 `release { minifyEnabled false }`，整个 signingConfigs 缺失，assembleDebug 默认用 Android Debug 证书签名（`CN=Android Debug, O=Android, C=US`）。\nDebug 证书有两个问题：①每次构建/换机可能变化，升级安装被判签名不一致而拒绝；②鸿蒙兼容层与部分 ROM 对 debug 签名的第三方 APK 授权更严格。",
+      "fix": "新增正式 keystore `hardware/android/lingdong-release.jks`（RSA 2048，有效期 30 年），并在 build.gradle 加 signingConfigs.release，debug 与 release 两个 buildType 都指向它：\n  signingConfigs { release { storeFile file('../lingdong-release.jks') ... } }\n  buildTypes { debug { signingConfig signingConfigs.release } release { signingConfig signingConfigs.release } }\n密码支持环境变量 LINGDONG_STORE_PASS / LINGDONG_KEY_PASS 覆盖，默认值仅供本地构建。\n因证书变更，旧版无法覆盖安装，必须 bump 到 1.5.477/510 并提示用户先卸载旧版。",
+      "regression": [
+        "apksigner verify --print-certs 线上 APK → DN: CN=Lingdong Kangyang, O=Guangzhou Lingdong Yun, C=CN（不再是 Android Debug）",
+        "_scratch/verify_1477.py —— PUBLISH_VERIFY PASS（SHA + 大小 + PK 魔数 + 正式证书）",
+        "_scratch/verify_final_live.py —— 线上 5/5：分流 4 项 + 手动选择入口"
+      ],
+      "notes": "证书指纹 SHA-256: 84C07E4F2A5F1E3BB4E479ED2EA6E11C91A54C9BD83C3DFB6A28D5003C167370。 以后所有 Android 发版都必须用这份 keystore，不能换，否则用户无法覆盖升级。 keystore 与密码不得提交到公开仓库。",
+      "created_at": "2026-12-13",
+      "updated_at": "2026-12-13"
+    },
+    {
+      "id": "REC-030",
+      "title": "IZ18 深度休眠时完全不广播 BLE，绑定/解绑无响应（硬件层限制）",
+      "severity": "P1",
+      "status": "mitigated",
+      "affects": [
+        "Android",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "真机长时间观测（2026-12-13 12:18-12:21，每 5 秒采样共 13 次）：IZ18 在「附近设备」中出现次数 **0/13**；同时段扫描能稳定发现 QW800、V80、Smart band 等其它设备。\n直接按 MAC 连接（不经扫描）的结果：`Veepoo connect EA:53:FE:52:50:28` 之后 **20 秒内没有任何 connectState 回调**，触发超时兜底 `connect timeout, no callback`。\n排查结论：\n① 蓝牙开关正常（`bluetooth_on=1`）、权限已授予（BLUETOOTH_SCAN/CONNECT granted）；\n② 系统蓝牙栈里仍留有该 MAC 的绑定记录与历史缓存，但设备**当前不在广播**；\n③ 重启蓝牙适配器（`svc bluetooth disable/enable`）在 12:07 曾成功让它重新出现，但 12:21 再次尝试已无效——说明设备已进入更深的休眠/关机状态。\n因此这是**设备固件侧的低功耗策略**（长时间静止后停止 BLE 广播以省电），不是 App 缺陷。App 无法从软件层唤醒一台不广播的 BLE 设备——这是 BLE 协议的客观限制（Central 不能主动唤醒已停止 advertising 的 Peripheral）。",
+      "fix": "App 侧无法强行唤醒，但已完成三道兜底，保证**不误导用户、不卡死流程**：\n① **连接超时兜底**（REC-019）：20 秒无 connectState 回调即提示「设备无响应：请把设备放上充电器 10–15 秒唤醒后重试」，并复位连接状态，界面不会永远停在「正在连接…」。\n② **后台自动重连**（REC-019）：`RingAutoSync` 每 5 分钟尝试恢复；`lastMac` 为空时从已绑定设备列表恢复，设备一旦恢复广播即可自动连上，无需用户手动操作。\n③ **明确文案**：把「设备休眠」与「密码错误」「被别的账户绑定」区分开，避免用户以为是自己设备坏了或密码记错。\n可行的恢复方式（用户侧）：\n  - 把设备放上充电器 10–15 秒（已验证有效）；\n  - 佩戴并走动（运动状态固件会保持广播）；\n  - 部分型号可按键/抬腕唤醒。",
+      "regression": [
+        "观测脚本 `_scratch/observe_ring.py`：13 次采样 0 次发现 IZ18，同时段其它设备正常",
+        "真机日志：`connect timeout, no callback mac=EA:53:FE:52:50:28`（20 秒零回调）",
+        "真机日志：`bluetooth_on=1`、BLUETOOTH_SCAN/CONNECT granted=true",
+        "连接超时文案已生效：界面显示「设备无响应：请把设备放上充电器 10–15 秒唤醒后重试」"
+      ],
+      "evidence": [
+        "观测 12:18:36-12:21:45：IZ18 出现 0/13 次；QW800/V80/Smart band 均能扫到",
+        "12:07:52 日志 `addDevice EA:53:FE:52:50:28 name=IZ18 · Veepoo`（重启蓝牙后曾恢复）",
+        "12:21 再次重启蓝牙已无法唤醒（设备进入更深休眠）",
+        "12:13:43 一次性成功连接的完整链路：尝试 0000→CHECK_FAIL→回退 4383→CHECK_AND_TIME_SUCCESS",
+        "注：BLE Central 无法唤醒已停止 advertising 的 Peripheral，属协议限制"
       ]
     }
   ]

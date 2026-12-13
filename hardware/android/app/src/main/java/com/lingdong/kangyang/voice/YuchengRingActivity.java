@@ -205,6 +205,10 @@ public class YuchengRingActivity extends BaseActivity {
     private boolean bindJustCompleted = false;
     /** 2026-12-13（REC-026）：设置密码页已启动，避免重复拉起。 */
     private boolean launchingPwdSetup = false;
+    /** 2026-12-13（REC-030）：设置密码引导互斥，避免两台设备同时弹窗互相顶掉。 */
+    private boolean pwdGuideInFlight = false;
+    private String pendingPwdGuideMac = "";
+    private String pendingPwdGuideName = "";
     private boolean connectingYc;
     private boolean autoScanPending;
     private boolean autoConnectPrompted;
@@ -1568,6 +1572,17 @@ public class YuchengRingActivity extends BaseActivity {
         // 只有 App 启动补设巡检（bindJustCompleted=false）才允许跳过已配置设备。
         if (!bindJustCompleted && DevicePwdStore.isConfigured(this, targetMac)) return;
         if (devicePwdPrompted) return;
+        // 2026-12-13（REC-030）：同一时刻只允许一个设置密码页。
+        // 已被占用则排队，等当前页关闭后串行处理，避免两个 Activity 互相顶掉
+        // （真机现象：IZ18 与 K6 同时引导 → 页面自己关闭 → 表现为"写入失败/弹两次"）。
+        if (pwdGuideInFlight) {
+            pendingPwdGuideMac = targetMac;
+            pendingPwdGuideName = explicitName == null ? "" : explicitName;
+            android.util.Log.i("YuchengRing",
+                    "pwd guide busy, queue mac=" + targetMac);
+            return;
+        }
+        pwdGuideInFlight = true;
         devicePwdPrompted = true;
         String storeDeviceId = "";
         try {
@@ -2499,6 +2514,16 @@ public class YuchengRingActivity extends BaseActivity {
             launchingPwdSetup = false;
             devicePwdPrompted = false;
             bindJustCompleted = false;
+            // 2026-12-13（REC-030）：当前设备引导结束，释放互斥；
+            // 若有设备在排队，串行处理下一台（保证每台都能设密码，不被吞掉）。
+            pwdGuideInFlight = false;
+            final String queuedMac = pendingPwdGuideMac;
+            final String queuedName = pendingPwdGuideName;
+            pendingPwdGuideMac = "";
+            pendingPwdGuideName = "";
+            if (queuedMac != null && !queuedMac.isEmpty()) {
+                status.postDelayed(() -> promptDevicePasswordOnce(queuedMac, queuedName), 900);
+            }
         }
         // 2026-12-12：设备页可见只做"短时让路"（进入页面后 90 秒内不抢 BLE），
         // 不再整体停摆自动同步。旧实现长时间停留本页会导致首页/后台数据停止更新，

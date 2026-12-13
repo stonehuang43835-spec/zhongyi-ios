@@ -25,11 +25,27 @@ android {
         applicationId "com.lingdong.kangyang.voice"
         minSdk 26
         targetSdk 34
-        versionCode 509
-        versionName "1.5.476"
+        versionCode 510
+        versionName "1.5.477"
+    }
+    // 正式发布签名：debug 证书每次构建都可能变化，
+    // 会导致「升级安装签名不一致」以及鸿蒙兼容层拒绝授权安装。
+    signingConfigs {
+        release {
+            storeFile file("../lingdong-release.jks")
+            storePassword System.getenv("LINGDONG_STORE_PASS") ?: "Lingdong@2026Release"
+            keyAlias "lingdong"
+            keyPassword System.getenv("LINGDONG_KEY_PASS") ?: "Lingdong@2026Release"
+        }
     }
     buildTypes {
-        release { minifyEnabled false }
+        debug {
+            signingConfig signingConfigs.release
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
