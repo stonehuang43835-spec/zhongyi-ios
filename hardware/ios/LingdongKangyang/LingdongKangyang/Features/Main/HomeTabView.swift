@@ -202,6 +202,29 @@ struct MainTabView: View {
         case "archive": HealthArchiveView()
         case "voice": VoiceFullView()
         case "consent": ConsentView()
+
+        // 2026-12-14：本轮新增 19 页的截图路由（供 CI `-demoRoute` 驱动，
+        // 否则这些页面永远没有布局证据）。命名与 CI workflow 的 ROUTES 一一对应。
+        case "medication": MedicationRecordView()
+        case "consultationchat": ConsultationChatView(mode: "user", consultationId: "demo-c1")
+        case "extrametric": ExtraMetricDetailView(metricType: "met", metricLabel: "MET", metricUnit: "MET")
+        case "wearable": WearableNativeView()
+        case "otherservices": OtherServicesView()
+        case "familycare": FamilyCareView()
+        case "background": BackgroundSettingsView()
+        case "userescalation": UserEscalationView()
+        case "elderlocationhome": ElderLocationHomeView()
+        case "anomaly": AnomalyAlertView(metric: "blood_pressure", label: "血压",
+                                         value: "168/102", message: "静息复测仍偏高，建议尽快就医评估。",
+                                         level: "2 级（中度）")
+        case "wakephrase": WakePhraseView()
+        case "capabilityprobe": DeviceCapabilityProbeView()
+        case "coachlogin": CoachLoginView()
+        case "coachworkbench": CoachWorkbenchView()
+        case "coachconsultations": CoachConsultationsWorkbenchView()
+        case "coachescalations": CoachEscalationsManageView()
+        case "coachprofile": CoachProfileEditView()
+
         default: EmptyState(icon: "questionmark.circle", title: "未知演示页面")
         }
     }
