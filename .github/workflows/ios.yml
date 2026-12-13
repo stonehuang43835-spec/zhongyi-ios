@@ -95,12 +95,12 @@ jobs:
           xcrun simctl install "$DEVICE" "$APP" 2>&1 | tail -3
           sleep 2
           mkdir -p shots
-          xcrun simctl launch "$DEVICE" com.lingdong.kangyang 2>&1 | tail -2
+          xcrun simctl launch "$DEVICE" com.ldityun.kangyang 2>&1 | tail -2
           sleep 4
           xcrun simctl io "$DEVICE" screenshot shots/00-login.png 2>&1 | tail -2
           for TAB in 0 1 2 3; do
-            xcrun simctl terminate "$DEVICE" com.lingdong.kangyang 2>/dev/null
-            xcrun simctl launch "$DEVICE" com.lingdong.kangyang -demoSession -demoTab "$TAB" 2>&1 | tee -a shots/launch.log | tail -1
+            xcrun simctl terminate "$DEVICE" com.ldityun.kangyang 2>/dev/null
+            xcrun simctl launch "$DEVICE" com.ldityun.kangyang -demoSession -demoTab "$TAB" 2>&1 | tee -a shots/launch.log | tail -1
             sleep 6
             xcrun simctl io "$DEVICE" screenshot "shots/tab-$TAB.png" 2>&1 | tail -1
             xcrun simctl spawn "$DEVICE" log show --last 30s --predicate 'process == "LingdongKangyang"' 2>/dev/null | tail -40 >> shots/app.log || true
@@ -113,8 +113,8 @@ jobs:
             ROUTES="$CORE_ROUTES"
           fi
           for ROUTE in $ROUTES; do
-            xcrun simctl terminate "$DEVICE" com.lingdong.kangyang 2>/dev/null
-            xcrun simctl launch "$DEVICE" com.lingdong.kangyang -demoSession -demoRoute "$ROUTE" 2>&1 | tail -1
+            xcrun simctl terminate "$DEVICE" com.ldityun.kangyang 2>/dev/null
+            xcrun simctl launch "$DEVICE" com.ldityun.kangyang -demoSession -demoRoute "$ROUTE" 2>&1 | tail -1
             sleep 4
             xcrun simctl io "$DEVICE" screenshot "shots/route-$ROUTE.png" 2>&1 | tail -1
           done
