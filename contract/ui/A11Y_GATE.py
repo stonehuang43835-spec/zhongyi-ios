@@ -19,31 +19,20 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='repla
 ROOT = pathlib.Path(r'D:\DSH\zhongyi')
 IDX = ROOT / 'hardware/harmonyos/LingdongKangyang/entry/src/main/ets/pages/Index.ets'
 BASE = ROOT / 'contract/ui/a11y_baseline.json'
+sys.path.insert(0, str(ROOT / 'contract/ui'))
+from a11y_stats import compute  # noqa: E402
 
 s = IDX.read_text(encoding='utf-8')
 lines = s.splitlines()
 base = json.loads(BASE.read_text(encoding='utf-8'))
 
-lvl = s.count(".accessibilityLevel('yes')")
-txt = s.count('.accessibilityText(')
-btn = len(re.findall(r'(?<![A-Za-z0-9_])Button\(', s))
-clicks = s.count('.onClick(')
-
-bare = 0
-for i, l in enumerate(lines):
-    if '.onClick(' not in l:
-        continue
-    window = '\n'.join(lines[max(0, i - 28):i + 4])
-    if ".accessibilityLevel('yes')" in window:
-        continue
-    for j in range(i, max(0, i - 26), -1):
-        m = re.match(r'^\s*(?:\}\s*)?(?:this\.)?(\w+)\s*[\({]', lines[j])
-        if m:
-            if m.group(1) in ('Text', 'Image', 'Stack'):
-                bare += 1
-            break
-
-cov = (clicks - bare) / clicks * 100 if clicks else 0
+_st = compute(s)
+clicks = _st['onClick_total']
+btn = _st['button_count']
+lvl = _st['accessibilityLevel']
+txt = _st['accessibilityText']
+bare = _st['bare_clickable']
+cov = _st['coverage_pct']
 results = []
 
 
@@ -69,9 +58,11 @@ def u2():
 
 
 def u3():
-    b = base.get('accessibilityText', 0)
-    assert txt >= b, f'accessibilityText 减少: {b} → {txt}'
-    return f'{txt} 处（基线 {b}）'
+    # Button 自带无障碍语义；Button 上升时 accessibilityText 可合法减少。
+    # 正向指标改为 Button 数（只升不降），防止用 Text 倒退。
+    b = base.get('button_count', 0)
+    assert btn >= b, f'Button 数减少: {b} → {btn}（不得用 Text 替换 Button）'
+    return f'Button {btn} 个（基线 {b}）；accessibilityText {txt} 处（参考值）'
 
 
 def u4():

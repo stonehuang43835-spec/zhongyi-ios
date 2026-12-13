@@ -2192,6 +2192,7 @@
     "row",
     "column",
     "column",
+    "row",
     "card",
     "row",
     "column",
@@ -2215,10 +2216,10 @@
     "row",
     "row"
    ],
-   "containerCount": 39,
-   "texts": 67,
-   "buttons": 15,
-   "inputs": 6,
+   "containerCount": 40,
+   "texts": 70,
+   "buttons": 16,
+   "inputs": 8,
    "dividers": 5,
    "fontSizes": [
     9,
@@ -2916,8 +2917,8 @@
     "row"
    ],
    "containerCount": 8,
-   "texts": 10,
-   "buttons": 0,
+   "texts": 6,
+   "buttons": 4,
    "inputs": 0,
    "dividers": 0,
    "fontSizes": [
@@ -3289,8 +3290,8 @@
     "column"
    ],
    "containerCount": 7,
-   "texts": 11,
-   "buttons": 0,
+   "texts": 10,
+   "buttons": 1,
    "inputs": 5,
    "dividers": 0,
    "fontSizes": [
@@ -3361,8 +3362,8 @@
     "row"
    ],
    "containerCount": 15,
-   "texts": 29,
-   "buttons": 0,
+   "texts": 25,
+   "buttons": 4,
    "inputs": 0,
    "dividers": 0,
    "fontSizes": [
@@ -3561,8 +3562,8 @@
     "column"
    ],
    "containerCount": 39,
-   "texts": 50,
-   "buttons": 3,
+   "texts": 49,
+   "buttons": 4,
    "inputs": 4,
    "dividers": 0,
    "fontSizes": [
@@ -3819,8 +3820,8 @@
     "row"
    ],
    "containerCount": 8,
-   "texts": 21,
-   "buttons": 3,
+   "texts": 20,
+   "buttons": 4,
    "inputs": 4,
    "dividers": 0,
    "fontSizes": [
@@ -4904,8 +4905,8 @@
     "row"
    ],
    "containerCount": 23,
-   "texts": 36,
-   "buttons": 7,
+   "texts": 29,
+   "buttons": 15,
    "inputs": 0,
    "dividers": 0,
    "fontSizes": [
@@ -5155,8 +5156,8 @@
     "row"
    ],
    "containerCount": 7,
-   "texts": 14,
-   "buttons": 2,
+   "texts": 12,
+   "buttons": 4,
    "inputs": 0,
    "dividers": 0,
    "fontSizes": [
@@ -5296,8 +5297,8 @@
     "row"
    ],
    "containerCount": 9,
-   "texts": 15,
-   "buttons": 0,
+   "texts": 13,
+   "buttons": 2,
    "inputs": 0,
    "dividers": 0,
    "fontSizes": [
@@ -5357,8 +5358,8 @@
     "column"
    ],
    "containerCount": 10,
-   "texts": 19,
-   "buttons": 1,
+   "texts": 17,
+   "buttons": 3,
    "inputs": 3,
    "dividers": 0,
    "fontSizes": [
@@ -5426,8 +5427,8 @@
     "row"
    ],
    "containerCount": 43,
-   "texts": 60,
-   "buttons": 1,
+   "texts": 56,
+   "buttons": 5,
    "inputs": 3,
    "dividers": 0,
    "fontSizes": [
@@ -5486,8 +5487,8 @@
     "column"
    ],
    "containerCount": 24,
-   "texts": 38,
-   "buttons": 0,
+   "texts": 28,
+   "buttons": 10,
    "inputs": 14,
    "dividers": 0,
    "fontSizes": [
