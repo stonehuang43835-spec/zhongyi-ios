@@ -155,7 +155,15 @@ export class RingSdk {
         password: parseInt(password, 10),
         connectionConfirmation: true
       };
-      const result: AuthResult = await VPBleSDK.getInstance().authService.setPassword(params);
+      // 2026-12-13（REC-032）：同样加超时，避免"正在写入设备"永久转圈
+      const TIMEOUT_MS_SET: number = 8000;
+      const result: AuthResult | null = await RingSdk.withTimeout<AuthResult>(
+        VPBleSDK.getInstance().authService.setPassword(params),
+        TIMEOUT_MS_SET, 'setPassword');
+      if (result === null) {
+        console.warn('[RingSdk] setPassword timeout (device not responding)');
+        return false;
+      }
       console.info(`[RingSdk] setPassword success=${result.success} ack=${result.data?.ack ?? -1}`);
       return result.success;
     } catch (e) {
@@ -175,7 +183,15 @@ export class RingSdk {
         timeSync: new Date(),
         timeFormat: TimeFormat.HOUR_24
       };
-      const result: AuthResult = await VPBleSDK.getInstance().authService.verifyPassword(params);
+      // 2026-12-13（REC-032）：加超时，设备不响应时不能永久挂起
+      const TIMEOUT_MS_PWD: number = 8000;
+      const result: AuthResult | null = await RingSdk.withTimeout<AuthResult>(
+        VPBleSDK.getInstance().authService.verifyPassword(params),
+        TIMEOUT_MS_PWD, 'verifyPassword');
+      if (result === null) {
+        console.warn('[RingSdk] verifyPassword timeout');
+        return false;
+      }
       console.info(`[RingSdk] verifyPassword success=${result.success} ack=${result.data?.ack ?? -1}`);
       return result.success;
     } catch (e) {

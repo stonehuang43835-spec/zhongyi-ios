@@ -813,3 +813,5 @@ python _scratch\publish_next.py --harmony-version <ver> --harmony-code <code> --
 | PAGE-008 | iOS「更多指标」缺 11 项（MET/血糖/EDA/体脂/体水分/肌肉量/骨量/蛋白质/呼吸率/睡眠呼吸暂停/心电记录） | P2 | in_progress | 待修：补齐 `MetricKey` 与对应详情路由。 |
 | I18N-002 | 鸿蒙建档/权限页 26 条硬编码中文 + 18 条中文 placeholder；iOS 353 处裸中文 | P1 | in_progress | 待修：Harmony 迁到 `$r('app.string.*')`；iOS 迁到 `L10n.t`。 |
 | TEXT-001 | Android 约 20 处裸 optString 直接 setText（未过 DisplayText.clean） | P2 | in_progress | 待修：统一包一层 `DisplayText.clean(...)`。 |
+| REC-036 | 外出定位无法设置：null 泄漏 + 当前位置按钮无响应 | P1 | fixed | 界面显示字面量 `null`（`home_address` 为 JSON null 被 `optString` 读成 "null"）；`useCurrentLocation()` 只读 `getLastKnownLocation()` 缓存不主动请求定位，缓存为空时点多少次都无效。已修：null 统一清洗；新增 `requestSingleLocation()` 主动定位 + 10 秒超时提示；年龄门槛提示保留（对非老人是正确行为）。 |
+| REC-037 | 戒指首页不显示步数/卡路里/距离 | P1 | fixed | 真机 V80：`day_steps_total=7080`、`day_kcal_total=287.5` 已保存，但首页卡片只显示心率/血压/血氧。根因 `HomeFragment` 把当日累计读取整段包在 `if (band)` 内，戒指不是 band 被跳过；而 RingReader 对戒指确实会 `saveDayTotals`。已改为 `if (band \|\| hasDayTotals)`——以「有无当日累计数据」为判据，不按设备类型一刀切。 |

@@ -51,6 +51,21 @@ public class DevicePwdSetupActivity extends AppCompatActivity {
     private String deviceName = "";
     private boolean force;
     private boolean busy;
+    /** 2026-12-13（REC-032）：写密码看门狗，防设备不响应时界面永久卡住。 */
+    private static final long PWD_WRITE_TIMEOUT = 15_000L;
+    private final android.os.Handler watchdog =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable watchdogTask = () -> {
+        if (!busy) return;   // 已完成，正常返回
+        busy = false;
+        saveButton.setEnabled(true);
+        status.setTextColor(NativeUi.color(this, R.color.care_hermes_orange));
+        status.setText("设备无响应：请把设备放上充电器 10–15 秒唤醒，"
+                + "或点「稍后再说（可跳过）」先进入 App");
+        android.util.Log.w("DevicePwd", "pwd write watchdog fired");
+        // 2026-12-13（REC-033）：设备无响应时不能把用户困在本页
+        NativeUi.toast(this, "设备未响应，可跳过此步继续使用");
+    };
 
     public static Intent intent(Context context, String mac, String deviceId,
                                 String deviceName, boolean force) {
@@ -126,13 +141,19 @@ public class DevicePwdSetupActivity extends AppCompatActivity {
         saveButton.setOnClickListener(v -> submit());
         body.addView(saveButton);
 
-        if (!force) {
-            MaterialButton later = NativeUi.ghostButton(this, "稍后再说");
+        // 2026-12-13（REC-033）：无论 force 与否都提供跳过入口。
+        {
+            MaterialButton later = NativeUi.ghostButton(this, "稍后再说（可跳过）");
             LinearLayout.LayoutParams laterLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             laterLp.topMargin = dp(8);
             later.setLayoutParams(laterLp);
-            later.setOnClickListener(v -> finish());
+            later.setOnClickListener(v -> {
+                // 2026-12-13（REC-034）：记住用户跳过，避免反复弹出形成死循环
+                DevicePwdStore.markSkipped(this, mac);
+                NativeUi.toast(this, "已跳过：7 天内不再提示，建议尽快设置专属密码");
+                finish();
+            });
             body.addView(later);
         }
 
@@ -187,6 +208,9 @@ public class DevicePwdSetupActivity extends AppCompatActivity {
         }
         busy = true;
         saveButton.setEnabled(false);
+        // 2026-12-13（REC-032）：启动看门狗，避免 SDK 回调不来时永久卡住
+        watchdog.removeCallbacks(watchdogTask);
+        watchdog.postDelayed(watchdogTask, PWD_WRITE_TIMEOUT);
         status.setTextColor(NativeUi.color(this, R.color.care_muted));
         // 2026-12-13（REC-021）：无密码能力的型号（K6/YC）不写固件，避免必然失败。
         if (!deviceSupportsPassword()) {
@@ -317,6 +341,12 @@ public class DevicePwdSetupActivity extends AppCompatActivity {
     }
 
     private void finishOk() {
+        // 成功写入后清除跳过记录，恢复正常引导
+        try {
+            DevicePwdStore.clearSkipped(this, mac);
+        } catch (Throwable ignored) {
+        }
+        watchdog.removeCallbacks(watchdogTask);
         busy = false;
         saveButton.setEnabled(true);
         status.setTextColor(NativeUi.color(this, R.color.care_green));
@@ -326,6 +356,7 @@ public class DevicePwdSetupActivity extends AppCompatActivity {
     }
 
     private void fail(String message) {
+        watchdog.removeCallbacks(watchdogTask);
         busy = false;
         saveButton.setEnabled(true);
         status.setTextColor(NativeUi.color(this, R.color.care_hermes_orange));
@@ -334,9 +365,13 @@ public class DevicePwdSetupActivity extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+        // 2026-12-13（REC-033，用户强制）：设置密码是安全增强，**不能阻断使用**。
+        // 旧实现在 force=true 时拦截返回键且不显示「稍后再说」，
+        // 用户被彻底锁死在设置页（真机实测：无法使用 App）。
+        // 现改为：允许随时退出，只提醒一次，由 DevicePwdGuard 每 4 小时继续提醒。
         if (force) {
-            NativeUi.toast(this, "请先设置设备密码，否则设备可能被其他 App 连接");
-            return;
+            DevicePwdStore.markSkipped(this, mac);
+            NativeUi.toast(this, "已跳过：7 天内不再提示，建议尽快设置专属密码");
         }
         super.onBackPressed();
     }

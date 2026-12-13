@@ -63,4 +63,46 @@ public final class DevicePwdStore {
         if (FACTORY_PWD.equals(value)) return "不能使用出厂密码 0000，请设置其他 4 位数字";
         return "";
     }
+
+    /**
+     * 记录用户**主动跳过**了某台设备的密码设置（2026-12-13，REC-034）。
+     *
+     * <p>用户跳过是明确意图，必须被记住，否则每次回到前台又弹一次，
+     * 形成"跳过→又弹出→再跳过"的死循环，App 完全无法使用。
+     * 记录后 7 天内不再自动拉起该设备的设置页；设备密码成功写入时清除。</p>
+     */
+    public static void markSkipped(Context context, String mac) {
+        if (context == null || mac == null || mac.isEmpty()) return;
+        try {
+            prefs(context).edit()
+                    .putLong("skipped_at:" + mac.trim().toUpperCase(),
+                            System.currentTimeMillis())
+                    .apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 该设备的密码引导是否处于"用户已跳过"的有效期（7 天）内。 */
+    public static boolean isSkippedRecently(Context context, String mac) {
+        if (context == null || mac == null || mac.isEmpty()) return false;
+        try {
+            long at = prefs(context).getLong("skipped_at:" + mac.trim().toUpperCase(), 0L);
+            if (at <= 0) return false;
+            return System.currentTimeMillis() - at < 7L * 24 * 60 * 60 * 1000;
+        } catch (Throwable e) {
+            return false;
+        }
+    }
+
+    /** 密码写入成功后清除"已跳过"记录，恢复正常的引导。 */
+    public static void clearSkipped(Context context, String mac) {
+        if (context == null || mac == null || mac.isEmpty()) return;
+        try {
+            prefs(context).edit()
+                    .remove("skipped_at:" + mac.trim().toUpperCase())
+                    .apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
 }

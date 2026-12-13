@@ -3963,7 +3963,18 @@ public class HomeFragment extends Fragment {
         boolean capsTemp = WearableProfiles.supports(requireContext(), "temperature");
         long bandBoundAt = 0;
         JSONObject deviceLast = null;
-        if (band) {
+        // 2026-12-13（REC-037）：步数/卡路里/距离不能只对手环展示。
+        // RingReader 对戒指同样会 saveDayTotals（无可靠热量时存 -1），
+        // 之前用 `if (band)` 把戒指整段跳过，导致戒指用户首页永远看不到步数。
+        // 改为：手环 **或** 本地已有当日累计数据，就读取。
+        boolean hasDayTotals = false;
+        try {
+            RingDeviceStore probe = new RingDeviceStore(requireContext());
+            hasDayTotals = java.time.LocalDate.now().toString().equals(probe.dayTotalDate())
+                    && probe.dayStepsTotal() >= 0;
+        } catch (Throwable ignored) {
+        }
+        if (band || hasDayTotals) {
             try {
                 RingDeviceStore ringStore = new RingDeviceStore(requireContext());
                 bandBoundAt = ringStore.boundAt();

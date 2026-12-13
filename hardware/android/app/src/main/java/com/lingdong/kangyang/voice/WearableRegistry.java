@@ -45,7 +45,30 @@ public final class WearableRegistry {
         try {
             WearableProfiles.ensureLoaded(context);
             WearableProfile profile = WearableProfiles.current(context);
-            if (profile == null || profile.generic) return null;
+            if (profile == null) return null;
+            if (profile.generic) {
+                // 2026-12-13（REC-035）：后端可能把型号记为 generic_wearable（不认识 V80 等），
+                // 此时不能直接判定"未识别驱动"而丢弃整批数据。
+                // 只要设备是 Veepoo 协议，就用同一套 Veepoo 驱动兜底读数与上报。
+                String mac = "";
+                try {
+                    mac = new RingDeviceStore(context).mac();
+                } catch (Throwable ignored) {
+                }
+                String platform = "";
+                try {
+                    platform = DeviceIdentity.platform(context, mac);
+                } catch (Throwable ignored) {
+                }
+                if ("veepoo".equalsIgnoreCase(platform)
+                        || "veepoo".equalsIgnoreCase(String.valueOf(profile.protocol))) {
+                    Log.i(TAG, "generic profile but veepoo protocol, fallback to veepoo_iz18 driver");
+                    WearableDriver fallback = byProfile("veepoo_iz18");
+                    if (fallback != null) return fallback;
+                }
+                // 真·未知设备才返回 null
+                return null;
+            }
             WearableDriver driver = byProfile(profile.id);
             if (driver != null) return driver;
             return instantiate(profile);

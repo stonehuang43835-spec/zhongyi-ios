@@ -507,5 +507,19 @@
                 <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
             </intent-filter>
         </receiver>
+
+        <!-- 2026-12-13 P0：国内 APP 备案声明。
+             缺此声明时华为「纯净模式增强防护」会拦安装并提示「应用备案状态未知」，
+             用户根本无法安装（纯净模式默认开启且不可关闭）。
+             备案号来源：privacy-policy-lingdong-kangyang.html「本应用备案号：粤ICP备2025378081号」。 -->
+        <meta-data
+            android:name="miit.icp.number"
+            android:value="粤ICP备2025378081号" />
+        <meta-data
+            android:name="com.huawei.hms.app.info.icp"
+            android:value="粤ICP备2025378081号" />
+        <meta-data
+            android:name="android.app.icp"
+            android:value="粤ICP备2025378081号" />
     </application>
 </manifest>

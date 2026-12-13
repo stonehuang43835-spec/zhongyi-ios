@@ -241,6 +241,17 @@ public class ElderLocationActivity extends BaseActivity {
                         enableSwitch.setText(enabled ? "已开启" : "关闭");
                         homeLat = data == null ? 0 : data.optDouble("home_lat", 0);
                         homeLng = data == null ? 0 : data.optDouble("home_lng", 0);
+                        // 2026-12-13（REC-036）：org.json 的 JSON null 会被读成字符串 "null"，
+                        // 直接显示就是字面量 null。这里统一清洗。
+                        try {
+                            String addr = data == null ? "" : data.optString("home_address", "");
+                            if (addr == null || "null".equalsIgnoreCase(addr.trim())) addr = "";
+                            if (addressInput != null && addressInput.getText().toString().trim().isEmpty()
+                                    && !addr.isEmpty()) {
+                                addressInput.setText(addr);
+                            }
+                        } catch (Throwable ignored) {
+                        }
                         addressInput.setText(data == null ? "" : data.optString("home_address", ""));
                         radiusInput.setText(String.valueOf(data == null ? 300 : data.optInt("radius_m", 300)));
                         minAgeInput.setText(String.valueOf(data == null ? 65 : data.optInt("min_age", 65)));
@@ -278,7 +289,11 @@ public class ElderLocationActivity extends BaseActivity {
             }
         }
         if (best == null) {
-            Toast.makeText(this, "暂时没有定位，请到户外或打开定位后重试", Toast.LENGTH_LONG).show();
+            // 2026-12-13（REC-036）：缓存位置经常为空（室内/刚开定位/刚重启），
+            // 只读 getLastKnownLocation 会让按钮"点了没反应"。
+            // 改为主动请求一次定位，10 秒未拿到再明确提示。
+            Toast.makeText(this, "正在获取当前位置，请稍候…", Toast.LENGTH_SHORT).show();
+            requestSingleLocation();
             return;
         }
         homeLat = best.getLatitude();
@@ -403,4 +418,85 @@ public class ElderLocationActivity extends BaseActivity {
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
+
+    /**
+     * 主动请求一次定位（2026-12-13，REC-036）。
+     *
+     * <p>`getLastKnownLocation()` 只读缓存，室内/刚开定位时经常为空，
+     * 用户点「使用当前位置」会觉得点了没用。这里主动 requestSingleUpdate，
+     * 10 秒超时给出明确提示。</p>
+     */
+    private void requestSingleLocation() {
+        final LocationManager manager = (LocationManager) getSystemService(LOCATION_SERVICE);
+        if (manager == null) {
+            Toast.makeText(this, "系统定位服务不可用", Toast.LENGTH_LONG).show();
+            return;
+        }
+        String provider = LocationManager.NETWORK_PROVIDER;
+        try {
+            if (!manager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
+                provider = LocationManager.GPS_PROVIDER;
+            }
+        } catch (Throwable ignored) {
+        }
+        final boolean[] settled = {false};
+        final android.os.Handler handler =
+                new android.os.Handler(android.os.Looper.getMainLooper());
+        final Runnable timeout = () -> {
+            if (settled[0]) return;
+            settled[0] = true;
+            Toast.makeText(this, "定位超时：请到窗边或户外再试，或手动填写家庭地址",
+                    Toast.LENGTH_LONG).show();
+        };
+        try {
+            manager.requestSingleUpdate(provider, new android.location.LocationListener() {
+                @Override public void onLocationChanged(Location location) {
+                    if (settled[0] || location == null) return;
+                    settled[0] = true;
+                    handler.removeCallbacks(timeout);
+                    applyHomeLocation(location);
+                }
+
+                @Override public void onStatusChanged(String p, int status, android.os.Bundle extras) { }
+                @Override public void onProviderEnabled(String p) { }
+                @Override public void onProviderDisabled(String p) { }
+            }, android.os.Looper.getMainLooper());
+            handler.postDelayed(timeout, 10_000L);
+        } catch (SecurityException se) {
+            Toast.makeText(this, "缺少定位权限，请到设置里允许定位", Toast.LENGTH_LONG).show();
+        } catch (Throwable e) {
+            // 部分机型不支持 requestSingleUpdate，退回缓存值
+            handler.removeCallbacks(timeout);
+            Toast.makeText(this, "当前机型不支持主动定位，请手动填写家庭地址",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** 把定位结果写入家庭位置并反查地址（REC-036 抽出复用）。 */
+    private void applyHomeLocation(Location location) {
+        homeLat = location.getLatitude();
+        homeLng = location.getLongitude();
+        if (addressInput.getText().toString().trim().isEmpty()) {
+            try {
+                Geocoder geocoder = new Geocoder(this, Locale.getDefault());
+                List<Address> addresses = geocoder.getFromLocation(homeLat, homeLng, 1);
+                if (addresses != null && !addresses.isEmpty()) {
+                    Address address = addresses.get(0);
+                    StringBuilder sb = new StringBuilder();
+                    for (int i = 0; i <= address.getMaxAddressLineIndex(); i++) {
+                        String line = address.getAddressLine(i);
+                        if (line != null && !line.trim().isEmpty()) sb.append(line);
+                    }
+                    if (sb.length() > 0) addressInput.setText(sb.toString());
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        Toast.makeText(this, String.format(Locale.getDefault(),
+                "已设置为当前位置（%.5f, %.5f）", homeLat, homeLng), Toast.LENGTH_SHORT).show();
+        if (status != null) {
+            status.setText("家庭位置已更新，别忘了点保存");
+        }
+    }
+
 }

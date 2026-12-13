@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "updated_at": "2026-12-13 12:25",
+  "updated_at": "2026-12-13 14:20",
   "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
   "issues": [
     {
@@ -3744,6 +3744,49 @@
         "12:21 再次重启蓝牙已无法唤醒（设备进入更深休眠）",
         "12:13:43 一次性成功连接的完整链路：尝试 0000→CHECK_FAIL→回退 4383→CHECK_AND_TIME_SUCCESS",
         "注：BLE Central 无法唤醒已停止 advertising 的 Peripheral，属协议限制"
+      ]
+    },
+    {
+      "id": "REC-036",
+      "title": "外出定位无法设置：null 文本泄漏 + 当前位置按钮无响应",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "用户反馈：「外出定位无法设置，使用当前位置作为家庭位置，也用不了」。真机（nova 11 SE）复现：\n① 界面「家庭位置」下方显示字面量 **`null`**：后端 `home_address` 为 JSON null 时，`optString` 会读成字符串 `\"null\"`，被直接渲染。\n② 「使用当前位置作为家庭位置」点击无反应：`useCurrentLocation()` **只读 `getLastKnownLocation()` 缓存**，不主动请求定位。室内/刚开定位/刚重启时缓存为空，`best == null` 直接 toast 返回，用户点多少次都没用。\n③ 叠加因素：成员「馨月」未达年龄门槛时整块功能被禁用，提示语已在界面显示。",
+      "fix": "① `home_address` 读取统一清洗（null / 空 / 字面量 \"null\" 一律视为空），仅当输入框为空时才回填；\n② 新增 `requestSingleLocation()`：缓存为空时主动 `requestSingleUpdate`，10 秒超时给明确提示（「请到窗边或户外再试，或手动填写家庭地址」），并抽出 `applyHomeLocation(Location)` 复用反查地址与提示逻辑；\n③ 保留年龄门槛提示（对非老人成员是正确行为，不是缺陷）。",
+      "regression": [
+        "Android `assembleDebug` → BUILD SUCCESSFUL",
+        "真机点击「使用当前位置」后日志出现 Toast 窗口（代码已被调用）",
+        "定位 provider 全部 enabled=true（gps/network/passive/fused）"
+      ],
+      "evidence": [
+        "界面文本含字面量 `null`（截图/UI dump 确认）",
+        "真机日志：13:51:22 Toast 弹出 + NoticeFence-PoiSense 系统定位活动",
+        "接入代码原版：`useCurrentLocation` 仅在 `best == null` 时 toast 返回，无主动请求"
+      ]
+    },
+    {
+      "id": "REC-037",
+      "title": "戒指设备首页不显示步数/卡路里/距离（仅手环展示）",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "Android"
+      ],
+      "root_cause": "用户反馈：「步数还没读取到，卡路里，距离等，你首页自己看看」。\n真机证据（V80 戒指）：本地 `day_steps_total=7080`、`day_kcal_total=287.5` **都已保存**，但首页穿戴卡片只显示 心率/血压/血氧，没有步数三件套。\n根因（HomeFragment）：当日累计的读取整段包在 `if (band)` 里，而 `band = WearableProfiles.isBandDevice()`。戒指不是 band，直接跳过该分支 → 永远拿不到步数/卡路里/距离。\n但 `RingReader` 对戒指**是会 saveDayTotals 的**（无可靠热量时存 -1），所以用「设备类型」决定要不要读是错的判据。",
+      "fix": "把 `if (band)` 改为 `if (band || hasDayTotals)`：\n`hasDayTotals` = 本地 `dayTotalDate` 是今天且 `dayStepsTotal() >= 0`，即**以「有没有当日累计数据」为准**，不按设备类型一刀切。\n指标按实际值展示，-1 表示未知不显示（沿用既有约定）。",
+      "regression": [
+        "Android `assembleDebug` → BUILD SUCCESSFUL",
+        "后续渲染段确认无残留 `if (band)` 条件（grep 校验）",
+        "本地存储 `day_steps_total=7080` 与首页展示路径已打通"
+      ],
+      "evidence": [
+        "真机 UI dump：穿戴卡片仅 电量/心率/血压/血氧，无步数/卡路里/距离",
+        "`shared_prefs/ring_device.xml`：day_steps_total=7080、day_kcal_total=287.5、steps_uploaded=7080.0",
+        "源码：`if (band) { ... deviceLast.put(\"steps\", ringStore.dayStepsTotal()) ... }`",
+        "RingReader 明确对戒指调用 `saveDayTotals`（注释：戒指无可靠热量时存 -1）"
       ]
     }
   ]

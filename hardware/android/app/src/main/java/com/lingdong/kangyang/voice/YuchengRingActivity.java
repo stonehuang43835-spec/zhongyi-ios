@@ -1474,8 +1474,15 @@ public class YuchengRingActivity extends BaseActivity {
             String name = deviceNames.get(mac);
             if (name != null) {
                 String lower = name.toLowerCase();
-                if (lower.contains("c16") || lower.contains("band") || lower.contains("手环")) {
+                // 手环类（C16 / Smart band / V80 等）统一走 c16 画像
+                if (lower.contains("c16") || lower.contains("band")
+                        || lower.contains("手环") || lower.startsWith("v80")) {
                     return "veepoo_c16";
+                }
+                // 戒指类
+                if (lower.contains("iz18") || lower.contains("ring")
+                        || lower.contains("戒指")) {
+                    return "veepoo_iz18";
                 }
             }
         } catch (Throwable ignored) {
@@ -1524,10 +1531,25 @@ public class YuchengRingActivity extends BaseActivity {
                         NativeUi.toast(this, "请输入 4 位数字密码");
                         return;
                     }
-                    // 记下用户输入的密码，再重连校验
+                    // 2026-12-13（REC-031）：**不要重连**。
+                    // 密码校验走的是已建立的 GATT 连接，重连反而会因为设备
+                    // 尚未释放上一连接而超时（真机实测 connect timeout）。
+                    // 只有连接确实已断时才重连，否则直接在本连接上重试校验。
                     DevicePwdStore.save(this, mac, typed);
                     NativeUi.toast(this, "正在用该密码重新校验…");
-                    doConnectVeepoo(mac);
+                    boolean stillConnected = false;
+                    try {
+                        String last = RingConnectionState.lastMac(this);
+                        stillConnected = last != null && last.equalsIgnoreCase(mac);
+                    } catch (Throwable ignored) {
+                    }
+                    if (stillConnected) {
+                        Log.i("YuchengRing", "retry pwd on existing connection");
+                        confirmVeepooPasswordWith(typed);
+                    } else {
+                        Log.i("YuchengRing", "connection lost, reconnect then verify");
+                        doConnectVeepoo(mac);
+                    }
                 })
                 .show();
     }

@@ -52,6 +52,12 @@ public final class DevicePwdGuard {
                     android.util.Log.w(TAG, "password-pending returned empty mac, skip");
                     return;
                 }
+                // 2026-12-13（REC-034）：用户主动跳过过的设备，7 天内不再自动拉起。
+                // 否则"跳过→又弹→再跳过"会形成死循环，App 无法使用。
+                if (DevicePwdStore.isSkippedRecently(app, mac)) {
+                    android.util.Log.i(TAG, "device pwd skipped by user recently, mac=" + mac);
+                    return;
+                }
                 android.util.Log.i(TAG, "device needs password setup mac=" + mac);
                 try {
                     app.startActivity(DevicePwdSetupActivity.intent(

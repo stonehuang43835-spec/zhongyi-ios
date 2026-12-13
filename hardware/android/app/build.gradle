@@ -25,8 +25,8 @@ android {
         applicationId "com.lingdong.kangyang.voice"
         minSdk 26
         targetSdk 34
-        versionCode 510
-        versionName "1.5.477"
+        versionCode 511
+        versionName "1.5.478"
     }
     // 正式发布签名：debug 证书每次构建都可能变化，
     // 会导致「升级安装签名不一致」以及鸿蒙兼容层拒绝授权安装。
