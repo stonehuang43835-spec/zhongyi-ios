@@ -20,6 +20,9 @@ struct FamilyRecordsView: View {
     @State private var importing = false
     @State private var uploading = false
     @State private var uploadMessage: String?
+    /// 2026-12-13（IDENT-003）编辑成员信息弹窗。
+    /// iOS 此前没有成员编辑入口（只能读档案），这里补齐到与 Android/Harmony 一致。
+    @State private var showEditMember = false
 
     var body: some View {
         ZStack {
@@ -36,6 +39,13 @@ struct FamilyRecordsView: View {
                     }
                     if !members.isEmpty {
                         memberPicker
+                        // 2026-12-13（IDENT-003）编辑成员信息入口（身份证/国籍/常驻地）。
+                        // iOS 之前只有读档案，没有编辑，与 Android/Harmony 不一致。
+                        if !selectedId.isEmpty {
+                            GhostButton(title: "编辑成员信息", icon: "pencil") {
+                                showEditMember = true
+                            }
+                        }
                     }
                     if loading {
                         HeroCard { LoadingBar() }
@@ -72,6 +82,19 @@ struct FamilyRecordsView: View {
             }
         }
         .task { await loadMembers() }
+        // 2026-12-13（IDENT-003）编辑成员信息：身份证号 / 国籍 / 常驻地城市
+        .sheet(isPresented: $showEditMember) {
+            if let current = members.first(where: { $0.str("id") == selectedId }) {
+                EditMemberView(memberId: selectedId, member: current) {
+                    Task { await reloadSelected() }
+                }
+            }
+        }
+    }
+
+    /// 编辑保存后刷新当前成员数据（脱敏身份证、国籍、城市都要重新拉）。
+    private func reloadSelected() async {
+        await loadMembers()
     }
 
     private var header: some View {
