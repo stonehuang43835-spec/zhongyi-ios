@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 struct WearableDevice: Identifiable, Hashable {
     let id: String
@@ -40,6 +40,11 @@ protocol WearableService: AnyObject {
     func connect(_ device: WearableDevice) async throws
     func readSnapshot() async throws -> WearableSnapshot
     func setPassword(_ password: String) async -> Bool
+    /// 用指定密码校验能否连接（2026-12-13，REC-018）。
+    ///
+    /// <p>连接后必须先校验设备当前密码：是 0000 直接通过并引导设置新密码；
+    /// 不是则邀请用户输入绑定密码。返回 false 表示密码不符或无 SDK 能力。</p>
+    func verifyPassword(_ password: String) async -> Bool
     func disconnect() async
 }
 

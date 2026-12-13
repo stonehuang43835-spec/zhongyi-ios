@@ -51,6 +51,12 @@ final class WearableHub: WearableService {
         return try await active.readSnapshot()
     }
 
+    /// 2026-12-13（REC-018）：连接后校验设备当前密码，交由实际连接的服务处理。
+    func verifyPassword(_ password: String) async -> Bool {
+        if let active { return await active.verifyPassword(password) }
+        return await veepoo.verifyPassword(password)
+    }
+
     func setPassword(_ password: String) async -> Bool {
         if let active { return await active.setPassword(password) }
         return await veepoo.setPassword(password)

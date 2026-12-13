@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// iOS 原生穿戴页：对齐 Android「我的 → 智能穿戴设备」的扫描/连接/断开/读取。
 /// 注意：当前 Windows 环境无 Xcode，本文件按现有 `WearableService` 协议编写，未编译验证。
@@ -13,6 +13,9 @@ struct WearableNativeView: View {
     // 2026-12-11 P0: force device password setup after first binding
     @State private var showPasswordSetup = false
     @State private var passwordMac = ""
+    /// 2026-12-13（REC-018）：设备密码校验失败时，邀请用户输入绑定密码。
+    @State private var showBindingPassword = false
+    @State private var bindingPwdInput = ""
     @State private var passwordDeviceName = ""
     @State private var errorText: String?
 
@@ -50,6 +53,17 @@ struct WearableNativeView: View {
                                    deviceName: passwordDeviceName,
                                    force: true)
             }
+        }
+        // 2026-12-13（REC-018）：设备已有自定义密码时，邀请用户输入绑定密码
+        .alert("输入设备绑定密码", isPresented: $showBindingPassword) {
+            TextField("4 位数字密码", text: $bindingPwdInput)
+                .keyboardType(.numberPad)
+            Button("取消", role: .cancel) { bindingPwdInput = "" }
+            Button("确定") {
+                Task { await submitBindingPassword() }
+            }
+        } message: {
+            Text("这台设备已有密码，请输入当初设置的 4 位数字密码。若忘记了，可在设备菜单里恢复出厂后再连接（密码会变回 0000）。")
         }
     }
 
@@ -228,6 +242,20 @@ struct WearableNativeView: View {
         defer { busy = false }
         do {
             try await service.connect(device)
+            // 2026-12-13（REC-018，用户指定流程）：连接后必须先用**当前密码**校验。
+            // 是 0000 → 直接通过，随后引导设置新密码；
+            // 不是 0000 → 邀请用户输入绑定密码（旧实现完全没校验，密码不对时读数静默失败）。
+            let savedPwd = DevicePasswordStore.shared.password(for: device.id)
+            let pwdOk = await service.verifyPassword(savedPwd)
+            if !pwdOk {
+                connected = nil
+                try? await service.disconnect()
+                passwordMac = device.id
+                bindingPwdInput = ""
+                showBindingPassword = true
+                status = "设备密码不正确，请输入绑定密码后重试"
+                return
+            }
             connected = device
             WearableAutoSync.shared.noteConnected(device)
             status = "已连接 \(device.name)"
@@ -245,6 +273,34 @@ struct WearableNativeView: View {
             }
         } catch {
             errorText = error.localizedDescription
+        }
+    }
+
+    /// 提交用户输入的绑定密码（2026-12-13，REC-018）。
+    ///
+    /// <p>校验通过则保存到本地并重新连接设备；失败提示用户重试。
+    /// 成功连接后若该设备仍未设置自定义密码，会自动引导去设置新密码。</p>
+    @MainActor
+    private func submitBindingPassword() async {
+        let typed = bindingPwdInput.trimmingCharacters(in: .whitespaces)
+        guard typed.count == 4, typed.allSatisfy({ $0.isNumber }) else {
+            errorText = "请输入 4 位数字密码"
+            return
+        }
+        let mac = passwordMac
+        let ok = await service.verifyPassword(typed)
+        guard ok else {
+            errorText = "密码不正确，请重新输入"
+            showBindingPassword = true
+            return
+        }
+        DevicePasswordStore.shared.save(typed, for: mac)
+        bindingPwdInput = ""
+        // 密码正确：用新密码重新发起连接（会走完整的引导流程）
+        if let device = devices.first(where: { $0.id == mac }) {
+            await connect(device)
+        } else {
+            status = "密码已保存，请重新点连接"
         }
     }
 
