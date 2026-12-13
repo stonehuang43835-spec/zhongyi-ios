@@ -203,11 +203,14 @@ final class CoachEscalationsManageModel: ObservableObject {
     }
 
     /// 认领工单（对齐 Android「开始处理」）。
+    ///
+    /// 后端真实路由：`POST /api/v1/clinical/escalations/{id}/assign`
+    /// （**不是** `/claim` —— 曾按 REST 惯例推定为 claim，实测后端无此路由）。
     func claim(_ item: CoachEscalationRow, session: SessionStore) async {
         guard let token = session.token else { return }
         do {
             _ = try await APIClient.payload(
-                "/api/v1/clinical/escalations/\(item.id)/claim",
+                "/api/v1/clinical/escalations/\(item.id)/assign",
                 method: "POST", body: [:],
                 token: token, language: session.language)
             notice = L10n.t("coach.esc.claimed", session.language)
@@ -223,15 +226,28 @@ final class CoachEscalationsManageModel: ObservableObject {
         showNoteDialog = true
     }
 
-    /// 带备注关闭（对齐 Android「保存备注 + 关闭」）。
+    /// 带备注关闭（对齐 Android「保存备注 + 关闭工单」）。
+    ///
+    /// 后端真实契约是**两步**：
+    /// ① `POST /escalations/{id}/notes` 追加处理备注（时间线）；
+    /// ② `PATCH /escalations/{id}`，body `{"status": "closed", "note": ...}` 流转状态。
+    /// 不做这两步只发一个 `/close` 是不存在的路由。
     func closeWithNote(session: SessionStore) async {
         guard let token = session.token, !closingId.isEmpty else { return }
         let note = noteDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        let id = closingId
         do {
+            if !note.isEmpty {
+                _ = try await APIClient.payload(
+                    "/api/v1/clinical/escalations/\(id)/notes",
+                    method: "POST",
+                    body: ["text": note],
+                    token: token, language: session.language)
+            }
             _ = try await APIClient.payload(
-                "/api/v1/clinical/escalations/\(closingId)/close",
-                method: "POST",
-                body: ["note": note],
+                "/api/v1/clinical/escalations/\(id)",
+                method: "PATCH",
+                body: ["status": "closed", "note": note],
                 token: token, language: session.language)
             notice = L10n.t("coach.esc.closed", session.language)
             showNoteDialog = false

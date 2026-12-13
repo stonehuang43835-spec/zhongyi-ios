@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// iOS 端穿戴设备前台 5 分钟连接巡检。
 ///
@@ -52,7 +52,20 @@ final class WearableAutoSync {
     }
 
     private func tick() async {
-        guard !service.isConnected, let saved = savedDevice() else { return }
+        // 2026-12-14（WEAR-009）：原来的 `guard !service.isConnected ... else { return }`
+        // 会在设备**保持连接**时整轮直接返回 —— 于是"5 分钟刷新"只对断连的设备生效，
+        // 连着的时候永远不重读快照（前端数据停在首次连接那一刻）。
+        // 与 Android RingAutoSync 对齐：已连接也要按 5 分钟周期重读并上报。
+        guard let saved = savedDevice() else { return }
+
+        if service.isConnected {
+            // 已连接：直接读快照并上报，不重扫、不重连。
+            if let snapshot = try? await service.readSnapshot() {
+                _ = try? await WearableSyncService.shared.upload(snapshot: snapshot, device: saved)
+            }
+            return
+        }
+
         do {
             let devices = try await service.scan()
             guard let match = devices.first(where: { $0.id == saved.id })
