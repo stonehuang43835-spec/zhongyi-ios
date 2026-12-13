@@ -112,6 +112,19 @@ struct DevicesView: View {
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                // 2026-12-13：EcgMeasureView 此前写好但全仓 0 引用（死页），
+                // 用户侧表现为「iOS 没有心电图」。这里补入口，与 Android
+                // EcgMeasureActivity、Harmony ecgView 对齐（ECG 恒支持，不按型号隐藏）。
+                NavigationLink { EcgMeasureView() } label: {
+                    Text("心电图测量")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: 42)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
             }
         }
     }
@@ -551,6 +564,14 @@ struct DevicesView: View {
             case "write_failed": message = "已解绑；设备数据未能清除，请重试"
             case "no_response": message = "已解绑；清除指令已下发（系统无法确认结果）"
             default: message = "设备已解绑"
+            }
+            // 2026-12-13（REC-016）：解绑后必须清掉本地缓存的设备密码。
+            // 设备恢复出厂后固件密码回到 0000，本地若仍留旧密码，
+            // 下次连接会用旧密码校验 → 必然失败（表现为「设备连不上」）。
+            // 清掉后下次自动回落到 0000，绑定成功再强制设置新密码。
+            let previousMac = pendingUnbind?.str("external_id") ?? ""
+            if !previousMac.isEmpty {
+                DevicePasswordStore.shared.clear(for: previousMac)
             }
             await load()
         } catch {
