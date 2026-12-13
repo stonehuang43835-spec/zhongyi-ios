@@ -86,7 +86,8 @@ final class WearablePageModel: ObservableObject {
             statusHint = L10n.t("wearable.statusHint", language)
         }
         // 已连接过：恢复展示，不再重复发起连接（对齐 Android onResume 分支）
-        if let saved = savedDevices.first(where: \.mac == activeMac), service.isConnected {
+        // 注意用闭包而非 `\.mac ==` 键路径比较（后者在 Swift 5.9 下无法推断）。
+        if let saved = savedDevices.first(where: { $0.mac == activeMac }), service.isConnected {
             connectedName = saved.name
             connectedProfileLabel = saved.profileLabel
             status = L10n.t("wearable.status.connected", language) + "（\(saved.name)）"
