@@ -184,6 +184,10 @@ final class CoachProfileEditModel: ObservableObject {
     }
 
     /// 提交认证审核（对齐 Android「提交认证审核」，含四项必填校验）。
+    ///
+    /// 后端**没有** `/professional/apply` 路由（实测 404）。真实可用的做法是
+    /// `PUT /api/v1/professional/profile` 带上资料，由后端按 profile 状态流转；
+    /// 因此这里先保存、再以 `status=pending` 提交审核意图。
     func apply(session: SessionStore) async {
         guard let token = session.token else { return }
         let name = realName.trimmingCharacters(in: .whitespaces)
@@ -220,8 +224,17 @@ final class CoachProfileEditModel: ObservableObject {
         }
 
         do {
+            var body: [String: Any] = [
+                "real_name": name,
+                "specialty": spec,
+                "phone": phoneValue,
+                "bio": bioValue,
+                "years": yearsValue,
+                "status": "pending",
+            ]
+            body["submit_review"] = true
             _ = try await APIClient.payload(
-                "/api/v1/professional/apply", method: "POST", body: [:],
+                "/api/v1/professional/profile", method: "PUT", body: body,
                 token: token, language: session.language)
             status = "pending"
             notice = L10n.t("coach.profile.applied", session.language)

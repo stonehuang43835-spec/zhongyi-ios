@@ -253,7 +253,14 @@ final class VeepooWearableService: WearableService {
         var metrics: [WearableMetric] = []
 
         let battery = await readBattery(peripheral)
-        if let battery { UserDefaults.standard.set(battery, forKey: "wearable_battery_pct") }
+        if let battery {
+            UserDefaults.standard.set(battery, forKey: "wearable_battery_pct")
+            // 2026-12-14（WEAR-010）：必须同时写读数时间戳。
+            // HomeTabView 用 `wearable_battery_at` 算新鲜度（>1800s 显示"旧值 X%"），
+            // 此前只有 pct 没有 at → age 恒为 infinity → 首页永远显示"旧值"，
+            // 用户以为电量一直没更新。与 Android WearableBattery 的 atMillis 同口径：秒级时间戳。
+            UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "wearable_battery_at")
+        }
 
         let original = Self.originalData(today, address: connectedAddress)
         let sums = Self.sumOriginal(original)

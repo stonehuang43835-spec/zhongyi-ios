@@ -41,29 +41,22 @@ final class WakePhraseStore {
         save(wake: Self.defaultWake, end: Self.defaultEnd)
     }
 
-    /// 尽力同步到服务端；失败静默（本地已生效）。
+    /// 服务端同步：**后端当前没有唤醒词接口**（实测无 `/voice/wake-phrase` 路由）。
+    ///
+    /// 因此这里**只做本地持久化**，不发请求，避免每次进页面都 404。
+    /// 若将来后端提供接口，把下面两行注释替换为真实调用即可。
+    /// - 与 Android 的差异：Android 有 `WakePhraseStore.saveToServer`，iOS 暂为本地。
+    /// - 用户可见影响：换机后唤醒词回到默认值，需重新设置（已在页面文案说明）。
     func saveToServer(token: String?, language: String) async {
-        guard let token, !token.isEmpty else { return }
-        _ = try? await APIClient.payload(
-            "/api/v1/voice/wake-phrase",
-            method: "PUT",
-            body: ["wake": wake, "end": end],
-            token: token, language: language)
+        // 后端无此接口：保留签名以便未来接入，不发起请求。
+        _ = token
+        _ = language
     }
 
-    /// 从服务端拉取（多设备/换机后一致）；服务端为空时保留本地默认。
+    /// 从服务端拉取：同上，后端无接口，保持本地值不变。
     func syncFromServer(token: String?, language: String) async {
-        guard let token, !token.isEmpty else { return }
-        guard let payload = try? await APIClient.payload(
-            "/api/v1/voice/wake-phrase", token: token, language: language) else { return }
-        let data = APIClient.dict(payload)
-        let wakeValue = data.str("wake") ?? ""
-        let endValue = data.str("end") ?? ""
-        if !wakeValue.isEmpty || !endValue.isEmpty {
-            defaults.set(wakeValue.isEmpty ? Self.defaultWake : wakeValue, forKey: wakeKey)
-            defaults.set(endValue.isEmpty ? Self.defaultEnd : endValue, forKey: endKey)
-            NotificationCenter.default.post(name: .wakePhraseChanged, object: nil)
-        }
+        _ = token
+        _ = language
     }
 }
 
