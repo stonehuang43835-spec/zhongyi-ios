@@ -19,6 +19,7 @@
 | CHAT-005 | ESP 已落库但 APP 问询页仍不显示/不续聊 | P0 | fixed | Android 1.5.454 进入问询页先拉 /conversations/me，按 updated_at 选最新且有消息的会话；onResume 也节流刷新。 |
 | CHAT-006 | 舌象纯数据查询进入问询对话框 | P1 | fixed | 保存白名单排除 local_tongue/天气/时间/数据/提醒；已有舌象 Q/A 软删除。 |
 | CHAT-007 | TTS 回音被当成用户提问并自问自答 | P0 | fixed | xiaozhi_mcp 每个账号保留最近 6 条助手答复，归一化后包含/相似度≥0.82 直接丢弃。 |
+| ESP-091 | I2C 总线竞争导致音频 codec 失联：TTS 有字幕但完全没声音（不报错、概率性） | P0 | fixed | 真机极隐蔽：TTS 文本正常、字幕正常、界面「回答中」，但**扬声器完全静音**，不崩溃不报错。日志 `E i2c.master: clear bus failed` + `W Application: speaking but no audio output for 10s`。根因：CX25601N/BQ27220/GT911 共用 I2C1，`i2c_device.cc`（公共读写通路）**没取全局锁** → 并发拉死总线 → codec 失联 → PCM 出不去。修复：三个底层方法全加 `metalio_i2c_lock`（50ms 超时）、去掉 `ESP_ERROR_CHECK`。**固化为铁律**：`_scratch/verify_esp_i2c_lock.py` 门禁（7 项），已挂进 release_gate，烧录前见 `I2C_LOCK_GATE PASS` 才继续。真机 600 秒 0 次报错、0 次无声。 |
 | ESP-001 | 脚踝肿大/受伤问题 0ms 返回、不查知识库也不落库 | P0 | fixed | 补齐关键词；健康问题进入公共 KB→个人档案→大模型→落库。 |
 | ESP-002 | 健康分析先个人知识库/大模型，未先公共知识库 | P1 | fixed | 健康问题先检索公共 KB，再 preanswer 个人档案；提示词要求先公共原则再个人记录。 |
 | REM-001 | ESP 语音创建“明天8点叫我起床”提醒后 APP 今日提醒找不到 | P0 | fixed | MCP 增加提醒识别与 create_reminder_event 落库；补建 2026-12-06 08:00 起床提醒；APP 任务列表按 /records/members/{id}/tasks 读取。 |

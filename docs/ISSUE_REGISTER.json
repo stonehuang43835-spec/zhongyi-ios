@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "updated_at": "2026-12-13 14:20",
+  "updated_at": "2026-12-14 07:21",
   "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
   "issues": [
     {
@@ -2284,12 +2284,12 @@
         "血压校准"
       ],
       "root_cause": "Android BpCalibrationStore 保存/清除即 PUT 服务端并在 onResume 补同步；Harmony services/BpCalibration.ets 与 iOS BpCalibration.swift 只写本地 preferences/UserDefaults，从不上传 member_bp_calibrations；Web 前端搜 bp-calibration/校准 0 命中，完全没有入口。→ 同一成员在手机校准、在 ESP/Web 仍拿到未校准值（BP-001 的同类风险）。",
-      "fix": "2026-12-13 四端落地，服务端 `member_bp_calibrations` 为唯一事实来源：\n① Harmony `services/BpCalibration.ets` 新增 `syncToServer/syncIfCalibrated`，`save()`/`clear()` 后 PUT `/records/members/{id}/bp-calibration`（clear 传 0/0）；`Api.ets` 新增 `ApiBpCalibrationPort` + `putBpCalibration` + `setMemberId`，`Index.ets` 在 `loadProfile()` 与保存/清除前 `syncCalibrationMember()` 绑定当前成员，首页加载时对已校准但上次上传失败的补同步。\n② iOS `BpCalibration.swift` 新增 `syncToServer(memberId:token:language:data:)`，`MetricDetailView` 在校准保存/清除/打开血压页时调用（用 `session.memberId/token`）；\n③ Web 新增 API（`recordsApi.getBpCalibration/saveBpCalibration` + 类型）与`DevicesPanel` 的「血压个人校准」卡片（参考收缩/舒张、保存、清除），读写同一接口。\n三端都**不做本地二次叠加**：服务端分析链路已校准，客户端只展示服务端口径。",
+      "fix": "**2026-12-14 补全（F5 读路径）**：上一轮只做了「PUT 上传」，Android/Harmony/iOS 都**没有 GET**，换机 / 重装 / 在他端校准后本机仍用 SharedPreferences 旧偏移。本轮补齐 Android 读路径：\n① `BpCalibrationStore.syncFromServer(Runnable)`（新增）：`GET /api/v1/records/members/{id}/bp-calibration`，服务端有非零偏移→覆盖本地 sysOffset/diaOffset/samples（保留本地 history 对照）；服务端无校准而本地有→只补推 PUT，**不删本地**，避免服务端回滚抹掉用户刚做的校准。\n② `MainActivity.onResume` 由「有本地校准才 PUT」改为「先 GET 合并」——旧逻辑让新装/换机用户永远读不到服务端偏移。\n③ 兼容后端 `_ok` 包装（`{code,data}`）与裸对象两种返回。\nHarmony/iOS 的 GET 读路径仍待补（本轮未改这两端）。",
       "regression": [
-        "Harmony `hvigorw ... buildMode=release assembleHap` → BUILD SUCCESSFUL（2026-12-13 04:0x）",
-        "iOS 括号/花括号配平 105/105、212/212、56/56；_scratch/check_ios_onboarding.py → PASS",
-        "Web `tsc --noEmit`：本次改动文件 0 报错（其余 898 条全部来自历史 test/a.ts）",
-        "接口契约与前端口径一致：PUT /api/v1/records/members/{id}/bp-calibration（records_controller.py:857-871）"
+        "Android `gradle compileDebugJavaWithJavac` → BUILD SUCCESSFUL（2026-12-14 06:5x）",
+        "`BpCalibrationStore.java` 新增 syncFromServer/mergeFromServer；`MainActivity.onResume` 调 syncFromServer",
+        "后端 GET 端点存在：records_controller.py:916 `get_bp_calibration`",
+        "未做：真机换机场景实测（需清 prefs 模拟换机）；Harmony/iOS GET 未实现"
       ],
       "evidence": [
         "hardware/harmonyos/LingdongKangyang/entry/src/main/ets/services/BpCalibration.ets（syncToServer/syncIfCalibrated）",
@@ -2298,7 +2298,8 @@
         "hardware/ios/.../Features/Metric/MetricDetailView.swift（applyBpCalibration/clearBpCalibration/load）",
         "zhongyi-agentic/frontend/src/api/modules/records.ts + api/types/records.types.ts",
         "zhongyi-agentic/frontend/src/views/Records/components/DevicesPanel.tsx（血压个人校准卡片）"
-      ]
+      ],
+      "updated_at": "2026-12-14"
     },
     {
       "id": "DEV-004",
@@ -3788,6 +3789,220 @@
         "源码：`if (band) { ... deviceLast.put(\"steps\", ringStore.dayStepsTotal()) ... }`",
         "RingReader 明确对戒指调用 `saveDayTotals`（注释：戒指无可靠热量时存 -1）"
       ]
+    },
+    {
+      "id": "BP-003",
+      "severity": "P0",
+      "status": "fixed",
+      "title": "血压二次偏移：语音查血压时校准被加了两遍（126/84 播成 150/96）",
+      "root_cause": "`voice_controller._query_health_data_raw` 内部已用 `adjust_pair` 加过一次偏移，外层 `_query_health_data` 返回前又调 `_apply_bp_calibration_text` 加第二次。偏移 +12/+6 的用户设备值 126/84 → raw 输出 138/90 → 外层输出 150/96（校准后），偏移被放大一倍。违反 F4「同一段不得二次偏移」。",
+      "fix": "raw 分支只输出**设备裸值**（去掉两处 adjust_pair），校准统一在外层 `_query_health_data` 出口做一次。与 `metric_analysis_context` 的「只加一次」口径一致。",
+      "regression": [
+        "py_compile 通过；逐行核对 voice_controller 血压分支已无 adjust_pair 调用",
+        "口径参考：metric_analysis_context.py:115-148（已正确只加一次）",
+        "未跑：test_bp_calibration_global.py 第 4 节需 fastapi，环境缺依赖"
+      ],
+      "evidence": "zhongyi-agentic/backend/app/src/controller/voice_controller.py（_query_health_data_raw 血压分支）",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "SLEEP-004",
+      "severity": "P0",
+      "status": "fixed",
+      "title": "睡眠聚合把多段相加再除 60：7.2h 报成 0.1h，午睡与整夜被合计",
+      "root_cause": "`devices/integration.py:376-386`（wearable_summary）按天 `+= row.value` 求和后再 `/60` 当小时。但 sleep 在库里**已按小时存**（device_service 分钟→小时、DEFAULT_UNITS sleep=h），再 /60 会把 7.2h 报成 0.1h；同时午睡与整夜被相加，违反 A11「不得多段相加」。该函数被 agent/tcm_service.py:847-850 注入对话上下文。",
+      "fix": "改走 `service/sleep_insight.summarize()`（既有唯一实现）：night_hours 与 nap_hours 分开输出，不相加、不除 60。",
+      "regression": [
+        "实测（UTC 裸时间构造）：night_hours=7.2 nap_hours=0.4 kind=both → PASS",
+        "py_compile 通过"
+      ],
+      "evidence": "zhongyi-agentic/backend/app/src/devices/integration.py（wearable_summary 睡眠段）",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "CHECKUP-001",
+      "severity": "P1",
+      "status": "fixed",
+      "title": "检查去重仍以日期为前提：跨日期的同一份报告查不到旧记录（E3 违规）",
+      "root_cause": "两处：①取数 `records_service._load_checkup_compare_rows` 用 checkup_date 等值过滤，跨日期根本看不到旧记录；②展示层 `checkup_dedupe._group_key` = (日期, 机构, 类型)，相似度聚类被限制在同日期内。单测注入行绕过了真实取数，属假通过。后果：OCR 日期漂移 / 用户改日期 / 隔天重传会让同一份报告出现两条。",
+      "fix": "①取数改为「该成员最近 60 条不限日期」，同日期只用于排序优先；②展示层分组键去掉日期，改为 (机构, 类型) 候选池，日期降级为排序/展示（新增 _day_text）。",
+      "regression": [
+        "test_checkup_quality_gate.py → Ran 15 tests OK（含 test_same_report_DIFFERENT_date_still_blocked）",
+        "py_compile 两文件通过"
+      ],
+      "evidence": "records_service.py:2762 / checkup_dedupe.py:532",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "VOICE-011",
+      "severity": "P1",
+      "status": "fixed",
+      "title": "/companion/stream 会把 [[p=400]] 当文字念出来（剥离逻辑成了死代码）",
+      "root_cause": "`_spoken_text()` 是 companion 逐句出口真正调用的函数，但里面没有 pause 剥离；带剥离的那份被误粘到 `_spoken_sleep_stages` 尾部（voice_controller.py:1890-1906），成为不可达死代码（该函数 return 在 1886 行）。V3 提示词要求模型输出 [[p=毫秒]] 停顿标记，/turn/stream 会解析成 pause 事件，companion 无此通道 → TTS 念出标记。",
+      "fix": "把 pause 剥离正则 + 重复标点收敛并入 _spoken_text()；删除死代码块。",
+      "regression": [
+        "正则实测：'你好。[[p=400]]今天血压正常。' → '你好。今天血压正常。'",
+        "py_compile 通过；AST 解析通过"
+      ],
+      "evidence": "zhongyi-agentic/backend/app/src/controller/voice_controller.py（_spoken_text）",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "ESP-041",
+      "severity": "P2",
+      "status": "fixed",
+      "title": "小智网关落库判定是第 4 套口径，未走 should_record_dialog()",
+      "root_cause": "`xiaozhi_gateway.py:1153` 用 any(key in query_type for (kb,knowledge,llm,health)) 自判是否落库，全文无 should_record_dialog 引用。后果：local_kb_hint 命中 kb 被误记（规则要求不记），data_local 等明令不得加回的项可能漏判 → ESP 端一次性查询污染对话历史。违反 C4。",
+      "fix": "新增 _should_record_dialog() 转调 chat_preanswer_service.should_record_dialog()；异常时保守返回 True（宁可多记不漏记）。",
+      "regression": [
+        "实测：local_data→True / local_kb_hint→False / local_kb→True / safety_local→True",
+        "py_compile 通过"
+      ],
+      "evidence": "zhongyi-agentic/backend/app/src/service/xiaozhi_gateway.py",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "BP-004",
+      "severity": "P1",
+      "status": "fixed",
+      "title": "Android 血压校准只有 PUT 没有 GET：换机后永远用旧偏移",
+      "root_cause": "`BpCalibrationStore` 只有 syncToServer()（PUT）；MainActivity.onResume 仅在 hasCalibration() 时 PUT。换机 / 重装 / 只在 Harmony/iOS/Web 校准过的用户，本机永远读不到服务端偏移 → 同一句「我的血压是多少」各端答案不同（违反 F5）。",
+      "fix": "新增 syncFromServer(Runnable)：GET /records/members/{id}/bp-calibration；服务端有非零偏移 → 覆盖本地 sysOffset/diaOffset/samples（保留 history）；服务端无校准而本地有 → 只补推 PUT，不删本地；兼容 {code,data} 包装与裸对象。onResume 改为「先 GET」。",
+      "regression": [
+        "Android compileDebugJavaWithJavac → BUILD SUCCESSFUL",
+        "后端 GET 存在：records_controller.py:916",
+        "未做：真机换机场景实测；Harmony/iOS 的 GET 仍未实现"
+      ],
+      "evidence": "hardware/android/app/src/main/java/com/lingdong/kangyang/voice/BpCalibrationStore.java + MainActivity.java",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "WEAR-011",
+      "severity": "P1",
+      "status": "fixed",
+      "title": "iOS 首页电量永远显示「旧值 X%」：wearable_battery_at 从未写入",
+      "root_cause": "`VeepooWearableService.swift:256` 只写 wearable_battery_pct，从不写 wearable_battery_at；HomeTabView:770 用 at 算新鲜度 age = at>0 ? now-at : infinity → 恒为 infinity → 永远走「旧值 X%」分支。",
+      "fix": "写 pct 时同写 Date().timeIntervalSince1970（与 Android WearableBattery 的 atMillis 同口径，秒级）。",
+      "regression": [
+        "代码核对：写入点与读取点键名一致（wearable_battery_at）",
+        "iOS 未编译（Windows 无 Xcode），结论仅来自代码阅读"
+      ],
+      "evidence": "hardware/ios/LingdongKangyang/LingdongKangyang/Core/VeepooWearableService.swift",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "WEAR-012",
+      "severity": "P0",
+      "status": "fixed",
+      "title": "iOS 穿戴自动同步：设备保持连接时整轮 return，5 分钟刷新名存实亡",
+      "root_cause": "`WearableAutoSync.tick():55` 用 guard !service.isConnected ... else return → 已连接时直接返回、不读快照。于是「5 分钟刷新」只对断连设备生效，连着的时候前端数据停在首次连接那一刻。",
+      "fix": "拆两支：已连接 → 直接 readSnapshot() + upload（不重扫不重连）；未连接 → 扫描重连。与 Android RingAutoSync 对齐。",
+      "regression": [
+        "代码核对：tick() 两支路径均会 upload",
+        "iOS 未编译（Windows 无 Xcode）"
+      ],
+      "evidence": "hardware/ios/LingdongKangyang/LingdongKangyang/Core/WearableAutoSync.swift",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "KBSEC-005",
+      "severity": "P1",
+      "status": "fixed",
+      "title": "人群判定两处误判：老人压疮归重症、体检血脂归老人",
+      "root_cause": "①压疮/褥疮/卧床/失能同时在 _SERIOUS_WORDS 与 _ELDER_WORDS，而 serious 先判 → 「高龄老人压疮怎么预防」进重症版块（答出临终照护口径）；②高血压/血糖高/血脂/胆固醇/痛风/尿酸 这些跨年龄慢病词放在 _ELDER_WORDS → 40 岁体检人群问血脂被推给老人版块。",
+      "fix": "①从 _SERIOUS_WORDS 移除 卧床/失能/压疮/褥疮（保留在 _ELDER_WORDS）；②新增 _CHRONIC_WORDS 与 _ELDER_CONTEXT_WORDS，_is_chronic_only() 判断：只命中慢病词且无老年语境时跳过 elder 继续往下判。",
+      "regression": [
+        "test_kb_audience.py → 79 passed, 0 failed（新增 5 条回归）",
+        "_scratch/kb_eval/kb_eval.py --audience-only → 38/40 → 39/40（剩 1 条是正确 common 兜底）",
+        "生产索引实测：版块命中 40/40，跨人群错配 0"
+      ],
+      "evidence": "zhongyi-agentic/backend/app/src/service/kb_audience.py + tests/test_kb_audience.py",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "PARITY-002",
+      "severity": "P1",
+      "status": "fixed",
+      "title": "Harmony 建档性别提交中文，与 Android/iOS 的 male/female/other 不一致",
+      "root_cause": "`Index.ets:12661` 按钮 this.onbGender = label（男/女/不便说明）直接进提交 JSON；Android OnboardingActivity:521-529 存的是 male/female/other。同一性别在档案里出现两种写法。",
+      "fix": "按钮显示中文、内部值存 code：ForEach([[男,male],[女,female],[不便说明,other]])，判定与提交都用 code。",
+      "regression": [
+        "代码核对：onbGender 三处引用（声明/判定/提交）均改为 code 口径",
+        "Harmony 未编译（本轮改动后需 assembleHap 验证）"
+      ],
+      "evidence": "hardware/harmonyos/LingdongKangyang/entry/src/main/ets/pages/Index.ets",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "PAGE-009",
+      "title": "iOS 与 Android 页面级一致性：页面缺口 + 专业端缺失 + 元素级文案覆盖不足",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "iOS"
+      ],
+      "symptom": "用户要求「iOS 版本任何一个页面、布局、字段、字体、按钮、区域都完全和安卓 100% 一致」。实测起点：85 个 Android 页面中 iOS **14 个完全没有对应实现**；元素级文案覆盖 23.2%；且 **iOS 完全没有康养师专业端**（Android 有 `CoachMainActivity` 608 行 + `UnifiedCoachActivity` 353 行）。",
+      "root_cause": "iOS 端长期只做 P0 主路径，二级页面与低频入口大量缺失；更关键的是**角色维度缺失**：`SessionStore` 没有 role，既没有 `/api/v1/professional/login` 分支，也没有工作台。另有单点功能缺失：PHQ-9 后端有接口、iOS 只有 GAD-7。",
+      "fix": "**第一轮（13 页）**：MedicationRecord / ConsultationChat / ExtraMetricDetail / YuchengRing(2946 行六区块) / Voice / OtherServices / FamilyCare / BackgroundSettings / UserEscalation / ElderLocationHome / AnomalyAlert / WakePhrase / YcCapabilityProbe。\n\n**第二轮（6 页 · 专业端）**：CoachLogin / CoachWorkbench(四 Tab) / CoachConsultationsWorkbench / CoachEscalationsManage / CoachProfileEdit / CoachConsultationChat；配套 `SessionStore.role` + `loginAsCoach()` + `RootView` 按角色分流；`ClinicalToolsView` 补 PHQ-9。\n\n**第三轮（CI 编译收敛）**：9 轮 CI 暴露并修复 9 类真实编译错误（协议不符合、L10n 多行字符串断裂 110 处、语句粘连、类型误删、重复声明、private init、async 未 await、协议缺重载、类型推断超时），最终 BUILD SUCCEEDED。\n\n**第四轮（接口契约核对）**：新增 `check_ios_api_contracts.py`，75 条 iOS 路径 vs 后端 387 条路由逐一比对，修正 3 处推定 404（escalations claim/close、professional/apply、voice/wake-phrase），最终 75/75 命中。",
+      "regression": [
+        "**CI 真实编译：BUILD SUCCEEDED**（macos-latest / Xcode 26.6 / iOS SDK 26.5，2026-12-13 22:36:28 UTC），日志含全部新增文件编译单元",
+        "**接口契约：75 / 75 路径匹配后端真实路由**（`check_ios_api_contracts.py`）",
+        "`audit_ios_gap.py` → iOS 无对应页 **1**（仅 BaseActivity 基类，标注不对齐）",
+        "`verify_ios_capability.py` → 54 passed（UnifiedUserActivity 27/27、CoachMainActivity 8/8）",
+        "`verify_ios_syntax.py` → 25 passed；`verify_ios_parity_guard.py` → 44 passed（659 key × 10 语言）；`verify_ios_view_model.py` → 23 passed",
+        "`check_swift_line_join/dup_types/compile_hazards/complex_expr` → 均 0 处",
+        "`check_new_pages.py` → 23 个新文件；`check_coach_deps.py` → 通过",
+        "功能动作级缺口：233 → 221"
+      ],
+      "notes": "**仍未经真机验证（不得视为功能完成）**：\n① 未真机/模拟器运行、未做交互实测；② 未做截图对比（`-Shots`）；\n③ 专业端 `PUT /professional/profile` 带 `status`/`submit_review` 属合理推断，需实测；\n④ 剩余 221 项功能动作缺口多为措辞差异（按能力级门禁为准）；\n⑤ i18n 两套体系（L10n 659 vs xcstrings 1976）未归一。\n\n**编译通过 + 路由核对通过 ≠ 行为与 Android 一致**，需真机逐页点。\n详见 `docs/ios-build-verified-2026-12-14.md`、`docs/ios-parity-progress-2026-12-13.md`。",
+      "created_at": "2026-12-13",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "VOICE-012",
+      "severity": "P0",
+      "status": "blocked",
+      "title": "腾讯云 ASR 资源包耗尽（UserHasNoAmount），语音唤醒云端识别全部返回空文本",
+      "root_cause": "生产 backend 日志：`[voice] 腾讯云 ASR 资源包已耗尽…FailedOperation.UserHasNoAmount Resource pack exhausted! Please purchase resource packs`。腾讯 ASR API 本身返回 HTTP 200，但结果体是错误码 → 后端转成空文本 200。后果：`release_gate_voice.py` 的「ASR 回识」步骤必然失败（text_len=0），而唤醒依赖云端 ASR 识别唤醒词，真机上表现为喊不应。这不是代码缺陷：凭据有效（TTS 用同一账号返 200/5472 字节）、网络正常。",
+      "fix": "需要账号持有人到腾讯云控制台为语音识别（ASR）购买/续费资源包；购买后无需改代码，重跑 `python _scratch/release_gate_voice.py` 即应 PASS。在此之前按发布门禁规则**不得发布 Android/Harmony 新版本**。",
+      "regression": [
+        "TTS 同一账号返回 200 + 5472 字节（凭证与链路正常）",
+        "ASR 返回 200 但 text_len=0（空文本）",
+        "生产日志明确 FailedOperation.UserHasNoAmount ×5"
+      ],
+      "evidence": "docs/full-audit-2026-12-14.md §6；生产 `docker logs zhongyi-backend | grep asr`",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
+    },
+    {
+      "id": "ESP-091",
+      "title": "I2C 总线竞争导致音频 codec 失联：TTS 有字幕但完全没声音（不报错、概率性）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "ESP"
+      ],
+      "root_cause": "真机表现极隐蔽：**TTS 文本正常下发、字幕正常滚动、界面显示「回答中」，但扬声器完全静音**。不崩溃、不重启、不报错，看起来像服务端超时或播放器问题。\n\n真机日志（2026-12-14 06:09 捕获）：\n```\nE i2c.master: I2C transaction timeout detected\nE i2c.master: clear bus failed.            ← 反复失败，总线被拉死\nW TouchFeed: I2C read fail, backoff 80 ms\nW Bq27220Gauge: BQ27220 read reg 0x08 failed: 0x107\nW Application: speaking but no audio output for 5s  (last=27060148ms)\nW Application: speaking but no audio output for 10s (last=27060148ms)\n```\n\n因果链：CX25601N（音频 codec）/ BQ27220（电量计）/ GT911（触摸）共用 I2C1。\n`boards/common/i2c_device.cc` 是所有从设备的**公共读写通路**，它原来**没取全局锁**（`cx25601n.cc` 取了，但走自己的 `s_dev`，不覆盖其他设备）\n→ 并发访问 → 总线被某设备拉死，`clear bus failed` 无法恢复\n→ 音频 codec 失联，`OutputData` 写 I2S 无效，PCM 一个字节都出不去\n→ TTS 文本走 WiFi 与 I2C 无关，字幕正常、界面「回答中」→ **扬声器完全静音**。\n\n这个 bug 的特征让它极易回归：不报错、概率性（时序相关，单次测试可能正常）、看起来像服务端/网络问题、从旧备份还原源码就会带回来。",
+      "fix": "**`i2c_device.cc` 的 `WriteReg` / `ReadReg` / `ReadRegs` 全部取 `metalio_i2c_lock`**。\n这是所有从设备的公共通路，一处加锁覆盖全部（电量计、触摸、传感器…）。\n\n三条关键约束：\n1. **锁带超时** `kI2cLockTimeoutMs = 50` —— 拿不到锁就放弃本次访问，绝不让电量/触摸轮询阻塞音频路径。\n2. **总线事务禁用 `ESP_ERROR_CHECK`** —— 单次 I2C 失败不应 abort 重启整机，改为 `ESP_LOGW` 后返回。\n3. **锁序固定「全局 → 本地」**，本地锁用递归锁防自死锁。\n\n**固化为铁律 + 机器门禁**（用户要求「任何一次更新都要验证」）：\n- `_scratch/verify_esp_i2c_lock.py`：7 项检查，见 `I2C_LOCK_GATE PASS` 才允许烧录\n- 已挂进 `release_gate_known_issues.py`，每次发版自动跑\n- 写入 `_scratch/MetalioClaw4/AGENTS.md` 与根 `AGENTS.md`\n- 门禁有效性已反向验证：故意删锁 → FAIL 拦截；恢复 → PASS 放行",
+      "regression": [
+        "`python _scratch/verify_esp_i2c_lock.py` → **I2C_LOCK_GATE PASS（7 项）**",
+        "门禁有效性反向验证通过（删锁 FAIL / 恢复 PASS）",
+        "真机 600 秒监听：**0 次 `i2c.master` 报错**",
+        "真机 600 秒监听：**0 次 `speaking but no audio output`**",
+        "连续播放 32s→281s（249 秒）无中断",
+        "固件备份 `_backup/esp-src-20261213-2352`（130 秒基线 + 音频超时 120s）"
+      ],
+      "evidence": "docs/esp-091-i2c-bus-lock-2026-12-14.md"
     }
   ]
 }

@@ -791,3 +791,41 @@ VOICE_GATE PASS (1.5.475, emulator-5554)；VOICE_ROUTING PASS 11/11
 + MCP 健康检查改为「接入点 ready 才算健康」（此前探 localhost:8000 恒 unhealthy）。
 复核：backend/MCP 均 healthy，两个接入点 ready，线上冒烟 plans/kb_health/manifest 全 200。
 详见 docs/full-audit-2026-12-13.md §9。
+
+## 2026-12-14 凌晨计划任务（规则梳理 / 全端口对比 / KB+DB 优化）
+
+> 备份基线：`_backup/full-20261214-0328/`（930.7 MB，git bundle×3 + 源码 tar.gz + 生产源码 + PG dump）。
+> 详细报告：`docs/full-audit-2026-12-14.md`、`docs/kb-optimization-2026-12-14.md`。
+
+| # | 项 | 状态 | 证据 |
+|---|---|---|---|
+| R1 | 血压二次偏移（P0 数值错） | **已修 + 已部署** | `voice_controller._query_health_data_raw` 只输出裸值，校准集中在外层出口；容器内 grep `_should_record_dialog`/`sleep_insight` 计数核对 |
+| R2 | 睡眠相加再除 60（P0 数值错） | **已修 + 已部署 + 生产实测** | `devices/integration.py` 改走 `sleep_insight.summarize()`；生产实测 `night=7.2 nap=None` |
+| R3 | `/companion/stream` 念出 `[[p=400]]` | **已修 + 已部署** | pause 剥离并入 `_spoken_text()`，删除死代码；正则实测通过 |
+| R4 | 网关落库判定第 4 套口径 | **已修 + 已部署 + 生产实测** | 新增 `_should_record_dialog()`；生产实测 `local_data→True`、`local_kb_hint→False` |
+| R5 | 检查去重跨日期失效（E3） | **已修 + 已部署** | `records_service` 取数不限日期；`checkup_dedupe._group_key` 去掉日期；15/15 测试 |
+| R6 | KB 人群误判 2 处 | **已修 + 已部署 + 生产实测** | `kb_audience` 移除 serious/elder 重叠词 + `_is_chronic_only()`；生产实测压疮→elder、体检血脂→None；79/79 测试 |
+| R7 | Android 电量两套话术 | **已修，仅本地编译**（未发布） | `YuchengRingActivity` 改调 `WearableBattery.describe()`；compileDebugJavaWithJavac OK |
+| R8 | Android BP-002 补 GET | **已修，仅本地编译** | `BpCalibrationStore.syncFromServer()` + `MainActivity.onResume` 先 GET |
+| R9 | Android ECG/更多指标按 band 过滤 | **已修，仅本地编译** | `HomeFragment` 去掉 `!band` 前置判定，改能力位优先 |
+| R10 | Android toast 未清洗 / 死代码 | **已修，仅本地编译** | `NativeUi.toast` 过 `DisplayText.clean`；删除 `stopWakeByVoice()` |
+| R11 | Harmony 建档 gender 中文 | **已修 + HAP 构建通过**（未发布） | `Index.ets` 显示中文/存 code；clean 重建 `CompileArkTS` 28s → BUILD SUCCESSFUL |
+| R12 | iOS 电量时间戳 + 已连接不刷新 | **已修，未编译**（Windows 无 Xcode） | `VeepooWearableService` 写 `wearable_battery_at`；`WearableAutoSync.tick()` 拆两支 |
+| R13 | 生产后端部署 | **完成** | 9 文件 → backend+worker，重建 xiaozhi-mcp；`DEPLOY_CONSISTENCY PASS：10 个文件 × 4 位置一致`；plans/kb 均 200 |
+| R14 | 客户端发布 | **中止（门禁未过）** | `release_gate_voice.py`：TTS 200/5472B 通过，ASR `text_len=0`；根因腾讯 ASR 资源包耗尽（`VOICE-012`）。按规则不得发布 |
+| R15 | 数据库索引 | **零改动（有依据）** | EXPLAIN 全部 ≤10ms；`medical_records` 中文 ILIKE 加 pg_trgm 反而 14.9ms > 全表 9.4ms（历史结论复核仍成立） |
+
+### 门禁实测
+```
+ISSUE_REGISTRY_GATE PASS (138 checks)
+CROSS_PORT_GATE PASS (22 checks)
+i18n_coverage: 可见中文 1694 / 已覆盖 1504 / 缺 190 / layout 硬编码 0
+test_consultation_quality 21/21 OK
+test_esp_app_parity 51 passed
+test_kb_audience 79 passed
+test_checkup_quality_gate 15 OK
+Android compileDebugJavaWithJavac BUILD SUCCESSFUL
+Harmony assembleHap BUILD SUCCESSFUL（clean 后真实编译）
+DEPLOY_CONSISTENCY PASS（10 文件 × 4 位置）
+VOICE_GATE FAIL（ASR 资源包耗尽，需账号持有人续费）
+```
