@@ -75,11 +75,11 @@ struct MedicationRecordView: View {
                 text: $model.content)
 
             // 已上传文件状态（对应 Android 的「已上传：x（已解析/未识别文字）」）
+            // 注意：原先把它写成三层嵌套三元 + 字符串拼接，CI 报
+            // "unable to type-check this expression in reasonable time"，
+            // 因此抽成 `uploadStatusText` 计算属性（单一表达式，编译器好推断）。
             if !model.pendingFileName.isEmpty {
-                Text(L10n.t("medication.uploaded", session.language) + "：" + model.pendingFileName
-                     + (model.pendingParsedText.isEmpty
-                        ? "（" + L10n.t("medication.notParsed", session.language) + "）"
-                        : "（" + L10n.t("medication.parsed", session.language) + "）"))
+                Text(uploadStatusText(model.pendingFileName))
                     .font(.system(size: 11))
                     .foregroundStyle(Tokens.green)
             }
@@ -213,6 +213,18 @@ struct MedicationRecordView: View {
         } message: {
             Text(L10n.t("medication.deleteMessage", session.language))
         }
+    }
+
+    /// 「已上传：<文件名>（已解析 / 未识别文字）」。
+    ///
+    /// 抽成独立方法是为了让编译器能推断 —— 内联的三层三元 + 字符串拼接
+    /// 在 CI 上直接报 `unable to type-check this expression in reasonable time`。
+    private func uploadStatusText(_ fileName: String) -> String {
+        let parsedLabel = model.pendingParsedText.isEmpty
+            ? L10n.t("medication.notParsed", session.language)
+            : L10n.t("medication.parsed", session.language)
+        let prefix = L10n.t("medication.uploaded", session.language)
+        return prefix + "：" + fileName + "（" + parsedLabel + "）"
     }
 }
 
