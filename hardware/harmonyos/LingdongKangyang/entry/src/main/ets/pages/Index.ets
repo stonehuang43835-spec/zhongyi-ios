@@ -146,6 +146,7 @@ import {
   ProfileItem,
   ProfileItemInput,
   ProfilePatch,
+  MemberPatch,
   BasicInfoPatch,
   LifestylePatch,
   ProfileArrayReplace,
@@ -801,6 +802,14 @@ struct Index {
   @State editRelation: string = '';
   @State editBloodType: string = '';
   @State editMemberPhone: string = '';
+  // 2026-12-13（IDENT-003）个人信息补全：身份证号 / 国籍 / 常驻地城市。
+  // 身份证号是身份的**唯一主键**（手机号可变、身份证不变），换手机号时
+  // 只要身份证一致就仍是同一人的数据（后端 IDENT-001 规则）。必须校验 18 位 + 校验码。
+  @State editIdNo: string = '';
+  @State editIdNoMasked: string = '';
+  @State editIdNoBound: boolean = false;
+  @State editNationality: string = 'CN';
+  @State editCity: string = '';
   @State editHeight: string = '';
   @State editWeight: string = '';
   @State editAddress: string = '';
@@ -4306,6 +4315,15 @@ struct Index {
     this.editRelation = member.relation ?? '';
     this.editBloodType = member.blood_type ?? '';
     this.editMemberPhone = member.phone ?? '';
+    // 2026-12-13（IDENT-003）身份证号 / 国籍 / 常驻地回填。
+    // 身份证只回填**脱敏值**（后端不存明文），已绑定时输入框只读，
+    // 用户点"修改身份证号"才解锁重填。
+    this.editIdNoMasked = member.id_no_masked ?? '';
+    this.editIdNoBound = (member.id_no_bound === true)
+      || this.editIdNoMasked.length > 0;
+    this.editIdNo = '';
+    this.editNationality = member.nationality ?? 'CN';
+    this.editCity = member.city ?? (basic.city ?? '');
     this.editHeight = basic.height_cm === undefined ? '' : `${basic.height_cm}`;
     this.editWeight = basic.weight_kg === undefined ? '' : `${basic.weight_kg}`;
     this.editAddress = basic.address ?? '';
@@ -4365,22 +4383,71 @@ struct Index {
     return values;
   }
 
+  /**
+   * 2026-12-13（IDENT-003）身份证号本地校验，规则与后端
+   * `identity_binding.is_valid_id_no()` 完全一致（GB 11643-1999）：
+   *   18 位 = 6 位地区 + 8 位生日 + 3 位顺序 + 1 位校验码（10X98765432）
+   *   权重：7 9 10 5 8 4 2 1 6 3 7 9 10 5 8 4 2
+   * @returns 空串表示合法；否则返回错误提示用于 toast
+   */
+  private validateIdNo(raw: string): string {
+    const s = raw.trim().toUpperCase();
+    if (s.length === 0) return '';
+    if (s.length !== 18) return `身份证号应为 18 位，当前 ${s.length} 位`;
+    for (let i = 0; i < 17; i++) {
+      if (!/[0-9]/.test(s.charAt(i))) return '身份证号前 17 位必须是数字';
+    }
+    const last = s.charAt(17);
+    if (!/[0-9X]/.test(last)) return '身份证号最后一位只能是数字或 X';
+    const year = Number(s.substring(6, 10));
+    const month = Number(s.substring(10, 12));
+    const day = Number(s.substring(12, 14));
+    if (!(year >= 1900 && year <= 2100 && month >= 1 && month <= 12
+      && day >= 1 && day <= 31)) {
+      return '身份证号里的出生日期不合法';
+    }
+    const weights: number[] = [7, 9, 10, 5, 8, 4, 2, 1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
+    const codes = '10X98765432';
+    let sum = 0;
+    for (let i = 0; i < 17; i++) {
+      sum += Number(s.charAt(i)) * weights[i];
+    }
+    if (codes.charAt(sum % 11) !== last) {
+      return '身份证号校验码不正确，请核对后重新输入';
+    }
+    return '';
+  }
+
   private async saveProfileEdit(): Promise<void> {
     if (!this.guardWritable()) return;
     if (this.memberId.length === 0) {
       return;
     }
+    // 2026-12-13（IDENT-003）身份证号先本地校验，不合法就地拦下
+    if (!this.editIdNoBound && this.editIdNo.trim().length > 0) {
+      const idErr = this.validateIdNo(this.editIdNo);
+      if (idErr.length > 0) {
+        this.error = idErr;
+        return;
+      }
+    }
     this.saving = true;
     this.error = '';
     try {
-      await this.api.patchMember(this.memberId, {
+      const memberPatch: MemberPatch = {
         name: this.editName.trim(),
         relation: this.editRelation.trim(),
         gender: this.editGender.trim(),
         birth_date: this.editBirth.trim(),
         blood_type: this.editBloodType.trim(),
-        phone: this.editMemberPhone.trim()
-      });
+        phone: this.editMemberPhone.trim(),
+        nationality: this.editNationality.trim(),
+        city: this.editCity.trim()
+      };
+      if (!this.editIdNoBound && this.editIdNo.trim().length > 0) {
+        memberPatch.id_no = this.editIdNo.trim().toUpperCase();
+      }
+      await this.api.patchMember(this.memberId, memberPatch);
       const basicPatch: BasicInfoPatch = {
         height_cm: this.editHeight.trim(),
         weight_kg: this.editWeight.trim(),
@@ -12005,7 +12072,8 @@ struct Index {
               }
               this.page = 'me';
             })
-            .accessibilityLevel('yes')
+          .accessibilityLevel('yes')
+          .accessibilityText('返回')
           Text($r('app.string.ui_device_pwd_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -12513,6 +12581,8 @@ onboardingView(): void {
               .layoutWeight(1).height(Tokens.BTN_H_GHOST).borderRadius(Tokens.RADIUS_CARD)
               .backgroundColor(COLOR_LAVENDER)
               .onClick(() => { this.error = ''; this.onbStep = this.onbStep - 1; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.error)
           }
           Button(this.onbStep === 3
             ? (this.submitting ? '保存中…' : '保存档案')
@@ -12532,6 +12602,8 @@ onboardingView(): void {
                 this.submitOnboarding();
               }
             })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.error)
         }.width('100%').margin({ top: 22 })
         Text('档案用于生成个性化康养建议；不采集身份证号、住址等无关信息。')
           .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
@@ -12554,11 +12626,15 @@ onboardingView(): void {
           .fontColor(this.onbMode === 'personal' ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
           .backgroundColor(this.onbMode === 'personal' ? COLOR_PURPLE : COLOR_LAVENDER)
           .onClick(() => { this.onbMode = 'personal'; })
+          .accessibilityLevel('yes')
+          .accessibilityText('使用方式')
         Button('家庭共享').fontSize(Tokens.FONT_BODY).layoutWeight(1).height(Tokens.BTN_H_GHOST).margin({ left: 8 })
           .borderRadius(Tokens.RADIUS_CARD)
           .fontColor(this.onbMode === 'family' ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
           .backgroundColor(this.onbMode === 'family' ? COLOR_PURPLE : COLOR_LAVENDER)
           .onClick(() => { this.onbMode = 'family'; })
+          .accessibilityLevel('yes')
+          .accessibilityText('使用方式')
       }.width('100%').margin({ top: 8 })
 
       if (this.onbMode === 'family') {
@@ -12588,6 +12664,8 @@ onboardingView(): void {
             .fontColor(this.onbGender === label ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
             .backgroundColor(this.onbGender === label ? COLOR_PURPLE : COLOR_LAVENDER)
             .onClick(() => { this.onbGender = label; })
+            .accessibilityLevel('yes')
+            .accessibilityText('性别')
         }, (label: string) => label)
       }.width('100%').margin({ top: 8 })
 
@@ -12777,6 +12855,8 @@ onboardingView(): void {
           .backgroundColor(COLOR_PURPLE).opacity(this.onbUploading ? 0.55 : 1)
           .margin({ top: 12 }).enabled(!this.onbUploading)
           .onClick(() => { this.pickOnbCheckupFile(); })
+          .accessibilityLevel('yes')
+          .accessibilityText('支持文本、图片等档案文件，单个不超过 20MB；上传后会在后台解析。')
       }
       .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       .alignItems(HorizontalAlign.Start).margin({ top: 14 })
@@ -13186,6 +13266,8 @@ onboardingView(): void {
           Button(this.textOf($r('app.string.pf_retry'))).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
             .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.openDocuments(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.listError)
         }.width('100%').padding({ left: 16, right: 16 })
       }
       if (!this.detailLoading && this.listError.length === 0 && this.filteredDocuments().length === 0) {
@@ -13231,6 +13313,47 @@ onboardingView(): void {
         }.width('100%').padding({ top: 14 })
         TextInput({ placeholder: $r('app.string.hmsg_be4c2616b177'), text: this.editName })
           .onChange((v: string) => { this.editName = v; }).height(44)
+        // ---------------- 2026-12-13（IDENT-003）身份证号 ----------------
+        // 用户强制要求：个人信息必须有身份证号，且**必须验证字数**（18 位 + 校验码）。
+        // 身份证号是身份的**唯一主键**，手机号可变但身份证不变。
+        if (this.editIdNoBound) {
+          Row() {
+            Text('身份证号').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width(70)
+            Text(this.editIdNoMasked).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_INK)
+              .layoutWeight(1)
+            Text('修改').fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.PURPLE)
+              .onClick(() => {
+                this.editIdNoBound = false;
+                this.editIdNo = '';
+              })
+              .accessibilityLevel('yes')
+              .accessibilityText('修改身份证号')
+          }
+          .height(44).padding({ left: 12, right: 12 }).width('100%')
+          .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
+        } else {
+          TextInput({ placeholder: '身份证号（18 位，最后一位可为 X）', text: this.editIdNo })
+            .onChange((v: string) => { this.editIdNo = v; }).height(44)
+        }
+        // ---------------- 国籍 ----------------
+        Row({ space: 8 }) {
+          Text('国籍').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).width(56)
+          ForEach(['CN', 'CN-HMT', 'OTHER'], (code: string) => {
+            Text(code === 'CN' ? '中国' : (code === 'CN-HMT' ? '港澳台' : '其他'))
+              .fontSize(Tokens.FONT_CAPTION)
+              .fontColor(this.editNationality === code ? Color.White : COLOR_INK)
+              .padding({ left: 12, right: 12, top: 6, bottom: 6 })
+              .backgroundColor(this.editNationality === code
+                ? Tokens.PURPLE : Tokens.SURFACE)
+              .borderRadius(Tokens.RADIUS_INPUT)
+              .onClick(() => { this.editNationality = code; })
+              .accessibilityLevel('yes')
+              .accessibilityText(code === 'CN' ? '中国' : code)
+          }, (code: string) => code)
+        }.height(40).width('100%')
+        // ---------------- 常驻地城市 ----------------
+        TextInput({ placeholder: '常驻地城市（可留空）', text: this.editCity })
+          .onChange((v: string) => { this.editCity = v; }).height(44)
         TextInput({ placeholder: $r('app.string.hmsg_ded1020a7cac'), text: this.editGender })
           .onChange((v: string) => { this.editGender = v; }).height(44)
         Row() {
@@ -18532,10 +18655,14 @@ onboardingView(): void {
               .layoutWeight(1).height(Tokens.BTN_H_GHOST)
               .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.exportPrivacyData(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.ui_privacy_desc')))
             Button($r('app.string.ui_delete_my_data')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH)
               .layoutWeight(1).height(Tokens.BTN_H_GHOST)
               .backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.confirmDeletePrivacy(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.ui_privacy_desc')))
           }.width('100%')
           if (this.privacyMessage.length > 0) {
             Text(this.privacyMessage).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
@@ -20664,6 +20791,8 @@ onboardingView(): void {
           Button($r('app.string.ui_set_home_here')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.useElderCurrentLocation(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_home_pos_required')))
           if (this.elderLocHomeLat !== 0 || this.elderLocHomeLng !== 0) {
             Text(`家庭坐标：${this.elderLocHomeLat.toFixed(5)}, ${this.elderLocHomeLng.toFixed(5)}`)
               .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
@@ -22041,6 +22170,7 @@ onboardingView(): void {
                   this.drSymptomTags = this.toggleTag(this.drSymptomTags,
                     this.drSymptomCanonical()[index]);
                 })
+                .accessibilityLevel('yes')
             }, (label: string, index: number) => `sym-${index}`)
           }.width('100%')
           Text($r('app.string.dr_severity')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -22460,6 +22590,8 @@ onboardingView(): void {
               this.constitutionResult = '';
               this.page = 'constitutionTest';
             })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_tongue_weight')))
             .accessibilityLevel('yes')
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -23263,6 +23395,7 @@ onboardingView(): void {
             .backgroundColor(this.bgRunning ? Tokens.PEACH : COLOR_PURPLE)
             .fontColor(this.bgRunning ? Tokens.RISK_MEDIUM : Tokens.SURFACE)
             .onClick(() => { this.toggleBackgroundMonitor(); })
+            .accessibilityLevel('yes')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.h2_monitor_bg_note'))
