@@ -1,4 +1,5 @@
-﻿import SwiftUI
+import SwiftUI
+import UIKit
 
 struct FamilyView: View {
     @EnvironmentObject private var session: SessionStore
@@ -7,6 +8,8 @@ struct FamilyView: View {
     @State private var members: [[String: Any]] = []
     @State private var pending: [[String: Any]] = []
     @State private var inviteCode = ""
+    @State private var inviteShareURL = ""
+    @State private var inviteQrImage: UIImage?
     @State private var loading = false
     @State private var working = false
     @State private var errorText: String?
@@ -92,6 +95,49 @@ struct FamilyView: View {
                         } label: {
                             Label("复制", systemImage: "doc.on.doc")
                                 .font(.system(size: 13))
+                        }
+                    }
+                    // 二维码：扫码后按对方系统自动拿 APK / HAP
+                    if let qr = inviteQrImage {
+                        HStack {
+                            Spacer()
+                            Image(uiImage: qr)
+                                .resizable()
+                                .interpolation(.none)
+                                .frame(width: 160, height: 160)
+                            Spacer()
+                        }
+                        Text("扫码后自动匹配手机系统下载对应版本")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                    }
+                    if !inviteShareURL.isEmpty {
+                        Text(inviteShareURL)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                            .lineLimit(2)
+                    }
+                    HStack(spacing: 10) {
+                        Button {
+                            UIPasteboard.general.string = inviteShareText
+                            message = "已复制邀请内容，可粘贴到微信"
+                        } label: {
+                            Label("复制邀请", systemImage: "doc.on.doc")
+                                .font(.system(size: 13))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 10)
+                                .background(Tokens.purpleSoft.opacity(0.5))
+                                .foregroundStyle(Tokens.purple)
+                                .clipShape(Capsule())
+                        }
+                        ShareLink(item: inviteShareText) {
+                            Text("分享邀请")
+                                .font(.system(size: 13, weight: .medium))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 10)
+                                .background(Tokens.purple)
+                                .foregroundStyle(.white)
+                                .clipShape(Capsule())
                         }
                     }
                     Text("邀请码 30 天有效，最多 20 次使用。")
@@ -208,20 +254,69 @@ struct FamilyView: View {
     private func createInvite() async {
         working = true
         defer { working = false }
+        // 后端对 invite_type=family 强制要求 family_id，缺了会 400。
+        var familyId = session.familyId ?? ""
+        if familyId.isEmpty {
+            if let families = try? await APIClient.payload(
+                "/api/v1/records/families", token: session.token, language: session.language),
+               let first = APIClient.array(families).first as? [String: Any] {
+                familyId = first.str("id") ?? ""
+                session.familyId = familyId
+            }
+        }
+        if familyId.isEmpty {
+            errorText = "请先创建或加入家庭，再生成邀请码"
+            return
+        }
         do {
             let payload = try await APIClient.payload(
                 "/api/v1/invites",
                 method: "POST",
-                body: ["role": "user", "max_uses": 20, "expires_days": 30],
+                body: [
+                    "invite_type": "family",
+                    "family_id": familyId,
+                    "role": "user",
+                    "max_uses": 20,
+                    "expires_days": 30,
+                ],
                 token: session.token,
                 language: session.language
             )
             let data = APIClient.dict(payload)
             inviteCode = data.str("code") ?? data.str("invite_code") ?? ""
-            if inviteCode.isEmpty { errorText = "服务未返回邀请码" }
+            if inviteCode.isEmpty {
+                errorText = "服务未返回邀请码"
+                return
+            }
+            // 统一用 join.html 落地页：对方扫码后按系统自动给 APK 或 HAP。
+            let base = APIClient.baseURL.absoluteString
+                .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            inviteShareURL = "\(base)/downloads/join.html?code=\(inviteCode)"
+            await loadInviteQr()
         } catch {
             errorText = error.localizedDescription
         }
+    }
+
+    /// 二维码走服务端 /api/v1/invites/{code}/qr.png（公开免登录），iOS 端无需引入二维码库。
+    @MainActor
+    private func loadInviteQr() async {
+        guard !inviteCode.isEmpty,
+              let url = URL(string: "\(APIClient.baseURL.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/")))/api/v1/invites/\(inviteCode)/qr.png")
+        else { return }
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            inviteQrImage = UIImage(data: data)
+        } catch {
+            inviteQrImage = nil
+        }
+    }
+
+    private var inviteShareText: String {
+        "邀请你加入灵动康养云家庭，邀请码：\(inviteCode)\n"
+            + "打开链接会自动匹配你手机该装的版本（鸿蒙 5.0 及以上装鸿蒙版，鸿蒙 4.x 和安卓装安卓版）：\n"
+            + "\(inviteShareURL)\n\n"
+            + "【重要】在微信里点开会拦下载，请点右上角「···」→「在浏览器打开」再下载。"
     }
 
     @MainActor

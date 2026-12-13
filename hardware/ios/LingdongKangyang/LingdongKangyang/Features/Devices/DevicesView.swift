@@ -565,6 +565,14 @@ struct DevicesView: View {
             case "no_response": message = "已解绑；清除指令已下发（系统无法确认结果）"
             default: message = "设备已解绑"
             }
+            // 2026-12-13（REC-016，真机教训）：密码清理必须**按清除结果分情况**。
+            // 设备实际没恢复出厂时（no_response / write_failed），固件里仍是旧密码，
+            // 清掉本地缓存会让下次用出厂值 0000 去连 → 全程 CHECK_FAIL（连不上、改密也失败）。
+            // 只有 clearResult == "cleared" 才清密码。
+            let previousMac = pendingUnbind?.str("external_id") ?? ""
+            if clearResult == "cleared" && !previousMac.isEmpty {
+                DevicePasswordStore.shared.clear(for: previousMac)
+            }
             await load()
         } catch {
             errorText = error.localizedDescription

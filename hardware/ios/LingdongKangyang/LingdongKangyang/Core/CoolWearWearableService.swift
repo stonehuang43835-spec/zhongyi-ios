@@ -158,6 +158,8 @@ final class CoolWearWearableService: WearableService {
     }
 
     func setPassword(_ password: String) async -> Bool { false }
+    /// 2026-12-13（REC-018）：K6 暂无密码校验能力，按不支持处理（false）。
+    func verifyPassword(_ password: String) async -> Bool { false }
 
     func disconnect() async {
         product.connect.cancel()

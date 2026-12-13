@@ -27,6 +27,8 @@ final class VeepooWearableService: WearableService {
     private var scanned: [String: VPPeripheralModel] = [:]
     private var connected = false
     private var connectedAddress = ""
+    /// 设备**当前**密码（建立改密会话用）；由上层在绑定/连接时写入。
+    var currentPassword: String = ""
     private var connectedName = ""
     private var connectedProfile = ""
     private var lastStateRaw = 0
@@ -136,6 +138,15 @@ final class VeepooWearableService: WearableService {
     /// 把新的 4 位密码写入设备固件（2026-12-11 P0 安全）。
     @discardableResult
     func setPassword(_ password: String) async -> Bool {
+        // 2026-12-13（REC-016 回合 4，安卓真机实测同一根因）：
+        // SDK 的"同步密码"分两步——先用**当前密码**校验建立会话（type 0），
+        // 会话建立后再用 type 1 写入新密码。直接 type 1 会被设备回 CHECK_FAIL → SETTING_FAIL。
+        let current = currentPassword.isEmpty ? DevicePasswordStore.factoryPassword : currentPassword
+        let sessionOk = await verifyPassword(current)
+        if !sessionOk {
+            // 当前密码与设备不一致：可能设备已改密码或恢复出厂，明确失败而不是盲写
+            return false
+        }
         guard let manager = VPBleCentralManage.sharedBleManager() as? VPBleCentralManage else {
             return false
         }
