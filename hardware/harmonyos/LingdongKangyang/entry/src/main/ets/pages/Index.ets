@@ -738,6 +738,8 @@ struct Index {
   @State devicePwdStatus: string = '';
   /** 2026-12-13（REC-018）：true = 当前在「输入设备绑定密码」模式（密码校验失败时进入）。 */
   @State bindingPwdMode: boolean = false;
+  /** 2026-12-13（REC-025）：当前密码验证通过后待写入的新密码。 */
+  @State pendingNewPwd: string = '';
   @State devicePwdBusy: boolean = false;
   @State devicePwdMc: string = '';
   @State devicePwdDeviceId: string = '';
@@ -11904,7 +11906,19 @@ struct Index {
         return;
       }
       await RingSync.saveDevicePassword(this.context(), this.devicePwdMc, typed);
+      const pending: string = this.pendingNewPwd;
       this.bindingPwdMode = false;
+      if (pending.length === 4) {
+        // 刚才是在「设置新密码」流程中因当前密码不对而转来验证，
+        // 现在当前密码已确认，继续写入待设置的新密码。
+        this.pendingNewPwd = '';
+        this.devicePwdInput = pending;
+        this.devicePwdConfirm = pending;
+        this.devicePwdStatus = '';
+        this.devicePwdBusy = false;
+        await this.submitDevicePwd();
+        return;
+      }
       this.devicePwdStatus = '';
       this.page = 'ring';
       promptAction.showToast({ message: '密码验证通过，已连接设备' });
@@ -11933,7 +11947,12 @@ struct Index {
     RingSdk.setDevicePassword(pwd, currentPwd).then(async (ok: boolean) => {
       this.devicePwdBusy = false;
       if (!ok) {
-        this.devicePwdStatus = 'REJECTED';
+        // 2026-12-13（REC-025 对齐安卓）：当前密码不对时，就地让用户输入，
+        // 而不是让他去设备菜单恢复出厂。输入验证通过后带着它重试写新密码。
+        this.pendingNewPwd = pwd;
+        this.bindingPwdMode = true;
+        this.devicePwdInput = '';
+        this.devicePwdStatus = '当前设备密码不正确，请输入设备当前密码后继续';
         return;
       }
       await RingSync.saveDevicePassword(this.context(), this.devicePwdMc, pwd);

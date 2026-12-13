@@ -14,7 +14,9 @@ struct DevicePwdSetupView: View {
     /// true 表示首次绑定强制设置，不允许跳过。
     let force: Bool
 
-    @State private var password = ""
+        @State private var askCurrent = false
+    @State private var currentPwd = ""
+@State private var password = ""
     @State private var confirm = ""
     @State private var status = ""
     @State private var busy = false
@@ -48,6 +50,23 @@ struct DevicePwdSetupView: View {
 
                 field(title: "新密码（4 位数字）", text: $password)
                 field(title: "再输入一次", text: $confirm)
+
+                // 2026-12-13（REC-025 对齐安卓）：当前密码不对时就地输入，重试写新密码
+                if askCurrent {
+                    field(title: "设备当前密码（4 位数字）", text: $currentPwd)
+                    Button {
+                        DevicePasswordStore.shared.save(currentPwd, for: mac)
+                        askCurrent = false
+                        status = "正在用该密码重试…"
+                        submit()
+                    } label: {
+                        Text("验证并继续设置")
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 10)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(currentPwd.count != 4)
+                }
 
                 if !status.isEmpty {
                     Text(status)
@@ -116,8 +135,11 @@ struct DevicePwdSetupView: View {
             let ok = await service.setPassword(password, currentPassword: currentPwd)
             busy = false
             guard ok else {
+                // 2026-12-13（REC-025 对齐安卓）：当前密码不对时，就地让用户输入，
+                // 而不是让他去设备菜单恢复出厂。
                 succeeded = false
-                status = "设备拒绝了新密码。若设备已恢复出厂或改过密码，请先在设备页重新连接后再试"
+                askCurrent = true
+                status = "当前设备密码不正确，请输入设备当前密码后继续"
                 return
             }
             DevicePasswordStore.shared.save(password, for: mac)
