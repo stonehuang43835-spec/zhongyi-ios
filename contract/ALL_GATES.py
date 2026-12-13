@@ -25,6 +25,7 @@ GATES = [
     ('PAGES', '页面路由契约', [PY, str(ROOT / 'contract/pages/generate.py'), '--check'], True),
     ('UI', 'UI 结构快照', [PY, str(ROOT / 'contract/ui/SNAPSHOT.py'), '--check'], False),
     ('A11Y', '无障碍（伪按钮治理）', [PY, str(ROOT / 'contract/ui/A11Y_GATE.py')], True),
+    ('IOS', 'iOS Swift 语法', [PY, str(ROOT / 'contract/ios/SWIFT_PARSE_GATE.py')], True),
 ]
 
 banner = '=' * 72
