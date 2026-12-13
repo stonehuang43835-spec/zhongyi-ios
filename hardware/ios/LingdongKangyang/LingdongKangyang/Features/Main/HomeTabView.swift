@@ -119,7 +119,12 @@ struct MainTabView: View {
                 .padding(.bottom, 78)
             }
         }
-        .sheet(isPresented: $showVoice) { VoiceSheet() }
+        // 2026-12-13 iOS 一致性：全屏语音问询改用 `VoiceFullView`
+        // （对齐 Android `VoiceActivity`：麦克风脉冲 + 快捷建议 + 流式回答 + 播报 +
+        //  结束语 + 120 快捷 + 文字模式）。`VoiceSheet` 仅保留实时语音长连接的旧形态。
+        .sheet(isPresented: $showVoice) {
+            NavigationStack { VoiceFullView() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: WakeWordService.triggeredNotification)) { _ in
             showVoice = true
         }
@@ -195,7 +200,7 @@ struct MainTabView: View {
         case "legal": LegalView(document: LegalLibrary.privacy)
         case "install": InstallGuideView()
         case "archive": HealthArchiveView()
-        case "voice": VoiceSheet()
+        case "voice": VoiceFullView()
         case "consent": ConsentView()
         default: EmptyState(icon: "questionmark.circle", title: "未知演示页面")
         }
@@ -221,6 +226,8 @@ struct HomeTabView: View {
     @State private var loading = false
     @State private var failure: String?
     @State private var updatedAt = ""
+    /// 完整 `types` 字典（供「更多指标」网格，对齐 Android `renderExtraMetrics`）。
+    @State private var extraMetricTypes: [String: Any] = [:]
     @State private var batteryText = "--"
 
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
@@ -578,6 +585,10 @@ struct HomeTabView: View {
                 Text("戴上手环/戒指并同步后，这里会自动展示全部常规健康指标")
                     .font(.system(size: 11))
                     .foregroundStyle(Tokens.sub)
+                // 2026-12-13 iOS 一致性：补齐 Android `HomeFragment.renderExtraMetrics()`
+                // 的「更多指标」区域（MET/血糖/EDA/体脂/体水分/肌肉量/骨量/蛋白质/
+                // 呼吸率/睡眠呼吸暂停/心电），iOS 此前完全没有入口。
+                ExtraMetricGrid(types: extraMetricTypes)
                 NavigationLink { HealthStatusLoaderView() } label: {
                     Text("查看健康分与 AI 解读（详细版）")
                         .font(.system(size: 14))
@@ -744,7 +755,11 @@ struct HomeTabView: View {
             async let dossierData = api.dossier(memberId: memberId)
             async let reportData = api.dailyReportToday(memberId: memberId)
             morning = try await morningData
-            metrics = Self.parseMetrics(try await summaryData)
+            let summary = try await summaryData
+            metrics = Self.parseMetrics(summary)
+            // 2026-12-13：保留完整 types 字典，供「更多指标」网格使用
+            // （Android renderExtraMetrics 直接读 types[type]）。
+            extraMetricTypes = summary.obj("types")
             dossier = try await dossierData
             report = (try? await reportData) ?? [:]
             memberName = dossier.str("name") ?? dossier.obj("member").str("name") ?? ""

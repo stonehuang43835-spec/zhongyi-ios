@@ -23,7 +23,13 @@ struct RootView: View {
     var body: some View {
         Group {
             if session.isLoggedIn {
-                MainTabView()
+                // 2026-12-13 iOS 一致性：康养师账号直接进工作台
+                // （对齐 Android `LoginActivity` → `CoachMainActivity`）。
+                if session.isCoach {
+                    NavigationStack { CoachWorkbenchView() }
+                } else {
+                    MainTabView()
+                }
             } else {
                 NavigationStack { LoginView() }
             }

@@ -18,6 +18,9 @@ struct ClinicalToolsView: View {
     // 量表
     @State private var answers: [Int] = Array(repeating: 0, count: 7)
     @State private var questionnaireResult: [String: Any] = [:]
+    // 2026-12-13 iOS 一致性：补齐 Android `ClinicalToolsActivity` 的 PHQ-9（抑郁自评）
+    @State private var phqAnswers: [Int] = Array(repeating: 0, count: 9)
+    @State private var phqResult: [String: Any] = [:]
 
     private let gad7 = [
         "感到紧张、焦虑或急切",
@@ -27,6 +30,19 @@ struct ClinicalToolsView: View {
         "由于不安而无法静坐",
         "变得容易烦恼或急躁",
         "感到似乎将有可怕的事情发生而害怕"
+    ]
+
+    /// PHQ-9 九题（对齐后端 `score_phq9` 的输入顺序）。
+    private let phq9 = [
+        "做事时提不起劲或没有兴趣",
+        "感到心情低落、沮丧或绝望",
+        "入睡困难、睡不安稳或睡眠过多",
+        "感觉疲倦或没有活力",
+        "食欲不振或吃太多",
+        "觉得自己很糟，或觉得自己很失败，或让自己/家人失望",
+        "对事物专注有困难，例如阅读或看电视时",
+        "动作或说话速度缓慢到别人已经察觉，或正好相反——烦躁或坐立不安、动来动去",
+        "有不如死掉或用某种方式伤害自己的念头"
     ]
 
     private let scale = ["没有", "有几天", "一半以上天数", "几乎每天"]
@@ -53,6 +69,10 @@ struct ClinicalToolsView: View {
                         switch tab {
                         case 0: triageSection
                         case 1: medicationSection
+                        case 2:
+                            questionnaireSection
+                            // 2026-12-13：PHQ-9 与 GAD-7 同屏，对齐 Android 两份量表并列
+                            phq9Section
                         default: questionnaireSection
                         }
                         if let errorText { Banner(text: errorText) }
@@ -151,6 +171,42 @@ struct ClinicalToolsView: View {
         }
     }
 
+    /// PHQ-9 抑郁自评（对齐 Android `ClinicalToolsActivity` 的「开始 PHQ-9」）。
+    private var phq9Section: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "PHQ-9 抑郁自评（近两周）")
+                ForEach(Array(phq9.enumerated()), id: \.offset) { index, question in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("\(index + 1). \(question)")
+                            .font(.system(size: 14))
+                            .foregroundStyle(Tokens.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Picker("选项", selection: Binding(
+                            get: { phqAnswers[index] },
+                            set: { phqAnswers[index] = $0 }
+                        )) {
+                            ForEach(Array(scale.enumerated()), id: \.offset) { value, label in
+                                Text(label).tag(value)
+                            }
+                        }
+                        .pickerStyle(.segmented)
+                    }
+                }
+                PrimaryButton(title: loading ? "计算中…" : "提交 PHQ-9", enabled: !loading) {
+                    Task { await runPhq9() }
+                }
+                ForEach(resultRows(phqResult), id: \.0) { row in
+                    HStack(alignment: .top) {
+                        Text(row.0).font(.system(size: 13)).foregroundStyle(Tokens.sub).frame(width: 70, alignment: .leading)
+                        Text(row.1).font(.system(size: 14)).foregroundStyle(Tokens.ink).fixedSize(horizontal: false, vertical: true)
+                        Spacer()
+                    }
+                }
+            }
+        }
+    }
+
     private func resultRows(_ dict: [String: Any]) -> [(String, String)] {
         var rows: [(String, String)] = []
         let labels: [(String, String)] = [
@@ -210,6 +266,24 @@ struct ClinicalToolsView: View {
                 "/api/v1/clinical/mental/gad7",
                 method: "POST",
                 body: ["answers": answers, "member_id": session.memberId ?? ""],
+                token: session.token,
+                language: session.language
+            ))
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
+    /// PHQ-9 计分（后端 `POST /api/v1/clinical/mental/phq9`，第 9 题高分返回自伤风险危机提示）。
+    @MainActor
+    private func runPhq9() async {
+        loading = true
+        defer { loading = false }
+        do {
+            phqResult = APIClient.dict(try await APIClient.payload(
+                "/api/v1/clinical/mental/phq9",
+                method: "POST",
+                body: ["answers": phqAnswers, "member_id": session.memberId ?? ""],
                 token: session.token,
                 language: session.language
             ))

@@ -46,6 +46,22 @@ final class WearableHub: WearableService {
         try await active?.connect(device)
     }
 
+    /// 按 MAC 连接（对齐 Android `connectDeviceByMac`）。
+    ///
+    /// <p>MAC 规范化后按前缀/缓存判定走哪家 SDK：`coolwear` 走 K6，其余先给 Veepoo；
+    /// Veepoo 找不到该 MAC 时再退到 CoolWear 试一次，避免把 K6 的 MAC 送进错 SDK。</p>
+    func connect(mac: String, nameHint: String) async throws {
+        let normalized = WearableMac.normalize(mac)
+        guard !normalized.isEmpty else { throw WearableError.notConnected }
+        do {
+            try await veepoo.connect(mac: normalized, nameHint: nameHint)
+            active = veepoo
+        } catch {
+            try await coolwear.connect(mac: normalized, nameHint: nameHint)
+            active = coolwear
+        }
+    }
+
     func readSnapshot() async throws -> WearableSnapshot {
         guard let active else { throw WearableError.notConnected }
         return try await active.readSnapshot()
@@ -55,6 +71,18 @@ final class WearableHub: WearableService {
     func verifyPassword(_ password: String) async -> Bool {
         if let active { return await active.verifyPassword(password) }
         return await veepoo.verifyPassword(password)
+    }
+
+    /// 主动实测血压：交给当前连接的服务（K6 无此能力，返回 nil）。
+    func measureBloodPressure() async throws -> (systolic: Int, diastolic: Int)? {
+        guard let active else { throw WearableError.notConnected }
+        return try await active.measureBloodPressure()
+    }
+
+    /// 主动实测体温：交给当前连接的服务（K6 无此能力，返回 nil）。
+    func measureTemperature() async throws -> Double? {
+        guard let active else { throw WearableError.notConnected }
+        return try await active.measureTemperature()
     }
 
     func setPassword(_ password: String) async -> Bool {
