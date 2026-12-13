@@ -50,7 +50,8 @@ final class CoolWearWearableService: WearableService {
     }
 
     func connect(_ device: WearableDevice) async throws {
-        guard let item = scanned[device.id], let cb = item.peripheral else { throw WearableError.notConnected }        startObserving()
+        guard let item = scanned[device.id], let cb = item.peripheral else { throw WearableError.notConnected }
+        startObserving()
         let flag = OnceFlag()
         let ok: Bool = await withCheckedContinuation { continuation in
             let center = NotificationCenter.default
