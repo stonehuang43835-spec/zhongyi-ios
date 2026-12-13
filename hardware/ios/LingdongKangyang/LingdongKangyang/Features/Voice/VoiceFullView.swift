@@ -317,8 +317,20 @@ final class VoiceFullModel: ObservableObject {
         let client = QwenVoiceClient()
         qwen = client
         observe(client)
-        client.start(token: token ?? "", memberId: memberId, language: language)
-        client.sendText(trimmed)
+        // `start` 是 async -> Bool；`sendText` 是同步返回 Bool。
+        Task { [weak self] in
+            guard let self else { return }
+            let ok = await client.start(token: self.token ?? "",
+                                        memberId: self.memberId,
+                                        language: self.language)
+            guard ok else {
+                self.sending = false
+                self.status = L10n.t("voicefull.status.failed", self.language)
+                self.answer = L10n.t("voicefull.answerFailed", self.language)
+                return
+            }
+            _ = client.sendText(trimmed)
+        }
     }
 
     /// 用 Task 观察 `@Published` 字段（这些 client 没有回调闭包，只有 Published 状态）。
@@ -368,8 +380,9 @@ final class VoiceFullModel: ObservableObject {
     /// `SpeechPlayback`（`CloudVoice` 只支持中文，硬套会静默不播）。
     private func speak(_ text: String) {
         guard !text.isEmpty else { return }
-        let voice = tts ?? CloudVoice()
-        tts = voice
+        // `CloudVoice` 的 init 是 private，只能通过 shared 单例使用。
+        if tts == nil { tts = CloudVoice.shared }
+        let voice = tts!
         let currentToken = token ?? ""
         if language.hasPrefix("zh") {
             Task { _ = await voice.speak(text, language: language,

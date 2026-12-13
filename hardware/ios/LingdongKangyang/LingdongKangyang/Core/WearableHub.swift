@@ -5,13 +5,20 @@ import CoreBluetooth
 /// 扫描同时问两个 SDK；连接按设备 profile 分派；读取由当前连接的服务完成。
 final class WearableHub: WearableService {
     private let veepoo: WearableService
-    private let coolwear: WearableService = CoolWearWearableService()
+    /// `CoolWearWearableService` 只在 canImport(BluetoothLibrary) 时存在，
+    /// 因此**声明处不能直接实例化**，必须在 init 内按条件编译赋值。
+    private let coolwear: WearableService
 
     init() {
         #if canImport(VeepooBleSDK)
         veepoo = VeepooWearableService()
         #else
         veepoo = UnavailableWearableService()
+        #endif
+        #if canImport(BluetoothLibrary)
+        coolwear = CoolWearWearableService()
+        #else
+        coolwear = UnavailableWearableService()
         #endif
     }
     private var active: WearableService?
@@ -96,9 +103,13 @@ final class WearableHub: WearableService {
     /// 直接写会被设备回 CHECK_FAIL → SETTING_FAIL。当前密码由调用方（UI，MainActor）
     /// 从 `DevicePasswordStore` 取出后传入，避免 actor 隔离问题。</p>
     func setPassword(_ password: String, currentPassword: String) async -> Bool {
+        // `VeepooWearableService` 只在 canImport(VeepooBleSDK) 时存在，
+        // 类型转换必须放进条件编译，否则模拟器构建报 cannot find type。
+        #if canImport(VeepooBleSDK)
         if let veepooService = veepoo as? VeepooWearableService {
             veepooService.currentPassword = currentPassword
         }
+        #endif
         if let active { return await active.setPassword(password) }
         return await veepoo.setPassword(password)
     }
