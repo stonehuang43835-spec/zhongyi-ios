@@ -94,6 +94,11 @@ jobs:
           ls -d "$APP" || true
           xcrun simctl install "$DEVICE" "$APP" 2>&1 | tail -3
           sleep 2
+          # 预授权：否则每次启动都弹系统权限框，截图会被对话框遮挡（2026-12-14 实测）。
+          # 对未声明的权限 grant 会失败，用 || true 忽略，不影响后续步骤。
+          for SVC in speech-recognition microphone photos camera location-always location bluetooth; do
+            xcrun simctl privacy "$DEVICE" grant "$SVC" com.ldityun.kangyang 2>/dev/null || true
+          done
           mkdir -p shots
           xcrun simctl launch "$DEVICE" com.ldityun.kangyang 2>&1 | tail -2
           sleep 4
