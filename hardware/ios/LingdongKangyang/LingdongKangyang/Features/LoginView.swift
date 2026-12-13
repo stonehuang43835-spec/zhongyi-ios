@@ -113,12 +113,23 @@ struct LoginView: View {
     }
 
     private var registerLink: some View {
-        NavigationLink {
-            RegisterView()
-        } label: {
-            Text(L10n.t("login.register", session.language))
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Tokens.purple)
+        VStack(spacing: 10) {
+            NavigationLink {
+                RegisterView()
+            } label: {
+                Text(L10n.t("login.register", session.language))
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(Tokens.purple)
+            }
+            // 2026-12-13 iOS 一致性：补齐 Android 的「康养师登录」分支
+            // （成功后进入 CoachWorkbenchView，对应 Android `CoachMainActivity`）。
+            NavigationLink {
+                CoachLoginView()
+            } label: {
+                Text(L10n.t("coach.login.title", session.language))
+                    .font(.system(size: 13))
+                    .foregroundStyle(Tokens.sub)
+            }
         }
     }
 

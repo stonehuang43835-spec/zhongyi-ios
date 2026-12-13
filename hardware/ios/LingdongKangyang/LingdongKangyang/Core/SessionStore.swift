@@ -23,6 +23,16 @@ final class SessionStore: ObservableObject {
     /// 跨页跳转：指标详情等页面把问题交给问询页。
     @Published var pendingChatPrompt: String?
 
+    /// 账号角色（对齐 Android `SessionStore.saveRole`）：`user` = 康养用户，`coach` = 康养师。
+    ///
+    /// 2026-12-13 iOS 一致性：Android 登录页有「康养师登录」入口，成功后进入
+    /// `CoachMainActivity` 工作台；iOS 此前没有角色概念，等于专业端整体缺失。
+    @Published var role: String = "user" {
+        didSet { defaults.set(role, forKey: Keys.role) }
+    }
+
+    var isCoach: Bool { role == "coach" }
+
     var isLoggedIn: Bool { token?.isEmpty == false }
     var api: HealthAPI { HealthAPI(token: token ?? "", language: language) }
 
@@ -33,6 +43,7 @@ final class SessionStore: ObservableObject {
         static let familyId = "session.family_id"
         static let language = "session.language"
         static let conversationId = "session.conversation_id"
+        static let role = "session.role"
     }
 
     private init() {
@@ -41,10 +52,43 @@ final class SessionStore: ObservableObject {
         familyId = defaults.string(forKey: Keys.familyId)
         conversationId = defaults.string(forKey: Keys.conversationId)
         language = defaults.string(forKey: Keys.language) ?? "zh-CN"
+        role = defaults.string(forKey: Keys.role) ?? "user"
         if DemoMode.isEnabled {
             token = "demo"
             memberId = DemoMode.memberId
             familyId = DemoMode.familyId
+        }
+    }
+
+    /// 康养师登录（对齐 Android `LoginActivity` 的 coach 分支）。
+    ///
+    /// 后端契约：`POST /api/v1/professional/login`，请求体是 `UserLogin`（字段 **email** + password），
+    /// 响应用 `AuthResponse`；随后 `GET /api/v1/professional/me` 取 `real_name`。
+    /// 与 Android 一致：拉 me 失败也允许进入工作台，由工作台自行处理 401。
+    func loginAsCoach(account: String, password: String) async throws {
+        let payload = try await APIClient.payload(
+            "/api/v1/professional/login",
+            method: "POST",
+            body: ["email": account, "password": password],
+            language: language)
+        let data = APIClient.dict(payload)
+        let accessToken = data.str("access_token") ?? data.str("token") ?? ""
+        guard !accessToken.isEmpty else {
+            throw APIClient.Failure.payload(
+                L10n.t("coach.login.noToken", language))
+        }
+        token = accessToken
+        role = "coach"
+        defaults.set(accessToken, forKey: Keys.token)
+        defaults.set("coach", forKey: Keys.role)
+
+        if let me = try? await APIClient.payload(
+            "/api/v1/professional/me", token: accessToken, language: language) {
+            let profile = APIClient.dict(me)
+            let realName = profile.str("real_name") ?? profile.str("username") ?? account
+            displayName = realName.isEmpty ? account : realName
+        } else {
+            displayName = account
         }
     }
 
@@ -121,9 +165,11 @@ final class SessionStore: ObservableObject {
         memberId = nil
         familyId = nil
         conversationId = nil
+        role = "user"
         defaults.removeObject(forKey: Keys.token)
         defaults.removeObject(forKey: Keys.memberId)
         defaults.removeObject(forKey: Keys.familyId)
         defaults.removeObject(forKey: Keys.conversationId)
+        defaults.removeObject(forKey: Keys.role)
     }
 }

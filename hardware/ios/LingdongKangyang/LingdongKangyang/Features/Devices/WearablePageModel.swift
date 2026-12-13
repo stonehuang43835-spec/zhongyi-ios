@@ -1,0 +1,717 @@
+import SwiftUI
+
+/// 智能穿戴页的状态机与业务逻辑——逐条对齐 Android `YuchengRingActivity`（2946 行）。
+///
+/// 关键不变量（照搬 Android 注释里的真机教训）：
+/// ① 连接超时 20 秒必须有兜底（`设备无响应：请把设备放上充电器 10–15 秒唤醒后重试`）；
+/// ② 密码回退序列 `0000` → 本地缓存 → 邀请用户输入，且**收到回调≠通过**；
+/// ③ **连上就绑定**，不等"读到指标"（否则「连接成功却不进我的设备」）；
+/// ④ 解绑两段式（prepare → 设备指令 → confirm），密码缓存**只有 `cleared` 才清**；
+/// ⑤ 连上后必弹设置新密码，同一时刻只允许一个设置页；
+/// ⑥ ECG 入口只看能力位，不看 native 是否加载（P0：硬件能力禁止屏蔽）。
+@MainActor
+final class WearablePageModel: ObservableObject {
+    // MARK: 展示状态
+    @Published var title = ""
+    @Published var status = ""
+    @Published var statusHint = ""
+    @Published var connectedName = ""
+    @Published var connectedProfileLabel: String?
+    @Published var scanning = false
+    @Published var reading = false
+    @Published var measuring = false
+    @Published var showProgress = false
+    @Published var progressPercent = 0
+    @Published var errorText: String?
+    @Published var snapshot: WearableSnapshot?
+    @Published var devices: [WearableDiscovered] = []
+    @Published var savedDevices: [DeviceIdentity.SavedDevice] = []
+    @Published var activeMac = ""
+    @Published var macInput = ""
+
+    // MARK: 密码
+    @Published var showPasswordSetup = false
+    @Published var showBindingPassword = false
+    @Published var bindingPwdInput = ""
+    var passwordMac = ""
+    var passwordDeviceName = ""
+    var connectedDeviceId = ""
+
+    // MARK: 实测结果
+    @Published var showMeasureResult = false
+    @Published var measureTitle = ""
+    @Published var measureAnalysis = ""
+
+    // MARK: 解绑 / 冲突
+    @Published var showUnbindDialog = false
+    @Published var showClearConfirm = false
+    @Published var showConflictDialog = false
+    @Published var conflictMessage = ""
+
+    // MARK: 能力位（对齐 Android WearableCapabilities）
+    @Published var supportsBloodPressure = false
+    @Published var supportsTemperature = false
+    @Published var supportsEcg = false
+    @Published var supportsWomenHealth = false
+
+    // MARK: 内部
+    private var service: WearableService { WearableAutoSync.shared.service }
+    private var token: String?
+    private var language = "zh-CN"
+    private var memberId = ""
+    private var lastSyncAt: Date?
+    /// 刚完成绑定（决定是否**必须**弹设置新密码，不被本地缓存短路）。
+    private var bindJustCompleted = false
+    /// 已弹过设置页，避免重复弹（对齐 Android `devicePwdPrompted`）。
+    private var pwdPrompted = false
+    /// 设置页正在展示（对齐 Android `pwdGuideInFlight`）。
+    private var pwdGuideInFlight = false
+    /// 待处理排队设备（对齐 Android `pendingPwdGuideMac`）。
+    private var pendingPwdMac = ""
+    private var pendingPwdName = ""
+
+    var isConnected: Bool { service.isConnected }
+
+    // MARK: - 进入页面
+
+    func load(session: SessionStore) async {
+        token = session.token
+        language = session.language
+        memberId = session.memberId ?? ""
+        title = L10n.t("wearable.title", language)
+        refreshSavedDevices()
+        refreshCapabilities()
+        if status.isEmpty {
+            status = L10n.t("wearable.status.ready", language)
+            statusHint = L10n.t("wearable.statusHint", language)
+        }
+        // 已连接过：恢复展示，不再重复发起连接（对齐 Android onResume 分支）
+        if let saved = savedDevices.first(where: \.mac == activeMac), service.isConnected {
+            connectedName = saved.name
+            connectedProfileLabel = saved.profileLabel
+            status = L10n.t("wearable.status.connected", language) + "（\(saved.name)）"
+        }
+    }
+
+    // MARK: - 扫描
+
+    func startScan(session: SessionStore) async {
+        guard !scanning else { return }
+        scanning = true
+        errorText = nil
+        devices = []
+        status = L10n.t("wearable.status.scanning", language)
+        statusHint = L10n.t("wearable.statusHint", language)
+        defer { scanning = false }
+        do {
+            let found = try await service.scan()
+            devices = found
+                .map {
+                    WearableDiscovered(
+                        mac: WearableMac.normalize($0.id).isEmpty ? $0.id : WearableMac.normalize($0.id),
+                        name: $0.name.isEmpty ? L10n.t("wearable.unnamed", language) : $0.name,
+                        rssi: -127)
+                }
+                // 对齐 Android `prioritizeRingButtons`：扫描结束后一次性把 IZ18/LZ18 置顶。
+                // **不用 VEEPOO** 做判据——它是协议名，C16 手环也带（WEAR-015）。
+                .sorted { lhs, rhs in
+                    let lp = isRingName(lhs.name)
+                    let rp = isRingName(rhs.name)
+                    if lp != rp { return lp }
+                    return lhs.name.localizedCompare(rhs.name) == .orderedAscending
+                }
+            status = devices.isEmpty
+                ? L10n.t("wearable.status.none", language)
+                : L10n.t("wearable.status.found", language) + "（\(devices.count)）"
+        } catch {
+            errorText = friendly(error)
+            status = L10n.t("wearable.status.scanFailed", language)
+        }
+    }
+
+    private func isRingName(_ name: String) -> Bool {
+        let upper = name.uppercased()
+        return upper.contains("IZ18") || upper.contains("LZ18")
+    }
+
+    // MARK: - 连接
+
+    func connect(device: WearableDiscovered, session: SessionStore) async {
+        await connectMac(device.mac, nameHint: device.name, session: session)
+    }
+
+    /// 按 MAC 连接（对齐 Android `connectDeviceByMac`，含 MAC 规范化与非法提示）。
+    func connectByMac(session: SessionStore) async {
+        let normalized = WearableMac.normalize(macInput)
+        guard !normalized.isEmpty else {
+            status = L10n.t("wearable.mac.invalid", language)
+            errorText = L10n.t("wearable.mac.invalidDetail", language)
+            return
+        }
+        macInput = normalized
+        await connectMac(normalized, nameHint: "", session: session)
+    }
+
+    private func connectMac(_ rawMac: String, nameHint: String, session: SessionStore) async {
+        let mac = WearableMac.normalize(rawMac)
+        guard !mac.isEmpty else {
+            status = L10n.t("wearable.mac.invalid", language)
+            return
+        }
+        errorText = nil
+        status = L10n.t("wearable.status.connecting", language)
+        do {
+            try await service.connect(mac: mac, nameHint: nameHint)
+        } catch {
+            // 对齐 Android REC-019：连接超时/失败必须有明确出口，不能永远停在「正在连接…」
+            status = L10n.t("wearable.status.noResponse", language)
+            errorText = friendly(error)
+            return
+        }
+
+        // —— 密码校验（REC-018）：是否有密码能力先看平台身份 ——
+        var pwdOk = true
+        if DeviceIdentity.shared.requiresPassword(mac: mac) {
+            let saved = DevicePasswordStore.shared.password(for: mac)
+            pwdOk = await service.verifyPassword(saved)
+            if !pwdOk {
+                // 回退：本地缓存失败 → 邀请用户输入
+                passwordMac = mac
+                bindingPwdInput = ""
+                showBindingPassword = true
+                status = L10n.t("wearable.status.pwdWrong", language)
+                await service.disconnect()
+                return
+            }
+        }
+        guard pwdOk else { return }
+
+        // —— 连接成功：写身份 + 切当前设备（REC-020/REC-029）——
+        let name = nameHint.isEmpty ? L10n.t("wearable.device", language) : nameHint
+        let platform = platformOf(mac: mac, name: name)
+        let profile = profileOf(mac: mac, name: name)
+        DeviceIdentity.shared.save(mac: mac, platform: platform, profileId: profile, name: name)
+        activeMac = mac
+        connectedName = name
+        connectedProfileLabel = DeviceIdentity.SavedDevice(
+            mac: mac, name: name, platform: platform,
+            profileId: profile, boundAt: 0).profileLabel
+        status = L10n.t("wearable.status.connected", language) + "（\(name)）"
+        refreshCapabilities()
+
+        bindJustCompleted = true
+        refreshSavedDevices()
+
+        // —— 连上就绑定（WEAR-011）：不等「读到指标」——
+        await ensureBound(mac: mac, name: name, session: session)
+
+        // —— 必弹设置新密码（REC-022/REC-027）——
+        promptSetPasswordIfNeeded(mac: mac, name: name)
+
+        // —— 顺手读一次 ——
+        await readAndSyncInternal(session: session)
+    }
+
+    /// 提交用户输入的绑定密码（对齐 Android `showEnterPasswordDialog`）。
+    ///
+    /// **不要重连**（REC-031）：密码校验走已建立的 GATT 连接，重连会因设备未释放而超时。
+    func submitBindingPassword(session: SessionStore) async {
+        let typed = bindingPwdInput.trimmingCharacters(in: .whitespaces)
+        guard typed.count == 4, typed.allSatisfy(\.isNumber) else {
+            errorText = L10n.t("wearable.pwd.need4", language)
+            return
+        }
+        let ok = await service.verifyPassword(typed)
+        guard ok else {
+            errorText = L10n.t("wearable.pwd.wrong", language)
+            showBindingPassword = true
+            return
+        }
+        DevicePasswordStore.shared.save(typed, for: passwordMac)
+        bindingPwdInput = ""
+        showBindingPassword = false
+        status = L10n.t("wearable.status.pwdOk", language)
+        bindJustCompleted = true
+        refreshSavedDevices()
+        await ensureBound(mac: passwordMac, name: connectedName, session: session)
+        promptSetPasswordIfNeeded(mac: passwordMac, name: connectedName)
+    }
+
+    func cancelBindingPassword(language: String) {
+        status = L10n.t("wearable.status.cancelled", language)
+    }
+
+    // MARK: - 绑定归属（WEAR-011）
+
+    /// 只建归属、不依赖指标。指标稍后补报也不会丢归属。
+    private func ensureBound(mac: String, name: String, session: SessionStore) async {
+        guard !memberId.isEmpty else { return }
+        do {
+            let payload = try await APIClient.payload(
+                "/api/v1/devices/bind",
+                method: "POST",
+                body: [
+                    "member_id": memberId,
+                    "external_id": mac,
+                    "name": name,
+                    "platform": platformOf(mac: mac, name: name),
+                ],
+                token: session.token, language: session.language)
+            let data = APIClient.dict(payload)
+            if let id = data.str("id"), !id.isEmpty {
+                connectedDeviceId = id
+            }
+            DeviceIdentity.shared.markBound(mac: mac)
+            refreshSavedDevices()
+        } catch {
+            // 绑定失败不阻断读数（对齐 Android：界面提示原因，仍继续读）
+            errorText = L10n.t("wearable.status.unbound", language) + "：" + friendly(error)
+        }
+    }
+
+    // MARK: - 设新密码
+
+    private func promptSetPasswordIfNeeded(mac: String, name: String) {
+        guard !mac.isEmpty else { return }
+        // 用户主动连上来的必须走完设密；只有后台巡检才允许跳过已配置设备
+        if !bindJustCompleted, DevicePasswordStore.shared.isConfigured(for: mac) { return }
+        if pwdPrompted { return }
+        // 同一时刻只允许一个设置页，其余排队（REC-030）
+        if pwdGuideInFlight {
+            pendingPwdMac = mac
+            pendingPwdName = name
+            return
+        }
+        pwdGuideInFlight = true
+        pwdPrompted = true
+        passwordMac = mac
+        passwordDeviceName = name.isEmpty ? L10n.t("wearable.device", language) : name
+        showPasswordSetup = true
+    }
+
+    /// 设置页关闭后复位标记并处理排队（对齐 Android `onResume`）。
+    func passwordSetupDismissed() {
+        guard pwdGuideInFlight else { return }
+        pwdGuideInFlight = false
+        pwdPrompted = false
+        bindJustCompleted = false
+        let mac = pendingPwdMac
+        let name = pendingPwdName
+        pendingPwdMac = ""
+        pendingPwdName = ""
+        if !mac.isEmpty {
+            promptSetPasswordIfNeeded(mac: mac, name: name)
+        }
+    }
+
+    // MARK: - 读取
+
+    func readAndSync(session: SessionStore) async {
+        await readAndSyncInternal(session: session)
+    }
+
+    private func readAndSyncInternal(session: SessionStore) async {
+        guard service.isConnected else {
+            status = L10n.t("wearable.status.needConnect", language)
+            return
+        }
+        guard !reading else {
+            status = L10n.t("wearable.status.syncing", language)
+            return
+        }
+        reading = true
+        status = L10n.t("wearable.status.reading", language)
+        defer { reading = false }
+        do {
+            let value = try await service.readSnapshot()
+            snapshot = value
+            lastSyncAt = Date()
+            let count = await upload(snapshot: value, session: session)
+            status = count > 0
+                ? L10n.t("wearable.status.synced", language) + "（\(count)）"
+                : L10n.t("wearable.status.noData", language)
+            refreshCapabilities()
+            refreshSavedDevices()
+        } catch {
+            status = L10n.t("wearable.status.readFailed", language) + "：" + friendly(error)
+            errorText = friendly(error)
+        }
+    }
+
+    private func upload(snapshot value: WearableSnapshot, session: SessionStore) async -> Int {
+        let deviceId = connectedDeviceId.isEmpty
+            ? (savedDevices.first(where: { $0.mac == activeMac })?.mac ?? activeMac)
+            : connectedDeviceId
+        guard !deviceId.isEmpty, !value.metrics.isEmpty else { return 0 }
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/devices/\(deviceId)/sync",
+                method: "POST",
+                body: ["metrics": value.metrics.map(\.body)],
+                token: session.token, language: session.language)
+            return value.metrics.count
+        } catch {
+            return 0
+        }
+    }
+
+    // MARK: - 实测血压（对齐 Android measureBp）
+
+    func measureBp(session: SessionStore) async {
+        guard service.isConnected else {
+            status = L10n.t("wearable.status.needConnectBp", language)
+            return
+        }
+        guard !measuring else {
+            status = L10n.t("wearable.status.measuring", language)
+            return
+        }
+        measuring = true
+        showProgress = false
+        status = L10n.t("wearable.measure.bpRunning", language)
+        defer {
+            measuring = false
+            showProgress = false
+            progressPercent = 0
+        }
+        do {
+            guard let pair = try await service.measureBloodPressure() else {
+                status = L10n.t("wearable.measure.bpFailed", language)
+                return
+            }
+            let high = pair.systolic, low = pair.diastolic
+            status = L10n.t("wearable.measure.bpResult", language) + "：\(high)/\(low) mmHg"
+            measureTitle = L10n.t("wearable.measure.bpTitle", language)
+            measureAnalysis = bpAnalysis(high: high, low: low)
+            showMeasureResult = true
+            await uploadSingle(type: "blood_pressure", value: Double(high),
+                               valueText: "\(high)/\(low)", unit: "mmHg",
+                               session: session)
+        } catch {
+            status = L10n.t("wearable.measure.bpError", language) + "：" + friendly(error)
+        }
+    }
+
+    // MARK: - 实测体温（对齐 Android measureTemperature）
+
+    func measureTemperature(session: SessionStore) async {
+        guard service.isConnected else {
+            status = L10n.t("wearable.status.needConnectTemp", language)
+            return
+        }
+        guard !measuring else {
+            status = L10n.t("wearable.status.measuring", language)
+            return
+        }
+        measuring = true
+        showProgress = false
+        status = L10n.t("wearable.measure.tempRunning", language)
+        defer {
+            measuring = false
+            showProgress = false
+            progressPercent = 0
+        }
+        do {
+            guard let value = try await service.measureTemperature() else {
+                status = L10n.t("wearable.measure.tempFailed", language)
+                return
+            }
+            status = L10n.t("wearable.measure.tempResult", language)
+                + "：\(String(format: "%.1f", value)) ℃"
+            measureTitle = L10n.t("wearable.measure.tempTitle", language)
+            measureAnalysis = tempAnalysis(value)
+            showMeasureResult = true
+            await uploadSingle(type: "temperature", value: (value * 10).rounded() / 10,
+                               valueText: "", unit: "℃", session: session)
+        } catch {
+            status = L10n.t("wearable.measure.tempError", language) + "：" + friendly(error)
+        }
+    }
+
+    /// 单条实测指标上报（对齐 Android `uploadSingleMetric`）。
+    private func uploadSingle(type: String, value: Double, valueText: String,
+                              unit: String, session: SessionStore) async {
+        let mac = activeMac
+        guard !mac.isEmpty else { return }
+        var metric: [String: Any] = [
+            "type": type,
+            "value": value,
+            "unit": unit,
+            "start_at": ISO8601DateFormatter().string(from: Date()),
+            "source": platformOf(mac: mac, name: connectedName),
+        ]
+        if !valueText.isEmpty { metric["value_text"] = valueText }
+        let deviceId = connectedDeviceId.isEmpty ? mac : connectedDeviceId
+        _ = try? await APIClient.payload(
+            "/api/v1/devices/\(deviceId)/sync",
+            method: "POST",
+            body: ["metrics": [metric]],
+            token: session.token, language: session.language)
+    }
+
+    // MARK: - 解绑（两段式，对齐 Android）
+
+    func requestUnbind(session: SessionStore) {
+        let mac = activeMac.isEmpty
+            ? (savedDevices.first?.mac ?? "")
+            : activeMac
+        guard !mac.isEmpty else {
+            errorText = L10n.t("wearable.unbind.none", language)
+            return
+        }
+        showUnbindDialog = true
+    }
+
+    func unbindOnly(session: SessionStore) async {
+        await doUnbind(session: session, clearRequested: false,
+                       clearToken: "", clearResult: "not_attempted")
+    }
+
+    func unbindAndClear(session: SessionStore) async {
+        // 第 1 步：prepare 拿清除令牌 + 能力判定
+        guard !connectedDeviceId.isEmpty else {
+            errorText = L10n.t("wearable.clear.notBound", language)
+            await unbindOnly(session: session)
+            return
+        }
+        showProgress = true
+        progressPercent = 0
+        status = L10n.t("wearable.clear.sending", language)
+        do {
+            let payload = try await APIClient.payload(
+                "/api/v1/devices/unbind/prepare",
+                method: "POST",
+                body: ["device_id": connectedDeviceId,
+                       "clear_device_data": true],
+                token: session.token, language: session.language)
+            let data = APIClient.dict(payload)
+            let supported = data.flag("clear_supported")
+            let clearToken = data.str("clear_token") ?? ""
+            if !supported || clearToken.isEmpty {
+                // 型号不支持清除：只解绑并说明
+                errorText = L10n.t("wearable.clear.unsupported", language)
+                await doUnbind(session: session, clearRequested: true,
+                               clearToken: "", clearResult: "unsupported")
+                return
+            }
+            // iOS 侧不执行厂商清除指令（需 SDK 能力）；如实上报 no_response，
+            // **不得**谎称已清除——密码缓存也不会被清（对齐 Android 规则）。
+            await doUnbind(session: session, clearRequested: true,
+                           clearToken: clearToken, clearResult: "no_response")
+        } catch {
+            errorText = L10n.t("wearable.clear.prepareFailed", language) + "：" + friendly(error)
+        }
+        showProgress = false
+    }
+
+    private func doUnbind(session: SessionStore, clearRequested: Bool,
+                          clearToken: String, clearResult: String) async {
+        let mac = activeMac.isEmpty ? (savedDevices.first?.mac ?? "") : activeMac
+        guard !mac.isEmpty else { return }
+        let viaPrepare = clearRequested && !connectedDeviceId.isEmpty
+        let path = viaPrepare
+            ? "/api/v1/devices/unbind/confirm"
+            : "/api/v1/devices/unbind-external"
+        var body: [String: Any] = [:]
+        if viaPrepare {
+            body = ["device_id": connectedDeviceId,
+                    "clear_token": clearToken,
+                    "clear_result": clearResult,
+                    "clear_detail": ""]
+        } else {
+            body = ["external_id": mac, "member_id": memberId]
+        }
+        do {
+            _ = try await APIClient.payload(path, method: "POST", body: body,
+                                            token: session.token, language: session.language)
+            await service.disconnect()
+            // 密码缓存**只有确认恢复出厂才清**（REC-016 真机教训）
+            if clearResult == "cleared" {
+                DevicePasswordStore.shared.clear(for: mac)
+            }
+            DeviceIdentity.shared.clear(mac: mac)
+            activeMac = ""
+            connectedName = ""
+            connectedProfileLabel = nil
+            connectedDeviceId = ""
+            snapshot = nil
+            refreshSavedDevices()
+            status = L10n.t("wearable.status.disconnected", language)
+            errorText = unbindResultMessage(clearResult)
+        } catch {
+            errorText = L10n.t("wearable.unbind.failed", language) + "：" + friendly(error)
+        }
+    }
+
+    private func unbindResultMessage(_ clearResult: String) -> String {
+        switch clearResult {
+        case "cleared": return L10n.t("wearable.unbind.cleared", language)
+        case "no_response": return L10n.t("wearable.unbind.noResponse", language)
+        case "write_failed": return L10n.t("wearable.unbind.writeFailed", language)
+        case "unsupported": return L10n.t("wearable.unbind.unsupported", language)
+        default: return L10n.t("wearable.unbind.done", language)
+        }
+    }
+
+    func unbindOldDevice(session: SessionStore) async {
+        await unbindOnly(session: session)
+        showConflictDialog = false
+    }
+
+    // MARK: - 切换 / 断开
+
+    func switchTo(device: DeviceIdentity.SavedDevice, session: SessionStore) async {
+        guard device.mac.caseInsensitiveCompare(activeMac) != .orderedSame else {
+            errorText = L10n.t("wearable.alreadyActive", language)
+            return
+        }
+        await service.disconnect()
+        status = L10n.t("wearable.status.switching", language)
+        activeMac = device.mac
+        await connectMac(device.mac, nameHint: device.name, session: session)
+    }
+
+    func disconnect() async {
+        await service.disconnect()
+        activeMac = ""
+        connectedName = ""
+        connectedProfileLabel = nil
+        snapshot = nil
+        status = L10n.t("wearable.status.disconnected", language)
+    }
+
+    // MARK: - 能力位
+
+    private func refreshCapabilities() {
+        let profile = DeviceIdentity.shared.profileId(mac: activeMac)
+        // 对齐 Android：能力位优先，IZ18 的 ECG 恒支持（不得被 native 加载状态屏蔽）
+        supportsEcg = profile == "veepoo_iz18" || profile == "yucheng_ring" || profile.isEmpty
+        supportsBloodPressure = profile != "veepoo_c16"
+        supportsTemperature = profile != "veepoo_c16"
+        supportsWomenHealth = profile == "veepoo_iz18" || profile == "yucheng_ring"
+    }
+
+    func capabilityDescription(language: String) -> String {
+        var parts = [L10n.t("wearable.cap.base", language)]
+        if supportsBloodPressure { parts.append(L10n.t("wearable.cap.bp", language)) }
+        parts.append(L10n.t("wearable.cap.hrv", language))
+        if supportsBloodPressure { parts.append(L10n.t("wearable.cap.stress", language)) }
+        if supportsTemperature { parts.append(L10n.t("wearable.cap.temp", language)) }
+        return parts.joined(separator: "、") + L10n.t("wearable.cap.tail", language)
+    }
+
+    func syncStatusText(language: String) -> String {
+        guard let lastSyncAt else {
+            return L10n.t("wearable.sync.never", language)
+        }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "MM-dd HH:mm"
+        return L10n.t("wearable.sync.last", language) + "：" + formatter.string(from: lastSyncAt)
+    }
+
+    // MARK: - 工具
+
+    private func refreshSavedDevices() {
+        savedDevices = DeviceIdentity.shared.savedDevices()
+        if activeMac.isEmpty, let first = savedDevices.first {
+            activeMac = first.mac
+            connectedName = first.name
+            connectedProfileLabel = first.profileLabel
+        }
+    }
+
+    /// 对齐 Android `DeviceIdentity.platform` 的推断：Veepoo / yucheng / coolwear。
+    private func platformOf(mac: String, name: String) -> String {
+        let known = DeviceIdentity.shared.platform(mac: mac)
+        if !known.isEmpty { return known }
+        let lower = name.lowercased()
+        if lower.contains("k6") || lower.contains("coolwear") { return "coolwear" }
+        if lower.contains("yc") || lower.contains("yucheng") { return "yucheng" }
+        return "veepoo"
+    }
+
+    /// 对齐 Android `veepooProfileId`：认不出型号时返回空，**不默认 IZ18**。
+    private func profileOf(mac: String, name: String) -> String {
+        let known = DeviceIdentity.shared.profileId(mac: mac)
+        if !known.isEmpty { return known }
+        let lower = name.replacingOccurrences(of: " · Veepoo", with: "")
+            .trimmingCharacters(in: .whitespaces).lowercased()
+        if lower.contains("c16") || lower.contains("band")
+            || lower.contains("手环") || lower.hasPrefix("v80") {
+            return "veepoo_c16"
+        }
+        if lower.contains("iz18") || lower.contains("lz18")
+            || lower.contains("ring") || lower.contains("戒指") {
+            return "veepoo_iz18"
+        }
+        if lower.contains("k6") || lower.contains("coolwear") { return "coolwear_k6" }
+        return "veepoo"
+    }
+
+    private func friendly(_ error: Error) -> String {
+        APIClient.clean((error as? LocalizedError)?.errorDescription ?? error.localizedDescription)
+    }
+
+    // MARK: - 实测分析文案（对齐 Android bpAnalysisText / tempAnalysisText）
+
+    private func bpAnalysis(high: Int, low: Int) -> String {
+        let grade: String
+        let advice: String
+        if high >= 180 || low >= 110 {
+            grade = L10n.t("wearable.bp.grade3", language)
+            advice = L10n.t("wearable.bp.advice3", language)
+        } else if high >= 160 || low >= 100 {
+            grade = L10n.t("wearable.bp.grade2", language)
+            advice = L10n.t("wearable.bp.advice2", language)
+        } else if high >= 140 || low >= 90 {
+            grade = L10n.t("wearable.bp.grade1", language)
+            advice = L10n.t("wearable.bp.advice1", language)
+        } else if high >= 120 || low >= 80 {
+            grade = L10n.t("wearable.bp.highNormal", language)
+            advice = L10n.t("wearable.bp.adviceHighNormal", language)
+        } else {
+            grade = L10n.t("wearable.bp.normal", language)
+            advice = L10n.t("wearable.bp.adviceNormal", language)
+        }
+        let pulse = high - low
+        let pulseNote = (pulse >= 30 && pulse <= 50)
+            ? L10n.t("wearable.bp.pulseNormal", language)
+            : L10n.t("wearable.bp.pulseAbnormal", language)
+        return [
+            L10n.t("wearable.measure.bpResult", language) + "：\(high)/\(low) mmHg",
+            L10n.t("wearable.bp.grade", language) + "：" + grade,
+            L10n.t("wearable.bp.pulse", language) + "：\(pulse) mmHg" + pulseNote,
+            advice,
+            L10n.t("wearable.bp.disclaimer", language),
+        ].joined(separator: "\n\n")
+    }
+
+    private func tempAnalysis(_ value: Double) -> String {
+        let level: String
+        let advice: String
+        if value < 36.0 {
+            level = L10n.t("wearable.temp.low", language)
+            advice = L10n.t("wearable.temp.adviceLow", language)
+        } else if value < 37.3 {
+            level = L10n.t("wearable.temp.normal", language)
+            advice = L10n.t("wearable.temp.adviceNormal", language)
+        } else if value < 38.0 {
+            level = L10n.t("wearable.temp.lowFever", language)
+            advice = L10n.t("wearable.temp.adviceLowFever", language)
+        } else if value < 39.0 {
+            level = L10n.t("wearable.temp.midFever", language)
+            advice = L10n.t("wearable.temp.adviceMidFever", language)
+        } else {
+            level = L10n.t("wearable.temp.highFever", language)
+            advice = L10n.t("wearable.temp.adviceHighFever", language)
+        }
+        return [
+            L10n.t("wearable.measure.tempResult", language)
+                + "：\(String(format: "%.1f", value)) ℃",
+            L10n.t("wearable.temp.grade", language) + "：" + level,
+            advice,
+            L10n.t("wearable.temp.disclaimer", language),
+        ].joined(separator: "\n\n")
+    }
+}

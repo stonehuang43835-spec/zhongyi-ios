@@ -1,355 +1,484 @@
 import SwiftUI
 
-/// iOS 原生穿戴页：对齐 Android「我的 → 智能穿戴设备」的扫描/连接/断开/读取。
-/// 注意：当前 Windows 环境无 Xcode，本文件按现有 `WearableService` 协议编写，未编译验证。
-@MainActor
+/// 智能穿戴设备（iOS）——逐元素对齐 Android `YuchengRingActivity`（2946 行）。
+///
+/// 布局按 iOS 平台惯例（ScrollView + HeroCard + 系统导航栏），
+/// **功能与内容 100% 对齐**：六大区块、状态机、解绑两段式、实测血压/体温、
+/// 能力位显隐、MAC 规范化、扫描命名补漏、置顶规则、电量五态。
+///
+/// ⚠️ 环境说明：Windows 无 Xcode，本文件为**静态实现**，编译/真机验证须由 CI（macos-latest）完成。
 struct WearableNativeView: View {
-    @State private var service: WearableService = WearableAutoSync.shared.service
-    @State private var devices: [WearableDevice] = []
-    @State private var connected: WearableDevice?
-    @State private var status = "扫描以连接附近设备"
-    @State private var snapshot: WearableSnapshot?
-    @State private var busy = false
-    // 2026-12-11 P0: force device password setup after first binding
-    @State private var showPasswordSetup = false
-    @State private var passwordMac = ""
-    /// 2026-12-13（REC-018）：设备密码校验失败时，邀请用户输入绑定密码。
-    @State private var showBindingPassword = false
-    @State private var bindingPwdInput = ""
-    @State private var passwordDeviceName = ""
-    @State private var errorText: String?
+    @EnvironmentObject private var session: SessionStore
+    @StateObject private var model = WearablePageModel()
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                header
-                statusCard
-                scanCard
-                if !devices.isEmpty {
-                    devicesCard
+        ZStack {
+            Tokens.background.ignoresSafeArea()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    header
+                    statusCard          // 区块 2：连接状态卡
+                    connectCard         // 区块 3：连接操作卡
+                    healthCard          // 区块 4：健康数据卡
+                    savedDevicesSection // 区块 5：我的设备
+                    nearbySection       // 区块 6：附近设备
+                    k6FallbackCard
+                    if let error = model.errorText {
+                        Banner(text: error, tone: Tokens.hermes)
+                    }
+                    Text(L10n.t("wearable.footer", session.language))
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                if let snapshot {
-                    snapshotCard(snapshot)
-                }
-                if let errorText {
-                    Banner(text: errorText)
-                }
-                Text("Veepoo：校时后读电量/步数/睡眠/心率/血压/血氧/HRV/压力/体温；CoolWear K6：读电量/计步/心率/血氧/血压。读到的指标直接同步到健康档案。")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Tokens.sub)
-                    .fixedSize(horizontal: false, vertical: true)
+                .padding(Tokens.padding)
+                .padding(.bottom, 28)
             }
-            .padding(16)
-            .padding(.bottom, 24)
+            .refreshable { await model.load(session: session) }
         }
-        .background(Tokens.background.ignoresSafeArea())
-        .navigationTitle("智能穿戴设备")
+        .navigationTitle(model.title)
         .navigationBarTitleDisplayMode(.inline)
-        // 2026-12-11 P0: 首次绑定后强制设置设备新密码（出厂 0000 是公开值）
-        .sheet(isPresented: $showPasswordSetup) {
+        .task { await model.load(session: session) }
+        // 首次绑定后强制设置设备新密码（出厂 0000 是公开值）
+        .sheet(isPresented: $model.showPasswordSetup,
+               onDismiss: { model.passwordSetupDismissed() }) {
             NavigationStack {
-                DevicePwdSetupView(mac: passwordMac,
-                                   deviceId: connected?.id ?? "",
-                                   deviceName: passwordDeviceName,
+                DevicePwdSetupView(mac: model.passwordMac,
+                                   deviceId: model.connectedDeviceId,
+                                   deviceName: model.passwordDeviceName,
                                    force: true)
             }
         }
-        // 2026-12-13（REC-018）：设备已有自定义密码时，邀请用户输入绑定密码
-        .alert("输入设备绑定密码", isPresented: $showBindingPassword) {
-            TextField("4 位数字密码", text: $bindingPwdInput)
+        .alert(L10n.t("wearable.pwd.title", session.language),
+               isPresented: $model.showBindingPassword) {
+            TextField(L10n.t("wearable.pwd.placeholder", session.language),
+                      text: $model.bindingPwdInput)
                 .keyboardType(.numberPad)
-            Button("取消", role: .cancel) { bindingPwdInput = "" }
-            Button("确定") {
-                Task { await submitBindingPassword() }
+            Button(L10n.t("common.cancel", session.language), role: .cancel) {
+                model.bindingPwdInput = ""
+                model.cancelBindingPassword(language: session.language)
+            }
+            Button(L10n.t("common.confirm", session.language)) {
+                Task { await model.submitBindingPassword(session: session) }
             }
         } message: {
-            Text("这台设备已有密码，请输入当初设置的 4 位数字密码。若忘记了，可在设备菜单里恢复出厂后再连接（密码会变回 0000）。")
+            Text(L10n.t("wearable.pwd.message", session.language))
+        }
+        // 实测结果（血压分级 / 体温分级分析）
+        .alert(model.measureTitle, isPresented: $model.showMeasureResult) {
+            Button(L10n.t("common.confirm", session.language), role: .cancel) {}
+        } message: {
+            Text(model.measureAnalysis)
+        }
+        // 解绑两段式确认（对齐 Android confirmUnbindRing / confirmClearDeviceData）
+        .confirmationDialog(L10n.t("wearable.unbind.title", session.language),
+                            isPresented: $model.showUnbindDialog,
+                            titleVisibility: .visible) {
+            Button(L10n.t("wearable.unbind.only", session.language)) {
+                Task { await model.unbindOnly(session: session) }
+            }
+            Button(L10n.t("wearable.unbind.clear", session.language), role: .destructive) {
+                model.showClearConfirm = true
+            }
+            Button(L10n.t("common.cancel", session.language), role: .cancel) {}
+        } message: {
+            Text(L10n.t("wearable.unbind.message", session.language))
+        }
+        .alert(L10n.t("wearable.clear.title", session.language),
+               isPresented: $model.showClearConfirm) {
+            Button(L10n.t("common.cancel", session.language), role: .cancel) {}
+            Button(L10n.t("wearable.clear.confirm", session.language), role: .destructive) {
+                Task { await model.unbindAndClear(session: session) }
+            }
+        } message: {
+            Text(L10n.t("wearable.clear.message", session.language))
+        }
+        // 设备冲突（已绑定其他设备）
+        .alert(L10n.t("wearable.conflict.title", session.language),
+               isPresented: $model.showConflictDialog) {
+            Button(L10n.t("common.cancel", session.language), role: .cancel) {}
+            Button(L10n.t("wearable.conflict.unbindOld", session.language), role: .destructive) {
+                Task { await model.unbindOldDevice(session: session) }
+            }
+        } message: {
+            Text(model.conflictMessage)
         }
     }
 
+    // MARK: - 区块 1：顶部
+
     private var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text("SMART WEARABLE")
-                .font(.system(size: 11, weight: .bold))
-                .tracking(1.2)
-                .foregroundStyle(Tokens.purple)
-            Text("智能穿戴设备")
-                .font(.system(size: 26, weight: .bold))
-                .foregroundStyle(Tokens.ink)
-            Text("同时支持 Veepoo 系列（IZ18/C16 等）与 CoolWear K6 手环：扫描 / 连接 / 读取并同步到健康档案。")
-                .font(.system(size: 13))
-                .foregroundStyle(Tokens.sub)
-        }
+        PageHeader(
+            eyebrow: L10n.t("wearable.eyebrow", session.language),
+            title: model.title,
+            subtitle: L10n.t("wearable.subtitle", session.language))
     }
+
+    // MARK: - 区块 2：连接状态卡
 
     private var statusCard: some View {
         HeroCard {
-            HStack(spacing: 10) {
-                IconCircle(systemName: "applewatch", tint: connected == nil ? Tokens.sub : Tokens.green)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(connected?.name ?? "未连接设备")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(Tokens.ink)
-                    Text(status)
-                        .font(.system(size: 11))
-                        .foregroundStyle(Tokens.sub)
-                }
-                Spacer()
-                if let connected {
-                    Text(connected.profileId)
-                        .font(.system(size: 10))
-                        .foregroundStyle(Tokens.purple)
-                }
-            }
-        }
-    }
-
-    private var scanCard: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "附近设备")
+            VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 10) {
-                    Button {
-                        Task { await scan() }
-                    } label: {
-                        Text(busy ? "扫描中…" : "扫描穿戴设备")
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 44)
-                            .background(Tokens.purple)
-                            .clipShape(Capsule())
-                    }
-                    .disabled(busy)
-                    .buttonStyle(.plain)
-
-                    if connected != nil {
-                        Button {
-                            Task { await disconnect() }
-                        } label: {
-                            Text("断开")
-                                .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(Tokens.hermes)
-                                .frame(width: 84, height: 44)
-                                .background(Tokens.hermes.opacity(0.12))
-                                .clipShape(Capsule())
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                if connected != nil {
-                    Button {
-                        Task { await readAndSync() }
-                    } label: {
-                        Text(busy ? "读取中…" : "读取并同步到健康档案")
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(Tokens.purpleDeep)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 44)
-                            .background(Tokens.lavender)
-                            .clipShape(Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(busy)
-                }
-                if busy {
-                    LoadingBar()
-                }
-            }
-        }
-    }
-
-    private var devicesCard: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "扫描结果")
-                ForEach(devices) { device in
-                    HStack(spacing: 10) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(device.name)
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundStyle(Tokens.ink)
-                            Text("\(device.profileId) · \(device.id)")
+                    IconCircle(systemName: "applewatch",
+                               tint: model.isConnected ? Tokens.green : Tokens.sub)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(model.connectedName.isEmpty
+                             ? L10n.t("wearable.notConnected", session.language)
+                             : model.connectedName)
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(model.measuring ? Tokens.hermes : Tokens.ink)
+                        if let profile = model.connectedProfileLabel {
+                            Text(profile)
                                 .font(.system(size: 10))
-                                .foregroundStyle(Tokens.sub)
+                                .foregroundStyle(Tokens.purple)
                         }
-                        Spacer()
-                        Button("连接") {
-                            Task { await connect(device) }
+                    }
+                    Spacer()
+                }
+                // 状态文案（测量中为爱马仕橙）
+                Text(model.status)
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(model.measuring ? Tokens.hermes : Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                // 真实设备进度条（对齐 Android measureBar，0–100）
+                if model.showProgress {
+                    ProgressView(value: Double(model.progressPercent), total: 100)
+                        .tint(Tokens.hermes)
+                        .padding(.top, 2)
+                }
+                // 提示（对齐 Android statusHint）
+                Text(model.statusHint)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    // MARK: - 区块 3：连接操作卡
+
+    private var connectCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(model.title == L10n.t("wearable.title", session.language)
+                     ? L10n.t("wearable.connectDevice", session.language)
+                     : L10n.t("wearable.connectTarget", session.language) + model.title)
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Tokens.ink)
+                Text(L10n.t("wearable.connectDesc", session.language))
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                PrimaryButton(title: model.scanning
+                              ? L10n.t("wearable.scanning", session.language)
+                              : L10n.t("wearable.scan", session.language),
+                              enabled: !model.scanning) {
+                    Task { await model.startScan(session: session) }
+                }
+
+                Divider().overlay(Tokens.border)
+
+                Text(L10n.t("wearable.manual", session.language))
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(Tokens.ink)
+                InputField(placeholder: L10n.t("wearable.macHint", session.language),
+                           text: $model.macInput)
+                GhostButton(title: L10n.t("wearable.connectByMac", session.language),
+                            icon: "link") {
+                    Task { await model.connectByMac(session: session) }
+                }
+
+                Divider().overlay(Tokens.border)
+
+                GhostButton(title: L10n.t("wearable.disconnect", session.language),
+                            icon: "bolt.slash") {
+                    Task { await model.disconnect() }
+                }
+                GhostButton(title: L10n.t("wearable.unbind", session.language),
+                            icon: "xmark.circle") {
+                    model.requestUnbind(session: session)
+                }
+            }
+        }
+    }
+
+    // MARK: - 区块 4：健康数据卡
+
+    private var healthCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                Text(L10n.t("wearable.healthData", session.language))
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Tokens.ink)
+                // 能力位驱动的描述（对齐 Android 动态拼接）
+                Text(model.capabilityDescription(language: session.language))
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(model.syncStatusText(language: session.language))
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                PrimaryButton(title: model.reading
+                              ? L10n.t("wearable.reading", session.language)
+                              : L10n.t("wearable.readNow", session.language),
+                              enabled: !model.reading) {
+                    Task { await model.readAndSync(session: session) }
+                }
+
+                // 主动实测：能力位不支持则不显示（对齐 Android caps 驱动）
+                if model.supportsBloodPressure || model.supportsTemperature {
+                    HStack(spacing: 8) {
+                        if model.supportsBloodPressure {
+                            GhostButton(title: L10n.t("wearable.measureBp", session.language),
+                                        icon: "heart.text.square") {
+                                Task { await model.measureBp(session: session) }
+                            }
                         }
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(Tokens.purple)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 7)
-                        .background(Tokens.purpleSoft)
-                        .clipShape(Capsule())
+                        if model.supportsTemperature {
+                            GhostButton(title: L10n.t("wearable.measureTemp", session.language),
+                                        icon: "thermometer") {
+                                Task { await model.measureTemperature(session: session) }
+                            }
+                        }
+                    }
+                }
+
+                NavigationLink { DeviceCapabilitiesView() } label: {
+                    GhostButtonLabel(title: L10n.t("wearable.capabilities", session.language),
+                                     icon: "slider.horizontal.3")
+                }
+                .buttonStyle(.plain)
+
+                HStack(spacing: 8) {
+                    if model.supportsWomenHealth {
+                        NavigationLink { WomenHealthView() } label: {
+                            GhostButtonLabel(title: L10n.t("wearable.women", session.language),
+                                             icon: "calendar")
+                        }
                         .buttonStyle(.plain)
+                    }
+                    // ECG 入口只看能力位，不看 native 是否加载（P0：硬件能力禁止屏蔽）
+                    if model.supportsEcg {
+                        NavigationLink { EcgMeasureView() } label: {
+                            GhostButtonLabel(title: L10n.t("wearable.ecg", session.language),
+                                             icon: "waveform.path.ecg")
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+
+                // 本次读取快照
+                if let snapshot = model.snapshot {
+                    Divider().overlay(Tokens.border)
+                    Text(L10n.t("wearable.thisRead", session.language))
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(Tokens.ink)
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()),
+                                        GridItem(.flexible())], spacing: 10) {
+                        metricCell(L10n.t("wearable.metric.battery", session.language),
+                                   snapshot.battery.map { "\($0)%" } ?? "--")
+                        metricCell(L10n.t("wearable.metric.steps", session.language),
+                                   snapshot.steps.map(String.init) ?? "--")
+                        metricCell(L10n.t("wearable.metric.hr", session.language),
+                                   snapshot.heartRate.map { "\($0) bpm" } ?? "--")
+                        metricCell(L10n.t("wearable.metric.bp", session.language),
+                                   snapshot.bloodPressure ?? "--")
+                        metricCell(L10n.t("wearable.metric.spo2", session.language),
+                                   snapshot.spo2.map { "\($0)%" } ?? "--")
+                        metricCell(L10n.t("wearable.metric.sleep", session.language),
+                                   snapshot.sleepHours.map { String(format: "%.1f h", $0) } ?? "--")
+                        metricCell(L10n.t("wearable.metric.hrv", session.language),
+                                   snapshot.hrv.map { String(format: "%.0f ms", $0) } ?? "--")
+                        metricCell(L10n.t("wearable.metric.stress", session.language),
+                                   snapshot.stress.map { "\($0)" } ?? "--")
+                        metricCell(L10n.t("wearable.metric.temp", session.language),
+                                   snapshot.temperature.map { String(format: "%.1f ℃", $0) } ?? "--")
                     }
                 }
             }
         }
     }
 
-    private func snapshotCard(_ value: WearableSnapshot) -> some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "本次读取")
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                    metric("电量", value.battery.map { "\($0)%" } ?? "--")
-                    metric("步数", value.steps.map(String.init) ?? "--")
-                    metric("心率", value.heartRate.map { "\($0) bpm" } ?? "--")
-                    metric("血压", value.bloodPressure ?? "--")
-                    metric("血氧", value.spo2.map { "\($0)%" } ?? "--")
-                    metric("睡眠", value.sleepHours.map { String(format: "%.1f h", $0) } ?? "--")
-                    metric("HRV", value.hrv.map { String(format: "%.0f ms", $0) } ?? "--")
-                    metric("压力", value.stress.map { "\($0)" } ?? "--")
-                    metric("体温", value.temperature.map { String(format: "%.1f ℃", $0) } ?? "--")
-                }
-                if let last = WearableSyncService.shared.lastSyncAt {
-                    Text("最近同步：\(last.formatted(date: .omitted, time: .shortened))")
-                        .font(.system(size: 11))
-                        .foregroundStyle(Tokens.sub)
-                }
-            }
-        }
-    }
-
-    private func metric(_ title: String, _ value: String) -> some View {
+    private func metricCell(_ title: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.system(size: 11)).foregroundStyle(Tokens.sub)
             Text(value).font(.system(size: 16, weight: .semibold)).foregroundStyle(Tokens.ink)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    @MainActor
-    private func scan() async {
-        busy = true
-        errorText = nil
-        defer { busy = false }
-        do {
-            devices = try await service.scan()
-            status = devices.isEmpty ? "未发现设备" : "发现 \(devices.count) 台设备"
-        } catch {
-            errorText = error.localizedDescription
-            status = "扫描失败"
-        }
-    }
+    // MARK: - 区块 5：我的设备
 
-    @MainActor
-    private func connect(_ device: WearableDevice) async {
-        busy = true
-        errorText = nil
-        defer { busy = false }
-        do {
-            try await service.connect(device)
-            // 2026-12-13（REC-018，用户指定流程）：连接后必须先用**当前密码**校验。
-            // 是 0000 → 直接通过，随后引导设置新密码；
-            // 不是 0000 → 邀请用户输入绑定密码（旧实现完全没校验，密码不对时读数静默失败）。
-            let savedPwd = DevicePasswordStore.shared.password(for: device.id)
-            // 2026-12-13（REC-029）：没有密码能力的型号（K6/YC）不做密码校验，
-            // 否则会被误判成"密码错误"而永远连不上。
-            var pwdOk = true
-            if DeviceIdentity.shared.requiresPassword(mac: device.id)
-                || DeviceIdentity.shared.platform(mac: device.id).isEmpty {
-                pwdOk = await service.verifyPassword(savedPwd)
+    @ViewBuilder
+    private var savedDevicesSection: some View {
+        if !model.savedDevices.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                SectionTitle(title: L10n.t("wearable.myDevices", session.language))
+                ForEach(model.savedDevices) { device in
+                    SavedDeviceCard(device: device,
+                                    isActive: device.mac.caseInsensitiveCompare(
+                                        model.activeMac) == .orderedSame)
+                        .onTapGesture {
+                            Task { await model.switchTo(device: device, session: session) }
+                        }
+                }
             }
-            if !pwdOk {
-                connected = nil
-                try? await service.disconnect()
-                passwordMac = device.id
-                bindingPwdInput = ""
-                showBindingPassword = true
-                status = "设备密码不正确，请输入绑定密码后重试"
-                return
+        }
+    }
+
+    // MARK: - 区块 6：附近设备
+
+    private var nearbySection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionTitle(title: L10n.t("wearable.nearby", session.language))
+            Text(L10n.t("wearable.nearbyHint", session.language))
+                .font(.system(size: 12))
+                .foregroundStyle(Tokens.sub)
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(model.devices) { device in
+                DiscoveredDeviceCard(device: device) {
+                    Task { await model.connect(device: device, session: session) }
+                }
             }
-            connected = device
-            WearableAutoSync.shared.noteConnected(device)
-            // 2026-12-13（REC-029）：按 MAC 记录真实平台身份，避免多厂商互相覆盖。
-            DeviceIdentity.shared.save(mac: device.id,
-                                       platform: identityPlatform(for: device),
-                                       profileId: device.profileId,
-                                       name: device.name)
-            status = "已连接 \(device.name)"
-            // 2026-12-11 P0: first binding must set a 4-digit password,
-            // otherwise factory 0000 lets any App connect this device.
-            if !DevicePasswordStore.shared.isConfigured(for: device.id) {
-                passwordDeviceName = device.name
-                passwordMac = device.id
-                showPasswordSetup = true
+            if model.scanning && model.devices.isEmpty {
+                LoadingBar()
             }
-            snapshot = try? await service.readSnapshot()
-            if let snapshot {
-                let count = (try? await WearableSyncService.shared.upload(snapshot: snapshot, device: device)) ?? 0
-                status = count > 0 ? "已连接并同步 \(count) 项到健康档案" : "已连接，未读到可同步数据"
+        }
+    }
+
+    private var k6FallbackCard: some View {
+        HeroCard {
+            HStack(spacing: 10) {
+                IconCircle(systemName: "applewatch", tint: Tokens.purple)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L10n.t("wearable.k6.title", session.language))
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(Tokens.ink)
+                    Text(L10n.t("wearable.k6.subtitle", session.language))
+                        .font(.system(size: 9))
+                        .foregroundStyle(Tokens.sub)
+                }
+                Spacer()
+                Text(L10n.t("wearable.k6.scan", session.language))
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(Tokens.purpleDeep)
             }
-        } catch {
-            errorText = error.localizedDescription
+        }
+        .onTapGesture {
+            Task { await model.startScan(session: session) }
         }
     }
+}
 
-    /// 提交用户输入的绑定密码（2026-12-13，REC-018）。
-    ///
-    /// <p>校验通过则保存到本地并重新连接设备；失败提示用户重试。
-    /// 成功连接后若该设备仍未设置自定义密码，会自动引导去设置新密码。</p>
-    @MainActor
-    private func submitBindingPassword() async {
-        let typed = bindingPwdInput.trimmingCharacters(in: .whitespaces)
-        guard typed.count == 4, typed.allSatisfy({ $0.isNumber }) else {
-            errorText = "请输入 4 位数字密码"
-            return
-        }
-        let mac = passwordMac
-        let ok = await service.verifyPassword(typed)
-        guard ok else {
-            errorText = "密码不正确，请重新输入"
-            showBindingPassword = true
-            return
-        }
-        DevicePasswordStore.shared.save(typed, for: mac)
-        bindingPwdInput = ""
-        // 密码正确：用新密码重新发起连接（会走完整的引导流程）
-        if let device = devices.first(where: { $0.id == mac }) {
-            await connect(device)
-        } else {
-            status = "密码已保存，请重新点连接"
+// MARK: - 子组件
+
+/// 已保存设备卡（对齐 Android `renderSavedDevices` 的行）。
+private struct SavedDeviceCard: View {
+    let device: DeviceIdentity.SavedDevice
+    let isActive: Bool
+
+    var body: some View {
+        HeroCard {
+            HStack(spacing: 10) {
+                IconCircle(systemName: "applewatch", tint: Tokens.purple)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(device.name)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(Tokens.ink)
+                    Text("\(device.profileLabel) · \(isActive ? "当前设备" : "已绑定") · \(device.mac)")
+                        .font(.system(size: 9))
+                        .foregroundStyle(isActive ? Tokens.purpleDeep : Tokens.sub)
+                }
+                Spacer()
+                Text(isActive ? "当前" : "切换")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(Tokens.purpleDeep)
+            }
         }
     }
+}
 
+/// 扫描到的设备卡（对齐 Android `addDevice`：名称 + MAC·RSSI + 「连接」）。
+private struct DiscoveredDeviceCard: View {
+    let device: WearableDiscovered
+    let onConnect: () -> Void
+    @EnvironmentObject private var session: SessionStore
 
-    /// 推断设备的平台标识（REC-029）。
-    private func identityPlatform(for device: WearableDevice) -> String {
-        let lower = device.name.lowercased()
-        if device.profileId.hasPrefix("cool") || lower.contains("k6") || lower.contains("qw") {
-            return "coolwear"
+    var body: some View {
+        HeroCard {
+            HStack(spacing: 10) {
+                IconCircle(systemName: "dot.radiowaves.left.and.right", tint: Tokens.purple)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(device.name)
+                        .font(.system(size: 13, weight: .bold))
+                        .foregroundStyle(Tokens.ink)
+                    Text("\(device.mac) · \(device.rssi) dBm")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.sub)
+                }
+                Spacer()
+                Button {
+                    onConnect()
+                } label: {
+                    Text(L10n.t("wearable.action.connect", session.language))
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
         }
-        if device.profileId.hasPrefix("yucheng") || lower.contains("yc") {
-            return "yucheng"
-        }
-        return "veepoo"
     }
+}
 
-    @MainActor
-    private func readAndSync() async {
-        guard let device = connected else { return }
-        busy = true
-        errorText = nil
-        defer { busy = false }
-        do {
-            let snapshot = try await service.readSnapshot()
-            self.snapshot = snapshot
-            let count = try await WearableSyncService.shared.upload(snapshot: snapshot, device: device)
-            status = count > 0 ? "已同步 \(count) 项到健康档案" : "未读到可同步数据"
-        } catch {
-            errorText = error.localizedDescription
-        }
-    }
+/// GhostButton 的纯标签形态（用于嵌进 NavigationLink）。
+private struct GhostButtonLabel: View {
+    let title: String
+    let icon: String
 
-    @MainActor
-    private func disconnect() async {
-        await service.disconnect()
-        WearableAutoSync.shared.noteDisconnected()
-        connected = nil
-        snapshot = nil
-        status = "已断开"
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon).font(.system(size: 14))
+            Text(title).font(.system(size: 12, weight: .medium))
+        }
+        .foregroundStyle(Tokens.purpleDeep)
+        .frame(maxWidth: .infinity)
+        .frame(minHeight: 42)
+        .background(Tokens.lavender)
+        .clipShape(Capsule())
     }
+}
+
+/// GhostButton 的纯标签形态（用于嵌进 NavigationLink）。
+private struct GhostButtonLabel: View {
+    let title: String
+    let icon: String
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon).font(.system(size: 14))
+            Text(title).font(.system(size: 12, weight: .medium))
+        }
+        .foregroundStyle(Tokens.purpleDeep)
+        .frame(maxWidth: .infinity)
+        .frame(minHeight: 42)
+        .background(Tokens.lavender)
+        .clipShape(Capsule())
+    }
+}
+
+/// 扫描到的一台设备（对齐 Android `ScanDeviceBean` 的展示字段）。
+struct WearableDiscovered: Identifiable, Hashable {
+    let mac: String
+    let name: String
+    let rssi: Int
+    var id: String { mac }
 }

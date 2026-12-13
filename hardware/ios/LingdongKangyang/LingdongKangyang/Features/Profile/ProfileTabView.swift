@@ -175,6 +175,11 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow("用药咨询", "pills.fill", "药名 / 剂量 / 相互作用", MedicineConsultView())
                 Divider().background(Tokens.border)
+                // 2026-12-13 iOS 一致性：补齐 Android `MedicationRecordActivity`
+                // （首页「AI 今日行动 → 用药提醒」同一功能，iOS 侧此前完全没有入口）。
+                navRow(L10n.t("medication.title", session.language), "list.bullet.clipboard.fill",
+                       L10n.t("medication.entryTrailing", session.language), MedicationRecordView())
+                Divider().background(Tokens.border)
                 navRow("我的知识库", "tray.full.fill", "私库资料 / 提问", PrivateKbView())
                 Divider().background(Tokens.border)
                 navRow("本周小结", "chart.bar.doc.horizontal.fill", "本周身体与睡眠回顾", WeeklyStoryView())
@@ -187,6 +192,11 @@ struct ProfileTabView: View {
                 .buttonStyle(.plain)
                 Divider().background(Tokens.border)
                 navRow("语音机器人", "waveform.circle.fill", "音色 / 离线包 / 唤醒词", VoiceRobotView())
+                Divider().background(Tokens.border)
+                // 2026-12-13 iOS 一致性：补齐 Android `WakePhraseActivity`
+                // （自定义唤醒词与结束语；唤醒守护锁定常驻）。
+                navRow(L10n.t("wake.title", session.language), "mic.badge.plus",
+                       L10n.t("wake.end.label", session.language), WakePhraseView())
                 Divider().background(Tokens.border)
                 navRow("语音记录", "waveform", "识别结果 / 转成提醒", VoiceHistoryView())
                 Divider().background(Tokens.border)
@@ -204,7 +214,9 @@ struct ProfileTabView: View {
                 Divider().background(Tokens.border)
                 navRow("报个平安", "hand.thumbsup.fill", "起床 / 出门 / 回来 / 平安", CheckInView())
                 Divider().background(Tokens.border)
-                navRow("老人外出定位", "location.fill", "65+ / 每 30 分钟 / 家庭提醒", ElderLocationSettingsView())
+                // 2026-12-13 iOS 一致性：对齐 Android `ElderLocationHomeActivity`
+                // ——先进入口页，再由用户选「外出设置 / 外出记录」（两个菜单分开）。
+                navRow("老人外出定位", "location.fill", "设置 / 记录 / 家庭提醒", ElderLocationHomeView())
                 Divider().background(Tokens.border)
                 navRow("外出记录", "map.fill", "最近 7 天位置与查询", ElderLocationRecordsView())
                 Divider().background(Tokens.border)
@@ -225,6 +237,11 @@ struct ProfileTabView: View {
                 navRow(L10n.t("profile.consent", session.language), "checkmark.shield.fill", "健康咨询授权", ConsentView())
                 Divider().background(Tokens.border)
                 navRow("全部服务", "square.grid.2x2.fill", "工具与入口", ServiceHubView())
+                Divider().background(Tokens.border)
+                // 2026-12-13 iOS 一致性：补齐 Android `OtherServicesActivity`
+                // （「我的 → 其他」二级菜单：照护与家人 / 健康与记录 / 语音与辅助 / 设置与授权）。
+                navRow(L10n.t("other.title", session.language), "ellipsis.circle.fill",
+                       L10n.t("other.subtitle", session.language), OtherServicesView())
                 Divider().background(Tokens.border)
                 Button { showLanguage = true } label: {
                     rowContent(L10n.t("profile.language", session.language), "globe", currentLanguageName)

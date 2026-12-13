@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 import CoreBluetooth
 
 #if canImport(BluetoothLibrary)
@@ -50,8 +50,7 @@ final class CoolWearWearableService: WearableService {
     }
 
     func connect(_ device: WearableDevice) async throws {
-        guard let item = scanned[device.id], let cb = item.peripheral else { throw WearableError.notConnected }
-        startObserving()
+        guard let item = scanned[device.id], let cb = item.peripheral else { throw WearableError.notConnected }        startObserving()
         let flag = OnceFlag()
         let ok: Bool = await withCheckedContinuation { continuation in
             let center = NotificationCenter.default
@@ -161,6 +160,22 @@ final class CoolWearWearableService: WearableService {
     /// 2026-12-13（REC-018）：K6 暂无密码校验能力，按不支持处理（false）。
     func verifyPassword(_ password: String) async -> Bool { false }
 
+    /// 按 MAC 连接（对齐 Android `connectDeviceByMac`）。
+    /// K6 的 SDK 以 `deviceID` 索引已扫描设备；未扫描过则无法按 MAC 直连，显式报错。
+    func connect(mac: String, nameHint: String) async throws {
+        let key = scanned.keys.first { $0.caseInsensitiveCompare(mac) == .orderedSame }
+        guard let key, let item = scanned[key] else {
+            throw WearableError.notConnected
+        }
+        try await connect(WearableDevice(id: key,
+                                         name: item.name() ?? nameHint,
+                                         profileId: "coolwear_k6"))
+    }
+
+    /// K6 产品能力不含主动实测血压/体温（对齐 Android：K6 只读历史值）。
+    func measureBloodPressure() async throws -> (systolic: Int, diastolic: Int)? { nil }
+    func measureTemperature() async throws -> Double? { nil }
+
     func disconnect() async {
         product.connect.cancel()
         connected = false
@@ -186,8 +201,13 @@ final class CoolWearWearableService: WearableService {
     var isConnected: Bool { false }
     func scan() async throws -> [WearableDevice] { throw WearableError.sdkUnavailable }
     func connect(_ device: WearableDevice) async throws { throw WearableError.sdkUnavailable }
+    func connect(mac: String, nameHint: String) async throws { throw WearableError.sdkUnavailable }
     func readSnapshot() async throws -> WearableSnapshot { throw WearableError.sdkUnavailable }
     func setPassword(_ password: String) async -> Bool { false }
+    func verifyPassword(_ password: String) async -> Bool { false }
+    /// K6 无血压/体温测量能力（对齐 Android：K6 只读电量/计步/心率/血氧/血压历史值）。
+    func measureBloodPressure() async throws -> (systolic: Int, diastolic: Int)? { nil }
+    func measureTemperature() async throws -> Double? { nil }
 
     func disconnect() async {}
 }

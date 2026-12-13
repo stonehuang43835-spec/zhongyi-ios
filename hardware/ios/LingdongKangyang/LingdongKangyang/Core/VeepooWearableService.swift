@@ -78,10 +78,74 @@ final class VeepooWearableService: WearableService {
         let lower = name.lowercased()
         if lower.contains("iz18") { return "veepoo_iz18" }
         if lower.contains("smart band") || lower.contains("c16") { return "veepoo_c16" }
+        // 2026-12-13（对齐 Android veepooProfileId）：认不出型号时不要默认成 IZ18 戒指。
+        // 旧实现回落 "veepoo_iz18"，于是任何名字不规范的同协议设备都被标成 IZ18，
+        // 正是「扫描到 Smart band·Veepoo，界面却说 IZ18」的直接原因。
         return "veepoo"
     }
 
     // MARK: - 连接
+
+    /// 按 MAC 连接（对齐 Android `connectDeviceByMac`）。
+    ///
+    /// <p>优先复用已扫描到的 SDK 模型；未扫描过时退回「先扫一轮再匹配」，
+    /// 因为 Veepoo SDK 的连接接口必须拿到 `VPPeripheralModel`。</p>
+    func connect(mac: String, nameHint: String) async throws {
+        let normalized = WearableMac.normalize(mac)
+        guard !normalized.isEmpty else { throw WearableError.notConnected }
+
+        if let key = scanned.keys.first(where: {
+            WearableMac.normalize($0) == normalized
+        }), let model = scanned[key] {
+            try await connectModel(model, fallbackName: nameHint, fallbackId: key)
+            return
+        }
+        // 未在缓存里：再扫一轮（8 秒）找这台 MAC。
+        _ = try? await scan()
+        if let key = scanned.keys.first(where: {
+            WearableMac.normalize($0) == normalized
+        }), let model = scanned[key] {
+            try await connectModel(model, fallbackName: nameHint, fallbackId: key)
+            return
+        }
+        throw WearableError.notConnected
+    }
+
+    private func connectModel(_ model: VPPeripheralModel, fallbackName: String, fallbackId: String) async throws {
+        guard let manager = VPBleCentralManage.sharedBleManager() as? VPBleCentralManage else {
+            throw WearableError.sdkUnavailable
+        }
+        let device = WearableDevice(
+            id: fallbackId,
+            name: (model.deviceName as String).isEmpty ? fallbackName : model.deviceName as String,
+            profileId: Self.profileId(for: model.deviceName as String))
+        let flag = OnceFlag()
+        let ok: Bool = await withCheckedContinuation { continuation in
+            manager.veepooSDKConnectDevice(model) { [weak self] state in
+                guard let self else { return }
+                self.stateLock.lock()
+                self.lastStateRaw = state.rawValue
+                self.stateLock.unlock()
+                switch state.rawValue {
+                case 4:
+                    flag.fire { continuation.resume(returning: true) }
+                case 0, 3, 5, 6:
+                    flag.fire { continuation.resume(returning: false) }
+                default:
+                    break
+                }
+            }
+        }
+        guard ok else { throw WearableError.notConnected }
+        connected = true
+        connectedAddress = (model.deviceAddress as String).isEmpty
+            ? device.id : model.deviceAddress as String
+        connectedName = device.name
+        connectedProfile = device.profileId
+        let password = await DevicePasswordStore.shared.password(for: connectedAddress)
+        _ = await verifyPassword(password)
+        await syncDeviceTime()
+    }
 
     func connect(_ device: WearableDevice) async throws {
         guard let model = scanned[device.id] else { throw WearableError.notConnected }
@@ -429,6 +493,36 @@ final class VeepooWearableService: WearableService {
             }
         }
         return result
+    }
+
+    // MARK: - 主动实测（对齐 Android measureBp / measureTemperature）
+
+    /// 静息实测血压。设备历史血压是周期估算值，用户想要「此刻」的值走这里。
+    ///
+    /// <p>返回 nil 的情形与 Android 一致：未连接、设备不支持、超时、未佩戴、电量不足。
+    /// 调用方应据 `throws` 与 nil 分别给出提示。</p>
+    func measureBloodPressure() async throws -> (systolic: Int, diastolic: Int)? {
+        guard connected else { throw WearableError.notConnected }
+        guard let peripheral = currentPeripheral() else { throw WearableError.sdkUnavailable }
+        guard let raw = await testBloodPressure(peripheral) else { return nil }
+        let parts = raw.split(separator: "/")
+        guard parts.count == 2,
+              let high = Int(parts[0]), let low = Int(parts[1]),
+              high > 0, low > 0, high > low else { return nil }
+        return (systolic: high, diastolic: low)
+    }
+
+    /// 实测体温（约 30–60 秒），单位 ℃。返回 nil 表示不支持/超时/传感器异常。
+    func measureTemperature() async throws -> Double? {
+        guard connected else { throw WearableError.notConnected }
+        guard let peripheral = currentPeripheral() else { throw WearableError.sdkUnavailable }
+        return await testTemperature(peripheral)
+    }
+
+    /// 取当前已连接的周边对象。与 `readSnapshot()` 用同一入口，
+    /// 不臆造 SDK 属性名（`shareVPPeripheralManager()` 是本文件既有用法）。
+    private func currentPeripheral() -> VPPeripheralBaseManage? {
+        VPPeripheralBaseManage.shareVPPeripheralManager() as? VPPeripheralBaseManage
     }
 
     // MARK: - 数据解析
