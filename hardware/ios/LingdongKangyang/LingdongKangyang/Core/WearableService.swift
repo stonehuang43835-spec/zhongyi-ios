@@ -1,5 +1,47 @@
 import Foundation
 
+/// 扫描到的一台穿戴设备。
+///
+/// ⚠️ 2026-12-13：这两个类型曾在本文件重写时被误删，导致全仓 `cannot find type 'WearableDevice'`。
+/// 它们必须与本文件同存 —— `WearableService` 协议签名直接引用。
+struct WearableDevice: Identifiable, Hashable {
+    let id: String
+    let name: String
+    let profileId: String
+
+    var isBand: Bool {
+        let lower = name.lowercased()
+        return profileId == "veepoo_c16" || lower.contains("c16") || lower.contains("smart band")
+    }
+}
+
+enum WearableError: LocalizedError {
+    case sdkUnavailable
+    case notConnected
+    case deviceBusy
+    case noLogin
+    case bluetoothDenied
+    /// 2026-12-11 硬规则：一台穿戴设备只能绑定一台手机。
+    case boundToOther(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .sdkUnavailable:
+            return "iOS 端蓝牙 SDK 尚未接入（需厂商 iOS Framework），当前不能扫描或连接设备"
+        case .notConnected:
+            return "设备未连接"
+        case .deviceBusy:
+            return "设备忙，请稍后重试"
+        case .noLogin:
+            return "请先登录后再同步穿戴数据"
+        case .bluetoothDenied:
+            return "蓝牙权限未开启。请到 设置 → 灵动康养云 → 蓝牙 打开后重试"
+        case .boundToOther(let message):
+            return message
+        }
+    }
+}
+
 /// 穿戴设备抽象层：真机 SDK 到位后只需替换 `WearableFactory.make()` 的实现，
 /// 页面与上报逻辑无需改动。SDK 不可用时显式报错，绝不伪造数据。
 ///

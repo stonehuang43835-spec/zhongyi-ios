@@ -457,24 +457,6 @@ private struct GhostButtonLabel: View {
     }
 }
 
-/// GhostButton 的纯标签形态（用于嵌进 NavigationLink）。
-private struct GhostButtonLabel: View {
-    let title: String
-    let icon: String
-
-    var body: some View {
-        HStack(spacing: 6) {
-            Image(systemName: icon).font(.system(size: 14))
-            Text(title).font(.system(size: 12, weight: .medium))
-        }
-        .foregroundStyle(Tokens.purpleDeep)
-        .frame(maxWidth: .infinity)
-        .frame(minHeight: 42)
-        .background(Tokens.lavender)
-        .clipShape(Capsule())
-    }
-}
-
 /// 扫描到的一台设备（对齐 Android `ScanDeviceBean` 的展示字段）。
 struct WearableDiscovered: Identifiable, Hashable {
     let mac: String
