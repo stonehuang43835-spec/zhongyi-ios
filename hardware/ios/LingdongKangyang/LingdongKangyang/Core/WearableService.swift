@@ -62,6 +62,15 @@ protocol WearableService: AnyObject {
     func readSnapshot() async throws -> WearableSnapshot
     func setPassword(_ password: String) async -> Bool
 
+    /// 设置新密码，并显式提供设备**当前**密码用于建立会话（2026-12-13，REC-016 回合 4）。
+    ///
+    /// <p>SDK 的同步密码分两步：先用当前密码校验（type 0）建立会话，再写入新密码（type 1）。
+    /// 直接写会被设备回 CHECK_FAIL → SETTING_FAIL。**必须放进协议**——
+    /// `DevicePwdSetupView` 持的是 `WearableService` 静态类型，协议里没有这个重载就报
+    /// `extra argument 'currentPassword' in call`（CI 实证）。</p>
+    /// 默认实现退化为只写新密码，由各 SDK 实现按需覆盖。
+    func setPassword(_ password: String, currentPassword: String) async -> Bool
+
     /// 用指定密码校验能否连接（2026-12-13，REC-018）。
     func verifyPassword(_ password: String) async -> Bool
 
@@ -73,6 +82,16 @@ protocol WearableService: AnyObject {
     func measureTemperature() async throws -> Double?
 
     func disconnect() async
+}
+
+/// 协议默认实现：不关心"当前密码"的实现只需写新密码。
+///
+/// 这样 `CoolWear` / `Unavailable` 等无密码语义的服务无需为满足协议写空实现，
+/// 只有真正需要两步握手的 SDK（Veepoo / Hub）才覆盖。
+extension WearableService {
+    func setPassword(_ password: String, currentPassword: String) async -> Bool {
+        await setPassword(password)
+    }
 }
 
 /// MAC 规范化：对齐 Android `YuchengRingActivity.normalizeMac`。
