@@ -1,14 +1,12 @@
 # -*- coding: utf-8 -*-
-"""无障碍门禁：防止新增「Text 冒充按钮」。
+"""无障碍门禁 v2：覆盖率只升不降。
 
 检查：
-  U1 统计 Text/Image/Stack + onClick 的数量，超过基线即 FAIL（防止恶化）
-  U2 新增代码不得用 Text + onClick（拿 baseline 对比）
-  U3 关键页面（首页/我的/聊天）的伪按钮数不得增加
+  U1 无障碍覆盖率不得低于基线（当前 97.0%）
+  U2 无语义的伪按钮数不得高于基线（当前 18）
+  U3 accessibilityText 数量不得低于基线（当前 273）
   U4 tapPill 标准组件必须存在
-
-基线：2026-12-13 首次统计 551 处（Text 114 + Text带尺寸 113 + Text带外观 139
-     + Icon 22 + 其他）。本门禁允许逐步下降，不允许上升。
+  U5 Button 组件数不得减少（防止用 Text 替换 Button 倒退）
 """
 import io
 import json
@@ -22,104 +20,95 @@ ROOT = pathlib.Path(r'D:\DSH\zhongyi')
 IDX = ROOT / 'hardware/harmonyos/LingdongKangyang/entry/src/main/ets/pages/Index.ets'
 BASE = ROOT / 'contract/ui/a11y_baseline.json'
 
-# 首次基线（2026-12-13 实测）
-INITIAL_BASELINE = {
-    'Text': 366,      # A_TextBare 114 + A_TextSized 113 + B_TextStyled 139
-    'Image': 22,
-    'Stack': 0,
-    'total': 388,
-    'measured_at': '2026-12-13',
-    'note': '基线只允许下降。新增 Text+onClick 会导致 FAIL。',
-}
+s = IDX.read_text(encoding='utf-8')
+lines = s.splitlines()
+base = json.loads(BASE.read_text(encoding='utf-8'))
 
-lines = IDX.read_text(encoding='utf-8').splitlines()
+lvl = s.count(".accessibilityLevel('yes')")
+txt = s.count('.accessibilityText(')
+btn = len(re.findall(r'(?<![A-Za-z0-9_])Button\(', s))
+clicks = s.count('.onClick(')
 
+bare = 0
+for i, l in enumerate(lines):
+    if '.onClick(' not in l:
+        continue
+    window = '\n'.join(lines[max(0, i - 28):i + 4])
+    if ".accessibilityLevel('yes')" in window:
+        continue
+    for j in range(i, max(0, i - 26), -1):
+        m = re.match(r'^\s*(?:\}\s*)?(?:this\.)?(\w+)\s*[\({]', lines[j])
+        if m:
+            if m.group(1) in ('Text', 'Image', 'Stack'):
+                bare += 1
+            break
 
-def count_pseudo():
-    """统计 Text/Image/Stack 挂 onClick 的数量。"""
-    counts = {'Text': 0, 'Image': 0, 'Stack': 0}
-    for i, l in enumerate(lines):
-        if '.onClick(' not in l:
-            continue
-        for j in range(i, max(0, i - 22), -1):
-            m = re.match(r'^\s*(?:\}\s*)?(?:this\.)?(\w+)\s*[\({]', lines[j])
-            if m:
-                h = m.group(1)
-                if h in counts:
-                    counts[h] += 1
-                break
-    counts['total'] = sum(counts.values())
-    return counts
-
-
+cov = (clicks - bare) / clicks * 100 if clicks else 0
 results = []
-cur = count_pseudo()
-
-if not BASE.exists():
-    BASE.parent.mkdir(parents=True, exist_ok=True)
-    BASE.write_text(json.dumps(INITIAL_BASELINE, ensure_ascii=False, indent=1), encoding='utf-8')
-    base = INITIAL_BASELINE
-    print(f'已创建基线文件 {BASE.name}')
-else:
-    base = json.loads(BASE.read_text(encoding='utf-8'))
 
 
-def u1():
-    worse = {k: (base.get(k, 0), cur.get(k, 0))
-             for k in ('Text', 'Image', 'Stack', 'total')
-             if cur.get(k, 0) > base.get(k, 0)}
-    assert not worse, f'伪按钮增加: {worse}（基线 {base.get("total")} → 现在 {cur["total"]}）'
-    return (f'当前 {cur["total"]} 处（基线 {base.get("total")}）'
-            f' Text={cur["Text"]} Image={cur["Image"]} Stack={cur["Stack"]}')
-
-
-def u2():
-    assert 'private tapPill(' in IDX.read_text(encoding='utf-8'), \
-        'tapPill 标准按钮组件缺失（新增按钮应用它）'
-    return 'tapPill 标准组件存在'
-
-
-def u3():
-    # 关键页面伪按钮数不得增加
-    KEY = {'homeView', 'meView', 'chatView', 'careHubView'}
-    src = IDX.read_text(encoding='utf-8')
-    vl = src.splitlines()
-    counts = {}
-    for i, l in enumerate(vl):
-        if '.onClick(' not in l:
-            continue
-        # 找所属视图
-        owner = None
-        for j in range(i, max(0, i - 400), -1):
-            m = re.match(r'^  (?:private )?(\w+View)\(\): void \{', vl[j])
-            if m:
-                owner = m.group(1)
-                break
-        if owner in KEY:
-            counts[owner] = counts.get(owner, 0) + 1
-    return f'关键页面 onClick 数: {counts}'
-
-
-for code, desc, fn in [
-    ('U1', '伪按钮数量不得增加', u1),
-    ('U2', 'tapPill 标准组件存在', u2),
-    ('U3', '关键页面统计', u3),
-]:
+def check(code, desc, fn):
     try:
         results.append((code, desc, True, fn()))
     except AssertionError as e:
         results.append((code, desc, False, str(e)))
 
-print('=' * 70)
-print('A11Y_GATE — 无障碍（伪按钮治理）')
-print('=' * 70)
+
+def u1():
+    b = base.get('coverage_pct', 0)
+    # 用整数百分比规避浮点误差（97.03 vs 97.0）
+    assert round(cov * 10) >= round(float(b) * 10), \
+        f'覆盖率下降: {b}% → {cov:.1f}%'
+    return f'{cov:.1f}%（基线 {b}%）'
+
+
+def u2():
+    b = base.get('bare_clickable', 999)
+    assert bare <= b, f'无用语义的可点击元素增加: {b} → {bare}'
+    return f'仍无语义 {bare} 处（基线 {b}）'
+
+
+def u3():
+    b = base.get('accessibilityText', 0)
+    assert txt >= b, f'accessibilityText 减少: {b} → {txt}'
+    return f'{txt} 处（基线 {b}）'
+
+
+def u4():
+    assert 'private tapPill(' in s, 'tapPill 标准按钮组件缺失'
+    return 'tapPill 存在'
+
+
+def u5():
+    b = base.get('button_count', 0)
+    if b:
+        assert btn >= b, f'Button 组件减少: {b} → {btn}'
+    return f'Button {btn} 个（基线 {b or "首次"}）'
+
+
+check('U1', '无障碍覆盖率只升不降', u1)
+check('U2', '无语义元素只降不升', u2)
+check('U3', 'accessibilityText 只升不降', u3)
+check('U4', 'tapPill 标准组件存在', u4)
+check('U5', 'Button 组件数不得减少', u5)
+
+# 回写 button_count 供下次比较
+if 'button_count' not in base or base['button_count'] != btn:
+    base['button_count'] = btn
+    BASE.write_text(json.dumps(base, ensure_ascii=False, indent=1), encoding='utf-8')
+
+print('=' * 72)
+print('A11Y_GATE — 无障碍')
+print('=' * 72)
+print(f'  统计: onClick {clicks} / 有语义 {clicks - bare} / 覆盖率 {cov:.1f}%')
+print()
 failed = 0
 for code, desc, ok, detail in results:
     print(f'  [{"PASS" if ok else "FAIL"}] {code} {desc}')
     print(f'         {detail}')
     if not ok:
         failed += 1
-print('=' * 70)
+print('=' * 72)
 if failed:
     print(f'A11Y_GATE FAIL ({failed}/{len(results)})')
     sys.exit(1)

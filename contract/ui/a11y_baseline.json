@@ -1,8 +1,10 @@
 {
- "Text": 366,
- "Image": 22,
- "Stack": 0,
- "total": 388,
  "measured_at": "2026-12-13",
- "note": "基线只允许下降。新增 Text+onClick 会导致 FAIL。"
+ "onClick_total": 598,
+ "accessibilityLevel": 453,
+ "accessibilityText": 273,
+ "bare_clickable": 14,
+ "coverage_pct": 97.7,
+ "note": "bare_clickable 只允许下降；accessibilityLevel/Text 只允许上升。",
+ "button_count": 202
 }

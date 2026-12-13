@@ -3850,6 +3850,8 @@ struct Index {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('FOLLOW-UP PLAN').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ia_entry_followup')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -3896,6 +3898,7 @@ struct Index {
           Button($r('app.string.ui_view_all_checkup_records')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openCheckups(); })
+            .accessibilityLevel('yes')
         }
         Text($r('app.string.ui_followup_disclaimer'))
           .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
@@ -4016,6 +4019,8 @@ struct Index {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('FAMILY RECORDS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ia_family_archive')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -4023,8 +4028,12 @@ struct Index {
           Blank()
           Text($r('app.string.ui_elder_location_short')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).margin({ right: 12 })
             .onClick(() => { this.openElderLocation(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.ui_elder_location_short')))
           Text($r('app.string.ui_family_manage')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'family'; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.ui_family_manage')))
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.ui_family_archive_hint'))
           .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
@@ -4051,6 +4060,7 @@ struct Index {
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 })
                 .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.loadFamilyRecordCenter(member); })
+                  .accessibilityLevel('yes')
             }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           }, (member: FamilyMemberInfo, index: number) => `fm-${index}`)
         }
@@ -4085,9 +4095,11 @@ struct Index {
             Button($r('app.string.ui_view_all_checkups')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.openCheckups(this.rcMemberId, 'familyRecords'); })
+              .accessibilityLevel('yes')
             Button($r('app.string.ui_view_all_docs')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.openDocuments(this.rcMemberId, 'familyRecords'); })
+              .accessibilityLevel('yes')
           }.width('100%')
           Column({ space: 5 }) {
             Text(`${this.rcMemberName} · 体检记录（${this.filteredRcCheckups().length}）`)
@@ -4097,14 +4109,20 @@ struct Index {
                 .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcFilter === 'all' ? Tokens.SURFACE : COLOR_PURPLE)
                 .backgroundColor(this.rcFilter === 'all' ? COLOR_PURPLE : Tokens.BG)
                 .onClick(() => { this.rcFilter = 'all'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.pf_all')))
               Text($r('app.string.fa_severity_high')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcFilter === 'risk' ? Tokens.SURFACE : Tokens.RISK_HIGH)
                 .backgroundColor(this.rcFilter === 'risk' ? Tokens.RISK_HIGH : Tokens.PEACH)
                 .onClick(() => { this.rcFilter = 'risk'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.fa_severity_high')))
               Text($r('app.string.ui_abnormal_items')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcFilter === 'abnormal' ? Tokens.SURFACE : COLOR_ORANGE)
                 .backgroundColor(this.rcFilter === 'abnormal' ? COLOR_ORANGE : Tokens.PEACH)
                 .onClick(() => { this.rcFilter = 'abnormal'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.ui_abnormal_items')))
             }.width('100%')
             if (this.filteredRcCheckups().length === 0) {
               Text($r('app.string.ui_no_checkup_in_filter')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -4113,6 +4131,7 @@ struct Index {
               Text(`${c.checkup_date ?? $r('app.string.ui_date_unknown')} · ${c.institution ?? $r('app.string.ui_org_unmarked')} · ${c.analysis?.risk_label ?? c.analysis?.risk_level ?? $r('app.string.ui_pending_interpret')}`)
                 .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                 .onClick(() => { this.openCheckupDetail(c); })
+                  .accessibilityLevel('yes')
             }, (c: Checkup, index: number) => `rc-check-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -4124,18 +4143,26 @@ struct Index {
                 .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcDocFilter === 'all' ? Tokens.SURFACE : COLOR_PURPLE)
                 .backgroundColor(this.rcDocFilter === 'all' ? COLOR_PURPLE : Tokens.BG)
                 .onClick(() => { this.rcDocFilter = 'all'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.pf_all')))
               Text($r('app.string.ui_parsed')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcDocFilter === 'parsed' ? Tokens.SURFACE : COLOR_GREEN)
                 .backgroundColor(this.rcDocFilter === 'parsed' ? COLOR_GREEN : Tokens.MINT)
                 .onClick(() => { this.rcDocFilter = 'parsed'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.ui_parsed')))
               Text($r('app.string.ui_pending_parse')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcDocFilter === 'pending' ? Tokens.SURFACE : COLOR_ORANGE)
                 .backgroundColor(this.rcDocFilter === 'pending' ? COLOR_ORANGE : Tokens.PEACH)
                 .onClick(() => { this.rcDocFilter = 'pending'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.ui_pending_parse')))
               Text($r('app.string.ui_failed')).fontSize(Tokens.FONT_CAPTION).height(28).padding({ left: 12, right: 12 })
                 .borderRadius(Tokens.RADIUS_INPUT).fontColor(this.rcDocFilter === 'failed' ? Tokens.SURFACE : Tokens.RISK_HIGH)
                 .backgroundColor(this.rcDocFilter === 'failed' ? Tokens.RISK_HIGH : Tokens.PEACH)
                 .onClick(() => { this.rcDocFilter = 'failed'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.ui_failed')))
             }.width('100%')
             if (this.filteredRcDocuments().length === 0) {
               Text($r('app.string.hui_7db287d173d4')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -4144,6 +4171,7 @@ struct Index {
               Text(`${d.title ?? d.file_name ?? $r('app.string.ui_unnamed_doc')} · ${d.status ?? ''}`)
                 .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK)
                 .onClick(() => { this.openDocumentDetail(d.id ?? ''); })
+                  .accessibilityLevel('yes')
             }, (d: HealthDocument, index: number) => `rc-doc-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -4170,6 +4198,14 @@ struct Index {
             }, (item: TimelineItem, index: number) => `rc-day-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+          // 2026-12-13 用户需求：档案页提供「每日用药记录」入口（跳既有用药记录页，不重复造页面）
+          Button('每日用药记录').height(Tokens.BTN_H_SMALL).width('100%')
+            .fontSize(Tokens.FONT_CAPTION)
+            .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
+            .onClick(() => {
+              this.page = 'medicationRecord';
+              this.loadMedicationRecords();
+            })
         }
         Text($r('app.string.ui_family_data_scope'))
           .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
@@ -10071,6 +10107,7 @@ struct Index {
         .width('100%').height('100%')
         .backgroundColor('rgba(23,24,38,0.45)')
         .onClick(() => { this.loginLangVisible = false; })
+          .accessibilityLevel('yes')
       Column() {
         Text($r('app.string.lp_language'))
           .fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
@@ -10103,6 +10140,8 @@ struct Index {
         .width('100%').height(52).justifyContent(FlexAlign.Center)
         .border({ width: { top: 1 }, color: Tokens.LAVENDER })
         .onClick(() => { this.loginLangVisible = false; })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.textOf($r('app.string.h6_cancel')))
       }
       .width('100%')
       .backgroundColor(Tokens.SURFACE)
@@ -10217,6 +10256,7 @@ struct Index {
                 .position({ right: 14, top: 16 })
                 .draggable(false)
                 .onClick(() => { this.loginPasswordVisible = !this.loginPasswordVisible; })
+                  .accessibilityLevel('yes')
             }
             .width('100%').height(56).margin({ top: 12 })
             // 连接设置：服务器地址行（默认隐藏，点击底部「连接设置」展开）
@@ -10241,6 +10281,7 @@ struct Index {
               .shadow({ radius: 8, color: 'rgba(32,33,47,0.18)', offsetY: 2 })
               .margin({ top: 24 })
               .onClick(() => { this.login(); })
+                .accessibilityLevel('yes')
             if (this.error.length > 0) {
               Text(localizeError(this.error)).fontSize(Tokens.FONT_BODY).fontColor(COLOR_RED)
                 .width('100%').textAlign(TextAlign.Center).margin({ top: 16 })
@@ -10252,6 +10293,7 @@ struct Index {
                 : this.textOf($r('app.string.lp_register')))
                 .fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.openRegister(); })
+                  .accessibilityLevel('yes')
             }
             .width('100%').justifyContent(FlexAlign.Center).margin({ top: 22 })
           }
@@ -10264,9 +10306,13 @@ struct Index {
           Text($r('app.string.lp_language')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .padding(8).margin({ top: 8 })
             .onClick(() => { this.loginLangVisible = true; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.lp_language')))
           Text($r('app.string.lp_connection')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .padding(8).margin({ top: 14 })
             .onClick(() => { this.loginShowServer = !this.loginShowServer; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.lp_connection')))
           Text($r('app.string.lp_disclaimer')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
             .width('100%').textAlign(TextAlign.Center).lineHeight(17)
             .margin({ top: 18 })
@@ -10584,6 +10630,7 @@ struct Index {
       .border({ width: 1, color: COLOR_BORDER })
       .margin({ right: 8 })
       .onClick(() => { this.page = 'settings'; })
+        .accessibilityLevel('yes')
       Stack({ alignContent: Alignment.TopEnd }) {
         Image($r('app.media.hp_bell_ink')).width(20).height(20)
         Column()
@@ -10593,6 +10640,7 @@ struct Index {
       .width(42).height(42).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
       .border({ width: 1, color: COLOR_BORDER })
       .onClick(() => { this.page = 'dailyCare'; })
+        .accessibilityLevel('yes')
     }
     .width('100%').alignItems(VerticalAlign.Center)
   }
@@ -10672,6 +10720,8 @@ struct Index {
     .width('100%').padding(14).backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: Tokens.PEACH }).margin({ top: 12 })
     .onClick(() => { this.confirmSos(); })
+      .accessibilityLevel('yes')
+      .accessibilityText('›')
   }
 
   @Builder
@@ -10750,6 +10800,8 @@ struct Index {
     .border({ width: 1, color: COLOR_BORDER })
     .margin({ top: 14 })
     .onClick(() => { this.page = 'myCare'; this.loadTodayReminders(); })
+      .accessibilityLevel('yes')
+      .accessibilityText('›')
   }
 
   /** 「我的康养」独立页（对齐 Android MyCareActivity / careOnly HomeFragment）。 */
@@ -10760,6 +10812,8 @@ struct Index {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text($r('app.string.mycare_eyebrow')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.mycare_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -10768,6 +10822,8 @@ struct Index {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTodayReminders(); this.loadGuidance(true); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         // 待办（Android careOnly 把待办移到最前）
         Column({ space: 6 }) {
@@ -10827,9 +10883,11 @@ struct Index {
               Button($r('app.string.mycare_meals_link')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
                 .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.openDailyReport(false); })
+                .accessibilityLevel('yes')
               Button($r('app.string.mycare_plan')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
                 .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                 .onClick(() => { this.openDailyGuidance(); })
+                .accessibilityLevel('yes')
             }.width('100%').margin({ top: 10 })
           }
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
@@ -10849,6 +10907,7 @@ struct Index {
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE).margin({ top: 6 })
             .enabled(!this.healthAiLoading)
             .onClick(() => { this.refreshHealthAi(); })
+            .accessibilityLevel('yes')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.hp_footer_home')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
@@ -10877,6 +10936,8 @@ struct Index {
           .fontColor(COLOR_INK).layoutWeight(1)
         Text($r('app.string.hp_more')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openDailyGuidance(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_more')))
       }.width('100%')
       if (this.personalCareLoading) {
         Text($r('app.string.an_loading')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -10900,6 +10961,7 @@ struct Index {
     .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER }).margin({ top: 14 })
     .onClick(() => { this.openDailyGuidance(); })
+      .accessibilityLevel('yes')
   }
 
   /** 对齐 Android insertFamilyDeviceCard：今日提醒时间（语音说一句 / 手工添加）。 */
@@ -11015,12 +11077,14 @@ struct Index {
           this.chatMoreOpen = false;
           if (this.showChatSessions) this.loadChatSessions();
         })
+        .accessibilityLevel('yes')
         Stack() {
           Image($r('app.media.hp_chat_records_ink')).width(19).height(19)
         }
         .width(40).height(40).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
         .border({ width: 1, color: COLOR_BORDER }).margin({ right: 8 })
         .onClick(() => { this.page = 'records'; })
+          .accessibilityLevel('yes')
         Stack() {
           Text('⋯').fontSize(Tokens.FONT_METRIC).fontColor(COLOR_INK)
         }
@@ -11040,32 +11104,43 @@ struct Index {
             Text('···').fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).layoutWeight(1)
             Text($r('app.string.hp_more')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.chatMoreOpen = false; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hp_more')))
           }.width('100%')
           Row({ space: 8 }) {
             Text(this.textOf($r('app.string.hui_8adb086c297e'))).fontSize(Tokens.FONT_CAPTION)
               .fontColor(Tokens.SURFACE).backgroundColor(COLOR_PURPLE)
               .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
               .onClick(() => { this.newChat(); this.chatMoreOpen = false; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_8adb086c297e')))
             Text(this.textOf($r('app.string.hui_28ff5ffe95bb'))).fontSize(Tokens.FONT_CAPTION)
               .fontColor(this.showChatHealth ? Tokens.SURFACE : COLOR_PURPLE)
               .backgroundColor(this.showChatHealth ? COLOR_PURPLE : Tokens.BG)
               .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
               .onClick(() => { this.showChatHealth = !this.showChatHealth; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_28ff5ffe95bb')))
             Text(this.enableThinking ? $r('app.string.ui_think_on') : $r('app.string.ui_think_off')).fontSize(Tokens.FONT_CAPTION)
               .fontColor(this.enableThinking ? Tokens.SURFACE : COLOR_PURPLE)
               .backgroundColor(this.enableThinking ? COLOR_PURPLE : Tokens.BG)
               .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
               .onClick(() => { this.enableThinking = !this.enableThinking; })
+                .accessibilityLevel('yes')
             Text(this.textOf($r('app.string.hui_c33ca2dc8099'))).fontSize(Tokens.FONT_CAPTION)
               .fontColor(Tokens.RISK_HIGH).backgroundColor(Tokens.PEACH)
               .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
               .onClick(() => { this.openEscalation(); this.chatMoreOpen = false; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_c33ca2dc8099')))
             if (this.familyMembers.length > 1) {
               Text(this.textOf($r('app.string.hui_c1ee9f019045'))).fontSize(Tokens.FONT_CAPTION)
                 .fontColor(this.chatMemberPicker ? Tokens.SURFACE : COLOR_PURPLE)
                 .backgroundColor(this.chatMemberPicker ? COLOR_PURPLE : Tokens.BG)
                 .padding({ left: 10, right: 10, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.chatMemberPicker = !this.chatMemberPicker; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hui_c1ee9f019045')))
             }
           }.width('100%')
           if (this.chatMemberPicker) {
@@ -11076,10 +11151,13 @@ struct Index {
                   .backgroundColor(member.id === this.memberId ? COLOR_PURPLE : Tokens.BG)
                   .padding({ left: 10, right: 10, top: 5, bottom: 5 }).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.switchChatMember(member); })
+                    .accessibilityLevel('yes')
               }, (member: FamilyMemberInfo, index: number) => member.id ?? `${index}`)
               Blank()
               Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 .onClick(() => { this.chatMemberPicker = false; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hui_6c14bd7f6f9e')))
             }.width('100%')
           }
           if (this.showChatHealth) {
@@ -11089,6 +11167,8 @@ struct Index {
                   .fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
                 Text($r('app.string.view_records')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
                   .onClick(() => { this.page = 'records'; })
+                    .accessibilityLevel('yes')
+                    .accessibilityText(this.textOf($r('app.string.view_records')))
               }.width('100%')
               if (this.missing.length > 0) {
                 Text(this.tpl($r('app.string.tpl_missing_prefix'), [`${this.missing.join(this.textOf($r('app.string.w_list_sep')))}`]))
@@ -11118,8 +11198,12 @@ struct Index {
             Text(this.textOf($r('app.string.hui_8adb086c297e'))).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
               .backgroundColor(COLOR_PURPLE).padding({ left: 12, right: 12, top: 8, bottom: 8 })
               .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.newChat(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_8adb086c297e')))
             Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               .onClick(() => { this.showChatSessions = false; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_6c14bd7f6f9e')))
           }.width('100%').alignItems(VerticalAlign.Center)
           AiProgressRow({ running: this.chatSessionsLoading, template: this.textOf($r('app.string.an_loading')) })
           if (!this.chatSessionsLoading && this.visibleChatSessions().length === 0) {
@@ -11143,8 +11227,12 @@ struct Index {
                     }.alignItems(HorizontalAlign.Start).layoutWeight(1)
                     Text($r('app.string.hui_65fc81e16119')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
                       .onClick(() => { this.openChatSession(session); this.showChatSessions = false; })
+                        .accessibilityLevel('yes')
+                        .accessibilityText(this.textOf($r('app.string.hui_65fc81e16119')))
                     Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM)
                       .onClick(() => { this.confirmRemoveChatSession(session); })
+                        .accessibilityLevel('yes')
+                        .accessibilityText(this.textOf($r('app.string.hui_3755f56f2f83')))
                     }.padding(8).width('100%').backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
                   }.width('100%')
                 }
@@ -11165,6 +11253,7 @@ struct Index {
             .backgroundColor(COLOR_PURPLE).padding({ left: 14, right: 14, top: 6, bottom: 6 })
             .borderRadius(Tokens.RADIUS_INPUT).enabled(!this.consentLoading)
             .onClick(() => { this.acceptConsent(); })
+              .accessibilityLevel('yes')
         }
         .alignItems(HorizontalAlign.Start).width('100%').padding(12)
         .backgroundColor(COLOR_CARD).margin({ left: 18, right: 18, bottom: 8 })
@@ -11201,8 +11290,12 @@ struct Index {
           Text(this.safetyNotice).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH).layoutWeight(1)
           Text($r('app.string.hui_01e687206f11')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH)
             .onClick(() => { this.openEscalation(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_01e687206f11')))
           Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.safetyNotice = ''; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_6c14bd7f6f9e')))
         }.padding(10).width('100%').backgroundColor(Tokens.PEACH)
       }
       if (this.attachmentUrl.length > 0) {
@@ -11211,6 +11304,8 @@ struct Index {
             .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).layoutWeight(1)
           Text($r('app.string.hui_2f752c005ec5')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM)
             .onClick(() => { this.attachmentUrl = ''; this.attachmentName = ''; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_2f752c005ec5')))
         }.padding({ left: 18, right: 18 })
       }
       // ===== 默认问题 chips（第 1 个：今日我身体状态如何？） =====
@@ -11222,24 +11317,32 @@ struct Index {
             .backgroundColor(COLOR_CARD).border({ width: 1, color: Tokens.BORDER })
             .textAlign(TextAlign.Center)
             .onClick(() => { this.hpSendQuick(this.textOf($r('app.string.hp_chat_quick_daily'))); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_chat_quick_daily')))
           Text($r('app.string.hp_chat_quick_sleep')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE_DEEP).height(38)
             .padding({ left: 14, right: 14 }).borderRadius(Tokens.RADIUS_CARD)
             .backgroundColor(COLOR_CARD).border({ width: 1, color: Tokens.BORDER })
             .textAlign(TextAlign.Center)
             .onClick(() => { this.hpSendQuick(this.textOf($r('app.string.hp_chat_quick_sleep'))); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_chat_quick_sleep')))
           Text($r('app.string.hp_chat_quick_throat')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE_DEEP).height(38)
             .padding({ left: 14, right: 14 }).borderRadius(Tokens.RADIUS_CARD)
             .backgroundColor(COLOR_CARD).border({ width: 1, color: Tokens.BORDER })
             .textAlign(TextAlign.Center)
             .onClick(() => { this.hpSendQuick(this.textOf($r('app.string.hp_chat_quick_throat'))); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_chat_quick_throat')))
           Text($r('app.string.hp_chat_quick_today')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_PURPLE_DEEP).height(38)
             .padding({ left: 14, right: 14 }).borderRadius(Tokens.RADIUS_CARD)
             .backgroundColor(COLOR_CARD).border({ width: 1, color: Tokens.BORDER })
             .textAlign(TextAlign.Center)
             .onClick(() => { this.hpSendQuick(this.textOf($r('app.string.hp_chat_quick_today'))); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_chat_quick_today')))
         }
       }
       .scrollable(ScrollDirection.Horizontal).scrollBar(BarState.Off)
@@ -11249,9 +11352,13 @@ struct Index {
           Text(this.textOf($r('app.string.hui_be8da62ea113'))).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .backgroundColor(Tokens.BG).padding({ left: 14, right: 14, top: 8, bottom: 8 })
             .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.chatAttachOpen = false; this.pickChatImage(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_be8da62ea113')))
           Text(this.textOf($r('app.string.hui_49deaf7da20d'))).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .backgroundColor(Tokens.BG).padding({ left: 14, right: 14, top: 8, bottom: 8 })
             .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.chatAttachOpen = false; this.pickChatFile(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_49deaf7da20d')))
           Blank()
         }.width('100%').padding({ left: 18, right: 18, bottom: 8 })
       }
@@ -11262,6 +11369,7 @@ struct Index {
         }
         .width(40).height(40)
         .onClick(() => { this.chatAttachOpen = !this.chatAttachOpen; })
+          .accessibilityLevel('yes')
         TextInput({ placeholder: $r('app.string.hp_chat_hint'), text: this.input })
           .onChange((value: string) => { this.input = value; })
           .layoutWeight(1).height(40).fontSize(Tokens.FONT_BODY)
@@ -11273,12 +11381,14 @@ struct Index {
         }
         .width(40).height(40)
         .onClick(() => { this.hpStartVoice(); })
+          .accessibilityLevel('yes')
         Stack() {
           Image($r('app.media.hp_chat_send_white')).width(18).height(18)
         }
         .width(42).height(42).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_PURPLE)
         .enabled(!this.chatLoading && this.consentAccepted)
         .onClick(() => { this.sendChat(); })
+          .accessibilityLevel('yes')
       }
       .width('100%').padding(8).alignItems(VerticalAlign.Center)
       .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -11292,6 +11402,8 @@ struct Index {
             Blank()
             Text($r('app.string.hui_6c14bd7f6f9e')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
               .onClick(() => { this.showEscalation = false; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_6c14bd7f6f9e')))
           }.width('100%')
           Text($r('app.string.hui_e70e291bad60')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           Row({ space: 6 }) {
@@ -11302,6 +11414,7 @@ struct Index {
                 .backgroundColor(this.escalationLevel === level ? COLOR_PURPLE : Tokens.BG)
                 .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.escalationLevel = level; })
+                  .accessibilityLevel('yes')
             }, (level: string) => level)
           }.width('100%')
           TextArea({ placeholder: $r('app.string.hui_e70e291bad60'), text: this.escalationReason })
@@ -11392,6 +11505,7 @@ struct Index {
       .border({ width: 1, color: Tokens.BORDER })
       .constraintSize({ maxWidth: '82%' })
       .onClick(() => { this.chatActionIndex = -1; })
+        .accessibilityLevel('yes')
       .gesture(LongPressGesture().onAction(() => { this.chatActionIndex = index; }))
     }
     .width('100%').alignItems(VerticalAlign.Top).padding({ bottom: 14 })
@@ -11415,6 +11529,7 @@ struct Index {
       .borderRadius({ topLeft: 22, topRight: 8, bottomLeft: 22, bottomRight: 22 })
       .constraintSize({ maxWidth: '78%' })
       .onClick(() => { this.chatActionIndex = -1; })
+        .accessibilityLevel('yes')
       .gesture(LongPressGesture().onAction(() => { this.chatActionIndex = index; }))
     }
     .width('100%').padding({ bottom: 14 })
@@ -11425,13 +11540,21 @@ struct Index {
     Row({ space: 12 }) {
       Text($r('app.string.hui_4edd1d00875d')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         .onClick(() => { this.copyMessageText(text); this.chatActionIndex = -1; })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.textOf($r('app.string.hui_4edd1d00875d')))
       Text('引用').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
         .onClick(() => { this.quoteMessageText(text); this.chatActionIndex = -1; })
+          .accessibilityLevel('yes')
+          .accessibilityText('引用')
       Text($r('app.string.hui_2e19057052a3')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         .onClick(() => { this.regenerateLastReply(); this.chatActionIndex = -1; })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.textOf($r('app.string.hui_2e19057052a3')))
       if (messageId.length > 0) {
         Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           .onClick(() => { this.deleteChatMessageAction(messageId); this.chatActionIndex = -1; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_3755f56f2f83')))
       }
     }
     .width('100%').margin({ top: 6 })
@@ -11460,6 +11583,7 @@ struct Index {
           .border({ width: 1, color: Tokens.BORDER })
           .opacity(this.careModeBusy ? 0.6 : 1)
           .onClick(() => { void this.saveCareMode(option.mode); })
+            .accessibilityLevel('yes')
       }, (option: CareModeOption) => option.mode)
       if ((this.careMode.focus ?? []).length > 0) {
         Text(this.careMode.focus?.[0] ?? '').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
@@ -11491,6 +11615,7 @@ struct Index {
           .width(42).height(42).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
           .border({ width: 1, color: COLOR_BORDER })
           .onClick(() => { this.openProfileEdit(); })
+            .accessibilityLevel('yes')
         }
         .width('100%').alignItems(VerticalAlign.Center)
         if (this.viewingOtherMember) {
@@ -11544,6 +11669,8 @@ struct Index {
                     .layoutWeight(1).maxLines(2)
                   Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.loadHealthStatus(true); })
+                      .accessibilityLevel('yes')
+                      .accessibilityText(this.textOf($r('app.string.g_refresh')))
                 }.width('100%').margin({ top: 6 })
               } else {
                 Text((this.healthOverview.summary ?? '').length > 0 ? (this.healthOverview.summary ?? '')
@@ -11556,9 +11683,13 @@ struct Index {
               .padding({ left: 10, right: 10, top: 6, bottom: 6 })
               .border({ width: 1, color: Tokens.BORDER })
               .onClick(() => { this.loadHealthStatus(true); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hp_care_overview_voice')))
             Text($r('app.string.hp_care_overview_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .padding(6).margin({ left: 6 })
               .onClick(() => { this.refreshHealthAi(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hp_care_overview_refresh')))
           }.width('100%').alignItems(VerticalAlign.Top)
           Row() {
             Text(this.healthOverview.score === undefined ? '--' : `${this.healthOverview.score}`)
@@ -11628,6 +11759,8 @@ struct Index {
                 .fontColor(COLOR_INK).layoutWeight(1)
               Text($r('app.string.hp_care_add')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.openCheckups(); })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hp_care_add')))
             }.width('100%')
             Row() {
               Text($r('app.string.hp_care_upload_doc')).fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Medium)
@@ -11636,6 +11769,8 @@ struct Index {
             .width('100%').height(42).justifyContent(FlexAlign.Center)
             .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
             .onClick(() => { this.pickAndUpload(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_care_upload_doc')))
             if (this.latestCheckup()) {
               Row() {
                 Stack() {
@@ -11698,6 +11833,8 @@ struct Index {
             .width('100%').height(44).justifyContent(FlexAlign.Center)
             .backgroundColor(COLOR_LAVENDER).borderRadius(Tokens.RADIUS_CARD).margin({ top: 12 })
             .onClick(() => { this.openFamily(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_care_manage_family')))
           }
           .alignItems(HorizontalAlign.Start).width('100%')
           .padding(18).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -11721,8 +11858,12 @@ struct Index {
             Row({ space: 14 }) {
               Text($r('app.string.hp_caps_title')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.page = 'deviceCaps'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hp_caps_title')))
               Text($r('app.string.hp_care_manage')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.page = 'ring'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hp_care_manage')))
             }
           }
           .width('100%').padding(16).alignItems(VerticalAlign.Center)
@@ -11730,6 +11871,8 @@ struct Index {
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 14 })
           .onClick(() => { this.page = 'ring'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_care_manage')))
         }
         // ===== 更多档案功能（保留原全部入口，功能不减） =====
         Text($r('app.string.hp_care_more')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
@@ -11802,6 +11945,7 @@ struct Index {
     .backgroundColor(this.hpCareTab === key ? COLOR_PURPLE : COLOR_CARD)
     .border({ width: 1, color: this.hpCareTab === key ? COLOR_PURPLE : Tokens.BORDER })
     .onClick(() => { this.hpCareTab = key; })
+      .accessibilityLevel('yes')
   }
 
   @Builder
@@ -11887,6 +12031,7 @@ struct Index {
               }
               this.page = 'me';
             })
+            .accessibilityLevel('yes')
           Text($r('app.string.ui_device_pwd_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -11921,6 +12066,7 @@ struct Index {
             .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.devicePwdBusy)
             .onClick(() => { this.submitDevicePwd().catch(() => {}); })
+            .accessibilityLevel('yes')
           Text($r('app.string.ui_pwd_local_note'))
             .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
@@ -12056,15 +12202,19 @@ struct Index {
         Button('一键开启必需权限').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
           .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.requestAllPermissions(); })
+          .accessibilityLevel('yes')
         Button('打开本应用系统设置').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openAppSettings(); })
+          .accessibilityLevel('yes')
         Button('打开系统通知设置').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openNotificationSettings(); })
+          .accessibilityLevel('yes')
         Button('完成，进入应用').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY).width('100%')
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'home'; })
+          .accessibilityLevel('yes')
 
         Text('未开启的权限会导致对应功能不可用。').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }.width('100%').padding({ left: 18, right: 18, top: 18, bottom: 24 })
@@ -12187,6 +12337,8 @@ struct Index {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'login'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_196fa681393b')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -12231,6 +12383,8 @@ struct Index {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'login'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Blank()
         }.width('100%').padding({ top: 12 })
         Stack({ alignContent: Alignment.TopEnd }) {
@@ -12278,6 +12432,8 @@ struct Index {
           Text($r('app.string.hui_141d8c4dfcfe')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           Text($r('app.string.hui_2ffef09c5ce1')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'about'; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_2ffef09c5ce1')))
         }.width('100%').margin({ top: 14 }).alignItems(VerticalAlign.Center)
         Row() {
           Text(this.submitting ? $r('app.string.hp_reg_submitting') : $r('app.string.hp_reg_submit'))
@@ -12288,6 +12444,7 @@ struct Index {
         .opacity(this.submitting || !this.agreed ? 0.55 : 1)
         .enabled(!this.submitting && this.agreed)
         .onClick(() => { this.registerAndLogin(); })
+          .accessibilityLevel('yes')
         Text($r('app.string.hui_60430a48e8c8')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(13).margin({ top: 14 })
       }
@@ -12315,10 +12472,14 @@ struct Index {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.ui_voice_records')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadVoiceHistory(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14, bottom: 8 })
         if (this.voiceHistoryLoading) {
           Text($r('app.string.ui_reading_voice')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 20 })
@@ -12378,6 +12539,8 @@ onboardingView(): void {
               .layoutWeight(1).height(42).textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
               .backgroundColor(COLOR_LAVENDER)
               .onClick(() => { this.error = ''; this.onbStep = this.onbStep - 1; })
+                .accessibilityLevel('yes')
+                .accessibilityText('上一步')
           }
           Text(this.onbStep === 3
             ? (this.submitting ? '保存中…' : '保存档案')
@@ -12419,11 +12582,15 @@ onboardingView(): void {
           .fontColor(this.onbMode === 'personal' ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
           .backgroundColor(this.onbMode === 'personal' ? COLOR_PURPLE : COLOR_LAVENDER)
           .onClick(() => { this.onbMode = 'personal'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('个人使用')
         Text('家庭共享').fontSize(Tokens.FONT_BODY).layoutWeight(1).height(38).margin({ left: 8 })
           .textAlign(TextAlign.Center).borderRadius(Tokens.RADIUS_CARD)
           .fontColor(this.onbMode === 'family' ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
           .backgroundColor(this.onbMode === 'family' ? COLOR_PURPLE : COLOR_LAVENDER)
           .onClick(() => { this.onbMode = 'family'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('家庭共享')
       }.width('100%').margin({ top: 8 })
 
       if (this.onbMode === 'family') {
@@ -12453,6 +12620,7 @@ onboardingView(): void {
             .fontColor(this.onbGender === label ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
             .backgroundColor(this.onbGender === label ? COLOR_PURPLE : COLOR_LAVENDER)
             .onClick(() => { this.onbGender = label; })
+              .accessibilityLevel('yes')
         }, (label: string) => label)
       }.width('100%').margin({ top: 8 })
 
@@ -12466,6 +12634,7 @@ onboardingView(): void {
       .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
       .border({ width: 1, color: Tokens.BORDER }).margin({ top: 12 })
       .onClick(() => { this.openDatePicker('onbBirth'); })
+        .accessibilityLevel('yes')
 
       TextInput({ placeholder: '手机号', text: this.onbPhone })
         .height(50).fontSize(Tokens.FONT_SECTION).type(InputType.PhoneNumber).fontColor(COLOR_INK)
@@ -12507,6 +12676,8 @@ onboardingView(): void {
               .layoutWeight(1)
             Text('删除').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_RED)
               .onClick(() => { this.onbConditions.splice(idx, 1); })
+                .accessibilityLevel('yes')
+                .accessibilityText('删除')
           }.width('100%')
           TextInput({ placeholder: '情况名称（如 高血压、过敏）', text: row.condition })
             .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
@@ -12523,6 +12694,7 @@ onboardingView(): void {
                 .fontColor(row.status === st ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
                 .backgroundColor(row.status === st ? COLOR_PURPLE : COLOR_LAVENDER)
                 .onClick(() => { this.onbConditions[idx].status = st; })
+                  .accessibilityLevel('yes')
             }, (st: string) => st)
           }.width('100%').margin({ top: 8 })
           TextArea({ placeholder: '备注（可留空）', text: row.notes })
@@ -12555,6 +12727,8 @@ onboardingView(): void {
               .layoutWeight(1)
             Text('删除').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_RED)
               .onClick(() => { this.onbCases.splice(idx, 1); })
+                .accessibilityLevel('yes')
+                .accessibilityText('删除')
           }.width('100%')
           TextInput({ placeholder: '日期（如 2024-05-01，可留空）', text: row.date })
             .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
@@ -12598,6 +12772,8 @@ onboardingView(): void {
               .layoutWeight(1)
             Text('删除').fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_RED)
               .onClick(() => { this.onbCheckups.splice(idx, 1); })
+                .accessibilityLevel('yes')
+                .accessibilityText('删除')
           }.width('100%')
           TextInput({ placeholder: '体检日期（如 2024-05-01，可留空）', text: row.date })
             .height(46).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
@@ -12636,6 +12812,7 @@ onboardingView(): void {
           .backgroundColor(COLOR_PURPLE).opacity(this.onbUploading ? 0.55 : 1)
           .margin({ top: 12 }).enabled(!this.onbUploading)
           .onClick(() => { this.pickOnbCheckupFile(); })
+            .accessibilityLevel('yes')
       }
       .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
       .alignItems(HorizontalAlign.Start).margin({ top: 14 })
@@ -12817,10 +12994,14 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'records'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.hui_19e0e3f3df89')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
         Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openHistory(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       if (this.historyUpdatedLabel.length > 0) {
         Text(this.tpl($r('app.string.tpl_msg_086'), [`${this.historyUpdatedLabel}`]))
@@ -12867,11 +13048,17 @@ onboardingView(): void {
       Row({ space: 6 }) {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = this.checkupsBackPage || 'records'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.hui_28a5a04e3393')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
         Text($r('app.string.hui_2cd9e6ce817d')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.showCheckupForm = !this.showCheckupForm; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_2cd9e6ce817d')))
         Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openCheckups(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
       }.width('100%').padding({ top: 14, left: 12, right: 12 })
       if (this.checkupsUpdatedLabel.length > 0) {
         Text(this.checkupsUpdatedLabel).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
@@ -12882,14 +13069,20 @@ onboardingView(): void {
           .borderRadius(Tokens.RADIUS_CARD).fontColor(this.checkupFilter === 'all' ? Tokens.SURFACE : COLOR_PURPLE)
           .backgroundColor(this.checkupFilter === 'all' ? COLOR_PURPLE : Tokens.BG)
           .onClick(() => { this.checkupFilter = 'all'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.pf_all')))
         Text(this.textOf($r('app.string.c_risk_high'))).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
           .borderRadius(Tokens.RADIUS_CARD).fontColor(this.checkupFilter === 'risk' ? Tokens.SURFACE : Tokens.RISK_HIGH)
           .backgroundColor(this.checkupFilter === 'risk' ? Tokens.RISK_HIGH : Tokens.PEACH)
           .onClick(() => { this.checkupFilter = 'risk'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.c_risk_high')))
         Text(this.textOf($r('app.string.h2_abnormal'))).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
           .borderRadius(Tokens.RADIUS_CARD).fontColor(this.checkupFilter === 'abnormal' ? Tokens.SURFACE : COLOR_ORANGE)
           .backgroundColor(this.checkupFilter === 'abnormal' ? COLOR_ORANGE : Tokens.PEACH)
           .onClick(() => { this.checkupFilter = 'abnormal'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.h2_abnormal')))
       }.width('100%').padding({ left: 16 })
       if (this.showCheckupForm) {
         Column({ space: 6 }) {
@@ -12902,6 +13095,7 @@ onboardingView(): void {
           .height(34).padding({ left: 10, right: 10 }).width('100%')
           .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
           .onClick(() => { this.openDatePicker('checkup'); })
+            .accessibilityLevel('yes')
           TextInput({ placeholder: $r('app.string.hmsg_36948e4dea0b'), text: this.checkupInstitutionInput })
             .onChange((v: string) => { this.checkupInstitutionInput = v; }).height(34).fontSize(Tokens.FONT_CAPTION)
           TextArea({ placeholder: $r('app.string.hmsg_6c7015a7397e'), text: this.checkupSummaryInput })
@@ -12961,6 +13155,8 @@ onboardingView(): void {
                 Row({ space: 8 }) {
                   Text($r('app.string.hui_b35a5530d746')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).layoutWeight(1)
                     .onClick(() => { this.openCheckupDetail(checkup); })
+                      .accessibilityLevel('yes')
+                      .accessibilityText(this.textOf($r('app.string.hui_b35a5530d746')))
                   if (checkup.analysis !== undefined) {
                     Text($r('app.string.c_analysis_btn')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                       .onClick(() => {
@@ -12973,6 +13169,8 @@ onboardingView(): void {
               .alignItems(HorizontalAlign.Start).padding(16).width('100%')
               .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.openCheckupDetail(checkup); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.c_analysis_btn')))
             }, (checkup: Checkup, index: number) => checkup.id ?? `${index}`)
           }.padding({ left: 16, right: 16, bottom: 90 })
         }.layoutWeight(1)
@@ -12986,10 +13184,14 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = this.documentsBackPage || 'records'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.hui_ddb961b9ec41')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
         Text($r('app.string.hui_a977650db1ae')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.pickAndUpload(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_a977650db1ae')))
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       if (this.documentsUpdatedLabel.length > 0) {
         Text(this.documentsUpdatedLabel).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
@@ -13000,18 +13202,26 @@ onboardingView(): void {
           .borderRadius(Tokens.RADIUS_CARD).fontColor(this.documentFilter === 'all' ? Tokens.SURFACE : COLOR_PURPLE)
           .backgroundColor(this.documentFilter === 'all' ? COLOR_PURPLE : Tokens.BG)
           .onClick(() => { this.documentFilter = 'all'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.pf_all')))
         Text($r('app.string.ui_parsed')).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
           .borderRadius(Tokens.RADIUS_CARD).fontColor(this.documentFilter === 'parsed' ? Tokens.SURFACE : COLOR_GREEN)
           .backgroundColor(this.documentFilter === 'parsed' ? COLOR_GREEN : Tokens.MINT)
           .onClick(() => { this.documentFilter = 'parsed'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_parsed')))
         Text($r('app.string.ui_pending_parse')).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
           .borderRadius(Tokens.RADIUS_CARD).fontColor(this.documentFilter === 'pending' ? Tokens.SURFACE : COLOR_ORANGE)
           .backgroundColor(this.documentFilter === 'pending' ? COLOR_ORANGE : Tokens.PEACH)
           .onClick(() => { this.documentFilter = 'pending'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_pending_parse')))
         Text($r('app.string.ui_failed')).fontSize(Tokens.FONT_CAPTION).height(30).padding({ left: 14, right: 14 })
           .borderRadius(Tokens.RADIUS_CARD).fontColor(this.documentFilter === 'failed' ? Tokens.SURFACE : Tokens.RISK_HIGH)
           .backgroundColor(this.documentFilter === 'failed' ? Tokens.RISK_HIGH : Tokens.PEACH)
           .onClick(() => { this.documentFilter = 'failed'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_failed')))
       }.width('100%').padding({ left: 16 })
       Column() {
         AiProgressRow({ running: this.docParsing, template: this.textOf($r('app.string.an_records_parsing')) })
@@ -13049,6 +13259,7 @@ onboardingView(): void {
                   this.openDocumentDetail(doc.id);
                 }
               })
+              .accessibilityLevel('yes')
             }, (doc: HealthDocument, index: number) => doc.id ?? `${index}`)
           }.padding({ left: 16, right: 16, bottom: 90 })
         }.layoutWeight(1)
@@ -13063,6 +13274,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_8c59a69b6752')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -13078,6 +13291,7 @@ onboardingView(): void {
         .height(44).padding({ left: 12, right: 12 }).width('100%')
         .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
         .onClick(() => { this.openDatePicker('editBirth'); })
+          .accessibilityLevel('yes')
         TextInput({ placeholder: $r('app.string.hmsg_338681292ca1'), text: this.editHeight })
           .type(InputType.Number).onChange((v: string) => { this.editHeight = v; }).height(44)
         TextInput({ placeholder: $r('app.string.hmsg_1b1ba27447b3'), text: this.editWeight })
@@ -13133,6 +13347,7 @@ onboardingView(): void {
           .width('100%').height(Tokens.BTN_H_PRIMARY).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.saving)
           .onClick(() => { this.saveProfileEdit(); })
+          .accessibilityLevel('yes')
       }.padding({ left: 16, right: 16, bottom: 90 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
   }
@@ -13144,6 +13359,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.checkupDetailBackPage || 'checkups'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_83b4580159f0')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -13179,6 +13396,7 @@ onboardingView(): void {
               this.openCheckupAnalysis(
                 `${checkup.checkup_date ?? ''} ${checkup.institution ?? ''}`.trim(), checkup.analysis);
             })
+            .accessibilityLevel('yes')
         }
         Text(this.tpl($r('app.string.tpl_selected_metrics'), [`${(this.selectedCheckup.items ?? []).length}`])).fontSize(Tokens.FONT_BODY)
           .fontColor(COLOR_PURPLE).width('100%')
@@ -13202,10 +13420,14 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = this.documentDetailBackPage || 'documents'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.hui_6b2add2649dd')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
         Text($r('app.string.hui_af57b02c34e8')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.parseSelectedDocument(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_af57b02c34e8')))
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading) {
@@ -13232,14 +13454,22 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_fbbed0446f84')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_ea1e9e81fcb8')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).margin({ right: 10 })
             .onClick(() => { this.rebuildGoalsFromPersona(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_ea1e9e81fcb8')))
           Text($r('app.string.hui_dd6083e39e2c')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).margin({ right: 10 })
             .onClick(() => { this.loadWeeklyReport(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_dd6083e39e2c')))
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openGoals(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         if (this.timelineUpdatedLabel.length > 0) {
           Text(this.tpl($r('app.string.tpl_msg_086'), [`${this.timelineUpdatedLabel}`]))
@@ -13276,6 +13506,7 @@ onboardingView(): void {
               .onChange((v: string) => { this.newGoalUnit = v; }).layoutWeight(1).height(36)
             Button($r('app.string.hui_5444202bfd22')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).backgroundColor(COLOR_PURPLE)
               .fontColor(Tokens.SURFACE).onClick(() => { this.addGoal(); })
+              .accessibilityLevel('yes')
           }
           if (this.selectedGoalId.length > 0) {
             Row({ space: 8 }) {
@@ -13284,6 +13515,7 @@ onboardingView(): void {
                 .layoutWeight(1).height(36)
               Button($r('app.string.hui_88aadc3fdd27')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).backgroundColor(COLOR_PURPLE)
                 .fontColor(Tokens.SURFACE).onClick(() => { this.saveGoalProgress(); })
+                .accessibilityLevel('yes')
             }.width('100%')
           }
           Text($r('app.string.hui_3b6ea0c5b129')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -13309,6 +13541,8 @@ onboardingView(): void {
                       })
                     Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_MEDIUM)
                       .onClick(() => { this.deleteGoal(goal.id ?? ''); })
+                        .accessibilityLevel('yes')
+                        .accessibilityText(this.textOf($r('app.string.hui_3755f56f2f83')))
                   }
                 }
               }.width('100%')
@@ -13340,9 +13574,11 @@ onboardingView(): void {
                   Button($r('app.string.hui_31a98593f16d')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).layoutWeight(1)
                     .backgroundColor(Tokens.PEACH).fontColor(Tokens.WARNING)
                     .onClick(() => { this.updateTask(task.id ?? '', false); })
+                    .accessibilityLevel('yes')
                   Button($r('app.string.hui_4d0b4688c787')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL).layoutWeight(1)
                     .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.cancelTask(task.id ?? ''); })
+                    .accessibilityLevel('yes')
                 }.width('100%')
               }
             }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
@@ -13360,10 +13596,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_97dad377a986')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openTimeline(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading) {
@@ -13419,10 +13659,14 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'records'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.hui_56686fff04d6')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
         Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openTrends(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading) {
@@ -13521,6 +13765,8 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'me'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Column({ space: 2 }) {
           Text('DEVICES & DATA').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
           Text($r('app.string.devices_data')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -13528,6 +13774,8 @@ onboardingView(): void {
         Blank()
         Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.loadDevices(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       if (this.devicesUpdatedLabel.length > 0) {
         Text(this.devicesUpdatedLabel).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
@@ -13566,6 +13814,7 @@ onboardingView(): void {
           Button(this.bleScanning ? $r('app.string.ui_stop_scan') : $r('app.string.ui_scan')).fontSize(Tokens.FONT_CAPTION).height(Tokens.BTN_H_SMALL)
             .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.startBleScan(); })
+            .accessibilityLevel('yes')
         }.width('100%')
         if (this.bleStatus.length > 0) {
           Text(this.bleStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -13597,6 +13846,8 @@ onboardingView(): void {
           }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
           .onClick(() => { this.connectBle(device); })
+            .accessibilityLevel('yes')
+            .accessibilityText(`${device.services} · ${device.rssi} dBm · ${device.deviceId}`)
         }, (device: BleDeviceInfo, index: number) => device.deviceId)
         Text($r('app.string.hui_f000094b4fcd')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }.padding(14).width('100%').backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
@@ -13621,6 +13872,8 @@ onboardingView(): void {
                       .padding({ left: 8, right: 8, top: 4, bottom: 4 })
                       .backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_INPUT)
                       .onClick(() => { this.confirmUnbindDevice(device); })
+                        .accessibilityLevel('yes')
+                        .accessibilityText(this.textOf($r('app.string.ui_unbind')))
                   }
                 }.width('100%').alignItems(VerticalAlign.Center)
                 if ((device.status ?? '') === 'pending' && (device.pairing_code ?? '').length > 0) {
@@ -13648,6 +13901,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'clinical'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_a821c2342f2f')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -13673,6 +13928,7 @@ onboardingView(): void {
                   .backgroundColor((this.mentalAnswers[index] ?? 0) === score ? Tokens.LILAC : Tokens.BG)
                   .fontColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.setMentalAnswer(index, score); })
+                    .accessibilityLevel('yes')
               }, (score: number) => `${index}-${score}`)
             }
           }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
@@ -13707,6 +13963,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.health_tools')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -13737,6 +13995,7 @@ onboardingView(): void {
           .onChange((v: string) => { this.medText = v; }).height(44)
         Button($r('app.string.hui_ed58a95ba831')).height(Tokens.BTN_H_GHOST).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.runMedication(); })
+          .accessibilityLevel('yes')
         if (this.medResult.risk_level) {
           Text(this.tpl($r('app.string.tpl_risk'), [`${this.medResult.risk_level}`])).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           ForEach(this.medResult.advice ?? [], (advice: string) => {
@@ -13754,6 +14013,7 @@ onboardingView(): void {
         }
         Button($r('app.string.hui_953229c1f70b')).height(Tokens.BTN_H_GHOST).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.loadPreventive(); })
+          .accessibilityLevel('yes')
         ForEach(this.preventiveItems, (item: PreventiveItem) => {
           Column({ space: 2 }) {
             Text(item.title ?? item.name ?? '').fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
@@ -13777,10 +14037,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_183414408d44')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.refreshModelData(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.hui_d5474e1393f7'))
           .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -13824,6 +14088,7 @@ onboardingView(): void {
               .width('100%').height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.modelManageBusy)
               .onClick(() => { this.createCustomProvider(); })
+              .accessibilityLevel('yes')
           }.padding(12).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
         }
         if (this.modelManageMode === 'config') {
@@ -13833,6 +14098,8 @@ onboardingView(): void {
                 .fontColor(COLOR_INK).layoutWeight(1)
               Text($r('app.string.hui_5d5815647c76')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
                 .onClick(() => { this.modelManageMode = 'choose'; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hui_5d5815647c76')))
             }.width('100%')
             TextInput({ placeholder: 'API Key', text: this.modelApiKey })
               .onChange((v: string) => { this.modelApiKey = v; }).height(38).fontSize(Tokens.FONT_CAPTION)
@@ -13866,6 +14133,7 @@ onboardingView(): void {
                   .backgroundColor(this.modelManageType === type ? COLOR_PURPLE : Tokens.BG)
                   .padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.modelManageType = type; })
+                    .accessibilityLevel('yes')
               }, (type: string) => type)
             }.width('100%')
             Button(this.modelManageBusy ? $r('app.string.hp_onb_submitting') : (this.editingModelId.length > 0 ? $r('app.string.ui_save_model') : $r('app.string.ui_add_model')))
@@ -13882,9 +14150,13 @@ onboardingView(): void {
               if (provider.is_builtin === false) {
                 Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM).margin({ right: 10 })
                   .onClick(() => { this.deleteCustomProvider(provider); })
+                    .accessibilityLevel('yes')
+                    .accessibilityText(this.textOf($r('app.string.hui_3755f56f2f83')))
               }
               Text($r('app.string.hui_d7d7ce790b9a')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.chooseProviderForConfig(provider); })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hui_d7d7ce790b9a')))
             }.width('100%')
             ForEach(provider.models ?? [], (model: ModelItem) => {
               Row() {
@@ -13893,14 +14165,20 @@ onboardingView(): void {
                 if ((model.model_config_id ?? '').length > 0) {
                   Text($r('app.string.hui_a7f814c0a40d')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE).margin({ right: 8 })
                     .onClick(() => { this.editCustomModel(model); })
+                      .accessibilityLevel('yes')
+                      .accessibilityText(this.textOf($r('app.string.hui_a7f814c0a40d')))
                   Text($r('app.string.hui_3755f56f2f83')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM).margin({ right: 8 })
                     .onClick(() => { this.deleteCustomModel(model); })
+                      .accessibilityLevel('yes')
+                      .accessibilityText(this.textOf($r('app.string.hui_3755f56f2f83')))
                 }
                 if (this.modelId === (model.model_id ?? model.id ?? '')) {
                   Text($r('app.string.hui_f24ddc2bef8f')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.GREEN)
                 } else {
                   Text($r('app.string.hui_70b208202ce5')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.selectModel(provider, model); })
+                      .accessibilityLevel('yes')
+                      .accessibilityText(this.textOf($r('app.string.hui_70b208202ce5')))
                 }
               }.width('100%')
             }, (model: ModelItem, index: number) => model.model_id ?? model.id ?? `${index}`)
@@ -13956,6 +14234,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_1ded56371d1a')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -13995,9 +14275,11 @@ onboardingView(): void {
         Button($r('app.string.os_monitor')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'monitor'; })
+          .accessibilityLevel('yes')
         Button($r('app.string.upd_check')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
           .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.page = 'updates'; })
+          .accessibilityLevel('yes')
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
   }
@@ -14009,10 +14291,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'soap'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_6954c60cb8f5')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_188896795f1d')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.exportSelectedConsultation(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_188896795f1d')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading) {
@@ -14055,10 +14341,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'clinical'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_74b9e25cb5ac')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openTongueDatasets(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.tongueDatasetLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.tongueDatasetLoading) {
@@ -14102,9 +14392,11 @@ onboardingView(): void {
             Button($r('app.string.hui_b41561d80765')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadTongueSamplePage(false); })
+              .accessibilityLevel('yes')
             Button($r('app.string.hui_67a246a344ae')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadTongueSamplePage(true); })
+              .accessibilityLevel('yes')
           }.width('100%')
           Text(this.tpl($r('app.string.tpl_tongue_total_offset'), [`${this.tongueSampleTotal}`, `${this.tongueDatasetOffset}`]))
             .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
@@ -14120,6 +14412,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'clinical'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_4d7707edde19')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -14164,10 +14458,13 @@ onboardingView(): void {
             Text(record.chief_complaint ?? $r('app.string.ui_consult_records')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold)
               .fontColor(COLOR_INK)
               .onClick(() => { this.openConsultationRecord(record); })
+                .accessibilityLevel('yes')
             Text(`${record.created_at ?? ''} · ${record.status ?? ''}`).fontSize(Tokens.FONT_CAPTION)
               .fontColor(COLOR_SUB)
             Text($r('app.string.hui_b12ffe6600fe')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE)
               .onClick(() => { this.openConsultationRecord(record); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_b12ffe6600fe')))
             if (record.plan) {
               Text(record.plan).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).maxLines(2)
             }
@@ -14185,6 +14482,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'coaches'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_ad2a7710a6ff')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -14221,6 +14520,8 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'coaches'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.hui_3507dd0bd43a')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
@@ -14257,6 +14558,8 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'coachConsultations'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text(this.selectedConsultation.title ?? $r('app.string.ui_consult_detail')).fontSize(Tokens.FONT_METRIC)
           .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
@@ -14294,6 +14597,7 @@ onboardingView(): void {
           .layoutWeight(1).height(42)
         Button($r('app.string.hui_1214d633a448')).height(Tokens.BTN_H_GHOST).backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.sendCoachMessage(); })
+          .accessibilityLevel('yes')
       }.padding({ left: 12, right: 12, top: 8, bottom: 16 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
   }
@@ -14313,6 +14617,7 @@ onboardingView(): void {
               this.stopArchiveAutoRefresh();
               this.page = this.archiveBackPage || 'me';
             })
+            .accessibilityLevel('yes')
           Column({ space: 2 }) {
             Text('HEALTH ARCHIVE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.arc_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -14320,6 +14625,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadMemberArchive(true); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         Text($r('app.string.arc_subtitle')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           .width('100%').padding({ left: 16 })
@@ -14457,10 +14764,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.fa_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.pollFamilyAlerts(true); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         Text($r('app.string.fa_subtitle')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           .width('100%').padding({ left: 16 })
@@ -14470,6 +14781,8 @@ onboardingView(): void {
           if (!this.notifyEnabled) {
             Text($r('app.string.fa_notify_enable')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.enableFamilyAlertNotify(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.fa_notify_enable')))
           }
         }.width('100%').padding({ left: 16, right: 16 })
         Row() {
@@ -14806,6 +15119,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.care_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').height(48).alignItems(VerticalAlign.Center)
@@ -14842,6 +15157,8 @@ onboardingView(): void {
                 .padding({ left: 12, right: 12, top: 8, bottom: 8 })
                 .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_CARD)
                 .onClick(() => { this.careCheckIn(type); })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.careCheckInLabel(type))
             })
           }.width('100%')
         }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -14875,6 +15192,8 @@ onboardingView(): void {
             .padding({ left: 16, right: 16, top: 8, bottom: 8 })
             .backgroundColor(COLOR_HERMES).borderRadius(Tokens.RADIUS_CARD)
             .onClick(() => { this.confirmSos(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.care_notify')))
         }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 8 }) {
@@ -14888,6 +15207,8 @@ onboardingView(): void {
                 .backgroundColor(this.careDialect === value ? COLOR_PURPLE : Tokens.SURFACE)
                 .padding({ left: 12, right: 12, top: 8, bottom: 8 }).borderRadius(Tokens.RADIUS_CARD)
                 .onClick(() => { this.saveCareDialect(value); })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.careDialectLabel(value))
             })
           }.width('100%')
         }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -14901,6 +15222,7 @@ onboardingView(): void {
             Text(this.careLocationEnabled ? $r('app.string.care_withdraw') : $r('app.string.care_regrant'))
               .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.toggleCarePrivacy(); })
+                .accessibilityLevel('yes')
           }.width('100%')
         }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
@@ -14931,6 +15253,8 @@ onboardingView(): void {
           })
           Text($r('app.string.care_submit')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.submitCareBurnout(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.care_submit')))
         }.width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
 
         Column({ space: 6 }) {
@@ -14951,15 +15275,18 @@ onboardingView(): void {
               .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).padding({ left: 12, right: 12, top: 8, bottom: 8 })
               .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.pickFirstCheckImage(false); })
+                .accessibilityLevel('yes')
             Text(this.firstCheckTongue.length > 0 ? $r('app.string.fk_tongue_done') : $r('app.string.care_take_tongue'))
               .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).padding({ left: 12, right: 12, top: 8, bottom: 8 })
               .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.pickFirstCheckImage(true); })
+                .accessibilityLevel('yes')
           }.width('100%')
           Text(this.firstCheckBusy ? $r('app.string.care_analyzing') : $r('app.string.care_submit_analysis'))
             .fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE).padding({ left: 16, right: 16, top: 8, bottom: 8 })
             .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
             .onClick(() => { this.submitFirstCheck(); })
+              .accessibilityLevel('yes')
           if (this.firstCheckSummary.length > 0) {
             Text(this.firstCheckSummary).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).width('100%')
           }
@@ -15344,6 +15671,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'care'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('DAILY FIRST CHECK').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.care_first_check')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15382,6 +15711,8 @@ onboardingView(): void {
               .layoutWeight(1)
             Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadFirstCheckHistory(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
           }.width('100%')
           if (this.firstCheckHistory.length === 0) {
             Text($r('app.string.fk_history_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -15404,6 +15735,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('EMERGENCY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.care_sos')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15459,6 +15792,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('CHECK IN').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.care_checkin')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15506,6 +15841,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('DIALECT').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.care_dialect')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15526,6 +15863,7 @@ onboardingView(): void {
             }
             .width('100%').padding(14).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
             .onClick(() => { this.chooseDialect(value); })
+              .accessibilityLevel('yes')
           }, (value: string) => `dl-${value}`)
         }.width('100%')
         Text($r('app.string.dl_note'))
@@ -15551,6 +15889,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('MORE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.hp_section_other')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15639,6 +15979,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('PRIVATE KNOWLEDGE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.kb_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15646,6 +15988,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadPrivateKb(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.kb_intro')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
         Column({ space: 8 }) {
@@ -15693,6 +16037,7 @@ onboardingView(): void {
           Button($r('app.string.kb_note_save')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.addPrivateNote(); })
+            .accessibilityLevel('yes')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Text($r('app.string.kb_enc_note'))
@@ -15709,6 +16054,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('COMMUNICATION LOG').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.cm_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15716,6 +16063,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadCommunicationRecords(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.commBusy, template: this.textOf($r('app.string.an_loading')) })
         Text(this.commCount > 0 ? `共 ${this.commCount} 条问答` : $r('app.string.cm_title'))
@@ -15741,6 +16090,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('LINGDONG ROBOT').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.rb_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15785,6 +16136,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('WEEKLY STORY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.care_week')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15792,6 +16145,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadWeeklyStory(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.weeklyStoryBusy, template: this.textOf($r('app.string.an_loading')) })
         if (!this.weeklyStoryBusy && this.weeklyStoryLines.length === 0) {
@@ -15823,6 +16178,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('FAMILY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.fc_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15830,6 +16187,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadFamilyCare(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.familyMsgBusy, template: this.textOf($r('app.string.an_loading')) })
         Column({ space: 8 }) {
@@ -15873,6 +16232,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('CAREGIVER SCRIPTS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.cs_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15880,6 +16241,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadCaregiverScripts(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.cs_sub'))
           .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -15904,6 +16267,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('CAREGIVER CHECK').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.bo_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15935,6 +16300,7 @@ onboardingView(): void {
         Button($r('app.string.care_submit')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
           .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.submitCaregiverBurnout(); })
+          .accessibilityLevel('yes')
         if (this.burnoutResult.length > 0) {
           Text(this.burnoutResult).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
             .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -15951,6 +16317,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('PRIVACY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.care_privacy')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -15958,6 +16326,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadPrivacyStatus(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.privacyReading, template: this.textOf($r('app.string.an_loading')) })
         Text(this.privacyRows.length > 0 ? this.privacyRows[0] : $r('app.string.pv_reading'))
@@ -15998,6 +16368,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'chat'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('MEDICINE CONSULT').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.mc_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -16028,6 +16400,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'otherServices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('REFERRAL PACK').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.care_referral')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -16035,6 +16409,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadReferralPack(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.rp_intro'))
           .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
@@ -16059,6 +16435,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.tongueBackPage || 'clinical'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.tg_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -16130,6 +16508,7 @@ onboardingView(): void {
                   this.analyzeTonguePhoto(this.tongueUri);
                 }
               })
+              .accessibilityLevel('yes')
           }.alignItems(HorizontalAlign.Start).padding(12).width('100%')
           .backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_INPUT)
         }
@@ -16180,6 +16559,7 @@ onboardingView(): void {
                 }.alignItems(HorizontalAlign.Start).padding(10).width('100%')
                 .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.toggleTongueItem(item.id ?? ''); })
+                  .accessibilityLevel('yes')
               }, (item: TongueHistoryItem, index: number) => `tg-${day}-${item.id ?? index}`)
             }.alignItems(HorizontalAlign.Start).width('100%')
           }, (day: string) => `tg-day-${day}`)
@@ -16203,10 +16583,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_432b3447b1fb')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openUpdates(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
         if (!this.detailLoading && this.profileUpdates.length === 0) {
@@ -16245,10 +16629,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'records'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hui_bf9511e6d5f2')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_f05cd1f881c7')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.rebuildPersona(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_f05cd1f881c7')))
         }.width('100%').padding({ top: 14 })
         AiProgressRow({ running: this.personaLoading, template: this.textOf($r('app.string.an_persona')) })
         if (this.personaEditing) {
@@ -16264,6 +16652,7 @@ onboardingView(): void {
                   .backgroundColor(this.personaLiteracy === level ? COLOR_PURPLE : Tokens.BG)
                   .padding({ left: 8, right: 8, top: 4, bottom: 4 }).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.personaLiteracy = level; })
+                    .accessibilityLevel('yes')
               }, (level: string) => level)
             }.width('100%')
             TextInput({ placeholder: $r('app.string.hmsg_2db39cf01d82'), text: this.personaAdherence })
@@ -16327,6 +16716,7 @@ onboardingView(): void {
           Button($r('app.string.hui_dde5b0f72f75')).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.personaEditing = true; })
+            .accessibilityLevel('yes')
         }
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
@@ -16338,11 +16728,17 @@ onboardingView(): void {
       Row({ space: 6 }) {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(32)
           .onClick(() => { this.page = 'records'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.hui_9a92fb3f8583')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
         Text($r('app.string.hui_3d96750f4657')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).padding(4)
           .onClick(() => { this.inviteFamilyAction(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_3d96750f4657')))
         Text($r('app.string.hui_0cda8d1c7182')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).padding(4)
           .onClick(() => { this.showFamilyCreate = !this.showFamilyCreate; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_0cda8d1c7182')))
         Text($r('app.string.hui_a7f814c0a40d')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).padding(4)
           .onClick(() => {
             this.familyEditName = this.familyNameValue;
@@ -16350,6 +16746,8 @@ onboardingView(): void {
           })
         Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).padding(4)
           .onClick(() => { this.openFamily(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
       }.width('100%').padding({ top: 14, left: 12, right: 12 })
       Row({ space: 8 }) {
         Button($r('app.string.h3_join_entry')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
@@ -16385,9 +16783,11 @@ onboardingView(): void {
             Button($r('app.string.hui_4d0b4688c787')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.showFamilyEdit = false; })
+              .accessibilityLevel('yes')
             Button($r('app.string.hui_fadf24dbc5a9')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION).layoutWeight(1)
               .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.editFamilyAction(); })
+              .accessibilityLevel('yes')
           }.width('100%')
         }.padding(10).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_INPUT)
       }
@@ -16400,6 +16800,7 @@ onboardingView(): void {
                 .backgroundColor(family.id === this.selectedFamilyId ? COLOR_PURPLE : Tokens.BG)
                 .padding({ left: 10, right: 10, top: 5, bottom: 5 }).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.selectFamily(family); })
+                  .accessibilityLevel('yes')
             }, (family: FamilyInfo, index: number) => family.id ?? `${index}`)
           }.padding({ left: 16, right: 16 })
         }
@@ -16439,8 +16840,12 @@ onboardingView(): void {
               Text($r('app.string.hui_c1ee9f019045')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK).layoutWeight(1)
               Text($r('app.string.hui_bd09d526e374')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.showMemberCreate = !this.showMemberCreate; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hui_bd09d526e374')))
               Text($r('app.string.hui_3968f1b3aa89')).fontSize(Tokens.FONT_EYEBROW).fontColor(Tokens.RISK_MEDIUM)
                 .onClick(() => { this.deleteFamilyAction(); })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.textOf($r('app.string.hui_3968f1b3aa89')))
             }.width('100%')
             if (this.showMemberCreate) {
               Column({ space: 6 }) {
@@ -16455,6 +16860,7 @@ onboardingView(): void {
                       .backgroundColor(this.memberCreateRelation === relation ? COLOR_PURPLE : Tokens.BG)
                       .padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
                       .onClick(() => { this.memberCreateRelation = relation; })
+                        .accessibilityLevel('yes')
                   }, (relation: string) => relation)
                 }.width('100%')
                 Row({ space: 6 }) {
@@ -16468,6 +16874,7 @@ onboardingView(): void {
                   .height(34).padding({ left: 10, right: 10 }).layoutWeight(2)
                   .backgroundColor(Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
                   .onClick(() => { this.openDatePicker('memberBirth'); })
+                    .accessibilityLevel('yes')
                 }.width('100%')
                 Button($r('app.string.hui_ea5fba905162')).height(Tokens.BTN_H_SMALL).fontSize(Tokens.FONT_CAPTION)
                   .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
@@ -16796,6 +17203,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'settings'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('SMART WEARABLE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.hp_wearable_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -16828,6 +17237,7 @@ onboardingView(): void {
                   .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_PURPLE_DEEP)
               }.width('100%').padding({ top: 4, bottom: 4 })
               .onClick(() => { this.ringSelectSavedDevice(dev); })
+                .accessibilityLevel('yes')
             }, (dev: DeviceInfo, index: number) => `${dev.id}-${index}`)
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -16864,6 +17274,7 @@ onboardingView(): void {
             Button(`${device.deviceName || 'Ring'} · ${device.deviceId} · ${device.rssi} dBm`).width('100%').height(Tokens.BTN_H_GHOST)
               .backgroundColor(COLOR_CARD).fontColor(COLOR_INK)
               .onClick(() => { this.ringConnect(device); })
+              .accessibilityLevel('yes')
           }, (device: BleDevice) => device.deviceId)
         }
         if (this.ringMetrics) {
@@ -16890,9 +17301,11 @@ onboardingView(): void {
             .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.ringSyncing)
             .onClick(() => { this.syncRingData(true); })
+            .accessibilityLevel('yes')
           Button($r('app.string.h2_monitor_settings_btn')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'monitor'; })
+            .accessibilityLevel('yes')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         // 静息血压实测
@@ -16910,10 +17323,12 @@ onboardingView(): void {
               .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.bpMeasuring)
               .onClick(() => { this.startBpMeasure(); })
+              .accessibilityLevel('yes')
             Button($r('app.string.h2_stop')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .enabled(this.bpMeasuring)
               .onClick(() => { this.stopBpMeasure(); })
+              .accessibilityLevel('yes')
           }.width('100%')
           Text($r('app.string.h2_bp_note'))
             .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
@@ -16935,10 +17350,12 @@ onboardingView(): void {
               .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.tempMeasuring)
               .onClick(() => { this.startTempMeasure(); })
+              .accessibilityLevel('yes')
             Button($r('app.string.h2_stop')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .enabled(this.tempMeasuring)
               .onClick(() => { this.stopTempMeasure(); })
+              .accessibilityLevel('yes')
           }.width('100%')
           Text($r('app.string.h2_temp_note'))
             .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
@@ -16948,15 +17365,18 @@ onboardingView(): void {
         Button($r('app.string.ui_device_caps_more')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'deviceCaps'; })
+          .accessibilityLevel('yes')
         Row({ space: 8 }) {
           Button($r('app.string.hp_cap_women')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .visibility(RingSdk.supportsWomen() ? Visibility.Visible : Visibility.None)
             .onClick(() => { this.page = 'women'; })
+            .accessibilityLevel('yes')
           Button($r('app.string.ui_measure_ecg_once')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .visibility(RingSdk.supportsEcg() ? Visibility.Visible : Visibility.None)
             .onClick(() => { this.page = 'ecg'; })
+            .accessibilityLevel('yes')
         }.width('100%')
         Text($r('app.string.ring_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }.padding({ left: 16, right: 16, bottom: 80 }).width('100%')
@@ -16970,6 +17390,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.settings_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').padding({ top: 14 })
@@ -17000,28 +17422,36 @@ onboardingView(): void {
         Button($r('app.string.h2_monitor_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'monitor'; })
+          .accessibilityLevel('yes')
         // 1.2.18：首页/我的重构后，原「我的」入口在此保留全部功能入口
         Button($r('app.string.coach')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openCoaches(); })
+          .accessibilityLevel('yes')
         Button($r('app.string.fa_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openFamilyAlerts(); })
+          .accessibilityLevel('yes')
         Button($r('app.string.models')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openModelSettings(); })
+          .accessibilityLevel('yes')
         Button($r('app.string.upd_check')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.checkAppUpdate(true); })
+          .accessibilityLevel('yes')
         Button($r('app.string.upd_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openInstallHelp(); })
+          .accessibilityLevel('yes')
         Button($r('app.string.h6_morning_settings')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'morningSettings'; })
+          .accessibilityLevel('yes')
         Button($r('app.string.h6_referral_title')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openReferral(); })
+          .accessibilityLevel('yes')
         Column({ space: 8 }) {
           Text($r('app.string.settings_privacy')).fontSize(Tokens.FONT_BODY).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text($r('app.string.hui_d5ec81af291b'))
@@ -17034,13 +17464,16 @@ onboardingView(): void {
         Button($r('app.string.settings_about')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'about'; })
+          .accessibilityLevel('yes')
         Button($r('app.string.hui_fd99384600ee')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.PEACH).fontColor(Tokens.WARNING)
           .enabled(!this.consentLoading)
           .onClick(() => { this.consentRevokeAction(); })
+          .accessibilityLevel('yes')
         Button($r('app.string.logout')).height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
           .backgroundColor(Tokens.PEACH).fontColor(Tokens.RISK_MEDIUM)
           .onClick(() => { this.logout(); })
+          .accessibilityLevel('yes')
       }.padding({ left: 16, right: 16, bottom: 80 })
     }.height('100%').width('100%').backgroundColor(COLOR_BG)
   }
@@ -17208,6 +17641,7 @@ onboardingView(): void {
               }
               this.mockBuyToken(row[0]);
             })
+            .accessibilityLevel('yes')
           }.alignItems(HorizontalAlign.End)
         }
         .width('100%').padding(14).alignItems(VerticalAlign.Center)
@@ -17272,12 +17706,15 @@ onboardingView(): void {
       Column()
         .width('100%').height('100%').backgroundColor('rgba(23,24,38,0.45)')
         .onClick(() => { this.tokenReqVisible = false; })
+          .accessibilityLevel('yes')
       Column() {
         Row() {
           Text($r('app.string.hp_tk_req_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK).layoutWeight(1)
           Text($r('app.string.hp_tk_cancel')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
             .onClick(() => { this.tokenReqVisible = false; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_tk_cancel')))
         }.width('100%')
         Text(this.tpl($r('app.string.hp_tk_req_body'), [`${this.tokenReqRequired}`, `${this.tokBalance}`]))
           .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(17).margin({ top: 6 })
@@ -17297,6 +17734,8 @@ onboardingView(): void {
             .height(30).padding({ left: 10, right: 10 }).borderRadius(Tokens.RADIUS_CARD)
             .backgroundColor(COLOR_PURPLE)
             .onClick(() => { this.mockBuyToken(row[0]); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_tk_buy_retry')))
           }
           .width('100%').height(44).alignItems(VerticalAlign.Center)
           .border({ width: { bottom: 1 }, color: COLOR_BORDER })
@@ -17397,6 +17836,8 @@ onboardingView(): void {
           .height(44).padding({ left: 14, right: 14 }).justifyContent(FlexAlign.Center)
           .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.setElderMode(false); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_elder_title')))
         }.width('100%').padding({ top: 10 }).alignItems(VerticalAlign.Center)
         // 大按钮：语音问询（主 CTA）
         Row() {
@@ -17407,6 +17848,8 @@ onboardingView(): void {
         .width('100%').height(96).justifyContent(FlexAlign.Center)
         .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 18 })
         .onClick(() => { this.hpOpenVoiceInquiry(); })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.textOf($r('app.string.hp_voice_page_title')))
         // 2x2 大按钮
         Row({ space: 12 }) {
           this.elderBigButton($r('app.media.hp_nav_records_on'), $r('app.string.health_records'), 'records')
@@ -17488,10 +17931,14 @@ onboardingView(): void {
           .layoutWeight(1).height(56).textAlign(TextAlign.Center)
           .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.undoVoiceCommand(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_voice_undo')))
         Text($r('app.string.hp_voice_modify')).fontSize(Tokens.FONT_METRIC).fontColor(Tokens.SURFACE)
           .layoutWeight(1).height(56).textAlign(TextAlign.Center)
           .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.voiceResultReady = false; this.voiceResultRows = []; this.voiceConfirmText = ''; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_voice_modify')))
       }.width('100%').margin({ top: 16 })
     }
     .alignItems(HorizontalAlign.Start).width('100%').padding(18)
@@ -17601,10 +18048,14 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.stopRealtimeVoice(); this.page = 'voiceFull'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.ui_realtime_chat')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
         Blank()
         Text($r('app.string.ui_end')).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.stopRealtimeVoice(); this.page = 'voiceFull'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_end')))
       }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
       Blank()
       Stack() {
@@ -17645,15 +18096,23 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'chat'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.hp_voice_page_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
           .fontColor(COLOR_INK)
         Blank()
         Text($r('app.string.ui_realtime_chat')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE).margin({ right: 12 })
           .onClick(() => { this.startRealtimeVoice(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_realtime_chat')))
         Text($r('app.string.ui_voice_records')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE).margin({ right: 12 })
           .onClick(() => { this.page = 'voiceHistory'; this.loadVoiceHistory(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_voice_records')))
         Text($r('app.string.hp_voice_text')).fontSize(Tokens.FONT_SECTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'chat'; })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_voice_text')))
       }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
       Blank()
       if (!this.voiceResultReady) {
@@ -17784,6 +18243,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'ring'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hp_caps_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
@@ -17834,6 +18295,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hp_alert_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
@@ -17865,6 +18328,8 @@ onboardingView(): void {
         .width('100%').height(42).justifyContent(FlexAlign.Center)
         .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 18 })
         .onClick(() => { this.page = 'home'; })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.textOf($r('app.string.hp_alert_ack')))
       }
       .width('100%').alignItems(HorizontalAlign.Start)
       .padding({ left: 20, right: 20, bottom: 100 })
@@ -18009,6 +18474,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('CONSENT & PRIVACY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ui_consent_privacy')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -18016,6 +18483,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.consentRefreshStatus(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         // 状态卡
         Column() {
@@ -18040,11 +18509,15 @@ onboardingView(): void {
               .layoutWeight(1).height(44).textAlign(TextAlign.Center)
               .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.consentAcceptAction(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hp_consent_accept')))
             Text($r('app.string.hp_consent_revoke')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
               .layoutWeight(1).height(44).textAlign(TextAlign.Center)
               .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
               .border({ width: 1, color: Tokens.BORDER })
               .onClick(() => { this.consentRevokeAction(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hp_consent_revoke')))
           }.width('100%').margin({ top: 14 })
         }
         .alignItems(HorizontalAlign.Start).width('100%')
@@ -18117,10 +18590,14 @@ onboardingView(): void {
               .layoutWeight(1).height(42).textAlign(TextAlign.Center)
               .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.exportPrivacyData(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.ui_export_data')))
             Text($r('app.string.ui_delete_my_data')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.RISK_HIGH)
               .layoutWeight(1).height(42).textAlign(TextAlign.Center)
               .backgroundColor(Tokens.PEACH).borderRadius(Tokens.RADIUS_CARD)
               .onClick(() => { this.confirmDeletePrivacy(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.ui_delete_my_data')))
           }.width('100%')
           if (this.privacyMessage.length > 0) {
             Text(this.privacyMessage).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(16)
@@ -18206,11 +18683,15 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hp_avatar_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hp_avatar_cancel')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_avatar_cancel')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         // 预览区（圆形裁剪视窗）
         Stack({ alignContent: Alignment.Center }) {
@@ -18232,6 +18713,8 @@ onboardingView(): void {
         .backgroundColor(COLOR_LAVENDER)
         .clip(true).margin({ top: 18 })
         .onClick(() => { this.pickAvatarPhoto(); })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.textOf($r('app.string.hp_avatar_empty')))
         // 操作按钮
         Row({ space: 10 }) {
           Text($r('app.string.hp_avatar_pick')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
@@ -18239,11 +18722,15 @@ onboardingView(): void {
             .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
             .border({ width: 1, color: Tokens.BORDER })
             .onClick(() => { this.pickAvatarPhoto(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_avatar_pick')))
           Text($r('app.string.hp_avatar_rotate')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .layoutWeight(1).height(44).textAlign(TextAlign.Center)
             .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
             .border({ width: 1, color: Tokens.BORDER })
             .onClick(() => { this.avatarRotate = (this.avatarRotate + 90) % 360; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_avatar_rotate')))
         }.width('100%').margin({ top: 20 })
         Row({ space: 10 }) {
           Text($r('app.string.hp_avatar_zoom_in')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
@@ -18251,11 +18738,15 @@ onboardingView(): void {
             .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
             .border({ width: 1, color: Tokens.BORDER })
             .onClick(() => { this.avatarScale = Math.min(3, this.avatarScale + 0.2); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_avatar_zoom_in')))
           Text($r('app.string.hp_avatar_zoom_out')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .layoutWeight(1).height(44).textAlign(TextAlign.Center)
             .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
             .border({ width: 1, color: Tokens.BORDER })
             .onClick(() => { this.avatarScale = Math.max(0.6, this.avatarScale - 0.2); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_avatar_zoom_out')))
         }.width('100%').margin({ top: 10 })
         // 保存
         Row() {
@@ -18266,6 +18757,8 @@ onboardingView(): void {
         .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 22 })
         .opacity(this.avatarUri.length > 0 ? 1 : 0.55)
         .onClick(() => { this.saveAvatar(); })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.textOf($r('app.string.hp_avatar_save')))
         Text($r('app.string.hp_avatar_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .lineHeight(13).margin({ top: 12 })
       }
@@ -18285,6 +18778,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hp_clinical_tools_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
@@ -18305,6 +18800,7 @@ onboardingView(): void {
           .border({ width: 1, color: COLOR_BORDER })
           .margin({ top: 10 })
           .onClick(() => { this.page = tool.route; })
+            .accessibilityLevel('yes')
         }, (tool: CatalogEntry) => `tool-${tool.route}`)
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -18327,6 +18823,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text(this.loginRole === 'coach' ? 'COACH SERVICES' : 'ALL SERVICES')
               .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
@@ -18349,6 +18847,7 @@ onboardingView(): void {
               .width('100%').height(50).alignItems(VerticalAlign.Center)
               .border({ width: { bottom: 1 }, color: COLOR_BORDER })
               .onClick(() => { this.page = item.route; if (item.route === 'care') { this.loadCareHub(); this.loadFirstCheckHistory(); } })
+                .accessibilityLevel('yes')
             }, (item: CatalogEntry) => `svc-${item.route}`)
           }.alignItems(HorizontalAlign.Start).width('100%')
         }, (section: CatalogSection) => `sec-${section.title}`)
@@ -18599,11 +19098,15 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'serviceHub'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hp_escalation_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadEscalations(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         if (this.escError.length > 0) {
           Text(this.escError).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES).margin({ top: 10 })
@@ -18626,6 +19129,7 @@ onboardingView(): void {
                 .backgroundColor(this.escalationLevel === level ? COLOR_PURPLE : Tokens.BG)
                 .padding({ left: 12, right: 12, top: 6, bottom: 6 }).borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.escalationLevel = level; })
+                  .accessibilityLevel('yes')
             }, (level: string) => `esc-level-${level}`)
           }.width('100%')
           Button(this.escalationLoading ? $r('app.string.ct_submitting') : $r('app.string.ui_submit_apply')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
@@ -18659,6 +19163,7 @@ onboardingView(): void {
           .border({ width: 1, color: this.escSelectedId === (ticket.id ?? '') ? COLOR_PURPLE : COLOR_BORDER })
           .margin({ top: 10 })
           .onClick(() => { this.openEscalationTicket(ticket.id ?? ''); })
+            .accessibilityLevel('yes')
         }, (ticket: EscalationTicket, index: number) => `esc-${ticket.id ?? index}`)
         if (this.escSelectedId.length > 0) {
           Column() {
@@ -18681,10 +19186,14 @@ onboardingView(): void {
               .width('100%').height(38).textAlign(TextAlign.Center)
               .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD).margin({ top: 8 })
               .onClick(() => { this.addEscalationNote(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hp_esc_add_note')))
             Text($r('app.string.hp_esc_close')).fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
               .width('100%').height(42).textAlign(TextAlign.Center)
               .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
               .onClick(() => { this.closeEscalation(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hp_esc_close')))
           }
           .alignItems(HorizontalAlign.Start).width('100%').padding(16)
           .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -18705,10 +19214,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'serviceHub'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hp_uc_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadCoachMainData(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         Text($r('app.string.ui_coach_workbench_sub')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
           .margin({ top: 8, bottom: 10 })
@@ -18759,6 +19272,7 @@ onboardingView(): void {
                   .backgroundColor(Tokens.LAVENDER).padding({ left: 7, right: 7, top: 3, bottom: 3 }).borderRadius(Tokens.RADIUS_INPUT)
               }.width('100%').padding({ top: 6, bottom: 6 })
               .onClick(() => { this.openProConsultation(item); })
+                .accessibilityLevel('yes')
             }, (item: ProfessionalConsultation, index: number) => item.id ?? `${index}`)
           }
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
@@ -18807,10 +19321,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'coachMain'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.ui_consult_detail')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadProConsultation(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         if (this.proConsultBusy) {
           AiProgressRow({ running: true, template: this.textOf($r('app.string.ui_syncing_consult')) })
@@ -18852,6 +19370,8 @@ onboardingView(): void {
           }.width('100%').height(42).justifyContent(FlexAlign.Center)
           .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.sendProReply(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_send_reply')))
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
         Column({ space: 8 }) {
@@ -18864,6 +19384,8 @@ onboardingView(): void {
           }.width('100%').height(42).justifyContent(FlexAlign.Center)
           .backgroundColor(COLOR_GREEN).borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.finalizeProConsultation(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_end_submit_advice')))
         }.alignItems(HorizontalAlign.Start).width('100%').padding(16)
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).border({ width: 1, color: COLOR_BORDER })
       }.width('100%').alignItems(HorizontalAlign.Start).padding({ left: 20, right: 20, bottom: 40 })
@@ -18877,11 +19399,15 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'serviceHub'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hp_coach_reg_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
             .fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadProfessionalProfile(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
         Column() {
           Row() {
@@ -18924,10 +19450,14 @@ onboardingView(): void {
           .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 14 })
           .opacity(this.profBusy ? 0.6 : 1)
           .onClick(() => { this.saveProfessionalProfile(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_uc_save')))
           Text($r('app.string.hp_uc_submit')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .width('100%').height(42).textAlign(TextAlign.Center)
             .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
             .onClick(() => { this.submitProfessionalProfile(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_uc_submit')))
         }
         .alignItems(HorizontalAlign.Start).width('100%').padding(16)
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -18957,6 +19487,7 @@ onboardingView(): void {
     .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: COLOR_BORDER }).margin({ top: 10 })
     .onClick(() => { this.ucTab = target; })
+      .accessibilityLevel('yes')
   }
 
   @Builder
@@ -18966,6 +19497,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text('COACH CARE').fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium).letterSpacing(1.44)
             .fontColor(COLOR_PURPLE).layoutWeight(1)
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
@@ -19013,6 +19546,7 @@ onboardingView(): void {
                 }
               });
             })
+            .accessibilityLevel('yes')
         } else if (this.ucTab === 'consultations') {
           Text($r('app.string.hp_uc_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
             .lineHeight(17).margin({ top: 16 })
@@ -19029,10 +19563,14 @@ onboardingView(): void {
           .width('100%').height(42).justifyContent(FlexAlign.Center)
           .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 16 })
           .onClick(() => { promptAction.showToast({ message: this.textOf($r('app.string.hp_pending_online')) }); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_uc_save')))
           Text($r('app.string.hp_uc_submit')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
             .width('100%').height(42).textAlign(TextAlign.Center)
             .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_CARD).margin({ top: 10 })
             .onClick(() => { promptAction.showToast({ message: this.textOf($r('app.string.hp_pending_online')) }); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hp_uc_submit')))
         }
       }
       .width('100%').alignItems(HorizontalAlign.Start)
@@ -19063,6 +19601,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.hp_uu_dashboard')).fontSize(Tokens.FONT_EYEBROW).fontWeight(FontWeight.Medium)
             .letterSpacing(1.44).fontColor(COLOR_PURPLE).layoutWeight(1)
         }.width('100%').padding({ top: 14, left: 12, right: 16 }).alignItems(VerticalAlign.Center)
@@ -19093,6 +19633,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('MEMBERSHIP').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.hui_2efda4632a73')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium)
@@ -19101,6 +19643,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadProfile(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         // ===== 当前套餐 =====
         Column() {
@@ -19182,6 +19726,8 @@ onboardingView(): void {
           Text(this.tokenBalanceSummary()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).margin({ top: 2 })
           Text($r('app.string.ui_token_center_arrow')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE).margin({ top: 8 })
             .onClick(() => { this.loadTokenData(); this.page = 'tokenCenter'; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.ui_token_center_arrow')))
           Row() {
             Text(this.tpl($r('app.string.hp_tk_total_bought'), [`${this.tokPurchased}`]))
               .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_GREEN).layoutWeight(1)
@@ -19218,6 +19764,8 @@ onboardingView(): void {
                 .backgroundColor(this.selectedPlanTier() === tier ? COLOR_PURPLE : Tokens.BG)
                 .padding({ left: 12, right: 12, top: 8, bottom: 8 }).borderRadius(Tokens.RADIUS_CARD)
                 .onClick(() => { this.membershipTier = tier; })
+                  .accessibilityLevel('yes')
+                  .accessibilityText(this.tpl($r('app.string.m_price_year'), [`${tier}`]))
             }, (tier: number) => `tier-${tier}`)
           }.padding({ left: 16, right: 16 })
         }
@@ -19275,6 +19823,7 @@ onboardingView(): void {
             .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 8 })
             .enabled(!this.membershipBusy)
             .onClick(() => { this.purchasePlan(this.membershipPlanType); })
+              .accessibilityLevel('yes')
           }
           .alignItems(HorizontalAlign.Start).width('100%')
           .padding(16).backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -19306,10 +19855,14 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'membership'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.ui_token_center')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Medium).fontColor(COLOR_INK)
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTokenData(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
         Row() {
           Text($r('app.string.hp_tk_balance')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).layoutWeight(1)
@@ -19331,10 +19884,14 @@ onboardingView(): void {
       Row() {
         Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
           .onClick(() => { this.page = 'me'; })
+            .accessibilityLevel('yes')
+            .accessibilityText('‹')
         Text($r('app.string.coach')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         Blank()
         Text($r('app.string.my_consultations')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openMyConsultations(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.my_consultations')))
       }.width('100%').padding({ top: 14, left: 12, right: 16 })
       AiProgressRow({ running: this.detailLoading, template: this.textOf($r('app.string.an_loading')) })
       if (!this.detailLoading && this.coaches.length === 0) {
@@ -19460,6 +20017,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text(this.textOf($r('app.string.sc_title'))).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK)
         }.width('100%').padding({ top: 14, left: 12, right: 16 })
@@ -19469,11 +20028,15 @@ onboardingView(): void {
             .fontColor(this.shareTab === 'daily' ? Tokens.SURFACE : COLOR_PURPLE)
             .backgroundColor(this.shareTab === 'daily' ? COLOR_PURPLE : Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
             .onClick(() => { this.shareTab = 'daily'; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.sc_daily')))
           Text(this.textOf($r('app.string.sc_weekly'))).fontSize(Tokens.FONT_BODY).height(34).layoutWeight(1)
             .textAlign(TextAlign.Center)
             .fontColor(this.shareTab === 'weekly' ? Tokens.SURFACE : COLOR_PURPLE)
             .backgroundColor(this.shareTab === 'weekly' ? COLOR_PURPLE : Tokens.BG).borderRadius(Tokens.RADIUS_CARD)
             .onClick(() => { this.shareTab = 'weekly'; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.sc_weekly')))
         }.width('100%').padding({ left: 16, right: 16 })
         Column({ space: 6 }) {
           Text(this.textOf($r('app.string.sc_brand_note'))).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
@@ -19506,11 +20069,15 @@ onboardingView(): void {
             .backgroundColor(this.shareMaskName ? Tokens.LAVENDER : Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
             .padding({ left: 10, right: 10, top: 6, bottom: 6 })
             .onClick(() => { this.shareMaskName = !this.shareMaskName; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.sc_privacy_name')))
           Text(this.textOf($r('app.string.sc_privacy_metrics'))).fontSize(Tokens.FONT_CAPTION)
             .fontColor(this.shareMaskMetrics ? COLOR_PURPLE : COLOR_SUB)
             .backgroundColor(this.shareMaskMetrics ? Tokens.LAVENDER : Tokens.SURFACE).borderRadius(Tokens.RADIUS_INPUT)
             .padding({ left: 10, right: 10, top: 6, bottom: 6 })
             .onClick(() => { this.shareMaskMetrics = !this.shareMaskMetrics; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.sc_privacy_metrics')))
         }.width('100%').padding({ left: 16, right: 16 })
         Row({ space: 10 }) {
           Button(this.textOf($r('app.string.sc_save_action'))).height(Tokens.BTN_H_GHOST).layoutWeight(1)
@@ -19538,6 +20105,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('HEALTH ANALYSIS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ha_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -19547,6 +20116,7 @@ onboardingView(): void {
           Text(this.haLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32'))
             .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadHealthAnalysis(); })
+              .accessibilityLevel('yes')
         }.width('100%').padding({ top: 14 }).alignItems(VerticalAlign.Center)
         Text($r('app.string.ha_intro')).fontSize(Tokens.FONT_CAPTION)
           .fontColor(COLOR_SUB).lineHeight(16)
@@ -19602,6 +20172,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'devices'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('VOICE DEVICE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.xz_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -19668,6 +20240,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'coachMain'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('ESCALATIONS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.es_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -19677,6 +20251,7 @@ onboardingView(): void {
           Text(this.escalationLoading ? $r('app.string.rd_loading') : $r('app.string.g_refresh'))
             .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadEscalations(); })
+              .accessibilityLevel('yes')
         }.width('100%').padding({ top: 14 }).alignItems(VerticalAlign.Center)
         Text($r('app.string.es_intro')).fontSize(Tokens.FONT_CAPTION)
           .fontColor(COLOR_SUB).lineHeight(16)
@@ -19708,6 +20283,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'goals'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('MEDICATION RECORD').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.mr_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -19740,11 +20317,13 @@ onboardingView(): void {
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .enabled(!this.mrUploading)
             .onClick(() => { this.pickMedicationFile(); })
+            .accessibilityLevel('yes')
           Button(this.mrSaving ? $r('app.string.mr_saving') : $r('app.string.mr_save'))
             .height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_BODY)
             .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .enabled(!this.mrSaving && !this.mrUploading)
             .onClick(() => { this.saveMedicationRecord(); })
+            .accessibilityLevel('yes')
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
@@ -19769,6 +20348,8 @@ onboardingView(): void {
                   Text($r('app.string.mr_delete')).fontSize(Tokens.FONT_CAPTION)
                     .fontColor(COLOR_PURPLE)
                     .onClick(() => { this.deleteMedicationRecord(item.id ?? ''); })
+                      .accessibilityLevel('yes')
+                      .accessibilityText(this.textOf($r('app.string.mr_delete')))
                 }.width('100%')
                 Text((item.content ?? '').length > 0 ? item.content ?? ''
                   : this.textOf($r('app.string.mr_uploaded_prescription')))
@@ -19910,6 +20491,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'elderLocation'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('LIVE LOCATION').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ll_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -19919,6 +20502,7 @@ onboardingView(): void {
           Text(this.liveLocLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32'))
             .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadLiveLocationMembers(); })
+              .accessibilityLevel('yes')
         }.width('100%').padding({ top: 14 }).alignItems(VerticalAlign.Center)
         Text($r('app.string.ll_intro'))
           .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
@@ -19963,6 +20547,7 @@ onboardingView(): void {
               .fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.navigateToLiveLocation(); })
+              .accessibilityLevel('yes')
           }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
           .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
           .border({ width: 1, color: COLOR_BORDER }).margin({ top: 12 })
@@ -20115,12 +20700,16 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.ia_elder_location')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .layoutWeight(1)
           // 2026-12-13 对齐 Android ElderLocationActivity header 的「实时查询」按钮
           Text($r('app.string.ll_query')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .margin({ right: 10 })
             .onClick(() => { this.page = 'liveLocation'; this.loadLiveLocationMembers(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.ll_query')))
           if (this.elderLocLoading) {
             Text($r('app.string.ui_loading_dots')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
           }
@@ -20142,6 +20731,7 @@ onboardingView(): void {
                 .backgroundColor(index === this.elderLocMemberIndex ? COLOR_PURPLE : Tokens.BG)
                 .margin({ right: 6, bottom: 6 })
                 .onClick(() => { this.loadElderLocationSetting(index); })
+                  .accessibilityLevel('yes')
             }, (member: FamilyMemberInfo, index: number) => member.id ?? `${index}`)
           }.width('100%')
         }
@@ -20184,6 +20774,7 @@ onboardingView(): void {
           .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.elderLocBusy && this.elderLocMembers.length > 0)
           .onClick(() => { this.saveElderLocation(); })
+          .accessibilityLevel('yes')
         if (this.elderLocStatus.length > 0) {
           Text(this.elderLocStatus).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(15)
         }
@@ -20192,6 +20783,7 @@ onboardingView(): void {
         Button($r('app.string.elder_geo_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.page = 'geofence'; this.loadGeofences(); })
+          .accessibilityLevel('yes')
         // ===== 对齐 Android ElderLocationRecordsActivity：一周外出记录（最近 30 条） =====
         Column({ space: 8 }) {
           Row() {
@@ -20199,6 +20791,7 @@ onboardingView(): void {
               .layoutWeight(1)
             Text(this.elderLocRecordsLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadElderLocationRecords(); })
+                .accessibilityLevel('yes')
           }.width('100%')
           if (!this.elderLocRecordsLoading && this.elderLocRecords.length === 0) {
             Text($r('app.string.elder_week_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
@@ -20244,6 +20837,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'elderLocation'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('GEOFENCE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.gf_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -20251,6 +20846,7 @@ onboardingView(): void {
           Blank()
           Text(this.geoFenceLoading ? $r('app.string.rd_loading') : $r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadGeofences(); })
+              .accessibilityLevel('yes')
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.gf_intro'))
           .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(16)
@@ -20344,6 +20940,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'constitutionAnalysis'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('CONSTITUTION CHECK').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ct_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -20385,6 +20983,7 @@ onboardingView(): void {
           .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .enabled(!this.constitutionBusy)
           .onClick(() => { this.submitConstitutionTest(); })
+          .accessibilityLevel('yes')
         if (this.constitutionResult.length > 0) {
           Text(this.constitutionResult).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_INK).lineHeight(18)
             .padding(14).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD).margin({ top: 8 })
@@ -20531,6 +21130,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { CloudVoice.stop(); this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.ia_voice_robot')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
             .layoutWeight(1)
           if (this.voiceRobotLoading) {
@@ -20538,6 +21139,8 @@ onboardingView(): void {
           } else {
             Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.loadVoiceRobot(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
           }
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.ui_one_voice_per_account'))
@@ -20567,6 +21170,8 @@ onboardingView(): void {
           .backgroundColor(item.id === this.voiceRobot.voice_id ? Tokens.LAVENDER : COLOR_CARD)
           .borderRadius(Tokens.RADIUS_CARD)
           .onClick(() => { this.chooseVoicePreset(item.id); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hui_25e74dceac64')))
         }, (item: VoicePreset) => item.id)
         Row({ space: 10 }) {
           Button(this.voicePreviewing ? $r('app.string.h6_previewing') : $r('app.string.ui_try_current_voice')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
@@ -20598,15 +21203,18 @@ onboardingView(): void {
               .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.voicePackBusy)
               .onClick(() => { this.downloadVoicePack(); })
+              .accessibilityLevel('yes')
             Button(this.voiceOffline ? $r('app.string.ui_offline_on') : $r('app.string.ui_offline_off')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(this.voiceOffline ? COLOR_GREEN : Tokens.BG)
               .fontColor(this.voiceOffline ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.toggleVoiceOffline(); })
+              .accessibilityLevel('yes')
           }.width('100%')
           if (this.voicePackDone > 0) {
             Button($r('app.string.ui_try_offline_voice')).height(Tokens.BTN_H_SMALL).width('100%').fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.previewOfflinePack(); })
+              .accessibilityLevel('yes')
           }
           if (this.voicePackMessage.length > 0) {
             Text(this.voicePackMessage).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
@@ -20661,11 +21269,13 @@ onboardingView(): void {
             .backgroundColor(Tokens.LAVENDER).borderRadius(Tokens.RADIUS_CARD)
             .layoutWeight(1).height(Tokens.BTN_H_PRIMARY)
             .onClick(() => { this.wakePhraseValue = this.textOf($r('app.string.ui_wake_default')); this.wakeEndValue = this.textOf($r('app.string.ui_end_phrase')); })
+            .accessibilityLevel('yes')
           Button($r('app.string.ui_save_wake'))
             .fontSize(Tokens.FONT_BODY).fontColor(Tokens.SURFACE)
             .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD)
             .layoutWeight(1).height(Tokens.BTN_H_PRIMARY).margin({ left: 12 })
             .onClick(() => { this.saveWakePhrases(); })
+            .accessibilityLevel('yes')
         }.width('100%').margin({ top: 24 })
         Text($r('app.string.ui_wake_sync_note')).fontSize(Tokens.FONT_EYEBROW)
           .fontColor(COLOR_MUTED).margin({ top: 14 })
@@ -20699,6 +21309,7 @@ onboardingView(): void {
     }
     .width('100%').height(52).alignItems(VerticalAlign.Center)
     .onClick(() => { this.handleMeTarget(target); })
+      .accessibilityLevel('yes')
   }
 
   private handleMeTarget(target: string): void {
@@ -20851,6 +21462,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.ia_search')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Blank()
         }.width('100%').height(48).alignItems(VerticalAlign.Center)
@@ -20894,6 +21507,7 @@ onboardingView(): void {
               }
               .width('100%').height(48).alignItems(VerticalAlign.Center)
               .onClick(() => { this.page = 'me'; this.handleMeTarget(item[1]); })
+                .accessibilityLevel('yes')
               if (index < this.filteredMeSearchEntries().length - 1) {
                 Divider().color(COLOR_BORDER)
               }
@@ -20930,6 +21544,8 @@ onboardingView(): void {
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         .border({ width: 1, color: COLOR_BORDER })
         .onClick(() => { this.page = 'meSearch'; })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.textOf($r('app.string.ia_search_sub')))
         // ① 账号 hero 卡
         Stack({ alignContent: Alignment.TopStart }) {
           Column()
@@ -20959,6 +21575,7 @@ onboardingView(): void {
             }
             .width(34).height(34).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_CARD)
             .onClick(() => { this.page = 'profileEdit'; })
+              .accessibilityLevel('yes')
           }
           .width('100%').padding(20).alignItems(VerticalAlign.Center)
         }
@@ -20984,6 +21601,7 @@ onboardingView(): void {
         .border({ width: 1, color: COLOR_BORDER })
         .margin({ top: 14 })
         .onClick(() => { this.openFamilyRecords(); })
+          .accessibilityLevel('yes')
 
         // ④ 常用工具（Android common_tools_card）
         this.meSectionTitle(this.textOf($r('app.string.me_group_tools')))
@@ -21110,6 +21728,7 @@ onboardingView(): void {
           }
           .width('100%').height(58).alignItems(VerticalAlign.Center)
           .onClick(() => { this.page = 'monitor'; })
+            .accessibilityLevel('yes')
           Divider().color(COLOR_BORDER)
           Row() {
             Image($r('app.media.hp_logout_red')).width(18).height(18)
@@ -21118,6 +21737,8 @@ onboardingView(): void {
           }
           .width('100%').height(52).alignItems(VerticalAlign.Center)
           .onClick(() => { this.logout(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_logout')))
         }
         .width('100%').padding({ left: 16, right: 16 })
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -21142,6 +21763,7 @@ onboardingView(): void {
         .width('100%').height(52).padding({ left: 16, right: 16 }).margin({ top: 10 })
         .backgroundColor(Tokens.BG).borderRadius(Tokens.RADIUS_INPUT)
         .onClick(() => { this.page = 'serviceHub'; })
+          .accessibilityLevel('yes')
 
         // ⑨ 康养服务（Android service_group_card）
         this.meSectionTitle(this.textOf($r('app.string.hp_section_services')))
@@ -21173,6 +21795,8 @@ onboardingView(): void {
           }
           .width('100%').height(52).alignItems(VerticalAlign.Center)
           .onClick(() => { this.logout(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.hp_logout')))
         }
         .width('100%').padding({ left: 16, right: 16 })
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -21205,9 +21829,11 @@ onboardingView(): void {
         Button($r('app.string.upd_view_help')).width('100%').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY)
           .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.openInstallHelp(); })
+          .accessibilityLevel('yes')
         Button($r('app.string.upd_later')).width('100%').height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_BODY)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.updatePromptVisible = false; })
+          .accessibilityLevel('yes')
       }
       .alignItems(HorizontalAlign.Start)
       .padding(20).width('88%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -21224,6 +21850,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Text($r('app.string.ih_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
         }.width('100%').padding({ top: 14 })
         Text($r('app.string.ih_intro')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB).lineHeight(18)
@@ -21262,9 +21890,11 @@ onboardingView(): void {
             Button($r('app.string.ih_copy_url')).layoutWeight(1).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.copyInstallHelpUrl(); })
+              .accessibilityLevel('yes')
             Button($r('app.string.upd_view_help')).layoutWeight(1).height(Tokens.BTN_H_GHOST).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .onClick(() => { this.openExternalUrl(this.installHelpUrl()); })
+              .accessibilityLevel('yes')
           }.width('100%')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -21298,9 +21928,12 @@ onboardingView(): void {
       .width('100%').height(46).justifyContent(FlexAlign.Center)
       .backgroundColor(COLOR_PURPLE).borderRadius(Tokens.RADIUS_CARD).margin({ top: 8 })
       .onClick(() => { this.openDailyReport(false); })
+        .accessibilityLevel('yes')
       Row() {
         Text($r('app.string.dr_voice')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openDailyReport(true); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.dr_voice')))
       }
       .width('100%').justifyContent(FlexAlign.End).margin({ top: 6 })
     }
@@ -21329,9 +21962,13 @@ onboardingView(): void {
             Text($r('app.string.rem_moved')).fontSize(Tokens.FONT_CAPTION).fontColor(Tokens.SURFACE)
               .backgroundColor(COLOR_HERMES).padding({ left: 10, right: 10, top: 4, bottom: 4 })
               .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.markSedentaryMoved(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.rem_moved')))
             Text($r('app.string.rem_report')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_HERMES)
               .backgroundColor(Tokens.SURFACE).padding({ left: 10, right: 10, top: 4, bottom: 4 })
               .borderRadius(Tokens.RADIUS_INPUT).onClick(() => { this.openDailyReport(false); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.rem_report')))
           }.width('100%').margin({ top: 4 })
         }
         .alignItems(HorizontalAlign.Start)
@@ -21357,6 +21994,7 @@ onboardingView(): void {
               Text(this.reminderExpanded ? $r('app.string.rem_less') : $r('app.string.rem_more'))
                 .fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.reminderExpanded = !this.reminderExpanded; })
+                  .accessibilityLevel('yes')
             }
           }.width('100%').padding({ top: 2, bottom: 2 })
         }, (item: ReminderItem, index: number) => `tip-${index}`)
@@ -21385,6 +22023,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.dailyReportBackPage || 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('DAILY REPORT').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.dr_entry_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -21441,6 +22081,7 @@ onboardingView(): void {
                   this.drActivityTags = this.toggleTag(this.drActivityTags,
                     this.drActivityCanonical()[index]);
                 })
+                .accessibilityLevel('yes')
             }, (label: string, index: number) => `act-${index}`)
           }.width('100%')
           Text(this.tpl($r('app.string.dr_duration'), [`${this.drDuration}`]))
@@ -21466,6 +22107,7 @@ onboardingView(): void {
                 .backgroundColor(this.drWellness.includes(item.value) ? COLOR_PURPLE : Tokens.BG)
                 .margin({ right: 6, bottom: 6 })
                 .onClick(() => { this.toggleWellness(item.value); })
+                  .accessibilityLevel('yes')
             }, (item: Record<string, string>) => item.value)
           }.width('100%')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
@@ -21496,6 +22138,7 @@ onboardingView(): void {
                 .fontColor(this.drChipColor(this.drSeverity === this.drSeverityCanonical()[index]))
                 .borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.drSeverity = this.drSeverityCanonical()[index]; })
+                  .accessibilityLevel('yes')
             }, (label: string, index: number) => `sev-${index}`)
           }.width('100%')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
@@ -21510,6 +22153,7 @@ onboardingView(): void {
                 .fontColor(this.drChipColor(this.drMood === this.drMoodCanonical()[index]))
                 .borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.drMood = this.drMoodCanonical()[index]; })
+                  .accessibilityLevel('yes')
             }, (label: string, index: number) => `mood-${index}`)
           }.width('100%')
           Text($r('app.string.dr_sleep_feel')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
@@ -21520,6 +22164,7 @@ onboardingView(): void {
                 .fontColor(this.drChipColor(this.drSleepFeeling === this.drSleepCanonical()[index]))
                 .borderRadius(Tokens.RADIUS_INPUT)
                 .onClick(() => { this.drSleepFeeling = this.drSleepCanonical()[index]; })
+                  .accessibilityLevel('yes')
             }, (label: string, index: number) => `sleep-${index}`)
           }.width('100%')
         }.alignItems(HorizontalAlign.Start).padding(14).width('100%')
@@ -21572,6 +22217,7 @@ onboardingView(): void {
       .width(60).height(60).borderRadius(Tokens.RADIUS_CARD).backgroundColor(COLOR_PURPLE)
       .shadow({ radius: 14, color: 'rgba(108,92,231,0.35)', offsetY: 4 })
       .onClick(() => { this.hpOpenVoiceInquiry(); })
+        .accessibilityLevel('yes')
     }
     .width('100%').height(88)
   }
@@ -21612,6 +22258,8 @@ onboardingView(): void {
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
           .backgroundColor(COLOR_LAVENDER).borderRadius(Tokens.RADIUS_INPUT)
           .onClick(() => { this.openConstitutionAnalysis(); })
+            .accessibilityLevel('yes')
+            .accessibilityText(this.textOf($r('app.string.ui_constitution_analysis')))
         Text($r('app.string.ui_partial_recent')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
           .layoutWeight(1).textAlign(TextAlign.End)
         Text(this.hpUpdatedLabel()).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).margin({ left: 6 })
@@ -21644,6 +22292,8 @@ onboardingView(): void {
       .border({ width: 1, color: COLOR_BORDER })
       .margin({ top: 8 })
       .onClick(() => { this.openHealthStatus(false); })
+        .accessibilityLevel('yes')
+        .accessibilityText(this.textOf($r('app.string.hp_health_ai_detail')))
       Text($r('app.string.hp_wearable_caveat')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
         .lineHeight(12).margin({ top: 8 })
     }
@@ -21684,6 +22334,7 @@ onboardingView(): void {
     .backgroundColor(Tokens.SOFT).borderRadius(Tokens.RADIUS_CARD)
     .border({ width: 1, color: Tokens.BORDER })
     .onClick(() => { this.openMetricDetail(cell.type, cell.label, cell.unit); })
+      .accessibilityLevel('yes')
   }
 
   /** 「更多健康指标数据」折叠头 + 展开网格（对齐 Android renderExtraMetrics）。 */
@@ -21700,6 +22351,7 @@ onboardingView(): void {
       .width('100%').height(52).padding({ left: 16, right: 16 })
       .backgroundColor(Tokens.LAVENDER).borderRadius(Tokens.RADIUS_CARD)
       .onClick(() => { this.extraExpanded = !this.extraExpanded; })
+        .accessibilityLevel('yes')
       if (this.extraExpanded) {
         Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
           ForEach(this.extraMetricCards(), (card: ExtraMetricCard) => {
@@ -21780,6 +22432,7 @@ onboardingView(): void {
           this.page = 'tongue';
           this.loadTongueHistory(1);
         })
+        .accessibilityLevel('yes')
     }
     .alignItems(HorizontalAlign.Start)
     .padding(16).width('100%').backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
@@ -21829,6 +22482,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('CONSTITUTION ANALYSIS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ui_constitution_analysis')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -21836,6 +22491,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.hui_38108eaa1d32')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTongueHistory(1); this.loadHealthStatus(true); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.hui_38108eaa1d32')))
         }.width('100%').padding({ top: 14 })
         Column({ space: 4 }) {
           Row() {
@@ -21890,6 +22547,7 @@ onboardingView(): void {
               this.constitutionResult = '';
               this.page = 'constitutionTest';
             })
+            .accessibilityLevel('yes')
         }.alignItems(HorizontalAlign.Start).padding(16).width('100%')
         .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
         Column({ space: 4 }) {
@@ -21946,6 +22604,7 @@ onboardingView(): void {
           .width('100%').height(Tokens.BTN_H_PRIMARY).fontSize(Tokens.FONT_BODY)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openHealthStatus(false); })
+          .accessibilityLevel('yes')
         Text($r('app.string.ui_tcm_disclaimer'))
           .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).lineHeight(14)
       }.padding({ left: 16, right: 16, bottom: 90 })
@@ -21963,6 +22622,7 @@ onboardingView(): void {
               this.page = 'home';
               this.loadHomeSummary();
             })
+            .accessibilityLevel('yes')
           Column({ space: 2 }) {
             Text('HEALTH STATUS').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ui_health_status')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -21971,6 +22631,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadHealthStatus(true); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }
         .width('100%').padding({ top: 14 })
         Column({ space: 8 }) {
@@ -21991,6 +22653,8 @@ onboardingView(): void {
                 Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
                   .margin({ top: 6 })
                   .onClick(() => { this.loadHealthStatus(true); })
+                    .accessibilityLevel('yes')
+                    .accessibilityText(this.textOf($r('app.string.g_refresh')))
               }
             }
             .alignItems(HorizontalAlign.Start)
@@ -22089,6 +22753,7 @@ onboardingView(): void {
             }
             this.showBrief = true;
           })
+          .accessibilityLevel('yes')
         Column({ space: 6 }) {
           Text($r('app.string.h2_metrics_overview')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
           Text(this.tpl($r('app.string.tpl_wearable_note'), [`${this.homeUpdatedLabel.length > 0 ? this.homeUpdatedLabel : this.textOf($r('app.string.w_unsynced'))}`]))
@@ -22212,6 +22877,7 @@ onboardingView(): void {
     }
     .width('100%').padding({ top: 6, bottom: 6 })
     .onClick(() => { this.openMetricDetail(cell.type, cell.label, cell.unit); })
+      .accessibilityLevel('yes')
   }
 
   /** 精简读要：固定 3 段（结论 / 依据 / 行动），底部 Sheet 展示。 */
@@ -22221,12 +22887,15 @@ onboardingView(): void {
       Column()
         .width('100%').height('100%').backgroundColor('#66000000')
         .onClick(() => { this.showBrief = false; })
+          .accessibilityLevel('yes')
       Scroll() {
         Column({ space: 10 }) {
           Row() {
             Text('BRIEF').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).layoutWeight(1)
             Text($r('app.string.h2_close')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.showBrief = false; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.h2_close')))
           }
           .width('100%')
           Text($r('app.string.h2_brief_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -22273,6 +22942,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('ECG').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.h2_ecg_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -22288,6 +22959,8 @@ onboardingView(): void {
               .layoutWeight(1)
             Text($r('app.string.h2_go_connect')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.page = 'ring'; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.h2_go_connect')))
           }
           .width('100%')
           if (this.ecgError.length > 0) {
@@ -22338,12 +23011,14 @@ onboardingView(): void {
                 .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE).fontSize(Tokens.FONT_BODY)
                 .enabled(!this.ecgAiLoading)
                 .onClick(() => { this.requestEcgAi(); })
+                .accessibilityLevel('yes')
               Button($r('app.string.h2_archive')).height(Tokens.BTN_H_GHOST).layoutWeight(1)
                 .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE).fontSize(Tokens.FONT_BODY)
                 .onClick(() => {
                   this.archiveEcg();
                   promptAction.showToast({ message: $r('app.string.h2_archived') });
                 })
+                .accessibilityLevel('yes')
             }
             .width('100%')
           }
@@ -22387,6 +23062,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.metricDetailBackPage || 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('METRIC DETAIL').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text(this.extraMetricLabel.length > 0 ? this.extraMetricLabel :
@@ -22428,14 +23105,17 @@ onboardingView(): void {
               .backgroundColor(this.chartDays === 1 ? COLOR_PURPLE : Tokens.BG)
               .fontColor(this.chartDays === 1 ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.loadMetricChart(this.extraMetricType, 1); })
+              .accessibilityLevel('yes')
             Button($r('app.string.h2_chart_7d')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(this.chartDays === 7 ? COLOR_PURPLE : Tokens.BG)
               .fontColor(this.chartDays === 7 ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.loadMetricChart(this.extraMetricType, 7); })
+              .accessibilityLevel('yes')
             Button($r('app.string.h2_chart_30d')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
               .backgroundColor(this.chartDays === 30 ? COLOR_PURPLE : Tokens.BG)
               .fontColor(this.chartDays === 30 ? Tokens.SURFACE : COLOR_PURPLE)
               .onClick(() => { this.loadMetricChart(this.extraMetricType, 30); })
+              .accessibilityLevel('yes')
           }
           .width('100%')
           AiProgressRow({ running: this.chartLoading, template: this.textOf($r('app.string.an_loading')) })
@@ -22539,9 +23219,11 @@ onboardingView(): void {
                 .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                 .enabled(!this.calibSaving)
                 .onClick(() => { this.applyBpCalibration(); })
+                .accessibilityLevel('yes')
               Button($r('app.string.h2_bp_calib_clear')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
                 .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                 .onClick(() => { this.clearBpCalibration(); })
+                .accessibilityLevel('yes')
             }
             .width('100%')
           }
@@ -22553,9 +23235,11 @@ onboardingView(): void {
 
             .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
             .onClick(() => { this.openMetricAi(this.extraMetricType, this.extraMetricLabel); })
+            .accessibilityLevel('yes')
           Button($r('app.string.h2_health_status_title')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openHealthStatus(false); })
+            .accessibilityLevel('yes')
         }
         .width('100%')
         Column({ space: 4 }) {
@@ -22581,6 +23265,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('WOMEN HEALTH').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.h2_women_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -22589,6 +23275,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.h2_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.openWomen(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.h2_refresh')))
         }
         .width('100%').padding({ top: 14 })
         Column({ space: 8 }) {
@@ -22625,6 +23313,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'settings'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('MONITOR').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.h2_monitor_entry')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -22679,6 +23369,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'family'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('JOIN FAMILY').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.h3_join_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
@@ -22732,6 +23424,7 @@ onboardingView(): void {
         Button($r('app.string.h3_go_review')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.openInviteReview(); })
+          .accessibilityLevel('yes')
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -22747,6 +23440,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'family'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('REVIEW').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.h3_review_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -22756,6 +23451,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.h3_review_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadInviteRequests(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.h3_review_refresh')))
         }
         .width('100%').padding({ top: 14 })
         Text(this.textOf($r('app.string.h3_review_pending_count')) + ` ${this.inviteRequests.length}`)
@@ -22788,10 +23485,12 @@ onboardingView(): void {
                   .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
                   .enabled(this.inviteReviewBusy.length === 0)
                   .onClick(() => { this.reviewInvite(request.request_id ?? '', true); })
+                  .accessibilityLevel('yes')
                 Button($r('app.string.h3_reject')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
                   .backgroundColor(Tokens.PEACH).fontColor(Tokens.RISK_MEDIUM)
                   .enabled(this.inviteReviewBusy.length === 0)
                   .onClick(() => { this.reviewInvite(request.request_id ?? '', false); })
+                  .accessibilityLevel('yes')
               }
               .width('100%')
             }
@@ -22803,6 +23502,7 @@ onboardingView(): void {
           Button($r('app.string.h2_enable_notify')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.requestNotificationPermission(); })
+            .accessibilityLevel('yes')
         }
       }
       .padding({ left: 16, right: 16, bottom: 90 })
@@ -22818,12 +23518,15 @@ onboardingView(): void {
       Column()
         .width('100%').height('100%').backgroundColor('#66000000')
         .onClick(() => { this.closeMorningGreeting(); })
+          .accessibilityLevel('yes')
       Scroll() {
         Column({ space: 10 }) {
           Row() {
             Text('AI MORNING CARE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB).layoutWeight(1)
             Text($r('app.string.h6_close')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
               .onClick(() => { this.closeMorningGreeting(); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.h6_close')))
           }
           .width('100%')
           Text(`${this.morning.greeting ?? ''}，${this.morning.member_name ?? ''}`)
@@ -22848,6 +23551,8 @@ onboardingView(): void {
               .onChange((value: boolean) => { this.setMorningVoice(value); })
             Text($r('app.string.h6_voice_toggle')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_INK)
               .onClick(() => { this.setMorningVoice(!this.morningVoiceEnabled); })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.h6_voice_toggle')))
           }
           .width('100%').padding({ top: 8 })
           Text($r('app.string.h6_voice_hint')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
@@ -22880,6 +23585,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'home'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('DAILY CARE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.h6_daily_care_entry')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -22889,6 +23596,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.h6_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadTodayReminders(); this.checkNapDetection(); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.h6_refresh')))
         }
         .width('100%').padding({ top: 14 })
         Button($r('app.string.r_guidance_entry')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
@@ -22931,13 +23640,16 @@ onboardingView(): void {
                   Button($r('app.string.h6_done')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
                     .backgroundColor(Tokens.MINT).fontColor(Tokens.GREEN)
                     .onClick(() => { this.handleReminderAction('done', item.id ?? '', item.checkin ?? ''); })
+                    .accessibilityLevel('yes')
                   Button($r('app.string.h6_snooze')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
                     .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
                     .onClick(() => { this.handleReminderAction('snooze', item.id ?? '', item.checkin ?? ''); })
+                    .accessibilityLevel('yes')
                   if ((item.kind ?? '') === 'sleep' || (item.kind ?? '') === 'wind_down') {
                     Button($r('app.string.h6_sleep_toggle')).height(Tokens.BTN_H_SMALL).layoutWeight(1).fontSize(Tokens.FONT_CAPTION)
                       .backgroundColor(Tokens.PEACH).fontColor(Tokens.WARNING)
                       .onClick(() => { this.handleReminderAction('sleep', item.id ?? '', item.checkin ?? ''); })
+                      .accessibilityLevel('yes')
                   }
                 }
                 .width('100%')
@@ -22953,6 +23665,7 @@ onboardingView(): void {
           Button($r('app.string.h2_enable_notify')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
             .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
             .onClick(() => { this.requestNotificationPermission(); })
+            .accessibilityLevel('yes')
         }
         Text($r('app.string.h6_reminder_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
@@ -22970,6 +23683,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('SHARE & REWARD').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.h6_referral_title')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -23002,10 +23717,12 @@ onboardingView(): void {
             Button($r('app.string.h6_copy_referral')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
               .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
               .onClick(() => { this.copyReferral(); })
+              .accessibilityLevel('yes')
             Button($r('app.string.f_share')).height(Tokens.BTN_H_GHOST).layoutWeight(1).fontSize(Tokens.FONT_BODY)
               .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
               .enabled(!this.shareBusy)
               .onClick(() => { this.shareReferral(); })
+              .accessibilityLevel('yes')
           }
           .width('100%')
         }
@@ -23067,6 +23784,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = 'me'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text('MORNING CARE').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.h6_morning_settings')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -23099,6 +23818,7 @@ onboardingView(): void {
         Button($r('app.string.h6_preview_popup')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.BG).fontColor(COLOR_PURPLE)
           .onClick(() => { this.maybeShowMorningGreeting(true); })
+          .accessibilityLevel('yes')
         Text($r('app.string.t_lang_note')).fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
       }
       .padding({ left: 16, right: 16, bottom: 90 })
@@ -23128,9 +23848,11 @@ onboardingView(): void {
         Button($r('app.string.h6_pending_refresh')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_BODY)
           .backgroundColor(COLOR_PURPLE).fontColor(Tokens.SURFACE)
           .onClick(() => { this.checkMyInviteStatusAndNotify(); })
+          .accessibilityLevel('yes')
         Button($r('app.string.h6_pending_reapply')).height(Tokens.BTN_H_GHOST).width('100%').fontSize(Tokens.FONT_CAPTION)
           .backgroundColor(Tokens.PEACH).fontColor(Tokens.RISK_HIGH)
           .onClick(() => { this.openInviteJoin(''); })
+          .accessibilityLevel('yes')
       }
       .padding({ left: 16, right: 16, bottom: 90 })
     }
@@ -23145,12 +23867,15 @@ onboardingView(): void {
       Column()
         .width('100%').height('100%').backgroundColor('#66000000')
         .onClick(() => { this.showDatePicker = false; })
+          .accessibilityLevel('yes')
       Column({ space: 10 }) {
         Row() {
           Text($r('app.string.h6_date_picker_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
             .fontColor(COLOR_INK).layoutWeight(1)
           Text($r('app.string.h6_cancel')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
             .onClick(() => { this.showDatePicker = false; })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.h6_cancel')))
         }
         .width('100%')
         Row() {
@@ -23188,6 +23913,8 @@ onboardingView(): void {
         Row() {
           Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
             .onClick(() => { this.page = this.guidanceBackPage || 'dailyCare'; })
+              .accessibilityLevel('yes')
+              .accessibilityText('‹')
           Column({ space: 2 }) {
             Text("TODAY'S CARE PLAN").fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
             Text($r('app.string.ui_today_plan')).fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
@@ -23197,6 +23924,8 @@ onboardingView(): void {
           Blank()
           Text($r('app.string.g_refresh')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_PURPLE)
             .onClick(() => { this.loadGuidance(true); })
+              .accessibilityLevel('yes')
+              .accessibilityText(this.textOf($r('app.string.g_refresh')))
         }
         .width('100%').padding({ top: 14 })
         if (this.guidanceNotice.length > 0) {
@@ -23426,6 +24155,7 @@ onboardingView(): void {
     Stack({ alignContent: Alignment.Bottom }) {
       Column().width('100%').height('100%').backgroundColor('#66000000')
         .onClick(() => { this.showCheckupAnalysis = false; })
+          .accessibilityLevel('yes')
       Scroll() {
         Column({ space: 8 }) {
           Row() {
@@ -23436,6 +24166,8 @@ onboardingView(): void {
             }.alignItems(HorizontalAlign.Start).layoutWeight(1)
             Text($r('app.string.c_close')).fontSize(Tokens.FONT_BODY).fontColor(COLOR_PURPLE)
               .onClick(() => { this.showCheckupAnalysis = false; })
+                .accessibilityLevel('yes')
+                .accessibilityText(this.textOf($r('app.string.c_close')))
           }.width('100%')
           if (this.checkupAnalysisTitle.length > 0) {
             Text(this.checkupAnalysisTitle).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
