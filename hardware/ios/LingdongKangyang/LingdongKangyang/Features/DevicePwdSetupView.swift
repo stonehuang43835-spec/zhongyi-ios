@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 穿戴设备新密码设置页（2026-12-11，P0 安全，强制）。
 ///
@@ -110,11 +110,14 @@ struct DevicePwdSetupView: View {
         busy = true
         status = "正在写入设备，请保持设备靠近…"
         Task { @MainActor in
-            let ok = await service.setPassword(password)
+            // 2026-12-13（REC-016 回合 4）：把设备**当前**密码传给 Hub 用于建立会话。
+            // 直接写新密码会被 SDK 回 CHECK_FAIL → SETTING_FAIL（安卓真机同根因）。
+            let currentPwd = DevicePasswordStore.shared.password(for: mac)
+            let ok = await service.setPassword(password, currentPassword: currentPwd)
             busy = false
             guard ok else {
                 succeeded = false
-                status = "设备拒绝了新密码，请确认设备已连接后重试"
+                status = "设备拒绝了新密码。若设备已恢复出厂或改过密码，请先在设备页重新连接后再试"
                 return
             }
             DevicePasswordStore.shared.save(password, for: mac)

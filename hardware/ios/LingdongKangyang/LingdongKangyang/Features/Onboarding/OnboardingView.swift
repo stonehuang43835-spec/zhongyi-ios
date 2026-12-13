@@ -17,7 +17,7 @@ struct OnboardingView: View {
     @State private var familyName = ""
     @State private var familySize = "3"
     @State private var name = ""
-    @State private var gender = "female"
+    @State private var gender = ""
     @State private var birthDate = Date(timeIntervalSince1970: 631_152_000)
     @State private var phone = ""
     @State private var height = ""
@@ -104,6 +104,9 @@ struct OnboardingView: View {
                 InputField(placeholder: "姓名", text: $name)
 
                 Text("性别").font(.system(size: 12)).foregroundStyle(Tokens.sub)
+                // 2026-12-13（REC-011 口径对齐）：规范里 gender 是**非必填**，
+                // 三端必须一致——用户没选就提交空串（后端按 unknown 处理），
+                // 不得替他预设 female（Android 是空则不提交该字段，Harmony 默认空串）。
                 Picker("性别", selection: $gender) {
                     Text("男").tag("male")
                     Text("女").tag("female")
@@ -326,9 +329,10 @@ struct OnboardingView: View {
             defer { loading = false }
             var personal: [String: Any] = [
                 "name": name.trimmingCharacters(in: .whitespaces),
-                "gender": gender,
                 "birth_date": Self.dateString(birthDate)
             ]
+            // 与 Android 同口径：性别非必填，未选就不提交该字段（不替用户预设）。
+            if !gender.isEmpty { personal["gender"] = gender }
             if !phone.isEmpty { personal["phone"] = phone }
             if !height.isEmpty { personal["height_cm"] = height }
             if !weight.isEmpty { personal["weight_kg"] = weight }

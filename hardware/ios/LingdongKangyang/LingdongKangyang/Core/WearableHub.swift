@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 import CoreBluetooth
 
 /// 多 SDK 穿戴聚合：Veepoo（IZ18/C16 等）+ CoolWear K6。
@@ -52,6 +52,19 @@ final class WearableHub: WearableService {
     }
 
     func setPassword(_ password: String) async -> Bool {
+        if let active { return await active.setPassword(password) }
+        return await veepoo.setPassword(password)
+    }
+
+    /// 设置新密码，并显式提供设备**当前**密码用于建立会话（2026-12-13，REC-016 回合 4）。
+    ///
+    /// <p>SDK 的同步密码分两步：先用当前密码校验（type 0）建立会话，再写入新密码（type 1）。
+    /// 直接写会被设备回 CHECK_FAIL → SETTING_FAIL。当前密码由调用方（UI，MainActor）
+    /// 从 `DevicePasswordStore` 取出后传入，避免 actor 隔离问题。</p>
+    func setPassword(_ password: String, currentPassword: String) async -> Bool {
+        if let veepooService = veepoo as? VeepooWearableService {
+            veepooService.currentPassword = currentPassword
+        }
         if let active { return await active.setPassword(password) }
         return await veepoo.setPassword(password)
     }

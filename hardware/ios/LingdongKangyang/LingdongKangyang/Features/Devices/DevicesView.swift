@@ -565,12 +565,12 @@ struct DevicesView: View {
             case "no_response": message = "已解绑；清除指令已下发（系统无法确认结果）"
             default: message = "设备已解绑"
             }
-            // 2026-12-13（REC-016）：解绑后必须清掉本地缓存的设备密码。
-            // 设备恢复出厂后固件密码回到 0000，本地若仍留旧密码，
-            // 下次连接会用旧密码校验 → 必然失败（表现为「设备连不上」）。
-            // 清掉后下次自动回落到 0000，绑定成功再强制设置新密码。
+            // 2026-12-13（REC-016，真机教训）：密码清理必须**按清除结果分情况**。
+            // 设备实际没恢复出厂时（no_response / write_failed），固件里仍是旧密码，
+            // 清掉本地缓存会让下次用出厂值 0000 去连 → 全程 CHECK_FAIL（连不上、改密也失败）。
+            // 只有 clearResult == "cleared" 才清密码。
             let previousMac = pendingUnbind?.str("external_id") ?? ""
-            if !previousMac.isEmpty {
+            if clearResult == "cleared" && !previousMac.isEmpty {
                 DevicePasswordStore.shared.clear(for: previousMac)
             }
             await load()

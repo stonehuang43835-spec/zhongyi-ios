@@ -542,6 +542,19 @@ struct HomeTabView: View {
                             .overlay(Capsule().stroke(Tokens.chipBorder, lineWidth: 1))
                     }
                     .buttonStyle(.plain)
+                    // 2026-12-13：ConstitutionTestView 此前写好但全仓 0 引用（死页），
+                    // 补入口后与 Android ConstitutionTestActivity 对齐。
+                    NavigationLink { ConstitutionTestView() } label: {
+                        Text("测体质")
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .padding(.horizontal, 10)
+                            .frame(minHeight: 28)
+                            .background(Tokens.card)
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(Tokens.chipBorder, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
                     Spacer()
                     Text(updatedAt.isEmpty ? "等待同步" : updatedAt)
                         .font(.system(size: 11))
