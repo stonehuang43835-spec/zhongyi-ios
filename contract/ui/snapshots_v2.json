@@ -1,0 +1,771 @@
+{
+ "android": {
+  "AnomalyAlertActivity": {
+   "clickable": 2,
+   "texts": 7,
+   "inputs": 0
+  },
+  "AvatarCropActivity": {
+   "clickable": 7,
+   "texts": 3,
+   "inputs": 0
+  },
+  "BackgroundSettingsActivity": {
+   "clickable": 8,
+   "texts": 11,
+   "inputs": 0
+  },
+  "BurnoutActivity": {
+   "clickable": 6,
+   "texts": 16,
+   "inputs": 0
+  },
+  "CaregiverScriptsActivity": {
+   "clickable": 2,
+   "texts": 10,
+   "inputs": 0
+  },
+  "CheckInActivity": {
+   "clickable": 4,
+   "texts": 8,
+   "inputs": 0
+  },
+  "ClinicalToolsActivity": {
+   "clickable": 15,
+   "texts": 40,
+   "inputs": 7
+  },
+  "CloudVoiceActivity": {
+   "clickable": 33,
+   "texts": 42,
+   "inputs": 1
+  },
+  "CoachConsultationsActivity": {
+   "clickable": 11,
+   "texts": 21,
+   "inputs": 1
+  },
+  "CoachEscalationsActivity": {
+   "clickable": 17,
+   "texts": 48,
+   "inputs": 2
+  },
+  "CoachListActivity": {
+   "clickable": 13,
+   "texts": 17,
+   "inputs": 3
+  },
+  "CoachMainActivity": {
+   "clickable": 7,
+   "texts": 31,
+   "inputs": 0
+  },
+  "CoachProfileActivity": {
+   "clickable": 8,
+   "texts": 45,
+   "inputs": 1
+  },
+  "CoachRegistrationActivity": {
+   "clickable": 4,
+   "texts": 13,
+   "inputs": 1
+  },
+  "CommunicationRecordsActivity": {
+   "clickable": 3,
+   "texts": 9,
+   "inputs": 0
+  },
+  "ConsentPrivacyActivity": {
+   "clickable": 11,
+   "texts": 16,
+   "inputs": 0
+  },
+  "ConstitutionTestActivity": {
+   "clickable": 4,
+   "texts": 9,
+   "inputs": 0
+  },
+  "ConsultationChatActivity": {
+   "clickable": 6,
+   "texts": 13,
+   "inputs": 1
+  },
+  "DailyGuidanceActivity": {
+   "clickable": 9,
+   "texts": 31,
+   "inputs": 0
+  },
+  "DailyReportActivity": {
+   "clickable": 9,
+   "texts": 27,
+   "inputs": 4
+  },
+  "DeviceCapabilitiesActivity": {
+   "clickable": 0,
+   "texts": 18,
+   "inputs": 0
+  },
+  "DevicePwdSetupActivity": {
+   "clickable": 4,
+   "texts": 18,
+   "inputs": 1
+  },
+  "DevicesActivity": {
+   "clickable": 25,
+   "texts": 37,
+   "inputs": 2
+  },
+  "DialectActivity": {
+   "clickable": 4,
+   "texts": 8,
+   "inputs": 0
+  },
+  "DiseaseStrategyActivity": {
+   "clickable": 3,
+   "texts": 16,
+   "inputs": 0
+  },
+  "EcgMeasureActivity": {
+   "clickable": 10,
+   "texts": 50,
+   "inputs": 0
+  },
+  "ElderLocationActivity": {
+   "clickable": 10,
+   "texts": 37,
+   "inputs": 4
+  },
+  "ElderLocationHomeActivity": {
+   "clickable": 3,
+   "texts": 6,
+   "inputs": 0
+  },
+  "ElderLocationRecordsActivity": {
+   "clickable": 6,
+   "texts": 13,
+   "inputs": 0
+  },
+  "ExtraMetricDetailActivity": {
+   "clickable": 0,
+   "texts": 14,
+   "inputs": 0
+  },
+  "FamilyCareActivity": {
+   "clickable": 4,
+   "texts": 18,
+   "inputs": 1
+  },
+  "FamilyJoinRequestsActivity": {
+   "clickable": 5,
+   "texts": 10,
+   "inputs": 0
+  },
+  "FirstCheckActivity": {
+   "clickable": 16,
+   "texts": 47,
+   "inputs": 0
+  },
+  "FollowUpPlanActivity": {
+   "clickable": 3,
+   "texts": 15,
+   "inputs": 0
+  },
+  "GeofenceActivity": {
+   "clickable": 4,
+   "texts": 13,
+   "inputs": 2
+  },
+  "GoalsTasksActivity": {
+   "clickable": 23,
+   "texts": 27,
+   "inputs": 4
+  },
+  "HealthAnalysisActivity": {
+   "clickable": 11,
+   "texts": 48,
+   "inputs": 0
+  },
+  "HealthArchiveActivity": {
+   "clickable": 11,
+   "texts": 34,
+   "inputs": 0
+  },
+  "HealthStatusActivity": {
+   "clickable": 7,
+   "texts": 40,
+   "inputs": 0
+  },
+  "HistoryActivity": {
+   "clickable": 8,
+   "texts": 17,
+   "inputs": 0
+  },
+  "InstallPromptActivity": {
+   "clickable": 4,
+   "texts": 5,
+   "inputs": 0
+  },
+  "InviteFamilyActivity": {
+   "clickable": 21,
+   "texts": 27,
+   "inputs": 2
+  },
+  "JoinFamilyActivity": {
+   "clickable": 6,
+   "texts": 10,
+   "inputs": 3
+  },
+  "LiveLocationActivity": {
+   "clickable": 6,
+   "texts": 20,
+   "inputs": 0
+  },
+  "LoginActivity": {
+   "clickable": 6,
+   "texts": 5,
+   "inputs": 0
+  },
+  "MainActivity": {
+   "clickable": 2,
+   "texts": 0,
+   "inputs": 0
+  },
+  "MedicationRecordActivity": {
+   "clickable": 11,
+   "texts": 17,
+   "inputs": 1
+  },
+  "MedicineConsultActivity": {
+   "clickable": 8,
+   "texts": 13,
+   "inputs": 1
+  },
+  "MembershipActivity": {
+   "clickable": 13,
+   "texts": 21,
+   "inputs": 0
+  },
+  "MetricDetailActivity": {
+   "clickable": 8,
+   "texts": 103,
+   "inputs": 2
+  },
+  "MyCareActivity": {
+   "clickable": 1,
+   "texts": 2,
+   "inputs": 0
+  },
+  "OnboardingActivity": {
+   "clickable": 26,
+   "texts": 45,
+   "inputs": 19
+  },
+  "OtherServicesActivity": {
+   "clickable": 3,
+   "texts": 6,
+   "inputs": 0
+  },
+  "PendingApprovalActivity": {
+   "clickable": 4,
+   "texts": 13,
+   "inputs": 0
+  },
+  "PermissionSetupActivity": {
+   "clickable": 9,
+   "texts": 8,
+   "inputs": 0
+  },
+  "PrivacyActivity": {
+   "clickable": 6,
+   "texts": 12,
+   "inputs": 0
+  },
+  "PrivateKbActivity": {
+   "clickable": 17,
+   "texts": 25,
+   "inputs": 6
+  },
+  "RealtimeVoiceActivity": {
+   "clickable": 2,
+   "texts": 22,
+   "inputs": 0
+  },
+  "RecordsCenterActivity": {
+   "clickable": 47,
+   "texts": 84,
+   "inputs": 8
+  },
+  "ReferralActivity": {
+   "clickable": 4,
+   "texts": 10,
+   "inputs": 0
+  },
+  "RegisterActivity": {
+   "clickable": 5,
+   "texts": 8,
+   "inputs": 0
+  },
+  "RobotBindActivity": {
+   "clickable": 14,
+   "texts": 17,
+   "inputs": 0
+  },
+  "ServiceHubActivity": {
+   "clickable": 2,
+   "texts": 5,
+   "inputs": 0
+  },
+  "ShareCardActivity": {
+   "clickable": 10,
+   "texts": 18,
+   "inputs": 0
+  },
+  "SosActivity": {
+   "clickable": 8,
+   "texts": 12,
+   "inputs": 0
+  },
+  "TokenCenterActivity": {
+   "clickable": 6,
+   "texts": 24,
+   "inputs": 0
+  },
+  "TongueActivity": {
+   "clickable": 8,
+   "texts": 34,
+   "inputs": 0
+  },
+  "UnifiedCoachActivity": {
+   "clickable": 14,
+   "texts": 27,
+   "inputs": 3
+  },
+  "UnifiedUserActivity": {
+   "clickable": 46,
+   "texts": 22,
+   "inputs": 14
+  },
+  "UserConsultationsActivity": {
+   "clickable": 6,
+   "texts": 12,
+   "inputs": 0
+  },
+  "UserEscalationActivity": {
+   "clickable": 7,
+   "texts": 14,
+   "inputs": 2
+  },
+  "VoiceActivity": {
+   "clickable": 12,
+   "texts": 17,
+   "inputs": 0
+  },
+  "VoiceHistoryActivity": {
+   "clickable": 7,
+   "texts": 11,
+   "inputs": 0
+  },
+  "VoiceRobotActivity": {
+   "clickable": 15,
+   "texts": 25,
+   "inputs": 0
+  },
+  "WakePhraseActivity": {
+   "clickable": 7,
+   "texts": 12,
+   "inputs": 2
+  },
+  "WeeklyStoryActivity": {
+   "clickable": 2,
+   "texts": 15,
+   "inputs": 0
+  },
+  "WomenHealthActivity": {
+   "clickable": 2,
+   "texts": 13,
+   "inputs": 0
+  },
+  "XiaozhiBindActivity": {
+   "clickable": 15,
+   "texts": 20,
+   "inputs": 0
+  },
+  "YuchengRingActivity": {
+   "clickable": 26,
+   "texts": 136,
+   "inputs": 1
+  }
+ },
+ "harmony": {
+  "anomalyAlertView": {
+   "clickable": 2,
+   "texts": 7,
+   "inputs": 0
+  },
+  "avatarCropView": {
+   "clickable": 8,
+   "texts": 6,
+   "inputs": 0
+  },
+  "monitorView": {
+   "clickable": 4,
+   "texts": 10,
+   "inputs": 0
+  },
+  "caregiverBurnoutView": {
+   "clickable": 3,
+   "texts": 7,
+   "inputs": 0
+  },
+  "caregiverScriptsView": {
+   "clickable": 2,
+   "texts": 7,
+   "inputs": 0
+  },
+  "checkInView": {
+   "clickable": 2,
+   "texts": 6,
+   "inputs": 0
+  },
+  "clinicalToolsView": {
+   "clickable": 2,
+   "texts": 5,
+   "inputs": 0
+  },
+  "voiceFullView": {
+   "clickable": 4,
+   "texts": 8,
+   "inputs": 0
+  },
+  "coachConsultationsView": {
+   "clickable": 2,
+   "texts": 6,
+   "inputs": 0
+  },
+  "coachEscalationsView": {
+   "clickable": 2,
+   "texts": 9,
+   "inputs": 0
+  },
+  "coachesView": {
+   "clickable": 3,
+   "texts": 8,
+   "inputs": 0
+  },
+  "coachMainView": {
+   "clickable": 4,
+   "texts": 19,
+   "inputs": 0
+  },
+  "coachDetailView": {
+   "clickable": 2,
+   "texts": 8,
+   "inputs": 1
+  },
+  "coachRegistrationView": {
+   "clickable": 5,
+   "texts": 10,
+   "inputs": 5
+  },
+  "communicationView": {
+   "clickable": 2,
+   "texts": 7,
+   "inputs": 0
+  },
+  "consentPrivacyView": {
+   "clickable": 6,
+   "texts": 25,
+   "inputs": 0
+  },
+  "constitutionTestView": {
+   "clickable": 3,
+   "texts": 10,
+   "inputs": 0
+  },
+  "consultationDetailView": {
+   "clickable": 2,
+   "texts": 10,
+   "inputs": 0
+  },
+  "guidanceView": {
+   "clickable": 4,
+   "texts": 80,
+   "inputs": 0
+  },
+  "dailyReportView": {
+   "clickable": 17,
+   "texts": 49,
+   "inputs": 5
+  },
+  "deviceCapabilitiesView": {
+   "clickable": 1,
+   "texts": 5,
+   "inputs": 0
+  },
+  "devicePwdView": {
+   "clickable": 2,
+   "texts": 9,
+   "inputs": 2
+  },
+  "devicesView": {
+   "clickable": 7,
+   "texts": 28,
+   "inputs": 2
+  },
+  "dialectView": {
+   "clickable": 2,
+   "texts": 8,
+   "inputs": 0
+  },
+  "diseaseStrategyView": {
+   "clickable": 1,
+   "texts": 15,
+   "inputs": 0
+  },
+  "ecgView": {
+   "clickable": 6,
+   "texts": 16,
+   "inputs": 0
+  },
+  "elderLocationView": {
+   "clickable": 7,
+   "texts": 20,
+   "inputs": 4
+  },
+  "metricDetailView": {
+   "clickable": 8,
+   "texts": 32,
+   "inputs": 2
+  },
+  "familyCareView": {
+   "clickable": 3,
+   "texts": 10,
+   "inputs": 1
+  },
+  "inviteReviewView": {
+   "clickable": 11,
+   "texts": 21,
+   "inputs": 0
+  },
+  "firstCheckView": {
+   "clickable": 5,
+   "texts": 11,
+   "inputs": 0
+  },
+  "followUpPlanView": {
+   "clickable": 4,
+   "texts": 13,
+   "inputs": 0
+  },
+  "geofenceView": {
+   "clickable": 3,
+   "texts": 9,
+   "inputs": 2
+  },
+  "goalsView": {
+   "clickable": 13,
+   "texts": 22,
+   "inputs": 5
+  },
+  "healthAnalysisView": {
+   "clickable": 2,
+   "texts": 9,
+   "inputs": 0
+  },
+  "archiveView": {
+   "clickable": 4,
+   "texts": 34,
+   "inputs": 0
+  },
+  "healthStatusView": {
+   "clickable": 9,
+   "texts": 59,
+   "inputs": 0
+  },
+  "historyView": {
+   "clickable": 3,
+   "texts": 10,
+   "inputs": 0
+  },
+  "installHelpView": {
+   "clickable": 10,
+   "texts": 30,
+   "inputs": 0
+  },
+  "inviteLandingView": {
+   "clickable": 3,
+   "texts": 8,
+   "inputs": 1
+  },
+  "inviteJoinView": {
+   "clickable": 3,
+   "texts": 11,
+   "inputs": 1
+  },
+  "liveLocationView": {
+   "clickable": 4,
+   "texts": 14,
+   "inputs": 0
+  },
+  "loginView": {
+   "clickable": 11,
+   "texts": 42,
+   "inputs": 3
+  },
+  "homeView": {
+   "clickable": 1,
+   "texts": 4,
+   "inputs": 0
+  },
+  "medicationRecordView": {
+   "clickable": 5,
+   "texts": 13,
+   "inputs": 1
+  },
+  "medicineConsultView": {
+   "clickable": 2,
+   "texts": 5,
+   "inputs": 1
+  },
+  "membershipView": {
+   "clickable": 8,
+   "texts": 45,
+   "inputs": 0
+  },
+  "myCareView": {
+   "clickable": 10,
+   "texts": 37,
+   "inputs": 0
+  },
+  "otherServicesView": {
+   "clickable": 1,
+   "texts": 4,
+   "inputs": 0
+  },
+  "pendingHomeView": {
+   "clickable": 5,
+   "texts": 6,
+   "inputs": 0
+  },
+  "permissionSetupView": {
+   "clickable": 5,
+   "texts": 7,
+   "inputs": 0
+  },
+  "privateKbView": {
+   "clickable": 4,
+   "texts": 15,
+   "inputs": 3
+  },
+  "realtimeVoiceView": {
+   "clickable": 4,
+   "texts": 6,
+   "inputs": 0
+  },
+  "familyRecordsView": {
+   "clickable": 26,
+   "texts": 29,
+   "inputs": 0
+  },
+  "referralView": {
+   "clickable": 3,
+   "texts": 25,
+   "inputs": 0
+  },
+  "registerView": {
+   "clickable": 3,
+   "texts": 9,
+   "inputs": 4
+  },
+  "robotBindView": {
+   "clickable": 2,
+   "texts": 9,
+   "inputs": 1
+  },
+  "serviceHubView": {
+   "clickable": 3,
+   "texts": 9,
+   "inputs": 0
+  },
+  "settingsView": {
+   "clickable": 18,
+   "texts": 41,
+   "inputs": 0
+  },
+  "shareCardView": {
+   "clickable": 7,
+   "texts": 12,
+   "inputs": 0
+  },
+  "sosView": {
+   "clickable": 4,
+   "texts": 6,
+   "inputs": 0
+  },
+  "tokenCenterView": {
+   "clickable": 2,
+   "texts": 6,
+   "inputs": 0
+  },
+  "tongueView": {
+   "clickable": 6,
+   "texts": 29,
+   "inputs": 0
+  },
+  "unifiedCoachView": {
+   "clickable": 5,
+   "texts": 13,
+   "inputs": 0
+  },
+  "unifiedUserView": {
+   "clickable": 1,
+   "texts": 3,
+   "inputs": 0
+  },
+  "escalationListView": {
+   "clickable": 7,
+   "texts": 17,
+   "inputs": 3
+  },
+  "chatView": {
+   "clickable": 39,
+   "texts": 56,
+   "inputs": 4
+  },
+  "voiceHistoryView": {
+   "clickable": 16,
+   "texts": 28,
+   "inputs": 18
+  },
+  "voiceRobotView": {
+   "clickable": 9,
+   "texts": 17,
+   "inputs": 0
+  },
+  "wakePhraseView": {
+   "clickable": 3,
+   "texts": 12,
+   "inputs": 2
+  },
+  "weeklyStoryView": {
+   "clickable": 2,
+   "texts": 8,
+   "inputs": 0
+  },
+  "womenView": {
+   "clickable": 3,
+   "texts": 7,
+   "inputs": 0
+  },
+  "xiaozhiBindView": {
+   "clickable": 2,
+   "texts": 9,
+   "inputs": 0
+  },
+  "ringView": {
+   "clickable": 17,
+   "texts": 25,
+   "inputs": 1
+  }
+ }
+}

@@ -41,9 +41,15 @@ for code, name, cmd, hard in GATES:
     r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
                        encoding='utf-8', errors='replace')
     out = (r.stdout or '') + (r.stderr or '')
-    # 取最后一行结论
+    # 取最后一行「GATE PASS/FAIL」结论（跳过末尾的说明文字）
     lines = [l.strip() for l in out.splitlines() if l.strip()]
-    verdict = lines[-1] if lines else '(无输出)'
+    verdict = '(无输出)'
+    for l in reversed(lines):
+        if 'GATE' in l and ('PASS' in l or 'FAIL' in l):
+            verdict = l
+            break
+    else:
+        verdict = lines[-1] if lines else '(无输出)'
     ok = r.returncode == 0
     is_warn = (not ok) and (not hard)
 

@@ -2932,6 +2932,7 @@
    "colors": [
     "BG",
     "BORDER",
+    "BTN_H_PRIMARY",
     "FONT_BODY",
     "FONT_CAPTION",
     "FONT_EYEBROW",
@@ -3304,6 +3305,7 @@
    ],
    "colors": [
     "BG",
+    "BTN_H_GHOST",
     "FONT_BODY",
     "FONT_CAPTION",
     "FONT_EYEBROW",
@@ -3377,6 +3379,8 @@
    "colors": [
     "BG",
     "BORDER",
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
     "FONT_BODY",
     "FONT_CAPTION",
     "FONT_EYEBROW",
@@ -3579,6 +3583,7 @@
     "BORDER",
     "BTN_H_GHOST",
     "BTN_H_PRIMARY",
+    "BTN_H_SMALL",
     "FONT_BODY",
     "FONT_CAPTION",
     "FONT_EYEBROW",
@@ -3836,6 +3841,7 @@
     "BG",
     "BTN_H_GHOST",
     "BTN_H_PRIMARY",
+    "BTN_H_SMALL",
     "FONT_BODY",
     "FONT_CAPTION",
     "FONT_EYEBROW",
@@ -5170,6 +5176,7 @@
    "colors": [
     "BG",
     "BTN_H_GHOST",
+    "BTN_H_SMALL",
     "FONT_BODY",
     "FONT_CAPTION",
     "FONT_EYEBROW",
@@ -5311,6 +5318,8 @@
    ],
    "colors": [
     "BG",
+    "BTN_H_GHOST",
+    "BTN_H_PRIMARY",
     "FONT_BODY",
     "FONT_CAPTION",
     "FONT_EYEBROW",
@@ -5441,6 +5450,7 @@
    "colors": [
     "BG",
     "BORDER",
+    "BTN_H_GHOST",
     "BTN_H_SMALL",
     "FONT_BODY",
     "FONT_CAPTION",
@@ -5501,6 +5511,8 @@
    ],
    "colors": [
     "BORDER",
+    "BTN_H_GHOST",
+    "BTN_H_SMALL",
     "FONT_BODY",
     "FONT_CAPTION",
     "FONT_EYEBROW",

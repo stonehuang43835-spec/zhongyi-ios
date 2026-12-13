@@ -1,0 +1,734 @@
+{
+ "measured_at": "2026-12-14",
+ "note": "鸿蒙自身的结构快照基线。用于检测「鸿蒙页面功能退化」（按钮/文本/输入框数量减少），不用于跨平台数量对齐——跨平台数量差异受实现风格影响，不代表缺陷。",
+ "views": {
+  "diseaseStrategyView": {
+   "buttons": 0,
+   "texts": 15,
+   "inputs": 0,
+   "clicks": 1,
+   "lines": 67
+  },
+  "followUpPlanView": {
+   "buttons": 3,
+   "texts": 13,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 169
+  },
+  "familyRecordsView": {
+   "buttons": 15,
+   "texts": 29,
+   "inputs": 0,
+   "clicks": 26,
+   "lines": 6183
+  },
+  "loginView": {
+   "buttons": 0,
+   "texts": 42,
+   "inputs": 3,
+   "clicks": 11,
+   "lines": 605
+  },
+  "homeView": {
+   "buttons": 0,
+   "texts": 4,
+   "inputs": 0,
+   "clicks": 1,
+   "lines": 49
+  },
+  "myCareView": {
+   "buttons": 5,
+   "texts": 37,
+   "inputs": 0,
+   "clicks": 10,
+   "lines": 241
+  },
+  "chatView": {
+   "buttons": 5,
+   "texts": 56,
+   "inputs": 4,
+   "clicks": 39,
+   "lines": 539
+  },
+  "recordsView": {
+   "buttons": 1,
+   "texts": 45,
+   "inputs": 0,
+   "clicks": 14,
+   "lines": 420
+  },
+  "devicePwdView": {
+   "buttons": 1,
+   "texts": 9,
+   "inputs": 2,
+   "clicks": 2,
+   "lines": 163
+  },
+  "permissionSetupView": {
+   "buttons": 4,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 5,
+   "lines": 151
+  },
+  "inviteLandingView": {
+   "buttons": 2,
+   "texts": 8,
+   "inputs": 1,
+   "clicks": 3,
+   "lines": 46
+  },
+  "registerView": {
+   "buttons": 0,
+   "texts": 9,
+   "inputs": 4,
+   "clicks": 3,
+   "lines": 89
+  },
+  "voiceHistoryView": {
+   "buttons": 10,
+   "texts": 28,
+   "inputs": 18,
+   "clicks": 16,
+   "lines": 525
+  },
+  "historyView": {
+   "buttons": 1,
+   "texts": 10,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 54
+  },
+  "checkupsView": {
+   "buttons": 5,
+   "texts": 16,
+   "inputs": 5,
+   "clicks": 12,
+   "lines": 130
+  },
+  "documentsView": {
+   "buttons": 5,
+   "texts": 10,
+   "inputs": 0,
+   "clicks": 8,
+   "lines": 83
+  },
+  "profileEditView": {
+   "buttons": 1,
+   "texts": 11,
+   "inputs": 27,
+   "clicks": 5,
+   "lines": 126
+  },
+  "checkupDetailView": {
+   "buttons": 1,
+   "texts": 11,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 62
+  },
+  "documentDetailView": {
+   "buttons": 0,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 33
+  },
+  "goalsView": {
+   "buttons": 7,
+   "texts": 22,
+   "inputs": 5,
+   "clicks": 13,
+   "lines": 142
+  },
+  "timelineView": {
+   "buttons": 1,
+   "texts": 12,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 64
+  },
+  "trendsView": {
+   "buttons": 0,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 106
+  },
+  "devicesView": {
+   "buttons": 3,
+   "texts": 28,
+   "inputs": 2,
+   "clicks": 7,
+   "lines": 135
+  },
+  "mentalView": {
+   "buttons": 3,
+   "texts": 9,
+   "inputs": 0,
+   "clicks": 5,
+   "lines": 62
+  },
+  "clinicalView": {
+   "buttons": 6,
+   "texts": 13,
+   "inputs": 4,
+   "clicks": 7,
+   "lines": 74
+  },
+  "modelSettingsView": {
+   "buttons": 6,
+   "texts": 27,
+   "inputs": 10,
+   "clicks": 17,
+   "lines": 197
+  },
+  "aboutView": {
+   "buttons": 2,
+   "texts": 17,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 57
+  },
+  "consultationDetailView": {
+   "buttons": 0,
+   "texts": 10,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 50
+  },
+  "tongueDatasetsView": {
+   "buttons": 2,
+   "texts": 13,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 71
+  },
+  "soapView": {
+   "buttons": 1,
+   "texts": 16,
+   "inputs": 6,
+   "clicks": 4,
+   "lines": 70
+  },
+  "coachDetailView": {
+   "buttons": 1,
+   "texts": 8,
+   "inputs": 1,
+   "clicks": 2,
+   "lines": 39
+  },
+  "coachConsultationsView": {
+   "buttons": 0,
+   "texts": 6,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 38
+  },
+  "coachConsultationDetailView": {
+   "buttons": 1,
+   "texts": 6,
+   "inputs": 1,
+   "clicks": 2,
+   "lines": 55
+  },
+  "archiveView": {
+   "buttons": 2,
+   "texts": 34,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 150
+  },
+  "familyAlertsView": {
+   "buttons": 0,
+   "texts": 29,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 355
+  },
+  "careHubView": {
+   "buttons": 0,
+   "texts": 45,
+   "inputs": 0,
+   "clicks": 10,
+   "lines": 552
+  },
+  "firstCheckView": {
+   "buttons": 3,
+   "texts": 11,
+   "inputs": 0,
+   "clicks": 5,
+   "lines": 64
+  },
+  "sosView": {
+   "buttons": 3,
+   "texts": 6,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 57
+  },
+  "checkInView": {
+   "buttons": 1,
+   "texts": 6,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 49
+  },
+  "dialectView": {
+   "buttons": 0,
+   "texts": 8,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 48
+  },
+  "otherServicesView": {
+   "buttons": 0,
+   "texts": 4,
+   "inputs": 0,
+   "clicks": 1,
+   "lines": 90
+  },
+  "privateKbView": {
+   "buttons": 2,
+   "texts": 15,
+   "inputs": 3,
+   "clicks": 4,
+   "lines": 75
+  },
+  "communicationView": {
+   "buttons": 0,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 36
+  },
+  "robotBindView": {
+   "buttons": 1,
+   "texts": 9,
+   "inputs": 1,
+   "clicks": 2,
+   "lines": 46
+  },
+  "weeklyStoryView": {
+   "buttons": 0,
+   "texts": 8,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 42
+  },
+  "familyCareView": {
+   "buttons": 1,
+   "texts": 10,
+   "inputs": 1,
+   "clicks": 3,
+   "lines": 54
+  },
+  "caregiverScriptsView": {
+   "buttons": 0,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 35
+  },
+  "caregiverBurnoutView": {
+   "buttons": 1,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 50
+  },
+  "privacyView": {
+   "buttons": 2,
+   "texts": 10,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 51
+  },
+  "medicineConsultView": {
+   "buttons": 1,
+   "texts": 5,
+   "inputs": 1,
+   "clicks": 2,
+   "lines": 32
+  },
+  "referralPackView": {
+   "buttons": 0,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 35
+  },
+  "tongueView": {
+   "buttons": 4,
+   "texts": 29,
+   "inputs": 0,
+   "clicks": 6,
+   "lines": 148
+  },
+  "updatesView": {
+   "buttons": 2,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 46
+  },
+  "personaView": {
+   "buttons": 4,
+   "texts": 15,
+   "inputs": 4,
+   "clicks": 7,
+   "lines": 100
+  },
+  "familyView": {
+   "buttons": 9,
+   "texts": 23,
+   "inputs": 6,
+   "clicks": 19,
+   "lines": 474
+  },
+  "ringView": {
+   "buttons": 15,
+   "texts": 25,
+   "inputs": 1,
+   "clicks": 17,
+   "lines": 187
+  },
+  "settingsView": {
+   "buttons": 13,
+   "texts": 41,
+   "inputs": 0,
+   "clicks": 18,
+   "lines": 435
+  },
+  "elderHomeView": {
+   "buttons": 2,
+   "texts": 15,
+   "inputs": 0,
+   "clicks": 5,
+   "lines": 220
+  },
+  "realtimeVoiceView": {
+   "buttons": 2,
+   "texts": 6,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 48
+  },
+  "voiceFullView": {
+   "buttons": 0,
+   "texts": 8,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 146
+  },
+  "deviceCapabilitiesView": {
+   "buttons": 0,
+   "texts": 5,
+   "inputs": 0,
+   "clicks": 1,
+   "lines": 52
+  },
+  "anomalyAlertView": {
+   "buttons": 0,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 179
+  },
+  "consentPrivacyView": {
+   "buttons": 4,
+   "texts": 25,
+   "inputs": 0,
+   "clicks": 6,
+   "lines": 205
+  },
+  "avatarCropView": {
+   "buttons": 4,
+   "texts": 6,
+   "inputs": 0,
+   "clicks": 8,
+   "lines": 87
+  },
+  "clinicalToolsView": {
+   "buttons": 0,
+   "texts": 5,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 45
+  },
+  "serviceHubView": {
+   "buttons": 0,
+   "texts": 9,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 275
+  },
+  "escalationListView": {
+   "buttons": 3,
+   "texts": 17,
+   "inputs": 3,
+   "clicks": 7,
+   "lines": 112
+  },
+  "coachMainView": {
+   "buttons": 0,
+   "texts": 19,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 107
+  },
+  "coachConsultationProView": {
+   "buttons": 0,
+   "texts": 15,
+   "inputs": 2,
+   "clicks": 4,
+   "lines": 78
+  },
+  "coachRegistrationView": {
+   "buttons": 1,
+   "texts": 10,
+   "inputs": 5,
+   "clicks": 5,
+   "lines": 96
+  },
+  "unifiedCoachView": {
+   "buttons": 2,
+   "texts": 13,
+   "inputs": 0,
+   "clicks": 5,
+   "lines": 101
+  },
+  "unifiedUserView": {
+   "buttons": 0,
+   "texts": 3,
+   "inputs": 0,
+   "clicks": 1,
+   "lines": 32
+  },
+  "membershipView": {
+   "buttons": 2,
+   "texts": 45,
+   "inputs": 0,
+   "clicks": 8,
+   "lines": 222
+  },
+  "tokenCenterView": {
+   "buttons": 0,
+   "texts": 6,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 30
+  },
+  "coachesView": {
+   "buttons": 0,
+   "texts": 8,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 132
+  },
+  "shareCardView": {
+   "buttons": 4,
+   "texts": 12,
+   "inputs": 0,
+   "clicks": 7,
+   "lines": 82
+  },
+  "healthAnalysisView": {
+   "buttons": 0,
+   "texts": 9,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 67
+  },
+  "xiaozhiBindView": {
+   "buttons": 1,
+   "texts": 9,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 68
+  },
+  "coachEscalationsView": {
+   "buttons": 0,
+   "texts": 9,
+   "inputs": 0,
+   "clicks": 2,
+   "lines": 43
+  },
+  "medicationRecordView": {
+   "buttons": 3,
+   "texts": 13,
+   "inputs": 1,
+   "clicks": 5,
+   "lines": 208
+  },
+  "liveLocationView": {
+   "buttons": 2,
+   "texts": 14,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 209
+  },
+  "elderLocationView": {
+   "buttons": 4,
+   "texts": 20,
+   "inputs": 4,
+   "clicks": 7,
+   "lines": 138
+  },
+  "geofenceView": {
+   "buttons": 1,
+   "texts": 9,
+   "inputs": 2,
+   "clicks": 3,
+   "lines": 103
+  },
+  "constitutionTestView": {
+   "buttons": 1,
+   "texts": 10,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 190
+  },
+  "voiceRobotView": {
+   "buttons": 6,
+   "texts": 17,
+   "inputs": 0,
+   "clicks": 9,
+   "lines": 106
+  },
+  "wakePhraseView": {
+   "buttons": 2,
+   "texts": 12,
+   "inputs": 2,
+   "clicks": 3,
+   "lines": 226
+  },
+  "meSearchView": {
+   "buttons": 0,
+   "texts": 6,
+   "inputs": 1,
+   "clicks": 3,
+   "lines": 70
+  },
+  "meView": {
+   "buttons": 2,
+   "texts": 20,
+   "inputs": 0,
+   "clicks": 9,
+   "lines": 318
+  },
+  "installHelpView": {
+   "buttons": 4,
+   "texts": 30,
+   "inputs": 0,
+   "clicks": 10,
+   "lines": 173
+  },
+  "dailyReportView": {
+   "buttons": 4,
+   "texts": 49,
+   "inputs": 5,
+   "clicks": 17,
+   "lines": 459
+  },
+  "constitutionAnalysisView": {
+   "buttons": 2,
+   "texts": 30,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 138
+  },
+  "healthStatusView": {
+   "buttons": 2,
+   "texts": 59,
+   "inputs": 0,
+   "clicks": 9,
+   "lines": 324
+  },
+  "ecgView": {
+   "buttons": 4,
+   "texts": 16,
+   "inputs": 0,
+   "clicks": 6,
+   "lines": 120
+  },
+  "metricDetailView": {
+   "buttons": 7,
+   "texts": 32,
+   "inputs": 2,
+   "clicks": 8,
+   "lines": 203
+  },
+  "womenView": {
+   "buttons": 1,
+   "texts": 7,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 48
+  },
+  "monitorView": {
+   "buttons": 3,
+   "texts": 10,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 57
+  },
+  "inviteJoinView": {
+   "buttons": 2,
+   "texts": 11,
+   "inputs": 1,
+   "clicks": 3,
+   "lines": 71
+  },
+  "inviteReviewView": {
+   "buttons": 6,
+   "texts": 21,
+   "inputs": 0,
+   "clicks": 11,
+   "lines": 145
+  },
+  "dailyCareView": {
+   "buttons": 5,
+   "texts": 15,
+   "inputs": 0,
+   "clicks": 7,
+   "lines": 98
+  },
+  "referralView": {
+   "buttons": 2,
+   "texts": 25,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 101
+  },
+  "morningSettingsView": {
+   "buttons": 2,
+   "texts": 8,
+   "inputs": 0,
+   "clicks": 3,
+   "lines": 51
+  },
+  "pendingHomeView": {
+   "buttons": 3,
+   "texts": 6,
+   "inputs": 0,
+   "clicks": 5,
+   "lines": 78
+  },
+  "guidanceView": {
+   "buttons": 0,
+   "texts": 80,
+   "inputs": 0,
+   "clicks": 4,
+   "lines": 618
+  }
+ },
+ "totals": {
+  "views": 103,
+  "buttons": 249,
+  "texts": 1710,
+  "inputs": 138,
+  "clicks": 598
+ }
+}
