@@ -70,6 +70,28 @@ struct CoachProfileEditView: View {
                                                            session.language),
                                        text: $model.bio)
 
+                            // 2026-12-14 逐页元素比对补漏：
+                            // Android `CoachProfileActivity` 有 **9 个**字段，
+                            // iOS 原实现只有 5 个，缺 city / experience / awards / cases。
+                            // 后三者是「每行一条、字段用 | 分隔」的结构化多行输入
+                            // （Android 用 joinExperience/joinAwards/joinCases 序列化）。
+                            fieldLabel(L10n.t("coach.profile.city", session.language))
+                            InputField(placeholder: L10n.t("coach.profile.city.hint",
+                                                           session.language),
+                                       text: $model.city)
+
+                            fieldLabel(L10n.t("coach.profile.experience", session.language),
+                                       L10n.t("coach.profile.experience.hint", session.language))
+                            InputField(placeholder: "机构|职位|开始|结束|说明", text: $model.experience)
+
+                            fieldLabel(L10n.t("coach.profile.awards", session.language),
+                                       L10n.t("coach.profile.awards.hint", session.language))
+                            InputField(placeholder: "名称|机构|年份|说明", text: $model.awards)
+
+                            fieldLabel(L10n.t("coach.profile.cases", session.language),
+                                       L10n.t("coach.profile.cases.hint", session.language))
+                            InputField(placeholder: "标题|摘要|结果", text: $model.cases)
+
                             PrimaryButton(title: model.saving
                                           ? L10n.t("coach.profile.saving", session.language)
                                           : L10n.t("coach.profile.save", session.language),
@@ -115,6 +137,14 @@ final class CoachProfileEditModel: ObservableObject {
     @Published var years = ""
     @Published var phone = ""
     @Published var bio = ""
+    // 2026-12-14 补齐 Android `CoachProfileActivity` 的另外 4 个字段
+    @Published var city = ""
+    /// 从业经历：每行一条，`机构|职位|开始|结束|说明`（对齐 Android `joinExperience`）
+    @Published var experience = ""
+    /// 荣誉：每行一条，`名称|机构|年份|说明`（对齐 Android `joinAwards`）
+    @Published var awards = ""
+    /// 服务案例：每行一条，`标题|摘要|结果`（对齐 Android `joinCases`）
+    @Published var cases = ""
     @Published var status = "draft"
     @Published var rejectionReason = ""
     @Published var saving = false
@@ -147,13 +177,49 @@ final class CoachProfileEditModel: ObservableObject {
         }
         let data = APIClient.dict(payload)
         let profile = data.obj("profile").isEmpty ? data : data.obj("profile")
+        // 2026-12-14：字段名必须对齐后端 `serialize_profile`
+        // （`specialties` 是数组、`years_experience`、`introduction`），
+        // 原来读 `specialty`/`years`/`bio` 永远读不到值。
         realName = profile.str("real_name") ?? ""
-        specialty = profile.str("specialty") ?? ""
-        if let value = profile.integer("years") { years = String(value) }
+        // 后端 `specialties` 是 [String]，用 「，」拼回单行文本供编辑
+        let specArray = (profile["specialties"] as? [String]) ?? []
+        specialty = specArray.joined(separator: "，")
+        if let value = profile.integer("years_experience") { years = String(value) }
         phone = profile.str("phone") ?? ""
-        bio = profile.str("bio") ?? profile.str("introduction") ?? ""
+        city = profile.str("city") ?? ""
+        bio = profile.str("introduction") ?? ""
+        experience = Self.joinRows(profile.listOfDicts("experience"),
+                                   keys: ["org", "title", "start", "end", "description"])
+        awards = Self.joinRows(profile.listOfDicts("awards"),
+                               keys: ["name", "org", "year", "description"])
+        cases = Self.joinRows(profile.listOfDicts("cases"),
+                              keys: ["title", "summary", "outcome"])
         status = profile.str("status") ?? "draft"
         rejectionReason = profile.str("rejection_reason") ?? ""
+    }
+
+    /// 把结构化数组还原成「每行一条、| 分隔」的多行文本（对齐 Android `joinLine`）。
+    static func joinRows(_ items: [[String: Any]], keys: [String]) -> String {
+        items.map { item in
+            keys.map { item.str($0) ?? "" }.joined(separator: "|")
+        }.joined(separator: "\n")
+    }
+
+    /// 把多行文本解析回结构化数组（对齐 Android `parseExperience/Awards/Cases`）。
+    ///
+    /// <p>每行按 `|` 切分；空行跳过；不足的字段补空串。</p>
+    static func parseRows(_ text: String, keys: [String]) -> [[String: Any]] {
+        text.split(whereSeparator: { $0 == "\n" }).compactMap { rawLine in
+            let line = rawLine.trimmingCharacters(in: .whitespaces)
+            guard !line.isEmpty else { return nil }
+            let parts = line.split(separator: "|", omittingEmptySubsequences: false)
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+            var dict: [String: Any] = [:]
+            for (i, key) in keys.enumerated() {
+                dict[key] = i < parts.count ? parts[i] : ""
+            }
+            return dict
+        }
     }
 
     /// 保存资料（对齐 Android「保存资料」）。
@@ -169,8 +235,7 @@ final class CoachProfileEditModel: ObservableObject {
         do {
             _ = try await APIClient.payload(
                 "/api/v1/professional/profile", method: "PUT",
-                body: Self.profileBody(realName: realName, specialty: specialty,
-                                       years: years, phone: phone, bio: bio),
+                body: Self.profileBody(model: self),
                 token: token, language: session.language)
             notice = L10n.t("coach.profile.saved", session.language)
             noticeIsError = false
@@ -184,18 +249,25 @@ final class CoachProfileEditModel: ObservableObject {
     ///
     /// <p>**不传 `status`** —— 后端注释明确「status 由 submit 控制，前端不可直接改」，
     /// 提交审核必须走 `POST /professional/profile/submit`。</p>
-    static func profileBody(realName: String, specialty: String,
-                            years: String, phone: String, bio: String) -> [String: Any] {
-        let specialties = specialty
+    static func profileBody(model: CoachProfileEditModel) -> [String: Any] {
+        let specialties = model.specialty
             .split(whereSeparator: { $0 == "," || $0 == "，" || $0 == "、" })
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
         return [
-            "real_name": realName.trimmingCharacters(in: .whitespaces),
+            "real_name": model.realName.trimmingCharacters(in: .whitespaces),
             "specialties": specialties,
-            "phone": phone.trimmingCharacters(in: .whitespaces),
-            "introduction": bio.trimmingCharacters(in: .whitespaces),
-            "years_experience": Int(years.trimmingCharacters(in: .whitespaces)) ?? 0,
+            "phone": model.phone.trimmingCharacters(in: .whitespaces),
+            "city": model.city.trimmingCharacters(in: .whitespaces),
+            "introduction": model.bio.trimmingCharacters(in: .whitespaces),
+            "years_experience": Int(model.years.trimmingCharacters(in: .whitespaces)) ?? 0,
+            // 三个结构化字段：按行解析成对象数组（对齐 Android parseExperience/Awards/Cases）
+            "experience": parseRows(model.experience,
+                                    keys: ["org", "title", "start", "end", "description"]),
+            "awards": parseRows(model.awards,
+                                keys: ["name", "org", "year", "description"]),
+            "cases": parseRows(model.cases,
+                               keys: ["title", "summary", "outcome"]),
         ]
     }
 
@@ -248,8 +320,7 @@ final class CoachProfileEditModel: ObservableObject {
             // 因此这里**不发 status / submit_review 字段**。
             _ = try await APIClient.payload(
                 "/api/v1/professional/profile", method: "PUT",
-                body: Self.profileBody(realName: realName, specialty: specialty,
-                                       years: years, phone: phone, bio: bio),
+                body: Self.profileBody(model: self),
                 token: token, language: session.language)
             _ = try await APIClient.payload(
                 "/api/v1/professional/profile/submit", method: "POST", body: [:],
