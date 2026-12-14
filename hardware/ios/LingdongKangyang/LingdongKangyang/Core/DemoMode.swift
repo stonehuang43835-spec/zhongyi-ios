@@ -205,49 +205,89 @@ enum DemoMode {
             return ["items": [["level": "medium", "title": "血压偏高提醒", "message": "今日晨起血压 146/92", "created_at": "2026-12-01T07:30:00Z"]]]
         }
         if path.contains("/clinical/escalations") {
-            // 2026-12-14：工单页重写后读取 reason/level/contact/assignee/sla_deadline。
-            // 全部改用 `DemoPayload` 助手构造 —— 避免字典字面量的重复 key
-            // （上次大段字面量触发了运行期 "Dictionary literal contains duplicate keys"，
-            //  编译通过但 App 启动即崩溃）。
+            // 2026-12-14 第 4 版：**完全不用字典字面量**。
+            //
+            // 前三版都让 App 启动即崩溃（`Dictionary literal contains duplicate keys`），
+            // 但编译期完全正常。为彻底排除风险，这里全部改为
+            // `var d: [String: Any] = [:]` + 逐键赋值 —— 键重复只会覆盖，不会 trap。
             if path.contains("/stats") {
-                return DemoPayload.escalationStats(total: 3, open: 1,
-                                                   inProgress: 1, closed: 1, overdue: 1)
+                var byStatus: [String: Any] = [:]
+                byStatus["open"] = 1
+                byStatus["in_progress"] = 1
+                byStatus["closed"] = 1
+
+                var stats: [String: Any] = [:]
+                stats["total"] = 3
+                stats["open"] = 1
+                stats["in_progress"] = 1
+                stats["closed"] = 1
+                stats["overdue"] = 1
+                stats["by_status"] = byStatus
+                return stats
             }
             if path.contains("/demo-ticket-") {
-                var detail = DemoPayload.ticket(
-                    id: "demo-ticket-1", status: "open", level: "urgent",
-                    reason: "用户连续三天反馈静息血压偏高，且晨起头晕，建议人工介入核实。",
-                    contact: "138****8000", assignee: "",
-                    createdAt: "2026-11-29T09:00:00Z",
-                    slaDeadline: "2026-11-29T17:00:00Z", overdue: true,
-                    notes: [
-                        DemoPayload.note(text: "已电话联系用户，约定明早复测血压。",
-                                         at: "2026-11-29T10:20:00Z"),
-                        DemoPayload.note(text: "用户确认继续按原医嘱服药。",
-                                         at: "2026-11-29T11:05:00Z"),
-                    ])
+                var note1: [String: Any] = [:]
+                note1["text"] = "已电话联系用户，约定明早复测血压。"
+                note1["created_at"] = "2026-11-29T10:20:00Z"
+
+                var detail: [String: Any] = [:]
                 detail["id"] = "demo-ticket-1"
+                detail["status"] = "open"
+                detail["level"] = "urgent"
+                detail["reason"] = "用户连续三天反馈静息血压偏高，且晨起头晕，建议人工介入核实。"
+                detail["contact"] = "138****8000"
+                detail["assignee"] = ""
+                detail["created_at"] = "2026-11-29T09:00:00Z"
+                detail["sla_deadline"] = "2026-11-29T17:00:00Z"
+                detail["overdue"] = true
+                var noteList: [[String: Any]] = []
+                noteList.append(note1)
+                detail["notes"] = noteList
                 return detail
             }
-            let t1 = DemoPayload.ticket(
-                id: "demo-ticket-1", status: "open", level: "urgent",
-                reason: "用户连续三天反馈静息血压偏高，且晨起头晕，建议人工介入核实。",
-                contact: "138****8000", assignee: "",
-                createdAt: "2026-11-29T09:00:00Z",
-                slaDeadline: "2026-11-29T17:00:00Z", overdue: true)
-            let t2 = DemoPayload.ticket(
-                id: "demo-ticket-2", status: "in_progress", level: "crisis",
-                reason: "问询中出现心理危机信号，已转人工跟进。",
-                contact: "139****9000", assignee: "李静",
-                createdAt: "2026-11-28T15:10:00Z",
-                slaDeadline: "2026-11-28T23:00:00Z", overdue: false)
-            let t3 = DemoPayload.ticket(
-                id: "demo-ticket-3", status: "closed", level: "urgent",
-                reason: "家属反馈老人夜间外出未归，已确认安全到家。",
-                contact: "137****7000", assignee: "李静",
-                createdAt: "2026-11-26T20:30:00Z",
-                slaDeadline: "", overdue: false)
-            return DemoPayload.dict([("items", [t1, t2, t3]), ("total", 3)])
+
+            var t1: [String: Any] = [:]
+            t1["id"] = "demo-ticket-1"
+            t1["status"] = "open"
+            t1["level"] = "urgent"
+            t1["reason"] = "用户连续三天反馈静息血压偏高，且晨起头晕，建议人工介入核实。"
+            t1["contact"] = "138****8000"
+            t1["assignee"] = ""
+            t1["created_at"] = "2026-11-29T09:00:00Z"
+            t1["sla_deadline"] = "2026-11-29T17:00:00Z"
+            t1["overdue"] = true
+
+            var t2: [String: Any] = [:]
+            t2["id"] = "demo-ticket-2"
+            t2["status"] = "in_progress"
+            t2["level"] = "crisis"
+            t2["reason"] = "问询中出现心理危机信号，已转人工跟进。"
+            t2["contact"] = "139****9000"
+            t2["assignee"] = "李静"
+            t2["created_at"] = "2026-11-28T15:10:00Z"
+            t2["sla_deadline"] = "2026-11-28T23:00:00Z"
+            t2["overdue"] = false
+
+            var t3: [String: Any] = [:]
+            t3["id"] = "demo-ticket-3"
+            t3["status"] = "closed"
+            t3["level"] = "urgent"
+            t3["reason"] = "家属反馈老人夜间外出未归，已确认安全到家。"
+            t3["contact"] = "137****7000"
+            t3["assignee"] = "李静"
+            t3["created_at"] = "2026-11-26T20:30:00Z"
+            t3["sla_deadline"] = ""
+            t3["overdue"] = false
+
+            var items: [[String: Any]] = []
+            items.append(t1)
+            items.append(t2)
+            items.append(t3)
+
+            var list: [String: Any] = [:]
+            list["items"] = items
+            list["total"] = 3
+            return list
         }
         if path.contains("/records/members/") && !path.contains("/archive") && !path.contains("/checkups") && !path.contains("/documents") && !path.contains("/timeline") && !path.contains("/wearables") {
             return [
