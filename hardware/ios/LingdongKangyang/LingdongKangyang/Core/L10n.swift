@@ -12,7 +12,103 @@ enum L10n {
         return table[key]?["zh-CN"] ?? key
     }
 
-    private static let table: [String: [String: String]] = [
+    private static let table: [String: [String: String]
+        "coach.profile.city": [
+            "zh-CN": "所在城市",
+            "en": "City",
+            "th": "City",
+            "vi": "City",
+            "id": "City",
+            "ms": "City",
+            "fil": "City",
+            "km": "City",
+            "lo": "City",
+            "my": "City"
+        ],
+        "coach.profile.city.hint": [
+            "zh-CN": "例如 杭州",
+            "en": "e.g. Hangzhou",
+            "th": "e.g. Hangzhou",
+            "vi": "e.g. Hangzhou",
+            "id": "e.g. Hangzhou",
+            "ms": "e.g. Hangzhou",
+            "fil": "e.g. Hangzhou",
+            "km": "e.g. Hangzhou",
+            "lo": "e.g. Hangzhou",
+            "my": "e.g. Hangzhou"
+        ],
+        "coach.profile.experience": [
+            "zh-CN": "从业经历",
+            "en": "Work experience",
+            "th": "Work experience",
+            "vi": "Work experience",
+            "id": "Work experience",
+            "ms": "Work experience",
+            "fil": "Work experience",
+            "km": "Work experience",
+            "lo": "Work experience",
+            "my": "Work experience"
+        ],
+        "coach.profile.experience.hint": [
+            "zh-CN": "每行一条：机构|职位|开始|结束|说明",
+            "en": "One per line: org|title|start|end|description",
+            "th": "One per line: org|title|start|end|description",
+            "vi": "One per line: org|title|start|end|description",
+            "id": "One per line: org|title|start|end|description",
+            "ms": "One per line: org|title|start|end|description",
+            "fil": "One per line: org|title|start|end|description",
+            "km": "One per line: org|title|start|end|description",
+            "lo": "One per line: org|title|start|end|description",
+            "my": "One per line: org|title|start|end|description"
+        ],
+        "coach.profile.awards": [
+            "zh-CN": "荣誉与奖项",
+            "en": "Awards",
+            "th": "Awards",
+            "vi": "Awards",
+            "id": "Awards",
+            "ms": "Awards",
+            "fil": "Awards",
+            "km": "Awards",
+            "lo": "Awards",
+            "my": "Awards"
+        ],
+        "coach.profile.awards.hint": [
+            "zh-CN": "每行一条：名称|机构|年份|说明",
+            "en": "One per line: name|org|year|description",
+            "th": "One per line: name|org|year|description",
+            "vi": "One per line: name|org|year|description",
+            "id": "One per line: name|org|year|description",
+            "ms": "One per line: name|org|year|description",
+            "fil": "One per line: name|org|year|description",
+            "km": "One per line: name|org|year|description",
+            "lo": "One per line: name|org|year|description",
+            "my": "One per line: name|org|year|description"
+        ],
+        "coach.profile.cases": [
+            "zh-CN": "服务案例",
+            "en": "Service cases",
+            "th": "Service cases",
+            "vi": "Service cases",
+            "id": "Service cases",
+            "ms": "Service cases",
+            "fil": "Service cases",
+            "km": "Service cases",
+            "lo": "Service cases",
+            "my": "Service cases"
+        ],
+        "coach.profile.cases.hint": [
+            "zh-CN": "每行一条：标题|摘要|结果",
+            "en": "One per line: title|summary|outcome",
+            "th": "One per line: title|summary|outcome",
+            "vi": "One per line: title|summary|outcome",
+            "id": "One per line: title|summary|outcome",
+            "ms": "One per line: title|summary|outcome",
+            "fil": "One per line: title|summary|outcome",
+            "km": "One per line: title|summary|outcome",
+            "lo": "One per line: title|summary|outcome",
+            "my": "One per line: title|summary|outcome"
+        ],] = [
         "tab.today": [
             "zh-CN": "今日", "en": "Today", "th": "วันนี้", "vi": "Hôm nay", "id": "Hari ini",
             "ms": "Hari ini", "fil": "Ngayon", "km": "ថ្ងៃនេះ", "lo": "ມື້ນີ້", "my": "ယနေ့"

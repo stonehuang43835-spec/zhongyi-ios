@@ -235,8 +235,7 @@ final class CoachProfileEditModel: ObservableObject {
         do {
             _ = try await APIClient.payload(
                 "/api/v1/professional/profile", method: "PUT",
-                body: Self.profileBody(realName: realName, specialty: specialty,
-                                       years: years, phone: phone, bio: bio),
+                body: Self.profileBody(model: self),
                 token: token, language: session.language)
             notice = L10n.t("coach.profile.saved", session.language)
             noticeIsError = false
@@ -250,18 +249,25 @@ final class CoachProfileEditModel: ObservableObject {
     ///
     /// <p>**不传 `status`** —— 后端注释明确「status 由 submit 控制，前端不可直接改」，
     /// 提交审核必须走 `POST /professional/profile/submit`。</p>
-    static func profileBody(realName: String, specialty: String,
-                            years: String, phone: String, bio: String) -> [String: Any] {
-        let specialties = specialty
+    static func profileBody(model: CoachProfileEditModel) -> [String: Any] {
+        let specialties = model.specialty
             .split(whereSeparator: { $0 == "," || $0 == "，" || $0 == "、" })
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
         return [
-            "real_name": realName.trimmingCharacters(in: .whitespaces),
+            "real_name": model.realName.trimmingCharacters(in: .whitespaces),
             "specialties": specialties,
-            "phone": phone.trimmingCharacters(in: .whitespaces),
-            "introduction": bio.trimmingCharacters(in: .whitespaces),
-            "years_experience": Int(years.trimmingCharacters(in: .whitespaces)) ?? 0,
+            "phone": model.phone.trimmingCharacters(in: .whitespaces),
+            "city": model.city.trimmingCharacters(in: .whitespaces),
+            "introduction": model.bio.trimmingCharacters(in: .whitespaces),
+            "years_experience": Int(model.years.trimmingCharacters(in: .whitespaces)) ?? 0,
+            // 三个结构化字段：按行解析成对象数组（对齐 Android parseExperience/Awards/Cases）
+            "experience": parseRows(model.experience,
+                                    keys: ["org", "title", "start", "end", "description"]),
+            "awards": parseRows(model.awards,
+                                keys: ["name", "org", "year", "description"]),
+            "cases": parseRows(model.cases,
+                               keys: ["title", "summary", "outcome"]),
         ]
     }
 
@@ -314,8 +320,7 @@ final class CoachProfileEditModel: ObservableObject {
             // 因此这里**不发 status / submit_review 字段**。
             _ = try await APIClient.payload(
                 "/api/v1/professional/profile", method: "PUT",
-                body: Self.profileBody(realName: realName, specialty: specialty,
-                                       years: years, phone: phone, bio: bio),
+                body: Self.profileBody(model: self),
                 token: token, language: session.language)
             _ = try await APIClient.payload(
                 "/api/v1/professional/profile/submit", method: "POST", body: [:],
