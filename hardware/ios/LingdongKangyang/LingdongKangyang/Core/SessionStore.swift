@@ -57,13 +57,14 @@ final class SessionStore: ObservableObject {
             token = "demo"
             memberId = DemoMode.memberId
             familyId = DemoMode.familyId
-            // 2026-12-14 截图核验：demo 下 role 一直是 user，
-            // 导致 `-demoRoute coachworkbench` 虽能渲染页面，
-            // 但任何依赖 `isCoach` 的分支（顶部徽标、Tab 高亮）都走用户态。
-            // demo 路由是专业端页面时才把 role 置为 coach。
-            if let route = DemoMode.route, route.hasPrefix("coach") {
-                role = "coach"
-            }
+            // 2026-12-14 XCUITest 实测发现的严重串味 bug：
+            // `-demoRoute coachworkbench` 把 role 设为 coach 后会被持久化，
+            // 后续 `-demoRoute medication` 启动时仍读到 coach，
+            // 于是**用户端页面被渲染成了专业端工作台**
+            // （可访问性树实证：medication 路由下出现「李静/已认证/工作台概览」）。
+            //
+            // 修法：demo 模式下 role **完全由当前路由决定**，不读持久化值。
+            role = (DemoMode.route?.hasPrefix("coach") == true) ? "coach" : "user"
         }
     }
 

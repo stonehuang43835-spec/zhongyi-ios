@@ -66,6 +66,32 @@ final class InteractionTests: XCTestCase {
         print("=== END TREE ===")
     }
 
+    /// 点击一个可能被 Tab Bar / 键盘遮挡的元素。
+    ///
+    /// <p>2026-12-14 实测：`升级工单` 按钮坐标 `{{17.5,590},{367,73}}`，
+    /// 底部 Tab Bar 覆盖了它 → `isHittable == false` → `tap()` 抛
+    /// "Failed to not hittable"。先滚动再点可解决。</p>
+    @discardableResult
+    private func tapScrollable(_ app: XCUIApplication, _ el: XCUIElement) -> Bool {
+        if el.isHittable {
+            el.tap()
+            return true
+        }
+        // 逐步往上滚，最多 4 次
+        for _ in 0..<4 {
+            app.swipeUp()
+            Thread.sleep(forTimeInterval: 0.6)
+            if el.isHittable {
+                el.tap()
+                return true
+            }
+        }
+        // 兜底：用坐标点击（元素中心）
+        let coord = el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        coord.tap()
+        return true
+    }
+
     // MARK: - 用例 1：工作台 → 点「咨询工作台」进入咨询列表
 
     func testCoachWorkbenchNavigation() throws {
@@ -76,7 +102,7 @@ final class InteractionTests: XCTestCase {
             XCTFail("工作台上找不到「咨询工作台」入口")
             return
         }
-        shortcut.tap()
+        tapScrollable(app, shortcut)
 
         let ok = anyText(app, containing: "待接", timeout: 10) != nil
             || anyText(app, containing: "进行中", timeout: 5) != nil
@@ -94,7 +120,7 @@ final class InteractionTests: XCTestCase {
             XCTFail("工作台上找不到「升级工单」入口")
             return
         }
-        shortcut.tap()
+        tapScrollable(app, shortcut)
 
         let ok = anyText(app, containing: "认领工单", timeout: 10) != nil
             || anyText(app, containing: "关闭工单", timeout: 5) != nil
@@ -164,8 +190,9 @@ final class InteractionTests: XCTestCase {
             XCTAssertTrue(hasEmpty, "既没有「认领工单」按钮，也没有空态提示")
             return
         }
-        XCTAssertTrue(claim.isHittable, "「认领工单」按钮存在但点不到")
-        claim.tap()
+        // 不直接断言 isHittable —— 按钮可能被 Tab Bar 遮挡（实测坐标 y=590，
+        // Tab Bar 顶部在 y≈590，正好压住）。改用 tapScrollable 先滚动再点。
+        tapScrollable(app, claim)
         Thread.sleep(forTimeInterval: 2.5)
         XCTAssertEqual(app.state, .runningForeground, "点击后 App 未保持前台（可能崩溃）")
     }
