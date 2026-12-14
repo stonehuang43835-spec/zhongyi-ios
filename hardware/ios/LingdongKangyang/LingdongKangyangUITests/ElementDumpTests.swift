@@ -53,18 +53,38 @@ final class ElementDumpTests: XCTestCase {
         Thread.sleep(forTimeInterval: 1.0)
 
         // 采集所有非空 label（去重保序）
+        //
+        // 2026-12-14 踩坑：`allElementsBoundByIndex` 对**禁用态**控件
+        // （如 `.disabled(!enabled)` 的 Toggle）可能不返回，
+        // 导致「久坐语音播报」这类真实存在的开关被漏采，
+        // 从而在比对里误判为「iOS 缺失」。
+        // 因此额外按类型做一轮 `matching()` 全量枚举，合并结果。
         var seen = Set<String>()
         var count = 0
-        for el in app.descendants(matching: .any).allElementsBoundByIndex {
+
+        func record(_ el: XCUIElement) {
             let label = el.label.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !label.isEmpty, !seen.contains(label) else { continue }
-            // 过滤系统噪声
-            if label == "灵动康养云" || label.hasPrefix("Vertical scroll bar") { continue }
+            guard !label.isEmpty, !seen.contains(label) else { return }
+            if label == "灵动康养云" || label.hasPrefix("Vertical scroll bar") { return }
             seen.insert(label)
             let type = String(describing: el.elementType)
             print("ELEM|\(route)|\(type)|\(label.replacingOccurrences(of: "|", with: "/"))")
             count += 1
+        }
+
+        for el in app.descendants(matching: .any).allElementsBoundByIndex {
             if count >= 120 { break }
+            record(el)
+        }
+        // 补充枚举：禁用态控件与各类型元素
+        if count < 120 {
+            for type in [XCUIElement.ElementType.staticText, .button, .switch,
+                         .textField, .textView, .cell, .other] {
+                for el in app.descendants(matching: type).allElementsBoundByIndex {
+                    if count >= 120 { break }
+                    record(el)
+                }
+            }
         }
         print("ELEM|\(route)|__COUNT__|\(count)")
         app.terminate()
