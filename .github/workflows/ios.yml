@@ -137,9 +137,19 @@ jobs:
           echo "=== ACCESSIBILITY TREE SECTIONS ==="
           grep -c "ACCESSIBILITY TREE" shots/uitest.log || echo 0
           # 把 App 的 os_log 也收进来，便于确认页面是否真的渲染
+          # 2026-12-14：不能再用 tail -200 —— 崩溃时 UIKit 噪声会把
+          # App 自己打的 [DemoMode] 诊断全冲掉，导致永远看不到崩溃前最后一个 path。
+          # 改为：按关键词过滤 + 单独保存 DemoMode 日志（都不截断）。
           xcrun simctl spawn "$DEVICE" log show --last 10m \
             --predicate 'process == "LingdongKangyang"' 2>/dev/null \
-            | tail -200 >> shots/uitest-app.log || true
+            | grep -a -E 'DemoMode|Fatal error|Dictionary|crash|Exception|precondition' \
+            >> shots/uitest-app.log || true
+          xcrun simctl spawn "$DEVICE" log show --last 10m \
+            --predicate 'process == "LingdongKangyang"' 2>/dev/null \
+            | grep -a -F '[DemoMode]' > shots/demomode.log || true
+          echo "=== demomode.log ==="
+          wc -l shots/demomode.log || true
+          tail -40 shots/demomode.log || true
 
       - name: Boot simulator and capture screenshots
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
