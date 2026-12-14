@@ -103,7 +103,12 @@ final class InteractionTests: XCTestCase {
     func testCoachWorkbenchNavigation() throws {
         let app = launch(route: "coachworkbench",
                          expect: ["工作台概览", "康养师", "待接咨询"])
-        guard let el = any(app, containing: "咨询工作台") else {
+        // 优先用 accessibilityIdentifier 精确命中 NavigationLink 本身
+        let idEl = app.buttons["coach.entry.consultations"]
+        let el: XCUIElement?
+        if idEl.waitForExistence(timeout: 5) { el = idEl }
+        else { el = any(app, containing: "咨询工作台") }
+        guard let el else {
             dumpTree(app, note: "找不到咨询工作台入口")
             XCTFail("工作台上找不到「咨询工作台」入口")
             return
@@ -119,7 +124,11 @@ final class InteractionTests: XCTestCase {
     func testCoachEscalationsNavigation() throws {
         let app = launch(route: "coachworkbench",
                          expect: ["工作台概览", "康养师", "待接咨询"])
-        guard let el = any(app, containing: "升级工单") else {
+        let idEl = app.buttons["coach.entry.escalations"]
+        let el: XCUIElement?
+        if idEl.waitForExistence(timeout: 5) { el = idEl }
+        else { el = any(app, containing: "升级工单") }
+        guard let el else {
             dumpTree(app, note: "找不到升级工单入口")
             XCTFail("工作台上找不到「升级工单」入口")
             return
