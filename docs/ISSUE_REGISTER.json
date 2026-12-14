@@ -4029,6 +4029,27 @@
       "notes": "**判定为非缺陷的项**：导航栏标题 + 页内 `PageHeader` 大标题并存（39 个文件），经核查是**有意对齐 Android** 的设计（Android 每页也是 ActionBar + NativeUi 三件套），`check_ios_dup_title.py` 只统计不门禁。\n\n**仍未做**：剩余 5 页（`elderlocationhome` / `coachlogin` / `voice` / `archive` / `metric`）未逐张打开；交互流程未实测。\n详见 `docs/ios-page-render-audit-2026-12-14.md`。",
       "created_at": "2026-12-14",
       "updated_at": "2026-12-14"
+    },
+    {
+      "id": "PAGE-011",
+      "title": "iOS 康养师资料字段名与后端 pydantic 模型不符，保存静默失效",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "iOS"
+      ],
+      "symptom": "康养师在「我的资料」填写真实姓名/擅长方向/从业年限/个人简介后点保存，接口返回 200「资料已保存」，但**数据库里什么都没变**——擅长方向恒为空、从业年限恒为 0、简介恒为空。提交认证审核同样无效，且状态永远停在 draft。",
+      "root_cause": "**两层错误叠加**：\n① 字段名全错：iOS 发 `years` / `specialty`（字符串）/ `bio`，而后端 `CoachProfilePayload`（`coach_service.py`）真实字段是 `years_experience` / `specialties`（**数组**）/ `introduction`；\n② 后端模型是 `model_config = ConfigDict(extra=\"ignore\")`，**未知字段静默丢弃、不报 422**，所以表现为「保存成功但数据没变」，比报错更难定位。\n\n另有一处语义错误：提交审核时试图在 PUT 里带 `status=pending` / `submit_review=true`，但后端 `CoachProfilePayload` 的类注释明确写着「status 由 submit 控制，前端不可直接改」，且后端根本没有 `submit_review` 字段。正确的提交审核接口是 `POST /api/v1/professional/profile/submit`。",
+      "fix": "① 新增 `CoachProfileEditView.profileBody(...)` 静态方法，字段名逐字对齐后端：`real_name` / `specialties`（按英文逗号、中文逗号、顿号切分成数组）/ `phone` / `introduction` / `years_experience`（Int）；\n② 提交审核改为两步：`PUT /professional/profile` 保存资料（**不带 status**）+ `POST /professional/profile/submit` 提交审核；\n③ 新增检查器 `_scratch/check_coach_profile_fields.py`：从后端 `coach_service.py` 解析 `CoachProfilePayload` 的合法字段，与 iOS 发送的字段求差集，非空即失败。已接入总门禁。",
+      "regression": [
+        "`check_coach_profile_fields.py` → 后端 13 个合法字段，iOS 发送 5 个，**不在后端模型里的字段: 0**",
+        "`release_gate_ios.py` → 17 passed / 0 failed",
+        "CI 编译 BUILD SUCCEEDED（2026-12-14 01:25:37 UTC）",
+        "接口路径复核：`/professional/profile` 与 `/professional/profile/submit` 均在 `coach_controller.py` 真实存在（此前误以为 profile 不存在，是因为只查了 `account_controller.py`）"
+      ],
+      "notes": "**仍未验证**：上述改动**未经真实后端调用** —— CI 只有编译，没有打后端。需要一次带真实登录态的端到端调用（登录 → 保存资料 → 提交审核 → 查 `/profile` 确认字段已变），这需要测试账号凭据，目前未做。\n\n**给后端的建议（未改后端，仅记录）**：`extra=\"ignore\"` 对前端不友好，字段拼错时静默丢弃。测试环境可考虑改 `extra=\"forbid\"` 让错误在开发期暴露。\n详见 `docs/ios-api-contract-audit-2026-12-14.md`。",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
     }
   ]
 }
