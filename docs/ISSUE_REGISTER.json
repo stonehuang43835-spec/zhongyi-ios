@@ -4232,6 +4232,27 @@
       "notes": "**方法学价值**：这个缺口是「逐页元素比对」发现的 —— 19~22 项静态门禁、BUILD SUCCEEDED、以及人工看截图**都没发现它**，因为截图里页面看起来「正常」，只是功能少了一大半。\n\n**本轮另一发现**：插入 L10n key 的脚本两次产生 `],] = [` 语法错误，使 CI 连续失败。第三次改为「在最后一个条目行之后追加」才成功。已把该模式加入 `verify_l10n_struct.py` 门禁。\n\n详见 `docs/ios-element-audit-2026-12-14.md`、`docs/ios-l10n-build-failure-2026-12-14.md`。",
       "created_at": "2026-12-14",
       "updated_at": "2026-12-14"
+    },
+    {
+      "id": "PAGE-015",
+      "title": "iOS P0：L10n 表 3 个 key 重复定义，App 启动即崩溃（持续 6 轮 CI 未发现真因）",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "iOS"
+      ],
+      "symptom": "`BUILD SUCCEEDED` 但 App **启动即崩溃**：\n- 所有 26 条 UI 测试全部失败（每条 5–8 秒快速失败）\n- 所有截图退回 iOS 桌面（尺寸 3107624，桌面特征值）\n- `launch.log` 有 PID，说明 `simctl launch` 成功，但进程随即死亡\n- `demomode.log` **为空**，说明连第一个网络请求都没发出去\n- `uitest-app.log` 34 行**全部是** `Fatal error`，每次启动一条",
+      "root_cause": "`Core/L10n.swift` 的 `table` 是**字典字面量**`[String: [String: String]]`。分两批插入工单相关 key 时，有 3 个 key 被插了两次：`coach.esc.overdue` / `coach.esc.contact` / `coach.esc.claim`。\n\nSwift 对字典字面量的重复 key 会在**运行期 trap**：\n`Swift/Dictionary.swift:840: Fatal error: Dictionary literal contains duplicate keys`\n\n而 `L10n.table` 是 `static let`，**App 启动时初始化整张表** → 立即 trap。\n**编译期完全不报错**（Swift 允许字典字面量重复 key，后值覆盖前值），因此 `BUILD SUCCEEDED` 与「启动即崩溃」并存了 6 轮。",
+      "fix": "删除第 2 次出现的整块（保留第一次定义），共删 36 行：\n`coach.esc.overdue` 行 7299-7310 / `coach.esc.contact` 行 7311-7322 / `coach.esc.claim` 行 7287-7298。\n复查 `key 总数 703 | 去重后 703`。\n\n新增门禁 `_scratch/check_l10n_dup_keys.py`（总门禁第 24 项）：\n按行正则统计 `^\\s{8}\"key\": [` 的出现次数，>1 即失败。",
+      "regression": [
+        "`check_l10n_dup_keys.py` → 重复定义的 key: **0**（原为 3）",
+        "`verify_l10n_struct.py` → 结构校验 PASS（703 key、括号配平）",
+        "`release_gate_ios.py` → **24 / 24**",
+        "**CI 验证待确认**（修复已推送 `32c1866`，构建尚未产出）"
+      ],
+      "notes": "**为什么 6 轮才找到（每一环都是弯路）**：\n① 轮 1-4 全在怀疑 DemoMode 字典字面量（四种改法都无效）；\n② 轮 5 回滚 DemoMode 到已知可用版，**仍全崩** → 才排除 DemoMode；\n③ 修好日志采集（`tail -200` 让诊断信息全丢）后，发现 `demomode.log` 为空 → 崩溃在更早位置；\n④ 轮 6 统计 L10n 顶层 key 出现次数 → 一击命中。\n\n**我的扫描器有盲区**：全仓「同层重复 key」扫描器要求 key 在**同一对 `[...]`** 内重复，而 L10n 里两个 `\"coach.esc.claim\": [` 分散在 table 的**不同位置**。\n正确做法：对已知结构的顶层字典用**行级正则统计**，而不是括号配对扫描。\n\n**教训**：二分回滚应是第一步而不是第六步；`BUILD SUCCEEDED` 不能证明能启动；`static let` 的初始化在启动时执行。\n详见 `docs/ios-crash-rootcause-l10n-dupkeys-2026-12-14.md`。",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
     }
   ]
 }
