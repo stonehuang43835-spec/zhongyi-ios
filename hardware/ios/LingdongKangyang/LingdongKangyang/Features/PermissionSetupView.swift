@@ -114,6 +114,9 @@ struct PermissionSetupView: View {
     }
 
     private func requestAll() async {
+        // 2026-12-14：演示/截图模式不发起权限申请 —— 系统弹窗会遮挡截图
+        // （首次 SpeechRecognition 的「数据将发送给 Apple」确认框无法被脚本绕过）。
+        guard !DemoMode.isEnabled else { return }
         busy = true
         defer { busy = false }
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in

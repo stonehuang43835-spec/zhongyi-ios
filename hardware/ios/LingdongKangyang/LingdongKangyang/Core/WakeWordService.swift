@@ -55,7 +55,9 @@ final class WakeWordService: NSObject, ObservableObject {
                 if self.pendingWake {
                     self.pendingWake = false
                     NotificationCenter.default.post(name: Self.triggeredNotification, object: nil)
-                } else if self.enabled && !self.paused && !self.isRunning {
+                } else if self.enabled && !self.paused && !self.isRunning,
+                          // 演示/截图模式不要在回前台时尝试启动（会触发权限申请弹窗）
+                          !DemoMode.isEnabled {
                     self.startIfPossible()
                 }
             }
@@ -68,6 +70,15 @@ final class WakeWordService: NSObject, ObservableObject {
     }
 
     func requestPermissions(completion: ((Bool) -> Void)? = nil) {
+        // 2026-12-14 截图核验：演示/截图模式下**绝不能**申请语音权限。
+        // 原因是 iOS 首次申请 SpeechRecognition 会弹「数据将发送给 Apple」确认框，
+        // 该框属于系统级确认、`simctl privacy grant` 与 AppleScript 都无法绕过，
+        // 会把整页截图遮住（实测遮挡了 coachescalations / medication 等多页）。
+        // 截图只需布局证据，不需要真的监听唤醒词，因此直接跳过并回调 false。
+        guard !DemoMode.isEnabled else {
+            completion?(false)
+            return
+        }
         permissionRequested = true
         SFSpeechRecognizer.requestAuthorization { speechStatus in
             AVAudioSession.sharedInstance().requestRecordPermission { mic in
