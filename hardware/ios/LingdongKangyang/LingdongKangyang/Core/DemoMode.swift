@@ -30,6 +30,15 @@ enum DemoMode {
     /// 命中返回演示数据；未命中返回 nil（走真实请求）。
     static func payload(for path: String) -> Any? {
         guard isEnabled else { return nil }
+        // 2026-12-14 诊断：App 启动即崩溃且疑似 Dictionary 重复 key trap。
+        // 用 NSLog 而非 print —— print 只写 stdout，CI 采集的是 os_log，
+        // 之前用 print 的诊断信息在 uitest-app.log 里完全看不到。
+        NSLog("[DemoMode] path=%@", path)
+        return payloadInner(for: path)
+    }
+
+    /// 实际分发（与 `payload` 分离，便于上面的诊断打印不影响逻辑）。
+    private static func payloadInner(for path: String) -> Any? {
         if path.contains("/onboarding/status") {
             return ["member_id": memberId, "family_id": familyId, "completed": true]
         }
