@@ -56,9 +56,12 @@ struct ExtraMetricDetailView: View {
                                         .foregroundStyle(Tokens.purpleDeep)
                                     Spacer()
                                 }
-                                Text(model.updatedText(language: session.language))
-                                    .font(.system(size: 12))
-                                    .foregroundStyle(Tokens.sub)
+                                // 空态时 updatedText 为空串，跳过渲染（避免与 EmptyState 重复）
+                                if !model.updatedText(language: session.language).isEmpty {
+                                    Text(model.updatedText(language: session.language))
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(Tokens.sub)
+                                }
 
                                 if model.points.count >= 2 {
                                     // MetricLineChart 自带 160 高度，不要再套 frame。
@@ -198,7 +201,10 @@ final class ExtraMetricModel: ObservableObject {
 
     func updatedText(language: String) -> String {
         guard !latestAt.isEmpty else {
-            return L10n.t("extraMetric.noData", language)
+            // 2026-12-14 截图实测：这里原本返回「暂无该指标记录」，
+            // 与下方 EmptyState 的标题完全重复，同一屏出现两遍。
+            // 空态由 EmptyState 统一表达，此处返回空串，由调用方跳过渲染。
+            return ""
         }
         return L10n.t("extraMetric.latestAt", language) + "：" + Self.formatIso(latestAt)
     }
