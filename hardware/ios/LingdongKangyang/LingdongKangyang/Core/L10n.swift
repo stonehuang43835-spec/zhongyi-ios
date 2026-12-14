@@ -108,7 +108,7 @@ enum L10n {
             "km": "One per line: title|summary|outcome",
             "lo": "One per line: title|summary|outcome",
             "my": "One per line: title|summary|outcome"
-        ],] = [
+        ],
         "tab.today": [
             "zh-CN": "今日", "en": "Today", "th": "วันนี้", "vi": "Hôm nay", "id": "Hari ini",
             "ms": "Hari ini", "fil": "Ngayon", "km": "ថ្ងៃនេះ", "lo": "ມື້ນີ້", "my": "ယနေ့"
