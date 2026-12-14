@@ -102,9 +102,19 @@ jobs:
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             -only-testing:LingdongKangyangUITests \
-            2>&1 | tee shots/uitest.log | tail -40
+            2>&1 | tee shots/uitest.log
+          # 不要 tail 截断：测试自己 print 的可访问性树在日志中段，
+          # 截断会让诊断信息全部丢失（2026-12-14 实际踩过）。
           echo "=== UI test result ==="
           grep -E "Test Suite .* (passed|failed)|Executed [0-9]+ test" shots/uitest.log | tail -10 || true
+          echo "=== FAILURES ==="
+          grep -E "error: -\[" shots/uitest.log | head -20 || true
+          echo "=== ACCESSIBILITY TREE SECTIONS ==="
+          grep -c "ACCESSIBILITY TREE" shots/uitest.log || echo 0
+          # 把 App 的 os_log 也收进来，便于确认页面是否真的渲染
+          xcrun simctl spawn "$DEVICE" log show --last 10m \
+            --predicate 'process == "LingdongKangyang"' 2>/dev/null \
+            | tail -200 >> shots/uitest-app.log || true
 
       - name: Boot simulator and capture screenshots
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
