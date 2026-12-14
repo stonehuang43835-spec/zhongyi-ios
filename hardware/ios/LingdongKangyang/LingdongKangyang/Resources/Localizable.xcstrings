@@ -129546,6 +129546,916 @@
           }
         }
       }
+    },
+    "vr_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice record"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice record"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekam suara"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "កត់ត្រាសំឡេង"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ບັນທຶກສຽງ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rakam suara"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသံမှတ်တမ်း"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกด้วยเสียง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi bằng giọng nói"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音记录"
+          }
+        }
+      }
+    },
+    "vr_subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to start, tap again to finish. No need to pick a type — just speak."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I-tap para magsimula, i-tap muli para tapusin. Hindi kailangan pumili ng uri."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketuk untuk mulai, ketuk lagi untuk selesai. Tak perlu pilih jenis."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ចុចដើម្បីចាប់ផ្តើម ចុចម្តងទៀតដើម្បីបញ្ចប់។ មិនត្រូវជ្រើសប្រភេទទេ។"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ກົດເພື່ອເລີ່ມ ກົດອີກເທື່ອເພື່ອຈົບ. ບໍ່ຕ້ອງເລືອກປະເພດ."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ketik untuk mula, ketik lagi untuk tamat. Tak perlu pilih jenis."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စတင်ရန် နှိပ်ပါ၊ ပြီးရန် ထပ်နှိပ်ပါ။ အမျိုးအစား ရွေးရန် မလိုပါ။"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แตะเพื่อเริ่ม แตะอีกครั้งเพื่อจบ ไม่ต้องเลือกประเภท"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm để bắt đầu, chạm lần nữa để kết thúc. Không cần chọn loại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一下开始说，说完再点一下结束。不用选类型，直接说就行。"
+          }
+        }
+      }
+    },
+    "vr_examples": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can say:"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maaari mong sabihin:"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda bisa bilang:"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "អ្នកអាចនិយាយថា៖"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ທ່ານສາມາດເວົ້າວ່າ:"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda boleh kata:"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤသို့ ပြောနိုင်သည်-"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พูดได้ว่า"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn có thể nói:"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以直接这样说："
+          }
+        }
+      }
+    },
+    "vr_example_1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Record that I had noodles for lunch\""
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"I-record na kumain ako ng pansit tanghali\""
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Catat saya makan mi siang ini\""
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"កត់ត្រាថាខ្ញុំបានញ៉ាំមីថ្ងៃត្រង់\""
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"ບັນທຶກວ່າຂ້ອຍກິນເຝີຕອນທ່ຽງ\""
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Rekod saya makan mee tengah hari\""
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"နေ့လယ် ခေါက်ဆွဲစားခဲ့ကြောင်း မှတ်ပါ\""
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"บันทึกว่าฉันกินบะหมี่ตอนเที่ยง\""
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ghi lại trưa tôi ăn mì\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「帮我记录中午吃了面条」"
+          }
+        }
+      }
+    },
+    "vr_example_2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Record that I took herbal medicine at noon\""
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"I-record na uminom ako ng halamang gamot tanghali\""
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Catat saya minum jamu siang ini\""
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"កត់ត្រាថាខ្ញុំពិសារឱសថចិនថ្ងៃត្រង់\""
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"ບັນທຶກວ່າຂ້ອຍກິນຢາຈີນຕອນທ່ຽງ\""
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Rekod saya minum ubat herba tengah hari\""
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"နေ့လယ် တရုတ်ဆေးသောက်ခဲ့ကြောင်း မှတ်ပါ\""
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"บันทึกว่าฉันกินยาจีนตอนเที่ยง\""
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ghi lại trưa tôi uống thuốc bắc\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「帮我记录中午喝了中药」"
+          }
+        }
+      }
+    },
+    "vr_example_3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Remind me to walk at 4 pm today\""
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Paalalahanan akong maglakad ng 4pm ngayon\""
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ingatkan saya jalan jam 4 sore ini\""
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"រំលឹកខ្ញុំដើរលេងម៉ោង ៤ ល្ងាចថ្ងៃនេះ\""
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"ເຕືອນຂ້ອຍໄປຍ່າງ 4 ໂມງແລງມື້ນີ້\""
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Ingatkan saya berjalan 4 petang ini\""
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"ဒီနေ့ ညနေ ၄ နာရီ လမ်းလျှောက်ရန် သတိပေးပါ\""
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"เตือนฉันไปเดินเล่น 4 โมงเย็นวันนี้\""
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Nhắc tôi đi dạo lúc 4 giờ chiều nay\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「提醒我今天16点去散步」"
+          }
+        }
+      }
+    },
+    "vr_start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start voice record"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulan ang voice record"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mulai rekam suara"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ចាប់ផ្តើមកត់ត្រាសំឡេង"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ເລີ່ມບັນທຶກສຽງ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mula rakam suara"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသံမှတ်တမ်း စတင်ပါ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เริ่มบันทึกด้วยเสียง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu ghi giọng nói"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始语音记录"
+          }
+        }
+      }
+    },
+    "vr_stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tapusin"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selesai"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "បញ្ចប់"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ຈົບ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamat"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြီးပါ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จบ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết thúc"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束语音"
+          }
+        }
+      }
+    },
+    "vr_listening": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm here, go ahead…"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narito ako, sige…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya di sini, silakan…"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ខ្ញុំនៅទីនេះ សូមនិយាយ…"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ຂ້ອຍຢູ່ນີ້ ເວົ້າໄດ້ເລີຍ…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saya di sini, silakan…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကျွန်တော် ရှိပါတယ်၊ ပြောပါ…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ฉันอยู่นี่ พูดได้เลย…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tôi đây, mời bạn nói…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我在，请说…"
+          }
+        }
+      }
+    },
+    "vr_recognizing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recognizing…"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kinikilala…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengenali…"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "កំពុងស្គាល់…"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ກຳລັງຮັບຮູ້…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengenal pasti…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အသိအမှတ်ပြုနေသည်…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังรู้จำ…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang nhận dạng…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在识别…"
+          }
+        }
+      }
+    },
+    "vr_no_speech": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didn't catch that, please say it again."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi ko narinig, sabihin muli."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak terdengar, ulangi."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "មិនបានឮទេ សូមនិយាយម្តងទៀត។"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ບໍ່ໄດ້ຍິນ ກະລຸນາເວົ້າອີກ."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak didengar, sila ulang."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မကြားရပါ၊ ထပ်ပြောပါ။"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่ได้ยิน กรุณาพูดอีกครั้ง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không nghe rõ, vui lòng nói lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有听清，请再说一次。"
+          }
+        }
+      }
+    },
+    "vr_saving": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving…"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagse-save…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan…"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "កំពុងរក្សាទុក…"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ກຳລັງບັນທຶກ…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သိမ်းဆည်းနေသည်…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังบันทึก…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang lưu…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在记录…"
+          }
+        }
+      }
+    },
+    "vr_saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded. Tap again to add another."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naitala. I-tap muli para magdagdag."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tercatat. Ketuk lagi untuk menambah."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "បានកត់ត្រា។ ចុចម្តងទៀតដើម្បីបន្ថែម។"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ບັນທຶກແລ້ວ. ກົດອີກເທື່ອເພື່ອເພີ່ມ."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direkod. Ketik lagi untuk tambah."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "မှတ်တမ်းတင်ပြီး။ ထပ်ထည့်ရန် နှိပ်ပါ။"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกแล้ว แตะอีกครั้งเพื่อเพิ่ม"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã ghi. Chạm lại để thêm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已记录。可以继续点按钮说下一句。"
+          }
+        }
+      }
+    },
+    "vr_you_said": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You said:"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinabi mo:"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda berkata:"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "អ្នកបាននិយាយ៖"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ທ່ານເວົ້າວ່າ:"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda berkata:"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင်ပြောခဲ့သည်-"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณพูดว่า"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã nói:"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你刚才说："
+          }
+        }
+      }
     }
   }
 }

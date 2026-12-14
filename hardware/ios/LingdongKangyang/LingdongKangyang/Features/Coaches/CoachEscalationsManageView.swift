@@ -136,7 +136,7 @@ struct CoachEscalationsManageView: View {
                     } label: {
                         Text(f.label(language: session.language))
                             .font(.system(size: 11, weight: model.filter == f.value ? .bold : .regular))
-                            .foregroundStyle(model.filter == f.value ? Tokens.white : Tokens.sub)
+                            .foregroundStyle(model.filter == f.value ? Tokens.card : Tokens.sub)
                             .padding(.horizontal, 14)
                             .padding(.vertical, 7)
                             .background(model.filter == f.value ? Tokens.purple : Tokens.card)
@@ -170,7 +170,7 @@ struct CoachEscalationsManageView: View {
                     if item.isOverdue {
                         Text(L10n.t("coach.esc.overdue", session.language))
                             .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(Tokens.white)
+                            .foregroundStyle(Tokens.card)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 3)
                             .background(Tokens.hermes)
