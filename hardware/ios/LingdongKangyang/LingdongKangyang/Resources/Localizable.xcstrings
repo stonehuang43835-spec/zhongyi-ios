@@ -128441,6 +128441,526 @@
           }
         }
       }
+    },
+    "ui_plan_todo_7d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow-up plan is now in your to-do list"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasa listahan ng gagawin na ang plano sa follow-up"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rencana tindak lanjut sudah masuk daftar tugas"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ផែនការតាមដានបានចូលក្នុងបញ្ជីការងារហើយ"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ແຜນຕິດຕາມໄດ້ເຂົ້າສູ່ລາຍການວຽກແລ້ວ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelan susulan kini dalam senarai tugasan"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နောက်ဆက်တွဲအစီအစဉ်သည် လုပ်စရာစာရင်းတွင် ပါဝင်ပြီး"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แผนติดตามผลอยู่ในรายการที่ต้องทำแล้ว"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kế hoạch tái khám đã vào danh sách việc cần làm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复查计划已进入待办"
+          }
+        }
+      }
+    },
+    "ui_bound_need_login": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not signed in or member info missing; cannot bind the wearable"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi naka-log in o kulang ang impormasyon ng miyembro; hindi ma-bind ang wearable"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum masuk atau info anggota kurang; tidak dapat menautkan perangkat"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "មិនបានចូល ឬខ្វះព័ត៌មានសមាជិក មិនអាចភ្ជាប់ឧបករណ៍បានទេ"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ຍັງບໍ່ໄດ້ເຂົ້າລະບົບ ຫຼື ຂາດຂໍ້ມູນສະມາຊິກ ຈຶ່ງຜູກອຸປະກອນບໍ່ໄດ້"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum log masuk atau maklumat ahli tiada; tidak dapat mengikat peranti"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "လော့ဂ်အင်မဝင်ရောက်ခြင်း သို့မဟုတ် အဖွဲ့ဝင်အချက်အလက် မရှိခြင်းကြောင့် စက်ကို ချိတ်ဆက်၍မရပါ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่ได้เข้าสู่ระบบหรือข้อมูลสมาชิกไม่ครบ จึงผูกอุปกรณ์ไม่ได้"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa đăng nhập hoặc thiếu thông tin thành viên, không thể liên kết thiết bị"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未登录或缺少成员信息，无法绑定智能穿戴设备"
+          }
+        }
+      }
+    },
+    "ui_bound_ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device bound"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naka-bind na ang device"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat sudah ditautkan"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ឧបករណ៍ត្រូវបានភ្ជាប់រួចហើយ"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ຜູກອຸປະກອນແລ້ວ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peranti telah diikat"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စက်ကို ချိတ်ဆက်ပြီးပါပြီ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผูกอุปกรณ์แล้ว"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã liên kết thiết bị"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备已绑定"
+          }
+        }
+      }
+    },
+    "ui_bound_other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account is bound to another device; unbind it first"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naka-bind ang account na ito sa ibang device; i-unbind muna"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun ini sudah tertaut ke perangkat lain; lepaskan dulu"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "គណនីនេះភ្ជាប់នឹងឧបករណ៍ផ្សេងហើយ សូមដោះចេញជាមុន"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ບັນຊີນີ້ຜູກກັບອຸປະກອນອື່ນແລ້ວ ກະລຸນາຖອດກ່ອນ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akaun ini telah diikat pada peranti lain; nyahikat dahulu"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဤအကောင့်သည် အခြားစက်နှင့် ချိတ်ဆက်ထားပြီး၊ ဦးစွာ ဖြုတ်ပါ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัญชีนี้ผูกกับอุปกรณ์อื่นแล้ว กรุณายกเลิกการผูกก่อน"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản này đã liên kết thiết bị khác, hãy hủy liên kết trước"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前账号已绑定其他设备，请先解绑"
+          }
+        }
+      }
+    },
+    "ui_binding_now": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binding, please wait…"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagbi-bind, maghintay…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang menautkan, mohon tunggu…"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "កំពុងភ្ជាប់ សូមរង់ចាំ…"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ກຳລັງຜູກ ກະລຸນາລໍຖ້າ…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang mengikat, sila tunggu…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ချိတ်ဆက်နေသည်၊ ခဏစောင့်ပါ…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังผูกอุปกรณ์ กรุณารอสักครู่…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang liên kết, vui lòng chờ…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在绑定，请稍候…"
+          }
+        }
+      }
+    },
+    "ui_mac_invalid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC must be 12 hex digits, e.g. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang MAC ay dapat 12 hex digits, hal. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC harus 12 digit hex, mis. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC ត្រូវមាន ១២ ខ្ទង់ហិចសា ឧ. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC ຕ້ອງມີ 12 ຕົວເລກຖານສິບຫົກ ເຊັ່ນ 41:42:1D:C0:9C:BA"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC mesti 12 digit hex, cth. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC သည် ဆယ့်ခြောက်အခြေပြ ၁၂ လုံး ဖြစ်ရမည်၊ ဥ. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC ต้องเป็นเลขฐานสิบหก 12 หลัก เช่น 41:42:1D:C0:9C:BA"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC phải là 12 ký tự hex, ví dụ 41:42:1D:C0:9C:BA"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC 应为 12 位十六进制，例如 41:42:1D:C0:9C:BA"
+          }
+        }
+      }
+    },
+    "ui_mac_format_wrong": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong MAC format: enter 12 digits, e.g. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maling format ng MAC: maglagay ng 12 digit, hal. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format MAC salah: masukkan 12 digit, mis. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ទម្រង់ MAC ខុស៖ សូមបញ្ចូល ១២ ខ្ទង់ ឧ. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ຮູບແບບ MAC ບໍ່ຖືກຕ້ອງ: ກະລຸນາໃສ່ 12 ຕົວ ເຊັ່ນ 41:42:1D:C0:9C:BA"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format MAC salah: masukkan 12 digit, cth. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC ပုံစံမမှန်ပါ- ၁၂ လုံး ထည့်ပါ၊ ဥ. 41:42:1D:C0:9C:BA"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รูปแบบ MAC ไม่ถูกต้อง: กรอก 12 หลัก เช่น 41:42:1D:C0:9C:BA"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Định dạng MAC sai: nhập 12 ký tự, ví dụ 41:42:1D:C0:9C:BA"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC 格式不对：请输入 12 位，如 41:42:1D:C0:9C:BA"
+          }
+        }
+      }
+    },
+    "ui_wearable_generic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart wearable"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart wearable"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perangkat wearable"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ឧបករណ៍ពាក់ឆ្លាតវៃ"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ອຸປະກອນສະຫຼາດທີ່ໃສ່ໄດ້"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peranti boleh pakai pintar"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စမတ်ဝတ်ဆင်နိုင်သောစက်"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อุปกรณ์สวมใส่สมาร์ท"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thiết bị đeo thông minh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能穿戴设备"
+          }
+        }
+      }
     }
   }
 }
