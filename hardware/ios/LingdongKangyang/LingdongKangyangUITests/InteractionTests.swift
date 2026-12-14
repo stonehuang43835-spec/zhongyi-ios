@@ -44,13 +44,22 @@ final class InteractionTests: XCTestCase {
         return app
     }
 
-    /// 在整棵可访问性树里找含指定文本的任意元素。
+    /// 在整棵可访问性树里找含指定文本的**可点击**元素。
+    ///
+    /// <p>2026-12-14 实测教训：用 `descendants(matching: .any).firstMatch` 会命中外层
+    /// 容器（坐标 `{{17.5,590},{367,73}}`，被 Tab Bar 压住），
+    /// 导致 `isHittable == false`、tap 抛 "Failed to not hittable"。
+    /// 因此优先按 elementType 顺序找 button / cell / staticText。</p>
     private func anyText(_ app: XCUIApplication, containing text: String,
                          timeout: TimeInterval = 5) -> XCUIElement? {
         let predicate = NSPredicate(format: "label CONTAINS %@ OR identifier CONTAINS %@",
                                     text, text)
-        let el = app.descendants(matching: .any).matching(predicate).firstMatch
-        return el.waitForExistence(timeout: timeout) ? el : nil
+        // 优先按钮（可直接点），再退化到任意元素
+        for type in [XCUIElement.ElementType.button, .cell, .staticText, .any] {
+            let el = app.descendants(matching: type).matching(predicate).firstMatch
+            if el.waitForExistence(timeout: timeout) { return el }
+        }
+        return nil
     }
 
     /// 只打印关键信息，避免日志过长。
@@ -69,15 +78,17 @@ final class InteractionTests: XCTestCase {
     /// 点击一个可能被 Tab Bar / 键盘遮挡的元素。
     ///
     /// <p>2026-12-14 实测：`升级工单` 按钮坐标 `{{17.5,590},{367,73}}`，
-    /// 底部 Tab Bar 覆盖了它 → `isHittable == false` → `tap()` 抛
-    /// "Failed to not hittable"。先滚动再点可解决。</p>
+    /// 底部 Tab Bar 覆盖其下缘 → `isHittable == false` → `tap()` 抛
+    /// "Failed to not hittable"。</p>
+    ///
+    /// <p>三段式策略：① 可直接点就点；② 往上滚再试；③ 兜底用坐标点元素
+    /// **上半部**（`dy: 0.25`），避开底部 Tab Bar。</p>
     @discardableResult
     private func tapScrollable(_ app: XCUIApplication, _ el: XCUIElement) -> Bool {
         if el.isHittable {
             el.tap()
             return true
         }
-        // 逐步往上滚，最多 4 次
         for _ in 0..<4 {
             app.swipeUp()
             Thread.sleep(forTimeInterval: 0.6)
@@ -86,9 +97,9 @@ final class InteractionTests: XCTestCase {
                 return true
             }
         }
-        // 兜底：用坐标点击（元素中心）
-        let coord = el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-        coord.tap()
+        // 兜底：点元素上半部，绕开底部 Tab Bar
+        let upper = el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+        upper.tap()
         return true
     }
 
