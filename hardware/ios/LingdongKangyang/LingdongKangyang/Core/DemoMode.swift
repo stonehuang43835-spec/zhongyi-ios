@@ -205,7 +205,76 @@ enum DemoMode {
             return ["items": [["level": "medium", "title": "血压偏高提醒", "message": "今日晨起血压 146/92", "created_at": "2026-12-01T07:30:00Z"]]]
         }
         if path.contains("/clinical/escalations") {
-            return ["items": [["id": "e1", "title": "血压持续偏高", "status": "open", "created_at": "2026-11-29T09:00:00Z"]]]
+            // 2026-12-14：工单页重写后读取 reason/level/contact/assignee/sla_deadline，
+            // 原 demo 只有 title/status，导致页面字段全空、统计全 0，
+            // 截图与 UI 测试都覆盖不到「有数据」状态。这里按后端真实字段补齐。
+            //
+            // 注意顺序：`/stats` 必须先于通用列表分支，否则会被列表拦掉。
+            if path.contains("/stats") {
+                return [
+                    "total": 3,
+                    "open": 1,
+                    "in_progress": 1,
+                    "closed": 1,
+                    "by_status": ["open": 1, "in_progress": 1, "closed": 1],
+                    "overdue": 1,
+                ]
+            }
+            // 详情接口：/clinical/escalations/{id}
+            if path.contains("/demo-ticket-") || path.hasSuffix("/e1") {
+                return [
+                    "id": "demo-ticket-1",
+                    "status": "open",
+                    "level": "urgent",
+                    "reason": "用户连续三天反馈静息血压偏高，且晨起头晕，建议人工介入核实。",
+                    "contact": "138****8000",
+                    "assignee": "",
+                    "created_at": "2026-11-29T09:00:00Z",
+                    "sla_deadline": "2026-11-29T17:00:00Z",
+                    "overdue": true,
+                    "notes": [
+                        ["text": "已电话联系用户，约定明早复测血压。",
+                         "created_at": "2026-11-29T10:20:00Z"],
+                        ["text": "用户确认继续按原医嘱服药。",
+                         "created_at": "2026-11-29T11:05:00Z"],
+                    ],
+                ]
+            }
+            return ["items": [
+                [
+                    "id": "demo-ticket-1",
+                    "status": "open",
+                    "level": "urgent",
+                    "reason": "用户连续三天反馈静息血压偏高，且晨起头晕，建议人工介入核实。",
+                    "contact": "138****8000",
+                    "assignee": "",
+                    "created_at": "2026-11-29T09:00:00Z",
+                    "sla_deadline": "2026-11-29T17:00:00Z",
+                    "overdue": true,
+                ],
+                [
+                    "id": "demo-ticket-2",
+                    "status": "in_progress",
+                    "level": "crisis",
+                    "reason": "问询中出现心理危机信号，已转人工跟进。",
+                    "contact": "139****9000",
+                    "assignee": "李静",
+                    "created_at": "2026-11-28T15:10:00Z",
+                    "sla_deadline": "2026-11-28T23:00:00Z",
+                    "overdue": false,
+                ],
+                [
+                    "id": "demo-ticket-3",
+                    "status": "closed",
+                    "level": "urgent",
+                    "reason": "家属反馈老人夜间外出未归，已确认安全到家。",
+                    "contact": "137****7000",
+                    "assignee": "李静",
+                    "created_at": "2026-11-26T20:30:00Z",
+                    "sla_deadline": "",
+                    "overdue": false,
+                ],
+            ], "total": 3]
         }
         if path.contains("/records/members/") && !path.contains("/archive") && !path.contains("/checkups") && !path.contains("/documents") && !path.contains("/timeline") && !path.contains("/wearables") {
             return [
