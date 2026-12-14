@@ -12,6 +12,9 @@ struct ElderLocationSettingsView: View {
     @State private var setting: [String: Any] = [:]
     @State private var enabled = false
     @State private var address = ""
+    // 2026-12-14（IOS-001）地址搜索结果与忙碌状态
+    @State private var searchResults: [ElderLocPlace] = []
+    @State private var searching = false
     @State private var radius = "300"
     @State private var minAgeText = "65"
     @State private var intervalText = "30"
@@ -156,7 +159,22 @@ struct ElderLocationSettingsView: View {
                             if let location {
                                 homeLat = location.coordinate.latitude
                                 homeLng = location.coordinate.longitude
-                                message = "已取当前位置作为家庭位置"
+                                // 2026-12-14（IOS-001）**必须反查地址并写入输入框**。
+                                // 只更新坐标时用户看不出"家庭位置到底是什么"，
+                                // 与 Android/鸿蒙同一类问题。
+                                let coordText = String(
+                                    format: "当前位置 %.5f, %.5f",
+                                    homeLat, homeLng)
+                                let latNow = homeLat
+                                let lngNow = homeLng
+                                Task {
+                                    let label = await ElderLocGeo.reverse(
+                                        lat: latNow, lng: lngNow,
+                                        token: session.token,
+                                        language: session.language)
+                                    address = label.isEmpty ? coordText : label
+                                    message = "已取当前位置，别忘了点保存"
+                                }
                             } else {
                                 errorText = "获取当前位置失败，请检查定位权限"
                             }
@@ -172,6 +190,70 @@ struct ElderLocationSettingsView: View {
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                // 2026-12-14（IOS-001）人工搜索地址：老人常在子女家/医院，
+                // 不可能靠当前定位得到"家的位置"。
+                Button {
+                    searching = true
+                    let q = address
+                    Task {
+                        let items = await ElderLocGeo.search(
+                            q, token: session.token, language: session.language)
+                        searching = false
+                        searchResults = items
+                        if items.isEmpty {
+                            message = "没搜到匹配地点，可写得更具体些"
+                        } else {
+                            message = "找到 \(items.count) 个地点，点一行选中"
+                        }
+                    }
+                } label: {
+                    Text(searching ? "搜索中…" : "搜索地址")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.purple)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 36)
+                        .background(Tokens.card)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .disabled(searching)
+
+                ForEach(searchResults) { item in
+                    Button {
+                        let name = item.name.trimmingCharacters(
+                            in: .whitespacesAndNewlines)
+                        let addr = item.address.trimmingCharacters(
+                            in: .whitespacesAndNewlines)
+                        address = [name, addr]
+                            .filter { !$0.isEmpty }
+                            .joined(separator: " ")
+                        if item.lat != 0 || item.lng != 0 {
+                            homeLat = item.lat
+                            homeLng = item.lng
+                        }
+                        message = "已选择「\(name.isEmpty ? addr : name)」，别忘了点保存"
+                        searchResults = []
+                    } label: {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(item.name.isEmpty ? item.address : item.name)
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Tokens.ink)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            if !item.address.isEmpty, item.address != item.name {
+                                Text(item.address)
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.sub)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        }
+                        .padding(10)
+                        .background(Tokens.soft)
+                        .clipShape(RoundedRectangle(cornerRadius: 10,
+                                                    style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                }
+
                 if homeLat != 0 || homeLng != 0 {
                     Text(String(format: "家庭坐标：%.5f, %.5f", homeLat, homeLng))
                         .font(.system(size: 10))
@@ -319,5 +401,71 @@ struct ElderLocationSettingsView: View {
         formatter.locale = Locale(identifier: "en_US_POSIX")
         guard let date = formatter.date(from: String(birth.prefix(10))) else { return -1 }
         return Calendar.current.dateComponents([.year], from: date, to: Date()).year ?? -1
+    }
+}
+
+// ===== 2026-12-14（IOS-001/002）家庭位置地址搜索 =====
+//
+// 走既有 APIClient.payload（见 APIClient.saveLocationSetting 的写法），
+// 不自造 URLSession —— HealthAPI 是 struct 且没有 baseURL/authorize，
+// IOS-001 那版是错的，这里改正。
+
+/// `/api/v1/locations/search` 的单个地点（坐标已由后端转 WGS-84）。
+struct ElderLocPlace: Identifiable {
+    let name: String
+    let address: String
+    let lat: Double
+    let lng: Double
+
+    var id: String { "\(name)|\(lat)|\(lng)" }
+}
+
+enum ElderLocGeo {
+
+    /// 关键词搜索地点。任何失败都返回空数组，由调用方提示可手输。
+    static func search(_ query: String, token: String?, language: String,
+                       limit: Int = 8) async -> [ElderLocPlace] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty,
+              let encoded = q.addingPercentEncoding(
+                withAllowedCharacters: .urlQueryAllowed)
+        else { return [] }
+        do {
+            let payload = try await APIClient.payload(
+                "/api/v1/locations/search?q=\(encoded)&limit=\(limit)",
+                token: token, language: language)
+            // APIClient 的 dict/str/num 都是可选语义：str 返回 String?，num 返回 Double?
+            let rawItems = APIClient.dict(payload).list("items")
+            return rawItems.compactMap { raw -> ElderLocPlace? in
+                let d = APIClient.dict(raw)
+                let name = d.str("name") ?? ""
+                let addr = d.str("address") ?? ""
+                if name.isEmpty && addr.isEmpty { return nil }
+                return ElderLocPlace(name: name, address: addr,
+                                     lat: d.num("lat") ?? 0,
+                                     lng: d.num("lng") ?? 0)
+            }
+        } catch {
+            return []
+        }
+    }
+
+    /// 经纬度反查地址名。失败返回空串。
+    static func reverse(lat: Double, lng: Double,
+                        token: String?, language: String) async -> String {
+        do {
+            let payload = try await APIClient.payload(
+                "/api/v1/locations/reverse?lat=\(lat)&lng=\(lng)",
+                token: token, language: language)
+            let d = APIClient.dict(payload)
+            let label = d.str("label") ?? ""
+            if !label.isEmpty { return label.trimmingCharacters(in: .whitespacesAndNewlines) }
+            let name = d.str("name") ?? ""
+            let addr = d.str("address") ?? ""
+            let chosen = name.isEmpty ? addr : name
+            return chosen.trimmingCharacters(in: .whitespacesAndNewlines)
+        } catch {
+            return ""
+        }
     }
 }
