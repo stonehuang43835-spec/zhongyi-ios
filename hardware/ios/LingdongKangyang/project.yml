@@ -96,3 +96,16 @@ targets:
         CODE_SIGNING_ALLOWED: "NO"
         CODE_SIGNING_REQUIRED: "NO"
         CODE_SIGN_IDENTITY: ""
+
+schemes:
+  LingdongKangyang:
+    build:
+      targets:
+        LingdongKangyang: all
+        LingdongKangyangUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LingdongKangyangUITests
