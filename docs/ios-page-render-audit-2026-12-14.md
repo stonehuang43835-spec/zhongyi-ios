@@ -56,53 +56,102 @@ metric                    267563 7e2f883a7b31   OK
 
 ---
 
-## 三、逐页实看结论（已打开截图确认的 8 页）
+## 三、逐页实看结论（已打开截图确认的 12 页）
 
 | 页面 | 实测内容 | 与 Android 对齐 |
 |---|---|---|
-| `coachworkbench` | 康养师头像「康」+「待认证」+「当前离线」+ 退出；欢迎语；四统计卡（待接咨询/进行中/待处理工单/逾期工单，各带说明）；空态；工单概况；两快捷入口；底部四 Tab | ✅ 结构逐项对应 `CoachMainActivity` |
+| `coachworkbench` | 康养师头像「康」+「待认证」+「当前离线」+ 退出；欢迎语；四统计卡（各带说明）；空态；工单概况；两快捷入口；底部四 Tab | ✅ 对齐 `CoachMainActivity` |
 | `medication` | `MEDICATION RECORD` eyebrow +「每日用药记录」+ 说明 +「新增用药记录」表单 | ✅ 对齐 `MedicationRecordActivity` |
-| `wearable` | `SMART WEARABLE` + 六区块 +「断开连接」/「解绑智能穿戴设备（释放给其他账户）」+ 动态能力位描述 | ✅ 对齐 `YuchengRingActivity` 六区块 |
-| `otherservices` | `MORE` + 分区「照护与家人」6 入口（图标/标题/说明/chevron）+「健康与记录」区 | ✅ 对齐 `OtherServicesActivity` 4 分区 |
-| `anomaly` | `HEALTH ALERT` + 橙色调 +「2 级（中度）」徽标 + 大数值 `168/102` + 说明 + 免责 +「知道了」/「查看指标详情」 | ✅ 对齐 `AnomalyAlertActivity` |
-| `coachconsultations` | `CONSULTATIONS` + 三筛选胶囊（待接高亮/进行中/已结束）+ 空态「这个分组还没有咨询」 | ✅ 对齐 `CoachConsultationsActivity` |
-| `capabilityprobe` | `CAPABILITY PROBE` +「读取完成（未绑定、未上报）」+「探测结果」表（蓝牙授权/已保存设备/当前连接）+ 平台差异说明 | ✅ 对齐 `YcCapabilityProbeActivity`（按 iOS 实际能力重写） |
-| `coachescalations` | `ESCALATIONS` +「待处理」徽标 +「认领工单」/「关闭工单」按钮 | ⚠️ **发现缺陷，见§四** |
+| `wearable` | `SMART WEARABLE` + 六区块 + 断开/解绑（释放给其他账户）+ 动态能力位描述 | ✅ 对齐 `YuchengRingActivity` |
+| `otherservices` | `MORE` +「照护与家人」6 入口（图标/标题/说明/chevron）+「健康与记录」区 | ✅ 对齐 `OtherServicesActivity` |
+| `anomaly` | `HEALTH ALERT` + 橙色 +「2 级（中度）」+ 大数值 `168/102` + 免责 + 两动作 | ✅ 对齐 `AnomalyAlertActivity` |
+| `coachconsultations` | `CONSULTATIONS` + 三筛选胶囊（待接高亮）+ 空态 | ✅ 对齐 `CoachConsultationsActivity` |
+| `capabilityprobe` | `CAPABILITY PROBE` +「读取完成（未绑定、未上报）」+ 探测结果表 + 平台差异说明 | ✅ 按 iOS 实际能力重写 |
+| `familycare` | `FAMILY` +「家人留言」输入 +「发出去」+「即将到来（45 天内）」空态 | ✅ 对齐 `FamilyCareActivity` |
+| `wakephrase` | `VOICE · WAKE WORD` + 唤醒守护说明 + 两个输入 + 恢复默认 + 保存 | ⚠️ 文案已修，见 §四.2 |
+| `background` | `BACKGROUND & MONITORING` + 权限状态 + 久坐两开关 + 三步引导 + 底线提示 | ⚠️ 星号已修，见 §四.3 |
+| `userescalation` | `SUPPORT` + 紧急横幅（120/12356）+ 两级「我想申请」+ 输入 + 提交 + 记录 | ⚠️ 状态已修，见 §四.4 |
+| `coachprofile` | `COACH PROFILE` + 待认证徽标 + 五必填字段 + 保存/提交认证 | ✅ 对齐 `CoachProfileActivity` |
+| `coachescalations` | `ESCALATIONS` +「待处理」+「认领工单」/「关闭工单」 | ⚠️ 空白椭圆已修，见 §四.1 |
+| `extrametric` | `HEALTH METRIC` +「MET 详情」+ `--` + 空态 + 说明 | ⚠️ 重复文案已修，见 §四.5 |
 
 ---
 
-## 四、本轮从截图里发现的真实缺陷
+## 四、本轮从截图里发现的 5 个真实缺陷（全部已修）
 
 ### 缺陷 1：空级别徽标渲染成「空白椭圆」
 
 `coachescalations` 页左上角出现一个**没有文字的浅紫椭圆**。
 
-**根因**：`CoachEscalationRow.levelLabel()` 在 `level` 为空时返回空字符串，
-但 SwiftUI 仍渲染了 `Text("")` 的 padding + background + clipShape。
+**根因**：`levelLabel()` 在 `level` 为空时返回空串，但 SwiftUI 仍渲染了
+`Text("")` 的 padding + background + clipShape。
 
-**修法**：加空值守卫，空则不渲染徽标。
-```swift
-if !item.levelLabel(language: session.language).isEmpty {
-    Text(item.levelLabel(language: session.language))
-        .padding(.horizontal, 8).padding(.vertical, 3)
-        .background(item.levelTint.opacity(0.14)).clipShape(Capsule())
-}
-```
+**修法**：加 `if !item.levelLabel(...).isEmpty` 守卫。
 
-> 这类问题**静态门禁查不出**（括号配平、L10n 齐全、类型都对），
-> 只有真看图才能发现。这正是「逐页看图」不可替代的价值。
+### 缺陷 2：唤醒守护文案照搬 Android，在 iOS 上是不成立的承诺
+
+原文案：「唤醒守护：**已锁定常驻后台**；语音说「结束/退下」只结束本轮对话，不会关闭唤醒。」
+
+**问题**：iOS 的 `SFSpeechRecognizer` **不允许** App 在后台常驻占用麦克风，
+系统会切断。这句「已锁定常驻后台」在 iOS 上是做不到的承诺，会误导用户。
+
+**修法**：改为如实说明 ——
+「唤醒说明：iOS 不允许 App 在后台常驻占用麦克风，因此唤醒只在 App 打开时生效；…」
+`wake.relock` 也从「重新锁定唤醒」改为「重新检查唤醒状态」。
+
+> 这符合本项目的多端规则：**功能等价、平台差异如实说明**，不得把 Android 的说法照搬。
+
+### 缺陷 3：L10n 文案里残留 Markdown 星号
+
+`background.intro` 的中文含 `iOS **不支持自启动**`，界面上直接显示星号。
+
+**根因**：`Text("...")` 传的是普通 `String`，SwiftUI **不**解析 Markdown
+（只有 `LocalizedStringKey` 才解析）。
+
+**修法**：去掉星号。新增检查器 `check_l10n_markdown.py`。
+
+### 缺陷 4：求助记录状态未本地化，直接显示英文 `open`
+
+界面显示「状态: open」。
+
+**根因**：后端真实状态值是 `open`（`clinical_governance_controller.py` 的
+`open → in_progress → closed` 流转），但 `statusLabel()` 只处理了 `pending`。
+
+**修法**：`case "open", "pending"` 合并。新增检查器 `check_ios_status_mapping.py`。
+
+### 缺陷 5：指标详情页空态文案重复两遍
+
+同屏出现两次「暂无该指标记录」。
+
+**根因**：`updatedText()` 在无数据时返回该文案，而下方 `EmptyState(title:)` 用了同一个 key。
+
+**修法**：`updatedText()` 空态返回空串，调用处跳过渲染，空态统一由 `EmptyState` 表达。
 
 ---
 
-## 五、仍未核验的 11 页
+## 五、本轮新增的 4 个检查器（把截图发现固化为静态门禁）
+
+| 检查器 | 检测什么 | 抓到的真实缺陷 |
+|---|---|---|
+| `check_swift_empty_chrome.py` | 空值仍渲染胶囊/卡片背景 | 缺陷 1 |
+| `check_l10n_markdown.py` | L10n 文案含 Markdown 星号 | 缺陷 3 |
+| `check_ios_status_mapping.py` | 状态映射漏后端真实值（如 `open`） | 缺陷 4 |
+| `check_ios_duplicate_empty_text.py` | 空态文案在 `EmptyState` 与兜底里重复 | 缺陷 5 |
+
+总门禁从 10 项扩到 **12 项**（`release_gate_ios.py`）。
+
+> 这 5 个缺陷**全部**是静态门禁（括号、L10n 完整性、类型一致性）查不出、
+> 只有**真看图**才能发现的。这是逐页截图核验不可替代的价值。
+
+---
+
+## 五、仍未核验的 5 页
 
 已确认**截图有效**但**尚未逐张打开看**：
 
-`consultationchat` · `extrametric` · `familycare` · `background` ·
-`userescalation` · `elderlocationhome` · `wakephrase` · `coachlogin` · `coachprofile` ·
-`voice` · `archive` · `metric`
+`consultationchat` · `elderlocationhome` · `coachlogin` · `voice` · `archive` · `metric`
 
-> 这 11 页只有「文件有效」的证据，**不能写成「已核验布局」**。
+> 这几页只有「文件有效」的证据，**不能写成「已核验布局」**。
 
 ---
 
