@@ -62,46 +62,94 @@ t = 20.42s  error: com.ldityun.kangyang crashed in <external symbol>
 **测试在 16–19 秒时仍在正常轮询元素** —— 说明 App **曾经启动并运行过一段时间**，
 崩溃发生在**渲染/取数过程中**，不是启动瞬间。
 
-这个认知很重要：此前我一直按「启动即崩溃」排查，方向可能偏了。
-
 ---
 
-## 四、本轮的可复现诊断方案
+## 三·补 第三个发现：诊断日志被 `tail -200` 冲掉了
 
-已推送 `f61fd1a`：
-1. `NSLog("[DemoMode] path=%@", path)` 在入口打印；
-2. 诊断与业务逻辑分离（`payload` / `payloadInner`）。
+v4（`1f077c2`）的 `uitest-app.log` 里 **`[DemoMode]` 一条都没有**，
+我一度据此判断「崩溃发生在 DemoMode 之前」。
 
-**预期**：下一轮从 `ci-shots/uitest-app.log` 里 grep `DemoMode`，
-即可看到崩溃前最后处理的 path，从而直接定位到具体分支。
+查 workflow 才发现采集命令是：
 
-```powershell
-# 复现命令
-git fetch ios-public ci-shots:refs/remotes/ios-public/ci-shots --force --depth=1
-git show refs/remotes/ios-public/ci-shots:ci-shots/uitest-app.log | Select-String 'DemoMode'
+```bash
+xcrun simctl spawn "$DEVICE" log show --last 10m \
+  --predicate 'process == "LingdongKangyang"' | tail -200 >> shots/uitest-app.log
+```
+
+**`tail -200` 只保留最后 200 行。** 崩溃时 UIKit 会刷出大量
+`BackgroundTask` / `xpc` / `FrontBoard` 日志，把 App 自己打的诊断全冲掉。
+所以「NSLog 为 0 条」**不能推断崩溃在 DemoMode 之前** —— 那是日志被截断的假象。
+
+**修法**（`ecc72ec`）：
+```bash
+# 不再 tail，改为按关键词过滤
+| grep -a -E 'DemoMode|Fatal error|Dictionary|crash|Exception|precondition' \
+  >> shots/uitest-app.log
+# 另外单独保存一份未被污染的 DemoMode 日志
+| grep -a -F '[DemoMode]' > shots/demomode.log
 ```
 
 ---
 
-## 五、状态（诚实口径）
+## 三·补 2 Fatal 仍在，且 v4 逐项赋值没消除它
+
+v4 的 `uitest-app.log` 里依然有：
+
+```
+Swift/Dictionary.swift:840: Fatal error: Dictionary literal contains duplicate keys
+```
+
+出现 2 次（pid 42746 / 46186），时间是 10:55 / 10:56。
+
+**这说明 v4「纯 var + 逐键赋值」并没有消除该 Fatal** ——
+所以要么根因不在我改的那段代码里，
+要么这个 Fatal 与测试失败**不是同一个原因**（26 条测试失败，只有 2 次 Fatal）。
+
+---
+
+## 四、已排除的假设
+
+| 假设 | 排除方式 | 结论 |
+|---|---|---|
+| DemoMode 工单数据有重复 key | `scan_startup_dicts.py` 对 4 个启动必经文件做同层 key 扫描 | ❌ 未发现 |
+| `AppDelegate` 有字典字面量 | 全文 78 行通读 | ❌ 无字面量 |
+| `CoachEscalationRow` 有重复 key | 扫描 | ❌ 只有 `["text": note]`、`["status":..., "note":...]` 两处单/双键，无重复 |
+| 崩溃在启动瞬间 | 测试时间线显示 16–19s 仍在轮询 | ❌ 跑过一段时间才崩 |
+
+---
+
+## 五、本轮的真正产出：可复现的诊断通道
+
+已推送 `ecc72ec`，下一轮可以用这条命令直接拿到崩溃前最后一个 `path`：
+
+```powershell
+git fetch ios-public ci-shots:refs/remotes/ios-public/ci-shots --force --depth=1
+git show refs/remotes/ios-public/ci-shots:ci-shots/demomode.log | Select-Object -Last 30
+```
+
+这是**第一次**有了不被日志截断影响的诊断数据源。
+
+---
+
+## 六、状态（诚实口径）
 
 | 项 | 状态 |
 |---|---|
 | 编译 | ✅ BUILD SUCCEEDED（`1f077c2`，11:04 UTC） |
-| 崩溃是否修复 | ❌ **未修复** —— `ci-shots` 仍停在旧 run，测试结果未拿到 |
-| 根因 | ⚠️ 已缩小到 DemoMode，但**不是**字典重复 key（扫描已排除） |
-| 新增诊断 | ✅ `f61fd1a` 已推送，待验证 |
+| 崩溃是否修复 | ❌ **未修复** —— 26 条测试仍全部失败，v4 也未消除 Fatal |
+| 根因 | ⚠️ **未确定** —— 已排除字典重复 key / AppDelegate / CoachEscalationRow / 启动瞬间崩溃 |
+| 新增诊断通道 | ✅ `ecc72ec` 已推送（不截断的 demomode.log） |
 | 静态门禁 | ✅ 23 / 23 |
 
 **不能写成「崩溃已修复」。**
 
 ---
 
-## 六、我这一轮的教训
+## 七、这一轮的教训
 
 1. **`print` 在 CI 里等于没打印** —— os_log 与 stdout 是两条通道。
-   之前所有 `print` 诊断都是白打的。
-2. **连续猜 3 次是浪费** —— 每轮 15–20 分钟，共浪费约 1 小时。
-   正确做法是**先加诊断、拿到证据再改**。
-3. **「启动即崩溃」的判断可能是错的** —— 测试时间线显示 App 跑过 16 秒。
-4. **写不出静态检测器时，运行期诊断更可靠**。
+2. **`tail -200` 会让诊断数据完全丢失** —— 采集日志时不能用 tail 截断。
+3. **「NSLog 为 0 条」不能作为「没执行到」的证据**，除非确认日志未被截断。
+4. **连续猜 3 次是浪费**（每轮 15–20 分钟）—— 应先加诊断、拿到证据再改。
+5. **26 条测试失败 vs 只有 2 次 Fatal** —— 这两个数字不匹配，
+   说明我可能一直在追错的东西。**这是下一轮首先要澄清的**。
