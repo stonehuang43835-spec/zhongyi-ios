@@ -162,18 +162,15 @@ final class CoachProfileEditModel: ObservableObject {
         saving = true
         notice = ""
         defer { saving = false }
-        var body: [String: Any] = [
-            "real_name": realName.trimmingCharacters(in: .whitespaces),
-            "specialty": specialty.trimmingCharacters(in: .whitespaces),
-            "phone": phone.trimmingCharacters(in: .whitespaces),
-            "bio": bio.trimmingCharacters(in: .whitespaces),
-        ]
-        if let value = Int(years.trimmingCharacters(in: .whitespaces)) {
-            body["years"] = value
-        }
+        // 字段名必须与后端 `CoachProfilePayload`（coach_service.py）逐字一致：
+        // `years_experience` / `specialties`（数组）/ `introduction`。
+        // 之前写成 years / specialty / bio 全部会被 pydantic 当未知字段忽略，
+        // 表现为「保存成功但资料没变」。
         do {
             _ = try await APIClient.payload(
-                "/api/v1/professional/profile", method: "PUT", body: body,
+                "/api/v1/professional/profile", method: "PUT",
+                body: Self.profileBody(realName: realName, specialty: specialty,
+                                       years: years, phone: phone, bio: bio),
                 token: token, language: session.language)
             notice = L10n.t("coach.profile.saved", session.language)
             noticeIsError = false
@@ -183,11 +180,33 @@ final class CoachProfileEditModel: ObservableObject {
         }
     }
 
-    /// 提交认证审核（对齐 Android「提交认证审核」，含四项必填校验）。
+    /// 组装 `PUT /professional/profile` 的 body（字段名对齐后端 `CoachProfilePayload`）。
     ///
-    /// 后端**没有** `/professional/apply` 路由（实测 404）。真实可用的做法是
-    /// `PUT /api/v1/professional/profile` 带上资料，由后端按 profile 状态流转；
-    /// 因此这里先保存、再以 `status=pending` 提交审核意图。
+    /// <p>**不传 `status`** —— 后端注释明确「status 由 submit 控制，前端不可直接改」，
+    /// 提交审核必须走 `POST /professional/profile/submit`。</p>
+    static func profileBody(realName: String, specialty: String,
+                            years: String, phone: String, bio: String) -> [String: Any] {
+        let specialties = specialty
+            .split(whereSeparator: { $0 == "," || $0 == "，" || $0 == "、" })
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+        return [
+            "real_name": realName.trimmingCharacters(in: .whitespaces),
+            "specialties": specialties,
+            "phone": phone.trimmingCharacters(in: .whitespaces),
+            "introduction": bio.trimmingCharacters(in: .whitespaces),
+            "years_experience": Int(years.trimmingCharacters(in: .whitespaces)) ?? 0,
+        ]
+    }
+
+    /// 提交认证审核（对齐 Android「提交认证审核」，含五项必填校验）。
+    ///
+    /// 后端真实契约（`coach_controller.py`）：
+    /// ① `PUT  /api/v1/professional/profile`        保存资料
+    /// ② `POST /api/v1/professional/profile/submit` 提交审核
+    ///
+    /// 注意：**没有** `/professional/apply` 路由；也不能在 PUT 里带 `status`
+    /// （后端 `CoachProfilePayload` 的注释明确「status 由 submit 控制，前端不可直接改」）。
     func apply(session: SessionStore) async {
         guard let token = session.token else { return }
         let name = realName.trimmingCharacters(in: .whitespaces)
@@ -224,17 +243,16 @@ final class CoachProfileEditModel: ObservableObject {
         }
 
         do {
-            var body: [String: Any] = [
-                "real_name": name,
-                "specialty": spec,
-                "phone": phoneValue,
-                "bio": bioValue,
-                "years": yearsValue,
-                "status": "pending",
-            ]
-            body["submit_review"] = true
+            // 两步：① PUT 保存资料（字段名对齐后端）② POST /profile/submit 提交审核。
+            // 后端注释明确「status 由 submit 控制，前端不可直接改」，
+            // 因此这里**不发 status / submit_review 字段**。
             _ = try await APIClient.payload(
-                "/api/v1/professional/profile", method: "PUT", body: body,
+                "/api/v1/professional/profile", method: "PUT",
+                body: Self.profileBody(realName: realName, specialty: specialty,
+                                       years: years, phone: phone, bio: bio),
+                token: token, language: session.language)
+            _ = try await APIClient.payload(
+                "/api/v1/professional/profile/submit", method: "POST", body: [:],
                 token: token, language: session.language)
             status = "pending"
             notice = L10n.t("coach.profile.applied", session.language)

@@ -256,6 +256,64 @@ enum DemoMode {
                 "document_count": 0
             ]
         }
+        // 2026-12-14：专业端 6 页此前**完全没有 demo 数据**，截图只能显示空态，
+        // 无法验证「有数据时」的布局（四统计卡是否填数、工单行是否完整等）。
+        // 这里按后端 `serialize_profile` 的真实字段补齐。
+        if path.contains("/professional/profile") {
+            return [
+                "id": "demo-coach",
+                "account_id": "demo-account",
+                "real_name": "李静",
+                "phone": "13800138000",
+                "gender": "female",
+                "city": "杭州",
+                "avatar_url": "",
+                "years_experience": 8,
+                "specialties": ["慢病管理", "营养指导", "睡眠调理"],
+                "introduction": "三甲医院护理背景，专注老年慢病与术后康复管理，累计服务 300+ 家庭。",
+                "experience": [],
+                "awards": [],
+                "cases": [],
+                "certifications": [],
+                "status": "approved",
+                "rejection_reason": "",
+                "rating": 4.8,
+                "consultation_count": 326,
+                "is_online": true,
+                "onboarding_completed": true,
+            ]
+        }
+        if path.contains("/professional/consultations") {
+            return [
+                "items": [
+                    [
+                        "id": "demo-consult-1",
+                        "status": "pending",
+                        "user_name": "王阿姨",
+                        "topic": "最近夜里总醒，想问问怎么调",
+                        "created_at": "2026-12-14T01:20:00Z",
+                        "unread": 1,
+                    ],
+                    [
+                        "id": "demo-consult-2",
+                        "status": "in_progress",
+                        "user_name": "张叔叔",
+                        "topic": "血压 150/95 要不要加药",
+                        "created_at": "2026-12-13T09:05:00Z",
+                        "unread": 0,
+                    ],
+                    [
+                        "id": "demo-consult-3",
+                        "status": "closed",
+                        "user_name": "刘奶奶",
+                        "topic": "术后饮食注意什么",
+                        "created_at": "2026-12-11T03:40:00Z",
+                        "unread": 0,
+                    ],
+                ],
+                "total": 3,
+            ]
+        }
         return [:]
     }
 }
