@@ -129,7 +129,10 @@ struct EscalationTicket {
 
     func statusLabel(language: String) -> String {
         switch status {
-        case "pending": return L10n.t("escalate.status.pending", language)
+        // 后端真实状态值是 `open`（见 `clinical_governance_controller.py`
+        // 的 `open → in_progress → closed` 流转），此前漏了这一支，
+        // 界面直接把英文 `open` 显示出来（2026-12-14 截图实测）。
+        case "open", "pending": return L10n.t("escalate.status.pending", language)
         case "in_progress": return L10n.t("escalate.status.inProgress", language)
         case "resolved", "closed": return L10n.t("escalate.status.done", language)
         default: return status.isEmpty ? L10n.t("escalate.status.processing", language) : status
