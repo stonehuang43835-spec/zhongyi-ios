@@ -4007,6 +4007,28 @@
         "固件备份 `_backup/esp-src-20261213-2352`（130 秒基线 + 音频超时 120s）"
       ],
       "evidence": "docs/esp-091-i2c-bus-lock-2026-12-14.md"
+    },
+    {
+      "id": "PAGE-010",
+      "title": "iOS 渲染缺陷：空白徽标 / 状态未本地化 / Markdown 星号 / 空态重复 / 后台承诺不实",
+      "severity": "P2",
+      "status": "fixed",
+      "affects": [
+        "iOS"
+      ],
+      "symptom": "逐页打开 CI 截图核对，发现 5 处**静态门禁查不出**的渲染缺陷：\n① 工单级别徽标 level 为空时渲染成浅紫空白椭圆；\n② 求助记录状态直接显示英文 open（未本地化）；\n③ 后台监测页副标题露出 Markdown 星号（`iOS **不支持自启动**`）；\n④ 指标详情页同屏出现两遍「暂无该指标记录」；\n⑤ 唤醒词页写「已锁定常驻后台」，但 iOS 系统不允许后台常驻占用麦克风，属不实承诺。",
+      "root_cause": "① SwiftUI 对 `Text(\"\")` 仍渲染 padding/background/clipShape；\n② `statusLabel` 只处理 `pending`，漏了后端真实默认值 `open`；\n③ `Text(String)` 不解析 Markdown（只有 `LocalizedStringKey` 才解析）；\n④ `updatedText` 空态兜底与 `EmptyState` 用了同一个 L10n key；\n⑤ 文案照搬 Android，未按 iOS 平台能力改写。",
+      "fix": "① 加 `if !levelLabel().isEmpty` 守卫；\n② `case \"open\", \"pending\"` 合并；\n③ 去掉星号并新增 `check_l10n_markdown.py`；\n④ `updatedText` 空态返回空串、调用处跳过渲染；\n⑤ 改为「iOS 不允许 App 在后台常驻占用麦克风，因此唤醒只在 App 打开时生效」，`wake.relock` 改为「重新检查唤醒状态」。\n\n并新增 4 个检查器（空值容器 / Markdown / 状态映射 / 空态重复）接入总门禁，10 项扩到 14 项。",
+      "regression": [
+        "CI 编译 BUILD SUCCEEDED（2026-12-14 00:25:43 UTC），5 项修复全部包含在该次构建内",
+        "`release_gate_ios.py` → 14 passed / 0 failed",
+        "`check_swift_empty_chrome.py` → 0；`check_l10n_markdown.py` → 0；`check_ios_status_mapping.py` → 0；`check_ios_duplicate_empty_text.py` → 0",
+        "20 张 ci-shots 截图全部有效（尺寸各异、哈希不同、无桌面截图），逐页实看 14 页",
+        "ISSUE_REGISTRY_GATE PASS (138 checks)"
+      ],
+      "notes": "**判定为非缺陷的项**：导航栏标题 + 页内 `PageHeader` 大标题并存（39 个文件），经核查是**有意对齐 Android** 的设计（Android 每页也是 ActionBar + NativeUi 三件套），`check_ios_dup_title.py` 只统计不门禁。\n\n**仍未做**：剩余 5 页（`elderlocationhome` / `coachlogin` / `voice` / `archive` / `metric`）未逐张打开；交互流程未实测。\n详见 `docs/ios-page-render-audit-2026-12-14.md`。",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
     }
   ]
 }
