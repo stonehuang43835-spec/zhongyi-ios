@@ -81,3 +81,18 @@ targets:
               fi
             done
           fi
+
+  LingdongKangyangUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LingdongKangyangUITests
+    dependencies:
+      - target: LingdongKangyang
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ldityun.kangyang.uitests
+        TEST_TARGET_NAME: LingdongKangyang
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""

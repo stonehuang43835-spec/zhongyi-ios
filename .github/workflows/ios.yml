@@ -82,6 +82,30 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
+      - name: Run interaction UI tests
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
+        run: |
+          set +e
+          DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
+          echo "device=$DEVICE"
+          xcrun simctl boot "$DEVICE" 2>/dev/null
+          xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2
+          mkdir -p shots
+          # XCUITest 会真的点击界面，验证「点下去会不会跳页/状态是否刷新」。
+          # 这是 simctl 截图做不到的部分。
+          xcodebuild test \
+            -project hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj \
+            -scheme LingdongKangyang \
+            -destination "id=$DEVICE" \
+            -derivedDataPath hardware/ios/LingdongKangyang/build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            -only-testing:LingdongKangyangUITests \
+            2>&1 | tee shots/uitest.log | tail -40
+          echo "=== UI test result ==="
+          grep -E "Test Suite .* (passed|failed)|Executed [0-9]+ test" shots/uitest.log | tail -10 || true
+
       - name: Boot simulator and capture screenshots
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
         run: |
