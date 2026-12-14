@@ -145,13 +145,51 @@ metric                    267563 7e2f883a7b31   OK
 
 ---
 
-## 五、仍未核验的 5 页
+## 五、逐页核验进度：20 / 20 页全部实看
 
-已确认**截图有效**但**尚未逐张打开看**：
+### 专业端 6 页 ✅
 
-`consultationchat` · `elderlocationhome` · `coachlogin` · `voice` · `archive` · `metric`
+`coachworkbench` `coachlogin` `coachconsultations` `coachescalations` `coachprofile` `consultationchat`
 
-> 这几页只有「文件有效」的证据，**不能写成「已核验布局」**。
+### 本轮新增页 14 页 ✅
+
+`medication` `wearable` `otherservices` `familycare` `background` `userescalation`
+`elderlocationhome` `anomaly` `wakephrase` `capabilityprobe` `extrametric`
+`voice` `archive` `metric`
+
+> 20 页全部打开截图实看，不是只看文件名存在。
+
+---
+
+## 五·补 另发现 2 个 demo 数据自相矛盾（影响截图可信度）
+
+### 缺陷 6：`/archive` 显示 100 分「状态良好」，却说睡眠不足
+
+截图显示「100 分 / 状态良好」，同一屏 summary 写「睡眠约 5.5 小时；步数 89 步」，
+建议又是「睡眠不足：今晚优先补足 7 小时」「活动量偏少」。
+
+**根因**：`DemoMode` 给 `/archive` 硬编码 `score: 100`，但 summary/suggestions 用了真实语义数据。
+
+**违反规则**（根 AGENTS.md「健康评分口径」）：
+无关键数据或缺睡眠 → ≤55「数据不足，待完善」。
+
+**修法**：demo 改为 `score: 52 / 数据不足，待完善 / score_insufficient: true`。
+
+### 缺陷 7：`/health-overview` 78 分「良好」，却同时带 `risk_cap: "59"`
+
+**违反规则**：近 730 天有 high 风险报告 → **封顶 59**、标签「高风险优先处理」。
+78 分与 `risk_cap 59` 直接冲突。
+
+**修法**：改为 `score: 59 / 高风险优先处理`，并补 `risk_evidence`。
+
+### 缺陷 8：指标页「周」视图只跨 9 小时
+
+`/wearables/metrics` 的 10 个点全在 `2026-12-01` 的 0–9 点，
+切到「周」后 x 轴只有 `12-01 00:00` → `12-01 09:00`，标称「周」却无周跨度。
+
+**修法**：demo 改为跨 7 天分布（14 个点），让日/周/月切换都自洽。
+
+> 这三个都说明：**demo 假数据也必须自洽**，否则截图作为布局证据会被误读成功能 bug。
 
 ---
 

@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// 演示模式：仅用于 CI 截图与本地预览（启动参数 `-demoSession`）。
 /// 只拦截接口返回，不改业务逻辑；正式包不传参数就不会进入。
@@ -68,10 +68,15 @@ enum DemoMode {
             return ["summary": "整体状态平稳。睡眠略短、血压在正常高值，建议固定作息并每天记录血压。"]
         }
         if path.contains("/health-overview") {
+            // 2026-12-14 截图核对：原 demo 给 `score: 78 / 良好`，
+            // 却同时带 `risk_cap: "59"` 和「近 30 天有 1 份高风险报告」。
+            // 按 AGENTS.md 评分口径：近 730 天有 high 风险报告 → **封顶 59**、
+            // 标签「高风险优先处理」。78 与 risk_cap 59 互相矛盾，截图会误导审查。
             return [
-                "score": 78,
-                "score_label": "良好",
+                "score": 59,
+                "score_label": "高风险优先处理",
                 "risk_cap": "59",
+                "risk_evidence": "近 30 天有 1 份高风险检查报告",
                 "score_delta_note": "近 30 天有 1 份高风险报告，评分按风险优先封顶。",
                 "data_adequacy": "较完整",
                 "dimensions": [
@@ -98,9 +103,15 @@ enum DemoMode {
             ]
         }
         if path.contains("/wearables/metrics") {
-            let values = [72.0, 74, 71, 76, 73, 70, 75, 72, 78, 74]
+            // 2026-12-14 截图核对：原 demo 的 10 个点全在同一天（12-01 的 0–9 点），
+            // 切到「周」视图后 x 轴只跨 9 小时，标称「周」却无周跨度，前后矛盾。
+            // 改为跨 7 天分布，让「日/周/月」切换在截图里都自洽。
+            let values = [72.0, 74, 71, 76, 73, 70, 75, 72, 78, 74, 73, 76, 71, 77]
             return ["items": values.enumerated().map { index, value in
-                ["metric_type": "heart_rate", "value": value, "measured_at": "2026-12-01T0\(index % 10):00:00Z"]
+                let day = 1 + (index % 7)
+                let hour = 7 + (index % 4) * 2
+                return ["metric_type": "heart_rate", "value": value,
+                        "measured_at": String(format: "2026-12-%02dT%02d:00:00Z", day, hour)]
             }]
         }
         if path.contains("/daily-reports/today") {
@@ -226,9 +237,15 @@ enum DemoMode {
             return [["id": "demo-family", "name": "我的家庭"]]
         }
         if path.contains("/archive") {
+            // 2026-12-14 截图核对：原 demo 数据自相矛盾 ——
+            // `score: 100 / 状态良好` 却同时写「睡眠 5.5 小时、步数 89 步」并建议
+            // 「补睡眠」「加活动」。按 AGENTS.md「健康评分口径（service/score_guard.py）」：
+            // 睡眠 <6h、步数严重不足属数据不足/风险优先，只能给「数据不足，待完善」且 ≤55。
+            // 截图是布局证据，数字必须与文案自洽，否则会误导审查。
             return [
-                "score": 100,
-                "score_label": "状态良好",
+                "score": 52,
+                "score_label": "数据不足，待完善",
+                "score_insufficient": true,
                 "summary": "平均睡眠约 5.5 小时；步数 89 步；心率 59 bpm；健康事件 18 条。",
                 "suggestions": [
                     "睡眠不足：今晚优先补足 7 小时，睡前减少屏幕和咖啡因",
