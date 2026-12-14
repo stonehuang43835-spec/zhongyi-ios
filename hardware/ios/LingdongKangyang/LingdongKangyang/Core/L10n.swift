@@ -12,7 +12,7 @@ enum L10n {
         return table[key]?["zh-CN"] ?? key
     }
 
-    private static let table: [String: [String: String]
+    private static let table: [String: [String: String]] = [
         "coach.profile.city": [
             "zh-CN": "所在城市",
             "en": "City",
