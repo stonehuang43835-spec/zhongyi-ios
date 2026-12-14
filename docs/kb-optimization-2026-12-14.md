@@ -203,3 +203,61 @@ docker exec -i zhongyi-postgres psql -U zhongyi -d zhongyi_db -X -A -c "EXPLAIN 
   `nhc.gov.cn` 对脚本一律 412，无法程序化抓取。这属于需要人工选定来源的工作。
 - 向量检索（bge-m3 dense）未评测：生产 `dense_available` 状态未在本轮验证。
 - 生产用户真实问句分布未采样（只用了我构造的 40 条）。
+
+---
+
+## 8. 追加：腾讯 ASR 计费口径（2026-12-14 07:0x，VOICE-012）
+
+> 用户提供腾讯云控制台截图与两篇官方文档后定位：**不需要续费资源包**。
+
+### 8.1 现象与根因
+
+控制台显示「语音识别大模型-实时语音识别_2.0」60 小时包 **已用 0.01h / 剩余 59.99h**，
+但生产日志一直报 `FailedOperation.UserHasNoAmount Resource pack exhausted!`。
+
+根因不是余额，是**计费项不匹配**：
+
+| 链路 | 接口 | 引擎 | 计费项 | 能否扣 2.0 包 |
+|---|---|---|---|---|
+| 旧 `/voice/transcribe` | 一句话识别 `asr.tencentcloudapi.com` | `16k_zh` | **1.0 独立计费** | ❌ 扣不到 |
+| 流式唤醒（已正确） | 实时识别 V2 `wss://asr.cloud.tencent.com/asr/v2/{appid}` | `16k_zh_en_2.0` | 2.0 | ✅ |
+| 官方 SDK 示例 | 同上 | `16k_zh_en_speaker` | **1.0 计费项** | ❌ |
+
+所以「一句话识别」这条支路是唯一扣不到包的路径，而它恰好是 `/voice/transcribe`（唤醒 ASR）的实现。
+
+### 8.2 修复
+
+新增 `tencent_stream_asr.recognize_file()`，把一句话识别也切到 V2 的 `_2.0` 引擎，
+与流式链路共用同一个资源包。三个协议细节是实测踩出来的：
+
+1. **`voice_format` 合法集合是 `[0,1,4,6,8,10,12,14,16]`**（服务端 4001 报错原话）。
+   mp3 = **0**，不是 2。
+2. **必须 200ms 分片、1:1 实时率**发送（16k/16bit → 6400B）。一次性灌整段回 4007「音频解码失败」。
+3. **服务端 VAD 会提前关闭连接**（静音/短句），此时继续 send 会抛
+   `no close frame received`。修法是每片发送前检查接收协程是否已结束。
+
+另外容器内**没有 ffmpeg / pydub / soundfile**，压缩格式无法本地解码，
+所以只直发 `wav`（剥 RIFF 头取 data 段）与裸 `pcm`；其它格式明确回退，不硬发。
+
+### 8.3 实测证据（生产容器，真实凭证）
+
+```
+[stream-asr] recognize_file engine=16k_zh_en_2.0 fmt=1 chars=13
+V2_TEXT: '你好，小安，今天天气不错'          ← 含「小安」，无 UserHasNoAmount
+静音 WAV   -> ''  NO_QUOTA_ERROR
+纯正弦 WAV -> ''  NO_QUOTA_ERROR
+TTS codec=wav -> HTTP 200 / 44844 字节 / RIFF 头
+TTS 默认 mp3  -> HTTP 200 / 5472 字节        ← 生产播报口径未变
+```
+
+### 8.4 门禁配套
+
+`release_gate_voice.py` 的「TTS→ASR 回识」改用 **wav** 自检（`codec: "wav"`），
+否则它测的是一条**用户在线上根本不会走**的 1.0 计费路径。
+生产 TTS 仍返回 mp3，客户端行为不变。
+
+### 8.5 未完成
+
+真机 `VOICE_GATE PASS` 未拿到——设备 USB 在 07:47 掉线（`adb devices` 为空）。
+已通过的部分：TTS 200 / ASR 识别含「小安」/ WakeWordService 前台运行 / 静音 200 空文本。
+待设备重新插上后重跑 `python _scratch\release_gate_voice.py`。

@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "updated_at": "2026-12-14 07:21",
+  "updated_at": "2026-12-14",
   "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
   "issues": [
     {
@@ -3955,34 +3955,38 @@
       "root_cause": "iOS 端长期只做 P0 主路径，二级页面与低频入口大量缺失；更关键的是**角色维度缺失**：`SessionStore` 没有 role，既没有 `/api/v1/professional/login` 分支，也没有工作台。另有单点功能缺失：PHQ-9 后端有接口、iOS 只有 GAD-7。",
       "fix": "**第一轮（13 页）**：MedicationRecord / ConsultationChat / ExtraMetricDetail / YuchengRing(2946 行六区块) / Voice / OtherServices / FamilyCare / BackgroundSettings / UserEscalation / ElderLocationHome / AnomalyAlert / WakePhrase / YcCapabilityProbe。\n\n**第二轮（6 页 · 专业端）**：CoachLogin / CoachWorkbench(四 Tab) / CoachConsultationsWorkbench / CoachEscalationsManage / CoachProfileEdit / CoachConsultationChat；配套 `SessionStore.role` + `loginAsCoach()` + `RootView` 按角色分流；`ClinicalToolsView` 补 PHQ-9。\n\n**第三轮（CI 编译收敛）**：9 轮 CI 暴露并修复 9 类真实编译错误（协议不符合、L10n 多行字符串断裂 110 处、语句粘连、类型误删、重复声明、private init、async 未 await、协议缺重载、类型推断超时），最终 BUILD SUCCEEDED。\n\n**第四轮（接口契约核对）**：新增 `check_ios_api_contracts.py`，75 条 iOS 路径 vs 后端 387 条路由逐一比对，修正 3 处推定 404（escalations claim/close、professional/apply、voice/wake-phrase），最终 75/75 命中。",
       "regression": [
-        "**CI 真实编译：BUILD SUCCEEDED**（macos-latest / Xcode 26.6 / iOS SDK 26.5，2026-12-13 22:36:28 UTC），日志含全部新增文件编译单元",
+        "**CI 编译：BUILD SUCCEEDED × 2**（模拟器 + 真机 arm64，macos-latest / Xcode 26.6）",
+        "**App 在模拟器启动成功**：`launch.log` = `com.ldityun.kangyang: 13960`（真实 PID，不再报 code=4）",
+        "**页面真实渲染**：截图尺寸 245K–635K 各不相同（修前全是 3138751B 的桌面）；实看「康养师工作台」完整渲染（头像/待认证/离线/概览四卡/快捷入口/底部四 Tab）、「每日用药记录」标题+eyebrow+说明+表单齐备",
         "**接口契约：75 / 75 路径匹配后端真实路由**（`check_ios_api_contracts.py`）",
-        "`audit_ios_gap.py` → iOS 无对应页 **1**（仅 BaseActivity 基类，标注不对齐）",
-        "`verify_ios_capability.py` → 54 passed（UnifiedUserActivity 27/27、CoachMainActivity 8/8）",
-        "`verify_ios_syntax.py` → 25 passed；`verify_ios_parity_guard.py` → 44 passed（659 key × 10 语言）；`verify_ios_view_model.py` → 23 passed",
-        "`check_swift_line_join/dup_types/compile_hazards/complex_expr` → 均 0 处",
-        "`check_new_pages.py` → 23 个新文件；`check_coach_deps.py` → 通过",
+        "**iOS 静态总门禁 10/10 通过**（`release_gate_ios.py`）：页面存在性 / 能力级 54 项 / 接口契约 / 语法 25 / L10n 44 / 视图↔模型 23 / 语句粘连 0 / 重复类型 0 / 编译风险 0 / 复杂表达式 0",
+        "页面缺口：iOS 无对应页 **1**（仅 BaseActivity 基类）",
         "功能动作级缺口：233 → 221"
       ],
-      "notes": "**仍未经真机验证（不得视为功能完成）**：\n① 未真机/模拟器运行、未做交互实测；② 未做截图对比（`-Shots`）；\n③ 专业端 `PUT /professional/profile` 带 `status`/`submit_review` 属合理推断，需实测；\n④ 剩余 221 项功能动作缺口多为措辞差异（按能力级门禁为准）；\n⑤ i18n 两套体系（L10n 659 vs xcstrings 1976）未归一。\n\n**编译通过 + 路由核对通过 ≠ 行为与 Android 一致**，需真机逐页点。\n详见 `docs/ios-build-verified-2026-12-14.md`、`docs/ios-parity-progress-2026-12-13.md`。",
+      "notes": "**已修复的三个真实阻塞（此前一直未发现）**：\n① CI 的 bundle id 写错（`com.lingdong.kangyang` vs 真实 `com.ldityun.kangyang`）→ App 从未成功启动，历史截图全是桌面；\n② 截图字节数雷同却没被核对，曾被当作布局证据；\n③ 系统权限框遮挡页面 → 已加 `simctl privacy grant` 预授权。\n\n**仍未做（不得视为功能完成）**：\n① **未做 iOS 截图 vs Android 截图逐页比对** —— 这是「布局一致」的唯一直接证据，目前只有 2 页肉眼看过；\n② 未做交互流程实测（点击/提交/返回）；\n③ 专业端 `PUT /professional/profile` 带 `status`/`submit_review` 属推断，需实测后端是否接受；\n④ 剩余 221 项功能动作缺口多为措辞差异（按能力级门禁为准）；\n⑤ i18n 两套体系（L10n 659 vs xcstrings 1976）未归一。\n\n**准确表述**：19 页代码已实现 + 编译通过 + App 可启动 + 2 页渲染实测；**不能声称「与 Android 100% 一致」**。\n详见 `docs/ios-runtime-verified-2026-12-14.md`、`docs/ios-build-verified-2026-12-14.md`。",
       "created_at": "2026-12-13",
       "updated_at": "2026-12-14"
     },
     {
       "id": "VOICE-012",
       "severity": "P0",
-      "status": "blocked",
-      "title": "腾讯云 ASR 资源包耗尽（UserHasNoAmount），语音唤醒云端识别全部返回空文本",
-      "root_cause": "生产 backend 日志：`[voice] 腾讯云 ASR 资源包已耗尽…FailedOperation.UserHasNoAmount Resource pack exhausted! Please purchase resource packs`。腾讯 ASR API 本身返回 HTTP 200，但结果体是错误码 → 后端转成空文本 200。后果：`release_gate_voice.py` 的「ASR 回识」步骤必然失败（text_len=0），而唤醒依赖云端 ASR 识别唤醒词，真机上表现为喊不应。这不是代码缺陷：凭据有效（TTS 用同一账号返 200/5472 字节）、网络正常。",
-      "fix": "需要账号持有人到腾讯云控制台为语音识别（ASR）购买/续费资源包；购买后无需改代码，重跑 `python _scratch/release_gate_voice.py` 即应 PASS。在此之前按发布门禁规则**不得发布 Android/Harmony 新版本**。",
+      "status": "fixed",
+      "title": "腾讯 ASR 报「资源包已耗尽」但账户其实有 59.99 小时 2.0 包：一句话识别走的是 1.0 计费项",
+      "root_cause": "用户买的是「语音识别大模型-实时语音识别_2.0」60 小时包（已用 0.01h，剩余 59.99h），但 `/voice/transcribe` 走的是**一句话识别**（`asr.tencentcloudapi.com`、`EngSerViceType=16k_zh`），那是**独立的 1.0 计费项**，2.0 资源包完全抵扣不到。于是腾讯返回 `FailedOperation.UserHasNoAmount Resource pack exhausted!`，后端转成 503/空文本 → 唤醒链路（依赖云端 ASR 识别「小安」）整体失效。\n\n腾讯官方文档（用户提供）明确：实时识别 V2 必须 `engine_model_type=16k_zh_en_2.0`；官方示例里的 `16k_zh_en_speaker` 属旧 1.0 计费项，同样扣不到 2.0 包。",
+      "fix": "①新增 `tencent_stream_asr.recognize_file()`：用**实时语音识别 V2**（`_2.0` 引擎）识别已录好的音频，与流式链路同一个引擎、同一个资源包；\n②`voice_service.transcribe()` 改为**优先走 V2**，只有非配额类失败（引擎/协议）才回退一句话识别；`TencentQuotaExhausted` 一律原样上抛，让上层给可恢复提示；\n③`_pcm_of()` 剥 WAV 的 RIFF 头取 data 段直发（客户端 Android `CloudVoice` 上传的就是 16k/16bit/mono WAV，容器内无 ffmpeg/pydub，不能解码压缩格式）；\n④按 V2 文档要求 **200ms 分片（6400B）1:1 实时率**发送——一次性灌整段会回 4007「音频解码失败」；\n⑤处理服务端 VAD **提前关闭连接**：每片发送前检查接收协程是否已结束，已结束就停止发送并把已拿到的文本当作成功；\n⑥`voice_format` 取值以服务端报错为准：合法集合是 `[0,1,4,6,8,10,12,14,16]`，mp3=**0**（文档示例里的 2 是非法值，实测 4001）；\n⑦TTS 增加可选 `codec` 参数（controller→service→tencent_voice 全链贯通），`release_gate_voice.py` 自检改用 **wav** 做 TTS→ASR 回识，让门禁走真实生产计费链路；生产播报仍是 mp3。",
       "regression": [
-        "TTS 同一账号返回 200 + 5472 字节（凭证与链路正常）",
-        "ASR 返回 200 但 text_len=0（空文本）",
-        "生产日志明确 FailedOperation.UserHasNoAmount ×5"
+        "生产容器内实测（真实凭证 + 真实 TTS 音频）：`recognize_file` 返回 13 字文本且含「小安」，日志 `[stream-asr] recognize_file engine=16k_zh_en_2.0 fmt=1 chars=13`，**无 UserHasNoAmount**",
+        "静音 WAV / 纯正弦 WAV：均正常结束、无配额报错（文本为空属正确行为）",
+        "生产 TTS `codec=wav`：HTTP 200、44844 字节、文件头 `RIFF`",
+        "生产 TTS 默认（mp3）：HTTP 200、5472 字节（生产播报口径未变）",
+        "容器内确认新代码：`grep -c recognize_file` = 4、`voice_service` 含 V2 分支",
+        "`release_gate_voice.py` 已改为 wav 自检（`_scratch/patch_voice_gate_wav.py`），py_compile OK",
+        "未完成：真机 `release_gate_voice.py` 全流程 PASS——设备 USB 于 07:47 掉线（`adb devices` 为空）"
       ],
-      "evidence": "docs/full-audit-2026-12-14.md §6；生产 `docker logs zhongyi-backend | grep asr`",
+      "evidence": "zhongyi-agentic/backend/app/src/service/tencent_stream_asr.py（recognize_file / _pcm_of / billed_by_2_0）; service/voice_service.py（transcribe 优先 V2）; controller/voice_controller.py（VoiceTTSRequest.codec）; service/tencent_voice.py（tts_synthesize codec 参数）; _scratch/release_gate_voice.py",
       "created_at": "2026-12-14",
-      "updated_at": "2026-12-14"
+      "updated_at": "2026-12-14",
+      "notes": "用户截图：腾讯云控制台「语音识别资源包」——「语音识别大模型-实时语音识别_2.0-预…」60 小时包，已用 0.01 小时、剩余 59.99h（到期 2027-10-31）。所以**无需续费/购买**，把调用切到 `_2.0` 引擎即可正常抵扣。另有「实时语音识别免费包 5 小时」剩 4.59h。"
     },
     {
       "id": "ESP-091",
