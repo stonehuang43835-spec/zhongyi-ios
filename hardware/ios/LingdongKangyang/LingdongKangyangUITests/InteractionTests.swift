@@ -75,32 +75,43 @@ final class InteractionTests: XCTestCase {
         print("=== END TREE ===")
     }
 
-    /// 点击一个可能被 Tab Bar / 键盘遮挡的元素。
+    /// 点击一个可能被 Tab Bar 遮挡的元素。
     ///
-    /// <p>2026-12-14 实测：`升级工单` 按钮坐标 `{{17.5,590},{367,73}}`，
-    /// 底部 Tab Bar 覆盖其下缘 → `isHittable == false` → `tap()` 抛
-    /// "Failed to not hittable"。</p>
+    /// <p>2026-12-14 实测对比得出的关键结论：
+    /// 同样的 `NavigationLink`，第 1 个（「咨询工作台」）能点通，
+    /// 第 2 个（「升级工单」，坐标 y≈590，紧贴 Tab Bar）点不通。
+    /// 差异只在**位置**，不在代码。</p>
     ///
-    /// <p>三段式策略：① 可直接点就点；② 往上滚再试；③ 兜底用坐标点元素
-    /// **上半部**（`dy: 0.25`），避开底部 Tab Bar。</p>
+    /// <p>教训：`coordinate.tap()` 只发原始点击事件，
+    /// **不会触发 SwiftUI NavigationLink 的完整手势识别**（它需要 press + release
+    /// 且不被滚动手势打断）。因此兜底方案不能用坐标点，
+    /// 必须先把元素滚进安全区域，再调 `el.tap()`。</p>
     @discardableResult
     private func tapScrollable(_ app: XCUIApplication, _ el: XCUIElement) -> Bool {
         if el.isHittable {
             el.tap()
             return true
         }
-        for _ in 0..<4 {
+        // 往上滚，让元素离开 Tab Bar 覆盖区；滚完必须重新查 isHittable 再 el.tap()
+        for _ in 0..<5 {
             app.swipeUp()
-            Thread.sleep(forTimeInterval: 0.6)
-            if el.isHittable {
+            Thread.sleep(forTimeInterval: 0.8)
+            if el.exists && el.isHittable {
                 el.tap()
                 return true
             }
         }
-        // 兜底：点元素上半部，绕开底部 Tab Bar
-        let upper = el.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
-        upper.tap()
-        return true
+        // 再试一次轻微下滑（元素可能被滚过头）
+        for _ in 0..<2 {
+            app.swipeDown()
+            Thread.sleep(forTimeInterval: 0.8)
+            if el.exists && el.isHittable {
+                el.tap()
+                return true
+            }
+        }
+        print("[tapScrollable] 元素始终不可点: \(el.label)")
+        return false
     }
 
     // MARK: - 用例 1：工作台 → 点「咨询工作台」进入咨询列表
