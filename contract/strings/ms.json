@@ -1982,5 +1982,10 @@
  "ui_binding_now": "Sedang mengikat, sila tunggu…",
  "ui_mac_invalid": "MAC mesti 12 digit hex, cth. 41:42:1D:C0:9C:BA",
  "ui_mac_format_wrong": "Format MAC salah: masukkan 12 digit, cth. 41:42:1D:C0:9C:BA",
- "ui_wearable_generic": "Peranti boleh pakai pintar"
+ "ui_wearable_generic": "Peranti boleh pakai pintar",
+ "arc_blocks_title": "Empat bahagian harian",
+ "arc_blocks_sub": "Makanan / aktiviti / ubat / lain-lain (7 hari lepas)",
+ "arc_blocks_summing": "Sedang meringkaskan…",
+ "arc_blocks_empty": "Tiada rekod dalam 7 hari lepas.",
+ "arc_blocks_failed": "Gagal memuatkan empat bahagian; tarik untuk muat semula nanti."
 }

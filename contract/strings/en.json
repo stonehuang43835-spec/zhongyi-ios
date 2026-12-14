@@ -1982,5 +1982,10 @@
  "ui_binding_now": "Binding, please wait…",
  "ui_mac_invalid": "MAC must be 12 hex digits, e.g. 41:42:1D:C0:9C:BA",
  "ui_mac_format_wrong": "Wrong MAC format: enter 12 digits, e.g. 41:42:1D:C0:9C:BA",
- "ui_wearable_generic": "Smart wearable"
+ "ui_wearable_generic": "Smart wearable",
+ "arc_blocks_title": "Four daily sections",
+ "arc_blocks_sub": "Diet / activity / medication / others (last 7 days)",
+ "arc_blocks_summing": "Summarizing…",
+ "arc_blocks_empty": "No records in the last 7 days.",
+ "arc_blocks_failed": "Could not load the four sections; pull to refresh later."
 }

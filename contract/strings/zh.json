@@ -1982,5 +1982,10 @@
  "ui_binding_now": "正在绑定，请稍候…",
  "ui_mac_invalid": "MAC 应为 12 位十六进制，例如 41:42:1D:C0:9C:BA",
  "ui_mac_format_wrong": "MAC 格式不对：请输入 12 位，如 41:42:1D:C0:9C:BA",
- "ui_wearable_generic": "智能穿戴设备"
+ "ui_wearable_generic": "智能穿戴设备",
+ "arc_blocks_title": "每日四版块",
+ "arc_blocks_sub": "饮食 / 运动 / 用药 / 其他（近 7 天）",
+ "arc_blocks_summing": "正在汇总…",
+ "arc_blocks_empty": "近 7 天还没有记录。",
+ "arc_blocks_failed": "四版块暂时读取失败，稍后下拉刷新重试。"
 }

@@ -2104,6 +2104,34 @@ export interface BpCalibrationPatchBody {
   samples: number;
 }
 
+/** 档案四版块中的一条要点（highlights / items 元素）。 */
+export interface ArchiveBlockItem {
+  date?: string;
+  text?: string;
+}
+
+/** 档案四版块（饮食/运动/用药/其他）。 */
+export interface ArchiveBlock {
+  key: string;
+  label: string;
+  count: number;
+  days?: number;
+  highlights?: string[];
+  /** 「其他记录」保留子分类：{子类 key: 条数 或 列表}。 */
+  groups?: Record<string, number>;
+  items?: ArchiveBlockItem[];
+}
+
+/** 档案四版块接口返回（对齐后端 archive_blocks_service.period_blocks）。 */
+export interface ArchiveBlocksData {
+  period: string;
+  start_date: string;
+  end_date: string;
+  days: number;
+  total: number;
+  blocks: ArchiveBlock[];
+}
+
 /**
  * 血压校准上传端口。
  *
@@ -3063,6 +3091,28 @@ export class ApiClient implements ApiBpCalibrationPort {
   }
 
   /** 历史档案：refresh=true 强制后端重算（设备同步后立即看到最新数据）。 */
+  /**
+   * 档案四版块（日/周/月/年同一结构）。
+   *
+   * 后端复用 build_daily_archive 逐日取 sections 再聚合，
+   * 与每日档案、AI 上下文同一口径（不另造取数）。
+   */
+  async archiveBlocks(memberId: string, period: string = 'week',
+    date: string = ''): Promise<ArchiveBlocksData> {
+    let url: string = `/api/v1/records/members/${memberId}/archive-blocks?period=${period}`;
+    if (date.length > 0) url += `&date=${date}`;
+    const text = await this.request(url, http.RequestMethod.GET);
+    const env = JSON.parse(text) as Record<string, Object>;
+    const data = (env.Data ?? env.data) as ArchiveBlocksData | null;
+    if (data === null || data === undefined) {
+      const empty: ArchiveBlocksData = {
+        period: period, start_date: '', end_date: '', days: 0, total: 0, blocks: []
+      };
+      return empty;
+    }
+    return data;
+  }
+
   async memberArchive(memberId: string, period: string, refresh: boolean = false): Promise<MemberArchive> {
     const flag = refresh ? '&refresh=true' : '';
     const text = await this.request(

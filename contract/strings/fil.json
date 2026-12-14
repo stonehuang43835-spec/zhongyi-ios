@@ -1982,5 +1982,10 @@
  "ui_binding_now": "Nagbi-bind, maghintay…",
  "ui_mac_invalid": "Ang MAC ay dapat 12 hex digits, hal. 41:42:1D:C0:9C:BA",
  "ui_mac_format_wrong": "Maling format ng MAC: maglagay ng 12 digit, hal. 41:42:1D:C0:9C:BA",
- "ui_wearable_generic": "Smart wearable"
+ "ui_wearable_generic": "Smart wearable",
+ "arc_blocks_title": "Apat na seksyon araw-araw",
+ "arc_blocks_sub": "Pagkain / galaw / gamot / iba pa (nakaraang 7 araw)",
+ "arc_blocks_summing": "Nagbubuod…",
+ "arc_blocks_empty": "Walang tala sa nakaraang 7 araw.",
+ "arc_blocks_failed": "Hindi makuha ang apat na seksyon; i-pull to refresh mamaya."
 }

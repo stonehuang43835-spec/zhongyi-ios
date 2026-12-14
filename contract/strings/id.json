@@ -1982,5 +1982,10 @@
  "ui_binding_now": "Sedang menautkan, mohon tunggu…",
  "ui_mac_invalid": "MAC harus 12 digit hex, mis. 41:42:1D:C0:9C:BA",
  "ui_mac_format_wrong": "Format MAC salah: masukkan 12 digit, mis. 41:42:1D:C0:9C:BA",
- "ui_wearable_generic": "Perangkat wearable"
+ "ui_wearable_generic": "Perangkat wearable",
+ "arc_blocks_title": "Empat bagian harian",
+ "arc_blocks_sub": "Makan / aktivitas / obat / lainnya (7 hari terakhir)",
+ "arc_blocks_summing": "Merangkum…",
+ "arc_blocks_empty": "Belum ada catatan dalam 7 hari terakhir.",
+ "arc_blocks_failed": "Gagal memuat empat bagian; tarik untuk menyegarkan nanti."
 }

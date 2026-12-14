@@ -1982,5 +1982,10 @@
  "ui_binding_now": "Đang liên kết, vui lòng chờ…",
  "ui_mac_invalid": "MAC phải là 12 ký tự hex, ví dụ 41:42:1D:C0:9C:BA",
  "ui_mac_format_wrong": "Định dạng MAC sai: nhập 12 ký tự, ví dụ 41:42:1D:C0:9C:BA",
- "ui_wearable_generic": "Thiết bị đeo thông minh"
+ "ui_wearable_generic": "Thiết bị đeo thông minh",
+ "arc_blocks_title": "Bốn mục hằng ngày",
+ "arc_blocks_sub": "Ăn uống / vận động / thuốc / khác (7 ngày qua)",
+ "arc_blocks_summing": "Đang tổng hợp…",
+ "arc_blocks_empty": "Chưa có ghi chép trong 7 ngày qua.",
+ "arc_blocks_failed": "Không tải được bốn mục; kéo xuống làm mới sau."
 }

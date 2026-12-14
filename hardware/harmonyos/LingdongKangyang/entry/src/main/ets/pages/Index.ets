@@ -81,6 +81,8 @@ import {
   ScoreRiskEvidence,
   ScoreDataAdequacy,
   MemberArchive,
+  ArchiveBlock,
+  ArchiveBlocksData,
   FamilyAlertItem,
   TongueHistoryItem,
   ProviderApiKeyVerify,
@@ -1464,6 +1466,13 @@ struct Index {
   @State archiveLoading: boolean = false;
   @State archiveError: string = '';
   @State archiveUpdatedLabel: string = '';
+  /** 档案四版块（饮食/运动/用药/其他，2026-12-14 B1+C1 对齐 Android）。 */
+  @State archiveBlocks: ArchiveBlock[] = [];
+  @State archiveBlocksTotal: number = 0;
+  @State archiveBlocksLoading: boolean = false;
+  @State archiveBlocksError: string = '';
+  /** 其他记录的子分类是否展开（默认收起，避免卡片过长）。 */
+  @State archiveOtherExpanded: boolean = false;
   @State archiveDailyItems: TimelineItem[] = [];
   @State archiveBackPage: string = 'me';
   @State careHeadline: string = '';
@@ -3268,11 +3277,11 @@ struct Index {
   }
 
   /** 选中搜索结果：同时更新地址文字与经纬度（缺一不可）。 */
-  private pickElderAddress(item: ElderLocPlace): void {
-    const name = String(item?.name ?? '').trim();
-    const addr = String(item?.address ?? '').trim();
-    const lat = Number(item?.lat ?? 0);
-    const lng = Number(item?.lng ?? 0);
+  private async pickElderAddress(item: ElderLocPlace): Promise<void> {
+    const name: string = String(item?.name ?? '').trim();
+    const addr: string = String(item?.address ?? '').trim();
+    const lat: number = Number(item?.lat ?? 0);
+    const lng: number = Number(item?.lng ?? 0);
     this.elderLocAddress = name.length > 0 && addr.length > 0
       ? `${name} ${addr}`
       : (name.length > 0 ? name : addr);
@@ -3284,6 +3293,24 @@ struct Index {
       `已选择「${name.length > 0 ? name : addr}」，别忘了点保存`;
     this.elderLocSearchResults = [];
     promptAction.showToast({ message: '已选择该地址' });
+    // 2026-12-14（对齐 Android）：只有地名缺失时才反查补全。
+    // 搜索源已给 name/addr 时直接用，不必多请求一次。
+    if (name.length === 0 && addr.length === 0
+      && Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) {
+      try {
+        const revText: string = await this.api.reverseLocation(lat, lng);
+        const rev = JSON.parse(revText) as ElderLocReverseEnvelope;
+        const payload: ElderLocReversePayload =
+          rev.data ?? rev.Data ?? (rev as ElderLocReversePayload);
+        const label: string = String(payload.label ?? payload.name ?? '').trim();
+        if (label.length > 0) {
+          this.elderLocAddress = label;
+          this.elderLocStatus = `已选择「${label}」，别忘了点保存`;
+        }
+      } catch (e) {
+        // 反查失败不影响已选坐标，用户仍可手写地址
+      }
+    }
   }
 
   private async saveElderLocation(): Promise<void> {
@@ -8907,6 +8934,7 @@ struct Index {
 
   /** 历史档案：本地 600 秒缓存（同周期切换页面不重复请求），force=true 时强制拉取。 */
   private async loadMemberArchive(force: boolean): Promise<void> {
+    this.loadArchiveBlocks(force).catch(() => {});
     if (this.memberId.length === 0) {
       this.archiveError = this.textOf($r('app.string.arc_no_member'));
       return;
@@ -14908,6 +14936,107 @@ onboardingView(): void {
     return periods;
   }
 
+  /**
+   * 拉取档案四版块（跟随当前周期：day/week/month/year）。
+   *
+   * 后端复用 build_daily_archive 逐日取 sections 再聚合，
+   * 与每日档案、AI 上下文同一口径。
+   */
+  private async loadArchiveBlocks(force: boolean = false): Promise<void> {
+    if (this.archiveBlocksLoading) return;
+    if (this.memberId.length === 0) {
+      this.memberId = await this.resolveMemberId();
+    }
+    if (this.memberId.length === 0) return;
+    if (!force && this.archiveBlocks.length > 0) return;
+    this.archiveBlocksLoading = true;
+    this.archiveBlocksError = '';
+    try {
+      const data: ArchiveBlocksData =
+        await this.api.archiveBlocks(this.memberId, this.archivePeriod);
+      this.archiveBlocks = data.blocks ?? [];
+      this.archiveBlocksTotal = data.total ?? 0;
+    } catch (e) {
+      this.archiveBlocksError = this.textOf($r('app.string.arc_blocks_failed'));
+      console.warn(`[archive-blocks] ${e}`);
+    } finally {
+      this.archiveBlocksLoading = false;
+    }
+  }
+
+  /** 单块要点：取最后 3 条（与 Android 一致，倒序展示最新）。 */
+  private archiveBlockHighlights(block: ArchiveBlock): string[] {
+    const raw: string[] = block.highlights ?? [];
+    const out: string[] = [];
+    for (let i = raw.length - 1; i >= 0 && out.length < 3; i--) {
+      const line: string = (raw[i] ?? '').trim();
+      if (line.length > 0) out.push(line);
+    }
+    return out;
+  }
+
+  /** 其他记录的子分类摘要（B1 保留结构，只显示各类条数）。 */
+  private archiveOtherGroups(block: ArchiveBlock): string {
+    const groups: Record<string, number> = block.groups ?? {};
+    const keys: string[] = Object.keys(groups);
+    if (keys.length === 0) return '';
+    const parts: string[] = [];
+    for (const k of keys) {
+      const n: number = groups[k] ?? 0;
+      if (n > 0) parts.push(`${k} ${n}`);
+    }
+    return parts.join(' · ');
+  }
+
+  /** 档案四版块卡片（对齐 Android archive_blocks_card）。 */
+  @Builder
+  private archiveBlocksCard(): void {
+    Column({ space: 6 }) {
+      Text($r('app.string.arc_blocks_title')).fontSize(Tokens.FONT_SECTION).fontWeight(FontWeight.Bold)
+        .fontColor(COLOR_INK).width('100%')
+      Text($r('app.string.arc_blocks_sub'))
+        .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED).width('100%')
+      if (this.archiveBlocksLoading) {
+        Text($r('app.string.arc_blocks_summing')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_SUB)
+          .width('100%').padding({ top: 4 })
+      } else if (this.archiveBlocksError.length > 0) {
+        Row({ space: 8 }) {
+          Text(this.archiveBlocksError).fontSize(Tokens.FONT_CAPTION)
+            .fontColor(COLOR_ORANGE).layoutWeight(1)
+          Button($r('app.string.pf_retry')).fontSize(Tokens.FONT_CAPTION)
+            .height(Tokens.BTN_H_SMALL).backgroundColor(COLOR_PURPLE)
+            .fontColor(Tokens.SURFACE)
+            .onClick(() => { this.loadArchiveBlocks(true); })
+            .accessibilityLevel('yes')
+        }.width('100%')
+      } else if (this.archiveBlocksTotal === 0) {
+        Text($r('app.string.arc_blocks_empty')).fontSize(Tokens.FONT_CAPTION).fontColor(COLOR_MUTED)
+          .width('100%').padding({ top: 4 })
+      } else {
+        ForEach(this.archiveBlocks, (block: ArchiveBlock) => {
+          Column({ space: 2 }) {
+            Text(`${block.label}（${block.count}）`)
+              .fontSize(Tokens.FONT_CAPTION).fontWeight(FontWeight.Bold)
+              .fontColor(COLOR_PURPLE).width('100%').padding({ top: 6 })
+            ForEach(this.archiveBlockHighlights(block), (line: string) => {
+              Text(`· ${line}`).fontSize(Tokens.FONT_CAPTION)
+                .fontColor(COLOR_INK).width('100%').lineHeight(17)
+            }, (line: string) => `blk-${block.key}-${line}`)
+            if (block.key === 'others' && this.archiveOtherGroups(block).length > 0) {
+              Text(this.archiveOtherGroups(block))
+                .fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_MUTED)
+                .width('100%').padding({ top: 2 })
+            }
+          }.alignItems(HorizontalAlign.Start).width('100%')
+        }, (block: ArchiveBlock) => `blk-${block.key}`)
+      }
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('100%').padding(14)
+    .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+    .margin({ left: 16, right: 16 })
+  }
+
   @Builder
   private archiveView(): void {
     Scroll() {
@@ -14942,6 +15071,8 @@ onboardingView(): void {
               .onClick(() => { this.reloadArchivePeriod(period); })
           }, (period: string) => `arc-period-${period}`)
         }.width('100%').padding({ left: 16, right: 16 })
+        // 2026-12-14（B1+C1）：四版块跟随周期切换（日/周/月/年同一结构）
+        this.archiveBlocksCard()
         AiProgressRow({ running: this.archiveLoading, template: this.textOf($r('app.string.an_archive')) })
         if (this.archiveError.length > 0) {
           Row({ space: 10 }) {

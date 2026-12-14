@@ -2,8 +2,8 @@
   "app": {
     "bundleName": "com.lingdong.kangyang.voice",
     "vendor": "example",
-    "versionCode": 1002065,
-    "versionName": "1.2.65",
+    "versionCode": 1002066,
+    "versionName": "1.2.66",
     "buildVersion": "20",
     "icon": "$media:app_icon",
     "label": "$string:app_name"
