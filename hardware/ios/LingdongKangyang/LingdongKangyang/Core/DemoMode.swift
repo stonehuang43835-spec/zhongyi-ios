@@ -30,15 +30,9 @@ enum DemoMode {
     /// 命中返回演示数据；未命中返回 nil（走真实请求）。
     static func payload(for path: String) -> Any? {
         guard isEnabled else { return nil }
-        // 2026-12-14 诊断：App 启动即崩溃且疑似 Dictionary 重复 key trap。
-        // 用 NSLog 而非 print —— print 只写 stdout，CI 采集的是 os_log，
-        // 之前用 print 的诊断信息在 uitest-app.log 里完全看不到。
+        // 2026-12-14 诊断：print 只写 stdout，CI 采集的是 os_log，
+        // 因此改用 NSLog 才能在 ci-shots/demomode.log 里看到。
         NSLog("[DemoMode] path=%@", path)
-        return payloadInner(for: path)
-    }
-
-    /// 实际分发（与 `payload` 分离，便于上面的诊断打印不影响逻辑）。
-    private static func payloadInner(for path: String) -> Any? {
         if path.contains("/onboarding/status") {
             return ["member_id": memberId, "family_id": familyId, "completed": true]
         }
@@ -214,89 +208,7 @@ enum DemoMode {
             return ["items": [["level": "medium", "title": "血压偏高提醒", "message": "今日晨起血压 146/92", "created_at": "2026-12-01T07:30:00Z"]]]
         }
         if path.contains("/clinical/escalations") {
-            // 2026-12-14 第 4 版：**完全不用字典字面量**。
-            //
-            // 前三版都让 App 启动即崩溃（`Dictionary literal contains duplicate keys`），
-            // 但编译期完全正常。为彻底排除风险，这里全部改为
-            // `var d: [String: Any] = [:]` + 逐键赋值 —— 键重复只会覆盖，不会 trap。
-            if path.contains("/stats") {
-                var byStatus: [String: Any] = [:]
-                byStatus["open"] = 1
-                byStatus["in_progress"] = 1
-                byStatus["closed"] = 1
-
-                var stats: [String: Any] = [:]
-                stats["total"] = 3
-                stats["open"] = 1
-                stats["in_progress"] = 1
-                stats["closed"] = 1
-                stats["overdue"] = 1
-                stats["by_status"] = byStatus
-                return stats
-            }
-            if path.contains("/demo-ticket-") {
-                var note1: [String: Any] = [:]
-                note1["text"] = "已电话联系用户，约定明早复测血压。"
-                note1["created_at"] = "2026-11-29T10:20:00Z"
-
-                var detail: [String: Any] = [:]
-                detail["id"] = "demo-ticket-1"
-                detail["status"] = "open"
-                detail["level"] = "urgent"
-                detail["reason"] = "用户连续三天反馈静息血压偏高，且晨起头晕，建议人工介入核实。"
-                detail["contact"] = "138****8000"
-                detail["assignee"] = ""
-                detail["created_at"] = "2026-11-29T09:00:00Z"
-                detail["sla_deadline"] = "2026-11-29T17:00:00Z"
-                detail["overdue"] = true
-                var noteList: [[String: Any]] = []
-                noteList.append(note1)
-                detail["notes"] = noteList
-                return detail
-            }
-
-            var t1: [String: Any] = [:]
-            t1["id"] = "demo-ticket-1"
-            t1["status"] = "open"
-            t1["level"] = "urgent"
-            t1["reason"] = "用户连续三天反馈静息血压偏高，且晨起头晕，建议人工介入核实。"
-            t1["contact"] = "138****8000"
-            t1["assignee"] = ""
-            t1["created_at"] = "2026-11-29T09:00:00Z"
-            t1["sla_deadline"] = "2026-11-29T17:00:00Z"
-            t1["overdue"] = true
-
-            var t2: [String: Any] = [:]
-            t2["id"] = "demo-ticket-2"
-            t2["status"] = "in_progress"
-            t2["level"] = "crisis"
-            t2["reason"] = "问询中出现心理危机信号，已转人工跟进。"
-            t2["contact"] = "139****9000"
-            t2["assignee"] = "李静"
-            t2["created_at"] = "2026-11-28T15:10:00Z"
-            t2["sla_deadline"] = "2026-11-28T23:00:00Z"
-            t2["overdue"] = false
-
-            var t3: [String: Any] = [:]
-            t3["id"] = "demo-ticket-3"
-            t3["status"] = "closed"
-            t3["level"] = "urgent"
-            t3["reason"] = "家属反馈老人夜间外出未归，已确认安全到家。"
-            t3["contact"] = "137****7000"
-            t3["assignee"] = "李静"
-            t3["created_at"] = "2026-11-26T20:30:00Z"
-            t3["sla_deadline"] = ""
-            t3["overdue"] = false
-
-            var items: [[String: Any]] = []
-            items.append(t1)
-            items.append(t2)
-            items.append(t3)
-
-            var list: [String: Any] = [:]
-            list["items"] = items
-            list["total"] = 3
-            return list
+            return ["items": [["id": "e1", "title": "血压持续偏高", "status": "open", "created_at": "2026-11-29T09:00:00Z"]]]
         }
         if path.contains("/records/members/") && !path.contains("/archive") && !path.contains("/checkups") && !path.contains("/documents") && !path.contains("/timeline") && !path.contains("/wearables") {
             return [
