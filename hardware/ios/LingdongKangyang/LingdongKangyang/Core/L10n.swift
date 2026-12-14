@@ -4417,7 +4417,7 @@ enum L10n {
             "my": "Background monitoring and auto-start"
         ],
         "background.intro": [
-            "zh-CN": "本 App 需要后台运行才能实时同步智能穿戴设备数据并推送异常提醒。iOS 与 Android 机制不同：iOS **不支持自启动**，也没有电池优化白名单；请按下面三步允许一次即可。",
+            "zh-CN": "本 App 需要后台运行才能实时同步智能穿戴设备数据并推送异常提醒。iOS 与 Android 机制不同：iOS 不支持自启动，也没有电池优化白名单；请按下面三步允许一次即可。",
             "en": "The app needs to run in the background to sync wearable data and push alerts. iOS differs from Android: there is no auto-start and no battery-optimisation whitelist. Allow the three items below once.",
             "th": "The app needs to run in the background to sync wearable data and push alerts. iOS differs from Android: there is no auto-start and no battery-optimisation whitelist. Allow the three items below once.",
             "vi": "The app needs to run in the background to sync wearable data and push alerts. iOS differs from Android: there is no auto-start and no battery-optimisation whitelist. Allow the three items below once.",
@@ -5101,28 +5101,28 @@ enum L10n {
             "my": "Each account can set its own. Takes effect immediately after saving. Defaults: \"你好小安\" / \"本轮结束\"."
         ],
         "wake.guard": [
-            "zh-CN": "唤醒守护：已锁定常驻后台；语音说「结束/退下」只结束本轮对话，不会关闭唤醒。",
-            "en": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off.",
-            "th": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off.",
-            "vi": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off.",
-            "id": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off.",
-            "ms": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off.",
-            "fil": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off.",
-            "km": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off.",
-            "lo": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off.",
-            "my": "Wake guard: always-on is locked. Saying \"end/step back\" only ends the current turn and never turns wake-up off."
+            "zh-CN": "唤醒说明：iOS 不允许 App 在后台常驻占用麦克风，因此唤醒只在 App 打开时生效；语音说「结束/退下」只结束本轮对话，不会关闭唤醒开关。",
+            "en": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off.",
+            "th": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off.",
+            "vi": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off.",
+            "id": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off.",
+            "ms": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off.",
+            "fil": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off.",
+            "km": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off.",
+            "lo": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off.",
+            "my": "Wake note: iOS does not allow an app to hold the microphone in the background, so wake-up only works while the app is open. Saying \"end/step back\" only ends the current turn and does not turn the wake switch off."
         ],
         "wake.relock": [
-            "zh-CN": "重新锁定唤醒",
-            "en": "Re-lock wake-up",
-            "th": "Re-lock wake-up",
-            "vi": "Re-lock wake-up",
-            "id": "Re-lock wake-up",
-            "ms": "Re-lock wake-up",
-            "fil": "Re-lock wake-up",
-            "km": "Re-lock wake-up",
-            "lo": "Re-lock wake-up",
-            "my": "Re-lock wake-up"
+            "zh-CN": "重新检查唤醒状态",
+            "en": "Re-check wake status",
+            "th": "Re-check wake status",
+            "vi": "Re-check wake status",
+            "id": "Re-check wake status",
+            "ms": "Re-check wake status",
+            "fil": "Re-check wake status",
+            "km": "Re-check wake status",
+            "lo": "Re-check wake status",
+            "my": "Re-check wake status"
         ],
         "wake.relocked": [
             "zh-CN": "已锁定唤醒：后台常驻，语音「结束」不再关闭唤醒",
