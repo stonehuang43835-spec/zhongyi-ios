@@ -157,18 +157,33 @@ metric                    267563 7e2f883a7b31   OK
 
 ## 六、与 Android 的布局差异说明（按平台惯例，不是缺陷）
 
-| 项 | Android | iOS（本实现） | 说明 |
+| 项 | Android | iOS（本实现） | 判定 |
 |---|---|---|---|
-| 返回按钮 | 页面内 42×42 圆形按钮 | 系统导航栏返回 | iOS 惯例 |
-| 顶部标题 | `NativeUi.eyebrow` + 大标题自绘 | 仍是 eyebrow + 大标题，但另加系统 `navigationTitle` | 两者并存，信息不丢失 |
-| 底部 Tab | 自绘 LinearLayout | 自绘 HStack（保持一致） | 与 Android 同风格 |
-| 弹窗 | `AlertDialog` | `alert` / `confirmationDialog` | iOS 惯例 |
+| 返回按钮 | 页面内 42×42 圆形按钮 | 系统导航栏返回 | ✅ iOS 惯例 |
+| 顶部标题 | ActionBar 标题 + `NativeUi.eyebrow/title` 三件套 | `navigationTitle` + `PageHeader`（eyebrow/title/body） | ✅ **同为双层，是刻意对齐**，非重复缺陷 |
+| 底部 Tab | 自绘 LinearLayout | 自绘 HStack（保持一致） | ✅ 同风格 |
+| 弹窗 | `AlertDialog` | `alert` / `confirmationDialog` | ✅ iOS 惯例 |
+| 后台常驻监听 | 前台 Service 常驻 | ❌ 系统不允许，如实说明 | ✅ 平台限制，已改文案 |
+
+> **关于「标题重复」的判定**：本轮曾把「导航栏标题 + 页内大标题」误判为缺陷，
+> 核查后确认这是**有意的多端一致设计**（Android 每个 Activity 也是 ActionBar + NativeUi 三件套并存）。
+> `check_ios_dup_title.py` 因此只做统计、不做门禁。
 
 ---
 
-## 七、下一步（按价值排序）
+## 七、编译验证
 
-1. **打开剩余 11 页截图核对** —— 补齐逐页证据。
-2. **触发一次带交互的 UI 测试**（当前只截静态首屏，点击/提交/返回都没验证）。
-3. 核对 `PUT /professional/profile` 带 `status`/`submit_review` 后端是否接受。
-4. i18n 两套体系归一。
+| 项 | 结果 |
+|---|---|
+| CI 编译 | **BUILD SUCCEEDED**（2026-12-14 00:25:43 UTC） |
+| 本轮 5 项修复 | 全部包含在该次构建内 |
+| 静态总门禁 | **14 / 14 通过** |
+
+---
+
+## 八、下一步
+
+1. **打开剩余 5 页截图核对**：`elderlocationhome` · `coachlogin` · `voice` · `archive` · `metric`
+2. **触发带交互的 UI 测试**（当前只截静态首屏，点击/提交/返回都没验证）
+3. 核对 `PUT /professional/profile` 带 `status`/`submit_review` 后端是否接受
+4. i18n 两套体系归一
