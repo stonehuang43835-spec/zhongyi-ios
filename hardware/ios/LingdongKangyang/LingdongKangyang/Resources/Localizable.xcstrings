@@ -128961,6 +128961,331 @@
           }
         }
       }
+    },
+    "arc_blocks_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four daily sections"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apat na seksyon araw-araw"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empat bagian harian"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ផ្នែកប្រចាំថ្ងៃទាំងបួន"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ສີ່ພາກສ່ວນປະຈຳວັນ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empat bahagian harian"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "နေ့စဉ် ကဏ္ဍလေးခု"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สี่หมวดประจำวัน"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bốn mục hằng ngày"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日四版块"
+          }
+        }
+      }
+    },
+    "arc_blocks_sub": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diet / activity / medication / others (last 7 days)"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagkain / galaw / gamot / iba pa (nakaraang 7 araw)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makan / aktivitas / obat / lainnya (7 hari terakhir)"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "អាហារ / ចលនា / ថ្នាំ / ផ្សេងៗ (៧ ថ្ងៃចុងក្រោយ)"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ອາຫານ / ການເຄື່ອນໄຫວ / ຢາ / ອື່ນໆ (7 ວັນຜ່ານມາ)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makanan / aktiviti / ubat / lain-lain (7 hari lepas)"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အစားအစာ / လှုပ်ရှားမှု / ဆေး / အခြား (၇ ရက်အတွင်း)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อาหาร / การเคลื่อนไหว / ยา / อื่น ๆ (7 วันล่าสุด)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ăn uống / vận động / thuốc / khác (7 ngày qua)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "饮食 / 运动 / 用药 / 其他（近 7 天）"
+          }
+        }
+      }
+    },
+    "arc_blocks_summing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing…"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagbubuod…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merangkum…"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "កំពុងសង្ខេប…"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ກຳລັງສະຫຼຸບ…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sedang meringkaskan…"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "အနှစ်ချုပ်နေသည်…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังสรุป…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang tổng hợp…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在汇总…"
+          }
+        }
+      }
+    },
+    "arc_blocks_empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No records in the last 7 days."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walang tala sa nakaraang 7 araw."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belum ada catatan dalam 7 hari terakhir."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "មិនមានកំណត់ត្រាក្នុង ៧ ថ្ងៃចុងក្រោយទេ។"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ຍັງບໍ່ມີບັນທຶກໃນ 7 ວັນຜ່ານມາ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada rekod dalam 7 hari lepas."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "၇ ရက်အတွင်း မှတ်တမ်း မရှိပါ။"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยังไม่มีบันทึกใน 7 วันล่าสุด"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có ghi chép trong 7 ngày qua."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "近 7 天还没有记录。"
+          }
+        }
+      }
+    },
+    "arc_blocks_failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not load the four sections; pull to refresh later."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi makuha ang apat na seksyon; i-pull to refresh mamaya."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gagal memuat empat bagian; tarik untuk menyegarkan nanti."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "មិនអាចទាញយកផ្នែកទាំងបួនបានទេ សូមទាញធ្វើឱ្យស្រស់ពេលក្រោយ"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ດຶງສີ່ພາກສ່ວນບໍ່ໄດ້ ກະລຸນາດຶງຣີເຟຣຊພາຍຫຼັງ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gagal memuatkan empat bahagian; tarik untuk muat semula nanti."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ကဏ္ဍလေးခုကို မရယူနိုင်ပါ- နောက်မှ ဆွဲ၍ ပြန်စမ်းပါ။"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โหลดสี่หมวดไม่สำเร็จ กรุณาดึงเพื่อรีเฟรชภายหลัง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tải được bốn mục; kéo xuống làm mới sau."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四版块暂时读取失败，稍后下拉刷新重试。"
+          }
+        }
+      }
     }
   }
 }
