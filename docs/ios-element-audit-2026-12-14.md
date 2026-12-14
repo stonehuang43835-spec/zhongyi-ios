@@ -120,6 +120,61 @@ Android 用 `joinExperience/joinAwards/joinCases` 序列化成
 
 ---
 
+## 五·补 方法本身的两个坑（都实测踩到了）
+
+### 坑 1：Android 文案抽取混入日志字符串
+
+首轮 `YuchengRingActivity` 抽出 **290 条**，抽样发现问题：
+
+```
+0000 rejected, retry with cached pwd     ← 日志
+BP detect progress=                       ← 日志
+) || lower.startsWith(                    ← 代码片段
+, (d, w) -> doUnbindRing(...)             ← 代码片段
+```
+
+**修法**：加四类过滤 —— 含 `progress/rejected/retry/failed/timeout/tag/log/error=` 等日志词、
+以 `=`/`:` 结尾、纯符号行、纯英文含 `->`/`||`/`&&`/`(` 的代码片段。
+290 → 240，`CoachProfileActivity` 67 → 64。覆盖率从 26.3% 修正为 **28.9%**。
+
+### 坑 2：可访问性树漏采「禁用态」控件
+
+`background` 页报缺「久坐语音播报」，但**代码里明确有**：
+
+```swift
+@AppStorage("sedentary_voice_enabled") private var sedentaryVoice = false
+Toggle(L10n.t("background.sedentary.voice", session.language), isOn: $sedentaryVoice)
+    .disabled(!sedentaryEnabled)      // ← 禁用态
+```
+
+**根因**：`allElementsBoundByIndex` 对 `.disabled` 的控件可能不返回。
+**修法**：额外按类型（staticText/button/switch/textField/textView/cell/other）
+做一轮 `matching()` 全量枚举，合并结果。
+
+> 这提醒一件事：**「比对没匹配上」有两种可能 —— 真的缺，或者采集漏了。**
+> 必须抽样核实，不能直接当成缺口去改代码。
+
+---
+
+## 五·补 2 关于「合理差异」的判定
+
+`background` 页报缺 18 条，逐条核实后大部分是**Android 特有机制，iOS 根本不存在**：
+
+| Android 文案 | iOS 是否有 | 判定 |
+|---|---|---|
+| 电池不优化（关键，否则后台会被系统限制） | 无 | ✅ 合理差异（iOS 无此机制） |
+| 自启动/后台弹出界面（国产 ROM 需要） | 无 | ✅ 合理差异 |
+| 三星 One UI 路径：设置 → 应用 → 电池 → … | 无 | ✅ 合理差异 |
+| 静默开启自启动 | 无 | ✅ 合理差异 |
+| 打开系统自启动/应用设置 | 无 | ✅ 合理差异 |
+| 久坐语音播报 | **有**（采集漏了） | ⚠️ 误报，见坑 2 |
+| 后台监测服务： | 有（表述不同） | ✅ 已覆盖 |
+
+**结论**：这类页面的覆盖率天然偏低，**不能按数字指标硬追 100%**。
+判断标准应是「该平台有此概念时，功能与文案是否到位」。
+
+---
+
 ## 六、诚实声明
 
 - ✅ **建立了可机器比对的逐页元素审计方法**（首次）
