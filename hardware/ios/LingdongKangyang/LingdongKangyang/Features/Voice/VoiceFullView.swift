@@ -434,6 +434,8 @@ final class SpeechDictation {
     }
 
     static func requestPermission() async {
+        // 演示/截图模式不申请（系统确认框会遮挡截图）。
+        guard !DemoMode.isEnabled else { return }
         await withCheckedContinuation { continuation in
             SFSpeechRecognizer.requestAuthorization { _ in
                 continuation.resume()
@@ -444,6 +446,11 @@ final class SpeechDictation {
     }
 
     func start(language: String) {
+        // 2026-12-14：演示/截图模式不发起语音授权 —— 系统确认框会遮挡截图。
+        guard !DemoMode.isEnabled else {
+            onError?("demoMode")
+            return
+        }
         finished = false
         let locale = Self.locale(for: language)
         recognizer = SFSpeechRecognizer(locale: locale)
