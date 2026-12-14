@@ -33,6 +33,7 @@ struct CoachConsultationsView: View {
                                 row(item)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("coach.consult.row.\(item.str("id") ?? "")")
                         }
                     }
                     if let errorText { Banner(text: errorText) }

@@ -45,6 +45,7 @@ struct CoachConsultationsWorkbenchView: View {
                                 row(item)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("coach.workbench.consult.\(item.id)")
                         }
                     }
 

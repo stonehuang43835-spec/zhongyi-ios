@@ -231,6 +231,7 @@ struct CoachWorkbenchView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("coach.escSummary.card")
         .padding(.top, 8)
     }
 
@@ -238,12 +239,17 @@ struct CoachWorkbenchView: View {
 
     private var quickEntries: some View {
         VStack(spacing: 8) {
+            // 2026-12-14：给三个入口加 accessibilityIdentifier。
+            // 原因：XCUITest 里这些卡片能查到（label 含标题+描述），
+            // 但 isHittable 恒为 false，`tap()` 会抛 "Failed to not hittable"。
+            // 加 identifier 后可精确定位到 NavigationLink 本身而非外层容器。
             NavigationLink { CoachConsultationsWorkbenchView() } label: {
                 entryLabel(icon: "bubble.left.and.bubble.right.fill", tint: Tokens.purple,
                            title: L10n.t("coach.entry.consultations", session.language),
                            desc: L10n.t("coach.entry.consultations.desc", session.language))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("coach.entry.consultations")
 
             NavigationLink { CoachEscalationsManageView() } label: {
                 entryLabel(icon: "sparkles", tint: Tokens.hermes,
@@ -251,6 +257,7 @@ struct CoachWorkbenchView: View {
                            desc: L10n.t("coach.entry.escalations.desc", session.language))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("coach.entry.escalations")
 
             NavigationLink { CoachProfileEditView() } label: {
                 entryLabel(icon: "person.fill", tint: Tokens.green,
@@ -258,6 +265,7 @@ struct CoachWorkbenchView: View {
                            desc: L10n.t("coach.entry.profile.desc", session.language))
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("coach.entry.profile")
         }
     }
 
