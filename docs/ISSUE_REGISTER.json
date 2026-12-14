@@ -4211,6 +4211,27 @@
       "notes": "**这两个 P0 的隐蔽性值得记录**：\n- 19 项静态门禁全过；\n- CI 编译 BUILD SUCCEEDED；\n- 20 页截图「逐页实看」也没发现（因为截图本身已被污染）；\n- **只有 XCUITest 在两轮内全部暴露**。\n\n**对历史截图的追溯结论**：P0-1 意味着此前任何在权限未授权状态下拍的截图，截到的都可能是引导页而非目标页。已在本轮修复后重新出图。\n\n详见 `docs/ios-interaction-all-green-2026-12-14.md`。",
       "created_at": "2026-12-14",
       "updated_at": "2026-12-14"
+    },
+    {
+      "id": "PAGE-014",
+      "title": "康养师工单页功能严重不足：iOS 234 行 vs Android 918 行",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "iOS"
+      ],
+      "symptom": "逐页元素比对显示 `coachescalations` 覆盖率仅 **10.9%**（iOS 8 个元素 / Android 55 条文案）。核实后确认这不是文案差异，而是**实质性功能缺失**：\niOS 只有「认领 / 关闭」两个动作，缺：工单统计、状态筛选、工单详情（创建时间/处理人/联系方式/SLA/逾期）、处理记录时间线、处理备注必填校验（≤2000 字）、处理结论（≤500 字）。",
+      "root_cause": "iOS 初版按「能认领能关闭」的最小可用路径实现，未对照 Android 的完整结构。Android `CoachEscalationsActivity` 有 **918 行**、12 个方法（buildHeader/statCard/buildFilters/loadStats/loadList/renderList/buildTicketCard/openDetail/showDetailDialog/assignTicket/closeWithNote），iOS 只有 234 行。",
+      "fix": "按 Android 结构重写 `CoachEscalationsManageView.swift` + 新增 `CoachEscalationRow.swift`：\n① 工单统计（总数/待处理/处理中/已关闭，四宫格）；\n② 状态筛选（全部/待处理/处理中/已关闭，对齐 `FILTER_VALUES`）；\n③ 工单卡片（级别徽标 + 状态徽标 + 逾期标记 + 原因 + 联系方式 + 创建时间 + 处理人 + SLA）；\n④ 工单详情弹层（徽标 + 工单信息 + 处理记录时间线）；\n⑤ 认领 `POST /{id}/assign`；\n⑥ 处理备注必填 ≤2000 字 `POST /{id}/notes`；\n⑦ 处理结论可选 ≤500 字 + 关闭 `PATCH /{id}`；\n⑧ 新增 39 个 L10n key（10 语言）。",
+      "regression": [
+        "`release_gate_ios.py` → 22 / 22 通过",
+        "`verify_l10n_struct.py` → 结构校验 PASS（711 对方括号配平、无 `] = [` 拼接）",
+        "`verify_ios_parity_guard.py` → 587 个引用 key 全部已定义",
+        "**CI 编译结论待验证**（本轮推送后尚未拿到日志）"
+      ],
+      "notes": "**方法学价值**：这个缺口是「逐页元素比对」发现的 —— 19~22 项静态门禁、BUILD SUCCEEDED、以及人工看截图**都没发现它**，因为截图里页面看起来「正常」，只是功能少了一大半。\n\n**本轮另一发现**：插入 L10n key 的脚本两次产生 `],] = [` 语法错误，使 CI 连续失败。第三次改为「在最后一个条目行之后追加」才成功。已把该模式加入 `verify_l10n_struct.py` 门禁。\n\n详见 `docs/ios-element-audit-2026-12-14.md`、`docs/ios-l10n-build-failure-2026-12-14.md`。",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
     }
   ]
 }
