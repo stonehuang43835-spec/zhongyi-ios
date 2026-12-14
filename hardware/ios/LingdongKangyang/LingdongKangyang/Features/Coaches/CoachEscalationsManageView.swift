@@ -66,13 +66,17 @@ struct CoachEscalationsManageView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Text(item.levelLabel(language: session.language))
-                        .font(.system(size: 9, weight: .bold))
-                        .foregroundStyle(item.levelTint)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(item.levelTint.opacity(0.14))
-                        .clipShape(Capsule())
+                    // 2026-12-14 截图实测：`level` 为空时 label 返回空串，
+                    // 但胶囊背景仍渲染 → 出现**空白椭圆**。故空值不渲染徽标。
+                    if !item.levelLabel(language: session.language).isEmpty {
+                        Text(item.levelLabel(language: session.language))
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(item.levelTint)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 3)
+                            .background(item.levelTint.opacity(0.14))
+                            .clipShape(Capsule())
+                    }
                     Spacer()
                     Chip(text: item.statusLabel(language: session.language),
                          tint: item.statusTint)
