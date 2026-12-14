@@ -80,17 +80,23 @@ struct CoachProfileEditView: View {
                                                            session.language),
                                        text: $model.city)
 
-                            fieldLabel(L10n.t("coach.profile.experience", session.language),
-                                       L10n.t("coach.profile.experience.hint", session.language))
-                            InputField(placeholder: "机构|职位|开始|结束|说明", text: $model.experience)
+                            // 注意：Android 的 `field(parent, label, hint, multiline)`
+                            // 把 hint 放在输入框 placeholder 里，标签只有标题。
+                            // 因此这里同样只用 fieldLabel(标题)，hint 交给 InputField。
+                            fieldLabel(L10n.t("coach.profile.experience", session.language))
+                            InputField(placeholder: L10n.t("coach.profile.experience.hint",
+                                                           session.language),
+                                       text: $model.experience)
 
-                            fieldLabel(L10n.t("coach.profile.awards", session.language),
-                                       L10n.t("coach.profile.awards.hint", session.language))
-                            InputField(placeholder: "名称|机构|年份|说明", text: $model.awards)
+                            fieldLabel(L10n.t("coach.profile.awards", session.language))
+                            InputField(placeholder: L10n.t("coach.profile.awards.hint",
+                                                           session.language),
+                                       text: $model.awards)
 
-                            fieldLabel(L10n.t("coach.profile.cases", session.language),
-                                       L10n.t("coach.profile.cases.hint", session.language))
-                            InputField(placeholder: "标题|摘要|结果", text: $model.cases)
+                            fieldLabel(L10n.t("coach.profile.cases", session.language))
+                            InputField(placeholder: L10n.t("coach.profile.cases.hint",
+                                                           session.language),
+                                       text: $model.cases)
 
                             PrimaryButton(title: model.saving
                                           ? L10n.t("coach.profile.saving", session.language)
