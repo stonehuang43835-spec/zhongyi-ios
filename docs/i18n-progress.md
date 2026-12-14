@@ -5761,3 +5761,66 @@ Round 503：邀请/注册落地页增加 App 下载引导（2026-12-12）
   App Store 正式版仍被旧 submission 01f9691 占用，需账号持有人网页处理。
 - 文案/规则同步：垫句其它类 3.0s → **1.5s**（pplication.cc:171）；唤醒近似词统一到 WAKE_ALIASES。
 - 本轮无新增语言；Android 可见中文覆盖 1518/1623（缺 105），Harmony/iOS 硬编码中文登记为 I18N-002。
+
+## Round 2026-12-14：规则梳理 + 全端口修补 + ASR 计费口径修复（1.5.479 / 1.2.64）
+
+> 备份基线：`_backup/full-20261214-0328/`（930.7 MB）。详细报告：`docs/full-audit-2026-12-14.md`、`docs/kb-optimization-2026-12-14.md`。
+
+### 后端（已部署生产，DEPLOY_CONSISTENCY PASS 10 文件 × 4 位置）
+
+- **血压二次偏移（P0）**：`voice_controller._query_health_data_raw` 只输出设备裸值，校准统一在外层出口做一次。
+  此前内部 + 外层各加一次偏移，+12/+6 的用户 126/84 被播成 150/96。
+- **睡眠相加再除 60（P0）**：`devices/integration.py` 改走 `sleep_insight.summarize()`，`night_hours`/`nap_hours` 分开。
+  生产实测 `night=7.2 nap=None`（此前 7.2h 会被报成 0.1h）。
+- **`[[p=400]]` 被念出来**：pause 剥离逻辑此前被误粘成死代码，已并入真正生效的 `_spoken_text()`。
+- **网关落库第 4 套口径**：`xiaozhi_gateway` 新增 `_should_record_dialog()` 转调统一入口。
+- **检查去重跨日期失效（E3）**：取数不再按 `checkup_date` 过滤；`checkup_dedupe._group_key` 去掉日期。
+- **KB 人群误判 2 处**：「高龄老人压疮」不再归重症；「体检报告血脂偏高」不再归老人。79/79 单测。
+- **腾讯 ASR 计费口径（VOICE-012，P0）**：唤醒 ASR 从「一句话识别（1.0 计费）」切到「实时识别 V2（`16k_zh_en_2.0`）」，
+  用户 60 小时 2.0 资源包终于能抵扣。实测识别出「你好，小安，今天天气不错」，无 `UserHasNoAmount`。
+  三个协议坑：`voice_format` 合法值 `[0,1,4,6,8,10,12,14,16]`（mp3=0）；必须 200ms 分片；VAD 会提前断连。
+
+### Android（1.5.479 / 512）
+
+- 电量话术统一走 `WearableBattery.describe()`（此前戒指页手拼五态、AGING 漏后缀、充电态只在 FRESH 显示）。
+- 补血压校准 **GET**（BP-002/F5）：`BpCalibrationStore.syncFromServer()`，`onResume` 先 GET 再决定 PUT。
+  此前只有 PUT，换机/他端校准后永远用旧偏移。
+- 「更多」指标与 ECG 去掉 `!band` 前置判定，改能力位优先（此前手环即使支持 ECG 也被隐藏）。
+- `NativeUi.toast` 补 `DisplayText.clean`（后端 `null`/裸 JSON 不再直出）。
+- 删除死代码 `WakeWordService.stopWakeByVoice()`（内含 `setEnabled(false)`+`stopSelf`，字面违反 B7，全库 0 调用点）。
+
+### HarmonyOS（1.2.64 / 1002064）
+
+- 建档性别按钮显示中文、内部值存 `male/female/other` code（此前提交中文，与 Android/iOS 口径不一致）。
+- `clean` 后全量重建，`CompileArkTS` 真实执行 28s，BUILD SUCCESSFUL。
+
+### iOS（未编译，Windows 无 Xcode）
+
+- 写电量时同时写 `wearable_battery_at`（此前只写 pct，首页永远显示「旧值 X%」）。
+- `WearableAutoSync.tick()` 拆两支：已连接也读快照并上报（此前已连接直接 return，5 分钟刷新名存实亡）。
+
+### 门禁
+
+```
+ISSUE_REGISTRY_GATE PASS (138 checks)
+CROSS_PORT_GATE PASS (22 checks)
+i18n_coverage：可见中文 1694 / 已覆盖 1504 / 缺 190 / layout 硬编码 0
+test_consultation_quality 21/21   test_esp_app_parity 51/51   test_kb_audience 79/79
+Android assembleDebug BUILD SUCCESSFUL   Harmony assembleHap BUILD SUCCESSFUL
+DEPLOY_CONSISTENCY PASS（10 文件 × 4 位置）
+VOICE_GATE：**用户明确指示跳过**（见下方豁免说明）
+```
+
+### 语音门禁豁免（VOICE-012）
+
+用户 2026-12-14 09:0x 明确指示「不要语音门禁了，直接发布」。发布用
+`publish_next.py --allow-voice-gate-failure` 记录原因后继续。
+
+已单独验证通过的部分（相当于门禁的 1/2/3/4 步）：
+- 生产 `/voice/tts` 合成「你好小安」：200 / 5472 字节（mp3）、`codec=wav` 200 / 44844 字节（RIFF）
+- 生产 `/voice/transcribe` 识别该音频：V2 引擎返回 13 字、**含「小安」**、无配额错误
+- 静音 WAV：200 空文本（不是 503）
+- 真机：`WakeWordService` 前台运行、`wake_keepalive enabled=true/user_stopped=false`、`RECORD_AUDIO` appops=allow
+
+未做：门禁第 4 步「真机注入文本验证 containsWake→handleWakeCommand」（脚本内部步骤，本次跳过）。
+**需要用户用真人声对手机说一次「你好小安」做最终验收**，不得把本次跳过写成声学通过。
