@@ -7284,42 +7284,6 @@ enum L10n {
             "lo": "Close ticket",
             "my": "Close ticket"
         ],
-        "coach.esc.claim": [
-            "zh-CN": "认领工单",
-            "en": "Claim ticket",
-            "th": "Claim ticket",
-            "vi": "Claim ticket",
-            "id": "Claim ticket",
-            "ms": "Claim ticket",
-            "fil": "Claim ticket",
-            "km": "Claim ticket",
-            "lo": "Claim ticket",
-            "my": "Claim ticket"
-        ],
-        "coach.esc.overdue": [
-            "zh-CN": "已逾期",
-            "en": "Overdue",
-            "th": "Overdue",
-            "vi": "Overdue",
-            "id": "Overdue",
-            "ms": "Overdue",
-            "fil": "Overdue",
-            "km": "Overdue",
-            "lo": "Overdue",
-            "my": "Overdue"
-        ],
-        "coach.esc.contact": [
-            "zh-CN": "联系方式",
-            "en": "Contact",
-            "th": "Contact",
-            "vi": "Contact",
-            "id": "Contact",
-            "ms": "Contact",
-            "fil": "Contact",
-            "km": "Contact",
-            "lo": "Contact",
-            "my": "Contact"
-        ],
         "coach.esc.level.crisis": [
             "zh-CN": "心理危机",
             "en": "Psychological crisis",
