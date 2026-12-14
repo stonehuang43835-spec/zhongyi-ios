@@ -1,14 +1,25 @@
 import SwiftUI
 
 /// 外出记录：对照 Android `ElderLocationRecordsActivity`（定位记录 + 当前位置查询）。
+///
+/// 2026-12-15（LOC-011）**家人互看**：原先只读 `session.memberId`（只看自己），
+/// 无法查看家人的历史轨迹。现在先拉 `/locations/family/members` 列出全部家庭成员，
+/// 由用户切换查看对象；未共享定位的成员标注「未共享」。
 struct ElderLocationRecordsView: View {
     @EnvironmentObject private var session: SessionStore
 
     @State private var records: [[String: Any]] = []
+    @State private var members: [[String: Any]] = []
+    @State private var selectedId: String = ""
     @State private var loading = false
     @State private var querying = false
     @State private var message: String?
     @State private var errorText: String?
+
+    private var titleName: String {
+        let hit = members.first { ($0.str("member_id") ?? "") == selectedId }
+        return hit?.str("name") ?? "家人"
+    }
 
     var body: some View {
         ZStack {
@@ -16,19 +27,21 @@ struct ElderLocationRecordsView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     PageHeader(eyebrow: "LOCATION", title: "外出记录",
-                               subtitle: "最近 7 天的位置记录，按天整理；可向家人手机发起一次当前位置查询。")
+                               subtitle: "最近 7 天的位置记录，按天整理；可切换家人查看，也可向家人手机发起一次当前位置查询。")
+                    if !members.isEmpty { memberChips }
                     if let message { Banner(text: message, tone: Tokens.green) }
                     if let errorText { Banner(text: errorText) }
                     HeroCard {
                         VStack(alignment: .leading, spacing: 8) {
                             SectionTitle(title: "当前位置查询")
-                            Text("向老人手机发起一次定位请求，家人打开 App 后会上报位置。")
+                            Text("向 \(titleName) 的手机发起一次定位请求，对方打开 App 后会上报位置。")
                                 .font(.system(size: 12))
                                 .foregroundStyle(Tokens.sub)
                                 .fixedSize(horizontal: false, vertical: true)
                             GhostButton(title: querying ? "已发送…" : "查询当前位置", icon: "location.fill") {
                                 Task { await requestLive() }
                             }
+                            .disabled(selectedId.isEmpty || querying)
                         }
                     }
                     if loading && records.isEmpty { HeroCard { LoadingBar() } }
@@ -55,18 +68,48 @@ struct ElderLocationRecordsView: View {
                     if !loading && records.isEmpty {
                         HeroCard {
                             EmptyState(icon: "location.slash", title: "还没有外出记录",
-                                       message: "开启老人外出定位后，位置会按设置间隔记录在这里。")
+                                       message: "\(titleName)开启位置共享后，位置会按设置间隔记录在这里。")
                         }
                     }
                 }
                 .padding(16)
                 .padding(.bottom, 40)
             }
-            .refreshable { await load() }
+            .refreshable { await loadMembersThenRecords() }
         }
         .navigationTitle("外出记录")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await load() }
+        .task { await loadMembersThenRecords() }
+    }
+
+    /// 家庭成员横向切换条；未共享定位的成员也列出并标注。
+    private var memberChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(Array(members.enumerated()), id: \.offset) { _, member in
+                    let id = member.str("member_id") ?? ""
+                    let selfTag = (member["self"] as? Bool) == true ? "（我）" : ""
+                    let enabled = (member["enabled"] as? Bool) == true
+                    let label = "\(member.str("name") ?? "家人")\(selfTag)\(enabled ? "" : " · 未共享")"
+                    Button {
+                        guard !id.isEmpty, id != selectedId else { return }
+                        selectedId = id
+                        records = []
+                        message = nil
+                        Task { await loadRecords() }
+                    } label: {
+                        Text(label)
+                            .font(.system(size: 11))
+                            .foregroundStyle(selectedId == id ? .white : Tokens.purple)
+                            .padding(.horizontal, 10)
+                            .frame(height: 32)
+                            .background(selectedId == id ? Tokens.purple : Tokens.purpleSoft)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
     }
 
     private var groups: [(day: String, items: [[String: Any]])] {
@@ -110,14 +153,39 @@ struct ElderLocationRecordsView: View {
         return lat.isEmpty ? "位置记录" : "\(lat), \(lng)"
     }
 
+    /// 2026-12-15（LOC-011）先拉家庭成员，再按选中成员加载历史记录。
     @MainActor
-    private func load() async {
-        guard let memberId = session.memberId, !memberId.isEmpty else { return }
+    private func loadMembersThenRecords() async {
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/locations/family/members",
+                token: session.token, language: session.language))
+            members = (data["items"] as? [[String: Any]]) ?? []
+        } catch {
+            // 成员列表失败不阻塞本页：仍尝试加载自己的记录。
+            members = []
+        }
+        if selectedId.isEmpty {
+            let selfMember = members.first { ($0["self"] as? Bool) == true }
+            selectedId = selfMember?.str("member_id")
+                ?? members.first?.str("member_id")
+                ?? session.memberId
+                ?? ""
+        }
+        await loadRecords()
+    }
+
+    @MainActor
+    private func loadRecords() async {
+        guard !selectedId.isEmpty else {
+            errorText = "请先登录并选择家庭成员。"
+            return
+        }
         loading = true
         defer { loading = false }
         do {
             let data = APIClient.dict(try await APIClient.payload(
-                "/api/v1/locations/members/\(memberId)/records?hours=168&limit=500",
+                "/api/v1/locations/members/\(selectedId)/records?hours=168&limit=500",
                 token: session.token, language: session.language))
             records = (data["items"] as? [[String: Any]]) ?? (data["records"] as? [[String: Any]]) ?? []
             errorText = nil
@@ -128,15 +196,15 @@ struct ElderLocationRecordsView: View {
 
     @MainActor
     private func requestLive() async {
-        guard let memberId = session.memberId, !memberId.isEmpty else { return }
+        guard !selectedId.isEmpty else { return }
         querying = true
         defer { querying = false }
         do {
             _ = try await APIClient.payload(
-                "/api/v1/locations/members/\(memberId)/live-request", method: "POST",
-                body: ["member_id": memberId],
+                "/api/v1/locations/members/\(selectedId)/live-request", method: "POST",
+                body: ["member_id": selectedId],
                 token: session.token, language: session.language)
-            message = "已发送定位请求，等家人手机上报后这里会显示"
+            message = "已向 \(titleName) 发送定位请求，等对方手机上报后这里会显示"
             errorText = nil
         } catch {
             errorText = "定位请求失败：\(error.localizedDescription)"

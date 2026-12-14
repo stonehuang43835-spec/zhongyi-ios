@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// iOS 老人外出定位设置：家庭创建者可为 65 岁以上老人设置；老人本人也可设置。
+/// iOS 家人位置共享设置：家庭创建者可为自己或任意家人设置（默认不限年龄，家人互看）。
 /// Windows 无 Xcode，未编译验证。
 struct ElderLocationSettingsView: View {
     @EnvironmentObject private var session: SessionStore
@@ -16,7 +16,7 @@ struct ElderLocationSettingsView: View {
     @State private var searchResults: [ElderLocPlace] = []
     @State private var searching = false
     @State private var radius = "300"
-    @State private var minAgeText = "65"
+    @State private var minAgeText = "0"
     @State private var intervalText = "30"
     @State private var homeLat = 0.0
     @State private var homeLng = 0.0
@@ -28,7 +28,11 @@ struct ElderLocationSettingsView: View {
 
     private var eligible: Bool {
         guard let member = members.first(where: { $0.str("id") == selectedId }) else { return false }
-        return age(of: member) >= (setting.integer("min_age") ?? Int(minAgeText) ?? 65)
+        // 2026-12-14（LOC-011）：min_age<=0 表示不限年龄，家人之间可互看；
+        // 年龄未填（-1）也不再阻断。
+        let minAge = setting.integer("min_age") ?? Int(minAgeText) ?? 0
+        let memberAge = age(of: member)
+        return minAge <= 0 || memberAge < 0 || memberAge >= minAge
     }
 
     private var canEdit: Bool {
@@ -105,7 +109,7 @@ struct ElderLocationSettingsView: View {
                     }
                 }
                 if !selectedId.isEmpty && !eligible {
-                    Text("未满 65 岁或年龄未填，请先在档案填写出生日期。")
+                    Text("未达到设置的年龄门槛，请先在档案填写出生日期，或把门槛改为 0（不限）。")
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.hermes)
                 }
@@ -268,10 +272,10 @@ struct ElderLocationSettingsView: View {
                     .padding(10)
                     .background(Tokens.card)
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                Text("年龄门槛（岁）")
+                Text("年龄门槛（岁，0 = 不限，家人互看）")
                     .font(.system(size: 11))
                     .foregroundStyle(Tokens.sub)
-                TextField("65", text: $minAgeText)
+                TextField("0", text: $minAgeText)
                     .keyboardType(.numberPad)
                     .font(.system(size: 13))
                     .padding(10)
@@ -338,7 +342,7 @@ struct ElderLocationSettingsView: View {
             enabled = setting.flag("enabled")
             address = setting.str("home_address") ?? ""
             radius = "\(setting.integer("radius_m") ?? 300)"
-            minAgeText = "\(setting.integer("min_age") ?? 65)"
+            minAgeText = "\(setting.integer("min_age") ?? 0)"
             intervalText = "\(setting.integer("interval_minutes") ?? 30)"
             homeLat = setting.num("home_lat") ?? 0
             homeLng = setting.num("home_lng") ?? 0
@@ -365,7 +369,7 @@ struct ElderLocationSettingsView: View {
             "home_lng": homeLng,
             "home_address": address,
             "radius_m": max(50, min(5000, Int(radius) ?? 300)),
-            "min_age": max(0, min(120, Int(minAgeText) ?? 65)),
+            "min_age": max(0, min(120, Int(minAgeText) ?? 0)),
             "interval_minutes": max(10, min(120, Int(intervalText) ?? 30))
         ]
         do {
