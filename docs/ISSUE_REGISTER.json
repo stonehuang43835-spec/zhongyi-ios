@@ -1,6 +1,6 @@
 {
   "version": 9,
-  "updated_at": "2026-12-14 11:18",
+  "updated_at": "2026-12-14",
   "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
   "issues": [
     {
@@ -4189,6 +4189,28 @@
         "生产端到端：「中药和西药能一起吃吗」从拒绝 → 返回处方内容",
         "全部 8/8 通过（A 组 5/5 + B 组 3/3）"
       ]
+    },
+    {
+      "id": "PAGE-013",
+      "title": "iOS P0×2：权限引导 sheet 遮挡全部 demo 深链 + isCoach 分流绕过 -demoRoute",
+      "severity": "P0",
+      "status": "fixed",
+      "affects": [
+        "iOS"
+      ],
+      "symptom": "① `-demoRoute coachescalations` 启动后截图显示的是「先把权限配齐」引导页，不是工单页 —— 所有 `-demoRoute` 深链都被权限 sheet 挡住，XCUITest 永远点不到任何入口；\n② 修完①后，`-demoRoute coachescalations` 截出来的变成**工作台**（不是工单页），且 `coachescalations` 与 `coachworkbench` 两页截图**字节数完全相同**（都是 242485），即同一张图。",
+      "root_cause": "① `RootView.showPermissionSetup = !PermissionSetupState.isDone` 默认 false（未授权即 true），demo 模式没有跳过它，sheet 盖住一切；\n② `RootView` 在 `session.isCoach == true` 时**直接渲染 `CoachWorkbenchView`**，完全绕过 `-demoRoute`。而 demo 下 role 由路由前缀决定，`coachescalations` 以 `coach` 开头 → role=coach → 走 isCoach 分支 → 深链失效。",
+      "fix": "① 两次尝试后修复：`@State = !isDone && !DemoMode.isEnabled` **无效**（sheet 仍弹），改为 `@State = false` + `.onAppear { if !DemoMode.isEnabled && !isDone { showPermissionSetup = true } }`；\n  教训：`@State` 初值表达式在 View 构造时求值，不能可靠依赖 `ProcessInfo.arguments`。\n② 让 demo 深链优先：`if DemoMode.isEnabled, DemoMode.route != nil { NavigationStack { DemoRouteHost() } } else if session.isCoach { ... }`；\n  新增 `Features/Main/DemoRouteHost.swift`（66 条路由映射集中一处）。\n③ 新增两个门禁：`check_demo_modal_blockers.py`（遮挡模态）、`check_demo_route_sync.py`（两处路由表必须同步）。",
+      "regression": [
+        "**XCUITest：Executed 6 tests, with 0 failures**（90.278 秒）—— 首次全绿",
+        "修复前 `coachescalations` 与 `coachworkbench` 截图字节数相同（242485），修复后分别为 128336 / 284198 / 228516（三者互不相同），深链各自生效",
+        "实看确认：`coachescalations` 正确显示 ESCALATIONS/升级工单/待处理/认领·关闭按钮",
+        "`release_gate_ios.py` → 20 项全过",
+        "`check_demo_route_sync.py` → HomeTabView 66 / DemoRouteHost 66，无差集"
+      ],
+      "notes": "**这两个 P0 的隐蔽性值得记录**：\n- 19 项静态门禁全过；\n- CI 编译 BUILD SUCCEEDED；\n- 20 页截图「逐页实看」也没发现（因为截图本身已被污染）；\n- **只有 XCUITest 在两轮内全部暴露**。\n\n**对历史截图的追溯结论**：P0-1 意味着此前任何在权限未授权状态下拍的截图，截到的都可能是引导页而非目标页。已在本轮修复后重新出图。\n\n详见 `docs/ios-interaction-all-green-2026-12-14.md`。",
+      "created_at": "2026-12-14",
+      "updated_at": "2026-12-14"
     }
   ]
 }
