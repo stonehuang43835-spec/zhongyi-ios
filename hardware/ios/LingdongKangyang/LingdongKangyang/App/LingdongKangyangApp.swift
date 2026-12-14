@@ -31,9 +31,15 @@ struct RootView: View {
     var body: some View {
         Group {
             if session.isLoggedIn {
-                // 2026-12-13 iOS 一致性：康养师账号直接进工作台
-                // （对齐 Android `LoginActivity` → `CoachMainActivity`）。
-                if session.isCoach {
+                // 2026-12-14：演示模式下**优先按 -demoRoute 渲染**。
+                // 否则 coach 账号会被 `isCoach` 直接送到工作台，
+                // `-demoRoute coachescalations` 之类的深链永远不生效
+                // （实测：该路由截出来的是工作台，不是工单页）。
+                if DemoMode.isEnabled, DemoMode.route != nil {
+                    NavigationStack { DemoRouteHost() }
+                } else if session.isCoach {
+                    // 2026-12-13 iOS 一致性：康养师账号直接进工作台
+                    // （对齐 Android `LoginActivity` → `CoachMainActivity`）。
                     NavigationStack { CoachWorkbenchView() }
                 } else {
                     MainTabView()
