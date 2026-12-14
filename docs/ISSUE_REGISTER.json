@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "updated_at": "2026-12-14",
+  "version": 9,
+  "updated_at": "2026-12-14 10:05",
   "policy": "同一问题反复出现时，先查本登记册；修复必须更新本文件并让 release_gate_known_issues.py PASS，否则 publish_next.py --execute 拒绝发布。",
   "issues": [
     {
@@ -4050,6 +4050,28 @@
       "notes": "**仍未验证**：上述改动**未经真实后端调用** —— CI 只有编译，没有打后端。需要一次带真实登录态的端到端调用（登录 → 保存资料 → 提交审核 → 查 `/profile` 确认字段已变），这需要测试账号凭据，目前未做。\n\n**给后端的建议（未改后端，仅记录）**：`extra=\"ignore\"` 对前端不友好，字段拼错时静默丢弃。测试环境可考虑改 `extra=\"forbid\"` 让错误在开发期暴露。\n详见 `docs/ios-api-contract-audit-2026-12-14.md`。",
       "created_at": "2026-12-14",
       "updated_at": "2026-12-14"
+    },
+    {
+      "id": "MED-002",
+      "title": "首页缺语音上报入口；健康档案未按日/周/月/年统一四版块",
+      "severity": "P1",
+      "status": "fixed",
+      "affects": [
+        "后端",
+        "Android",
+        "Web",
+        "HarmonyOS",
+        "iOS"
+      ],
+      "root_cause": "① 用户需求：首页「今日情况上报」只有文字录入（原「去上报」），缺「语音上报」；要求点按钮进入录音态，说「帮我记录今日早上我吃了XXX」，后台按当前日期写入今日饮食，其他类别同理。② 档案 sections 是十余个平铺键，日/周/月/年展示不统一，用户要求按 B1+C1：四大版块（每日饮食/每日运动/每日用药/其他记录）、其他记录保留子分类、周期维度汇总 + 可展开明细。",
+      "fix": "① Android 新增 `VoiceReportActivity`（复用 CloudVoice 录音+云端 ASR，不新造录音能力），文本交 `/voice/command`（与 ESP 语音机器人同一条确定性链路）；客户端按既有规则补「帮我记录」前缀（未显式记录时后端不归档是安全设计，不放宽）。首页卡片并列「语音上报」+「文字上报」（原「去上报」改名，行为不变，未动 11 语言资源串）。② 后端新增 `service/archive_blocks_service.py` + `GET /records/members/{id}/archive-blocks?period=day|week|month|year`：复用 `build_daily_archive` 逐日取 sections 保证同一口径，`aggregate_blocks()` 纯函数聚成四版块，其他记录保留子分类。③ Android `CareFragment` 新增「每日四版块」卡（档案 Tab，近 7 天）；`HealthArchiveActivity` 明细优先按四版块渲染、老数据回退扁平。",
+      "regression": [
+        "tests/test_voice_report_parse.py（9 项：饮食/用药解析、中文时长 30≠10、活动名不整句、前缀规则前后对比）",
+        "tests/test_archive_period_blocks.py（11 项：四版块顺序/计数/子分类/多日累加/用药不进其他/日期前缀不重复）",
+        "生产端到端：三句语音 → saved=True，四版块分别出现 小米粥鸡蛋 / 八段锦20分+走路30分 / 阿司匹林+降压药",
+        "真机：首页两按钮并列不重叠；语音上报页录音态 RECORD_AUDIO allow(running)；档案页显示四版块"
+      ],
+      "evidence": "2026-12-14 用户截图与需求原话；开发中修掉 5 个真实缺陷：① `wellness`（康养项目）被写进 medication 版块，导致「每日用药：康养 stretch」；② 中文时长「三十分钟」被单字正则读成 10 分钟；③ 活动名把整句「帮我记录今天下午走了三十分钟」写进档案；④ 「打了八段锦」无固定名词时活动解析出来却判 unknown；⑤ 日期前缀重复显示「2026-12-13 2026-12-13 14:13…」；另修 ASR 超时把 `SocketTimeoutException` 直接抛给用户（违文本质量门禁）。"
     }
   ]
 }
