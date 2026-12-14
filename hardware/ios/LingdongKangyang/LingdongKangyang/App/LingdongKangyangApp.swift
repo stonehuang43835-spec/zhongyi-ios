@@ -19,13 +19,14 @@ struct RootView: View {
     @EnvironmentObject private var session: SessionStore
     /// 2026-12-11 全局强制：新装首启先引导配齐权限。
     ///
-    /// 2026-12-14 截图/UI 测试实测发现的 P0：`PermissionSetupState.isDone` 默认 false，
-    /// 于是**演示模式下这个权限 sheet 会盖住所有 `-demoRoute` 页面** ——
-    /// `-demoRoute coachescalations` 截出来的其实是「先把权限配齐」引导页，
-    /// 而不是工单页；XCUITest 也因此永远点不到工作台的快捷入口。
-    /// 演示模式只为截图/自动化服务，不需要真实权限，直接跳过。
-    @State private var showPermissionSetup = !PermissionSetupState.isDone
-        && !DemoMode.isEnabled
+    /// 2026-12-14 截图/UI 测试实测发现的 P0：权限 sheet 会盖住所有 `-demoRoute` 页面，
+    /// 截出来的是「先把权限配齐」而非目标页，XCUITest 也点不到任何入口。
+    ///
+    /// <p>修法演进：<br>
+    /// ① `@State = !isDone && !DemoMode.isEnabled` —— **无效**，sheet 仍弹出；<br>
+    /// ② 改为**默认 false**，由 `.onAppear` 在非演示模式时才置 true —— 这样
+    /// `@State` 初值永远不会让 sheet 有机会挂上，最稳。</p>
+    @State private var showPermissionSetup = false
 
     var body: some View {
         Group {
@@ -45,6 +46,10 @@ struct RootView: View {
             PermissionSetupView()
         }
         .onAppear {
+            // 演示/截图模式跳过权限引导（否则会盖住所有 -demoRoute 页面）
+            if !DemoMode.isEnabled && !PermissionSetupState.isDone {
+                showPermissionSetup = true
+            }
             if session.isLoggedIn { schedulePostLoginServices() }
         }
         .onChange(of: session.isLoggedIn) { loggedIn in
