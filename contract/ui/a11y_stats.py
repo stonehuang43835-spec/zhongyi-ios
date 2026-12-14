@@ -52,6 +52,33 @@ def compute(index_source):
                 break
         if between_other:
             continue
+        # onClick 之后是否跟着无障碍属性：窗口必须覆盖整个属性链。
+        # 原实现只看 +6 行，而 onClick 回调常跨 5~10 行（回调体里有多条语句），
+        # 导致 `.accessibilityLevel('yes')` 写在回调之后的行里被漏判成「真缺陷」。
+        # 改为：从 onClick 起跳过回调体，直到行尾不再是缩进更深的代码，
+        # 再看接下来几行有没有无障碍属性。
+        click_ind = _ind(l)
+        k = i + 1
+        has_a11y = False
+        # 跳过回调体（缩进 ≥ onClick 行）直到属性链继续或缩进更浅
+        while k < len(lines):
+            nxt = lines[k]
+            if not nxt.strip():
+                k += 1
+                continue
+            if '.accessibilityLevel(' in nxt:
+                has_a11y = True
+                break
+            # 属性链继续（以 . 开头）就继续看；否则说明回调体结束
+            if nxt.lstrip().startswith('.'):
+                k += 1
+                continue
+            if _ind(nxt) >= click_ind:
+                k += 1
+                continue
+            break
+        if has_a11y:
+            continue
         if _ind(l) > _ind(lines[host_idx]):
             bare += 1
         else:

@@ -1,12 +1,12 @@
 {
- "onClick_total": 600,
- "button_count": 251,
- "button_ratio_pct": 41.7,
- "accessibilityLevel": 425,
- "accessibilityText": 250,
- "bare_clickable": 1,
- "container_click_ok": 8,
- "coverage_pct": 99.8,
+ "onClick_total": 605,
+ "button_count": 254,
+ "button_ratio_pct": 42.0,
+ "accessibilityLevel": 430,
+ "accessibilityText": 252,
+ "bare_clickable": 0,
+ "container_click_ok": 7,
+ "coverage_pct": 100.0,
  "measured_at": "2026-12-13",
  "note": "Button 自带无障碍语义，Button 上升时 accessibilityText 可合法减少。正向指标：button_count 只升不降；bare_clickable 只降不升；coverage_pct 只升不降。"
 }

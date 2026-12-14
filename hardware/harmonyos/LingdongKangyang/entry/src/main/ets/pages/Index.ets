@@ -839,6 +839,20 @@ struct Index {
   // 只要身份证一致就仍是同一人的数据（后端 IDENT-001 规则）。必须校验 18 位 + 校验码。
   @State editIdNo: string = '';
   @State editIdNoMasked: string = '';
+  // ===== 2026-12-14（UI-003）语音记录：一个按钮搞定上报/用药/提醒 =====
+  @State vrListening: boolean = false;
+  @State vrBusy: boolean = false;
+  @State vrTranscript: string = '';
+  @State vrStatus: string = '';
+  @State vrResult: string = '';
+
+  // ===== 2026-12-14（IDENT-004）身份信息强制补录闸门 =====
+  // 只在**服务端明确返回未绑定**时才拦截；接口没回来（null）不拦，避免锁死用户。
+  /** true=需要拦截（已确认未绑定身份证）。 */
+  @State identityGateNeeded: boolean = false;
+  /** 已从服务端确认过一次绑定状态（首装/接口失败前不拦）。 */
+  @State identityChecked: boolean = false;
+
   @State editIdNoBound: boolean = false;
   @State editNationality: string = 'CN';
   @State editCity: string = '';
@@ -4638,7 +4652,13 @@ struct Index {
       if (!this.editIdNoBound && this.editIdNo.trim().length > 0) {
         memberPatch.id_no = this.editIdNo.trim().toUpperCase();
       }
+      const idNoSubmitted: boolean = !this.editIdNoBound && this.editIdNo.trim().length > 0;
       await this.api.patchMember(this.memberId, memberPatch);
+      // 2026-12-14（IDENT-004）身份证已成功提交 → 标记该成员已绑定，身份闸门放行。
+      // 必须放在 patchMember **之后**：写失败不能放行，否则用户以为填好了。
+      if (idNoSubmitted) {
+        this.markIdentityBound();
+      }
       const basicPatch: BasicInfoPatch = {
         height_cm: this.editHeight.trim(),
         weight_kg: this.editWeight.trim(),
@@ -14989,6 +15009,231 @@ onboardingView(): void {
   }
 
   /** 档案四版块卡片（对齐 Android archive_blocks_card）。 */
+  /**
+   * 判断是否需要拦截（对齐 Android IdentityGate.needsIdentity）。
+   *
+   * 关键：只有「曾经从服务端确认过且确认未绑定」才拦。
+   * 从未确认过（首装/清数据/接口还没回来）不拦 —— 避免锁死用户。
+   */
+  private evaluateIdentityGate(): void {
+    if (!this.identityChecked) {
+      // 还没确认过：不拦
+      this.identityGateNeeded = false;
+      return;
+    }
+    // 当前成员的身份证绑定状态（已绑定则不拦）
+    const bound: boolean = this.editIdNoBound
+      || (this.editIdNoMasked ?? '').length > 0;
+    this.identityGateNeeded = !bound;
+  }
+
+  /**
+   * 读取当前成员身份绑定状态（供拦截门判定）。
+   *
+   * 2026-12-14 实现说明（诚实记录）：
+   * 鸿蒙侧**没有**「GET 成员详情返回 id_no_masked」的接口，
+   * 所以这里用「本地 AppStorage 记录的绑定标记」：
+   *   - 档案编辑页保存身份证成功后写入 ring_identity_bound_{memberId}=true
+   *   - 拦截门只读这个标记，未标记即拦截
+   *
+   * 与 Android 的差异：Android 是「服务端确认」（IdentityGate.checkedAt），
+   * 鸿蒙是「本地确认」。要完全对齐需后端补成员详情接口，已记为待办。
+   */
+  private refreshIdentityStatus(): void {
+    const memberId: string = this.memberId;
+    if (memberId.length === 0) return;
+    const key: string = `identity_bound_${memberId}`;
+    const marked: boolean = AppStorage.get<boolean>(key) ?? false;
+    this.editIdNoBound = marked || (this.editIdNoMasked ?? '').length > 0;
+    this.identityChecked = true;
+    this.evaluateIdentityGate();
+  }
+
+  /** 身份证保存成功后标记该成员已绑定（供拦截门放行）。 */
+  private markIdentityBound(): void {
+    if (this.memberId.length === 0) return;
+    AppStorage.setOrCreate<boolean>(`identity_bound_${this.memberId}`, true);
+    this.editIdNoBound = true;
+    this.identityChecked = true;
+    this.evaluateIdentityGate();
+  }
+
+  /** 身份补录遮罩（不可取消；对齐 Android IdentityGate.show）。 */
+  @Builder
+  private identityGateOverlay(): void {
+    Column({ space: 14 }) {
+      Text($r('app.string.ui_identity_gate_title'))
+        .fontSize(Tokens.FONT_METRIC).fontWeight(FontWeight.Bold)
+        .fontColor(COLOR_INK).width('100%')
+      Text($r('app.string.ui_identity_gate_desc'))
+        .fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB)
+        .width('100%').lineHeight(20)
+      Button($r('app.string.ui_identity_gate_fill'))
+        .height(Tokens.BTN_H_PRIMARY).width('100%')
+        .fontSize(Tokens.FONT_BODY).backgroundColor(COLOR_PURPLE)
+        .fontColor(Tokens.SURFACE)
+        .onClick(() => {
+          this.identityGateNeeded = false;
+          this.page = 'me';
+          this.editIdNo = '';
+        })
+        .accessibilityLevel('yes')
+      Button($r('app.string.ui_identity_gate_recheck'))
+        .height(Tokens.BTN_H_GHOST).width('100%')
+        .fontSize(Tokens.FONT_BODY).backgroundColor(Tokens.BG)
+        .fontColor(COLOR_PURPLE)
+        .onClick(() => { this.refreshIdentityStatus(); })
+        .accessibilityLevel('yes')
+    }
+    .alignItems(HorizontalAlign.Start)
+    .width('86%').padding(22)
+    .backgroundColor(COLOR_CARD)
+    .borderRadius(Tokens.RADIUS_CARD)
+  }
+
+  /**
+   * 语音记录：开始/结束一次录音并提交到 /voice/command。
+   *
+   * 对齐 Android VoiceRecordActivity（UI-003）：用户只看到一个按钮，
+   * 点一下开始说，说完再点一下结束；不必先选类型（吃/喝/提醒都靠自然语言）。
+   */
+  private async toggleVoiceRecord(): Promise<void> {
+    if (this.vrBusy) return;
+    if (!this.vrListening) {
+      // ---- 开始录音：SpeechInput 是回调式，文本在 onText 里累积 ----
+      this.vrTranscript = '';
+      this.vrResult = '';
+      this.vrStatus = this.textOf($r('app.string.vr_listening'));
+      this.vrListening = true;
+      try {
+        await SpeechInput.start(
+          (text: string) => {
+            // 识别是流式的：把最新片段接到已有文本后面
+            const piece: string = (text ?? '').trim();
+            if (piece.length === 0) return;
+            this.vrTranscript = this.vrTranscript.length === 0
+              ? piece : `${this.vrTranscript}${piece}`;
+          },
+          (msg: string) => {
+            this.vrStatus = msg;
+            this.vrListening = false;
+          }
+        );
+      } catch (e) {
+        this.vrListening = false;
+        this.vrStatus = `无法开始录音：${e}`;
+      }
+      return;
+    }
+    // ---- 结束录音 → 提交 ----
+    this.vrListening = false;
+    this.vrStatus = this.textOf($r('app.string.vr_recognizing'));
+    try {
+      SpeechInput.stop();
+    } catch (e) {
+      // finish 失败不阻塞：已拿到的文本仍可提交
+    }
+    // 给识别器一点时间把最后一段 onText 吐出来
+    await new Promise<void>((resolve: () => void) => {
+      setTimeout(() => { resolve(); }, 700);
+    });
+    const text: string = this.vrTranscript.trim();
+    if (text.length === 0) {
+      this.vrStatus = this.textOf($r('app.string.vr_no_speech'));
+      return;
+    }
+    this.vrBusy = true;
+    this.vrStatus = this.textOf($r('app.string.vr_saving'));
+    try {
+      await this.submitVoiceCommand(text);
+      this.vrResult = this.textOf($r('app.string.vr_saved'));
+      this.vrStatus = '';
+    } catch (e) {
+      this.vrStatus = `记录失败：${e}`;
+    } finally {
+      this.vrBusy = false;
+    }
+  }
+
+  /** 语音记录页（对齐 Android VoiceRecordActivity：极简单按钮）。 */
+  @Builder
+  private voiceRecordView(): void {
+    Scroll() {
+      Column({ space: 14 }) {
+        Row() {
+          Text('‹').fontSize(Tokens.FONT_TITLE).fontColor(COLOR_INK).width(36)
+            .onClick(() => {
+              if (this.vrListening) {
+                SpeechInput.stop();
+                this.vrListening = false;
+              }
+              this.page = 'home';
+            })
+            .accessibilityLevel('yes')
+            .accessibilityText('返回')
+          Column({ space: 2 }) {
+            Text('VOICE RECORD').fontSize(Tokens.FONT_EYEBROW).fontColor(COLOR_SUB)
+            Text($r('app.string.vr_title')).fontSize(Tokens.FONT_METRIC)
+              .fontWeight(FontWeight.Bold).fontColor(COLOR_INK)
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+        }.width('100%').padding({ top: 14 })
+
+        Text($r('app.string.vr_subtitle')).fontSize(Tokens.FONT_CAPTION)
+          .fontColor(COLOR_SUB).width('100%')
+
+        // 提示示例（照着说就行，不用选类型）
+        Column({ space: 4 }) {
+          Text($r('app.string.vr_examples')).fontSize(Tokens.FONT_CAPTION)
+            .fontColor(COLOR_INK).width('100%')
+          Text($r('app.string.vr_example_1')).fontSize(Tokens.FONT_CAPTION)
+            .fontColor(COLOR_MUTED).width('100%')
+          Text($r('app.string.vr_example_2')).fontSize(Tokens.FONT_CAPTION)
+            .fontColor(COLOR_MUTED).width('100%')
+          Text($r('app.string.vr_example_3')).fontSize(Tokens.FONT_CAPTION)
+            .fontColor(COLOR_MUTED).width('100%')
+        }
+        .alignItems(HorizontalAlign.Start).width('100%').padding(14)
+        .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+
+        // 唯一的按钮：开始说 / 结束语音
+        Button(this.vrListening
+          ? $r('app.string.vr_stop')
+          : $r('app.string.vr_start'))
+          .height(Tokens.BTN_H_PRIMARY).width('100%').fontSize(Tokens.FONT_SECTION)
+          .backgroundColor(this.vrListening ? COLOR_ORANGE : COLOR_PURPLE)
+          .fontColor(Tokens.SURFACE)
+          .enabled(!this.vrBusy)
+          .onClick(() => { this.toggleVoiceRecord(); })
+          .accessibilityLevel('yes')
+          .accessibilityText(this.vrListening
+            ? $r('app.string.vr_stop') : $r('app.string.vr_start'))
+
+        if (this.vrStatus.length > 0) {
+          Text(this.vrStatus).fontSize(Tokens.FONT_CAPTION)
+            .fontColor(COLOR_HERMES).width('100%')
+        }
+        if (this.vrTranscript.length > 0) {
+          Column({ space: 4 }) {
+            Text($r('app.string.vr_you_said')).fontSize(Tokens.FONT_EYEBROW)
+              .fontColor(COLOR_MUTED).width('100%')
+            Text(this.vrTranscript).fontSize(Tokens.FONT_BODY)
+              .fontColor(COLOR_INK).width('100%').lineHeight(19)
+          }
+          .alignItems(HorizontalAlign.Start).width('100%').padding(14)
+          .backgroundColor(COLOR_CARD).borderRadius(Tokens.RADIUS_CARD)
+        }
+        if (this.vrResult.length > 0) {
+          Text(this.vrResult).fontSize(Tokens.FONT_BODY)
+            .fontColor(Tokens.GREEN).width('100%')
+        }
+        Blank().layoutWeight(1)
+      }
+      .width('100%').padding({ left: 18, right: 18, bottom: 24 })
+    }
+    .width('100%').height('100%').backgroundColor(COLOR_BG).scrollBar(BarState.Off)
+  }
+
   @Builder
   private archiveBlocksCard(): void {
     Column({ space: 6 }) {
@@ -24819,6 +25064,8 @@ onboardingView(): void {
         this.xiaozhiBindView()
       } else if (this.page === 'coachEscalations') {
         this.coachEscalationsView()
+      } else if (this.page === 'voiceRecord') {
+        this.voiceRecordView()
       } else if (this.page === 'medicationRecord') {
         this.medicationRecordView()
       } else if (this.page === 'liveLocation') {
@@ -24942,6 +25189,18 @@ onboardingView(): void {
         }
         if (this.tokenReqVisible) {
           this.tokenRequiredSheet()
+        }
+        // 2026-12-14（IDENT-004）身份信息强制补录闸门：盖在所有页面之上，
+        // 仅当已确认未绑定身份证时出现，且无关闭按钮（对齐 Android 不可取消设计）。
+        if (this.identityGateNeeded && this.page !== 'login'
+          && this.page !== 'register' && this.page !== 'onboarding'
+          && this.page !== 'inviteLanding') {
+          Column() {
+            this.identityGateOverlay()
+          }
+          .width('100%').height('100%')
+          .justifyContent(FlexAlign.Center)
+          .backgroundColor('rgba(0,0,0,0.35)')
         }
       }
       .layoutWeight(1)
