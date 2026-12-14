@@ -129286,6 +129286,266 @@
           }
         }
       }
+    },
+    "ui_identity_gate_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please complete your identity details"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kumpletuhin muna ang iyong pagkakakilanlan"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lengkapi dulu data identitas Anda"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "សូមបំពេញព័ត៌មានអត្តសញ្ញាណរបស់អ្នកជាមុន"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ກະລຸນາຕື່ມຂໍ້ມູນຕົວຕົນຂອງທ່ານກ່ອນ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sila lengkapkan maklumat identiti anda dahulu"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "သင့်အထောက်အထားအချက်အလက် ဦးစွာ ဖြည့်ပါ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กรุณากรอกข้อมูลระบุตัวตนให้ครบก่อน"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vui lòng hoàn thiện thông tin định danh trước"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先完善身份信息"
+          }
+        }
+      }
+    },
+    "ui_identity_gate_desc": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Real-name rules require your ID number and phone number to use care services. The ID number is only used to verify identity so your data stays yours after changing phone numbers. Only an encrypted digest is stored — never the plain text, and it is never shown externally."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayon sa real-name na patakaran, kailangan ang ID at numero ng telepono para magamit ang mga serbisyo. Ang ID ay para lamang sa pagpapatunay ng pagkakakilanlan upang manatili sa iyo ang datos kahit magpalit ng numero. Naka-encrypt na digest lamang ang itinatago, hindi ang buong teksto."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesuai aturan nama asli, nomor identitas dan telepon diperlukan untuk memakai layanan. Nomor identitas hanya untuk memverifikasi identitas agar data tetap milik Anda setelah ganti nomor. Yang disimpan hanya ringkasan terenkripsi, bukan teks asli."
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "យោងតាមបទប្បញ្ញត្តិឈ្មោះពិត ត្រូវការលេខអត្តសញ្ញាណ និងលេខទូរស័ព្ទ ដើម្បីប្រើសេវា។ លេខអត្តសញ្ញាណប្រើសម្រាប់ផ្ទៀងផ្ទាត់តែប៉ុណ្ណោះ ដើម្បីឱ្យទិន្នន័យនៅជារបស់អ្នក ទោះប្តូរលេខទូរស័ព្ទ។ ប្រព័ន្ធរក្សាទុកតែសេចក្តីសង្ខេបអ៊ិនគ្រីប មិនរក្សាអត្ថបទដើមទេ។"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ຕາມຂໍ້ກຳນົດຊື່ຈິງ ຕ້ອງມີເລກບັດປະຈຳຕົວ ແລະ ເບີໂທ ເພື່ອໃຊ້ບໍລິການ. ເລກບັດໃຊ້ພຽງກວດສອບຕົວຕົນ ເພື່ອໃຫ້ຂໍ້ມູນຍັງເປັນຂອງທ່ານເມື່ອປ່ຽນເບີ. ລະບົບເກັບພຽງຄ່າແຮັດທີ່ເຂົ້າລະຫັດ ບໍ່ເກັບຂໍ້ຄວາມຕົ້ນສະບັບ."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mengikut peraturan nama sebenar, nombor pengenalan dan nombor telefon diperlukan untuk menggunakan perkhidmatan. Nombor pengenalan hanya untuk mengesahkan identiti supaya data kekal milik anda walaupun tukar nombor. Sistem hanya menyimpan ringkasan tersulit, bukan teks asal."
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "စစ်မှန်အမည်သတ်မှတ်ချက်အရ ဝန်ဆောင်မှုအသုံးပြုရန် မှတ်ပုံတင်နံပါတ်နှင့် ဖုန်းနံပါတ် လိုအပ်ပါသည်။ မှတ်ပုံတင်နံပါတ်ကို ဖုန်းနံပါတ်ပြောင်းလဲသော်လည်း ဒေတာသည် သင့်ပိုင်ဖြစ်ကြောင်း အတည်ပြုရန်သာ အသုံးပြုပါသည်။ စနစ်သည် ကုဒ်ပြုထားသော အနှစ်ချုပ်ကိုသာ သိမ်းဆည်းပြီး မူရင်းစာသားကို မသိမ်းဆည်းပါ။"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตามข้อกำหนดชื่อจริง ต้องกรอกเลขบัตรประชาชนและเบอร์โทรเพื่อใช้บริการ เลขบัตรใช้เพียงยืนยันตัวตนเพื่อให้ข้อมูลยังเป็นของคุณเมื่อเปลี่ยนเบอร์ ระบบเก็บเฉพาะค่าสรุปที่เข้ารหัส ไม่เก็บข้อความจริง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo quy định tên thật, cần số định danh và số điện thoại để dùng dịch vụ. Số định danh chỉ dùng để xác minh danh tính để dữ liệu vẫn thuộc về bạn khi đổi số. Hệ thống chỉ lưu bản tóm tắt mã hoá, không lưu văn bản gốc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按实名制要求，需要录入身份证号和手机号才能使用康养服务。身份证号仅用于核验身份、保证换手机号后数据仍然是您本人，系统只保存加密摘要，不保存明文，也不对外展示。"
+          }
+        }
+      }
+    },
+    "ui_identity_gate_fill": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill it in"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punan na"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isi sekarang"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ទៅបំពេញ"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ໄປຕື່ມ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isi sekarang"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ဖြည့်ရန် သွားပါ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไปกรอก"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Điền ngay"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "去填写"
+          }
+        }
+      }
+    },
+    "ui_identity_gate_recheck": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tingnan muli"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa lagi"
+          }
+        },
+        "km": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ពិនិត្យឡើងវិញ"
+          }
+        },
+        "lo": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ກວດຄືນ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semak semula"
+          }
+        },
+        "my": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ပြန်စစ်ပါ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจอีกครั้ง"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新检查"
+          }
+        }
+      }
     }
   }
 }
