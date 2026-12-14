@@ -180,6 +180,36 @@ import { Tokens } from '../services/Tokens';
 // ===== 1.2.18：全局主题 token 对齐 Android res/values/colors.xml（care_*）=====
 const COLOR_BG: string = Tokens.BG;
 const COLOR_CARD: string = Tokens.SURFACE;
+// ===== 2026-12-14（HARMONY-003）家庭位置地址搜索的数据结构 =====
+// ArkTS 禁止 any（arkts-no-any-unknown），JSON.parse 的结果必须断言成具体 interface。
+interface ElderLocPlace {
+  name?: string;
+  address?: string;
+  lat?: number;
+  lng?: number;
+  source?: string;
+}
+
+interface ElderLocReversePayload {
+  label?: string;
+  name?: string;
+  address?: string;
+}
+
+interface ElderLocReverseEnvelope {
+  data?: ElderLocReversePayload;
+  Data?: ElderLocReversePayload;
+}
+
+interface ElderLocSearchPayload {
+  items?: ElderLocPlace[];
+}
+
+interface ElderLocSearchEnvelope {
+  data?: ElderLocSearchPayload;
+  Data?: ElderLocSearchPayload;
+}
+
 interface CareDialectData {
   dialect?: string;
   label?: string;
@@ -3168,10 +3198,92 @@ struct Index {
       });
       this.elderLocHomeLat = location.latitude;
       this.elderLocHomeLng = location.longitude;
-      this.elderLocStatus = `已取当前位置：${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}`;
+      // 2026-12-14（HARMONY-001）**必须反查地址并写进输入框**。
+      //
+      // 旧实现只更新经纬度与状态文字，输入框仍为空 ——
+      // 用户点完看不出"家庭位置到底是什么"，和 Android 同一类问题。
+      // 反查失败时退化成坐标文字，至少让输入框有可见内容。
+      const coordText = `当前位置 ${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}`;
+      try {
+        // HARMONY-002：改用 Api 实例方法（原先误用不存在的 Api.get）
+        // HARMONY-003：ArkTS 禁止 any，全部改显式类型
+        const revText: string = await this.api.locationReverse(
+          location.latitude, location.longitude);
+        let label = '';
+        try {
+          const parsed = JSON.parse(revText) as ElderLocReverseEnvelope;
+          const payload: ElderLocReversePayload =
+            parsed.data ?? parsed.Data ?? (parsed as ElderLocReversePayload);
+          label = String(payload.label ?? payload.name ?? payload.address ?? '').trim();
+        } catch (e) {
+          label = '';
+        }
+        this.elderLocAddress = label.length > 0 ? label : coordText;
+      } catch (e) {
+        this.elderLocAddress = coordText;
+      }
+      this.elderLocStatus = `已取当前位置：${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}，别忘了点保存`;
     } catch (e) {
       this.elderLocStatus = `获取位置失败：${e}`;
     }
+  }
+
+  // ===== 2026-12-14（HARMONY-001）家庭位置地址搜索 =====
+  @State elderLocSearchResults: ElderLocPlace[] = [];
+  @State elderLocSearchBusy: boolean = false;
+
+  /** 按关键词搜索地点，结果列在输入框下方供选择。 */
+  private async searchElderAddress(): Promise<void> {
+    const q = (this.elderLocAddress ?? '').trim();
+    if (q.length === 0) {
+      promptAction.showToast({ message: '请先输入小区或地点名字' });
+      return;
+    }
+    if (this.elderLocSearchBusy) return;
+    this.elderLocSearchBusy = true;
+    this.elderLocStatus = `正在搜索「${q}」…`;
+    try {
+      // HARMONY-002：改用 Api 实例方法
+      // HARMONY-003：ArkTS 禁止 any，改显式类型
+      const respText: string = await this.api.locationSearch(q, 8);
+      let items: ElderLocPlace[] = [];
+      try {
+        const parsed = JSON.parse(respText) as ElderLocSearchEnvelope;
+        const payload: ElderLocSearchPayload =
+          parsed.data ?? parsed.Data ?? (parsed as ElderLocSearchPayload);
+        items = payload.items ?? [];
+      } catch (e) {
+        items = [];
+      }
+      this.elderLocSearchResults = items;
+      this.elderLocStatus = this.elderLocSearchResults.length > 0
+        ? `找到 ${this.elderLocSearchResults.length} 个地点，点一行选中`
+        : '没搜到匹配地点，可写得更具体些，或用「使用当前位置」';
+    } catch (e) {
+      this.elderLocSearchResults = [];
+      this.elderLocStatus = '搜索失败，可手动输入地址';
+    } finally {
+      this.elderLocSearchBusy = false;
+    }
+  }
+
+  /** 选中搜索结果：同时更新地址文字与经纬度（缺一不可）。 */
+  private pickElderAddress(item: ElderLocPlace): void {
+    const name = String(item?.name ?? '').trim();
+    const addr = String(item?.address ?? '').trim();
+    const lat = Number(item?.lat ?? 0);
+    const lng = Number(item?.lng ?? 0);
+    this.elderLocAddress = name.length > 0 && addr.length > 0
+      ? `${name} ${addr}`
+      : (name.length > 0 ? name : addr);
+    if (Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)) {
+      this.elderLocHomeLat = lat;
+      this.elderLocHomeLng = lng;
+    }
+    this.elderLocStatus =
+      `已选择「${name.length > 0 ? name : addr}」，别忘了点保存`;
+    this.elderLocSearchResults = [];
+    promptAction.showToast({ message: '已选择该地址' });
   }
 
   private async saveElderLocation(): Promise<void> {
@@ -3754,6 +3866,58 @@ struct Index {
       if (name.length === 0) return false;
       return tags.some((tag: string) => name.includes(tag) || tag.includes(name));
     });
+  }
+
+  // ===================== 复查计划待办可见性（对齐 Android PlanUrgency，2026-12-14） =====================
+
+  /**
+   * 复查计划是否进入首页待办。
+   *
+   * 用户要求（AND-009）：提前 7 天就要出现在首页待办里，
+   * 否则等看到时已经来不及抽血/挂号/请假。
+   * 时间取当天 12:00，避免清晨打扰。
+   */
+  private planTodoVisible(dueDateIso: string, now: Date = new Date()): boolean {
+    const due = this.parsePlanDate(dueDateIso);
+    if (due === undefined) return false;
+    const start = new Date(due.getTime());
+    start.setDate(start.getDate() - 7);
+    start.setHours(12, 0, 0, 0);
+    return now.getTime() >= start.getTime();
+  }
+
+  /**
+   * 复查计划紧迫度：0=正常，1=临近（7 天内），2=超期（7 天以上）。
+   * 颜色映射：0 常规色、1 橙色（ANGER）、2 红色（CRITICAL）。
+   */
+  private planUrgencyLevel(dueDateIso: string, now: Date = new Date()): number {
+    const due = this.parsePlanDate(dueDateIso);
+    if (due === undefined) return 0;
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const dueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate());
+    const diffDays = Math.floor((dueDay.getTime() - today.getTime()) / 86400000);
+    if (diffDays < -7) return 2;
+    if (diffDays <= 7) return 1;
+    return 0;
+  }
+
+  /** 解析 YYYY-MM-DD（或带时间）为本地日期，无效返回 undefined。 */
+  private parsePlanDate(raw: string): Date | undefined {
+    if (!raw || raw.length < 10) return undefined;
+    const y = parseInt(raw.substring(0, 4), 10);
+    const m = parseInt(raw.substring(5, 7), 10);
+    const d = parseInt(raw.substring(8, 10), 10);
+    if (isNaN(y) || isNaN(m) || isNaN(d)) return undefined;
+    const dt = new Date(y, m - 1, d);
+    return isNaN(dt.getTime()) ? undefined : dt;
+  }
+
+  /** 待办条目的颜色（紧迫度 → 颜色令牌）。 */
+  private planTodoColor(dueDateIso: string): string {
+    const lv = this.planUrgencyLevel(dueDateIso);
+    if (lv === 2) return COLOR_RISK_HIGH;
+    if (lv === 1) return COLOR_HERMES;
+    return COLOR_SUB;
   }
 
   // ===================== 无障碍按钮标准组件（2026-12-13） =====================
@@ -6399,8 +6563,14 @@ struct Index {
     try {
       this.bpCalib = await BpCalibration.load(this.context());
       // 已校准但上次上传失败（断网/未登录）时补同步一次，保证 ESP/Web 与手机同口径。
+      // 1.2.65（对齐 Android 1.5.479）：先拉服务端校准（换机恢复/他端同步），
+      // 再上传本地 —— 只传不拉会让同一个用户在两端看到不同的「校准后血压」。
+      this.syncCalibrationMember();
+      const pulled: boolean = await BpCalibration.pullFromServer(this.context(), this.api);
+      if (pulled) {
+        this.bpCalib = await BpCalibration.load(this.context());
+      }
       if (this.bpCalib !== null) {
-        this.syncCalibrationMember();
         await BpCalibration.syncIfCalibrated(this.context(), this.api);
       }
     } catch (e) {
@@ -7155,7 +7325,7 @@ struct Index {
     this.ecgAiReply = '';
     this.ringConnected = RingSdk.isConnected();
     if (!this.ringConnected) {
-      this.ecgError = '戒指未连接：请先在「我的 → 戒指连接」扫描并连接 IZ18。';
+      this.ecgError = this.textOf($r('app.string.ui_wearable_generic'));
       return;
     }
     if (!RingSdk.supportsEcg()) {
@@ -7352,7 +7522,7 @@ struct Index {
     this.womenDetailText = '';
     this.ringConnected = RingSdk.isConnected();
     if (!this.ringConnected) {
-      this.womenStatusText = '戒指未连接：请先在「我的 → 戒指连接」连接 IZ18。';
+      this.womenStatusText = this.textOf($r('app.string.ui_wearable_generic'));
       return;
     }
     if (!RingSdk.supportsWomen()) {
@@ -7479,7 +7649,7 @@ struct Index {
     }
     if (this.containsAny(text, ['连接戒指', '连戒指', '同步数据', '同步戒指', '戒指同步', '连接设备', '绑定戒指'])) {
       this.page = 'ring';
-      return '已打开戒指连接页，可以扫描并连接 IZ18。';
+      return '已打开设备连接页，可以扫描并连接智能穿戴设备。';
     }
     if (this.containsAny(text, ['健康档案', '档案中心', '我的档案', '档案'])) {
       this.page = 'records';
@@ -7539,6 +7709,49 @@ struct Index {
     return `${this.pad2(now.getHours())}:${this.pad2(now.getMinutes())}`;
   }
 
+  /**
+   * 幂等绑定当前连接的穿戴设备（对齐 Android RingSyncManager.ensureBound，WEAR-011）。
+   *
+   * 为什么必须独立于「读数据」：绑定只决定归属，不该被「这次有没有读到指标」卡住。
+   * 旧流程先读数据再绑定，C16 这类把睡眠/步数分开读的设备很容易命中
+   * 「连接成功但设备没进我的设备」。
+   *
+   * @returns true=已绑定或绑定成功；false=失败（guard 文案已写入 ringStatus）
+   */
+  private async ensureRingBound(): Promise<boolean> {
+    if (this.memberId.length === 0) {
+      this.ringStatus = this.textOf($r('app.string.ui_bound_need_login'));
+      return false;
+    }
+    const mac: string = RingSdk.currentMac();
+    if (mac.length === 0) return false;
+    const normalized: string = this.normalizeMac(mac);
+    const boundMac: string = AppStorage.get<string>('ring_bound_mac') ?? '';
+    if (boundMac.length > 0 && boundMac.toLowerCase() === normalized) {
+      // 幂等：同设备已绑定
+      this.ringStatus = this.textOf($r('app.string.ui_bound_ok'));
+      return true;
+    }
+    if (boundMac.length > 0 && boundMac.toLowerCase() !== normalized) {
+      // 属于另一台设备：不能悄悄覆盖归属
+      this.ringStatus = this.textOf($r('app.string.ui_bound_other'));
+      return false;
+    }
+    try {
+      this.ringStatus = this.textOf($r('app.string.ui_binding_now'));
+      // 型号按运行期连接信息推断，不写死（RULE-010）
+      const devName: string = RingSdk.currentName();
+      const model: string = devName.length > 0 ? devName : 'smart_wearable';
+      await this.api.createRingDevice(this.memberId, devName, 'harmonyos', model, normalized);
+      AppStorage.setOrCreate<string>('ring_bound_mac', normalized);
+      this.ringStatus = this.textOf($r('app.string.ui_bound_ok'));
+      return true;
+    } catch (e) {
+      this.ringStatus = `绑定失败：${e}`;
+      return false;
+    }
+  }
+
   private async syncRingData(manual: boolean): Promise<void> {
     if (this.ringSyncing) return;
     if (this.memberId.length === 0) {
@@ -7555,6 +7768,17 @@ struct Index {
       return;
     }
     this.ringSyncing = true;
+    // 2026-12-14（WEAR-011）：连接建立就先绑定，不能被「这次有没有读到数据」卡住。
+    // 旧实现没读到 snapshot 就 return，导致「连接成功但设备没进我的设备」。
+    const bound: boolean = await this.ensureRingBound();
+    if (!bound) {
+      // 守卫失败（未登录/已绑其他设备/绑定异常）直接暴露原因，
+      // 不要让用户只看到「无数据」而不知道是归属问题。
+      this.ringSyncStatus = this.ringStatus;
+      if (manual) promptAction.showToast({ message: this.ringSyncStatus });
+      this.ringSyncing = false;
+      return;
+    }
     console.info(`[RingSyncUI] start manual=${manual} member=${this.memberId} mac=${RingSdk.currentMac()}`);
     this.ringSyncStatus = this.textOf($r('app.string.h2_reading_ring_data'));
     try {
@@ -7665,7 +7889,7 @@ struct Index {
     this.bpMeasuring = false;
   }
 
-  // ===================== 体温实测（BodyTemperatureService；IZ18 能力位不支持时提示） =====================
+  // ===================== 体温实测（BodyTemperatureService；设备能力位不支持时提示） =====================
 
   private async startTempMeasure(): Promise<void> {
     if (this.tempMeasuring) return;
@@ -12658,15 +12882,19 @@ onboardingView(): void {
 
       Text('性别').fontSize(Tokens.FONT_BODY).fontColor(COLOR_SUB).margin({ top: 14 })
       Row() {
-        ForEach(['男', '女', '不便说明'], (label: string) => {
-          Button(label).fontSize(Tokens.FONT_BODY).layoutWeight(1).height(Tokens.BTN_H_GHOST)
+        // 2026-12-14（G6 建档三端一致）：按钮显示中文，但内部值必须是
+        // male/female/other —— 与 Android OnboardingActivity:521-529 同源。
+        // 旧实现 `this.onbGender = label` 把中文『男/女/不便说明』直接提交给后端，
+        // 与 Android/iOS 的 code 口径不一致，档案里同一性别出现两种写法。
+        ForEach([['男', 'male'], ['女', 'female'], ['不便说明', 'other']], (item: string[]) => {
+          Button(item[0]).fontSize(Tokens.FONT_BODY).layoutWeight(1).height(Tokens.BTN_H_GHOST)
             .borderRadius(Tokens.RADIUS_CARD)
-            .fontColor(this.onbGender === label ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
-            .backgroundColor(this.onbGender === label ? COLOR_PURPLE : COLOR_LAVENDER)
-            .onClick(() => { this.onbGender = label; })
+            .fontColor(this.onbGender === item[1] ? Tokens.SURFACE : COLOR_PURPLE_DEEP)
+            .backgroundColor(this.onbGender === item[1] ? COLOR_PURPLE : COLOR_LAVENDER)
+            .onClick(() => { this.onbGender = item[1]; })
             .accessibilityLevel('yes')
             .accessibilityText('性别')
-        }, (label: string) => label)
+        }, (item: string[]) => item[1])
       }.width('100%').margin({ top: 8 })
 
       Row() {
@@ -17131,13 +17359,40 @@ onboardingView(): void {
     promptAction.showToast({ message: '该设备当前未在扫描列表，请先扫描到它再连接' });
   }
 
+  /**
+   * MAC 规范化：任意写法 → aa:bb:cc:dd:ee:ff。
+   *
+   * 对齐 Android 2026-12-13 修复：用户手输常是 41421DC09CBA 这种无分隔格式，
+   * 厂商蓝牙栈只认带冒号的形式。原样透传会导致「连不上但不说原因」。
+   *
+   * @returns 规范化后的 MAC；非法返回空串。
+   */
+  private normalizeMac(raw: string): string {
+    const hex: string = raw.replace(/[^0-9a-fA-F]/g, '').toLowerCase();
+    if (hex.length !== 12) return '';
+    if (!/^[0-9a-f]{12}$/.test(hex)) return '';
+    const parts: string[] = [];
+    for (let i = 0; i < 12; i += 2) {
+      parts.push(hex.substring(i, i + 2));
+    }
+    return parts.join(':');
+  }
+
   private ringConnectByMac(): void {
-    const target = this.ringManualMac.trim().toLowerCase();
-    if (target.length === 0) {
+    const raw: string = this.ringManualMac.trim();
+    if (raw.length === 0) {
       promptAction.showToast({ message: '请先输入设备的 MAC' });
       return;
     }
-    const device = this.ringDevices.find((d: BleDevice) => (d.deviceId ?? '').toLowerCase() === target);
+    const target: string = this.normalizeMac(raw);
+    if (target.length === 0) {
+      // 非法格式必须当场说清楚，不能静默透传后报「无响应」
+      promptAction.showToast({ message: $r('app.string.ui_mac_invalid') });
+      this.ringStatus = this.textOf($r('app.string.ui_mac_format_wrong'));
+      return;
+    }
+    const device = this.ringDevices.find((d: BleDevice) =>
+      this.normalizeMac(d.deviceId ?? '') === target);
     if (device === undefined) {
       promptAction.showToast({ message: '当前扫描列表没有该 MAC，请先扫描到设备' });
       return;

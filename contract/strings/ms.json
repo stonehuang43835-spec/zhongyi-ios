@@ -1974,5 +1974,13 @@
  "mr_upload_failed": "上传失败：",
  "mr_empty": "还没有用药记录。上方填写后保存即可，一天可以记录多次。",
  "cancel": "Batal",
- "ok": "OK"
+ "ok": "OK",
+ "ui_plan_todo_7d": "Pelan susulan kini dalam senarai tugasan",
+ "ui_bound_need_login": "Belum log masuk atau maklumat ahli tiada; tidak dapat mengikat peranti",
+ "ui_bound_ok": "Peranti telah diikat",
+ "ui_bound_other": "Akaun ini telah diikat pada peranti lain; nyahikat dahulu",
+ "ui_binding_now": "Sedang mengikat, sila tunggu…",
+ "ui_mac_invalid": "MAC mesti 12 digit hex, cth. 41:42:1D:C0:9C:BA",
+ "ui_mac_format_wrong": "Format MAC salah: masukkan 12 digit, cth. 41:42:1D:C0:9C:BA",
+ "ui_wearable_generic": "Peranti boleh pakai pintar"
 }

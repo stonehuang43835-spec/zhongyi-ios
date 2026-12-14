@@ -1974,5 +1974,13 @@
  "mr_upload_failed": "上传失败：",
  "mr_empty": "还没有用药记录。上方填写后保存即可，一天可以记录多次。",
  "cancel": "Kanselahin",
- "ok": "OK"
+ "ok": "OK",
+ "ui_plan_todo_7d": "Nasa listahan ng gagawin na ang plano sa follow-up",
+ "ui_bound_need_login": "Hindi naka-log in o kulang ang impormasyon ng miyembro; hindi ma-bind ang wearable",
+ "ui_bound_ok": "Naka-bind na ang device",
+ "ui_bound_other": "Naka-bind ang account na ito sa ibang device; i-unbind muna",
+ "ui_binding_now": "Nagbi-bind, maghintay…",
+ "ui_mac_invalid": "Ang MAC ay dapat 12 hex digits, hal. 41:42:1D:C0:9C:BA",
+ "ui_mac_format_wrong": "Maling format ng MAC: maglagay ng 12 digit, hal. 41:42:1D:C0:9C:BA",
+ "ui_wearable_generic": "Smart wearable"
 }

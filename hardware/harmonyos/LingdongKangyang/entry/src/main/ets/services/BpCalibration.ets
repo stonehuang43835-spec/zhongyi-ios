@@ -98,6 +98,47 @@ export class BpCalibration {
   }
 
   /** 回前台补同步：已校准却因网络失败没传上去时兜底一次。 */
+  /**
+   * 从服务端拉取校准并写入本地（换机恢复 / 他端校准同步）。
+   *
+   * 为什么必须有（对齐 Android 1.5.479）：
+   * 此前只上传不下载，换新手机或在他端校准后本机仍用旧偏移，
+   * 同一用户在两个端看到不同的「校准后血压」。
+   *
+   * @returns true=拉到并写入；false=无数据/失败（保留本地）
+   */
+  static async pullFromServer(context: common.UIAbilityContext,
+    port: ApiBpCalibrationPort | null): Promise<boolean> {
+    if (port === null) return false;
+    try {
+      const memberId: string = port.calibrationMemberId();
+      if (memberId.length === 0) return false;
+      const text = await port.getBpCalibration(memberId);
+      const env = JSON.parse(text) as Record<string, Object>;
+      const data = (env.Data ?? env.data) as Record<string, Object> | null;
+      if (data === null) return false;
+      const samples = Number(data.samples ?? 0);
+      if (samples <= 0) return false;   // 服务端没校准，保持本地
+      const local = await BpCalibration.load(context);
+      // 本地更新（at 更大）时不覆盖，避免把本机刚校准的冲掉
+      const remoteAt = Number(data.updated_at_ms ?? data.at ?? 0);
+      if (local !== null && local.at > 0 && remoteAt > 0 && local.at >= remoteAt) {
+        return false;
+      }
+      const store = await preferences.getPreferences(context, STORE_NAME);
+      await store.put('sys_offset', Number(data.sys_offset ?? 0));
+      await store.put('dia_offset', Number(data.dia_offset ?? 0));
+      await store.put('ref_sys', Number(data.ref_sys ?? 0));
+      await store.put('ref_dia', Number(data.ref_dia ?? 0));
+      await store.put('samples', samples);
+      await store.put('at', remoteAt);
+      await store.flush();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   static async syncIfCalibrated(context: common.UIAbilityContext,
     port: ApiBpCalibrationPort | null): Promise<void> {
     if (port === null) return;

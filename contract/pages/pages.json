@@ -491,6 +491,16 @@
    "harmonyView": "ringView",
    "harmonyRoute": "ring",
    "kind": "page"
+  },
+  "VoiceRecordActivity": {
+   "harmonyView": "",
+   "pending": true,
+   "note": "2026-12-14 UI-003 语音记录（一个按钮搞定上报/用药/提醒）。鸿蒙现有 realtimeVoiceView 可复用录音与 ASR，但没有「一句话记录 + 结束语音」这套交互。计划在 1.2.66 实现，复用 RingSync/CloudVoice 通道。"
+  },
+  "VoiceReportActivity": {
+   "harmonyView": "",
+   "pending": true,
+   "note": "2026-12-14 语音上报（首页「今日情况上报」→ 语音上报）。后端 /api/v1/voice/command 与 ESP 同源，鸿蒙已在 chatTurn 里调用该端点，但缺独立页面。计划在 1.2.66 实现。"
   }
  },
  "view_to_route": {

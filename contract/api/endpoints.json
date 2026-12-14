@@ -2,7 +2,7 @@
  "version": 2,
  "generated_from": "zhongyi-agentic/backend/app/src/**/*.py (AST)",
  "note": "本文件是 API 契约的单一事实来源。",
- "count": 409,
+ "count": 411,
  "endpoints": [
   {
    "method": "GET",
@@ -5099,6 +5099,27 @@
   },
   {
    "method": "GET",
+   "path": "/search",
+   "prefix": "/api/v1/locations",
+   "router": "router",
+   "function": "search_location",
+   "params": [
+    {
+     "name": "q",
+     "type": "str"
+    },
+    {
+     "name": "limit",
+     "type": "int"
+    }
+   ],
+   "returns": "",
+   "response_model": "",
+   "file": "zhongyi-agentic\\backend\\app\\src\\controller\\location_controller.py",
+   "full_path": "/api/v1/locations/search"
+  },
+  {
+   "method": "GET",
    "path": "/{path:path}",
    "prefix": "/api/v1/media",
    "router": "router",
@@ -6866,6 +6887,35 @@
    "response_model": "",
    "file": "zhongyi-agentic\\backend\\app\\src\\controller\\records_controller.py",
    "full_path": "/api/v1/records/members/{member_id}/archive"
+  },
+  {
+   "method": "GET",
+   "path": "/members/{member_id}/archive-blocks",
+   "prefix": "/api/v1/records",
+   "router": "router",
+   "function": "get_archive_blocks",
+   "params": [
+    {
+     "name": "member_id",
+     "type": "str"
+    },
+    {
+     "name": "request",
+     "type": "Request"
+    },
+    {
+     "name": "period",
+     "type": "str"
+    },
+    {
+     "name": "date",
+     "type": "Optional[str]"
+    }
+   ],
+   "returns": "",
+   "response_model": "",
+   "file": "zhongyi-agentic\\backend\\app\\src\\controller\\records_controller.py",
+   "full_path": "/api/v1/records/members/{member_id}/archive-blocks"
   },
   {
    "method": "POST",
@@ -8652,6 +8702,18 @@
   },
   {
    "method": "GET",
+   "path": "/cost",
+   "prefix": "/api/v1/voice",
+   "router": "router",
+   "function": "voice_cost",
+   "params": [],
+   "returns": "",
+   "response_model": "",
+   "file": "zhongyi-agentic\\backend\\app\\src\\controller\\voice_controller.py",
+   "full_path": "/api/v1/voice/cost"
+  },
+  {
+   "method": "GET",
    "path": "/daily-brief",
    "prefix": "/api/v1/voice",
    "router": "router",
@@ -8712,18 +8774,6 @@
      "type": "Request"
     }
    ],
-   "returns": "",
-   "response_model": "",
-   "file": "zhongyi-agentic\\backend\\app\\src\\controller\\voice_controller.py",
-   "full_path": "/api/v1/voice/health"
-  },
-  {
-   "method": "GET",
-   "path": "/health",
-   "prefix": "/api/v1/voice",
-   "router": "router",
-   "function": "voice_health",
-   "params": [],
    "returns": "",
    "response_model": "",
    "file": "zhongyi-agentic\\backend\\app\\src\\controller\\voice_controller.py",
@@ -8965,6 +9015,10 @@
     },
     {
      "name": "language",
+     "type": "Optional[str]"
+    },
+    {
+     "name": "purpose",
      "type": "Optional[str]"
     }
    ],

@@ -1974,5 +1974,13 @@
  "mr_upload_failed": "上传失败：",
  "mr_empty": "还没有用药记录。上方填写后保存即可，一天可以记录多次。",
  "cancel": "Huỷ",
- "ok": "OK"
+ "ok": "OK",
+ "ui_plan_todo_7d": "Kế hoạch tái khám đã vào danh sách việc cần làm",
+ "ui_bound_need_login": "Chưa đăng nhập hoặc thiếu thông tin thành viên, không thể liên kết thiết bị",
+ "ui_bound_ok": "Đã liên kết thiết bị",
+ "ui_bound_other": "Tài khoản này đã liên kết thiết bị khác, hãy hủy liên kết trước",
+ "ui_binding_now": "Đang liên kết, vui lòng chờ…",
+ "ui_mac_invalid": "MAC phải là 12 ký tự hex, ví dụ 41:42:1D:C0:9C:BA",
+ "ui_mac_format_wrong": "Định dạng MAC sai: nhập 12 ký tự, ví dụ 41:42:1D:C0:9C:BA",
+ "ui_wearable_generic": "Thiết bị đeo thông minh"
 }

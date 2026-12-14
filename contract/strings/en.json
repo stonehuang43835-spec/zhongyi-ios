@@ -1974,5 +1974,13 @@
  "mr_upload_failed": "Upload failed: ",
  "mr_empty": "No medication records yet. Fill in the form above and save; you can log several times a day.",
  "cancel": "Cancel",
- "ok": "OK"
+ "ok": "OK",
+ "ui_plan_todo_7d": "Follow-up plan is now in your to-do list",
+ "ui_bound_need_login": "Not signed in or member info missing; cannot bind the wearable",
+ "ui_bound_ok": "Device bound",
+ "ui_bound_other": "This account is bound to another device; unbind it first",
+ "ui_binding_now": "Binding, please wait…",
+ "ui_mac_invalid": "MAC must be 12 hex digits, e.g. 41:42:1D:C0:9C:BA",
+ "ui_mac_format_wrong": "Wrong MAC format: enter 12 digits, e.g. 41:42:1D:C0:9C:BA",
+ "ui_wearable_generic": "Smart wearable"
 }

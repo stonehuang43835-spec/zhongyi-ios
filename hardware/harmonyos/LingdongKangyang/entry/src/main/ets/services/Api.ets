@@ -47,6 +47,8 @@ export interface BasicInfo {
   marital_status?: string;
   emergency_contact?: string;
   emergency_phone?: string;
+  /** 常驻地城市（建档写在档案；成员表同名字段双写保证一致）。 */
+  city?: string;
 }
 
 export interface MemberProfile {
@@ -73,6 +75,14 @@ export interface Member {
   birth_date?: string;
   phone?: string;
   blood_type?: string;
+  /** 2026-12-13（IDENT-003）脱敏身份证号（后端 serialize_member 输出）。 */
+  id_no_masked?: string | null;
+  /** 是否已绑定身份证。 */
+  id_no_bound?: boolean;
+  /** 国籍（ISO 3166-1 alpha-2）。 */
+  nationality?: string | null;
+  /** 常驻地城市。 */
+  city?: string | null;
 }
 
 export interface Family {
@@ -214,6 +224,23 @@ export interface MemberPatch {
   birth_date?: string;
   phone?: string;
   blood_type?: string;
+  /** 2026-12-13（IDENT-003）个人信息补全：身份证号原文。
+   *  仅用于后端校验与绑定，服务端只存哈希与脱敏值，不回传或不入日志。 */
+  id_no?: string;
+  /** 国籍（ISO 3166-1 alpha-2，缺省 CN）。 */
+  nationality?: string;
+  /** 常驻地城市。 */
+  city?: string;
+}
+
+/** 成员（family_members）读模型补充字段（2026-12-13 IDENT-003）。 */
+export interface MemberIdentityFields {
+  /** 脱敏身份证号，如 1101**********6931；未绑定为 null。 */
+  id_no_masked?: string | null;
+  /** 是否已绑定身份证（前端据此显示"已绑定/去绑定"）。 */
+  id_no_bound?: boolean;
+  nationality?: string | null;
+  city?: string | null;
 }
 
 export interface OnboardingPersonal {
@@ -2087,6 +2114,9 @@ export interface ApiBpCalibrationPort {
   calibrationMemberId(): string;
 
   putBpCalibration(memberId: string, body: BpCalibrationPatchBody): Promise<string>;
+
+  /** 拉取服务端校准（换机恢复 / 他端校准同步）。 */
+  getBpCalibration(memberId: string): Promise<string>;
 }
 
 /** 用药咨询请求体（对齐 Android /voice/medicine）。 */
@@ -2126,6 +2156,12 @@ export class ApiClient implements ApiBpCalibrationPort {
     return await this.request(
       `/api/v1/records/members/${memberId}/bp-calibration`,
       http.RequestMethod.PUT, JSON.stringify(body));
+  }
+
+  /** 拉取服务端血压校准（对齐 Android BpCalibrationStore.fetchFromServer）。 */
+  async getBpCalibration(memberId: string): Promise<string> {
+    return await this.request(`/api/v1/records/members/${memberId}/bp-calibration`,
+      http.RequestMethod.GET);
   }
 
   setToken(token: string): void {
@@ -2229,6 +2265,26 @@ export class ApiClient implements ApiBpCalibrationPort {
 
   async sendSos(message: string): Promise<string> {
     return this.request('/api/v1/sos', http.RequestMethod.POST, JSON.stringify({ message }));
+  }
+
+  /**
+   * 2026-12-14（HARMONY-002）家庭位置：经纬度反查地址。
+   * 返回 JSON 文本（与 locationSetting 等既有方法一致），调用方自行 JSON.parse。
+   */
+  async locationReverse(lat: number, lng: number): Promise<string> {
+    return this.request(
+      `/api/v1/locations/reverse?lat=${lat}&lng=${lng}`,
+      http.RequestMethod.GET);
+  }
+
+  /**
+   * 2026-12-14（HARMONY-002）家庭位置：关键词搜索地址。
+   * 返回 JSON 文本，items 里每项含 name/address/lat/lng（坐标已转 WGS-84）。
+   */
+  async locationSearch(q: string, limit: number = 8): Promise<string> {
+    return this.request(
+      `/api/v1/locations/search?q=${encodeURIComponent(q)}&limit=${limit}`,
+      http.RequestMethod.GET);
   }
 
   async weeklyStory(): Promise<string> {

@@ -18,6 +18,8 @@ export class ElderLocationTracker {
   private static running: boolean = false;
   private static busy: boolean = false;
   private static liveBusy: boolean = false;
+  /** 上一次成功定位点，GPS/网络都失败时兜底（对齐 Android 缓存兜底）。 */
+  private static lastGood: geoLocationManager.Location | null = null;
 
   static isRunning(): boolean {
     return ElderLocationTracker.running;
@@ -116,11 +118,8 @@ export class ElderLocationTracker {
     if (ElderLocationTracker.api === null || ElderLocationTracker.memberId.length === 0) return;
     ElderLocationTracker.busy = true;
     try {
-      const location = await geoLocationManager.getCurrentLocation({
-        priority: geoLocationManager.LocationRequestPriority.ACCURACY,
-        timeoutMs: 20000,
-        maxAccuracy: 200
-      });
+      const location = await ElderLocationTracker.acquireLocation();
+      if (location === null) return;
       const homeLat = ElderLocationTracker.setting.home_lat ?? 0;
       const homeLng = ElderLocationTracker.setting.home_lng ?? 0;
       const distance = ElderLocationTracker.distance(homeLat, homeLng, location.latitude, location.longitude);
@@ -128,6 +127,7 @@ export class ElderLocationTracker {
       const speed = location.speed ?? 0;
       const moving = distance > radius || speed > 0.6;
       if (!moving) return;
+      ElderLocationTracker.lastGood = location;
       await ElderLocationTracker.api.postLocationRecord(
         ElderLocationTracker.memberId, location.latitude, location.longitude,
         location.accuracy ?? 0, speed, true);
@@ -136,6 +136,40 @@ export class ElderLocationTracker {
     } finally {
       ElderLocationTracker.busy = false;
     }
+  }
+
+  /**
+   * 取当前位置：先高精度（GPS+网络），失败降级到低功耗（网络定位）。
+   *
+   * 对齐 Android 2026-12-14 修复：室内/车内 GPS 常 20 秒拿不到点，
+   * 而网络定位几秒就有（40–80 米精度，对「离家 100 米」判定足够）；
+   * 死等 GPS 会导致「用户看到已开启、实际永远没有记录」。
+   */
+  private static async acquireLocation(): Promise<geoLocationManager.Location | null> {
+    // 1) 高精度优先
+    try {
+      const loc = await geoLocationManager.getCurrentLocation({
+        priority: geoLocationManager.LocationRequestPriority.ACCURACY,
+        timeoutMs: 20000,
+        maxAccuracy: 200
+      });
+      if (loc !== null && loc !== undefined) return loc;
+    } catch (e) {
+      // 继续降级
+    }
+    // 2) 降级：网络定位（省电、快）
+    try {
+      const loc = await geoLocationManager.getCurrentLocation({
+        priority: geoLocationManager.LocationRequestPriority.LOW_POWER,
+        timeoutMs: 12000,
+        maxAccuracy: 500
+      });
+      if (loc !== null && loc !== undefined) return loc;
+    } catch (e) {
+      // 继续兜底
+    }
+    // 3) 兜底：上一次成功的点（避免整周期无记录）
+    return ElderLocationTracker.lastGood;
   }
 
   private static distance(lat1: number, lng1: number, lat2: number, lng2: number): number {

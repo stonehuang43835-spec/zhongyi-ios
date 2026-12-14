@@ -1974,5 +1974,13 @@
  "mr_upload_failed": "上传失败：",
  "mr_empty": "还没有用药记录。上方填写后保存即可，一天可以记录多次。",
  "cancel": "取消",
- "ok": "确定"
+ "ok": "确定",
+ "ui_plan_todo_7d": "复查计划已进入待办",
+ "ui_bound_need_login": "未登录或缺少成员信息，无法绑定智能穿戴设备",
+ "ui_bound_ok": "设备已绑定",
+ "ui_bound_other": "当前账号已绑定其他设备，请先解绑",
+ "ui_binding_now": "正在绑定，请稍候…",
+ "ui_mac_invalid": "MAC 应为 12 位十六进制，例如 41:42:1D:C0:9C:BA",
+ "ui_mac_format_wrong": "MAC 格式不对：请输入 12 位，如 41:42:1D:C0:9C:BA",
+ "ui_wearable_generic": "智能穿戴设备"
 }
