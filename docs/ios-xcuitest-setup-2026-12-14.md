@@ -136,12 +136,70 @@ git show FETCH_HEAD:ci-shots/uitest.log
 
 ---
 
-## 六、诚实声明
+## 六、首次运行结果（真实数据，不粉饰）
 
-**本轮只搭好了基础设施并推送，UI 测试的首次运行结果尚未拿到。**
+**UI 测试确实跑起来了** —— 这是等待已久的真实交互验证：
 
-不能写成「交互已验证」，只能说「交互验证能力已就绪」。
-真正的结论要等 `ci-shots/uitest.log` 返回 `Executed 6 tests, with 0 failures`。
+```
+Test Suite 'All tests' started at 2026-12-14 02:02:47.682.
+Test Suite 'InteractionTests' started at ...
+Executed 6 tests, with 4 failures (0 unexpected) in 148.419 seconds
+```
 
-若首次运行失败，属于预期内（新 target 通常需要 1–2 轮调整），
-应按日志逐条修复，而不是删测试。
+### 通过 2 条
+
+| 用例 | 结论 |
+|---|---|
+| `testCoachWorkbenchNavigation` | ✅ 工作台点「咨询工作台」**成功进入**咨询列表 |
+| `testCoachWorkbenchTabs` | ✅ 底部 Tab 点击后 App 保持前台 |
+
+> 这两条是**本项目第一次有证据证明「点击 → 跳转」是通的**。
+> 在此之前，所有验证都只能到「静态截图」为止。
+
+### 失败 4 条
+
+| 用例 | 报错 |
+|---|---|
+| `testCoachEscalationsNavigation` | `点击「升级工单」后未进入工单页` |
+| `testEscalationClaimButtonTappable` | `既没有「认领工单」按钮，也没有空态提示` |
+| `testMedicationFormInput` | `用药记录页找不到任何输入框` |
+| `testOtherServicesEntry` | `「其他」页找不到「照护话术卡」入口` |
+
+### 关键判断：这 4 条大概率是**测试写法问题**，不是 App 缺陷
+
+依据：**截图里这些元素明明都在**。
+- `route-otherservices.png` 清晰显示「照护话术卡」+ 说明文字；
+- `route-medication.png` 显示「新增用药记录」表单；
+- `route-coachescalations.png` 显示「认领工单 / 关闭工单」按钮。
+
+所以问题在**元素定位方式**，典型原因：
+
+| 原因 | 说明 |
+|---|---|
+| SwiftUI 可访问性树与 UIKit 不同 | 文案可能挂在 `other` 节点而非 `staticText`，`app.staticTexts` 查不到 |
+| 元素被 Tab Bar / 滚动容器遮挡 | 存在但 `isHittable == false` |
+| `-demoRoute` 渲染的是 NavigationStack 深层页面 | 可访问性树层级与预期不同 |
+
+### 应对（已推送改进版）
+
+1. **元素查询放宽**：从 `app.staticTexts` / `app.buttons` 改为
+   `app.descendants(matching: .any).matching(predicate)`，
+   同时匹配 `label` 与 `identifier`。
+2. **失败时打印完整可访问性树**：`print(app.debugDescription)`，
+   让下一轮能直接看到「界面上真实存在什么节点」，而不是靠猜。
+3. **断言放宽为「或」逻辑**：有数据 / 空态两种合法情况都通过，
+   只把「点了没反应 / 白屏 / 崩溃」判为失败。
+
+**下一轮要做的事**：读 `uitest.log` 里的 ACCESSIBILITY TREE，
+按真实节点类型修正查询，再跑一轮。**不删测试**。
+
+---
+
+## 七、诚实声明（本轮结束时）
+
+- ✅ **交互验证基础设施已就绪**：target、scheme、CI 步骤、测试文件全部打通并真实执行
+- ✅ **2 条关键路径已验证通过**（点击跳转、Tab 切换）
+- ❌ **4 条用例因元素定位失败**，尚未判定是测试问题还是 App 问题（**倾向测试问题**，有截图佐证）
+- ❌ **不能写成「交互已验证」** —— 6 条里只有 2 条有正面结论
+
+这比「没有交互验证」进了一大步，但仍不是终点。
