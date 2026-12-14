@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// 后端统一信封 `Code/Message/Data`（兼容小写）。
 /// 复杂页面按 Android 的口径处理：取 payload 后按字段取值，避免为 102 个接口写死 102 套 Codable。
@@ -39,6 +39,11 @@ struct APIClient {
         language: String = "zh-CN"
     ) async throws -> Any {
         if let demo = DemoMode.payload(for: path) { return demo }
+        // 2026-12-14：demo 模式下未命中假数据的分支会真的发网络请求（CI 里必然失败），
+        // 表现为「页面能渲染但全是空态/0」。打日志方便在 ci-shots/app.log 里定位。
+        if DemoMode.isEnabled {
+            print("[DemoMode] 未覆盖的请求，将回退真实网络: \(path)")
+        }
         let data = try await raw(path, method: method, body: body, token: token, language: language)
         guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw Failure.payload("响应不是 JSON 对象")

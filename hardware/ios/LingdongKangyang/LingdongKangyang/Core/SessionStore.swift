@@ -57,6 +57,13 @@ final class SessionStore: ObservableObject {
             token = "demo"
             memberId = DemoMode.memberId
             familyId = DemoMode.familyId
+            // 2026-12-14 截图核验：demo 下 role 一直是 user，
+            // 导致 `-demoRoute coachworkbench` 虽能渲染页面，
+            // 但任何依赖 `isCoach` 的分支（顶部徽标、Tab 高亮）都走用户态。
+            // demo 路由是专业端页面时才把 role 置为 coach。
+            if let route = DemoMode.route, route.hasPrefix("coach") {
+                role = "coach"
+            }
         }
     }
 
