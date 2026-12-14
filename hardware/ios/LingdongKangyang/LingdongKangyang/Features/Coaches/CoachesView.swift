@@ -30,6 +30,7 @@ struct CoachesView: View {
                                 coachCard(coach)
                             }
                             .buttonStyle(.plain)
+                            .accessibilityIdentifier("coach.list.row.\(coach.str("id") ?? "")")
                         }
                     }
                     if let errorText { Banner(text: errorText) }

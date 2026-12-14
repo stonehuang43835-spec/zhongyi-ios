@@ -231,6 +231,7 @@ struct CoachWorkbenchView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("coach.escSummary.card")
         .padding(.top, 8)
     }
 
