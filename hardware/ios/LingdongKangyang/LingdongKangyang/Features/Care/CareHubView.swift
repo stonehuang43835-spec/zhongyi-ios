@@ -181,24 +181,91 @@ struct CareHubView: View {
         }
     }
 
+    /// 就医转介单（对齐 Android `ReferralActivity.render` + `share`）。
+    ///
+    /// 后端 `/api/v1/care/referral` 返回：
+    ///   · `sections[{title, lines[]}]` —— 主页内容
+    ///   · `questions[]`               —— 「想请教医生」清单
+    ///   · `disclaimer`                —— 底部小字
+    ///   · `text`                      —— 分享用整页纯文本（Android 直接 ACTION_SEND）
     private var referralCard: some View {
         Card {
             VStack(alignment: .leading, spacing: 6) {
-                Text(L10n.t("care.referral", session.language)).font(.system(size: 15, weight: .semibold))
-                if let sections = referral["sections"] as? [[String: Any]] {
+                Text(L10n.t("care.referral", session.language))
+                    .font(.system(size: 15, weight: .semibold))
+                // 2026-12-15：对齐 Android ReferralActivity 的页面说明
+                Text("把家里记的慢病、用药、指标、检查和症状整理成一页，就诊时直接给医生看。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if let sections = referral["sections"] as? [[String: Any]], !sections.isEmpty {
                     ForEach(Array(sections.enumerated()), id: \.offset) { pair in
-                    let section = pair.element
+                        let section = pair.element
                         Text(section["title"] as? String ?? "")
                             .font(.system(size: 13, weight: .semibold))
                         ForEach((section["lines"] as? [String]) ?? [], id: \.self) { line in
-                            Text("· \(line)").font(.system(size: 11)).foregroundStyle(Tokens.sub)
+                            Text("· \(line)")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.sub)
                         }
                     }
                 } else {
-                    Text(L10n.t("care.none.upcoming", session.language)).font(.system(size: 12)).foregroundStyle(Tokens.sub)
+                    Text("暂时没有可整理的内容。")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                }
+
+                // 2026-12-15：对齐 Android render() 的「想请教医生」节
+                if let questions = referral["questions"] as? [String], !questions.isEmpty {
+                    Text("想请教医生")
+                        .font(.system(size: 13, weight: .semibold))
+                        .padding(.top, 4)
+                    ForEach(questions, id: \.self) { q in
+                        Text("· \(q)")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                    }
+                }
+
+                // 对齐 Android 的 disclaimer 小字
+                if let d = referral.str("disclaimer"), !d.isEmpty {
+                    Text(d)
+                        .font(.system(size: 9))
+                        .foregroundStyle(Tokens.muted)
+                        .padding(.top, 6)
+                }
+
+                // 对齐 Android share()：分享后端给的整页文本
+                if !referralShareText.isEmpty {
+                    ShareLink(item: referralShareText,
+                              preview: SharePreview("就医转介单")) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "square.and.arrow.up")
+                            Text("分享给家人或医生")
+                        }
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 6)
+                } else {
+                    Text("还没有内容可以分享")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.muted)
+                        .padding(.top, 6)
                 }
             }
         }
+    }
+
+    /// 后端给的分享文本（Android 用 `page.optString("text","")`）。
+    private var referralShareText: String {
+        referral.str("text") ?? ""
     }
 
     private var messagesCard: some View {
