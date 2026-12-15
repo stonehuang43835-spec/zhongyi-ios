@@ -43,10 +43,24 @@ struct OnboardingView: View {
     @State private var errorText: String?
     @State private var message: String?
 
-    /// 四步名称 —— **必须与 Android `OnboardingActivity` 逐字一致**（REC-011）。
-    /// Android 的定义是：基本信息 / 健康情况 / 病例记录 / 体检记录。
-    /// iOS 原先写「基本信息与家庭」，多了「与家庭」三字，已按 REC-011 改为「基本信息」。
+    /// **进度标签**用的步名 —— 对齐 Android `setStep()` 里
+    /// `String[] names = {"基本信息", "健康情况", "病例记录", "体检记录"}`
+    /// （注意：这是 `步骤 N / 4 步 · xxx` 里的短名，**不是**步骤卡片主标题）。
+    ///
+    /// 卡片主标题另有其名（对齐 Android `buildXxxStep()` 的 17pt 加粗文本）：
+    /// `基本信息与家庭` / `健康情况` / `病例记录` / `体检记录` —— 见 `stepHeading`。
     private let stepTitles = ["基本信息", "健康情况", "病例记录", "体检记录"]
+
+    /// 步骤卡片主标题（Android 四个 `buildXxxStep()` 的 heading）。
+    private let stepHeading = ["基本信息与家庭", "健康情况", "病例记录", "体检记录"]
+
+    /// 步骤卡片提示语（Android 四个 `buildXxxStep()` 的 hint）。
+    private let stepHints = [
+        "姓名必填，其余可稍后补充。",
+        "记录长期关注的情况、过敏或日常用药，可留空。",
+        "记录值得留档的就诊经历与结果，可留空。",
+        "填写最近一次体检的日期、机构与小结，异常项可逐行填写。",
+    ]
     private let statusOptions = ["稳定", "观察中", "已康复", "需关注"]
 
     var body: some View {
@@ -114,6 +128,23 @@ struct OnboardingView: View {
 
     @ViewBuilder
     private var stepContent: some View {
+        // 2026-12-15：补步骤卡片的 eyebrow / 主标题 / 提示语 ——
+        // 对齐 Android 四个 `buildXxxStep()` 里的
+        //   NativeUi.eyebrow("STEP 0N") + 17pt 加粗 heading + body hint
+        // iOS 原来只有内容，没有这三行标题区。
+        VStack(alignment: .leading, spacing: 6) {
+            Text(String(format: "STEP %02d", step + 1))
+                .font(.system(size: 9, weight: .medium))
+                .tracking(1.4)
+                .foregroundStyle(Tokens.purple)
+            Text(stepHeading[step])
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(Tokens.ink)
+            Text(stepHints[step])
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub)
+                .fixedSize(horizontal: false, vertical: true)
+        }
         switch step {
         case 0: personalSection
         case 1: healthSection
