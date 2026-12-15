@@ -31,6 +31,13 @@ struct FirstCheckView: View {
                             .font(.system(size: 13)).foregroundStyle(Tokens.sub)
                     }
 
+                    // 2026-12-15：补 Android `FirstCheckActivity` 的引导说明
+                    // （Android 用 TTS 播报同一句，iOS 用文字说明）。
+                    Text("准备好了就点「开始首检」。小安会先帮您拍正面照，再拍舌照，每张中间都会倒计时。")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+
                     card {
                         VStack(alignment: .leading, spacing: 8) {
                             HStack(spacing: 8) {
@@ -60,6 +67,19 @@ struct FirstCheckView: View {
                                 .tint(Tokens.purple)
                                 .font(.system(size: 12))
                                 .disabled(busy || faceImage == nil || tongueImage == nil)
+
+                            // 2026-12-15：补 Android 的后台分析提示与缺图提示
+                            if busy {
+                                Text("首检正在后台分析，可以离开此页面，回来即可查看结果。")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.purpleDeep)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            } else if faceImage == nil || tongueImage == nil {
+                                Text("请先拍好正面照和舌照，两张都齐才能提交分析。")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                         }
                     }
 
