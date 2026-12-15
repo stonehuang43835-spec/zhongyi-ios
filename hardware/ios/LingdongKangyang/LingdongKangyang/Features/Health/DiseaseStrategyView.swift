@@ -91,9 +91,30 @@ struct DiseaseStrategyView: View {
 
     @MainActor
     private func load() async {
-        guard let url = Bundle.main.url(forResource: "strategy_matrix_v1", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else {
-            errorText = "策略矩阵文件缺失"
+        // 2026-12-15：`Bundle.main.url` 依赖 XcodeGen 把 Resources/*.json 按资源打包。
+        // 该文件已从 `Core/` 移到 `Resources/strategy_matrix_v1.json`（资源目录）。
+        // 这里给出多条兜底路径，避免资源未进 bundle 时整页不可用：
+        //   ① Bundle 根（正常路径）
+        //   ② Bundle/Resources 子目录
+        //   ③ Bundle/Core 子目录（兼容旧布局）
+        let data: Data? = {
+            if let url = Bundle.main.url(forResource: "strategy_matrix_v1",
+                                         withExtension: "json"),
+               let d = try? Data(contentsOf: url) {
+                return d
+            }
+            for sub in ["Resources", "Core"] {
+                if let url = Bundle.main.url(forResource: "strategy_matrix_v1",
+                                             withExtension: "json", subdirectory: sub),
+                   let d = try? Data(contentsOf: url) {
+                    return d
+                }
+            }
+            return nil
+        }()
+
+        guard let data else {
+            errorText = "策略矩阵文件缺失（Resources/strategy_matrix_v1.json 未打包进 App）"
             return
         }
         guard let file = try? JSONDecoder().decode(StrategyMatrixFile.self, from: data) else {

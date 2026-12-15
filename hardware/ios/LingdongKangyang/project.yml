@@ -14,17 +14,16 @@ targets:
     platform: iOS
     sources:
       - path: LingdongKangyang
-        # 2026-12-15：Core 下的 JSON 是**运行时资源**（策略矩阵），不是源码。
-        # XcodeGen 默认把整目录的 .json 当 source，导致
-        # `Ld ... __preview.dylib` 阶段报 "No such file or directory"，
-        # 进而 `xcodebuild test` 整体 TEST FAILED、elements.log 为 0。
-        # 显式排除后改由下面的 resources 段按资源打包。
+        # 2026-12-15：Core 下的 JSON 已移到 `Resources/strategy_matrix_v1.json`。
+        # 原因：XcodeGen 会把源码目录里的 .json 一起纳入 source 处理，
+        # 导致 `xcodebuild test` 连带构建的 `__preview.dylib` 报
+        # "No such file or directory"，进而整个 test 失败、elements.log 为 0。
+        # 移到 Resources/ 后语义正确（该目录本就是资源目录，已含 Localizable.xcstrings）。
         #
-        # 同日另删除了未被任何代码引用的 Core/wearable-contract.json
-        # （全仓搜索确认零引用，属历史遗留）。
+        # 同日另删除了未被任何代码引用的 Core/wearable-contract.json（全仓零引用）。
         excludes:
           - "Core/*.json"
-      - path: LingdongKangyang/Core
+      - path: LingdongKangyang/Resources
         includes:
           - "*.json"
         buildPhase: resources
@@ -69,6 +68,11 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: LingdongKangyang/LingdongKangyang.entitlements
         OTHER_LDFLAGS: "$(inherited) -ObjC -lsqlite3"
+        # 2026-12-15：`xcodebuild test` 会连带构建 `__preview.dylib`
+        # （SwiftUI Preview 宿主）。该产物在处理 Core/*.json 时曾报
+        # "No such file or directory"，导致整个 test 失败、elements.log 为 0。
+        # 关掉 Preview 支持即可避开这条链接路径。
+        ENABLE_PREVIEWS: "NO"
         HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/Vendor/ThirdParty/FMDB/src/fmdb $(SRCROOT)/Vendor/ThirdParty/MJExtension/MJExtension"
         # VeepooBleSDK 与它的第三方依赖都只有真机切片：
         # 模拟器不链接（BLE 代码走 canImport 兜底），真机架构才链接并编译 BLE 实现。
@@ -110,6 +114,12 @@ targets:
         CODE_SIGNING_ALLOWED: "NO"
         CODE_SIGNING_REQUIRED: "NO"
         CODE_SIGN_IDENTITY: ""
+        # 2026-12-15：`xcodebuild test` 会连带构建 App 的 `__preview.dylib`
+        # （SwiftUI Preview 宿主），该目标在处理 Core/*.json 时曾报
+        # "No such file or directory" 导致整个 test 失败、elements.log 为 0。
+        # 关掉 Preview 支持即可绕开这条链接路径。
+        ENABLE_PREVIEWS: "NO"
+        SWIFT_OPTIMIZATION_LEVEL: "-Onone"
 
 schemes:
   LingdongKangyang:
