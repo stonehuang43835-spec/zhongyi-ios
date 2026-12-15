@@ -93,7 +93,12 @@ targets:
         # 因为 OTHER_LDFLAGS[sdk=iphoneos*] 声明了 11 个 -framework，
         # 但没有 FRAMEWORK_SEARCH_PATHS 指向 Vendor 目录。
         # 目录顺序与 postBuildScripts 的查找顺序一致。
-        FRAMEWORK_SEARCH_PATHS: >-
+        # 2026-12-15（第 134 轮）：**必须限定 sdk=iphoneos***。
+        # Vendor 下的 framework 只有 arm64 真机切片；若放开到全局，
+        # 模拟器也会 canImport 成功，然后按 x86_64 编译就报 312 个
+        #   could not find module 'VeepooBleSDK' for target x86_64-apple-ios-simulator
+        # 与上方 OTHER_LDFLAGS[sdk=iphoneos*] 的口径保持一致。
+        "FRAMEWORK_SEARCH_PATHS[sdk=iphoneos*]": >-
           $(inherited) $(SRCROOT)/Vendor
           $(SRCROOT)/Vendor/ThirdParty
           $(SRCROOT)/Vendor/CoolWear
