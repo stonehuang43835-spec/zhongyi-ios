@@ -34,6 +34,8 @@ struct OnboardingView: View {
     @State private var uploadNote: String?
     /// 保存成功后记录的 memberId（Android 要求「请先保存档案，再上传体检文件」）。
     @State private var savedMemberId = ""
+    /// 2026-12-15：是否已完成建档（读 `/onboarding/status`，对齐 Android 的 `completed`）。
+    @State private var didLoadCompleted = false
 
     // MARK: - 流程状态
     @State private var step = 0
@@ -53,6 +55,10 @@ struct OnboardingView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     header
+                    // 2026-12-15：补状态卡片（对齐 Android `bannerHost`）：
+                    // 未完善 →「完善档案，让康养问询更贴合你」+「分 4 步补齐…」
+                    // 已完善 →「档案已完善」+「家庭模式 · 家庭名，可随时回来补充。」
+                    statusBanner
                     stepContent
                     if let errorText { Banner(text: errorText) }
                     if let message { Banner(text: message, tone: Tokens.green) }
@@ -66,6 +72,8 @@ struct OnboardingView: View {
         }
         .navigationTitle("建档")
         .navigationBarTitleDisplayMode(.inline)
+        // 2026-12-15：先读 `/onboarding/status` 判断是否已完善（对齐 Android）。
+        .task { await loadStatus() }
         // 2026-12-15：体检文件选择（对齐 Android 的 `选择文件上传`）。
         .fileImporter(isPresented: $importingCheckupFile,
                       allowedContentTypes: [.pdf, .image, .plainText],
@@ -360,6 +368,57 @@ struct OnboardingView: View {
         } catch {
             uploadNote = "上传失败，请稍后重试"
         }
+    }
+
+    /// 读取建档状态（对齐 Android `loadStatus`：`GET /api/v1/onboarding/status`）。
+    @MainActor
+    private func loadStatus() async {
+        guard let data = try? await APIClient.payload(
+            "/api/v1/onboarding/status",
+            token: session.token, language: session.language) else {
+            return
+        }
+        let dict = APIClient.dict(data)
+        didLoadCompleted = dict.flag("completed")
+        if let mid = dict.str("member_id"), !mid.isEmpty {
+            savedMemberId = mid
+        }
+        if let fam = dict.str("family_name"), !fam.isEmpty, familyName.isEmpty {
+            familyName = fam
+        }
+    }
+
+    /// 档案状态卡片（对齐 Android `bannerHost` + `bannerSummary`）。
+    ///
+    /// Android 的两态：
+    /// - 未完善：「完善档案，让康养问询更贴合你」/「分 4 步补齐个人、健康情况、病例与体检信息。」
+    /// - 已完善：「档案已完善」/「家庭模式 · <家庭名>，可随时回来补充。」
+    private var statusBanner: some View {
+        let completed = !savedMemberId.isEmpty || didLoadCompleted
+        return HeroCard {
+            HStack(alignment: .top, spacing: 10) {
+                IconCircle(systemName: completed ? "checkmark" : "sparkles",
+                           tint: completed ? Tokens.green : Tokens.purple)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(completed ? "档案已完善" : "完善档案，让康养问询更贴合你")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Text(completed ? bannerSummary : "分 4 步补齐个人、健康情况、病例与体检信息。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+            }
+        }
+    }
+
+    /// 已完善时的摘要（对齐 Android `bannerSummary`）：
+    /// `家庭模式` / `个人模式` + 可选 ` · <家庭名>` + `，可随时回来补充。`
+    private var bannerSummary: String {
+        var text = mode == "family" ? "家庭模式" : "个人模式"
+        if !familyName.isEmpty { text += " · " + familyName }
+        return text + "，可随时回来补充。"
     }
 
     private func validate(_ index: Int) -> Bool {
