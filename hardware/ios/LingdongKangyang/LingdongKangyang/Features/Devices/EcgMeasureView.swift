@@ -323,10 +323,15 @@ struct EcgMeasureView: View {
             if let value = Int(model.aveHrv) { hrv = value }
             if let value = Int(model.aveQT) { qt = value }
             // 2026-12-15：真正接入 SDK 诊断 —— Android 的 `VPDiagnosis` 在 iOS 侧
-            // 对应 `VPECGTestResutHandle.resultReport(with:)`，返回
-            // `VPECGTestResultReportModle`，含疾病/心肌炎/冠心病/动脉硬化四项风险
-            // 与 QRS/PWV/ST 等间期。此前只取了心率/HRV/QT，导致这四段恒为空。
-            if let report = VPECGTestResutHandle.resultReport(with: model) {
+            // 对应 `VPECGTestResutHandle.resultReportWithModel:`（Swift 导入为
+            // `resultReport(with:)`），返回 `VPECGTestResultReportModle`，
+            // 含疾病/心肌炎/冠心病/动脉硬化四项风险与 QRS/PWV/ST 等间期。
+            //
+            // 注意：SDK 里 `resultWithModel:` / `resultWithPTTResultData:` /
+            // `resultWithPTTModel:` 三者都导入为 `result(with:)`，靠参数类型重载区分。
+            // 这里**显式标注参数类型**，避免重载解析歧义。
+            let ecgModel: VPECGTestDataModel = model
+            if let report = VPECGTestResutHandle.resultReport(with: ecgModel) {
                 var dict = sdkDiagnosis
                 dict["qrs"] = Int(report.qrsTime ?? "") ?? 0
                 dict["pwv"] = Int(report.pwvMeanVal ?? "") ?? 0
@@ -340,14 +345,14 @@ struct EcgMeasureView: View {
                 dict["angiosclerotic_risk"] = Int(report.angiosclerosisRisk ?? "") ?? 0
                 sdkDiagnosis = dict
             }
-            // 分类诊断（32 种疾病风险等级）：resultWithModel 返回逐个结果对象
-            if let results = VPECGTestResutHandle.result(with: model) as? [VPECGTestResultModle] {
-                let codes = results.compactMap { $0.diseaseState != 0 ? Int($0.diseaseState) : nil }
-                if !codes.isEmpty {
-                    var dict = sdkDiagnosis
-                    dict["codes"] = codes
-                    sdkDiagnosis = dict
-                }
+            // 分类诊断（32 种疾病风险等级）：resultWithModel: 返回逐个结果对象
+            let results: [VPECGTestResultModle] =
+                (VPECGTestResutHandle.result(with: ecgModel) as? [VPECGTestResultModle]) ?? []
+            let codes = results.compactMap { $0.diseaseState != 0 ? Int($0.diseaseState) : nil }
+            if !codes.isEmpty {
+                var dict = sdkDiagnosis
+                dict["codes"] = codes
+                sdkDiagnosis = dict
             }
         }
         // 测量完成后渲染一次分享图（对齐 Android 导出 PNG 报告的时机）
