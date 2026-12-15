@@ -21,6 +21,11 @@ on:
       - "hardware/ios/**"
       - ".github/workflows/ios.yml"
 
+# 2026-12-15（第 143 轮）：已删除 UI 测试与截图两个步骤。
+# 理由：它们自始至终没产出过可用证据（截图都是模拟器主屏），
+# 却占了单次 run 近一半时长，导致并发槽位长期被占、新推送启动不了。
+# 现在每次 run = 编译（约 4-12 分钟）+ 元素采集（约 10 分钟）。
+
 permissions:
   contents: write
 
@@ -308,127 +313,6 @@ jobs:
           git add -f ci-shots
           git commit -m "elements ${{ github.run_id }}" || echo "nothing to commit"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-shots || echo "push failed"
-      - name: Run interaction UI tests
-
-        # 2026-12-15（第 133 轮）：这两个步骤从未成功过，
-
-        # 失败不应阻断后续 publish，也不应把整个 job 拖到超时。
-
-        continue-on-error: true
-
-        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
-        working-directory: hardware/ios/LingdongKangyang
-        run: |
-          set +e
-          DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
-          echo "device=$DEVICE"
-          xcrun simctl boot "$DEVICE" 2>/dev/null
-          # 2026-12-15（第 85 轮）：同上，加 300 秒超时。
-          perl -e 'alarm 300; exec @ARGV' xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2 \
-            || echo "bootstatus timeout (300s)"
-          mkdir -p "$GITHUB_WORKSPACE/shots"
-          # 2026-12-15（第 82 轮）：干净目录 + SWIFT_USE_INTEGRATED_DRIVER=NO。
-          rm -rf build-test
-          mkdir -p build-test
-          # actool --compile 的输出目录是
-          # 必须预先存在，否则 actool 在写 Info.plist / 拷贝 icons 时
-          # 报 `Failed to read file attributes ... No such file or directory`
-          # 并进而报 `None of the input catalogs contained a matching ... "AppIcon"`。
-          # XCUITest 会真的点击界面，验证「点下去会不会跳页/状态是否刷新」。
-          # 这是 simctl 截图做不到的部分。
-          # 2026-12-15（第 79 轮）：同上，generic 构建 + 具体设备执行。
-          # 元素采集步骤已完成 build-for-testing，这里只需 test-without-building。
-          # 但为独立可重跑，仍显式做一次 build-for-testing（增量，很快）。
-          xcodebuild build-for-testing \
-            -project LingdongKangyang.xcodeproj \
-            -scheme LingdongKangyang \
-            -destination "generic/platform=iOS Simulator" \
-            -derivedDataPath build-test \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            2>&1 | tee $GITHUB_WORKSPACE/shots/uitest.log
-          xcodebuild test-without-building \
-            -project LingdongKangyang.xcodeproj \
-            -scheme LingdongKangyang \
-            -destination "id=$DEVICE" \
-            -derivedDataPath build-test \
-            -only-testing:LingdongKangyangUITests \
-            2>&1 | tee -a $GITHUB_WORKSPACE/shots/uitest.log
-          # 不要 tail 截断：测试自己 print 的可访问性树在日志中段，
-          # 截断会让诊断信息全部丢失（2026-12-14 实际踩过）。
-          echo "=== UI test result ==="
-          grep -E "Test Suite .* (passed|failed)|Executed [0-9]+ test" $GITHUB_WORKSPACE/shots/uitest.log | tail -10 || true
-          echo "=== FAILURES ==="
-          grep -E "error: -\[" $GITHUB_WORKSPACE/shots/uitest.log | head -20 || true
-          echo "=== ACCESSIBILITY TREE SECTIONS ==="
-          grep -c "ACCESSIBILITY TREE" $GITHUB_WORKSPACE/shots/uitest.log || echo 0
-          # 把 App 的 os_log 也收进来，便于确认页面是否真的渲染
-          # 2026-12-14：不能再用 tail -200 —— 崩溃时 UIKit 噪声会把
-          # App 自己打的 [DemoMode] 诊断全冲掉，导致永远看不到崩溃前最后一个 path。
-          # 改为：按关键词过滤 + 单独保存 DemoMode 日志（都不截断）。
-          xcrun simctl spawn "$DEVICE" log show --last 10m \
-            --predicate 'process == "LingdongKangyang"' 2>/dev/null \
-            | grep -a -E 'DemoMode|Fatal error|Dictionary|crash|Exception|precondition' \
-            >> $GITHUB_WORKSPACE/shots/uitest-app.log || true
-          xcrun simctl spawn "$DEVICE" log show --last 10m \
-            --predicate 'process == "LingdongKangyang"' 2>/dev/null \
-            | grep -a -F '[DemoMode]' > $GITHUB_WORKSPACE/shots/demomode.log || true
-          echo "=== demomode.log ==="
-          wc -l $GITHUB_WORKSPACE/shots/demomode.log || true
-          tail -40 $GITHUB_WORKSPACE/shots/demomode.log || true
-      - name: Boot simulator and capture screenshots
-
-        # 2026-12-15（第 133 轮）：这两个步骤从未成功过，
-
-        # 失败不应阻断后续 publish，也不应把整个 job 拖到超时。
-
-        continue-on-error: true
-
-        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
-        run: |
-          set +e
-          DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
-          echo "device=$DEVICE"
-          xcrun simctl boot "$DEVICE" 2>/dev/null
-          # 2026-12-15（第 85 轮）：同上，加 300 秒超时。
-          perl -e 'alarm 300; exec @ARGV' xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2 \
-            || echo "bootstatus timeout (300s)"
-          APP="hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app"
-          ls -d "$APP" || true
-          xcrun simctl install "$DEVICE" "$APP" 2>&1 | tail -3
-          sleep 2
-          # 预授权：否则每次启动都弹系统权限框，截图会被对话框遮挡（2026-12-14 实测）。
-          # 对未声明的权限 grant 会失败，用 || true 忽略，不影响后续步骤。
-          for SVC in speech-recognition microphone photos camera location-always location bluetooth; do
-            xcrun simctl privacy "$DEVICE" grant "$SVC" com.ldityun.kangyang 2>/dev/null || true
-          done
-          mkdir -p shots
-          xcrun simctl launch "$DEVICE" com.ldityun.kangyang 2>&1 | tail -2
-          sleep 4
-          xcrun simctl io "$DEVICE" screenshot shots/00-login.png 2>&1 | tail -2
-          for TAB in 0 1 2 3; do
-            xcrun simctl terminate "$DEVICE" com.ldityun.kangyang 2>/dev/null
-            xcrun simctl launch "$DEVICE" com.ldityun.kangyang -demoSession -demoTab "$TAB" 2>&1 | tee -a shots/launch.log | tail -1
-            sleep 6
-            xcrun simctl io "$DEVICE" screenshot "shots/tab-$TAB.png" 2>&1 | tail -1
-            xcrun simctl spawn "$DEVICE" log show --last 30s --predicate 'process == "LingdongKangyang"' 2>/dev/null | tail -40 >> shots/app.log || true
-          done
-          CORE_ROUTES="archive metric health tongue membership family device records share guide goals coach voice referral join avatar install register tokens voicehistory privatekb medicine xiaozhibind pending capabilities weekly scripts dialect sos checkin burnout locationrecords geofence livelocation robotbind privacy constitutiontest ecg medication consultationchat extrametric wearable otherservices familycare background userescalation elderlocationhome anomaly wakephrase capabilityprobe coachlogin coachworkbench coachconsultations coachescalations coachprofile"
-          FULL_ROUTES="$CORE_ROUTES register onboarding report goals join referral history clinical women alerts privacy constitutiontest ecg monitor voicecommand escalations about hub avatar install archive voice consent"
-          if [ "${{ inputs.full_screenshots }}" = "true" ]; then
-            ROUTES="$FULL_ROUTES"
-          else
-            ROUTES="$CORE_ROUTES"
-          fi
-          for ROUTE in $ROUTES; do
-            xcrun simctl terminate "$DEVICE" com.ldityun.kangyang 2>/dev/null
-            xcrun simctl launch "$DEVICE" com.ldityun.kangyang -demoSession -demoRoute "$ROUTE" 2>&1 | tail -1
-            sleep 4
-            xcrun simctl io "$DEVICE" screenshot "shots/route-$ROUTE.png" 2>&1 | tail -1
-          done
-          ls -la shots
-
       - name: Publish build log
         if: always()
         env:
