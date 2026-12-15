@@ -5,6 +5,8 @@ struct HealthArchiveView: View {
     @EnvironmentObject private var session: SessionStore
 
     @State private var period = "day"
+    /// 2026-12-15（第 137 轮）：展开中的每日明细（AGENTS.md 1.5.436 要求）
+    @State private var expandedDays: Set<String> = []
     @State private var archive: [String: Any] = [:]
     @State private var daily: [[String: Any]] = []
     @State private var loading = false
@@ -122,6 +124,9 @@ struct HealthArchiveView: View {
                         .foregroundStyle(Tokens.sub)
                 } else {
                     ForEach(Array(daily.prefix(10).enumerated()), id: \.offset) { _, item in
+                        let key = item.str("id") ?? item.str("event_time")
+                            ?? item.str("title") ?? "row"
+                        let expanded = expandedDays.contains(key)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(item.str("title") ?? "每日健康记录")
                                 .font(.system(size: 13))
@@ -135,12 +140,103 @@ struct HealthArchiveView: View {
                                     .foregroundStyle(Tokens.sub)
                                     .lineLimit(3)
                             }
+                            // 2026-12-15（第 137 轮）：对齐 AGENTS.md 1.5.436
+                            // 「查看明细 / 收起明细」，展开 details.sections
+                            Button {
+                                if expanded {
+                                    expandedDays.remove(key)
+                                } else {
+                                    expandedDays.insert(key)
+                                }
+                            } label: {
+                                Text(expanded ? "收起明细" : "查看明细")
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundStyle(Tokens.purpleDeep)
+                            }
+                            .buttonStyle(.plain)
+                            .padding(.top, 2)
+
+                            if expanded {
+                                dailySections(item)
+                            }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 3)
                     }
                 }
             }
+        }
+    }
+
+    /// 渲染 `details.sections`（饮食/运动/睡眠/病情/用药/检查/档案/穿戴/问询）。
+    ///
+    /// 2026-12-15（第 137 轮）：AGENTS.md 1.5.436 要求健康档案能展开每日逐项明细，
+    /// iOS 此前完全没有这个能力。
+    @ViewBuilder
+    private func dailySections(_ item: [String: Any]) -> some View {
+        let sections = item.obj("details").obj("sections")
+        if sections.isEmpty {
+            Text("当天没有可展开的逐项明细。")
+                .font(.system(size: 10))
+                .foregroundStyle(Tokens.muted)
+                .padding(.top, 2)
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(sectionKeys(sections), id: \.self) { key in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(Self.sectionLabel(key))
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(Tokens.purpleDeep)
+                        ForEach(Array(sectionLines(sections, key).enumerated()),
+                                id: \.offset) { _, line in
+                            Text("· " + line)
+                                .font(.system(size: 10))
+                                .foregroundStyle(Tokens.sub)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+            }
+            .padding(.top, 4)
+        }
+    }
+
+    private func sectionKeys(_ sections: [String: Any]) -> [String] {
+        sections.keys.sorted()
+    }
+
+    /// 一个分组里可能是字符串数组、字典数组或单个字符串，统一成行文本。
+    private func sectionLines(_ sections: [String: Any], _ key: String) -> [String] {
+        if let list = sections[key] as? [Any] {
+            return list.compactMap { el in
+                if let t = el as? String { return t }
+                if let d = el as? [String: Any] {
+                    let parts = ["title", "text", "name", "content", "note"]
+                        .compactMap { d.str($0) }
+                        .filter { !$0.isEmpty }
+                    return parts.isEmpty ? nil : parts.joined(separator: " · ")
+                }
+                return nil
+            }
+        }
+        if let t = sections.str(key), !t.isEmpty { return [t] }
+        return []
+    }
+
+    /// 分组键的中文标签（与 Android `details.sections` 口径一致）。
+    static func sectionLabel(_ key: String) -> String {
+        switch key {
+        case "diet", "meal", "meals": return "饮食"
+        case "exercise", "activity": return "运动"
+        case "sleep": return "睡眠"
+        case "condition", "symptom", "symptoms": return "病情与备注"
+        case "medication", "medicine": return "用药"
+        case "checkup", "checkups", "exam": return "检查"
+        case "archive", "document", "documents": return "档案文档"
+        case "wearable", "wearables": return "穿戴"
+        case "consult", "consultation", "consultations": return "康养问询"
+        case "daily_summary", "summary": return "每日健康汇总"
+        default: return key
         }
     }
 

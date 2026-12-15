@@ -33,6 +33,16 @@ struct EcgMeasureView: View {
     /// 由 `finish()` 从 `VPECGTestResultReportModle` 填充。
     @State private var sdkDiagnosis: [String: Any] = [:]
 
+
+    /// 心率行的文本（2026-12-15 第 137 轮：拆出独立函数，
+    /// 原来三层插值 + 嵌套 map 的单行表达式让类型检查器超时）。
+    private func heartRateLine(_ hr: Int) -> String {
+        var parts: [String] = ["心率 \(hr) bpm"]
+        if let h = hrv { parts.append("HRV \(h) ms") }
+        if let q = qt { parts.append("QT \(q) ms") }
+        return parts.joined(separator: " · ")
+    }
+
     private var connected: Bool {
         WearableAutoSync.shared.service.isConnected
     }
@@ -57,7 +67,7 @@ struct EcgMeasureView: View {
                                     .foregroundStyle(Tokens.sub)
                             }
                             if let heartRate {
-                                Text("心率 \(heartRate) bpm" + (hrv.map { " · HRV \($0) ms" } ?? "") + (qt.map { " · QT \($0) ms" } ?? ""))
+                                Text(heartRateLine(heartRate))
                                     .font(.system(size: 13))
                                     .foregroundStyle(Tokens.purpleDeep)
                             }

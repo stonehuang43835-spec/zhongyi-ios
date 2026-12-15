@@ -642,19 +642,22 @@ extension VeepooWearableService {
             }
 
             let model = VPDeviceFemaleModel()
+            // 2026-12-15（第 137 轮）：按 SDK 头文件修正标签与闭包签名。
+            // ObjC `...WithFemaleModel:` 被 Swift 导入为 `with:`（类型名冗余被去掉），
+            // 成功回调必须带一个 VPDeviceFemaleModel 参数。
             manager.veepooSDKSettingDeviceFemale(
-                withFemaleModel: model,
+                with: model,
                 settingMode: 2,
-                settingFemaleResult: {
+                successResult: { (deviceFemaleModel: VPDeviceFemaleModel) in
                     var info = DeviceFemaleInfo()
-                    info.lastMenstrualDate = model.lastMenstrualDate ?? ""
-                    info.menstrualCircle = model.menstrualCircle
-                    info.menstrualDays = model.menstrualDays
-                    info.currentMenstrualDays = model.currentMenstrualDays
-                    info.femaleState = Int(model.femaleState.rawValue)
+                    info.lastMenstrualDate = deviceFemaleModel.lastMenstrualDate ?? ""
+                    info.menstrualCircle = deviceFemaleModel.menstrualCircle
+                    info.menstrualDays = deviceFemaleModel.menstrualDays
+                    info.currentMenstrualDays = deviceFemaleModel.currentMenstrualDays
+                    info.femaleState = Int(deviceFemaleModel.femaleState.rawValue)
                     once.tryFinish(cont, info.isEmpty ? .empty : .success(info))
                 },
-                settingFemaleFailure: {
+                failureResult: {
                     once.tryFinish(cont, .unsupported)
                 })
         }
