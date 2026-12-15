@@ -146,7 +146,7 @@ final class WearablePageModel: ObservableObject {
         let normalized = WearableMac.normalize(macInput)
         guard !normalized.isEmpty else {
             status = L10n.t("wearable.mac.invalid", language)
-            errorText = L10n.t("wearable.mac.invalidDetail", language)
+            errorText = WearableStatusText.macFormat
             return
         }
         macInput = normalized
@@ -219,12 +219,12 @@ final class WearablePageModel: ObservableObject {
     func submitBindingPassword(session: SessionStore) async {
         let typed = bindingPwdInput.trimmingCharacters(in: .whitespaces)
         guard typed.count == 4, typed.allSatisfy(\.isNumber) else {
-            errorText = L10n.t("wearable.pwd.need4", language)
+            errorText = WearableStatusText.pwdHint4
             return
         }
         let ok = await service.verifyPassword(typed)
         guard ok else {
-            errorText = L10n.t("wearable.pwd.wrong", language)
+            errorText = WearableStatusText.pwdVerifyFailed
             showBindingPassword = true
             return
         }
@@ -500,7 +500,7 @@ final class WearablePageModel: ObservableObject {
             await doUnbind(session: session, clearRequested: true,
                            clearToken: clearToken, clearResult: "no_response")
         } catch {
-            errorText = L10n.t("wearable.clear.prepareFailed", language) + "：" + friendly(error)
+            errorText = WearableStatusText.clearCannot + "：" + friendly(error)
         }
         showProgress = false
     }
@@ -714,5 +714,98 @@ final class WearablePageModel: ObservableObject {
             advice,
             L10n.t("wearable.temp.disclaimer", language),
         ].joined(separator: "\n\n")
+    }
+}
+
+// MARK: - 设备状态文案（逐字对齐 Android YuchengRingActivity）
+//
+// 2026-12-15：Android 的连接/密码流程有 100+ 条细粒度提示，
+// iOS 原先只有较粗的 L10n key。这里集中补齐高频原因说明，
+// 供 `errorText` / `status` / `statusHint` 使用。
+enum WearableStatusText {
+    // ---- 连接 ----
+    static let preparing = "正在准备…"
+    static let initializing = "设备已连接，正在初始化…"
+    static let connecting = "正在连接智能穿戴设备…"
+    static let connectTimeout = "连接超时/蓝牙未打开，请重试或检查设备电量"
+    static let connectTimeoutSleep = "连接超时，设备可能已休眠"
+    static let connectFailed = "发起连接失败，请重试或重新扫描"
+    static let sdkNotReady = "设备 SDK 未初始化"
+    static let sdkNotReadyRead = "设备 SDK 未初始化，无法读数"
+    static let sdkInitFailed = "设备 SDK 初始化失败，请查看日志"
+    static let reconnectFailed = "设备重连失败："
+    static let disconnectedRescan = "设备已断开，可重新扫描连接"
+    static let noMacAfterConnect = "已连接，但未取得设备 MAC，请重新扫描连接"
+    static let connectDesc = "扫描附近的智能穿戴设备直接连接；按设备实际支持的能力读取健康数据，"
+        + "无需在系统蓝牙里手动配对。"
+
+    // ---- MAC ----
+    static let macEmpty = "请先输入设备的 MAC"
+    static let macFormat = "MAC 格式不对：请输入 12 位，如 41:42:1D:C0:9C:BA"
+
+    // ---- 密码 ----
+    static let pwdHint4 = "4 位数字密码（出厂为 0000）"
+    static let verifingPwd = "正在校验设备密码…"
+    static let pwdVerifyFailed = "密码校验失败，请重试"
+    static let pwdVerifyTimeout = "密码校验超时，请重试"
+    static let pwdNotifyFailed = "通知开启失败，无法校验密码"
+    static let pwdRetryRecorded = "正在用已记录的密码重试…"
+    static let pwdFactoryOk = "出厂密码已确认，设备已连接"
+    static let pwdExisting = "这台设备已有密码，请输入当初设置的 4 位数字密码。\n"
+        + "如果忘记了，可在设备菜单里恢复出厂后再连接（密码会变回 0000）。"
+
+    // ---- 绑定冲突 ----
+    static let bindConflictHint = "请先解绑当前设备，再绑定新设备（避免步数/睡眠混算）"
+    static let bindConflictSuffix = "，否则步数/睡眠会混算。"
+    static let bindSelectDevice = "选择要绑定的智能穿戴设备"
+
+    // ---- 解绑 / 清除 ----
+    static let clearCannot = "无法发起清除，请稍后再试"
+    static let clearing = "正在清除设备数据，请稍候（最长 8 秒）"
+
+    // ---- 同步 ----
+    static let syncingAuto = "正在自动同步智能穿戴设备数据…"
+    static let syncingBackground = "后台正在同步智能穿戴设备数据，请稍候…"
+    static let readingDevice = "正在读取设备数据…"
+    static let synced = "设备数据已同步"
+    static let syncedEmpty = "已同步，档案暂无可用指标（数据可能仍在处理中，稍后刷新）"
+    static let measureReported = "实测数据已上报"
+    static let measureReportFailed = "实测数据上报失败："
+
+    // ---- 扫描 ----
+    static let scanningNearby = "扫描附近蓝牙设备"
+    static let foundDevice = "发现智能穿戴设备"
+    static let scanFailedCode = "蓝牙扫描失败，错误码 "
+    static let switchScanning = "已切换设备，正在扫描附近设备…"
+    static let notDetectedBroadcast = "未检测到广播 · 点击扫描，统一页直接连接"
+    static let scanTip = "；若未出现，请让设备离开充电盒、靠近手机并关闭厂商 App。"
+
+    // ---- 其他品牌 ----
+    static let otherBrand = "其他品牌智能穿戴设备"
+    static let unifiedScan = "统一扫描/连接，无需单独入口"
+
+    /// 连接失败（带错误码，对齐 Android「连接失败（错误码 N）」）。
+    static func connectFailedCode(_ code: Int) -> String {
+        "连接失败（错误码 \(code)）"
+    }
+
+    /// 连接异常（带原因）。
+    static func connectAbnormal(_ reason: String) -> String {
+        "连接异常：\(reason)"
+    }
+
+    /// 按 MAC 连接中（带 MAC）。
+    static func connectingMac(_ mac: String) -> String {
+        "正在按 MAC 连接 \(mac)"
+    }
+
+    /// 按 MAC 连接失败。
+    static func connectMacFailed(_ reason: String) -> String {
+        "按 MAC 连接失败：\(reason)"
+    }
+
+    /// 当前已绑定其他设备（带设备名）。
+    static func alreadyBound(_ name: String) -> String {
+        "当前已绑定 \(name)。请先解绑旧设备，再绑定新设备，否则步数/睡眠会混算。"
     }
 }
