@@ -131,6 +131,12 @@ jobs:
           # 删掉整个目录，强制全新构建。
           rm -rf build-test
           mkdir -p build-test
+          # actool --compile 的输出目录是
+          #   build-test/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
+          # 必须预先存在，否则 actool 在写 Info.plist / 拷贝 icons 时
+          # 报 `Failed to read file attributes ... No such file or directory`
+          # 并进而报 `None of the input catalogs contained a matching ... "AppIcon"`。
+          mkdir -p build-test/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
           # 采集 SwiftUI 真实渲染出的元素清单（可访问性树），
           # 用于与 Android 源码文案做结构化比对，而不是靠人眼看截图。
           xcodebuild test \
@@ -201,6 +207,12 @@ jobs:
           # 删掉整个目录，强制全新构建。
           rm -rf build-test
           mkdir -p build-test
+          # actool --compile 的输出目录是
+          #   build-test/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
+          # 必须预先存在，否则 actool 在写 Info.plist / 拷贝 icons 时
+          # 报 `Failed to read file attributes ... No such file or directory`
+          # 并进而报 `None of the input catalogs contained a matching ... "AppIcon"`。
+          mkdir -p build-test/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
           # XCUITest 会真的点击界面，验证「点下去会不会跳页/状态是否刷新」。
           # 这是 simctl 截图做不到的部分。
           xcodebuild test \
