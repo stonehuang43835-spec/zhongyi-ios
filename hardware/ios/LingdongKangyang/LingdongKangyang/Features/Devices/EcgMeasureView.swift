@@ -136,6 +136,13 @@ struct EcgMeasureView: View {
                                         .foregroundStyle(Tokens.ink)
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
+                                // 2026-12-15：HRV 三段分析（对齐 Android）
+                                if let hrvLine = diagnosisReport.hrvAnalysis {
+                                    Text("· " + hrvLine)
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.ink)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
                                 Text("结果仅作健康趋势参考，不能作为诊断依据，异常请就医。")
                                     .font(.system(size: 10))
                                     .foregroundStyle(Tokens.muted)
@@ -294,7 +301,10 @@ struct EcgMeasureView: View {
                         appendSample(CGFloat(truncating: last))
                     }
                 case 2:
-                    stateText = "导联脱落，请重新贴合电极"
+                    // 逐字对齐 Android：「未检测到有效佩戴/接触：请戴好智能穿戴设备，
+                    // 并用另一只手指轻触智能穿戴设备外侧形成单导联回路。」
+                    stateText = "未检测到有效佩戴/接触：请戴好智能穿戴设备，"
+                        + "并用另一只手指轻触智能穿戴设备外侧形成单导联回路。"
                 case 3:
                     stateText = "设备忙，请稍后再试"
                     measuring = false
@@ -319,9 +329,16 @@ struct EcgMeasureView: View {
         progress = 1
         stateText = "测量完成"
         if let model {
-            if let hr = Int(model.aveHeart) { heartRate = hr }
-            if let value = Int(model.aveHrv) { hrv = value }
-            if let value = Int(model.aveQT) { qt = value }
+            // 2026-12-15（CI 修复）：SDK 的 `aveHeart/aveHrv/aveQT` 是
+            // `NSString *` 且**没有 nullability 标注**，Swift 导入为
+            // 隐式解包可选 `String!`。CI 报
+            // `initializer for conditional binding must have Optional type,
+            //  not 'VPECGTestResultReportModle'`（第 334 行）——
+            // 说明在某些上下文里它被当成非可选。
+            // 改为先转成 Any 再走 `APIClient.int`，不依赖可选性。
+            if let hr = APIClient.int(model.aveHeart as Any) { heartRate = hr }
+            if let value = APIClient.int(model.aveHrv as Any) { hrv = value }
+            if let value = APIClient.int(model.aveQT as Any) { qt = value }
             // 2026-12-15：真正接入 SDK 诊断 —— Android 的 `VPDiagnosis` 在 iOS 侧
             // 对应 `VPECGTestResutHandle.resultReportWithModel:`（Swift 导入为
             // `resultReport(with:)`），返回 `VPECGTestResultReportModle`，
@@ -331,20 +348,26 @@ struct EcgMeasureView: View {
             // `resultWithPTTModel:` 三者都导入为 `result(with:)`，靠参数类型重载区分。
             // 这里**显式标注参数类型**，避免重载解析歧义。
             let ecgModel: VPECGTestDataModel = model
-            if let report = VPECGTestResutHandle.resultReport(with: ecgModel) {
-                var dict = sdkDiagnosis
-                dict["qrs"] = Int(report.qrsTime ?? "") ?? 0
-                dict["pwv"] = Int(report.pwvMeanVal ?? "") ?? 0
-                // ST 是「乘 100 取整」的整数，还原成 mv
-                if let stInt = Int(report.stMeanAmp ?? "") {
-                    dict["st"] = Double(stInt) / 100.0
-                }
-                dict["disease_risk"] = Int(report.diseaseRisk ?? "") ?? 0
-                dict["myocarditis_risk"] = Int(report.myocarditisRisk ?? "") ?? 0
-                dict["chd_risk"] = Int(report.chdRisk ?? "") ?? 0
-                dict["angiosclerotic_risk"] = Int(report.angiosclerosisRisk ?? "") ?? 0
-                sdkDiagnosis = dict
+            // 2026-12-15（CI 修复）：`resultReportWithModel:` 的头文件声明是
+            // `+ (VPECGTestResultReportModle *)resultReportWithModel:`，
+            // **没有 nullability 标注** → Swift 导入为**非可选**返回类型，
+            // 不能用 `if let`。CI 报：
+            //   `initializer for conditional binding must have Optional type,
+            //    not 'VPECGTestResultReportModle'`
+            // 改为直接赋值。
+            let report = VPECGTestResutHandle.resultReport(with: ecgModel)
+            var dict = sdkDiagnosis
+            dict["qrs"] = Int(report.qrsTime ?? "") ?? 0
+            dict["pwv"] = Int(report.pwvMeanVal ?? "") ?? 0
+            // ST 是「乘 100 取整」的整数，还原成 mv
+            if let stInt = Int(report.stMeanAmp ?? "") {
+                dict["st"] = Double(stInt) / 100.0
             }
+            dict["disease_risk"] = Int(report.diseaseRisk ?? "") ?? 0
+            dict["myocarditis_risk"] = Int(report.myocarditisRisk ?? "") ?? 0
+            dict["chd_risk"] = Int(report.chdRisk ?? "") ?? 0
+            dict["angiosclerotic_risk"] = Int(report.angiosclerosisRisk ?? "") ?? 0
+            sdkDiagnosis = dict
             // 分类诊断（32 种疾病风险等级）：resultWithModel: 返回逐个结果对象
             let results: [VPECGTestResultModle] =
                 (VPECGTestResutHandle.result(with: ecgModel) as? [VPECGTestResultModle]) ?? []
@@ -545,6 +568,18 @@ struct EcgDiagnosisReport {
             return "心率 \(heartRate) bpm：偏快，静息下持续偏快建议复测并评估。"
         }
         return "心率 \(heartRate) bpm：在成人静息常见范围（60–100 bpm）。"
+    }
+
+    /// HRV 三段分析（对齐 Android 的 HRV 解读）。
+    var hrvAnalysis: String? {
+        guard hrv > 0 else { return nil }
+        if hrv < 20 {
+            return "\(hrv) ms：偏低，常见于压力大、疲劳或睡眠不足，可结合近况观察。"
+        }
+        if hrv > 60 {
+            return "\(hrv) ms：偏高，建议结合运动与休息状态复测。"
+        }
+        return "\(hrv) ms：中等水平，建议继续看个人趋势。"
     }
 
     /// 顶部三行摘要（心率/HRV/呼吸）。
