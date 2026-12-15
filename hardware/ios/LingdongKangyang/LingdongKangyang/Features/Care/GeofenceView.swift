@@ -142,10 +142,10 @@ struct GeofenceView: View {
     /// 单个围栏行：半径 · 进入/离开提醒 · 范围状态（对齐 Android `render`）。
     private func fenceRow(_ fence: [String: Any]) -> some View {
         let nameText = fence.str("name") ?? L10n.t("geofence.fence", session.language)
-        let enabled = fence.flag("enabled") ?? true
+        let enabled = fence["enabled"] == nil || fence.flag("enabled")
         let radiusM = fence.integer("radius_m") ?? 300
-        let enter = fence.flag("notify_enter") ?? true
-        let leave = fence.flag("notify_leave") ?? true
+        let enter = fence["notify_enter"] == nil || fence.flag("notify_enter")
+        let leave = fence["notify_leave"] == nil || fence.flag("notify_leave")
         let insideText = insideLabel(fence)
 
         return HeroCard {
@@ -205,12 +205,19 @@ struct GeofenceView: View {
         return [radiusPart, enterPart, leavePart, insideText].joined(separator: " · ")
     }
 
+    /// 范围状态三态：`尚未判断` / `目前在范围内` / `目前在范围外`。
+    ///
+    /// 注意：`flag(_:)` 返回 **非可选 `Bool`**（缺字段时给 false），
+    /// 无法区分「字段不存在」与「值为 false」。
+    /// 要对齐 Android `item.isNull("last_inside") ? "尚未判断" : ...`，
+    /// 必须先判断 key 是否存在。
     private func insideLabel(_ fence: [String: Any]) -> String {
-        guard let inside = fence.flag("last_inside") else {
+        guard let raw = fence["last_inside"], !(raw is NSNull) else {
             return L10n.t("geofence.unknown", session.language)
         }
-        return inside ? L10n.t("geofence.inside", session.language)
-                      : L10n.t("geofence.outside", session.language)
+        return fence.flag("last_inside")
+            ? L10n.t("geofence.inside", session.language)
+            : L10n.t("geofence.outside", session.language)
     }
 
     // MARK: 数据
