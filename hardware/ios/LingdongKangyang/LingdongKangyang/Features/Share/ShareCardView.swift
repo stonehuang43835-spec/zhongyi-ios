@@ -34,7 +34,7 @@ struct ShareCardView: View {
                             ShareLink(item: fileURL, preview: SharePreview("灵动康养云健康卡", image: Image(uiImage: image))) {
                                 HStack {
                                     Image(systemName: "square.and.arrow.up")
-                                    Text("分享健康成果卡")
+                                    Text(ShareCardCopy.dailyCard)
                                 }
                                 .font(.system(size: 16, weight: .semibold))
                                 .foregroundStyle(.white)
@@ -45,7 +45,8 @@ struct ShareCardView: View {
                             }
                         }
                     } else {
-                        EmptyState(icon: "photo", title: "卡片生成中", message: "正在汇总今天的健康数据。")
+                        EmptyState(icon: "photo", title: "正在生成分享卡…",
+                                   message: "暂时没有可分享的数据，完成今日行动后再来看看")
                     }
                     if let errorText { Banner(text: errorText) }
 
@@ -53,13 +54,13 @@ struct ShareCardView: View {
                     HeroCard {
                         VStack(alignment: .leading, spacing: 4) {
                             Toggle(isOn: $maskName) {
-                                Text("姓名打码")
+                                Text(ShareCardCopy.hideName)
                                     .font(.system(size: 12))
                                     .foregroundStyle(Tokens.ink)
                             }
                             .tint(Tokens.purple)
                             Toggle(isOn: $maskMetrics) {
-                                Text("指标打码")
+                                Text(ShareCardCopy.hideMetrics)
                                     .font(.system(size: 12))
                                     .foregroundStyle(Tokens.ink)
                             }
@@ -71,14 +72,14 @@ struct ShareCardView: View {
                     .onChange(of: maskName) { _ in Task { await build() } }
                     .onChange(of: maskMetrics) { _ in Task { await build() } }
 
-                    Text("卡片只包含健康评分与公开指标，不含报告原文与身份信息。")
+                    Text(ShareCardCopy.privacyOn + " · " + ShareCardCopy.aggregateOnly)
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
                 }
                 .padding(16)
             }
         }
-        .navigationTitle("分享成果卡")
+        .navigationTitle(ShareCardCopy.todayResult)
         .navigationBarTitleDisplayMode(.inline)
         .task { await build() }
     }
@@ -202,5 +203,38 @@ struct ShareCardContent: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// MARK: - 分享卡文案（对齐 Android `ShareCardActivity` 的 R.string.share_*）
+
+enum ShareCardCopy {
+    static let disclaimer = "仅作日常康养参考，不替代医生；急症请拨 120。"
+    static let aggregateOnly = "仅展示聚合信息"
+    static let saveImage = "保存图片"
+    static let saveFailed = "保存或分享失败，请稍后重试"
+    static let savedToAlbum = "图片已保存到相册"
+    static let close = "关闭"
+    static let privacyOn = "已开启隐私脱敏"
+    static let hideName = "隐藏姓名/手机号"
+    static let hideMetrics = "隐藏具体指标"
+    static let dailyCard = "每日卡"
+    static let weeklyCard = "每周卡"
+    static let todayResult = "今日健康成果"
+    static let weekResult = "本周健康成果"
+    static let levelNormal = "平稳"
+    static let levelWatch = "需要留意"
+    static let levelFocus = "需重点关注"
+    static let periodPrefix = "日期："
+    static let riskPrefix = "异常分级："
+    static let knowledgePrefix = "知识依据："
+    static let invitePrefix = "邀请码："
+    /// 行为/用药依从率
+    static func adherence(behavior: Int, medication: Int) -> String {
+        "行为依从率 \(behavior)% · 用药依从率 \(medication)%"
+    }
+    /// 连续完成天数
+    static func streak(_ days: Int) -> String {
+        "连续完成 \(days) 天"
     }
 }
