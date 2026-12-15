@@ -65,12 +65,14 @@ struct RobotBindView: View {
         let name = item.str("device_name") ?? "灵动机器人"
         let family = item.str("family_name") ?? ""
         let mode = item.str("mode_label") ?? ""
+        let member = item.str("member_name") ?? ""
         return HeroCard {
             HStack(spacing: 10) {
                 IconCircle(systemName: "hifispeaker.fill", tint: Tokens.purple)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).font(.system(size: 14, weight: .semibold)).foregroundStyle(Tokens.ink)
-                    Text([family, mode, mask(address)].filter { !$0.isEmpty }.joined(separator: " · "))
+                    Text([family, member, mode, mask(address)]
+                         .filter { !$0.isEmpty }.joined(separator: " · "))
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
                 }
@@ -130,13 +132,15 @@ struct RobotBindView: View {
                         "/api/v1/xiaozhi/pair/status?session_id=\(sessionId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? sessionId)",
                         token: session.token, language: session.language))
                     let state = poll.str("status") ?? ""
-                    status = "配对状态：\(state)"
+                    // 2026-12-15（第 104 轮）：状态映射为 Android 同一套中文，
+                    // 原来只显示原始 status 字符串。
+                    status = RobotCopy.stateLabel(state, deviceName: poll.str("device_name") ?? id)
                     if state == "confirmed" || state == "success" || state == "bound" {
-                        status = "已绑定：\(poll.str("device_name") ?? id)"
                         await load()
                         break
                     }
-                    if state == "failed" || state == "expired" {
+                    if state == "failed" || state == "expired"
+                        || state == "rejected" || state == "declined" {
                         break
                     }
                 }
@@ -158,6 +162,48 @@ struct RobotBindView: View {
             await load()
         } catch {
             errorText = "解绑失败：\(error.localizedDescription)"
+        }
+    }
+}
+
+// MARK: - 灵动语音设备绑定文案（对齐 Android `RobotBindActivity`）
+
+enum RobotCopy {
+    static let eyebrow = "LINGDONG ROBOT"
+    static let title = "灵动语音设备"
+    static let addressLabel = "地址："
+    static let ownerLabel = "发起人："
+    static let bindSuccess = "绑定成功"
+    static let bindRejected = "设备已拒绝"
+    static let bindExpired = "绑定已过期"
+    static let waitFailed = "等待失败"
+    static let waitingDevice = "等待设备确认"
+    static let generatingConfirm = "正在生成绑定确认…"
+    static let confirmBindInfo = "确认绑定信息"
+    static let confirmBind = "确认绑定"
+    static let boundToAccount = "已绑定到当前账号"
+    static let requestFailed = "绑定请求失败"
+    static let readFailed = "读取失败"
+    static let expiredHint = "二维码/请求已过期，请重新扫描设备二维码。"
+    static let memberModeHint = "其他成员扫码则为个人模式。"
+    static let devicePageHint = "在设备屏幕的设备绑定页输入即可绑定到当前家庭。"
+    static let back = "返回"
+
+    /// 把后端 status 映射为 Android 同一套中文提示。
+    static func stateLabel(_ state: String, deviceName: String) -> String {
+        switch state {
+        case "confirmed", "success", "bound":
+            return bindSuccess + "：" + deviceName
+        case "rejected", "declined":
+            return bindRejected
+        case "expired":
+            return bindExpired
+        case "failed":
+            return waitFailed
+        case "pending", "waiting", "":
+            return waitingDevice
+        default:
+            return waitingDevice
         }
     }
 }
