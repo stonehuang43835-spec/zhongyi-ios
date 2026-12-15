@@ -14,17 +14,17 @@ final class WearableHub: WearableService {
     private var femaleReader: (() async -> DeviceFemaleReadResult)?
 
     init() {
-        #if canImport(VeepooBleSDK)
+        #if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
         veepoo = VeepooWearableService()
         #else
         veepoo = UnavailableWearableService()
         #endif
-        #if canImport(BluetoothLibrary)
+        #if canImport(BluetoothLibrary) && !targetEnvironment(simulator)
         coolwear = CoolWearWearableService()
         #else
         coolwear = UnavailableWearableService()
         #endif
-        #if canImport(VeepooBleSDK)
+        #if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
         // 真机：把 Veepoo 的读取能力包成闭包（类型只在真机存在）
         if let v = veepoo as? VeepooWearableService {
             femaleReader = { await v.readDeviceFemale() }
@@ -115,7 +115,7 @@ final class WearableHub: WearableService {
     func setPassword(_ password: String, currentPassword: String) async -> Bool {
         // `VeepooWearableService` 只在 canImport(VeepooBleSDK) 时存在，
         // 类型转换必须放进条件编译，否则模拟器构建报 cannot find type。
-        #if canImport(VeepooBleSDK)
+        #if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
         if let veepooService = veepoo as? VeepooWearableService {
             veepooService.currentPassword = currentPassword
         }
@@ -134,7 +134,7 @@ final class WearableHub: WearableService {
     ///
     /// 2026-12-15（第 77 轮）：CI 报 `value of type 'WearableHub' has no member
     /// 'readDeviceFemale'` —— 因为 `VeepooWearableService` 整个类都在
-    /// `#if canImport(VeepooBleSDK)` 内，模拟器构建时该类型不存在，
+    /// `#if canImport(VeepooBleSDK) && !targetEnvironment(simulator)` 内，模拟器构建时该类型不存在，
     /// 导致本方法无法编译、进而不存在。
     ///
     /// 改为用**闭包注入**：真机时 init 里赋值，模拟器时保持 nil。

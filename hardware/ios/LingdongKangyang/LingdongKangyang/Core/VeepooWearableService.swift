@@ -1,6 +1,6 @@
 import Foundation
 
-#if canImport(VeepooBleSDK)
+#if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
 import VeepooBleSDK
 
 /// 单次续体保护：SDK 回调可能多次触发，避免重复 resume 崩溃。
@@ -613,7 +613,7 @@ extension VeepooWearableService {
     ///      settingMode = 2 表示读取。
     /// 8 秒超时，避免设备无响应时界面永久转圈。
     func readDeviceFemale() async -> DeviceFemaleReadResult {
-        #if canImport(VeepooBleSDK)
+        #if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
         guard isConnected else { return .notConnected }
         // 与同文件其它 SDK 调用一致：入口是 shareVPPeripheralManager()
         guard let manager = VPPeripheralBaseManage.shareVPPeripheralManager()

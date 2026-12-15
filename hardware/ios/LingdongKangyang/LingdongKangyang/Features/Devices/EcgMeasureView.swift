@@ -1,6 +1,6 @@
 import SwiftUI
 
-#if canImport(VeepooBleSDK)
+#if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
 import VeepooBleSDK
 
 /// 单导联 ECG 单次测量：对齐 Android `EcgMeasureActivity`。

@@ -1,6 +1,6 @@
 import Foundation
 
-#if canImport(BluetoothLibrary)
+#if canImport(BluetoothLibrary) && !targetEnvironment(simulator)
 import BluetoothLibrary
 #endif
 
@@ -10,7 +10,7 @@ import BluetoothLibrary
 /// 模拟器构建不链接厂商二进制，避免 arm64 设备 framework 阻断 CI。
 enum CoolWearSdk {
     static var isAvailable: Bool {
-        #if canImport(BluetoothLibrary)
+        #if canImport(BluetoothLibrary) && !targetEnvironment(simulator)
         return true
         #else
         return false
@@ -18,7 +18,7 @@ enum CoolWearSdk {
     }
 
     static var frameworkVersion: String {
-        #if canImport(BluetoothLibrary)
+        #if canImport(BluetoothLibrary) && !targetEnvironment(simulator)
         return "CoolWear BluetoothLibrary"
         #else
         return "unavailable"

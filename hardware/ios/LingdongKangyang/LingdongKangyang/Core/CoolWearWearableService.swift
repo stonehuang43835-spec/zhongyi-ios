@@ -1,7 +1,7 @@
 import Foundation
 import CoreBluetooth
 
-#if canImport(BluetoothLibrary)
+#if canImport(BluetoothLibrary) && !targetEnvironment(simulator)
 import BluetoothLibrary
 
 /// CoolWear K6 手环接入（对接 Android `coolwear_bluesdk` 的同类能力）：

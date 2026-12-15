@@ -1,9 +1,9 @@
 ﻿import Foundation
 
-#if canImport(VeepooBleSDK)
+#if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
 import VeepooBleSDK
 #endif
-#if canImport(BluetoothLibrary)
+#if canImport(BluetoothLibrary) && !targetEnvironment(simulator)
 import BluetoothLibrary
 #endif
 
@@ -52,7 +52,7 @@ enum DeviceFactoryReset {
     }
 
     private static func runVeepoo() -> Bool {
-        #if canImport(VeepooBleSDK)
+        #if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
         guard let manager = VPPeripheralBaseManage.shareVPPeripheralManager() else { return false }
         manager.veepooSDKClearDeviceData()
         return true
@@ -62,7 +62,7 @@ enum DeviceFactoryReset {
     }
 
     private static func runCoolWear() -> CoolWearOutcome {
-        #if canImport(BluetoothLibrary)
+        #if canImport(BluetoothLibrary) && !targetEnvironment(simulator)
         guard let product = CEProductK6.shareInstance() else { return .notLinked }
         guard product.status == .connected || product.status == .completed else { return .notLinked }
         var failed = false
