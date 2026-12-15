@@ -42,8 +42,10 @@ struct WomenHealthView: View {
                     Task { await deviceModel.read(hub) }
                 } label: {
                     Text(deviceModel.reading
-                         ? WomenDeviceModel.Copy.reading
-                         : WomenDeviceModel.Copy.readButton)
+                         ? WomenDeviceModel.Copy.readingButton
+                         : (deviceModel.info == nil
+                            ? WomenDeviceModel.Copy.readButton
+                            : WomenDeviceModel.Copy.rereadButton))
                         .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -77,7 +79,7 @@ struct WomenHealthView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    PageHeader(eyebrow: "WOMEN'S HEALTH", title: "女性健康",
+                    PageHeader(eyebrow: "CYCLE CARE", title: "女性健康",
                                subtitle: "按年龄段给出筛查与自我监测建议；具体检查项目与频率以妇科医生意见为准。")
                     womenDeviceCard
                     if loading && items.isEmpty {
@@ -252,4 +254,18 @@ final class WomenDeviceModel: ObservableObject {
             statusText = Copy.opFailed + msg
         }
     }
+}
+
+// 2026-12-15（第 75 轮）：补齐 Android `WomenHealthActivity` 剩余的 5 条文案。
+extension WomenDeviceModel.Copy {
+    /// eyebrow（Android 用同样的英文）
+    static let eyebrow = "CYCLE CARE"
+    /// 操作状态前缀
+    static let opStatusPrefix = "操作状态："
+    /// 读取失败前缀
+    static let readFailedPrefix = "读取失败："
+    /// 读取中（按钮态）
+    static let readingButton = "正在读取…"
+    /// 读取后的按钮文字
+    static let rereadButton = "重新读取"
 }
