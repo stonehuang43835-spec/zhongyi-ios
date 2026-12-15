@@ -22,6 +22,24 @@ struct ClinicalToolsView: View {
     @State private var phqAnswers: [Int] = Array(repeating: 0, count: 9)
     @State private var phqResult: [String: Any] = [:]
 
+    // 预防保健（2026-12-15，对齐 Android `preventiveCard`）
+    @State private var preventiveAge = ""
+    @State private var preventiveSex = ""
+    @State private var preventiveRisks: Set<String> = []
+    @State private var preventiveResult: [String: Any] = [:]
+    @State private var preventiveLoading = false
+    @State private var preventiveLoaded = false
+
+    // 结构化问询（2026-12-15，对齐 Android `inquiryCard`）
+    @State private var inquiryExpanded = false
+    @State private var inquiryChief = ""
+    @State private var inquiryRecent = ""
+    @State private var inquiryPast = ""
+    @State private var inquiryAllergy = ""
+    @State private var inquiryMeds = ""
+    @State private var inquiryResult: [String: Any] = [:]
+    @State private var inquiryLoading = false
+
     private let gad7 = [
         "感到紧张、焦虑或急切",
         "无法停止或控制担忧",
@@ -55,10 +73,15 @@ struct ClinicalToolsView: View {
                            subtitle: "分诊、用药核对与情绪量表；结果只作就医前参考，不构成诊断。")
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
+                // 2026-12-15：补齐 Android `ClinicalToolsActivity` 的四大工具。
+                // Android 有「心理自评 / 预防保健 / 结构化问询」三块 + 说明，
+                // iOS 原来只有分诊 + 用药 + 量表，**缺预防保健与结构化问询**。
                 Picker("工具", selection: $tab) {
                     Text("分诊").tag(0)
                     Text("用药").tag(1)
                     Text("情绪量表").tag(2)
+                    Text("预防保健").tag(3)
+                    Text("结构化问询").tag(4)
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16)
@@ -73,6 +96,8 @@ struct ClinicalToolsView: View {
                             questionnaireSection
                             // 2026-12-13：PHQ-9 与 GAD-7 同屏，对齐 Android 两份量表并列
                             phq9Section
+                        case 3: preventiveSection
+                        case 4: inquirySection
                         default: questionnaireSection
                         }
                         if let errorText { Banner(text: errorText) }
@@ -86,6 +111,318 @@ struct ClinicalToolsView: View {
         }
         .navigationTitle("临床工具")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    // MARK: - 预防保健（对齐 Android `preventiveCard`）
+    // Android：按年龄 + 性别 + 风险因素，调
+    //   GET /api/v1/clinical/preventive/recommendations?age=<n>
+    // 返回疫苗 / 筛查 / 体检 / 生活方式四类建议。
+
+    private var preventiveSection: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "预防保健")
+                Text("按年龄与风险因素生成疫苗、筛查、体检与生活方式建议。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text("年龄").font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Tokens.ink)
+                TextField("例如 35", text: $preventiveAge)
+                    .keyboardType(.numberPad)
+                    .padding(10)
+                    .background(Tokens.background)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                Text("性别").font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Tokens.ink)
+                HStack(spacing: 6) {
+                    ForEach([("男", "male"), ("女", "female"), ("其他", "other")], id: \.1) { label, value in
+                        chipButton(label, selected: preventiveSex == value) {
+                            preventiveSex = value
+                        }
+                    }
+                }
+
+                Text("风险因素（可多选）").font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Tokens.ink)
+                HStack(spacing: 6) {
+                    ForEach([("吸烟", "smoking"), ("高血压", "hypertension")], id: \.1) { label, key in
+                        chipButton(label, selected: preventiveRisks.contains(key)) {
+                            toggleRisk(key)
+                        }
+                    }
+                }
+                HStack(spacing: 6) {
+                    ForEach([("糖尿病", "diabetes"), ("肥胖", "obesity")], id: \.1) { label, key in
+                        chipButton(label, selected: preventiveRisks.contains(key)) {
+                            toggleRisk(key)
+                        }
+                    }
+                }
+
+                PrimaryButton(title: preventiveLoading ? "加载中…" : "获取建议",
+                              enabled: !preventiveLoading) {
+                    Task { await loadPreventive() }
+                }
+
+                if !preventiveResult.isEmpty {
+                    preventiveResultView
+                } else if !preventiveLoaded {
+                    Text("默认按 35 岁通用情况展示，填写年龄后重新获取会更贴合。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var preventiveResultView: some View {
+        let groups: [(String, String)] = [
+            ("疫苗", "vaccines"), ("筛查", "screenings"),
+            ("体检", "checkups"), ("生活方式", "lifestyle"),
+        ]
+        ForEach(groups, id: \.1) { title, key in
+            let items = preventiveResult.listOfDicts(key)
+            if !items.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Tokens.purpleDeep)
+                    ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("· " + (item.str("title") ?? item.str("name") ?? ""))
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.ink)
+                            if let when = item.str("when"), !when.isEmpty {
+                                Text("建议时间：" + when)
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.sub)
+                            }
+                            if let note = item.str("note"), !note.isEmpty {
+                                Text("说明：" + note)
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.sub)
+                            }
+                            if let src = item.str("source"), !src.isEmpty {
+                                Text("来源：" + src)
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.muted)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // 综合建议 / 随访（Android `renderPreventive` 的 summary + next）
+        if let summary = preventiveResult.str("summary"), !summary.isEmpty {
+            VStack(alignment: .leading, spacing: 3) {
+                Text("综合建议").font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Tokens.purpleDeep)
+                Text(summary).font(.system(size: 11)).foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        if let next = preventiveResult.str("next"), !next.isEmpty {
+            Text("下次：" + next)
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        if preventiveResult.listOfDicts("vaccines").isEmpty
+            && preventiveResult.listOfDicts("screenings").isEmpty
+            && (preventiveResult.str("summary") ?? "").isEmpty {
+            Text("暂时没有可展示的建议，换个年龄或风险因素再试试。")
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub)
+        }
+    }
+
+    // MARK: - 结构化问询（对齐 Android `inquiryCard` + `renderInquiryResult`）
+    // Android：原生表单 → POST /api/v1/clinical/consultations
+    // 结果按 SOAP 四段展示：S 主观资料 / O 客观资料 / A 评估 / P 计划 + 随访建议。
+
+    private var inquirySection: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "结构化问询")
+                Text("填写一份简单的原生表单，生成可回看的健康咨询记录。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if inquiryExpanded {
+                    inquiryForm
+                } else {
+                    PrimaryButton(title: "打开表单") { inquiryExpanded = true }
+                }
+
+                if !inquiryResult.isEmpty { inquiryResultView }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var inquiryForm: some View {
+        inquiryField("目前最不舒服的地方", "例如：最近总是睡不踏实、白天没精神", $inquiryChief)
+        inquiryField("近期情况", "什么时候开始、有没有诱因、和什么有关", $inquiryRecent)
+        inquiryField("既往情况", "以往类似情况、长期关注的问题（选填）", $inquiryPast)
+        inquiryField("过敏情况", "例如：青霉素（选填，没有可留空）", $inquiryAllergy)
+        inquiryField("正在使用", "例如：维生素 D（选填）", $inquiryMeds)
+
+        PrimaryButton(title: inquiryLoading ? "生成中…" : "生成记录",
+                      enabled: !inquiryLoading) {
+            Task { await submitInquiry() }
+        }
+        Button {
+            inquiryExpanded = false
+        } label: {
+            Text("收起表单")
+                .font(.system(size: 12))
+                .foregroundStyle(Tokens.purple)
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private func inquiryField(_ title: String, _ placeholder: String,
+                              _ binding: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.system(size: 12, weight: .medium))
+                .foregroundStyle(Tokens.ink)
+            TextField(placeholder, text: binding, axis: .vertical)
+                .lineLimit(1...3)
+                .padding(10)
+                .background(Tokens.background)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+    }
+
+    @ViewBuilder
+    private var inquiryResultView: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("健康咨询记录")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Tokens.ink)
+            let soap: [(String, String)] = [
+                ("S 主观资料", "subjective"), ("O 客观资料", "objective"),
+                ("A 评估", "assessment"), ("P 计划", "plan"),
+            ]
+            ForEach(soap, id: \.1) { title, key in
+                if let text = inquiryResult.str(key), !text.isEmpty {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title).font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Tokens.purpleDeep)
+                        Text(text).font(.system(size: 11)).foregroundStyle(Tokens.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            if let follow = inquiryResult.str("follow_up"), !follow.isEmpty {
+                Text("随访建议：" + follow)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// 通用 chip 按钮（Android `chip()` / `styleChip()` 的 SwiftUI 等价物）。
+    private func chipButton(_ title: String, selected: Bool,
+                            action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 12, weight: selected ? .semibold : .regular))
+                .foregroundStyle(selected ? .white : Tokens.purple)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(selected ? Tokens.purple : Tokens.lavender)
+                .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func toggleRisk(_ key: String) {
+        if preventiveRisks.contains(key) {
+            preventiveRisks.remove(key)
+        } else {
+            preventiveRisks.insert(key)
+        }
+    }
+
+    // MARK: - 预防保健 / 结构化问询的数据加载（2026-12-15 新增）
+
+    /// 获取预防保健建议（对齐 Android `requestPreventive`）。
+    /// Android 的校验：请先填写年龄 / 年龄请输入数字 / 年龄需在 0-120 之间。
+    @MainActor
+    private func loadPreventive() async {
+        let trimmed = preventiveAge.trimmingCharacters(in: .whitespaces)
+        if trimmed.isEmpty {
+            errorText = "请先填写年龄"
+            return
+        }
+        guard let age = Int(trimmed) else {
+            errorText = "年龄请输入数字"
+            return
+        }
+        guard age >= 0 && age <= 120 else {
+            errorText = "年龄需在 0-120 之间"
+            return
+        }
+        errorText = nil
+        preventiveLoading = true
+        defer {
+            preventiveLoading = false
+            preventiveLoaded = true
+        }
+        var path = "/api/v1/clinical/preventive/recommendations?age=\(age)"
+        if !preventiveSex.isEmpty { path += "&sex=\(preventiveSex)" }
+        // 风险因素按 Android 的键名传（smoking / hypertension / diabetes / obesity）
+        if !preventiveRisks.isEmpty {
+            path += "&risks=" + preventiveRisks.sorted().joined(separator: ",")
+        }
+        do {
+            preventiveResult = APIClient.dict(try await APIClient.payload(
+                path, token: session.token, language: session.language))
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
+    /// 提交结构化问询（对齐 Android `submitInquiry` → POST /api/v1/clinical/consultations）。
+    @MainActor
+    private func submitInquiry() async {
+        let chief = inquiryChief.trimmingCharacters(in: .whitespaces)
+        guard !chief.isEmpty else {
+            errorText = "请先填写目前最不舒服的地方"
+            return
+        }
+        errorText = nil
+        inquiryLoading = true
+        defer { inquiryLoading = false }
+        var body: [String: Any] = ["chief_complaint": chief]
+        if !inquiryRecent.isEmpty { body["recent"] = inquiryRecent }
+        if !inquiryPast.isEmpty { body["past"] = inquiryPast }
+        if !inquiryAllergy.isEmpty { body["allergies"] = inquiryAllergy }
+        if !inquiryMeds.isEmpty { body["medications"] = inquiryMeds }
+        if let mid = session.memberId, !mid.isEmpty { body["member_id"] = mid }
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/clinical/consultations",
+                method: "POST", body: body,
+                token: session.token, language: session.language))
+            inquiryResult = data
+            if data.isEmpty {
+                errorText = "没有返回记录内容，请重新提交"
+            } else {
+                inquiryExpanded = false
+            }
+        } catch {
+            errorText = error.localizedDescription
+        }
     }
 
     private var triageSection: some View {
