@@ -20,6 +20,12 @@ struct EcgMeasureView: View {
     @State private var samples: [CGFloat] = []
     /// 渲染好的分享图（在 `finish()` 时生成一次，避免 body 每次重渲染都重新渲染图片）。
     @State private var reportImage: UIImage?
+    // 2026-12-15：补 AI 解读 —— 对齐 Android `EcgMeasureActivity` 的
+    // `POST /api/v1/device-interpret`（提交本地分析结果，取 `interpretation`）。
+    // iOS 原来**完全没有**这个能力，只有本地数值。
+    @State private var aiInterpretation = ""
+    @State private var aiLoading = false
+    @State private var aiIsFallback = false
 
     private var connected: Bool {
         WearableAutoSync.shared.service.isConnected
@@ -84,6 +90,45 @@ struct EcgMeasureView: View {
                             }
                         }
                     }
+                    // 2026-12-15：AI 深度解读（对齐 Android `device-interpret`）
+                    if finished {
+                        HeroCard {
+                            VStack(alignment: .leading, spacing: 8) {
+                                SectionTitle(title: "AI 深度解读（非诊断）")
+                                if aiLoading {
+                                    LoadingBar()
+                                } else if aiInterpretation.isEmpty {
+                                    Text("当前没有可用于解读的心电结果")
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(Tokens.sub)
+                                } else {
+                                    Text((aiIsFallback ? "（本地参考）" : "") + aiInterpretation)
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(Tokens.ink)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                Button {
+                                    Task { await requestAiInterpretation() }
+                                } label: {
+                                    Text(aiLoading ? "生成中…"
+                                                   : (aiInterpretation.isEmpty
+                                                      ? "生成 AI 解读" : "重新生成 AI 解读"))
+                                        .font(.system(size: 13, weight: .medium))
+                                        .foregroundStyle(Tokens.purpleDeep)
+                                        .frame(maxWidth: .infinity)
+                                        .frame(height: 40)
+                                        .background(Tokens.lavender)
+                                        .clipShape(Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(aiLoading)
+                                Text("AI 解读基于设备本地分析结果生成，仅供参考，不构成诊断。")
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
                     // 波形卡（对齐 Android 的 ECG 波形绘制）
                     if !samples.isEmpty {
                         HeroCard {
@@ -114,6 +159,43 @@ struct EcgMeasureView: View {
         .navigationTitle("测一次心电图")
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { if measuring { stop() } }
+    }
+
+    /// 提交本地 ECG 分析结果给 AI 解读（对齐 Android `POST /api/v1/device-interpret`）。
+    ///
+    /// Android 的 payload 字段：kind / hr / hrv / qt / qrs / pwv / st / codes /
+    /// local_analysis / measured_at / lang。返回 `interpretation` 与 `fallback`。
+    @MainActor
+    private func requestAiInterpretation() async {
+        aiLoading = true
+        defer { aiLoading = false }
+
+        var payload: [String: Any] = ["kind": "ecg"]
+        if let hr = heartRate { payload["hr"] = hr }
+        if let hrv = hrv { payload["hrv"] = hrv }
+        if let qt = qt { payload["qt"] = qt }
+        // 本地分析文本（Android 把本地结论一起提交，供 AI 参考）
+        var localLines: [String] = []
+        if let hr = heartRate { localLines.append("心率 \(hr) bpm") }
+        if let hrv = hrv { localLines.append("HRV \(hrv) ms") }
+        if let qt = qt { localLines.append("QT \(qt) ms") }
+        if !localLines.isEmpty { payload["local_analysis"] = localLines.joined(separator: "；") }
+        payload["lang"] = SessionStore.shared.language
+
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/device-interpret",
+                method: "POST", body: payload,
+                token: SessionStore.shared.token,
+                language: SessionStore.shared.language))
+            let text = data.str("interpretation") ?? ""
+            aiIsFallback = data.flag("fallback")
+            aiInterpretation = text.isEmpty
+                ? "AI 解读暂不可用，请以上方本地分析为参考。"
+                : text
+        } catch {
+            errorText = error.localizedDescription
+        }
     }
 
     private func start() {
