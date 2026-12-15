@@ -126,7 +126,13 @@ struct ConversationHistoryView: View {
                 // Android 用系统分享 Intent 把整段问答导出为文本；iOS 对应 `ShareLink`。
                 ToolbarItem(placement: .topBarLeading) {
                     ShareLink(item: shareText(conversation)) {
-                        Label(L10n.t("history.share"), systemImage: "square.and.arrow.up")
+                        // CI 实测过 `missing argument for parameter #2 in call`：
+                        // 根因是 `L10n.t` 需要 **(key, language) 两个参数**，
+                        // 当时只传了 key，编译器把 `systemImage:` 当成第二个参数位，
+                        // 于是报「第 2 个参数缺失」并提示补 `, <#String#>`。
+                        // 这里显式传 session.language，并用 `SwiftUI.` 前缀避免任何歧义。
+                        SwiftUI.Label(L10n.t("history.share", session.language),
+                                      systemImage: "square.and.arrow.up")
                     }
                     .disabled(messages.isEmpty)
                 }
