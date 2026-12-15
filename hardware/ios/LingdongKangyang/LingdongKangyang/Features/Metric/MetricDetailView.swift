@@ -321,9 +321,12 @@ struct MetricDetailView: View {
     private var profileTags: [String] { profileContext?.tags ?? [] }
     private var profileLines: [String] { profileContext?.personalized(metric: metric) ?? [] }
 
-    @ViewBuilder
     // MARK: - 血压深度解读（对齐 Android renderBloodPressure + bpClass）
 
+    /// 2026-12-15（CI 修复）：原来这里有一个孤立的 `@ViewBuilder` 标在了
+    /// 返回数组的计算属性上，CI 报
+    /// `buildExpression requires that '[(sys: Double, dia: Double)]' conform to 'View'`。
+    /// 数组不是 View，不能加 `@ViewBuilder`。
     private var bpReadings: [(sys: Double, dia: Double)] {
         items.compactMap { BpGrader.parse($0) }
     }
@@ -418,6 +421,10 @@ struct MetricDetailView: View {
         }
     }
 
+    /// 2026-12-15（CI 修复）：原实现只有 `if` 语句、没有 `return`，
+    /// CI 报 `function declares an opaque return type, but has no return
+    /// statements in its body`。补 `@ViewBuilder` 让 if 分支成为表达式。
+    @ViewBuilder
     private var profileCard: some View {
         if !profileTags.isEmpty || !profileLines.isEmpty {
             HeroCard {

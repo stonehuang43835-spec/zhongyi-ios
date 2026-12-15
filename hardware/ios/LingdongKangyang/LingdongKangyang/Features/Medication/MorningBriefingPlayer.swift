@@ -1,4 +1,8 @@
 import Foundation
+// 2026-12-15（CI 修复）：本文件用了 UNMutableNotificationContent /
+// UNNotificationRequest / UNUserNotificationCenter，但缺这个 import，
+// CI 报 5 个 cannot find ... in scope。
+import UserNotifications
 import AVFoundation
 
 /// 晨间播报（2026-12-15 用户需求，与 Android `MorningBriefingPlayer` / 鸿蒙同口径）。
