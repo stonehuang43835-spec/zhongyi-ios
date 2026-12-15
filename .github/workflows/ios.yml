@@ -28,7 +28,11 @@ jobs:
   compile:
     name: compile-and-screenshot
     runs-on: macos-latest
-    timeout-minutes: 30
+    # 2026-12-15：30 → 75。
+    # 上一轮 14 页采集已用 29.2 分钟（余量 0.8），扩展 66 页约 33.6 分钟，
+    # 30 分钟上限会导致 job 被杀、ci-logs/ci-shots 都不推送，
+    # 表现为「CI 没跑」，极易误判。留足余量。
+    timeout-minutes: 75
     steps:
       - name: Marker (prove job started)
         env:
