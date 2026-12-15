@@ -24,6 +24,14 @@ on:
 permissions:
   contents: write
 
+# 2026-12-15（第 102 轮）：任何改动 hardware/ios/** 的 push 都会触发一次
+# 约 45-50 分钟的完整 CI。没有 concurrency 时旧 run 全部排队串行执行，
+# 导致 ci-shots 上永远是几十个 commit 之前的代码（我在第 90-101 轮一直被它误导）。
+# 加 concurrency + cancel-in-progress：同一分支只保留最新一个 run。
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   compile:
     name: compile-and-screenshot
