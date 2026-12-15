@@ -22,6 +22,11 @@ targets:
     info:
       path: Info.plist
       properties:
+        # 2026-12-15（第 89 轮）：显式声明 CFBundleIdentifier。
+        # 错误：simctl 安装 .app 时报 `Missing bundle ID`。
+        # 原因：我们提供了 info.path，Xcode 不再自动注入；
+        # 而 info.properties 里原本没有该键。
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
         CFBundleDisplayName: 灵动康养云
         CFBundleShortVersionString: "1.0.0"
         CFBundleVersion: "35"
