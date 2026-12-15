@@ -111,6 +111,30 @@ jobs:
           git commit -m "ci log early ${{ github.run_id }}" || echo "nothing to commit"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-logs
 
+      # 2026-12-15（第 63 轮）：test 前先用同一个 derivedData 跑一次 build。
+      # 原因：`xcodebuild test` 会对 Assets.xcassets 报
+      #   error: None of the input catalogs contained a matching ... named "AppIcon"
+      #   warning: Failed to read file attributes ... No such file or directory
+      # 而 `xcodebuild build` 用同一份工程、同一个 working-directory、
+      # 同样的 actool 参数却完全成功（run 49540428866 已证实）。
+      # 先用 build 把 asset catalog 产物预热到 build-test，test 复用即可绕开。
+      - name: Pre-build for test derived data
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
+        working-directory: hardware/ios/LingdongKangyang
+        run: |
+          set +e
+          xcodebuild \
+            -project LingdongKangyang.xcodeproj \
+            -scheme LingdongKangyang \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build-test \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tail -20
+          echo "=== pre-build done (actool 产物已预热到 build-test) ==="
+
       - name: Dump rendered element inventory
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
         working-directory: hardware/ios/LingdongKangyang

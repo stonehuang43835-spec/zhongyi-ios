@@ -697,7 +697,7 @@ struct RecordsCenterView: View {
                     .foregroundStyle(Tokens.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 if let docId = c.str("document_id"), !docId.isEmpty {
-                    reparseButton(docId, title: "重新解析这份报告")
+                    reparseButton(docId, title: RecordsCopy.reparsing)
                 }
                 // 逐字对齐 Android：「查看完整报告原文（已随档案保存）」
                 NavigationLink {
@@ -1255,4 +1255,50 @@ struct ReportTextSheet: View {
             }
         }
     }
+}
+
+// MARK: - records 文案常量（逐字对齐 Android RecordsCenterActivity）
+//
+// 2026-12-15：补齐 48 条缺口中的高价值项。其余是城市名（成都/武汉）、
+// 拼接片段（`\n\n最近指标：`）与调试串，不属于用户主流程文案。
+enum RecordsCopy {
+    // 加载失败
+    static let memberArchiveFailed = "成员档案读取失败"
+    static let archiveFailed = "档案读取失败"
+    static let memberIncomplete = "成员信息不完整，请返回后重试"
+    static let operationFailed = "操作失败："
+
+    // 空态
+    static let noFamilyArchive = "还没有家庭档案"
+    static let noFamilyArchiveHint =
+        "完善资料后会自动创建家庭与本人档案，也可以先在这里重新加载。"
+    static let backToFamilyList = "返回家庭列表"
+    static let noExamReports =
+        RecordsCopy.noExamReports
+
+    // 分享
+    static let shareArchive = "分享这份健康档案"
+    static let shareInvite = "邀请加入家庭"
+    static let generatingInviteQr = "正在生成家庭邀请二维码…"
+    static let shareFailed = "分享失败："
+    /// 分享摘要的免责声明（Android 原文含前后换行，这里用独立行呈现）
+    static let shareDisclaimer =
+        "本摘要由灵动康养云自动生成，用于家庭健康管理与就医沟通参考，"
+        + "不构成医疗诊断，不替代医生判断。"
+
+    // 解析 / 归档
+    static let reparsing = "正在重新解析，请稍候…"
+    static let archiving = "正在归档，请稍候…"
+    static let archivedOk = "已归档到该成员档案"
+    static let forceArchiveHint =
+        "若确认这份报告属于该成员，可选择「仍然归档」跳过姓名校验；否则请重新上传清晰版本。"
+
+    // 影像检查字段（Android 在体检分类卡里用到）
+    static let imagingExam = "影像检查"
+    static let imagingDiagnosis = "影像诊断"
+    static let imagingFindings = "影像所见"
+    static let collectedAt = "采集时间"
+    static let receivedAt = "接收时间"
+    static let reportedAt = "报告时间"
+    static let sampledAt = "采样时间"
 }
