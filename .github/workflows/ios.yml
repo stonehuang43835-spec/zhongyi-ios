@@ -125,9 +125,6 @@ jobs:
             -project hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "id=$DEVICE" \
-            # 2026-12-15：test 必须用**独立** DerivedData。
-            # 与主构建共用同一目录时，SwiftDriver 的增量清单会与实际源码不同步，
-            # 报 'Build input files cannot be found'（几乎全部 .swift 文件）。
             -derivedDataPath hardware/ios/LingdongKangyang/build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -187,9 +184,6 @@ jobs:
             -project hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "id=$DEVICE" \
-            # 2026-12-15：test 必须用**独立** DerivedData。
-            # 与主构建共用同一目录时，SwiftDriver 的增量清单会与实际源码不同步，
-            # 报 'Build input files cannot be found'（几乎全部 .swift 文件）。
             -derivedDataPath hardware/ios/LingdongKangyang/build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
