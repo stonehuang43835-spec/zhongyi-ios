@@ -19,7 +19,7 @@ struct ConsentView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    PageHeader(eyebrow: "CONSENT", title: "健康咨询知情同意",
+                    PageHeader(eyebrow: "CONSENT", title: ConsentCopy.pageTitle,
                                subtitle: "同意后，AI 康养师可以基于你的健康档案提供咨询参考；可随时撤回，撤回后不影响已产生的记录。")
                     statusCard
                     actionCard
@@ -34,7 +34,7 @@ struct ConsentView: View {
             }
             .refreshable { await load() }
         }
-        .navigationTitle("知情同意")
+        .navigationTitle(ConsentCopy.pageTitle)
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .alert("撤回同意", isPresented: $showRevoke) {
@@ -47,14 +47,14 @@ struct ConsentView: View {
             Button("取消", role: .cancel) {}
             Button("确认删除", role: .destructive) { Task { await deleteData() } }
         } message: {
-            Text("将删除健康档案、自评记录与同意记录；合规审计记录会保留。确认继续？")
+            Text(ConsentCopy.deleteWarn)
         }
     }
 
     private var privacyCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "隐私与数据")
+                SectionTitle(title: ConsentCopy.dataSection)
                 Text("可以导出已脱敏的个人健康数据，或申请删除健康档案、自评记录与同意记录。")
                     .font(.system(size: 12))
                     .foregroundStyle(Tokens.sub)
@@ -93,29 +93,96 @@ struct ConsentView: View {
         }
     }
 
+    /// 当前同意状态（三态 + 详情，对齐 Android `stateCard`）。
     private var statusCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(title: "当前状态")
+                HStack {
+                    Text("健康咨询知情同意")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Spacer()
+                    Chip(text: stateLabel, tint: stateTint)
+                }
+
                 if loading && status.isEmpty {
+                    Text(ConsentCopy.loadingStatus)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
                     LoadingBar()
-                } else {
-                    HStack {
-                        Chip(text: granted ? "已同意" : "未同意", tint: granted ? Tokens.green : Tokens.sub)
-                        Spacer()
-                        if let at = status.str("accepted_at") ?? status.str("granted_at") {
-                            Text(String(at.prefix(10))).font(.system(size: 12)).foregroundStyle(Tokens.sub)
-                        }
+                } else if errorText != nil {
+                    Text(ConsentCopy.statusUnavailable)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                    GhostButton(title: ConsentCopy.refresh, icon: "arrow.clockwise") {
+                        Task { await load() }
                     }
-                    if let version = status.str("version"), !version.isEmpty {
-                        Text("同意版本：\(version)")
-                            .font(.system(size: 12))
-                            .foregroundStyle(Tokens.sub)
+                } else {
+                    infoRow("当前版本", currentVersionText)
+                    if let v = status.str("version"), !v.isEmpty {
+                        infoRow("已同意版本", v)
+                    }
+                    if let at = status.str("accepted_at"), !at.isEmpty {
+                        infoRow("同意时间", String(at.prefix(16)))
+                    }
+                    if let rt = status.str("revoked_at"), !rt.isEmpty {
+                        infoRow("撤回时间", String(rt.prefix(16)))
+                    }
+                    if let ct = status.str("consent_type"), !ct.isEmpty {
+                        infoRow("同意类型", consentTypeLabel(ct))
                     }
                 }
             }
         }
     }
+
+    /// 三态标签（对齐 Android：已同意 / 需重新同意 / 未同意）。
+    private var isAccepted: Bool { status.flag("accepted") }
+    private var isUpToDate: Bool {
+        status["up_to_date"] == nil ? true : status.flag("up_to_date")
+    }
+    private var isEffective: Bool { isAccepted && isUpToDate }
+
+    private var stateLabel: String {
+        if isEffective { return ConsentCopy.agreed }
+        if isAccepted { return ConsentCopy.needReconsent }
+        return ConsentCopy.notAgreed
+    }
+
+    private var stateTint: Color {
+        if isEffective { return Tokens.green }
+        if isAccepted { return Tokens.hermes }
+        return Tokens.sub
+    }
+
+    private var currentVersionText: String {
+        if let v = status.str("current_version"), !v.isEmpty { return v }
+        if let t = status.obj("terms").str("version"), !t.isEmpty { return t }
+        return "—"
+    }
+
+    /// 同意类型中文名（对齐 Android `consentTypeLabel`）。
+    private func consentTypeLabel(_ raw: String) -> String {
+        switch raw {
+        case "health_consultation": return "健康咨询"
+        case "privacy": return "隐私授权"
+        case "marketing": return "营销通知"
+        default: return raw
+        }
+    }
+
+    private func infoRow(_ label: String, _ value: String) -> some View {
+        HStack {
+            Text(label)
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub)
+            Spacer()
+            Text(value)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(Tokens.ink)
+        }
+    }
+
 
     private var actionCard: some View {
         HeroCard {
@@ -125,7 +192,7 @@ struct ConsentView: View {
                         showRevoke = true
                     }
                 } else {
-                    GhostButton(title: working ? "处理中…" : "同意并继续", icon: "checkmark.circle") {
+                    GhostButton(title: working ? ConsentCopy.processing : ConsentCopy.readingAgree, icon: "checkmark.circle") {
                         Task { await accept() }
                     }
                 }
@@ -200,7 +267,7 @@ struct ConsentView: View {
     private func exportData() async {
         guard !working else { return }
         working = true
-        privacyMessage = "正在导出…"
+        privacyMessage = ConsentCopy.processing
         defer { working = false }
         do {
             let payload = APIClient.dict(try await APIClient.payload(
@@ -245,4 +312,37 @@ struct ConsentView: View {
         let auditText = audit.map { "；保留合规审计记录 \($0) 条" } ?? ""
         return total > 0 ? "\(prefix)：共处理 \(counts.count) 类、\(total) 项记录\(auditText)" : "\(prefix)\(auditText)"
     }
+}
+
+// MARK: - 知情同意文案（逐字对齐 Android `ConsentPrivacyActivity`）
+
+enum ConsentCopy {
+    static let pageTitle = "同意与隐私"
+    static let loadingStatus = "正在读取同意状态…"
+    static let statusUnavailable = "暂时无法读取同意状态"
+    static let reload = "重新加载"
+    static let refresh = "刷新"
+    static let needReconsent = "需重新同意"
+    static let agreed = "已同意"
+    static let notAgreed = "未同意"
+    static let readingAgree = "阅读并同意"
+    static let acceptedOk = "已记录知情同意"
+    static let revokedOk = "同意已撤回"
+    static let revokeResult = "撤回结果"
+    static let revokeConfirmTitle = "确认撤回"
+    static let revokeConfirmBody = "撤回后，系统将停止基于该同意的个性化数据处理。确认撤回？"
+    static let submitting = "正在提交…"
+    static let processing = "正在处理，请稍候…"
+    static let badParams = "请求参数有误，请重试"
+
+    static let dataSection = "数据导出与删除"
+    static let dataShare = "数据共享"
+    static let exportMine = "导出我的数据"
+    static let exportResult = "导出结果"
+    static let exportDone = "导出已完成"
+    static let exportNoBody = "已提交导出，暂无返回内容。"
+    static let deleteWarn = "将删除健康档案、自评记录、同意记录与紧急工单，且不可恢复。"
+    static let invoices = "档案文件"
+    static let familyMembers = "家庭成员"
+    static let urgentTickets = "紧急工单"
 }
