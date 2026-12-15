@@ -14,11 +14,14 @@ targets:
     platform: iOS
     sources:
       - path: LingdongKangyang
-        # 2026-12-15：Core 下的两个 JSON 是**运行时资源**（契约与策略矩阵），
-        # 不是源码。XcodeGen 默认把它们当 source，导致
+        # 2026-12-15：Core 下的 JSON 是**运行时资源**（策略矩阵），不是源码。
+        # XcodeGen 默认把整目录的 .json 当 source，导致
         # `Ld ... __preview.dylib` 阶段报 "No such file or directory"，
         # 进而 `xcodebuild test` 整体 TEST FAILED、elements.log 为 0。
         # 显式排除后改由下面的 resources 段按资源打包。
+        #
+        # 同日另删除了未被任何代码引用的 Core/wearable-contract.json
+        # （全仓搜索确认零引用，属历史遗留）。
         excludes:
           - "Core/*.json"
       - path: LingdongKangyang/Core
