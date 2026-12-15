@@ -202,6 +202,13 @@ jobs:
             git checkout --orphan ci-shots-early-log || true
             git rm -r -q --cached . || true
             mkdir -p ci-shots
+            # 2026-12-15（第 144 轮）：先把已有的 ci-shots 内容取回来，
+            # 否则 orphan 分支只有本次 cp 的文件，会**冲掉上一轮的 elements.log**。
+            git fetch -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" \
+              ci-shots:refs/remotes/early-existing 2>/dev/null || true
+            if git cat-file -e refs/remotes/early-existing:ci-shots 2>/dev/null; then
+              git archive refs/remotes/early-existing ci-shots | tar -x -C . 2>/dev/null || true
+            fi
             cp "$GITHUB_WORKSPACE/shots/build.log" ci-shots/ || true
             if [ -f "$GITHUB_WORKSPACE/shots/diagnose.log" ]; then
               cp "$GITHUB_WORKSPACE/shots/diagnose.log" ci-shots/ || true
