@@ -23,7 +23,25 @@ struct DialectView: View {
                     HeroCard {
                         VStack(alignment: .leading, spacing: 10) {
                             SectionTitle(title: "可选方言")
-                            if loading && options.isEmpty { LoadingBar() }
+                            // 2026-12-15：对齐 Android 的当前状态提示
+                            // `current` 是方言 code，从 options 里找它的 label
+                            if let cur = options.first(where: { $0.str("code") == current }),
+                               let label = cur.str("label"), !label.isEmpty {
+                                Text("当前：" + label)
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundStyle(Tokens.purpleDeep)
+                            }
+                            // 对齐 Android DialectActivity 的说明文案
+                            Text("选好后，小安回答时会换成这个口吻；血压、睡眠等数据和就医提示不会变。")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.sub)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if loading && options.isEmpty {
+                                Text("正在读取…")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
+                                LoadingBar()
+                            }
                             ForEach(Array(options.enumerated()), id: \.offset) { _, item in
                                 let code = item.str("code") ?? item.str("value") ?? ""
                                 let label = item.str("label") ?? item.str("name") ?? code
@@ -55,6 +73,14 @@ struct DialectView: View {
             .refreshable { await load() }
         }
         .navigationTitle("语音与方言")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Text("返回")
+                    .font(.system(size: 14))
+                    .foregroundStyle(Tokens.purpleDeep)
+                    .accessibilityLabel("返回")
+            }
+        }
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
     }
@@ -71,7 +97,7 @@ struct DialectView: View {
             options = (data["options"] as? [[String: Any]]) ?? []
             errorText = nil
         } catch {
-            errorText = "方言设置读取失败：\(error.localizedDescription)"
+            errorText = "读取失败：" + error.localizedDescription
         }
     }
 
@@ -87,10 +113,10 @@ struct DialectView: View {
                 "/api/v1/care/dialect", method: "PUT", body: body,
                 token: session.token, language: session.language))
             current = data.str("dialect") ?? code
-            message = "已切换到：\(data.str("label") ?? code)"
+            message = "已切换到：" + (data.str("label") ?? code)
             errorText = nil
         } catch {
-            errorText = "切换失败：\(error.localizedDescription)"
+            errorText = "保存失败：" + error.localizedDescription
         }
     }
 }
