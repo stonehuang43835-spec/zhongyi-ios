@@ -48,6 +48,11 @@ struct HealthStatusView: View {
     @State private var aiText: String = ""
     @State private var aiLoading = false
     @State private var aiError: String?
+    /// 2026-12-15：体质分析（对齐 Android `buildConstitution` / `computeConstitutionScores`）。
+    /// Android 的 `HealthAnalysisActivity`（1841 行）有 8 大区块，iOS 原来只有 4 个，
+    /// 缺「中医体质与五脏六腑」这一大块。
+    @State private var constitution: [String: Any] = [:]
+    @State private var constitutionLoaded = false
 
     var body: some View {
         ZStack {
@@ -59,6 +64,7 @@ struct HealthStatusView: View {
                     if !advice.isEmpty { adviceCard }
                     if !metricsQuickView.isEmpty { metricsCard }
                     weaknessCard
+                    constitutionCard
                     aiCard
                     Text("评分按“风险优先、数据不足不虚高”口径计算；本页只做康养参考，不构成诊断或治疗建议。")
                         .font(.system(size: 11))
@@ -264,8 +270,200 @@ struct HealthStatusView: View {
         return Array(lines.prefix(6))
     }
 
-    private var aiCard: some View {        HeroCard {
+    // MARK: 中医体质与五脏六腑（对齐 Android `buildConstitution`）
+
+    /// 九种体质（与 Android `CONSTITUTIONS` 数组逐字一致）。
+    private static let constitutions = [
+        "平和质", "气虚质", "阳虚质", "阴虚质", "痰湿质",
+        "湿热质", "血瘀质", "气郁质", "特禀质",
+    ]
+
+    /// 每种体质的养生建议（与 Android `adviceFor(index)` 逐条一致，index 从 1 开始）。
+    private static let constitutionAdvice: [Int: String] = [
+        1: "规律作息、少熬夜；八段锦/散步，山药小米粥。",
+        2: "注意保暖、温水泡脚；少生冷，生姜红枣茶少量。",
+        3: "少辛辣熬夜；银耳百合羹，避免大汗。",
+        4: "控油盐糖、增加活动；薏米赤小豆，晚餐七分饱。",
+        5: "少酒少辣、清淡饮食；规律运动，避免熬夜。",
+        6: "温和有氧、避免久坐；黑木耳/山楂少量。",
+        7: "规律运动与呼吸训练；玫瑰花茶，睡前减少屏幕。",
+        8: "避开过敏原；新食物少量尝试，必要时遵医嘱备药。",
+    ]
+
+    /// 脏腑顺序（对齐 Android `organScores` 的 Map 顺序）。
+    private static let organs = ["心", "肝", "脾", "肺", "肾"]
+
+    private var constitutionCard: some View {
+        HeroCard {
             VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "中医体质与五脏六腑")
+                Text("九种体质倾向 + 脏腑功能状态参考，不构成诊断")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if !constitutionLoaded {
+                    LoadingBar()
+                } else {
+                    // 体质标签
+                    let primary = constitution.str("primary") ?? ""
+                    let secondary = constitution.str("secondary") ?? ""
+                    if !primary.isEmpty {
+                        HStack(spacing: 6) {
+                            Chip(text: "主要：" + primary, tint: Tokens.purple)
+                            if !secondary.isEmpty {
+                                Chip(text: "兼夹：" + secondary, tint: Tokens.muted)
+                            }
+                        }
+                    } else {
+                        Text("还没有体质评估记录，可去「体质测试」做一次。")
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.sub)
+                    }
+
+                    // 九种体质倾向条（对齐 Android `constitutionBars`）
+                    let scores = constitutionScores
+                    if !scores.isEmpty {
+                        ForEach(Array(scores.enumerated()), id: \.offset) { _, item in
+                            constitutionBar(name: item.0, value: item.1)
+                        }
+                    }
+
+                    // 体质建议
+                    if let idx = constitutionIndex, let adv = Self.constitutionAdvice[idx] {
+                        HStack(alignment: .top, spacing: 6) {
+                            Image(systemName: "leaf")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.green)
+                                .padding(.top, 2)
+                            Text(adv)
+                                .font(.system(size: 12))
+                                .foregroundStyle(Tokens.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(.top, 2)
+                    }
+
+                    // 脏腑状态（用进度条代替 Android 的雷达图，符合 iOS 布局惯例）
+                    let organ = organScores
+                    if !organ.isEmpty {
+                        Text("脏腑功能参考")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Tokens.ink)
+                            .padding(.top, 4)
+                        ForEach(Array(organ.enumerated()), id: \.offset) { _, item in
+                            constitutionBar(name: item.0, value: item.1, tint: Tokens.hermes)
+                        }
+                    }
+
+                    // 去测体质入口（对齐 Android `constitutionButton`）
+                    NavigationLink { ConstitutionTestView() } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "pencil.and.list.clipboard")
+                            Text(constitution.str("primary") == nil
+                                 ? "去测体质" : "重新测体质")
+                        }
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 36)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 4)
+
+                    Text("脏腑分数由体质倾向与当前睡眠/心率/血氧/体温映射生成，"
+                         + "仅作中医健康参考，不是脏器功能检测；有不适请就医。")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .task { if !constitutionLoaded { await loadConstitution() } }
+    }
+
+    private func constitutionBar(name: String, value: Int,
+                                 tint: Color = Tokens.purple) -> some View {
+        HStack(spacing: 8) {
+            Text(name)
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub)
+                .frame(width: 52, alignment: .leading)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Tokens.border)
+                    Capsule()
+                        .fill(tint)
+                        .frame(width: geo.size.width * CGFloat(min(max(value, 0), 100)) / 100)
+                }
+            }
+            .frame(height: 6)
+            Text("\(value)")
+                .font(.system(size: 10))
+                .foregroundStyle(Tokens.muted)
+                .frame(width: 24, alignment: .trailing)
+        }
+    }
+
+    private var constitutionScores: [(String, Int)] {
+        var out: [(String, Int)] = []
+        let raw = constitution.obj("scores")
+        for (i, name) in Self.constitutions.enumerated() {
+            guard let v = raw.integer("c\(i + 1)") ?? raw.integer(name) else { continue }
+            out.append((name, v))
+        }
+        return out
+    }
+
+    private var constitutionIndex: Int? {
+        guard let primary = constitution.str("primary"), !primary.isEmpty else { return nil }
+        if let i = Self.constitutions.firstIndex(of: primary) {
+            // adviceFor 的 index 从 1 开始，且 1 对应「气虚质」（0 是平和质无建议）
+            return i == 0 ? nil : i
+        }
+        return nil
+    }
+
+    private var organScores: [(String, Int)] {
+        var out: [(String, Int)] = []
+        let raw = constitution.obj("organs")
+        for name in Self.organs {
+            guard let v = raw.integer(name) else { continue }
+            out.append((name, v))
+        }
+        return out
+    }
+
+    @MainActor
+    private func loadConstitution() async {
+        guard let memberId = session.memberId, !memberId.isEmpty else {
+            constitutionLoaded = true
+            return
+        }
+        if let data = try? await APIClient.payload(
+            "/api/v1/tongue/history?page=1&page_size=20&member_id=\(memberId)",
+            token: session.token, language: session.language) {
+            // 体质数据可能挂在 overview 或 tongue 历史里，两处都尝试
+            let dict = APIClient.dict(data)
+            let items = dict.listOfDicts("items")
+            var merged: [String: Any] = [:]
+            for item in items {
+                merged = item
+                break
+            }
+            if let c = merged["constitution"] as? [String: Any], !c.isEmpty {
+                constitution = c
+            }
+        }
+        if let c = overview["constitution"] as? [String: Any], !c.isEmpty {
+            constitution = c
+        }
+        constitutionLoaded = true
+    }
+
+    private var aiCard: some View {        HeroCard {            VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: "AI 解读")
                 if aiLoading {
                     LoadingBar()
