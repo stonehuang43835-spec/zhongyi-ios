@@ -23,6 +23,31 @@ struct RecordsCenterView: View {
     @State private var reparseId: String?
     @State private var message: String?
 
+    // 2026-12-15：补 Android `buildFamilyCard` / `buildMemberRow` /
+    // `showAddMemberDialog` / `showEditMemberDialog`（合计约 426 行）——
+    // iOS 原来**完全没有**家庭与成员管理。
+    @State private var families: [[String: Any]] = []
+    @State private var members: [[String: Any]] = []
+    @State private var showMemberDialog = false
+    @State private var editingMember: [String: Any]?
+    @State private var memberName = ""
+    @State private var memberRelation = "other"
+    @State private var memberGender = "unknown"
+    @State private var memberBirth = ""
+    @State private var memberPhone = ""
+    @State private var memberSaving = false
+    @State private var remainingSlots = 0
+
+    /// 关系选项（逐字对齐 Android `RELATION_LABELS` / `RELATION_VALUES`）。
+    private let relationOptions: [(String, String)] = [
+        ("本人", "self"), ("配偶", "spouse"), ("子女", "child"),
+        ("父母", "parent"), ("其他", "other"),
+    ]
+    /// 性别选项（逐字对齐 Android `GENDER_LABELS` / `GENDER_VALUES`）。
+    private let genderOptions: [(String, String)] = [
+        ("男", "male"), ("女", "female"), ("其他", "other"), ("未知", "unknown"),
+    ]
+
     init(initialTab: Tab = .exams) {
         _tab = State(initialValue: initialTab)
     }
@@ -33,6 +58,8 @@ struct RecordsCenterView: View {
             VStack(spacing: 10) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
+                        // 2026-12-15：家庭与成员卡（对齐 Android `buildFamilyCard`）
+                        familyCard
                         completenessCard
                         Picker("类型", selection: $tab) {
                             ForEach(Tab.allCases, id: \.self) { item in
@@ -78,6 +105,216 @@ struct RecordsCenterView: View {
     }
 
     // MARK: - 档案完整度
+
+    // MARK: - 家庭与成员（对齐 Android `buildFamilyCard` / `buildMemberRow`）
+
+    /// 家庭卡：成员列表 + 添加按钮 + 名额提示。
+    private var familyCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "家庭成员")
+
+                if members.isEmpty {
+                    Text("还没有成员记录。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                } else {
+                    ForEach(Array(members.enumerated()), id: \.offset) { _, m in
+                        memberRow(m)
+                    }
+                }
+
+                if remainingSlots <= 0 {
+                    Text("家庭名额已满")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.muted)
+                } else {
+                    Button {
+                        openMemberDialog(nil)
+                    } label: {
+                        Text("＋ 添加家庭成员")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 36)
+                            .background(Tokens.lavender)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .sheet(isPresented: $showMemberDialog) {
+            memberDialog
+        }
+    }
+
+    /// 成员行（对齐 Android `buildMemberRow`）。
+    private func memberRow(_ m: [String: Any]) -> some View {
+        let name = m.str("name") ?? ""
+        let phone = m.str("phone") ?? ""
+        return Button {
+            openMemberDialog(m)
+        } label: {
+            HStack(spacing: 8) {
+                IconCircle(systemName: "person",
+                           tint: m.str("id") == session.memberId
+                               ? Tokens.green : Tokens.purple)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name.isEmpty ? "未命名成员" : name)
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    if !phone.isEmpty {
+                        Text("手机号 " + phone)
+                            .font(.system(size: 10))
+                            .foregroundStyle(Tokens.sub)
+                    }
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.muted)
+            }
+            .padding(.vertical, 6)
+        }
+        .buttonStyle(.plain)
+    }
+
+    /// 添加 / 编辑成员表单（对齐 Android `showAddMemberDialog` + `showEditMemberDialog`）。
+    private var memberDialog: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    TextField("成员姓名（必填）", text: $memberName)
+                        .padding(10)
+                        .background(Tokens.background)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                    Text("与我的关系")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    chipRows(relationOptions, selected: memberRelation) { v in
+                        memberRelation = v
+                    }
+
+                    Text("性别")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    chipRows(genderOptions, selected: memberGender) { v in
+                        memberGender = v
+                    }
+
+                    TextField("生日（点击选择，可留空）", text: $memberBirth)
+                        .padding(10)
+                        .background(Tokens.background)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    TextField("手机号（可留空）", text: $memberPhone)
+                        .keyboardType(.phonePad)
+                        .padding(10)
+                        .background(Tokens.background)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+                    if let message {
+                        Text(message)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                    }
+
+                    PrimaryButton(title: memberSaving ? "保存中…" : "保存",
+                                  enabled: !memberSaving) {
+                        Task { await saveMember() }
+                    }
+                }
+                .padding(16)
+            }
+            .navigationTitle(editingMember == nil ? "添加家庭成员" : "编辑成员")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { showMemberDialog = false }
+                }
+            }
+        }
+    }
+
+    /// 按关系/性别的 chip 分行（Android `addChipRow` 的 SwiftUI 等价物）。
+    private func chipRows(_ options: [(String, String)], selected: String,
+                          action: @escaping (String) -> Void) -> some View {
+        let rows = stride(from: 0, to: options.count, by: 3).map {
+            Array(options[$0..<min($0 + 3, options.count)])
+        }
+        return VStack(alignment: .leading, spacing: 6) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                HStack(spacing: 6) {
+                    ForEach(row, id: \.1) { label, value in
+                        Button {
+                            action(value)
+                        } label: {
+                            Text(label)
+                                .font(.system(size: 12,
+                                              weight: selected == value ? .semibold : .regular))
+                                .foregroundStyle(selected == value ? .white : Tokens.purple)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 7)
+                                .background(selected == value ? Tokens.purple : Tokens.lavender)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+
+    private func openMemberDialog(_ member: [String: Any]?) {
+        editingMember = member
+        memberName = member?.str("name") ?? ""
+        memberRelation = member?.str("relation") ?? "other"
+        memberGender = member?.str("gender") ?? "unknown"
+        memberBirth = member?.str("birth_date") ?? ""
+        memberPhone = member?.str("phone") ?? ""
+        message = nil
+        showMemberDialog = true
+    }
+
+    /// 保存成员（新增走 `POST /api/v1/records/families/{id}/members`，
+    /// 编辑走 `PATCH /api/v1/records/members/{id}`，与 Android 一致）。
+    @MainActor
+    private func saveMember() async {
+        let name = memberName.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty else {
+            message = "请填写成员姓名"
+            return
+        }
+        memberSaving = true
+        defer { memberSaving = false }
+        var body: [String: Any] = ["name": name, "relation": memberRelation,
+                                   "gender": memberGender]
+        if !memberBirth.isEmpty { body["birth_date"] = memberBirth }
+        if !memberPhone.isEmpty { body["phone"] = memberPhone }
+        do {
+            if let editing = editingMember, let mid = editing.str("id"), !mid.isEmpty {
+                _ = try await APIClient.payload(
+                    "/api/v1/records/members/\(mid)",
+                    method: "PATCH", body: body,
+                    token: session.token, language: session.language)
+            } else {
+                let famId = families.first?.str("id") ?? ""
+                guard !famId.isEmpty else {
+                    message = "还没有家庭，请先创建"
+                    return
+                }
+                _ = try await APIClient.payload(
+                    "/api/v1/records/families/\(famId)/members",
+                    method: "POST", body: body,
+                    token: session.token, language: session.language)
+            }
+            showMemberDialog = false
+            await load()
+        } catch {
+            message = error.localizedDescription
+        }
+    }
 
     private var completenessCard: some View {
         HeroCard {
@@ -316,9 +553,29 @@ struct RecordsCenterView: View {
             documents = (try? await documentData) ?? []
             timeline = (try? await timelineData) ?? []
             errorText = nil
+            // 2026-12-15：家庭成员（对齐 Android `loadFamilies` / `loadMembers`）
+            await loadFamily()
         } catch {
             errorText = error.localizedDescription
         }
+    }
+
+    /// 加载家庭与成员列表（`GET /api/v1/records/families`）。
+    @MainActor
+    private func loadFamily() async {
+        guard let data = try? await APIClient.payload(
+            "/api/v1/records/families",
+            token: session.token, language: session.language) else { return }
+        let dict = APIClient.dict(data)
+        var list = dict.listOfDicts("families")
+        if list.isEmpty { list = dict.listOfDicts("items") }
+        families = list
+        guard let fam = list.first else { return }
+        members = fam.listOfDicts("members")
+        if members.isEmpty { members = dict.listOfDicts("members") }
+        // Android `remainingSlots`：家庭人数上限 - 现有成员数
+        let limit = fam.integer("member_limit") ?? fam.integer("max_members") ?? 0
+        remainingSlots = limit > 0 ? max(0, limit - members.count) : members.count
     }
 
     @MainActor
