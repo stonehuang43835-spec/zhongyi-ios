@@ -87,6 +87,25 @@ jobs:
           ls -ld hardware/ios/LingdongKangyang/LingdongKangyang 2>&1
           echo "=== ⑥ 仓库文件总数 ==="
           find hardware/ios/LingdongKangyang/LingdongKangyang -name '*.swift' | wc -l
+          echo "=== ⑦ pbxproj 文件引用（裸目录项）==="
+          PBX="hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj/project.pbxproj"
+          if [ -f "$PBX" ]; then
+            echo "-- PBXFileReference 总数:"
+            grep -c "isa = PBXFileReference" "$PBX" || true
+            echo "-- 名字恰好是 LingdongKangyang（无扩展名）的引用:"
+            grep -n 'path = LingdongKangyang;' "$PBX" | head -5 || true
+            echo "-- APIClient.swift 的引用:"
+            grep -n "APIClient.swift" "$PBX" | head -5 || true
+            echo "-- PBXGroup 里的 LingdongKangyang:"
+            grep -n 'name = LingdongKangyang;' "$PBX" | head -5 || true
+          else
+            echo "pbxproj 不存在: $PBX"
+          fi
+          echo "=== ⑧ 用 xcodebuild 列出源文件 ==="
+          cd hardware/ios/LingdongKangyang 2>/dev/null || true
+          xcodebuild -project LingdongKangyang.xcodeproj -target LingdongKangyang \
+            -showBuildSettings 2>/dev/null | grep -E "SRCROOT|PROJECT_DIR" | head -4 || true
+          cd "$GITHUB_WORKSPACE" 2>/dev/null || true
           echo "=== diagnose done ==="
           } 2>&1 | tee "$OUT"
 
