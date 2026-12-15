@@ -51,7 +51,7 @@ struct CheckupAnalysisDetailView: View {
                 .padding(16)
             }
         }
-        .navigationTitle("医学解读")
+        .navigationTitle("检查报告医学解读")
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -211,6 +211,14 @@ struct CheckupAnalysisDetailView: View {
                 Text("建议：" + advice)
                     .font(.system(size: 11))
                     .foregroundStyle(Tokens.purpleDeep)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            // 逐字对齐 Android：「报告结论还提及：」+ 附加结论
+            if let extra = it.str("conclusion_extra") ?? it.str("also_mentioned"),
+               !extra.isEmpty {
+                Text("报告结论还提及：" + extra)
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.sub)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

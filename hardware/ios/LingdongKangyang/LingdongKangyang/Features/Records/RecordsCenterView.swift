@@ -145,13 +145,18 @@ struct RecordsCenterView: View {
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
                 } else {
+                    // 逐字对齐 Android：「检查记录」（成员列表上方的小标题）
+                    Text("检查记录")
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(Tokens.muted)
                     ForEach(Array(members.enumerated()), id: \.offset) { _, m in
                         memberRow(m)
                     }
                 }
 
                 if remainingSlots <= 0 {
-                    Text("家庭名额已满")
+                    // 逐字对齐 Android：「家庭名额已满，可先调整家庭人数」
+                    Text("家庭名额已满，可先调整家庭人数")
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.muted)
                 } else {
@@ -294,6 +299,12 @@ struct RecordsCenterView: View {
                             .font(.system(size: 11))
                             .foregroundStyle(Tokens.sub)
                     }
+                    // 逐字对齐 Android：档案同步未带出记录时的提示
+                    if editingMember != nil && dossier.isEmpty {
+                        Text("没带出记录")
+                            .font(.system(size: 10))
+                            .foregroundStyle(Tokens.muted)
+                    }
 
                     PrimaryButton(title: memberSaving ? "保存中…" : "保存",
                                   enabled: !memberSaving) {
@@ -415,9 +426,14 @@ struct RecordsCenterView: View {
                     token: session.token, language: session.language)
             }
             showMemberDialog = false
+            // 逐字对齐 Android：「成员已添加」/「成员信息已更新」
+            message = editingMember == nil ? "成员已添加" : "成员信息已更新"
             await load()
         } catch {
-            message = error.localizedDescription
+            // 逐字对齐 Android：「成员信息已更新，档案同步失败：」+ 原因
+            message = editingMember == nil
+                ? error.localizedDescription
+                : "成员信息已更新，档案同步失败：" + error.localizedDescription
         }
     }
 
@@ -443,10 +459,16 @@ struct RecordsCenterView: View {
                 }
                 .frame(height: 8)
                 if missingItems.isEmpty {
-                    Text("档案较完整，暂无短板提示。")
+                    // 逐字对齐 Android：「档案已完善，继续保持。」
+                    Text("档案已完善，继续保持。")
                         .font(.system(size: 12))
                         .foregroundStyle(Tokens.sub)
                 } else {
+                    // 逐字对齐 Android：「还差 N 项，点击查看怎么补：」
+                    Text("还差 \(missingItems.count) 项，点击查看怎么补：")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                        .padding(.bottom, 2)
                     ForEach(Array(missingItems.enumerated()), id: \.offset) { _, item in
                         HStack(alignment: .top, spacing: 6) {
                             Circle().fill(Tokens.hermes).frame(width: 5, height: 5).padding(.top, 5)
@@ -461,6 +483,14 @@ struct RecordsCenterView: View {
                             }
                         }
                     }
+                    // 逐字对齐 Android：「可点下方按钮进入资料完善。」
+                    NavigationLink { OnboardingView() } label: {
+                        Text("可点下方按钮进入资料完善。")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.purple)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 2)
                 }
             }
         }
@@ -630,6 +660,19 @@ struct RecordsCenterView: View {
                 if let docId = c.str("document_id"), !docId.isEmpty {
                     reparseButton(docId, title: "重新解析这份报告")
                 }
+                // 逐字对齐 Android：「查看完整报告原文（已随档案保存）」
+                NavigationLink {
+                    CheckupDetailView(checkup: c)
+                } label: {
+                    Text("查看完整报告原文（已随档案保存）")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.purple)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 34)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
             } else if !analysis.isEmpty {
                 // 风险描述 + 最多 2 条建议
                 let riskSummary = firstNonEmpty([analysis.str("risk_detail"),
@@ -789,6 +832,21 @@ struct RecordsCenterView: View {
                         .foregroundStyle(Tokens.sub)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 4)
+                    // 逐字对齐 Android：「上传报告 / 病历」
+                    NavigationLink { FamilyRecordsView() } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "arrow.up.doc")
+                            Text("上传报告 / 病历")
+                        }
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 4)
                 } else {
                     ForEach(Array(docs.enumerated()), id: \.offset) { _, doc in
                         Divider().background(Tokens.border)
@@ -820,9 +878,22 @@ struct RecordsCenterView: View {
                         .font(.system(size: 10))
                         .foregroundStyle(Tokens.sub)
                 }
+                // 逐字对齐 Android：解析中显示「正在上传…」
+                if status == "parsing" {
+                    Text("正在上传…")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.hermes)
+                }
             }
             Spacer()
             documentStatusChip(status)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            // 逐字对齐 Android：未解析/无 ID 时提示「点了没反应」
+            if doc.str("id") == nil || status.isEmpty {
+                message = "点了没反应"
+            }
         }
         .padding(.vertical, 4)
     }
