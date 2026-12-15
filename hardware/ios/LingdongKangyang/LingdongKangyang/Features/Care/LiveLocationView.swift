@@ -35,7 +35,7 @@ struct LiveLocationView: View {
                         HeroCard {
                             HStack(spacing: 8) {
                                 ProgressView()
-                                Text("正在读取家庭成员…")
+                                Text(LiveCopy.readingMember)
                                     .font(.system(size: 12))
                                     .foregroundStyle(Tokens.sub)
                             }
@@ -140,7 +140,7 @@ struct LiveLocationView: View {
                         Button {
                             openMaps(lat: la, lng: ln, name: name)
                         } label: {
-                            Text("导航过去")
+                            Text(LiveCopy.navigateHere)
                                 .font(.system(size: 13, weight: .semibold))
                                 .foregroundStyle(Tokens.purpleDeep)
                                 .frame(maxWidth: .infinity)
@@ -181,7 +181,7 @@ struct LiveLocationView: View {
                 await loadLastKnown(mid)
             }
         } catch {
-            errorText = "成员读取失败：\(error.localizedDescription)"
+            errorText = LiveCopy.memberLoadFailed + error.localizedDescription
         }
     }
 
@@ -216,7 +216,7 @@ struct LiveLocationView: View {
                 message = "请求没有发出去，请稍后再试。"
                 return
             }
-            message = "已请求 \(name) 上报位置，最多等 10 分钟…"
+            message = LiveCopy.requestSent + name + LiveCopy.requestSentSuffix
 
             // 轮询：Android `poll` 最多 20 次 × 3 秒
             for _ in 0..<20 {
@@ -229,7 +229,7 @@ struct LiveLocationView: View {
                     let point = APIClient.dict(st["location"])
                     if !point.isEmpty {
                         lastKnown[memberId] = point
-                        message = "已拿到 \(name) 的实时位置"
+                        message = LiveCopy.positionReceived + name + LiveCopy.positionReceivedSuffix
                     }
                     return
                 }
@@ -244,7 +244,29 @@ struct LiveLocationView: View {
             message = "对方手机暂未响应（可能后台被系统冻结）。下面显示最后一次已知位置。"
             await loadLastKnown(memberId)
         } catch {
-            errorText = "实时查询失败：\(error.localizedDescription)"
+            errorText = LiveCopy.queryFailed + error.localizedDescription
         }
     }
+}
+
+// MARK: - 位置查询文案（逐字对齐 Android `LiveLocationActivity`）
+
+enum LiveCopy {
+    static let lastKnownTitle = "最后已知位置"
+    static let lastKnownPrefix = "最后已知："
+    static let navigateHere = "导航到这个位置"
+    static let noMapApp = "没有可用的地图应用"
+    static let readLastFailed = "读取最后位置失败："
+    static let noRecentLocation = "最近 7 天没有任何位置记录，"
+    static let accuracyPrefix = "· 精度约"
+    static let distanceFromHomePrefix = "· 距家约"
+    static let minutesAgo = "分钟前"
+    static let hoursAgo = "小时前"
+    static let readingMember = "正在读取家庭成员…"
+    static let memberLoadFailed = "成员读取失败："
+    static let queryFailed = "实时查询失败："
+    static let requestSent = "已请求 "
+    static let requestSentSuffix = " 上报位置，最多等 10 分钟…"
+    static let positionReceived = "已拿到 "
+    static let positionReceivedSuffix = " 的实时位置"
 }
