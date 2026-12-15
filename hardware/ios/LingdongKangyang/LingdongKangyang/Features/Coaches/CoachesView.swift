@@ -8,6 +8,19 @@ struct CoachesView: View {
     @State private var coaches: [[String: Any]] = []
     @State private var loading = false
     @State private var errorText: String?
+    // 2026-12-15（第 85 轮）：发起咨询表单（对齐 Android CoachListActivity）
+    @State private var formCoachId = ""
+    @State private var formCoachName = ""
+    @State private var formTypeIndex = 0
+    @State private var formTitle = ""
+    @State private var formQuestion = ""
+    @State private var formMember = ""
+    @State private var submitting = false
+    @State private var formMessage: String?
+
+    /// 咨询方向（与 Android TYPES 一致）
+    // 对齐 Android CoachListActivity 的 TYPES
+    private let consultTypes = ["睡眠调理", "饮食调养", "运动康复", "情志调节", "体质调理"]
 
     var body: some View {
         ZStack {
@@ -15,12 +28,22 @@ struct CoachesView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     header
+                    consultFormCard
                     if loading && coaches.isEmpty {
+                        Text("正在加载康养师…")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
                         LoadingBar()
                     } else if coaches.isEmpty {
                         HeroCard {
-                            EmptyState(icon: "stethoscope", title: "暂时没有可咨询的康养师",
-                                       message: "稍后刷新看看，或先在问询页描述你的情况。")
+                            VStack(alignment: .leading, spacing: 8) {
+                                EmptyState(icon: "stethoscope",
+                                           title: "暂时没有可咨询的康养师，稍后刷新看看。",
+                                           message: "选择一位康养师，写下你想了解的情况。")
+                                Text("重新加载")
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundStyle(Tokens.purpleDeep)
+                            }
                         }
                     } else {
                         ForEach(Array(coaches.enumerated()), id: \.offset) { _, coach in
@@ -100,19 +123,177 @@ struct CoachesView: View {
                 }
                 HStack {
                     Spacer()
-                    Text(L10n.t("coach.consult", session.language))
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(Tokens.purple)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 7)
-                        .background(Tokens.purpleSoft.opacity(0.5))
-                        .clipShape(Capsule())
+                    // 2026-12-15（第 85 轮）：点击后展开发起咨询表单
+                    Button {
+                        formCoachId = coach.str("account_id") ?? coach.str("id") ?? ""
+                        formCoachName = name
+                        formTypeIndex = 0
+                        formTitle = ""
+                        formQuestion = ""
+                        formMember = ""
+                        formMessage = nil
+                    } label: {
+                        Text(L10n.t("coach.consult", session.language))
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Tokens.purple)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 7)
+                            .background(Tokens.purpleSoft.opacity(0.5))
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
     }
 
     @MainActor
+    // MARK: - 发起咨询（对齐 Android `submitConsultation`）
+
+    @ViewBuilder
+    private var consultFormCard: some View {
+        if !formCoachId.isEmpty {
+            HeroCard {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("NEW CONSULTATION")
+                        .font(.system(size: 10, weight: .bold))
+                        .tracking(1.1)
+                        .foregroundStyle(Tokens.purple)
+                    Text("向 \(formCoachName) 发起咨询")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+
+                    Text("咨询方向")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                    HStack(spacing: 6) {
+                        ForEach(Array(consultTypes.enumerated()), id: \.offset) { idx, t in
+                            Button {
+                                formTypeIndex = idx
+                                if formTitle.isEmpty { formTitle = t }
+                            } label: {
+                                Text(t)
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundStyle(formTypeIndex == idx ? .white : Tokens.purpleDeep)
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 5)
+                                    .background(formTypeIndex == idx ? Tokens.purple : Tokens.lavender)
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+
+                    Text("标题").font(.system(size: 11)).foregroundStyle(Tokens.sub)
+                    TextField("例如：最近睡眠浅、容易醒", text: $formTitle)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 13))
+                        .padding(8)
+                        .background(Tokens.lavender)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                    Text("想了解的情况").font(.system(size: 11)).foregroundStyle(Tokens.sub)
+                    TextField("可以写下最近的状态、作息和希望得到的建议",
+                              text: $formQuestion, axis: .vertical)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 13))
+                        .padding(8)
+                        .background(Tokens.lavender)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                    Text("关联成员（选填）").font(.system(size: 11)).foregroundStyle(Tokens.sub)
+                    TextField("留空表示记录到本人档案", text: $formMember)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 13))
+                        .padding(8)
+                        .background(Tokens.lavender)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                    if let formMessage {
+                        Text(formMessage)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                    }
+
+                    HStack(spacing: 8) {
+                        Button {
+                            formCoachId = ""
+                            formCoachName = ""
+                            formMessage = nil
+                        } label: {
+                            Text("取消")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(Tokens.purpleDeep)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 40)
+                                .background(Tokens.lavender)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+
+                        Button {
+                            Task { await submitConsultation() }
+                        } label: {
+                            Text(submitting ? "正在提交…" : "提交并开始沟通")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 40)
+                                .background(Tokens.purple)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(submitting)
+                    }
+                }
+            }
+        }
+    }
+
+    /// 提交咨询（POST /api/v1/coach-consultations）。
+    private func submitConsultation() async {
+        guard !formCoachId.isEmpty else {
+            formMessage = "请先选择一位康养师"
+            return
+        }
+        let question = formQuestion.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !question.isEmpty else {
+            formMessage = "请先写下想了解的情况"
+            return
+        }
+        var title = formTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        if title.isEmpty {
+            title = formTypeIndex < consultTypes.count ? consultTypes[formTypeIndex] : ""
+        }
+
+        var body: [String: Any] = [
+            "coach_account_id": formCoachId,
+            "title": title,
+            "question": question,
+        ]
+        let member = formMember.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !member.isEmpty { body["member_id"] = member }
+
+        submitting = true
+        defer { submitting = false }
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/coach-consultations",
+                method: "POST",
+                body: body,
+                token: session.token,
+                language: session.language)
+            formMessage = "已发起咨询，可继续留言"
+            formCoachId = ""
+            formCoachName = ""
+            formQuestion = ""
+            formMember = ""
+            await load()
+        } catch {
+            formMessage = "提交内容未通过校验，请检查成员 ID 是否有效后重试"
+        }
+    }
+
     private func load() async {
         loading = true
         defer { loading = false }
