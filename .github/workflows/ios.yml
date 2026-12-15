@@ -113,28 +113,29 @@ jobs:
 
       - name: Dump rendered element inventory
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
+        working-directory: hardware/ios/LingdongKangyang
         run: |
           set +e
           DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl boot "$DEVICE" 2>/dev/null
           xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -1
-          mkdir -p shots
+          mkdir -p "$GITHUB_WORKSPACE/shots"
           # 采集 SwiftUI 真实渲染出的元素清单（可访问性树），
           # 用于与 Android 源码文案做结构化比对，而不是靠人眼看截图。
           xcodebuild test \
-            -project hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj \
+            -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "id=$DEVICE" \
-            -derivedDataPath hardware/ios/LingdongKangyang/build-test \
+            -derivedDataPath build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             -only-testing:LingdongKangyangUITests/ElementDumpTests \
-            2>&1 | tee shots/elements-raw.log > /dev/null
-          grep -a "^ELEM|" shots/elements-raw.log | sort -u > shots/elements.log || true
+            2>&1 | tee $GITHUB_WORKSPACE/shots/elements-raw.log > /dev/null
+          grep -a "^ELEM|" $GITHUB_WORKSPACE/shots/elements-raw.log | sort -u > $GITHUB_WORKSPACE/shots/elements.log || true
           echo "=== element inventory ==="
-          wc -l shots/elements.log
-          head -5 shots/elements.log || true
+          wc -l $GITHUB_WORKSPACE/shots/elements.log
+          head -5 $GITHUB_WORKSPACE/shots/elements.log || true
 
       # 2026-12-15：元素采集一结束就把 elements.log 推上去。
       # 原因：timeout-minutes 触发是**强制终止**，连 if: always() 都不执行，
@@ -171,33 +172,34 @@ jobs:
 
       - name: Run interaction UI tests
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
+        working-directory: hardware/ios/LingdongKangyang
         run: |
           set +e
           DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
           echo "device=$DEVICE"
           xcrun simctl boot "$DEVICE" 2>/dev/null
           xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2
-          mkdir -p shots
+          mkdir -p "$GITHUB_WORKSPACE/shots"
           # XCUITest 会真的点击界面，验证「点下去会不会跳页/状态是否刷新」。
           # 这是 simctl 截图做不到的部分。
           xcodebuild test \
-            -project hardware/ios/LingdongKangyang/LingdongKangyang.xcodeproj \
+            -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "id=$DEVICE" \
-            -derivedDataPath hardware/ios/LingdongKangyang/build-test \
+            -derivedDataPath build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
             -only-testing:LingdongKangyangUITests \
-            2>&1 | tee shots/uitest.log
+            2>&1 | tee $GITHUB_WORKSPACE/shots/uitest.log
           # 不要 tail 截断：测试自己 print 的可访问性树在日志中段，
           # 截断会让诊断信息全部丢失（2026-12-14 实际踩过）。
           echo "=== UI test result ==="
-          grep -E "Test Suite .* (passed|failed)|Executed [0-9]+ test" shots/uitest.log | tail -10 || true
+          grep -E "Test Suite .* (passed|failed)|Executed [0-9]+ test" $GITHUB_WORKSPACE/shots/uitest.log | tail -10 || true
           echo "=== FAILURES ==="
-          grep -E "error: -\[" shots/uitest.log | head -20 || true
+          grep -E "error: -\[" $GITHUB_WORKSPACE/shots/uitest.log | head -20 || true
           echo "=== ACCESSIBILITY TREE SECTIONS ==="
-          grep -c "ACCESSIBILITY TREE" shots/uitest.log || echo 0
+          grep -c "ACCESSIBILITY TREE" $GITHUB_WORKSPACE/shots/uitest.log || echo 0
           # 把 App 的 os_log 也收进来，便于确认页面是否真的渲染
           # 2026-12-14：不能再用 tail -200 —— 崩溃时 UIKit 噪声会把
           # App 自己打的 [DemoMode] 诊断全冲掉，导致永远看不到崩溃前最后一个 path。
@@ -205,13 +207,13 @@ jobs:
           xcrun simctl spawn "$DEVICE" log show --last 10m \
             --predicate 'process == "LingdongKangyang"' 2>/dev/null \
             | grep -a -E 'DemoMode|Fatal error|Dictionary|crash|Exception|precondition' \
-            >> shots/uitest-app.log || true
+            >> $GITHUB_WORKSPACE/shots/uitest-app.log || true
           xcrun simctl spawn "$DEVICE" log show --last 10m \
             --predicate 'process == "LingdongKangyang"' 2>/dev/null \
-            | grep -a -F '[DemoMode]' > shots/demomode.log || true
+            | grep -a -F '[DemoMode]' > $GITHUB_WORKSPACE/shots/demomode.log || true
           echo "=== demomode.log ==="
-          wc -l shots/demomode.log || true
-          tail -40 shots/demomode.log || true
+          wc -l $GITHUB_WORKSPACE/shots/demomode.log || true
+          tail -40 $GITHUB_WORKSPACE/shots/demomode.log || true
 
       - name: Boot simulator and capture screenshots
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
