@@ -221,6 +221,12 @@ jobs:
           if [ -f shots/elements-raw.log ]; then
             cp shots/elements-raw.log ci-shots/ || true
           fi
+          # 2026-12-15（第 96 轮）：诊断输出也在这里早推，不必等最后的截图步骤。
+          if [ -f shots/diagnose.log ]; then
+            cp shots/diagnose.log ci-shots/ || true
+            echo "=== diagnose.log ==="
+            cat shots/diagnose.log || true
+          fi
           git add -f ci-shots
           git commit -m "elements ${{ github.run_id }}" || echo "nothing to commit"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-shots || echo "push failed"
