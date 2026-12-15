@@ -26,6 +26,9 @@ struct EcgMeasureView: View {
     @State private var aiInterpretation = ""
     @State private var aiLoading = false
     @State private var aiIsFallback = false
+    /// 2026-12-15：SDK 返回的诊断字段（QRS/PWV/ST/四项风险/诊断码）。
+    /// 由 `finish()` 从 `VPECGTestResultReportModle` 填充。
+    @State private var sdkDiagnosis: [String: Any] = [:]
 
     private var connected: Bool {
         WearableAutoSync.shared.service.isConnected
@@ -213,11 +216,11 @@ struct EcgMeasureView: View {
 
     /// 从当前测量状态组装诊断报告。
     ///
-    /// <p>iOS 目前只从 SDK 拿到心率/HRV/QT；QRS/PWV/ST/诊断码/风险指数
-    /// 需要 SDK 的 `VPDiagnosis` 对象，这里先按已有字段组装，
-    /// 缺失项按 Android 同口径显示 `--` 或整段隐藏。</p>
+    /// <p>2026-12-15：已真正接入 SDK —— `finish()` 从
+    /// `VPECGTestResutHandle.resultReport(with:)` 取 QRS/PWV/ST/四项风险，
+    /// 从 `result(with:)` 取分类诊断码。缺失项仍按 Android 同口径隐藏。</p>
     private var diagnosisReport: EcgDiagnosisReport {
-        var dict: [String: Any] = [:]
+        var dict = sdkDiagnosis
         if let hr = heartRate { dict["hr"] = hr }
         if let h = hrv { dict["hrv"] = h }
         if let q = qt { dict["qt"] = q }
@@ -319,6 +322,33 @@ struct EcgMeasureView: View {
             if let hr = Int(model.aveHeart) { heartRate = hr }
             if let value = Int(model.aveHrv) { hrv = value }
             if let value = Int(model.aveQT) { qt = value }
+            // 2026-12-15：真正接入 SDK 诊断 —— Android 的 `VPDiagnosis` 在 iOS 侧
+            // 对应 `VPECGTestResutHandle.resultReport(with:)`，返回
+            // `VPECGTestResultReportModle`，含疾病/心肌炎/冠心病/动脉硬化四项风险
+            // 与 QRS/PWV/ST 等间期。此前只取了心率/HRV/QT，导致这四段恒为空。
+            if let report = VPECGTestResutHandle.resultReport(with: model) {
+                var dict = sdkDiagnosis
+                dict["qrs"] = Int(report.qrsTime ?? "") ?? 0
+                dict["pwv"] = Int(report.pwvMeanVal ?? "") ?? 0
+                // ST 是「乘 100 取整」的整数，还原成 mv
+                if let stInt = Int(report.stMeanAmp ?? "") {
+                    dict["st"] = Double(stInt) / 100.0
+                }
+                dict["disease_risk"] = Int(report.diseaseRisk ?? "") ?? 0
+                dict["myocarditis_risk"] = Int(report.myocarditisRisk ?? "") ?? 0
+                dict["chd_risk"] = Int(report.chdRisk ?? "") ?? 0
+                dict["angiosclerotic_risk"] = Int(report.angiosclerosisRisk ?? "") ?? 0
+                sdkDiagnosis = dict
+            }
+            // 分类诊断（32 种疾病风险等级）：resultWithModel 返回逐个结果对象
+            if let results = VPECGTestResutHandle.result(with: model) as? [VPECGTestResultModle] {
+                let codes = results.compactMap { $0.diseaseState != 0 ? Int($0.diseaseState) : nil }
+                if !codes.isEmpty {
+                    var dict = sdkDiagnosis
+                    dict["codes"] = codes
+                    sdkDiagnosis = dict
+                }
+            }
         }
         // 测量完成后渲染一次分享图（对齐 Android 导出 PNG 报告的时机）
         if !samples.isEmpty {
