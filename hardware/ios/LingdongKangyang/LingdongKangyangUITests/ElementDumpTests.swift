@@ -33,7 +33,7 @@ final class ElementDumpTests: XCTestCase {
         "guide", "weekly", "scripts", "burnout", "dialect", "clinical", "firstcheck", "ecg", "constitutiontest",
         "women", "medicine", "privatekb", "voicehistory", "voicecommand",
         "voice", "consent", "privacy", "privacysettings", "monitor", "alerts", "escalations",
-        "userescalation", "anomaly", "medication", "extrametric", "wakephrase",
+        "userescalation", "anomaly", "medication", "remindersettings", "extrametric", "wakephrase",
         "consultationchat", "background",
         // 用户端 · 其它
         "coach", "hub", "otherservices", "about", "legal", "avatar",

@@ -210,6 +210,8 @@ struct MainTabView: View {
         // 2026-12-14：本轮新增 19 页的截图路由（供 CI `-demoRoute` 驱动，
         // 否则这些页面永远没有布局证据）。命名与 CI workflow 的 ROUTES 一一对应。
         case "medication": MedicationRecordView()
+        // 2026-12-15：提醒设置（全程序 14 类提醒，语音/文字可选）
+        case "remindersettings": ReminderSettingsView()
         case "consultationchat": ConsultationChatView(mode: "user", consultationId: "demo-c1")
         case "extrametric": ExtraMetricDetailView(metricType: "met", metricLabel: "MET", metricUnit: "MET")
         case "wearable": WearableNativeView()

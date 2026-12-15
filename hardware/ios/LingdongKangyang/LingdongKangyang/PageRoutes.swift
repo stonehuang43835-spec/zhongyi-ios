@@ -100,6 +100,8 @@ enum PageRoutes {
     static let main = "home"
     /// MedicationRecordActivity → medicationRecordView
     static let medication_record = "medicationRecord"
+    /// ReminderSettingsActivity → ReminderSettingsView（2026-12-15：全程序 14 类提醒设置）
+    static let reminder_settings = "reminderSettings"
     /// MedicineConsultActivity → medicineConsultView
     static let medicine_consult = "medicineConsult"
     /// MembershipActivity → membershipView
@@ -216,6 +218,7 @@ enum PageRoutes {
         "LoginActivity": "login",
         "MainActivity": "home",
         "MedicationRecordActivity": "medicationRecord",
+        "ReminderSettingsActivity": "reminderSettings",
         "MedicineConsultActivity": "medicineConsult",
         "MembershipActivity": "membership",
         "MetricDetailActivity": "metricDetail",

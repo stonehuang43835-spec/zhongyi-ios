@@ -53,6 +53,10 @@ struct HealthStatusView: View {
     /// 缺「中医体质与五脏六腑」这一大块。
     @State private var constitution: [String: Any] = [:]
     @State private var constitutionLoaded = false
+    /// 2026-12-15：每日健康数据（对齐 Android `buildDailyEvidence` 的 `/daily-reports`）。
+    @State private var dailyReports: [[String: Any]] = []
+    @State private var dailyLoading = false
+    @State private var dailyLoaded = false
 
     var body: some View {
         ZStack {
@@ -66,6 +70,7 @@ struct HealthStatusView: View {
                     weaknessCard
                     constitutionCard
                     regimenCard
+                    dailyEvidenceCard
                     aiCard
                     Text("评分按“风险优先、数据不足不虚高”口径计算；本页只做康养参考，不构成诊断或治疗建议。")
                         .font(.system(size: 11))
@@ -645,6 +650,127 @@ struct HealthStatusView: View {
             return ["新食物少量尝试，记录反应；避开已知过敏原。"]
         }
         return ["均衡饮食即可：粗细搭配、少油少盐、每日蔬果 500g 左右。"]
+    }
+
+    // MARK: 每日健康数据（体质佐证）—— 对齐 Android `buildDailyEvidence`
+
+    private var dailyEvidenceCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "每日健康数据（体质佐证）")
+                Text("最近 7 天上报的症状 / 睡眠感受 / 情绪 / 饮食")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if dailyLoading {
+                    LoadingBar()
+                } else if dailyReports.isEmpty {
+                    Text("最近 7 天暂无每日上报。每天记录症状、睡眠感受和情绪，"
+                         + "体质判断会更贴近你当前状态。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                    NavigationLink { DailyReportView() } label: {
+                        Text("去上报今天的情况")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .padding(.horizontal, 12)
+                            .frame(height: 34)
+                            .background(Tokens.lavender)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 4)
+                } else {
+                    // 最近一次上报摘要（对齐 Android 的「最近上报：… · 症状：…」）
+                    let latest = dailyReports[0]
+                    Text(dailySummaryLine(latest))
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    // 最近 7 天列表（Android 只显示最新一条摘要，这里补充日期列表）
+                    ForEach(Array(dailyReports.prefix(7).enumerated()), id: \.offset) { _, item in
+                        HStack(spacing: 6) {
+                            Circle().fill(Tokens.purple).frame(width: 4, height: 4)
+                            Text(dailyDate(item))
+                                .font(.system(size: 10))
+                                .foregroundStyle(Tokens.sub)
+                            if !dailySymptoms(item).isEmpty {
+                                Text("· " + dailySymptoms(item))
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.muted)
+                                    .lineLimit(1)
+                            }
+                            Spacer()
+                        }
+                    }
+                }
+            }
+        }
+        .task { if !dailyLoaded { await loadDailyReports() } }
+    }
+
+    /// 「最近上报：日期 · 症状：… · 睡眠：… · 情绪：… · 备注：…」（对齐 Android `renderDailyEvidence`）
+    private func dailySummaryLine(_ report: [String: Any]) -> String {
+        var parts: [String] = []
+        let date = dailyDate(report)
+        parts.append("最近上报：" + (date.isEmpty ? "最近一次" : date))
+        let symptoms = dailySymptoms(report)
+        if !symptoms.isEmpty { parts.append("症状：" + brief(symptoms, 60)) }
+        if let sleep = report.str("sleep_feel"), !sleep.isEmpty {
+            parts.append("睡眠：" + brief(sleep, 40))
+        }
+        if let mood = report.str("mood"), !mood.isEmpty {
+            parts.append("情绪：" + brief(mood, 30))
+        }
+        if let notes = report.str("notes"), !notes.isEmpty {
+            parts.append("备注：" + brief(notes, 50))
+        }
+        return parts.joined(separator: " · ")
+    }
+
+    private func dailyDate(_ report: [String: Any]) -> String {
+        report.str("report_date") ?? report.str("date") ?? ""
+    }
+
+    /// 症状名拼接（对齐 Android `symptomText`：兼容字符串数组与 `{name:...}` 对象数组）
+    private func dailySymptoms(_ report: [String: Any]) -> String {
+        guard let list = report["symptoms"] as? [Any] else { return "" }
+        var names: [String] = []
+        for item in list {
+            if let text = APIClient.string(item), !text.isEmpty {
+                names.append(text)
+            } else if let dict = item as? [String: Any],
+                      let name = dict.str("name"), !name.isEmpty {
+                names.append(name)
+            }
+        }
+        return names.joined(separator: "、")
+    }
+
+    private func brief(_ text: String, _ limit: Int) -> String {
+        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        return t.count > limit ? String(t.prefix(limit)) + "…" : t
+    }
+
+    @MainActor
+    private func loadDailyReports() async {
+        guard let memberId = session.memberId, !memberId.isEmpty else { return }
+        dailyLoading = true
+        defer {
+            dailyLoading = false
+            dailyLoaded = true
+        }
+        if let data = try? await APIClient.payload(
+            "/api/v1/records/members/\(memberId)/daily-reports?limit=7",
+            token: session.token, language: session.language) {
+            let dict = APIClient.dict(data)
+            var items = dict.listOfDicts("items")
+            if items.isEmpty { items = dict.listOfDicts("reports") }
+            dailyReports = items
+        }
     }
 
     private var aiCard: some View {        HeroCard {            VStack(alignment: .leading, spacing: 10) {

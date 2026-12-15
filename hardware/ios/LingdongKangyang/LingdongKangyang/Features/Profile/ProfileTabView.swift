@@ -180,6 +180,10 @@ struct ProfileTabView: View {
                 navRow(L10n.t("medication.title", session.language), "list.bullet.clipboard.fill",
                        L10n.t("medication.entryTrailing", session.language), MedicationRecordView())
                 Divider().background(Tokens.border)
+                // 2026-12-15 用户要求：提醒设置覆盖全程序所有提醒（14 类，语音/文字可选）
+                navRow(L10n.t("reminder.title", session.language), "bell.badge.fill",
+                       L10n.t("reminder.safetyNote", session.language), ReminderSettingsView())
+                Divider().background(Tokens.border)
                 navRow("我的知识库", "tray.full.fill", "私库资料 / 提问", PrivateKbView())
                 Divider().background(Tokens.border)
                 navRow("本周小结", "chart.bar.doc.horizontal.fill", "本周身体与睡眠回顾", WeeklyStoryView())

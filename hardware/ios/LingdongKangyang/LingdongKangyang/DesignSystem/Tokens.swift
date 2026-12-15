@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 设计 tokens 与 Android `care_*` 一一对应，见 docs/cross-platform-ui-parity.md。
 enum Tokens {
@@ -21,6 +21,12 @@ enum Tokens {
 
     static let radius: CGFloat = 22
     static let padding: CGFloat = 16
+
+    // 2026-12-15：`ReminderSettingsView` 引用了这两个圆角常量，
+    // 但 Tokens 里原本只有 `radius`。补齐以保持视觉层级一致
+    // （卡片 18 / 输入框 12，与 Android NativeUi 的 card / input 圆角对应）。
+    static let radiusCard: CGFloat = 18
+    static let radiusInput: CGFloat = 12
 }
 
 extension Color {

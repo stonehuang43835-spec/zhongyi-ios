@@ -85,6 +85,7 @@ struct DemoRouteDestination: View {
 
         // 2026-12-13/14 新增 19 页的截图路由
         case "medication": MedicationRecordView()
+        case "remindersettings": ReminderSettingsView()
         case "consultationchat":
             ConsultationChatView(mode: "user", consultationId: "demo-c1")
         case "extrametric":
