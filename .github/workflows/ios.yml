@@ -119,7 +119,10 @@ jobs:
           set +e
           DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
           xcrun simctl boot "$DEVICE" 2>/dev/null
-          xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -1
+          # 2026-12-15（第 85 轮）：bootstatus 无内置超时，卡住会阻塞到 job 超时。
+          # 用 perl alarm 包一层，最多等 300 秒。
+          perl -e 'alarm 300; exec @ARGV' xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -1 \
+            || echo "bootstatus timeout (300s)"
           mkdir -p "$GITHUB_WORKSPACE/shots"
           # 2026-12-15（第 82 轮）：干净目录 + SWIFT_USE_INTEGRATED_DRIVER=NO。
           rm -rf build-test
@@ -196,7 +199,9 @@ jobs:
           DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
           echo "device=$DEVICE"
           xcrun simctl boot "$DEVICE" 2>/dev/null
-          xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2
+          # 2026-12-15（第 85 轮）：同上，加 300 秒超时。
+          perl -e 'alarm 300; exec @ARGV' xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2 \
+            || echo "bootstatus timeout (300s)"
           mkdir -p "$GITHUB_WORKSPACE/shots"
           # 2026-12-15（第 82 轮）：干净目录 + SWIFT_USE_INTEGRATED_DRIVER=NO。
           rm -rf build-test
@@ -256,7 +261,9 @@ jobs:
           DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
           echo "device=$DEVICE"
           xcrun simctl boot "$DEVICE" 2>/dev/null
-          xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2
+          # 2026-12-15（第 85 轮）：同上，加 300 秒超时。
+          perl -e 'alarm 300; exec @ARGV' xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2 \
+            || echo "bootstatus timeout (300s)"
           APP="hardware/ios/LingdongKangyang/build/Build/Products/Debug-iphonesimulator/LingdongKangyang.app"
           ls -d "$APP" || true
           xcrun simctl install "$DEVICE" "$APP" 2>&1 | tail -3
