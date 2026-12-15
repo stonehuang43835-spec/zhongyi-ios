@@ -111,29 +111,6 @@ jobs:
           git commit -m "ci log early ${{ github.run_id }}" || echo "nothing to commit"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-logs
 
-      # 2026-12-15（第 63 轮）：test 前先用同一个 derivedData 跑一次 build。
-      # 原因：`xcodebuild test` 会对 Assets.xcassets 报
-      #   error: None of the input catalogs contained a matching ... named "AppIcon"
-      #   warning: Failed to read file attributes ... No such file or directory
-      # 而 `xcodebuild build` 用同一份工程、同一个 working-directory、
-      # 同样的 actool 参数却完全成功（run 49540428866 已证实）。
-      # 先用 build 把 asset catalog 产物预热到 build-test，test 复用即可绕开。
-      - name: Pre-build for test derived data
-        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
-        working-directory: hardware/ios/LingdongKangyang
-        run: |
-          set +e
-          xcodebuild \
-            -project LingdongKangyang.xcodeproj \
-            -scheme LingdongKangyang \
-            -sdk iphonesimulator \
-            -configuration Debug \
-            -derivedDataPath build-test \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            build 2>&1 | tail -20
-          echo "=== pre-build done (actool 产物已预热到 build-test) ==="
 
       - name: Dump rendered element inventory
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
@@ -144,6 +121,10 @@ jobs:
           xcrun simctl boot "$DEVICE" 2>/dev/null
           xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -1
           mkdir -p "$GITHUB_WORKSPACE/shots"
+          # 2026-12-15（第 65 轮）：预先创建 test 的 derivedData 根目录。
+          # actool 报 `Failed to read file attributes ... No such file or directory`
+          # 时，输出根目录 build-test 尚不存在；先建好可避开这条竞争路径。
+          mkdir -p build-test
           # 采集 SwiftUI 真实渲染出的元素清单（可访问性树），
           # 用于与 Android 源码文案做结构化比对，而不是靠人眼看截图。
           xcodebuild test \
@@ -204,6 +185,10 @@ jobs:
           xcrun simctl boot "$DEVICE" 2>/dev/null
           xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2
           mkdir -p "$GITHUB_WORKSPACE/shots"
+          # 2026-12-15（第 65 轮）：预先创建 test 的 derivedData 根目录。
+          # actool 报 `Failed to read file attributes ... No such file or directory`
+          # 时，输出根目录 build-test 尚不存在；先建好可避开这条竞争路径。
+          mkdir -p build-test
           # XCUITest 会真的点击界面，验证「点下去会不会跳页/状态是否刷新」。
           # 这是 simctl 截图做不到的部分。
           xcodebuild test \
