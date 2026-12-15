@@ -43,6 +43,16 @@ struct RecordsCenterView: View {
     @State private var memberIdBound = false
     @State private var memberNationality = "CN"
     @State private var memberCity = ""
+    // 2026-12-15：记录中心的功能缺口（Android 有、iOS 原缺）
+    /// 正在解析的文档 ID（对齐 Android `parsingDocumentId`）
+    @State private var parsingDocumentId = ""
+    @State private var parsePercent = 5
+    /// 正在加载原文的文档 ID
+    @State private var loadingDocId: String?
+    /// 报告原文弹窗（对齐 Android `showReportTextDialog`）
+    @State private var reportTextView: ReportTextPayload?
+    /// 解析失败弹窗（对齐 Android `showFailedDocumentDialog`）
+    @State private var failedDocument: [String: Any]?
 
     /// 关系选项（逐字对齐 Android `RELATION_LABELS` / `RELATION_VALUES`）。
     private let relationOptions: [(String, String)] = [
@@ -128,6 +138,35 @@ struct RecordsCenterView: View {
         .navigationTitle(L10n.t("records.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
+        // 2026-12-15：报告原文（对齐 Android `showReportTextDialog`）
+        .sheet(item: $reportTextView) { payload in
+            ReportTextSheet(title: payload.title, text: payload.text)
+        }
+        // 2026-12-15：解析失败（对齐 Android `showFailedDocumentDialog`）
+        .confirmationDialog(
+            (failedDocument?.str("title").flatMap { $0.isEmpty ? nil : $0 }) ?? "文档解析失败",
+            isPresented: Binding(
+                get: { failedDocument != nil },
+                set: { if !$0 { failedDocument = nil } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button("仍然归档") {
+                if let id = failedDocument?.str("id") { Task { await reparseDoc(id, force: true) } }
+                failedDocument = nil
+            }
+            Button("重新解析") {
+                if let id = failedDocument?.str("id") { Task { await reparseDoc(id, force: false) } }
+                failedDocument = nil
+            }
+            Button("取消", role: .cancel) { failedDocument = nil }
+        } message: {
+            let reason = (failedDocument?.str("error") ?? "")
+                .trimmingCharacters(in: .whitespaces)
+            Text((reason.isEmpty ? "解析失败，未说明原因" : reason)
+                 + "\n\n若确认这份报告属于该成员，可选择「仍然归档」跳过姓名校验；"
+                 + "否则请重新上传清晰版本。")
+        }
     }
 
     // MARK: - 档案完整度
@@ -848,6 +887,23 @@ struct RecordsCenterView: View {
                     .buttonStyle(.plain)
                     .padding(.top, 4)
                 } else {
+                    // 2026-12-15：解析进度（对齐 Android `parsingDocumentId` 那段）
+                    if !parsingDocumentId.isEmpty {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("正在解析文档…")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.purpleDeep)
+                            GeometryReader { proxy in
+                                ZStack(alignment: .leading) {
+                                    Capsule().fill(Tokens.border)
+                                    Capsule().fill(Tokens.purple)
+                                        .frame(width: proxy.size.width * CGFloat(parsePercent) / 100)
+                                }
+                            }
+                            .frame(height: 6)
+                        }
+                        .padding(.top, 4)
+                    }
                     ForEach(Array(docs.enumerated()), id: \.offset) { _, doc in
                         Divider().background(Tokens.border)
                         documentRow(doc)
@@ -890,8 +946,16 @@ struct RecordsCenterView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture {
-            // 逐字对齐 Android：未解析/无 ID 时提示「点了没反应」
-            if doc.str("id") == nil || status.isEmpty {
+            // 逐字对齐 Android：失败 → 失败弹窗；成功 → 查看报告原文；无 ID → 提示
+            let docId = doc.str("id") ?? ""
+            if status == "failed" {
+                failedDocument = doc
+                return
+            }
+            if !docId.isEmpty {
+                loadingDocId = docId
+                Task { await loadReportText(docId) }
+            } else {
                 message = "点了没反应"
             }
         }
@@ -1101,6 +1165,43 @@ struct RecordsCenterView: View {
         remainingSlots = limit > 0 ? max(0, limit - members.count) : members.count
     }
 
+    /// 拉取文档原文（对齐 Android：`GET /api/v1/records/documents/{id}` 取 `raw_text`）。
+    @MainActor
+    private func loadReportText(_ docId: String) async {
+        defer { loadingDocId = nil }
+        do {
+            let data = try await APIClient.payload(
+                "/api/v1/records/documents/\(docId)",
+                token: session.token, language: session.language)
+            let dict = APIClient.dict(data)
+            let title = dict.str("title") ?? dict.str("file_name") ?? "报告原文"
+            let text = dict.str("raw_text") ?? dict.str("text") ?? ""
+            reportTextView = ReportTextPayload(title: title, text: text)
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
+    /// 重新解析文档（对齐 Android `reparseDocument(id, force)`）。
+    /// `force = true` 表示用户选择「仍然归档」，跳过姓名校验。
+    @MainActor
+    private func reparseDoc(_ docId: String, force: Bool) async {
+        parsingDocumentId = docId
+        parsePercent = 5
+        defer { parsingDocumentId = "" }
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/records/documents/\(docId)/reparse",
+                method: "POST",
+                body: ["force": force],
+                token: session.token, language: session.language)
+            message = "已提交重新解析，正在后台处理"
+            await load()
+        } catch {
+            errorText = "重新解析失败：\(error.localizedDescription)"
+        }
+    }
+
     @MainActor
     private func reparse(_ item: [String: Any]) async {
         let id = documentId(item)
@@ -1113,6 +1214,41 @@ struct RecordsCenterView: View {
             await load()
         } catch {
             errorText = "重新解析失败：\(error.localizedDescription)"
+        }
+    }
+}
+
+// MARK: - 报告原文（对齐 Android showReportTextDialog）
+
+/// `sheet(item:)` 需要 Identifiable，用一个简单包装承载 (title, text)。
+struct ReportTextPayload: Identifiable {
+    let id = UUID()
+    let title: String
+    let text: String
+}
+
+struct ReportTextSheet: View {
+    let title: String
+    let text: String
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                Text(text.isEmpty ? "暂无原文" : text)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.ink)
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+            }
+            .navigationTitle(title.isEmpty ? "报告原文" : title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("关闭") { dismiss() }
+                }
+            }
         }
     }
 }
