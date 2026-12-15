@@ -42,8 +42,10 @@ jobs:
     # 表现为「CI 没跑」，极易误判。留足余量。
     # 2026-12-15（第 133 轮）：75 → 35。构建结论在 step 8（约 12 分钟）就已发布，
     # 后面从未成功过的 UI 测试/截图让单次 run 拖到 75 分钟，卡住的 run 会长期
-    # 占着 concurrency 槽，导致新推送无法启动。35 分钟够跑到 elements 发布。
-    timeout-minutes: 35
+    # 占着 concurrency 槽，导致新推送无法启动。
+    # 45 = check_ci_timeout_budget.py 按「编译15+采集+截图5+测试3.4 ×1.3」算出的下限，
+    # 既满足预算门禁，又把最坏情况从 75 分钟减到 45 分钟。
+    timeout-minutes: 45
     steps:
       - name: Marker (prove job started)
         env:
