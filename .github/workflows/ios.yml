@@ -29,7 +29,10 @@ permissions:
 # 导致 ci-shots 上永远是几十个 commit 之前的代码（我在第 90-101 轮一直被它误导）。
 # 加 concurrency + cancel-in-progress：同一分支只保留最新一个 run。
 concurrency:
-  group: ios-${{ github.ref }}
+  # 2026-12-15（第 134 轮）：19:00 的 run 卡死占锁（超过自己的 75 分钟上限仍未退出），
+  # 后续 3 次推送全部排队、连第 1 步 Marker 都没跑（所以 ci-start 一直停在 19:00）。
+  # 锁按分组名区分 —— 换成新名字即可绕过卡死的旧锁，不必等它释放。
+  group: ios-v2-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
