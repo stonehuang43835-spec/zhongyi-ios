@@ -11,6 +11,12 @@ struct PrivateKbView: View {
     @State private var loading = false
     @State private var asking = false
     @State private var errorText: String?
+    /// 保险库条目（2026-12-15 新增，对齐 Android `PrivateKbActivity` 的 vault 区）。
+    /// Android 有 `/private-kb/vault/items` 列表 + 单条解密 + 分享文件；
+    /// iOS 此前完全缺失这一整块（无 vault、无解密、无分享）。
+    @State private var vaultItems: [[String: Any]] = []
+    @State private var vaultPreview: String?
+    @State private var vaultFileURL: URL?
 
     var body: some View {
         ZStack {
@@ -24,6 +30,7 @@ struct PrivateKbView: View {
                     if loading && docs.isEmpty { HeroCard { LoadingBar() } }
                     wikiCard
                     docsCard
+                    vaultCard
                 }
                 .padding(16)
                 .padding(.bottom, 40)
@@ -111,9 +118,107 @@ struct PrivateKbView: View {
         }
     }
 
+    // MARK: 保险库（对齐 Android `PrivateKbActivity` 的 vault 区）
+
+    private var vaultCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "加密保险库 · \(vaultItems.count)")
+                Text("条目在本机用 AES-GCM 解密；密钥只存本机 Keychain，"
+                     + "服务端只有密文，公司也无法恢复。")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if vaultItems.isEmpty {
+                    Text("还没有加密条目。可在 Android 端加密上传后同步查看密文；"
+                         + "注意两端密钥独立，跨设备无法解密。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    ForEach(Array(vaultItems.prefix(20).enumerated()), id: \.offset) { _, item in
+                        HStack(spacing: 8) {
+                            Image(systemName: "lock.doc")
+                                .font(.system(size: 13))
+                                .foregroundStyle(Tokens.purple)
+                            Text(item.str("title") ?? item.str("file_name") ?? "加密条目")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(Tokens.ink)
+                                .lineLimit(1)
+                            Spacer()
+                            Button {
+                                Task { await openVault(item) }
+                            } label: {
+                                Text("解密")
+                                    .font(.system(size: 12, weight: .semibold))
+                                    .foregroundStyle(Tokens.purpleDeep)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+
+                // 解密后的文本预览 + 分享
+                if let vaultPreview {
+                    Text(vaultPreview)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Tokens.tileFill)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+                if let vaultFileURL {
+                    ShareLink(item: vaultFileURL) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "square.and.arrow.up")
+                            Text("分享文件")
+                        }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Tokens.purpleDeep)
+                    }
+                }
+            }
+        }
+    }
+
+    /// 取单条密文 → 本机解密 → 写临时文件（文本则同时预览），对齐 Android `decryptVaultItem`。
     @MainActor
-    private func load() async {
-        loading = true
+    private func openVault(_ item: [String: Any]) async {
+        guard let id = item.str("id"), !id.isEmpty else { return }
+        vaultPreview = nil
+        vaultFileURL = nil
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/private-kb/vault/items/\(id)",
+                token: session.token, language: session.language))
+            guard let cipher = data.str("ciphertext"), let nonce = data.str("nonce") else {
+                errorText = "该条目缺少密文或 nonce"
+                return
+            }
+            let plain = try PrivateVaultCrypto.decrypt(ciphertextB64: cipher, nonceB64: nonce)
+            let name = data.str("file_name") ?? "decrypted.bin"
+            let url = FileManager.default.temporaryDirectory
+                .appendingPathComponent(name.replacingOccurrences(of: "/", with: "_"))
+            try plain.write(to: url)
+            vaultFileURL = url
+
+            // looksText：能按 UTF-8 解出且无控制字符即视为文本（对齐 Android `looksText`）
+            if let text = String(data: plain, encoding: .utf8),
+               !text.unicodeScalars.contains(where: { $0.value < 9 }) {
+                vaultPreview = text.count > 5000 ? String(text.prefix(5000)) + "\n…" : text
+            }
+            errorText = nil
+        } catch {
+            errorText = "解密失败：\(error.localizedDescription)"
+        }
+    }
+
+    @MainActor
+    private func load() async {        loading = true
         defer { loading = false }
         do {
             let docData = APIClient.dict(try await APIClient.payload(
@@ -122,6 +227,12 @@ struct PrivateKbView: View {
             let wikiData = APIClient.dict(try await APIClient.payload(
                 "/api/v1/private-kb/wiki", token: session.token, language: session.language))
             wiki = wikiData
+            // 保险库条目（与 Android 同接口）
+            if let vaultData = try? await APIClient.payload(
+                "/api/v1/private-kb/vault/items?limit=100",
+                token: session.token, language: session.language) {
+                vaultItems = APIClient.dict(vaultData).listOfDicts("items")
+            }
             errorText = nil
         } catch {
             errorText = "知识库读取失败：\(error.localizedDescription)"
