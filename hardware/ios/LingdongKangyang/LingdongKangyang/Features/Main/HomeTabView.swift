@@ -188,6 +188,8 @@ struct MainTabView: View {
         case "share": ShareCardView()
         case "history": ConversationHistoryView()
         case "clinical": ClinicalToolsView()
+        case "constitutiontest": ConstitutionTestView()
+        case "ecg": EcgMeasureView()
         case "firstcheck": FirstCheckView()
         case "women": WomenHealthView()
         case "alerts": AlertsView()
