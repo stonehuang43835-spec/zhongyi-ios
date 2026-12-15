@@ -156,6 +156,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # 2026-12-15（第 117 轮）：编译结论在第 7 步就有了，但原来要等第 10 步
+          # （Publish elements early）才推 shots 通道。这里**早期即推 ci-shots**，
+          # 让构建结果在 ~12 分钟内可取，不必等 45-75 分钟的 UI 测试。
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git checkout --orphan ci-logs-early
@@ -169,6 +172,25 @@ jobs:
             cat "$RUNNER_TEMP/build.log" 2>/dev/null || echo "(no build log captured)"
           } > ci-logs/last-build.log
           git add -f ci-logs/last-build.log
+          # 早期把构建日志推到可靠的 ci-shots 通道
+          mkdir -p "$GITHUB_WORKSPACE/shots"
+          if [ -n "$RUNNER_TEMP" ] && [ -f "$RUNNER_TEMP/build.log" ]; then
+            cp "$RUNNER_TEMP/build.log" "$GITHUB_WORKSPACE/shots/build.log" || true
+            echo "=== build.log ($(wc -l < "$GITHUB_WORKSPACE/shots/build.log") lines) ==="
+            grep -E "BUILD SUCCEEDED|BUILD FAILED|error:" "$GITHUB_WORKSPACE/shots/build.log" | head -20 || true
+            git stash -q --include-untracked 2>/dev/null || true
+            git checkout --orphan ci-shots-early-log || true
+            git rm -r -q --cached . || true
+            mkdir -p ci-shots
+            cp "$GITHUB_WORKSPACE/shots/build.log" ci-shots/ || true
+            if [ -f "$GITHUB_WORKSPACE/shots/diagnose.log" ]; then
+              cp "$GITHUB_WORKSPACE/shots/diagnose.log" ci-shots/ || true
+            fi
+            git add -f ci-shots || true
+            git commit -m "ci build log ${{ github.run_id }}" || echo "nothing to commit"
+            git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-shots || echo "early build log push failed"
+            git stash pop -q 2>/dev/null || true
+          fi
           git commit -m "ci log early ${{ github.run_id }}" || echo "nothing to commit"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-logs
 
