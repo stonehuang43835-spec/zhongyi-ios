@@ -86,8 +86,20 @@ struct RecordsCenterView: View {
                                 }
                             }
                         } else {
-                            ForEach(Array(currentItems.enumerated()), id: \.offset) { _, item in
-                                itemCard(item)
+                            // 2026-12-15：体检记录 / 检查报告改用 Android 的分类卡片
+                            // （`buildCheckupCategoryCard`：标题 + "N 条" + 每条带 risk chip），
+                            // 文档与时间线仍用原列表（Android 对应 `buildDocumentsCard`）。
+                            if tab == .exams || tab == .reports {
+                                checkupCategoryCard(
+                                    title: tab.rawValue,
+                                    items: currentItems,
+                                    emptyText: tab == .exams
+                                        ? "还没有体检或检查报告；上传时选择「体检报告」或「检查报告」会自动归档到这里。"
+                                        : "还没有检查报告；上传时选择「检查报告」会自动归档到这里。")
+                            } else {
+                                ForEach(Array(currentItems.enumerated()), id: \.offset) { _, item in
+                                    itemCard(item)
+                                }
                             }
                         }
                         if let message { Banner(text: message, tone: Tokens.green) }
@@ -426,6 +438,232 @@ struct RecordsCenterView: View {
         case .documents: return "folder"
         case .timeline: return "clock.arrow.circlepath"
         }
+    }
+
+    /// 体检分类卡（对齐 Android `buildCheckupCategoryCard`，149 行）。
+    ///
+    /// Android 的三态 risk chip：
+    /// - 影像类（有项目但都是影像描述）→「影像描述」绿色
+    /// - 无项目且风险未知 →「无量化指标」灰色
+    /// - 否则 → 风险 chip（高风险/中风险/低风险…）
+    @ViewBuilder
+    private func checkupCategoryCard(title: String, items: [[String: Any]],
+                                     emptyText: String) -> some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text(title)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Spacer()
+                    Text("\(items.count) 条")
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                if items.isEmpty {
+                    Text(emptyText)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 4)
+                } else {
+                    ForEach(Array(items.enumerated()), id: \.offset) { _, c in
+                        Divider().background(Tokens.border)
+                        checkupItemRow(c, categoryTitle: title)
+                    }
+                }
+            }
+        }
+    }
+
+    /// 单条体检（对齐 Android `buildCheckupCategoryCard` 内层的 item 渲染）。
+    @ViewBuilder
+    private func checkupItemRow(_ c: [String: Any], categoryTitle: String) -> some View {
+        let date = formattedDate(c.str("checkup_date") ?? "")
+        let inst = c.str("institution") ?? ""
+        let titleText: String = {
+            if !date.isEmpty && !inst.isEmpty { return date + " · " + inst }
+            if !date.isEmpty { return date }
+            if !inst.isEmpty { return inst }
+            return "未标注日期的" + categoryTitle
+        }()
+        let analysis = c.obj("analysis")
+        let rawItems = c.listOfDicts("items")
+        let noItems = rawItems.isEmpty && (c.integer("item_count") ?? 0) == 0
+        let listRisk = analysis.str("risk_level") ?? c.str("risk_level") ?? ""
+        let listRiskLabel = analysis.str("risk_label") ?? c.str("risk_label") ?? ""
+        let imagingOnly = !noItems && rawItems.allSatisfy {
+            let name = $0.str("name") ?? $0.str("item") ?? ""
+            return name.contains("影像") || name.contains("超声") || name.contains("所见")
+        }
+        let unknownRisk = listRisk.isEmpty || listRisk == "unknown" || listRiskLabel.isEmpty
+            || listRiskLabel == "待解读" || listRiskLabel == "待复核"
+
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 6) {
+                Text(titleText)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Tokens.ink)
+                    .lineLimit(2)
+                Spacer()
+                if imagingOnly {
+                    categoryChip("影像描述", tint: Tokens.green)
+                } else if noItems && unknownRisk {
+                    categoryChip("无量化指标", tint: Tokens.sub)
+                } else if !unknownRisk {
+                    categoryChip(listRiskLabel.isEmpty ? listRisk : listRiskLabel,
+                                 tint: Tokens.purpleDeep)
+                }
+            }
+
+            // 摘要（Android 只在 !noItems 时显示）
+            if !noItems, let summary = c.str("summary"), !summary.isEmpty {
+                Text(summary)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if noItems {
+                Text("这份报告没有可量化的数值指标（影像/超声类通常以描述为主）。"
+                     + "可查看完整报告原文，或点「重新解析」再试一次。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let docId = c.str("document_id"), !docId.isEmpty {
+                    reparseButton(docId, title: "重新解析这份报告")
+                }
+            } else if !analysis.isEmpty {
+                // 风险描述 + 最多 2 条建议
+                let riskSummary = firstNonEmpty([analysis.str("risk_detail"),
+                                                 analysis.str("risk_summary"),
+                                                 c.str("risk_summary")])
+                if !riskSummary.isEmpty {
+                    Text(riskSummary)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ForEach(Array((analysis["care_advice"] as? [Any] ?? [])
+                    .compactMap { APIClient.string($0) }
+                    .prefix(2).enumerated()), id: \.offset) { _, line in
+                    Text("· " + line)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                NavigationLink {
+                    CheckupAnalysisDetailView(checkup: c, analysis: analysis,
+                                              title: titleText)
+                } label: {
+                    Text("查看完整医学解读与康养建议")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.purple)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 34)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            } else {
+                let abnormal = abnormalSummaryFor(c)
+                Text(abnormal.isEmpty
+                     ? "医学解读暂不可用，请点击重新解析或查看报告原文"
+                     : abnormal)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.hermes)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            // 指标明细直接展示（Android 2026-12-11 要求，不给摘要糊弄）
+            if !noItems {
+                checkupItemsView(rawItems)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    /// 指标明细（对齐 Android `buildCheckupItemsView`）。
+    @ViewBuilder
+    private func checkupItemsView(_ items: [[String: Any]]) -> some View {
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 3) {
+                ForEach(Array(items.prefix(12).enumerated()), id: \.offset) { _, it in
+                    HStack(spacing: 4) {
+                        Text(it.str("name") ?? it.str("item") ?? "")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.ink)
+                        if let v = it.str("value"), !v.isEmpty {
+                            Text(v)
+                                .font(.system(size: 11, weight: .medium))
+                                .foregroundStyle(Tokens.purpleDeep)
+                        }
+                        if let u = it.str("unit"), !u.isEmpty {
+                            Text(u).font(.system(size: 10)).foregroundStyle(Tokens.muted)
+                        }
+                        Spacer()
+                    }
+                }
+                if items.count > 12 {
+                    Text("另有 \(items.count - 12) 项…")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.muted)
+                }
+            }
+            .padding(.top, 2)
+        }
+    }
+
+    private func categoryChip(_ text: String, tint: Color) -> some View {
+        Text(text)
+            .font(.system(size: 10, weight: .medium))
+            .foregroundStyle(tint)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(Tokens.lavender)
+            .clipShape(Capsule())
+    }
+
+    private func reparseButton(_ docId: String, title: String) -> some View {
+        Button {
+            Task { await reparse(["id": docId]) }
+        } label: {
+            Text(reparseId == docId ? "解析中…" : title)
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.purple)
+                .frame(maxWidth: .infinity)
+                .frame(height: 34)
+                .background(Tokens.lavender)
+                .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .disabled(reparseId == docId)
+    }
+
+    private func firstNonEmpty(_ values: [String?]) -> String {
+        for v in values {
+            if let s = v, !s.isEmpty { return s }
+        }
+        return ""
+    }
+
+    /// 异常项摘要（Android `abnormalSummary`）。
+    private func abnormalSummaryFor(_ c: [String: Any]) -> String {
+        let list = c.listOfDicts("items").filter {
+            let risk = ($0.str("risk") ?? $0.str("risk_level") ?? "").lowercased()
+            return risk == "high" || risk == "medium"
+        }
+        if list.isEmpty { return "" }
+        return list.prefix(3).compactMap { $0.str("name") ?? $0.str("item") }
+            .joined(separator: "、")
+    }
+
+    private func formattedDate(_ raw: String) -> String {
+        raw.isEmpty ? "" : String(raw.prefix(10))
     }
 
     private func itemCard(_ item: [String: Any]) -> some View {
