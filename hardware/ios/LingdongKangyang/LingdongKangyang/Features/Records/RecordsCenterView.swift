@@ -106,6 +106,10 @@ struct RecordsCenterView: View {
                                     emptyText: tab == .exams
                                         ? "还没有体检或检查报告；上传时选择「体检报告」或「检查报告」会自动归档到这里。"
                                         : "还没有检查报告；上传时选择「检查报告」会自动归档到这里。")
+                            } else if tab == .documents {
+                                // 2026-12-15：健康文档改用 Android `buildDocumentsCard`
+                                // （标题 + "N 个" + 状态 chip 四态）
+                                documentsCard(currentItems)
                             } else {
                                 ForEach(Array(currentItems.enumerated()), id: \.offset) { _, item in
                                     itemCard(item)
@@ -753,6 +757,127 @@ struct RecordsCenterView: View {
 
     private func formattedDate(_ raw: String) -> String {
         raw.isEmpty ? "" : String(raw.prefix(10))
+    }
+
+    /// 健康文档卡（对齐 Android `buildDocumentsCard`，95 行）。
+    ///
+    /// Android：标题 + `N 个` chip + 解析进度 + 每行（图标/文件名/元信息/状态 chip）。
+    /// 四种状态 chip：已解析 / 解析失败 / 解析中 / 待解析。
+    @ViewBuilder
+    private func documentsCard(_ docs: [[String: Any]]) -> some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("健康文档")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Spacer()
+                    Text("\(docs.count) 个")
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+
+                if docs.isEmpty {
+                    Text("这里放就诊记录、处方、用药记录等其他健康文档；"
+                         + "体检/检查报告已按类型归档到上方栏目。"
+                         + "支持 PDF、Word、Excel、PPT、HTML、图片和文本，单个不超过 20MB。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 4)
+                } else {
+                    ForEach(Array(docs.enumerated()), id: \.offset) { _, doc in
+                        Divider().background(Tokens.border)
+                        documentRow(doc)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func documentRow(_ doc: [String: Any]) -> some View {
+        let rawTitle = doc.str("title") ?? doc.str("file_name") ?? ""
+        let title = rawTitle.isEmpty ? "未命名文件" : rawTitle
+        let status = (doc.str("status") ?? "").lowercased()
+        let sizeBytes = doc.num("size_bytes") ?? 0
+        let meta = [docTypeLabel(doc.str("doc_type") ?? ""),
+                    formatDateTime(doc.str("created_at") ?? ""),
+                    sizeText(sizeBytes)].filter { !$0.isEmpty }.joined(separator: " · ")
+        HStack(spacing: 8) {
+            IconCircle(systemName: "doc", tint: Tokens.purple)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Tokens.ink)
+                    .lineLimit(2)
+                if !meta.isEmpty {
+                    Text(meta)
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.sub)
+                }
+            }
+            Spacer()
+            documentStatusChip(status)
+        }
+        .padding(.vertical, 4)
+    }
+
+    /// 文档状态 chip（对齐 Android `statusChip`）。
+    @ViewBuilder
+    private func documentStatusChip(_ status: String) -> some View {
+        let label: String
+        let tint: Color
+        switch status {
+        case "parsed", "confirmed":
+            label = "已解析"; tint = Tokens.green
+        case "failed":
+            label = "解析失败"; tint = Tokens.hermes
+        case "parsing":
+            label = "解析中…"; tint = Tokens.hermes
+        default:
+            label = "待解析"; tint = Tokens.sub
+        }
+        Text(label)
+            .font(.system(size: 9, weight: .medium))
+            .foregroundStyle(tint)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(Tokens.lavender)
+            .clipShape(Capsule())
+    }
+
+    /// 文档类型中文名（对齐 Android `docTypeLabel`）。
+    private func docTypeLabel(_ raw: String) -> String {
+        switch raw.lowercased() {
+        case "exam": return "体检报告"
+        case "report": return "检查报告"
+        case "prescription": return "处方"
+        case "visit": return "就诊记录"
+        case "medication": return "用药记录"
+        case "other", "": return "健康文档"
+        default: return raw
+        }
+    }
+
+    private func sizeText(_ bytes: Double) -> String {
+        guard bytes > 0 else { return "" }
+        if bytes >= 1024 * 1024 {
+            return String(format: "%.1f MB", bytes / 1024 / 1024)
+        }
+        if bytes >= 1024 {
+            return String(format: "%.0f KB", bytes / 1024)
+        }
+        return String(format: "%.0f B", bytes)
+    }
+
+    private func formatDateTime(_ raw: String) -> String {
+        let t = raw.trimmingCharacters(in: .whitespaces)
+        return t.count >= 16 ? String(t.prefix(16)) : t
     }
 
     private func itemCard(_ item: [String: Any]) -> some View {

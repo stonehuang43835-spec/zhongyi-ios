@@ -2,33 +2,33 @@ import SwiftUI
 
 /// 体检/检查报告的「完整医学解读与康养建议」详情页。
 ///
-/// 2026-12-15 新增，对齐 Android `RecordsCenterActivity.showCheckupAnalysisDialog`（88 行）：
-/// 整体评估 → 各项指标解读 → 同类案例 → 康养建议 → 安全提示。
+/// 2026-12-15 新增，逐条对齐 Android `RecordsCenterActivity.showCheckupAnalysisDialog`（88 行）：
+/// MEDICAL REPORT INTERPRETATION → 标题 → 整体评估 → 同类案例 → 逐项指标 → 康养与复查建议。
 ///
-/// <p>Android 用 AlertDialog 承载，iOS 改用独立页面 ——
-/// 手机屏幕小，长文本塞对话框难以阅读，页面 + 滚动更符合平台惯例；
-/// 字段与文案保持逐字一致。</p>
+/// <p>**平台惯例差异**：Android 用 `AlertDialog` 承载长文本，
+/// iOS 改用独立页面 + 滚动 —— 手机上对话框塞长文本无法阅读。
+/// **字段与文案保持逐字一致。**</p>
+///
+/// <p>**优先分支**：Android `task-17` 规定优先逐项展示 `risk_detail_items`
+/// （含 evidence/verified），`risk_detail` 文本仅作兜底。</p>
 struct CheckupAnalysisDetailView: View {
     let checkup: [String: Any]
     let analysis: [String: Any]
     let title: String
 
     private var riskLabel: String {
-        let label = analysis.str("risk_label") ?? checkup.str("risk_label") ?? ""
+        let label = analysis.str("risk_label") ?? ""
         if !label.isEmpty { return label }
-        let level = (analysis.str("risk_level") ?? checkup.str("risk_level") ?? "").lowercased()
-        switch level {
-        case "high": return "高风险"
-        case "medium": return "中风险"
-        case "low": return "低风险"
-        case "none": return "未见明显风险"
-        default: return "待解读"
-        }
+        // Android 默认值就是「待复核」
+        return "待复核"
+    }
+
+    private var riskLevel: String {
+        (analysis.str("risk_level") ?? "unknown").lowercased()
     }
 
     private var riskTint: Color {
-        let level = (analysis.str("risk_level") ?? checkup.str("risk_level") ?? "").lowercased()
-        switch level {
+        switch riskLevel {
         case "high": return Tokens.hermes
         case "medium": return Tokens.purpleDeep
         case "low": return Tokens.green
@@ -43,8 +43,8 @@ struct CheckupAnalysisDetailView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     headerCard
                     overallCard
-                    itemsCard
                     cohortCard
+                    itemsCard
                     adviceCard
                     disclaimer
                 }
@@ -58,33 +58,30 @@ struct CheckupAnalysisDetailView: View {
     private var headerCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 6) {
+                // Android 的 eyebrow 原文
+                Text("MEDICAL REPORT INTERPRETATION")
+                    .font(.system(size: 9, weight: .medium))
+                    .tracking(1.4)
+                    .foregroundStyle(Tokens.purple)
                 Text(title)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(Tokens.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 6) {
-                    Text("风险分级：" + riskLabel)
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(riskTint)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(Tokens.lavender)
-                        .clipShape(Capsule())
-                    Spacer()
-                }
             }
         }
     }
 
     @ViewBuilder
     private var overallCard: some View {
-        let overall = analysis.str("overall") ?? analysis.str("risk_detail")
-            ?? analysis.str("risk_summary") ?? checkup.str("summary") ?? ""
-        if !overall.isEmpty {
-            HeroCard {
-                VStack(alignment: .leading, spacing: 5) {
-                    SectionTitle(title: "整体评估：")
-                    Text(overall)
+        let summary = analysis.str("risk_summary") ?? ""
+        HeroCard {
+            VStack(alignment: .leading, spacing: 5) {
+                // 逐字对齐：「整体评估：」+ riskLabel
+                Text("整体评估：" + riskLabel)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(riskTint)
+                if !summary.isEmpty {
+                    Text(summary)
                         .font(.system(size: 12))
                         .foregroundStyle(Tokens.ink)
                         .fixedSize(horizontal: false, vertical: true)
@@ -94,80 +91,130 @@ struct CheckupAnalysisDetailView: View {
     }
 
     @ViewBuilder
-    private var itemsCard: some View {
-        let items = analysis.listOfDicts("item_analyses")
-        if !items.isEmpty {
+    private var cohortCard: some View {
+        let cohort = (analysis.str("cohort_summary") ?? "").trimmingCharacters(in: .whitespaces)
+        let disclaimer = (analysis.str("cohort_disclaimer") ?? "")
+            .trimmingCharacters(in: .whitespaces)
+        if !cohort.isEmpty || !disclaimer.isEmpty {
             HeroCard {
-                VStack(alignment: .leading, spacing: 6) {
-                    SectionTitle(title: "各项指标解读")
-                    ForEach(Array(items.enumerated()), id: \.offset) { _, it in
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: 5) {
-                                Text(it.str("name") ?? it.str("item") ?? "")
-                                    .font(.system(size: 12, weight: .medium))
-                                    .foregroundStyle(Tokens.ink)
-                                if let v = it.str("value"), !v.isEmpty {
-                                    Text(v)
-                                        .font(.system(size: 12, weight: .semibold))
-                                        .foregroundStyle(Tokens.purpleDeep)
-                                }
-                                if let u = it.str("unit"), !u.isEmpty {
-                                    Text(u).font(.system(size: 10))
-                                        .foregroundStyle(Tokens.muted)
-                                }
-                                Spacer()
-                                if let r = it.str("risk_label") ?? it.str("risk"), !r.isEmpty {
-                                    Text(r).font(.system(size: 10))
-                                        .foregroundStyle(Tokens.sub)
-                                }
-                            }
-                            // Android 要求每个结构化项必须带 evidence（报告原文行）
-                            if let ev = it.str("evidence"), !ev.isEmpty {
-                                Text("依据：" + ev)
-                                    .font(.system(size: 10))
-                                    .foregroundStyle(Tokens.sub)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            if let note = it.str("note") ?? it.str("advice"), !note.isEmpty {
-                                Text(note)
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(Tokens.ink)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
-                        .padding(.vertical, 3)
+                VStack(alignment: .leading, spacing: 4) {
+                    if !cohort.isEmpty {
+                        SectionTitle(title: "同类案例对照")
+                        Text(cohort)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if !disclaimer.isEmpty {
+                        Text("参考声明：" + disclaimer)
+                            .font(.system(size: 9))
+                            .foregroundStyle(Tokens.muted)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
         }
     }
 
+    /// 逐项指标（Android 优先 `risk_detail_items`，否则 `item_analyses`）。
     @ViewBuilder
-    private var cohortCard: some View {
-        let cohort = analysis.str("cohort_summary") ?? checkup.str("cohort_summary") ?? ""
-        let outlook = analysis.str("trend_outlook") ?? ""
-        let guide = analysis.str("control_guidance") ?? ""
-        if !cohort.isEmpty || !outlook.isEmpty || !guide.isEmpty {
+    private var itemsCard: some View {
+        let riskItems = analysis.listOfDicts("risk_detail_items")
+        let itemAnalyses = analysis.listOfDicts("item_analyses")
+        let riskDetail = analysis.str("risk_detail") ?? ""
+
+        if !riskItems.isEmpty {
             HeroCard {
-                VStack(alignment: .leading, spacing: 5) {
-                    SectionTitle(title: "同类案例参考")
-                    if !cohort.isEmpty {
-                        Text(cohort).font(.system(size: 11)).foregroundStyle(Tokens.ink)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    if !outlook.isEmpty {
-                        Text("发展趋势：" + outlook)
-                            .font(.system(size: 11)).foregroundStyle(Tokens.ink)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    if !guide.isEmpty {
-                        Text("如何控制与复查：" + guide)
-                            .font(.system(size: 11)).foregroundStyle(Tokens.ink)
-                            .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 6) {
+                    SectionTitle(title: "逐项风险明细")
+                    ForEach(Array(riskItems.prefix(12).enumerated()), id: \.offset) { _, it in
+                        riskDetailItem(it)
                     }
                 }
             }
+        } else if riskDetail.trimmingCharacters(in: .whitespaces).isEmpty && !itemAnalyses.isEmpty {
+            HeroCard {
+                VStack(alignment: .leading, spacing: 6) {
+                    SectionTitle(title: "各项指标解读")
+                    ForEach(Array(itemAnalyses.enumerated()), id: \.offset) { _, it in
+                        itemAnalysisRow(it)
+                    }
+                }
+            }
+        } else if !riskDetail.isEmpty {
+            HeroCard {
+                Text(riskDetail)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
+    }
+
+    @ViewBuilder
+    private func riskDetailItem(_ it: [String: Any]) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 5) {
+                Text(it.str("name") ?? it.str("item") ?? "指标")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Tokens.ink)
+                if let v = it.str("value"), !v.isEmpty {
+                    Text(v)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Tokens.purpleDeep)
+                }
+                Spacer()
+            }
+            // Android task-17：必须带 evidence（报告原文行）
+            if let ev = it.str("evidence"), !ev.isEmpty {
+                Text("依据：" + ev)
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let meaning = it.str("meaning"), !meaning.isEmpty {
+                Text(meaning)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, 3)
+    }
+
+    @ViewBuilder
+    private func itemAnalysisRow(_ it: [String: Any]) -> some View {
+        let name = it.str("name") ?? "指标"
+        let value = it.str("value") ?? ""
+        let unit = it.str("unit") ?? ""
+        let status = it.str("status") ?? ""
+        // Android 拼接：name：value unit · status
+        let line = name + "：" + value
+            + (unit.isEmpty ? "" : " " + unit)
+            + (status.isEmpty ? "" : " · " + status)
+        VStack(alignment: .leading, spacing: 2) {
+            Text(line)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(Tokens.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            // 「参考范围：」缺省「见报告」（Android 原文）
+            Text("参考范围：" + (it.str("reference") ?? "见报告"))
+                .font(.system(size: 10))
+                .foregroundStyle(Tokens.sub)
+            if let meaning = it.str("meaning"), !meaning.isEmpty {
+                Text(meaning)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let advice = it.str("advice"), !advice.isEmpty {
+                Text("建议：" + advice)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.purpleDeep)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, 3)
     }
 
     @ViewBuilder
@@ -177,7 +224,7 @@ struct CheckupAnalysisDetailView: View {
         if !advice.isEmpty {
             HeroCard {
                 VStack(alignment: .leading, spacing: 4) {
-                    SectionTitle(title: "康养建议")
+                    SectionTitle(title: "康养与复查建议")
                     ForEach(Array(advice.enumerated()), id: \.offset) { _, line in
                         Text("· " + line)
                             .font(.system(size: 11))
