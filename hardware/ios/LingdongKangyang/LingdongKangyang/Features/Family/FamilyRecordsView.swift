@@ -89,13 +89,17 @@ struct FamilyRecordsView: View {
         }
         .navigationTitle("家庭健康档案")
         .navigationBarTitleDisplayMode(.inline)
+        // 2026-12-15（第 146 轮）：对齐 Android `uploadDocumentsSequentially(uris)`
+        // —— 支持多选、逐份上传。改前 `allowsMultipleSelection: false` 只能一个个传，
+        // 且允许类型缺 Word/Excel/PPT/HTML（Android 文案：「支持 PDF、Word、Excel、
+        // PPT、HTML、图片和文本」）。
         .fileImporter(isPresented: $importing,
-                      allowedContentTypes: [.pdf, .image, .plainText],
-                      allowsMultipleSelection: false) { result in
+                      allowedContentTypes: Self.uploadTypes,
+                      allowsMultipleSelection: true) { result in
             switch result {
             case .success(let urls):
-                if let url = urls.first {
-                    Task { await upload(url) }
+                if !urls.isEmpty {
+                    Task { await uploadAll(urls) }
                 }
             case .failure(let error):
                 uploadMessage = "选择文件失败：\(error.localizedDescription)"
@@ -366,6 +370,57 @@ struct FamilyRecordsView: View {
     }
 
     @MainActor
+    /// 允许上传的文件类型（对齐 Android：「PDF、Word、Excel、PPT、HTML、图片和文本」）。
+    private static var uploadTypes: [UTType] {
+        var types: [UTType] = [.pdf, .image, .plainText, .html]
+        for ext in ["doc", "docx", "xls", "xlsx", "ppt", "pptx"] {
+            if let t = UTType(filenameExtension: ext), !types.contains(t) {
+                types.append(t)
+            }
+        }
+        return types
+    }
+
+    /// 顺序上传多份文件，最后汇总成功/失败数（对齐 Android 的计数口径）。
+    private func uploadAll(_ urls: [URL]) async {
+        guard !selectedId.isEmpty else { return }
+        uploading = true
+        uploadMessage = nil
+        var okCount = 0
+        var failCount = 0
+        for url in urls {
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            do {
+                let data = try Data(contentsOf: url)
+                _ = try await APIClient.uploadDocument(
+                    memberId: selectedId,
+                    fileData: data,
+                    fileName: url.lastPathComponent,
+                    docType: uploadType,
+                    token: session.token,
+                    language: session.language
+                )
+                okCount += 1
+            } catch {
+                failCount += 1
+            }
+        }
+        uploading = false
+        if urls.count == 1 {
+            uploadMessage = okCount == 1
+                ? "已上传 \(urls[0].lastPathComponent)"
+                : "上传失败，请检查文件后重试"
+        } else {
+            uploadMessage = failCount == 0
+                ? "上传完成：成功 \(okCount) 份"
+                : "上传完成：成功 \(okCount) 份，失败 \(failCount) 份"
+        }
+        if okCount > 0 {
+            await select(["id": selectedId, "name": selectedName])
+        }
+    }
+
     private func upload(_ url: URL) async {
         guard !selectedId.isEmpty else { return }
         uploading = true
