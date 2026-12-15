@@ -14,10 +14,22 @@ struct APIClient {
             switch self {
             case .transport(let text): return "网络不可用：\(text)"
             case .http(let code, let text):
+                // 2026-12-15（第 118 轮）：对齐 Android `prettyError`，
+                // 避免把「HTTP 401」这类技术文本直接显示给用户。
+                if code == 401 || code == 403 {
+                    return "登录状态已失效，请重新登录"
+                }
                 if (500...599).contains(code) {
                     return "服务暂时不可用（\(code)），请稍后重试"
                 }
-                return "服务返回 \(code)：\(APIClient.clean(text).prefix(120))"
+                let cleaned = APIClient.clean(text)
+                if cleaned.count > 120 {
+                    return "连接服务失败，请检查网络和服务地址"
+                }
+                if cleaned.isEmpty {
+                    return "服务返回 \(code)，请稍后重试"
+                }
+                return "服务返回 \(code)：\(cleaned.prefix(120))"
             case .payload(let text): return text
             }
         }
