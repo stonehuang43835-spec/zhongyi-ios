@@ -67,6 +67,9 @@ jobs:
         if: always()
         run: |
           set +e
+          OUT="$GITHUB_WORKSPACE/shots/diagnose.log"
+          mkdir -p "$GITHUB_WORKSPACE/shots"
+          {
           SRC="hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift"
           echo "=== ① 文件是否存在 ==="
           ls -la "$SRC" 2>&1 | head -3
@@ -79,10 +82,13 @@ jobs:
           echo "=== ④ swiftc 能否用 @FileList 读取真实文件 ==="
           printf '%s\n' "$PWD/$SRC" > /tmp/list.txt
           cat /tmp/list.txt
-          swiftc -typecheck @/tmp/list.txt 2>&1 | head -8
+          swiftc -typecheck @/tmp/list.txt 2>&1 | head -10
           echo "=== ⑤ 目录权限 ==="
           ls -ld hardware/ios/LingdongKangyang/LingdongKangyang 2>&1
+          echo "=== ⑥ 仓库文件总数 ==="
+          find hardware/ios/LingdongKangyang/LingdongKangyang -name '*.swift' | wc -l
           echo "=== diagnose done ==="
+          } 2>&1 | tee "$OUT"
 
       - name: Build (simulator, no code signing)
         working-directory: hardware/ios/LingdongKangyang
