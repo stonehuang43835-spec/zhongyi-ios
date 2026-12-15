@@ -129,12 +129,6 @@ final class WearableHub: WearableService {
         await coolwear.disconnect()
         active = nil
     }
-}
-
-enum BluetoothPermission {
-    static var isDenied: Bool {
-        CBManager.authorization == .denied || CBManager.authorization == .restricted
-    }
 
     /// 转发：读取设备生理期数据（仅 Veepoo 链路支持）。
     ///
@@ -149,4 +143,11 @@ enum BluetoothPermission {
         guard let reader = femaleReader else { return .sdkUnavailable }
         return await reader()
     }
+}
+
+enum BluetoothPermission {
+    static var isDenied: Bool {
+        CBManager.authorization == .denied || CBManager.authorization == .restricted
+    }
+
 }

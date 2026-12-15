@@ -173,7 +173,7 @@ struct MedicineConsultView: View {
                 .padding(24)
             }
         }
-        .onChange(of: pickerItem) { _, item in
+        .onChange(of: pickerItem) { item in
             guard let item else { return }
             Task {
                 do {
