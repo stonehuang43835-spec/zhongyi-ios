@@ -91,38 +91,17 @@ struct DiseaseStrategyView: View {
 
     @MainActor
     private func load() async {
-        // 2026-12-15：`Bundle.main.url` 依赖 XcodeGen 把 Resources/*.json 按资源打包。
-        // 该文件已从 `Core/` 移到 `Resources/strategy_matrix_v1.json`（资源目录）。
-        // 这里给出多条兜底路径，避免资源未进 bundle 时整页不可用：
-        //   ① Bundle 根（正常路径）
-        //   ② Bundle/Resources 子目录
-        //   ③ Bundle/Core 子目录（兼容旧布局）
-        let data: Data? = {
-            if let url = Bundle.main.url(forResource: "strategy_matrix_v1",
-                                         withExtension: "json"),
-               let d = try? Data(contentsOf: url) {
-                return d
-            }
-            for sub in ["Resources", "Core"] {
-                if let url = Bundle.main.url(forResource: "strategy_matrix_v1",
-                                             withExtension: "json", subdirectory: sub),
-                   let d = try? Data(contentsOf: url) {
-                    return d
-                }
-            }
-            return nil
-        }()
+        // 2026-12-15：改为**编译期内嵌数据**，不再依赖运行时 JSON 资源。
+        //
+        // 原因：`xcodebuild test` 反复报
+        //   CpResource .../strategy_matrix_v1.json: No such file or directory
+        // 即使 JSON 已在 Resources/、project.yml 正确声明 buildPhase: resources、
+        // ENABLE_PREVIEWS=NO 都无效；而主构建成功、命令行完全相同。
+        // 数据源仍是同一份 strategy_matrix_v1.json（由
+        // `_scratch/embed_strategy_matrix.py` 生成 StrategyMatrixData.swift）。
+        diseases = StrategyMatrixData.diseases
+        redFlags = StrategyMatrixData.redFlags
 
-        guard let data else {
-            errorText = "策略矩阵文件缺失（Resources/strategy_matrix_v1.json 未打包进 App）"
-            return
-        }
-        guard let file = try? JSONDecoder().decode(StrategyMatrixFile.self, from: data) else {
-            errorText = "策略矩阵解析失败"
-            return
-        }
-        diseases = file.diseases
-        redFlags = file.redFlags
         guard let memberId = session.memberId, !memberId.isEmpty else { return }
         loading = true
         defer { loading = false }

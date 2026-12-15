@@ -17,6 +17,8 @@ struct LingdongKangyangApp: App {
 @MainActor
 struct RootView: View {
     @EnvironmentObject private var session: SessionStore
+    /// 2026-12-15：用于「回前台时检查晨间起床」（iOS 无后台常驻计步）。
+    @Environment(\.scenePhase) private var scenePhase
     /// 2026-12-11 全局强制：新装首启先引导配齐权限。
     ///
     /// 2026-12-14 截图/UI 测试实测发现的 P0：权限 sheet 会盖住所有 `-demoRoute` 页面，
@@ -65,6 +67,14 @@ struct RootView: View {
                 WearableAutoSync.shared.stop()
                 WakeWordService.shared.stop()
                 ElderLocationService.shared.stop()
+            }
+        }
+        // 2026-12-15 用户需求：5 点后检测到走动 → 晨间语音问候 + 今日首检提醒。
+        // iOS 无后台常驻计步（审核与耗电限制），采用「回前台时检查」：
+        // 用户起床后打开 App 即触发，与 Android 后台随时判定略有差异但不影响体验。
+        .onChange(of: scenePhase) { phase in
+            if phase == .active, session.isLoggedIn, !DemoMode.isEnabled {
+                Task { await MorningBriefingPlayer.shared.checkMorningWakeIfNeeded(session: session) }
             }
         }
     }

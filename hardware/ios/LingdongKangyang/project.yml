@@ -14,19 +14,14 @@ targets:
     platform: iOS
     sources:
       - path: LingdongKangyang
-        # 2026-12-15：Core 下的 JSON 已移到 `Resources/strategy_matrix_v1.json`。
-        # 原因：XcodeGen 会把源码目录里的 .json 一起纳入 source 处理，
-        # 导致 `xcodebuild test` 连带构建的 `__preview.dylib` 报
-        # "No such file or directory"，进而整个 test 失败、elements.log 为 0。
-        # 移到 Resources/ 后语义正确（该目录本就是资源目录，已含 Localizable.xcstrings）。
-        #
-        # 同日另删除了未被任何代码引用的 Core/wearable-contract.json（全仓零引用）。
+        # 2026-12-15：Core/Resources 下的 JSON 已不再作为运行时资源使用 ——
+        # 策略矩阵改为**编译期内嵌**（Core/StrategyMatrixData.swift），
+        # 彻底消除 `xcodebuild test` 阶段
+        # `CpResource ... .json: No such file or directory` 的问题。
+        # 原 JSON 保留在 Resources/ 仅作数据源（不参与打包），供生成脚本使用。
         excludes:
           - "Core/*.json"
-      - path: LingdongKangyang/Resources
-        includes:
-          - "*.json"
-        buildPhase: resources
+          - "Resources/*.json"
       # VeepooBleSDK 依赖 FMDB / MJExtension（官方 Demo 用 CocoaPods 引入，这里直接内置源码）
       - path: Vendor/ThirdParty/FMDB/src/fmdb
       - path: Vendor/ThirdParty/MJExtension/MJExtension

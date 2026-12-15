@@ -203,7 +203,7 @@ final class ReminderSettingsModel: ObservableObject {
     }
 
     func load(session: SessionStore) async {
-        memberId = session.memberId
+        memberId = session.memberId ?? ""
         guard !memberId.isEmpty else { return }
         do {
             let payload = try await APIClient.payload(
