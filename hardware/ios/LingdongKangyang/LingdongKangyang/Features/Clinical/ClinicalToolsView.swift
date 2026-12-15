@@ -272,6 +272,25 @@ struct ClinicalToolsView: View {
         inquiryField("既往情况", "以往类似情况、长期关注的问题（选填）", $inquiryPast)
         inquiryField("过敏情况", "例如：青霉素（选填，没有可留空）", $inquiryAllergy)
         inquiryField("正在使用", "例如：维生素 D（选填）", $inquiryMeds)
+        // 2026-12-15（第 145 轮）：Android 问询表单有「年龄」「性别」，iOS 改前缺
+        inquiryField("年龄", "选填，填数字", $inquiryAge)
+        VStack(alignment: .leading, spacing: 4) {
+            Text("性别")
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.sub)
+            HStack(spacing: 6) {
+                ForEach([("male", "男"), ("female", "女"), ("other", "其他")], id: \.0) { pair in
+                    Button {
+                        inquirySex = pair.0
+                    } label: {
+                        Chip(text: pair.1,
+                             tint: inquirySex == pair.0 ? Tokens.purple : Tokens.sub)
+                    }
+                    .buttonStyle(.plain)
+                }
+                Spacer(minLength: 0)
+            }
+        }
 
         PrimaryButton(title: inquiryLoading ? "生成中…" : "生成记录",
                       enabled: !inquiryLoading) {
@@ -446,6 +465,10 @@ struct ClinicalToolsView: View {
         if !inquiryPast.isEmpty { intake["past_history"] = inquiryPast }
         if !inquiryAllergy.isEmpty { intake["allergies"] = inquiryAllergy }
         if !inquiryMeds.isEmpty { intake["medications"] = inquiryMeds }
+        // 2026-12-15（第 145 轮）：对齐 Android —— 年龄非法时不提交该字段
+        let ageText = inquiryAge.trimmingCharacters(in: .whitespaces)
+        if let ageValue = Int(ageText) { intake["age"] = ageValue }
+        if !inquirySex.isEmpty { intake["sex"] = inquirySex }
         var body: [String: Any] = ["intake": intake]
         if let mid = session.memberId, !mid.isEmpty { body["member_id"] = mid }
         do {
