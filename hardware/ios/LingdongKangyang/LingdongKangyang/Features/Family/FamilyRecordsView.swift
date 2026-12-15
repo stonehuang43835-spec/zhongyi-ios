@@ -23,6 +23,11 @@ struct FamilyRecordsView: View {
     /// 2026-12-13（IDENT-003）编辑成员信息弹窗。
     /// iOS 此前没有成员编辑入口（只能读档案），这里补齐到与 Android/Harmony 一致。
     @State private var showEditMember = false
+    /// 2026-12-15：档案明细（用于「档案完整度」13 项判定）。
+    /// Android 从 `/records/members/{id}` 的 `profile` 字段逐项判断。
+    @State private var memberProfile: [String: Any] = [:]
+    @State private var memberGender = ""
+    @State private var memberBirth = ""
 
     var body: some View {
         ZStack {
@@ -57,6 +62,10 @@ struct FamilyRecordsView: View {
                         }
                     }
                     if !selectedId.isEmpty && !loading {
+                        // 2026-12-15：补「档案完整度」（对齐 Android `buildCompletenessCard`）。
+                        // Android 是 13 项固定清单打分（(13-缺失)/13*100），
+                        // 并列出每项缺失与补全提示；iOS 此前完全没有这一块。
+                        completenessCard
                         uploadCard
                         checkupSection
                         documentSection
@@ -389,9 +398,112 @@ struct FamilyRecordsView: View {
         }
     }
 
+    // MARK: 档案完整度（对齐 Android `buildCompletenessCard` / `completenessPercent`）
+
+    /// Android 的 13 项完整度清单：`(项名, 是否已有, 补全提示)`。
+    ///
+    /// <p>判定口径与 Android 逐条对应：<br>
+    /// ① 基本信息 = 姓名 且 (性别 或 生日) 且 (身高 或 体重 或 地址)<br>
+    /// ②-⑪ 都看 `profile` 里对应字段是否非空<br>
+    /// ⑫ 体检报告、⑬ 健康文档看列表是否非空</p>
+    private var completenessItems: [(String, Bool, String)] {
+        let profile = memberProfile
+        let basicInfo = profile.obj("basic_info")
+
+        func listHas(_ key: String) -> Bool {
+            !profile.listOfDicts(key).isEmpty || !(profile.str(key) ?? "").isEmpty
+        }
+        func textHas(_ key: String) -> Bool {
+            let raw = profile.str(key) ?? ""
+            if !raw.isEmpty { return true }
+            return !profile.listOfDicts(key).isEmpty
+        }
+
+        let nameOK = !selectedName.isEmpty && selectedName != "家庭成员"
+        let genderOrBirth = !(memberGender.isEmpty) || !(memberBirth.isEmpty)
+        let bodyInfo = !(basicInfo.str("height_cm") ?? "").isEmpty
+            || !(basicInfo.str("weight_kg") ?? "").isEmpty
+            || !(basicInfo.str("address") ?? "").isEmpty
+        let basicOK = nameOK && genderOrBirth && bodyInfo
+
+        return [
+            ("基本信息", basicOK, "出生日期、性别、身高体重、地址"),
+            ("康养体质", textHas("constitution"), "完成体质评估或填写体质类型"),
+            ("过敏史", listHas("allergies"), "填写药物、食物等过敏原；无过敏可填“无”"),
+            ("用药情况", listHas("medications"), "填写正在服用的药物和剂量"),
+            ("既往史", listHas("past_history"), "填写既往疾病、手术史"),
+            ("家族史", listHas("family_history"), "填写直系亲属重大疾病史"),
+            ("手术史", listHas("surgeries"), "填写手术名称和时间"),
+            ("疫苗接种", listHas("vaccinations"), "填写疫苗名称和接种时间"),
+            ("生活方式", !profile.obj("lifestyle").isEmpty, "饮食、睡眠、运动、烟酒等"),
+            ("补充剂", listHas("supplements"), "填写保健品、营养补充剂"),
+            ("档案备注", textHas("notes"), "补充需要关注的情况"),
+            ("体检报告", !checkups.isEmpty, "上传体检报告或手工录入体检"),
+            ("健康文档", !documents.isEmpty, "上传病历、检查单、报告等"),
+        ]
+    }
+
+    private var completenessPercent: Int {
+        let items = completenessItems
+        guard !items.isEmpty else { return 0 }
+        let done = items.filter { $0.1 }.count
+        return Int((Double(done) / Double(items.count) * 100).rounded())
+    }
+
+    private var completenessCard: some View {
+        let items = completenessItems
+        let missing = items.filter { !$0.1 }
+        let percent = completenessPercent
+        let tint = percent >= 80 ? Tokens.green
+            : (percent >= 50 ? Tokens.purple : Tokens.hermes)
+        return HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "\(selectedName) · 档案完整度")
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text("\(percent)%")
+                        .font(.system(size: 30, weight: .bold))
+                        .foregroundStyle(tint)
+                    Text("已完成 \(items.count - missing.count) / \(items.count) 项")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                }
+                ProgressView(value: Double(percent), total: 100)
+                    .tint(tint)
+
+                if missing.isEmpty {
+                    Text("档案已齐全，保持定期更新即可。")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.green)
+                } else {
+                    Text("还差 \(missing.count) 项，补齐后 AI 建议会更准：")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                    ForEach(Array(missing.enumerated()), id: \.offset) { _, item in
+                        HStack(alignment: .top, spacing: 6) {
+                            Image(systemName: "circle")
+                                .font(.system(size: 8))
+                                .foregroundStyle(Tokens.hermes)
+                                .padding(.top, 4)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(item.0)
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundStyle(Tokens.ink)
+                                Text(item.2)
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer()
+                        }
+                        .padding(.vertical, 1)
+                    }
+                }
+            }
+        }
+    }
+
     @MainActor
-    private func loadMembers() async {
-        loading = true
+    private func loadMembers() async {        loading = true
         defer { loading = false }
         do {
             let families = APIClient.array(try await APIClient.payload(
@@ -431,6 +543,15 @@ struct FamilyRecordsView: View {
             documents = try await session.api.documents(memberId: id)
             let timeline = try await session.api.timeline(memberId: id)
             daily = timeline.filter { $0.str("event_type") == "daily_summary" }
+
+            // 2026-12-15：拉档案明细，供「档案完整度」13 项判定
+            let detail = APIClient.dict(try await APIClient.payload(
+                "/api/v1/records/members/\(id)",
+                token: session.token, language: session.language))
+            memberProfile = detail.obj("profile")
+            let member = detail.obj("member")
+            memberGender = member.str("gender") ?? ""
+            memberBirth = member.str("birth_date") ?? ""
         } catch {
             errorText = error.localizedDescription
         }
