@@ -7,6 +7,9 @@ import VeepooBleSDK
 /// 结果仅作参考，不构成诊断；设备未连接时明确提示。
 struct EcgMeasureView: View {
     @State private var stateText = "准备测量"
+    /// 2026-12-15（第 96 轮）：同步到健康档案（对齐 Android syncButton）
+    @State private var syncing = false
+    @State private var syncMessage: String?
     @State private var progress: Double = 0
     @State private var heartRate: Int?
     @State private var hrv: Int?
@@ -71,6 +74,20 @@ struct EcgMeasureView: View {
                                     .clipShape(Capsule())
                             }
                             .buttonStyle(.plain)
+
+                // 2026-12-15（第 96 轮）：同步到健康档案（对齐 Android syncButton）
+                if finished {
+                    GhostButton(title: syncing ? EcgCopy.syncingLabel : EcgCopy.syncToArchive,
+                                icon: "arrow.up.doc") {
+                        Task { await syncToArchive() }
+                    }
+                    if let syncMessage {
+                        Text(syncMessage)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
                             .disabled(!connected)
                             // 2026-12-15：对齐 Android「分享心电图报告」。
                             // Android 把波形画成 bitmap → 写 PNG → ACTION_SEND 系统分享；
@@ -143,7 +160,7 @@ struct EcgMeasureView: View {
                                         .foregroundStyle(Tokens.ink)
                                         .fixedSize(horizontal: false, vertical: true)
                                 }
-                                Text("结果仅作健康趋势参考，不能作为诊断依据，异常请就医。")
+                                Text(EcgCopy.reportFooter)
                                     .font(.system(size: 10))
                                     .foregroundStyle(Tokens.muted)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -158,7 +175,7 @@ struct EcgMeasureView: View {
                                 if aiLoading {
                                     LoadingBar()
                                 } else if aiInterpretation.isEmpty {
-                                    Text("当前没有可用于解读的心电结果")
+                                    Text(EcgCopy.noResult)
                                         .font(.system(size: 12))
                                         .foregroundStyle(Tokens.sub)
                                 } else {
@@ -239,6 +256,44 @@ struct EcgMeasureView: View {
     /// Android 的 payload 字段：kind / hr / hrv / qt / qrs / pwv / st / codes /
     /// local_analysis / measured_at / lang。返回 `interpretation` 与 `fallback`。
     @MainActor
+    /// 把本次 ECG 的心率/HRV 同步到当前成员健康档案（对齐 Android `uploadEcgToArchive`）。
+    ///
+    /// 复用 `WearableSyncService.shared.upload`（与 Android `RingSyncManager` 同一条上报链路）。
+    private func syncToArchive() async {
+        guard let hr = heartRate else {
+            syncMessage = EcgCopy.nothingToSync
+            return
+        }
+        guard let device = WearableAutoSync.shared.lastDevice else {
+            syncMessage = "同步失败：未找到已连接设备"
+            return
+        }
+        syncing = true
+        syncMessage = nil
+        defer { syncing = false }
+
+        let now = Date()
+        var metrics: [WearableMetric] = [
+            WearableMetric(type: "heart_rate", value: Double(hr),
+                           valueText: nil, unit: "bpm", startAt: now)
+        ]
+        if let h = hrv {
+            metrics.append(WearableMetric(type: "hrv", value: Double(h),
+                                          valueText: nil, unit: "ms", startAt: now))
+        }
+        let snapshot = WearableSnapshot(
+            battery: nil, steps: nil, heartRate: hr, bloodPressure: nil, spo2: nil,
+            sleepHours: nil, hrv: hrv.map(Double.init), stress: nil, temperature: nil,
+            activeEnergy: nil, distance: nil, metrics: metrics, measuredAt: now)
+
+        do {
+            _ = try await WearableSyncService.shared.upload(snapshot: snapshot, device: device)
+            syncMessage = EcgCopy.syncedOk
+        } catch {
+            syncMessage = EcgCopy.syncFailedPrefix + error.localizedDescription
+        }
+    }
+
     private func requestAiInterpretation() async {
         aiLoading = true
         defer { aiLoading = false }
@@ -589,4 +644,36 @@ struct EcgDiagnosisReport {
         let r = respiratory > 0 ? "\(respiratory) 次/分" : "--"
         return "心率 \(hr) · HRV \(h) · 呼吸 \(r)"
     }
+}
+
+// MARK: - ECG 文案（逐字对齐 Android `EcgMeasureActivity`）
+
+enum EcgCopy {
+    static let waitingDevice = "等待设备数据…"
+    static let deviceIdle = "设备空闲"
+    static let measureTimeout = "测量超时，请重试"
+    static let wearCheckFailed = "佩戴检测未通过"
+    static let startFailed = "ECG 启动失败："
+    static let reconnectFailed = "重连失败："
+    static let backToDeviceHint = "），请回设备页重连。"
+    static let needMeasureFirst = "请先完成一次测量"
+    static let noResult = "暂无测量结果"
+    static let rhythmNormal = "节律未见明显异常"
+    static let restRhythmRecord = "静息节律记录"
+    static let autoDetecting = "自动检测中"
+    static let collecting = "采集完成，正在解析心电结果…"
+    static let collectingNoAi = "采集完成，AI 解析未返回结果"
+    static let collectingYcEmpty = "采集完成，但 YC AI 未返回可解析结果"
+    static let samplingRatePrefix = "采样中… 采样率 "
+    static let collectDonePrefix = "采集完成（"
+    static let aiInterpretingPrefix = "AI 正在解读…"
+    static let interpretationDone = "解读完成 · 以上内容仅供参考，不构成诊断"
+    static let reportFooter = "灵动康养云 · 健康参考，不构成医疗建议"
+    static let nativeLibMissing =
+        "该设备 ECG 需要厂商原生库（libnative-lib.so），当前 SDK 包未包含，暂不可用"
+    static let syncToArchive = "同步到健康档案"
+    static let syncingLabel = "正在同步…"
+    static let syncedOk = "ECG 数据已同步到健康档案"
+    static let syncFailedPrefix = "同步失败："
+    static let nothingToSync = "暂无可同步的数据"
 }

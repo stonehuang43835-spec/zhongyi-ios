@@ -43,6 +43,9 @@ final class WearableAutoSync {
         defaults.removeObject(forKey: deviceKey)
     }
 
+    /// 最近一次连接的设备（供 ECG 等页面做「同步到健康档案」）。
+    var lastDevice: WearableDevice? { savedDevice() }
+
     private func savedDevice() -> WearableDevice? {
         guard let value = defaults.dictionary(forKey: deviceKey),
               let id = value["id"] as? String, !id.isEmpty,
