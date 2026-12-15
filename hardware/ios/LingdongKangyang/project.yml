@@ -63,6 +63,14 @@ targets:
         #     @.../Objects-normal/x86_64/LingdongKangyang.SwiftFileList
         # 随即报 153 个 Build input files cannot be found（路径本身完全正确）。
         SWIFT_USE_INTEGRATED_DRIVER: "NO"
+        # 2026-12-15（第 86 轮）：上一项已被证明**无效** ——
+        # run 49576321911（含本设置）日志仍有 34 处 `LingdongKangyang.SwiftFileList`。
+        # Integrated Driver 只控制「谁调度 swiftc」，不控制「是否用 @FileList」。
+        #
+        # 真正的开关是 Explicit Modules（Xcode 16+ 默认开启）：
+        # 它为每个模块生成独立 .swiftmodule 与文件列表，多架构下产生两套输入，
+        # 正是 153 文件缺失的来源。关掉后退回隐式模块构建。
+        SWIFT_ENABLE_EXPLICIT_MODULES: "NO"
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "35"
