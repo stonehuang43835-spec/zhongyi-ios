@@ -43,6 +43,11 @@ struct RootView: View {
                     // 2026-12-13 iOS 一致性：康养师账号直接进工作台
                     // （对齐 Android `LoginActivity` → `CoachMainActivity`）。
                     NavigationStack { CoachWorkbenchView() }
+                } else if session.familyApprovalPending {
+                    // 2026-12-15（第 140 轮）：家庭邀请注册待审核拦截。
+                    // Android 用 `PendingApprovalActivity` 拦住，审核通过前进不了首页；
+                    // 审核通过后 PendingApprovalView 会清除该标记，这里自动切到 MainTabView。
+                    NavigationStack { PendingApprovalView() }
                 } else {
                     MainTabView()
                 }

@@ -93,6 +93,28 @@ struct PendingApprovalView: View {
         }
     }
 
+    /// 2026-12-15（第 140 轮）：按审核结果处理拦截标记。
+    ///
+    /// - 通过 / 未通过：清除 `familyApprovalPending`，RootView 自动切回首页
+    ///   （对齐 Android「审核通过后会自动进入首页」与我方「未通过可退出登录」）
+    /// - 等待中：保持拦截
+    private func applyApprovalState() {
+        guard session.familyApprovalPending else { return }
+        for item in requests {
+            let st = (item.str("status") ?? "").lowercased()
+            if ["approved", "accepted"].contains(st) {
+                session.setFamilyApprovalPending(false)
+                return
+            }
+            if ["rejected", "denied", "declined"].contains(st) {
+                // 未通过：解除拦截，让用户能回到首页/退出登录；
+                // 页面本身仍展示「未通过」状态与说明。
+                session.setFamilyApprovalPending(false)
+                return
+            }
+        }
+    }
+
     @MainActor
     private func load() async {
         loading = true
@@ -105,6 +127,7 @@ struct PendingApprovalView: View {
             ))
             requests = (data["items"] as? [[String: Any]]) ?? (data["requests"] as? [[String: Any]]) ?? []
             errorText = nil
+            applyApprovalState()
         } catch {
             errorText = "状态查询失败：\(error.localizedDescription)"
         }

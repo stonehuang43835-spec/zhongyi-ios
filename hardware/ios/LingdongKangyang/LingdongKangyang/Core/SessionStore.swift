@@ -36,6 +36,11 @@ final class SessionStore: ObservableObject {
     var isLoggedIn: Bool { token?.isEmpty == false }
     var api: HealthAPI { HealthAPI(token: token ?? "", language: language) }
 
+    /// 2026-12-15（第 140 轮）：通过家庭邀请码注册、等待创建者审核。
+    /// 为真时 RootView 只显示 PendingApprovalView（对齐 Android
+    /// `SessionStore.setFamilyApprovalPending`）。
+    @Published var familyApprovalPending: Bool = false
+
     private let defaults = UserDefaults.standard
     private enum Keys {
         static let token = "session.token"
@@ -44,6 +49,8 @@ final class SessionStore: ObservableObject {
         static let language = "session.language"
         static let conversationId = "session.conversation_id"
         static let role = "session.role"
+        // 2026-12-15（第 140 轮）：家庭邀请注册待审核标记
+        static let familyApprovalPending = "session.family_approval_pending"
     }
 
     private init() {
@@ -53,6 +60,7 @@ final class SessionStore: ObservableObject {
         conversationId = defaults.string(forKey: Keys.conversationId)
         language = defaults.string(forKey: Keys.language) ?? "zh-CN"
         role = defaults.string(forKey: Keys.role) ?? "user"
+        familyApprovalPending = defaults.bool(forKey: Keys.familyApprovalPending)
         if DemoMode.isEnabled {
             token = "demo"
             memberId = DemoMode.memberId
@@ -176,8 +184,17 @@ final class SessionStore: ObservableObject {
         defaults.set(familyId, forKey: Keys.familyId)
     }
 
+
+    /// 设置/清除「家庭邀请注册待审核」标记（对齐 Android
+    /// `SessionStore.setFamilyApprovalPending`）。
+    func setFamilyApprovalPending(_ pending: Bool) {
+        familyApprovalPending = pending
+        defaults.set(pending, forKey: Keys.familyApprovalPending)
+    }
+
     func logout() {
         token = nil
+        familyApprovalPending = false
         memberId = nil
         familyId = nil
         conversationId = nil
@@ -187,5 +204,6 @@ final class SessionStore: ObservableObject {
         defaults.removeObject(forKey: Keys.familyId)
         defaults.removeObject(forKey: Keys.conversationId)
         defaults.removeObject(forKey: Keys.role)
+        defaults.removeObject(forKey: Keys.familyApprovalPending)
     }
 }

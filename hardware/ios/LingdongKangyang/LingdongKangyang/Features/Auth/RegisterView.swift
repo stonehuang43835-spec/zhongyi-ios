@@ -240,6 +240,13 @@ struct RegisterView: View {
                     body: body,
                     language: session.language
                 )
+                // 2026-12-15（第 140 轮）：对齐 Android
+                // `if (familyInvite) new SessionStore(this).setFamilyApprovalPending(true);`
+                // 只有「用家庭邀请码加入别人家庭」才需要审核；
+                // 自己创建家庭（accountType == "family" 且无邀请码）不需要。
+                if inviteType == "family" {
+                    session.setFamilyApprovalPending(true)
+                }
                 try await session.login(phone: phone, password: password)
                 dismiss()
             } catch {
