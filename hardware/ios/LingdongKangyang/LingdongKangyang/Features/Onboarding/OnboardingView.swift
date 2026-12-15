@@ -29,6 +29,11 @@ struct OnboardingView: View {
     @State private var cases: [CaseRow] = [CaseRow()]
     @State private var checkups: [CheckupRow] = [CheckupRow()]
     @State private var uploading = false
+    /// 2026-12-15：体检文件上传（对齐 Android 的 `选择文件上传` → 20MB 校验 → 后台解析）。
+    @State private var importingCheckupFile = false
+    @State private var uploadNote: String?
+    /// 保存成功后记录的 memberId（Android 要求「请先保存档案，再上传体检文件」）。
+    @State private var savedMemberId = ""
 
     // MARK: - 流程状态
     @State private var step = 0
@@ -36,7 +41,10 @@ struct OnboardingView: View {
     @State private var errorText: String?
     @State private var message: String?
 
-    private let stepTitles = ["基本信息与家庭", "健康情况", "病例记录", "体检记录"]
+    /// 四步名称 —— **必须与 Android `OnboardingActivity` 逐字一致**（REC-011）。
+    /// Android 的定义是：基本信息 / 健康情况 / 病例记录 / 体检记录。
+    /// iOS 原先写「基本信息与家庭」，多了「与家庭」三字，已按 REC-011 改为「基本信息」。
+    private let stepTitles = ["基本信息", "健康情况", "病例记录", "体检记录"]
     private let statusOptions = ["稳定", "观察中", "已康复", "需关注"]
 
     var body: some View {
@@ -58,6 +66,17 @@ struct OnboardingView: View {
         }
         .navigationTitle("建档")
         .navigationBarTitleDisplayMode(.inline)
+        // 2026-12-15：体检文件选择（对齐 Android 的 `选择文件上传`）。
+        .fileImporter(isPresented: $importingCheckupFile,
+                      allowedContentTypes: [.pdf, .image, .plainText],
+                      allowsMultipleSelection: false) { result in
+            switch result {
+            case .success(let urls):
+                if let url = urls.first { Task { await uploadCheckupFile(url) } }
+            case .failure:
+                uploadNote = "没有找到可用的文件选择器"
+            }
+        }
     }
 
     // MARK: - 头部
@@ -68,6 +87,16 @@ struct OnboardingView: View {
                 .foregroundStyle(Tokens.purple)
             Text("完善健康档案").font(.system(size: 22, weight: .bold))
                 .foregroundStyle(Tokens.ink)
+            // 2026-12-15：补齐 Android 的副标题「完善档案，让康养问询更贴合你」
+            // 与步骤说明「分 4 步补齐个人、健康情况、病例与体检信息。」。
+            Text("完善档案，让康养问询更贴合你")
+                .font(.system(size: 12))
+                .foregroundStyle(Tokens.sub)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("分 4 步补齐个人、健康情况、病例与体检信息。")
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.muted)
+                .fixedSize(horizontal: false, vertical: true)
             Text("步骤 \(step + 1) / 4 · \(stepTitles[step])")
                 .font(.system(size: 12)).foregroundStyle(Tokens.purple)
         }
@@ -219,10 +248,22 @@ struct OnboardingView: View {
                         .foregroundStyle(Tokens.ink)
                     Text("支持文本、图片等档案文件，单个不超过 20MB；上传后会在后台解析。")
                         .font(.system(size: 11)).foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                    // 2026-12-15：原先这里是「请先在 Android 或鸿蒙端上传」——
+                    // 等于没实现。改为真正的 fileImporter + 20MB 校验 + 上传。
                     PrimaryButton(title: uploading ? "上传中…" : "选择文件上传",
-                                  enabled: !uploading) {
-                        // 文件上传需接入系统文档选择器；本期先保证四步资料录入一致。
-                        message = "请先在 Android 或鸿蒙端上传体检文件，或稍后在档案页补充。"
+                        // Android 要求「请先保存档案，再上传体检文件」
+                        guard !savedMemberId.isEmpty else {
+                            errorText = "请先保存档案，再上传体检文件"
+                            return
+                        }
+                        importingCheckupFile = true
+                    }
+                    if let uploadNote {
+                        Text(uploadNote)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
@@ -252,13 +293,22 @@ struct OnboardingView: View {
                         .background(Tokens.lavender).clipShape(Capsule())
                 }
             }
-            PrimaryButton(title: step == 3 ? (loading ? "保存中…" : "保存档案") : "下一步",
-                          enabled: !loading) {
+            // 2026-12-15：按钮文案对齐 Android「完成并保存」（原为「保存档案」）。
+            // 保存成功后（savedMemberId 非空）按钮变「完成」，再点才关闭 ——
+            // 这样用户能在第 4 步继续上传体检文件（Android 同流程）。
+            let saved = !savedMemberId.isEmpty
+            PrimaryButton(
+                title: step == 3
+                    ? (loading ? "正在保存…" : (saved ? "完成" : "完成并保存"))
+                    : "下一步",
+                enabled: !loading) {
                 if step < 3 {
                     if validate(step) {
                         errorText = nil
                         step += 1
                     }
+                } else if saved {
+                    dismiss()
                 } else {
                     submit()
                 }
@@ -267,6 +317,50 @@ struct OnboardingView: View {
     }
 
     // MARK: - 校验（与 Android validateStep 一一对应）
+
+    // MARK: - 体检文件上传（对齐 Android `uploadDocument`）
+
+    /// 上传体检文件：20MB 上限 + 后台解析。
+    /// Android 的提示文案逐字对齐：「文件超过 20MB，请压缩后再上传」/
+    /// 「无法读取所选文件」/「体检文件已上传，正在后台解析」/「上传失败，请稍后重试」。
+    @MainActor
+    private func uploadCheckupFile(_ url: URL) async {
+        guard !savedMemberId.isEmpty else {
+            uploadNote = "请先保存档案，再上传体检文件"
+            return
+        }
+        uploading = true
+        defer { uploading = false }
+
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+
+        let data: Data
+        do {
+            data = try Data(contentsOf: url)
+        } catch {
+            uploadNote = "无法读取所选文件"
+            return
+        }
+        // 20MB = 20 * 1024 * 1024
+        let maxBytes = 20 * 1024 * 1024
+        guard data.count <= maxBytes else {
+            uploadNote = "文件超过 20MB，请压缩后再上传"
+            return
+        }
+        do {
+            _ = try await APIClient.uploadDocument(
+                memberId: savedMemberId,
+                fileData: data,
+                fileName: url.lastPathComponent,
+                docType: "exam",
+                token: session.token,
+                language: session.language)
+            uploadNote = "体检文件已上传，正在后台解析"
+        } catch {
+            uploadNote = "上传失败，请稍后重试"
+        }
+    }
 
     private func validate(_ index: Int) -> Bool {
         if index == 0 {
@@ -388,16 +482,25 @@ struct OnboardingView: View {
             }
 
             do {
-                _ = try await APIClient.payload(
+                let data = APIClient.dict(try await APIClient.payload(
                     "/api/v1/onboarding/complete",
                     method: "POST",
                     body: body,
                     token: session.token,
                     language: session.language
-                )
+                ))
                 await session.refreshMember()
                 message = "健康档案已保存"
-                dismiss()
+
+                // 2026-12-15：不立即 dismiss —— Android 允许「先保存档案，再上传体检文件」。
+                // 记录 memberId，让第 4 步的上传按钮可用；用户可继续上传或点「完成」离开。
+                savedMemberId = data.str("member_id")
+                    ?? data.obj("member").str("id")
+                    ?? session.memberId
+                    ?? ""
+                if savedMemberId.isEmpty {
+                    dismiss()
+                }
             } catch {
                 errorText = error.localizedDescription
             }
