@@ -125,4 +125,15 @@ enum BluetoothPermission {
     static var isDenied: Bool {
         CBManager.authorization == .denied || CBManager.authorization == .restricted
     }
+
+    /// 转发：读取设备生理期数据（仅 Veepoo 链路支持）。
+    /// 其它 SDK 返回 `.sdkUnavailable`，由上层如实提示。
+    func readDeviceFemale() async -> DeviceFemaleReadResult {
+        #if canImport(VeepooBleSDK)
+        if let v = veepoo as? VeepooWearableService {
+            return await v.readDeviceFemale()
+        }
+        #endif
+        return .sdkUnavailable
+    }
 }

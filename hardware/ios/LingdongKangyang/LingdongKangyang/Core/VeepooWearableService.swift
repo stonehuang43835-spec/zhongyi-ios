@@ -605,4 +605,107 @@ final class VeepooWearableService: WearableService {
         }
     }
 }
+
+extension VeepooWearableService {
+    /// 从设备读取生理期数据（对齐 Android `WomenHealthActivity.readWomen()`）。
+    ///
+    /// SDK：`veepooSDKSettingDeviceFemaleWithFemaleModel:settingMode:...`
+    ///      settingMode = 2 表示读取。
+    /// 8 秒超时，避免设备无响应时界面永久转圈。
+    func readDeviceFemale() async -> DeviceFemaleReadResult {
+        #if canImport(VeepooBleSDK)
+        guard isConnected else { return .notConnected }
+        // 与同文件其它 SDK 调用一致：入口是 shareVPPeripheralManager()
+        guard let manager = VPPeripheralBaseManage.shareVPPeripheralManager()
+                as? VPPeripheralBaseManage else {
+            return .sdkUnavailable
+        }
+
+        // 用引用类型持有「只完成一次」的状态，避免嵌套 func 捕获可变局部变量
+        final class Once {
+            var done = false
+            let lock = NSLock()
+            func tryFinish(_ cont: CheckedContinuation<DeviceFemaleReadResult, Never>,
+                           _ r: DeviceFemaleReadResult) {
+                lock.lock()
+                defer { lock.unlock() }
+                if done { return }
+                done = true
+                cont.resume(returning: r)
+            }
+        }
+        let once = Once()
+
+        return await withCheckedContinuation { (cont: CheckedContinuation<DeviceFemaleReadResult, Never>) in
+            DispatchQueue.global().asyncAfter(deadline: .now() + 8) {
+                once.tryFinish(cont, .failed("读取超时，请确认设备已连接并重试"))
+            }
+
+            let model = VPDeviceFemaleModel()
+            manager.veepooSDKSettingDeviceFemale(
+                withFemaleModel: model,
+                settingMode: 2,
+                settingFemaleResult: {
+                    var info = DeviceFemaleInfo()
+                    info.lastMenstrualDate = model.lastMenstrualDate ?? ""
+                    info.menstrualCircle = model.menstrualCircle
+                    info.menstrualDays = model.menstrualDays
+                    info.currentMenstrualDays = model.currentMenstrualDays
+                    info.femaleState = Int(model.femaleState.rawValue)
+                    once.tryFinish(cont, info.isEmpty ? .empty : .success(info))
+                },
+                settingFemaleFailure: {
+                    once.tryFinish(cont, .unsupported)
+                })
+        }
+        #else
+        return .sdkUnavailable
+        #endif
+    }
+}
+
 #endif
+
+// MARK: - 生理期数据（对齐 Android `WomenHealthActivity` + `WomenData`）
+
+/// 设备返回的生理期信息（字段对齐 Android `com.veepoo.protocol.model.datas.WomenData`）。
+struct DeviceFemaleInfo: Equatable {
+    /// 上次经期起始日（yyyy-MM-dd）
+    var lastMenstrualDate: String = ""
+    /// 周期间隔（天）
+    var menstrualCircle: Int = 0
+    /// 经期长度（天）
+    var menstrualDays: Int = 0
+    /// 当前经期天数（与 menstrualDays 不同，彩屏项目有效）
+    var currentMenstrualDays: Int = 0
+    /// 生理期状态（0 未设置 / 1 月经期 / 2 备孕期 / 3 怀孕期 / 4 辣妈期）
+    var femaleState: Int = 0
+
+    /// 状态中文名（对齐 Android 的 `生理期状态：` 值）。
+    var stateLabel: String {
+        switch femaleState {
+        case 1: return "月经期"
+        case 2: return "备孕期"
+        case 3: return "怀孕期"
+        case 4: return "辣妈期"
+        default: return "未设置"
+        }
+    }
+
+    /// 是否读到了有效数据。
+    var isEmpty: Bool {
+        lastMenstrualDate.isEmpty && menstrualCircle == 0 && menstrualDays == 0
+    }
+}
+
+/// 读取结果：要么拿到数据，要么拿到明确的失败原因。
+enum DeviceFemaleReadResult {
+    case success(DeviceFemaleInfo)
+    case notConnected
+    case sdkUnavailable
+    case unsupported
+    case empty
+    case failed(String)
+}
+
+

@@ -6,6 +6,71 @@ struct WomenHealthView: View {
     @State private var items: [[String: Any]] = []
     @State private var loading = false
     @State private var errorText: String?
+    // 2026-12-15：设备生理期读取（对齐 Android WomenHealthActivity）
+    @StateObject private var deviceModel = WomenDeviceModel()
+    @State private var hub = WearableHub()
+
+    /// 设备生理期读取卡（对齐 Android `WomenHealthActivity` 的卡片）。
+    private var womenDeviceCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "生理期 / 排卵期")
+                Text(WomenDeviceModel.Copy.disclaimer)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if !deviceModel.statusText.isEmpty {
+                    Text(deviceModel.statusText)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                if let info = deviceModel.info {
+                    VStack(alignment: .leading, spacing: 4) {
+                        detailLine(WomenDeviceModel.Copy.stateLabel, info.stateLabel)
+                        detailLine(WomenDeviceModel.Copy.cycleLabel, "\(info.menstrualDays) 天")
+                        detailLine(WomenDeviceModel.Copy.intervalLabel, "\(info.menstrualCircle) 天")
+                        if !info.lastMenstrualDate.isEmpty {
+                            detailLine(WomenDeviceModel.Copy.lastLabel, info.lastMenstrualDate)
+                        }
+                    }
+                }
+
+                Button {
+                    Task { await deviceModel.read(hub) }
+                } label: {
+                    Text(deviceModel.reading
+                         ? WomenDeviceModel.Copy.reading
+                         : WomenDeviceModel.Copy.readButton)
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 44)
+                        .background(hub.isConnected ? Tokens.purple : Tokens.muted)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .disabled(deviceModel.reading || !hub.isConnected)
+            }
+        }
+        .onAppear {
+            deviceModel.loadStatus(connected: hub.isConnected, supported: true)
+        }
+    }
+
+    /// 一行「标签：值」。
+    private func detailLine(_ label: String, _ value: String) -> some View {
+        HStack(spacing: 4) {
+            Text(label)
+                .font(.system(size: 12))
+                .foregroundStyle(Tokens.sub)
+            Text(value)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(Tokens.ink)
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -14,6 +79,7 @@ struct WomenHealthView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     PageHeader(eyebrow: "WOMEN'S HEALTH", title: "女性健康",
                                subtitle: "按年龄段给出筛查与自我监测建议；具体检查项目与频率以妇科医生意见为准。")
+                    womenDeviceCard
                     if loading && items.isEmpty {
                         LoadingBar()
                     } else if items.isEmpty {
@@ -116,6 +182,74 @@ struct ECGView: View {
                 .font(.system(size: 14))
                 .foregroundStyle(Tokens.sub)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+// MARK: - 设备生理期数据（逐字对齐 Android `WomenHealthActivity`）
+
+/// 设备读取区的状态与文案。
+@MainActor
+final class WomenDeviceModel: ObservableObject {
+    @Published var reading = false
+    @Published var statusText = ""
+    @Published var info: DeviceFemaleInfo?
+
+    /// 与 Android 完全一致的文案。
+    enum Copy {
+        static let disclaimer =
+            "数据来自设备厂商 SDK 的生理期设置，仅作记录与提醒参考；不能替代医学判断。"
+        static let connected = "设备已连接，点击下方读取。"
+        static let notConnected = "设备未连接，请先在智能穿戴设备页连接设备。"
+        static let unsupported =
+            "该设备能力不支持生理期功能（SDK 未上报支持位）。"
+        static let readButton = "读取生理期数据"
+        static let reading = "正在向设备读取生理期数据…"
+        static let noData =
+            "设备未返回生理期数据（可能该设备不支持此功能）。"
+        static let emptyData = "设备返回空数据。"
+        static let sdkNotReady = "设备未连接或 SDK 未初始化，无法读取。"
+        static let success = "读取成功"
+        static let opFailed = "操作失败："
+
+        static let stateLabel = "生理期状态："
+        static let cycleLabel = "经期长度："
+        static let intervalLabel = "周期间隔："
+        static let lastLabel = "上次经期："
+        static let babyGenderLabel = "宝宝性别："
+        static let babyBirthLabel = "宝宝生日："
+        static let confinementLabel = "坐月子日期："
+    }
+
+    func loadStatus(connected: Bool, supported: Bool) {
+        if !connected {
+            statusText = Copy.notConnected
+        } else if !supported {
+            statusText = Copy.unsupported
+        } else {
+            statusText = Copy.connected
+        }
+    }
+
+    func read(_ hub: WearableHub) async {
+        reading = true
+        statusText = Copy.reading
+        let result = await hub.readDeviceFemale()
+        reading = false
+        switch result {
+        case .success(let v):
+            info = v
+            statusText = Copy.success
+        case .notConnected:
+            statusText = Copy.sdkNotReady
+        case .sdkUnavailable:
+            statusText = Copy.sdkNotReady
+        case .unsupported:
+            statusText = Copy.noData
+        case .empty:
+            statusText = Copy.emptyData
+        case .failed(let msg):
+            statusText = Copy.opFailed + msg
         }
     }
 }
