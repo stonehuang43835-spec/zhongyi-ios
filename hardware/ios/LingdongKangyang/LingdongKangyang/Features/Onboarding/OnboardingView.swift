@@ -291,12 +291,15 @@ struct OnboardingView: View {
                     // 2026-12-15：原先这里是「请先在 Android 或鸿蒙端上传」——
                     // 等于没实现。改为真正的 fileImporter + 20MB 校验 + 上传。
                     PrimaryButton(title: uploading ? "上传中…" : "选择文件上传",
-                        // Android 要求「请先保存档案，再上传体检文件」
-                        guard !savedMemberId.isEmpty else {
+                                  enabled: !uploading) {
+                        // Android 要求「请先保存档案，再上传体检文件」。
+                        // 注意：guard 不能写在 PrimaryButton 的参数列表里，
+                        // 必须放在 action 闭包内（第 48 轮由 swift -parse 发现）。
+                        if savedMemberId.isEmpty {
                             errorText = "请先保存档案，再上传体检文件"
-                            return
+                        } else {
+                            importingCheckupFile = true
                         }
-                        importingCheckupFile = true
                     }
                     if let uploadNote {
                         Text(uploadNote)
