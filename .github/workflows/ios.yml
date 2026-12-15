@@ -129,7 +129,12 @@ jobs:
           xcodebuild test \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
-            -destination "id=$DEVICE" \
+            # 2026-12-15（第 78 轮）：改用 generic/platform，与主构建保持一致。
+            # 证据（run 49561464229）：主构建 `-destination "generic/platform=iOS Simulator"`
+            # BUILD SUCCEEDED；test 用具体设备 id 时报 153 个
+            # `Build input files cannot be found`，且只有具体设备路径才会带
+            # --filter-for-thinning-device-configuration。
+            -destination "generic/platform=iOS Simulator" \
             -derivedDataPath build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -196,7 +201,12 @@ jobs:
           xcodebuild test \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
-            -destination "id=$DEVICE" \
+            # 2026-12-15（第 78 轮）：改用 generic/platform，与主构建保持一致。
+            # 证据（run 49561464229）：主构建 `-destination "generic/platform=iOS Simulator"`
+            # BUILD SUCCEEDED；test 用具体设备 id 时报 153 个
+            # `Build input files cannot be found`，且只有具体设备路径才会带
+            # --filter-for-thinning-device-configuration。
+            -destination "generic/platform=iOS Simulator" \
             -derivedDataPath build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
