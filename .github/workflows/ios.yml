@@ -56,6 +56,34 @@ jobs:
         working-directory: hardware/ios/LingdongKangyang
         run: xcodegen generate 2>&1 | tee "$RUNNER_TEMP/build.log"
 
+      # 2026-12-15（第 87 轮）：最小复现诊断。
+      #
+      # 6 轮修复（derivedDataPath / destination / Explicit Modules /
+      # Debug Dylib / Integrated Driver / AppIcon）都未解决，因为：
+      #   · 100% 的 .swift（152/152）被判缺失
+      #   · 主构建日志 824 行、0 行 SwiftDriver（从未真正编译 Swift）
+      # 必须先确认 CI 环境能否读源码、能否跑 swiftc。
+      - name: Diagnose swiftc file access
+        if: always()
+        run: |
+          set +e
+          SRC="hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift"
+          echo "=== ① 文件是否存在 ==="
+          ls -la "$SRC" 2>&1 | head -3
+          echo "=== ② 能否读取前 3 行 ==="
+          head -3 "$SRC" 2>&1
+          echo "=== ③ swiftc 能否编译最小文件 ==="
+          echo 'print("hi")' > /tmp/t.swift
+          swiftc /tmp/t.swift -o /tmp/t 2>&1 | head -5
+          /tmp/t 2>&1 | head -2
+          echo "=== ④ swiftc 能否用 @FileList 读取真实文件 ==="
+          printf '%s\n' "$PWD/$SRC" > /tmp/list.txt
+          cat /tmp/list.txt
+          swiftc -typecheck @/tmp/list.txt 2>&1 | head -8
+          echo "=== ⑤ 目录权限 ==="
+          ls -ld hardware/ios/LingdongKangyang/LingdongKangyang 2>&1
+          echo "=== diagnose done ==="
+
       - name: Build (simulator, no code signing)
         working-directory: hardware/ios/LingdongKangyang
         run: |
