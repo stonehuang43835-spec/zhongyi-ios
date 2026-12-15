@@ -91,6 +91,10 @@ struct EcgMeasureView: View {
                                 icon: "arrow.up.doc") {
                         Task { await syncToArchive() }
                     }
+                    // 2026-12-15（第 138 轮）：.disabled 原先悬空在 `if finished` 之外，
+                    // 报 "instance member 'disabled' cannot be used on type 'View'"。
+                    // 移回它原本所属的按钮后面。
+                    .disabled(!connected)
                     if let syncMessage {
                         Text(syncMessage)
                             .font(.system(size: 11))
@@ -98,7 +102,6 @@ struct EcgMeasureView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                            .disabled(!connected)
                             // 2026-12-15：对齐 Android「分享心电图报告」。
                             // Android 把波形画成 bitmap → 写 PNG → ACTION_SEND 系统分享；
                             // iOS 对应 ImageRenderer 渲染 SwiftUI 波形 → ShareLink。

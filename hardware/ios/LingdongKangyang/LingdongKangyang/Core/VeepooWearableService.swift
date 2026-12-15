@@ -648,7 +648,13 @@ extension VeepooWearableService {
             manager.veepooSDKSettingDeviceFemale(
                 with: model,
                 settingMode: 2,
-                successResult: { (deviceFemaleModel: VPDeviceFemaleModel) in
+                // 2026-12-15（第 138 轮）：Swift 把该回调导入成
+                // `(VPDeviceFemaleModel?) -> Void`，参数必须是 optional。
+                successResult: { (deviceFemaleModel: VPDeviceFemaleModel?) in
+                    guard let deviceFemaleModel else {
+                        once.tryFinish(cont, .failed("设备未返回女性健康数据"))
+                        return
+                    }
                     var info = DeviceFemaleInfo()
                     info.lastMenstrualDate = deviceFemaleModel.lastMenstrualDate ?? ""
                     info.menstrualCircle = deviceFemaleModel.menstrualCircle
