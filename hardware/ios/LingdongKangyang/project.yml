@@ -52,6 +52,17 @@ targets:
           ASSETCATALOG_COMPILER_APPICON_NAME: ""
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ldityun.kangyang
+        # 2026-12-15（第 82 轮）：恢复 ENABLE_PREVIEWS=NO。
+        # 第 75 轮修 GBK 乱码时误删了它，导致 __preview.dylib 重新出现：
+        #   Ld .../LingdongKangyang.app/__preview.dylib normal (in target ...)
+        # 这正是第 39 轮修过的问题。
+        ENABLE_PREVIEWS: "NO"
+        # 绕开 @SwiftFileList 响应文件路径。
+        # 证据：build-for-testing 失败时 swiftc 命令行是
+        #   builtin-Swift-Compilation-Requirements -- swiftc ... \
+        #     @.../Objects-normal/x86_64/LingdongKangyang.SwiftFileList
+        # 随即报 153 个 Build input files cannot be found（路径本身完全正确）。
+        SWIFT_USE_INTEGRATED_DRIVER: "NO"
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "35"
