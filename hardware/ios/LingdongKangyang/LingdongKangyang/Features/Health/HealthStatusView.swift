@@ -65,6 +65,7 @@ struct HealthStatusView: View {
                     if !metricsQuickView.isEmpty { metricsCard }
                     weaknessCard
                     constitutionCard
+                    regimenCard
                     aiCard
                     Text("评分按“风险优先、数据不足不虚高”口径计算；本页只做康养参考，不构成诊断或治疗建议。")
                         .font(.system(size: 11))
@@ -461,6 +462,189 @@ struct HealthStatusView: View {
             constitution = c
         }
         constitutionLoaded = true
+    }
+
+    // MARK: 个性化养生方案（对齐 Android `buildRegimen` / `renderRegimen`）
+
+    /// 由档案推导的养生方案（纯本地计算，与 Android `PersonalCarePlan` 同源）。
+    private var carePlan: PersonalCarePlan {
+        var ctx = PersonalCarePlan.Context()
+        if let age = overview.integer("age") { ctx.age = age }
+        if let bmi = overview.num("bmi") { ctx.bmi = bmi }
+        ctx.constitution = constitution.str("primary") ?? overview.str("constitution") ?? ""
+        ctx.conditions = stringList(overview["conditions"])
+            + stringList(overview["past_history"])
+        ctx.allergies = stringList(overview["allergies"])
+        ctx.tags = stringList(overview["tags"])
+        return PersonalCarePlan.build(ctx)
+    }
+
+    private func stringList(_ value: Any?) -> [String] {
+        if let list = value as? [Any] {
+            return list.compactMap { APIClient.string($0) }.filter { !$0.isEmpty }
+        }
+        if let text = value as? String, !text.isEmpty {
+            return text.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
+        }
+        return []
+    }
+
+    private var regimenCard: some View {
+        let plan = carePlan
+        return HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "个性化养生方案")
+                Text("推拿 / 运动 / 膳食 / 食疗，按体质与慢病档案生成")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                // 依据（对齐 Android `regimenBasis`）
+                ForEach(Array(plan.basisLines.enumerated()), id: \.offset) { _, line in
+                    Text(line)
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                // 七类区块（对齐 Android `addRegimenBlock`，每块最多 4 条）
+                regimenBlock("舌象调养", tongueSuggestions)
+                regimenBlock("推拿按摩", tuinaLines)
+                regimenBlock("运动建议", plan.activityLines)
+                regimenBlock("膳食调养", plan.mealLines)
+                regimenBlock("少碰", plan.avoidLines)
+                regimenBlock("针对你的慢病", conditionCareLines(plan: plan))
+                regimenBlock("中药食疗", foodTherapyLines)
+
+                Text(plan.disclaimer)
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
+
+                // 两个入口（对齐 Android 的「查看今日方案」「记录三餐」）
+                HStack(spacing: 8) {
+                    NavigationLink { DailyGuidanceView() } label: {
+                        Text("查看今日方案")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 40)
+                            .background(Tokens.purple)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    NavigationLink { DailyReportView() } label: {
+                        Text("记录三餐")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 40)
+                            .background(Tokens.lavender)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.top, 4)
+            }
+        }
+    }
+
+    /// 单个养生区块（对齐 Android `addRegimenBlock`：标题 + 最多 4 条，空则整块不显示）。
+    @ViewBuilder
+    private func regimenBlock(_ title: String, _ lines: [String]) -> some View {
+        let shown = lines.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.prefix(4)
+        if !shown.isEmpty {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Tokens.purpleDeep)
+                    .padding(.top, 4)
+                ForEach(Array(shown.enumerated()), id: \.offset) { _, line in
+                    Text("· " + line.trimmingCharacters(in: .whitespaces))
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
+    /// 舌象调养（优先用体检/舌象历史里的建议）。
+    private var tongueSuggestions: [String] {
+        var out: [String] = []
+        if let list = constitution["suggestions"] as? [Any] {
+            out = list.compactMap { APIClient.string($0) }
+        }
+        if out.isEmpty, let text = constitution.str("suggestions") {
+            out = text.split(separator: "\n").map(String.init)
+        }
+        return out
+    }
+
+    /// 推拿按摩（对齐 Android `tuinaLines(constitution)`）。
+    private var tuinaLines: [String] {
+        let c = constitution.str("primary") ?? ""
+        var out: [String] = []
+        if c.contains("气虚") || c.contains("阳虚") {
+            out.append("按揉足三里、气海各 1 分钟，每日 1–2 次；以温热感为度。")
+        }
+        if c.contains("痰湿") || c.contains("湿热") {
+            out.append("顺时针摩腹 3–5 分钟，按揉丰隆、阴陵泉各 1 分钟。")
+        }
+        if c.contains("血瘀") {
+            out.append("轻揉血海、三阴交各 1 分钟；避免用力过猛。")
+        }
+        if c.contains("气郁") {
+            out.append("按揉太冲、期门各 1 分钟，配合深呼吸放松。")
+        }
+        if out.isEmpty {
+            out.append("按揉足三里 1 分钟 + 摩腹 3 分钟，每日 1 次，力度以舒适为度。")
+        }
+        return out
+    }
+
+    /// 针对慢病（对齐 Android `conditionCareLines()`）。
+    private func conditionCareLines(plan: PersonalCarePlan) -> [String] {
+        var out: [String] = []
+        let conds = stringList(overview["conditions"])
+        for c in conds.prefix(4) {
+            out.append(c + "：按医嘱规律用药与复查，日常以清淡饮食、规律作息为主。")
+        }
+        if out.isEmpty {
+            out.append("暂无慢病记录；保持规律作息与每周 150 分钟中等强度活动。")
+        }
+        return out
+    }
+
+    /// 中药食疗（对齐 Android `foodTherapyLines(constitution)`）。
+    private var foodTherapyLines: [String] {
+        let c = constitution.str("primary") ?? ""
+        if c.contains("气虚") {
+            return ["山药小米粥、黄芪炖鸡（少量），每周 2–3 次。"]
+        }
+        if c.contains("阳虚") {
+            return ["生姜红枣茶少量、羊肉萝卜汤（少量），注意保暖。"]
+        }
+        if c.contains("阴虚") {
+            return ["银耳百合羹、桑葚少量，避免辛辣与熬夜。"]
+        }
+        if c.contains("痰湿") {
+            return ["薏米赤小豆粥、冬瓜汤，晚餐七分饱。"]
+        }
+        if c.contains("湿热") {
+            return ["绿豆汤少量、苦瓜、冬瓜，少酒少辣。"]
+        }
+        if c.contains("血瘀") {
+            return ["黑木耳、山楂少量，温和有氧配合。"]
+        }
+        if c.contains("气郁") {
+            return ["玫瑰花茶、佛手柑少量，配合呼吸训练。"]
+        }
+        if c.contains("特禀") {
+            return ["新食物少量尝试，记录反应；避开已知过敏原。"]
+        }
+        return ["均衡饮食即可：粗细搭配、少油少盐、每日蔬果 500g 左右。"]
     }
 
     private var aiCard: some View {        HeroCard {            VStack(alignment: .leading, spacing: 10) {
