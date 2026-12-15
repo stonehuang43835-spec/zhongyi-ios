@@ -86,6 +86,31 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
+      # 2026-12-15：编译一完成就推一次日志。
+      # 原因：timeout-minutes 触发时是**强制终止**，连 if: always() 都不执行，
+      # 所有在最后统一推送的产物会全部丢失（已连续 3 次）。
+      # 先推一次，至少保证「编译成功/失败」这个最关键结论能拿到。
+      - name: Publish build log (early, before long tests)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git checkout --orphan ci-logs-early
+          git rm -rfq . || true
+          mkdir -p ci-logs
+          {
+            echo "# iOS CI log (early publish, before UI tests)"
+            echo "commit: ${{ github.sha }}"
+            echo "run: ${{ github.run_id }}"
+            echo ""
+            cat "$RUNNER_TEMP/build.log" 2>/dev/null || echo "(no build log captured)"
+          } > ci-logs/last-build.log
+          git add -f ci-logs/last-build.log
+          git commit -m "ci log early ${{ github.run_id }}" || echo "nothing to commit"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-logs
+
       - name: Dump rendered element inventory
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
         run: |
@@ -110,6 +135,26 @@ jobs:
           echo "=== element inventory ==="
           wc -l shots/elements.log
           head -5 shots/elements.log || true
+
+      # 2026-12-15：元素采集一结束就把 elements.log 推上去。
+      # 原因：timeout-minutes 触发是**强制终止**，连 if: always() 都不执行，
+      # 只在最后统一推送会导致「采了 10 分钟但一个字节都没留下」。
+      - name: Publish elements (early)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f shots/elements.log ]; then echo "no elements.log"; exit 0; fi
+          echo "=== elements collected: $(wc -l < shots/elements.log) lines ==="
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git checkout --orphan ci-shots-elem || true
+          git rm -rfq . || true
+          mkdir -p ci-shots
+          cp shots/elements.log ci-shots/
+          git add -f ci-shots
+          git commit -m "elements ${{ github.run_id }}" || echo "nothing to commit"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-shots || echo "push failed"
 
       - name: Run interaction UI tests
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
