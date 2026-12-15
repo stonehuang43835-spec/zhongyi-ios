@@ -48,6 +48,8 @@ struct HealthStatusView: View {
     @State private var aiText: String = ""
     @State private var aiLoading = false
     @State private var aiError: String?
+    /// AI 返回的完整字典（含 Android 的结构化区块）
+    @State private var aiRaw: [String: Any] = [:]
     /// 2026-12-15：体质分析（对齐 Android `buildConstitution` / `computeConstitutionScores`）。
     /// Android 的 `HealthAnalysisActivity`（1841 行）有 8 大区块，iOS 原来只有 4 个，
     /// 缺「中医体质与五脏六腑」这一大块。
@@ -773,15 +775,43 @@ struct HealthStatusView: View {
         }
     }
 
-    private var aiCard: some View {        HeroCard {            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "AI 解读")
+    /// AI 深度解析（对齐 Android：5 个结构化区块 + 解析模型 + 生成时间）。
+    private var aiCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 10) {
+                SectionTitle(title: "AI 深度解析")
+
                 if aiLoading {
+                    Text("正在计算…")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
                     LoadingBar()
-                } else if !aiText.isEmpty {
-                    Text(aiText)
-                        .font(.system(size: 14))
-                        .foregroundStyle(Tokens.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+                } else if !aiRaw.isEmpty {
+                    aiBlock("总体评价", aiRaw.str("overall") ?? "")
+                    aiBlock("身体状态", aiRaw.str("body_quality") ?? "")
+                    aiBlock("目前情况", aiRaw.str("situation") ?? "")
+                    aiListBlock("关键发现", aiRaw.listOfDicts("key_findings"))
+                    aiListBlock("行动建议", aiRaw.listOfDicts("suggestions"))
+
+                    if !aiText.isEmpty {
+                        Text(aiText)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Tokens.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    // 解析模型 + 生成时间
+                    let model = aiRaw.str("model") ?? ""
+                    if !model.isEmpty {
+                        Text("解析模型：" + model
+                             + (aiRaw.flag("fallback") ? "（规则兜底）" : ""))
+                            .font(.system(size: 9))
+                            .foregroundStyle(Tokens.muted)
+                    }
+                    let gen = aiRaw.str("generated_at") ?? ""
+                    Text(gen.isEmpty ? "基于当前档案生成" : "生成于 " + String(gen.prefix(16)))
+                        .font(.system(size: 9))
+                        .foregroundStyle(Tokens.muted)
                 } else {
                     Text("结合你的档案与最近数据，生成一段通俗解读。")
                         .font(.system(size: 13))
@@ -789,6 +819,41 @@ struct HealthStatusView: View {
                     GhostButton(title: "生成解读", icon: "sparkles") { Task { await loadAi() } }
                 }
                 if let aiError { Banner(text: aiError) }
+            }
+        }
+    }
+
+    /// 单个文字区块（空内容不渲染）。
+    @ViewBuilder
+    private func aiBlock(_ title: String, _ body: String) -> some View {
+        if !body.isEmpty {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Tokens.purpleDeep)
+                Text(body)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    /// 列表区块（兼容字符串数组与对象数组）。
+    @ViewBuilder
+    private func aiListBlock(_ title: String, _ items: [[String: Any]]) -> some View {
+        if !items.isEmpty {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Tokens.purpleDeep)
+                ForEach(Array(items.prefix(8).enumerated()), id: \.offset) { _, it in
+                    Text("· " + (it.str("text") ?? it.str("title")
+                                 ?? it.str("content") ?? it.str("label") ?? ""))
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
     }
@@ -834,8 +899,14 @@ struct HealthStatusView: View {
         defer { aiLoading = false }
         do {
             let data = try await session.api.healthOverviewAi(memberId: memberId)
+            aiRaw = data
             aiText = data.str("summary") ?? data.str("text") ?? data.str("content") ?? ""
-            if aiText.isEmpty { aiError = "AI 暂未生成解读" }
+            let hasBlocks = !(data.str("overall") ?? "").isEmpty
+                || !(data.str("body_quality") ?? "").isEmpty
+                || !(data.str("situation") ?? "").isEmpty
+                || !data.listOfDicts("key_findings").isEmpty
+                || !data.listOfDicts("suggestions").isEmpty
+            if aiText.isEmpty && !hasBlocks { aiError = "暂无 AI 解析内容" }
         } catch {
             aiError = error.localizedDescription
         }
