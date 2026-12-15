@@ -234,6 +234,40 @@ struct CoachEscalationRow: Identifiable, Hashable {
     }
 
     /// `2026-12-14T01:20:00Z` → `12-14 01:20`（对齐 Android `MM-dd HH:mm`）。
+    /// 按等级给默认 SLA 分钟（对齐 Android `slaText` 的兜底口径）。
+    static func defaultSlaMinutes(_ level: String) -> Int {
+        let l = level.lowercased()
+        if l.contains("high") || l.contains("urgent") || level.contains("紧急")
+            || level.contains("高") {
+            return 15
+        }
+        if l.contains("medium") || level.contains("中") {
+            return 120
+        }
+        return 1440
+    }
+
+    /// 把 ISO 时间加上 N 分钟，返回同格式字符串；解析失败原样返回。
+    static func addMinutes(_ iso: String, _ minutes: Int) -> String {
+        guard !iso.isEmpty, minutes != 0 else { return iso }
+        let fmts = ["yyyy-MM-dd'T'HH:mm:ss", "yyyy-MM-dd'T'HH:mm",
+                    "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm"]
+        let outFmt = DateFormatter()
+        outFmt.locale = Locale(identifier: "en_US_POSIX")
+        outFmt.timeZone = TimeZone(identifier: "UTC")
+        outFmt.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        for f in fmts {
+            let df = DateFormatter()
+            df.locale = Locale(identifier: "en_US_POSIX")
+            df.timeZone = TimeZone(identifier: "UTC")
+            df.dateFormat = f
+            if let d = df.date(from: iso) {
+                return outFmt.string(from: d.addingTimeInterval(Double(minutes) * 60))
+            }
+        }
+        return iso
+    }
+
     static func format(_ iso: String) -> String {
         guard iso.count >= 16 else { return iso }
         let s = iso.prefix(16)  // yyyy-MM-ddTHH:mm

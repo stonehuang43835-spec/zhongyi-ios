@@ -197,7 +197,7 @@ struct FirstCheckView: View {
             HStack(spacing: 8) {
                 if !face.isEmpty {
                     VStack(spacing: 2) {
-                        AuthedImage(urlString: face)
+                        AuthedImage(urlString: face, token: session.token)
                             .frame(width: 64, height: 64)
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         Text("正面照").font(.system(size: 9)).foregroundStyle(Tokens.sub)
@@ -205,7 +205,7 @@ struct FirstCheckView: View {
                 }
                 if !tongue.isEmpty {
                     VStack(spacing: 2) {
-                        AuthedImage(urlString: tongue)
+                        AuthedImage(urlString: tongue, token: session.token)
                             .frame(width: 64, height: 64)
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         Text("舌照").font(.system(size: 9)).foregroundStyle(Tokens.sub)

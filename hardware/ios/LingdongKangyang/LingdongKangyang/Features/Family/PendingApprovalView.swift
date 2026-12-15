@@ -16,7 +16,13 @@ struct PendingApprovalView: View {
                     PageHeader(eyebrow: "APPROVAL", title: "等待家庭审核",
                                subtitle: "家庭创建者通过后即可进入首页；也可以稍后重新打开 App 查看。")
                     if loading && requests.isEmpty { HeroCard { LoadingBar() } }
-                    if let errorText { Banner(text: errorText) }
+                    // 2026-12-15（第 136 轮）：Android 该页有「申请家庭」入口
+                    NavigationLink { JoinFamilyView() } label: {
+                        Text("申请家庭")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Tokens.purpleDeep)
+                    }
+                                        if let errorText { Banner(text: errorText) }
                     if requests.isEmpty && !loading {
                         HeroCard {
                             EmptyState(icon: "hourglass", title: "暂无待审核申请",
@@ -29,7 +35,7 @@ struct PendingApprovalView: View {
                     Button {
                         Task { await load() }
                     } label: {
-                        Text(loading ? "检查中…" : "重新检查")
+                        Text(loading ? "刷新审核状态" : "重新检查")
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -79,7 +85,7 @@ struct PendingApprovalView: View {
                         .foregroundStyle(Tokens.sub)
                 }
                 if status == "approved" || status == "accepted" {
-                    Text("审核已通过，重启 App 即可进入首页。")
+                    Text("审核通过后会自动进入首页；也可稍后重新打开 App 查看。")
                         .font(.system(size: 12))
                         .foregroundStyle(Tokens.green)
                 }
