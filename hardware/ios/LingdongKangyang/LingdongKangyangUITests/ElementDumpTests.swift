@@ -79,12 +79,15 @@ final class ElementDumpTests: XCTestCase {
 
         // 等页面渲染出内容（有任意非空 label）。DemoMode 假数据同步返回，一般 1–2 秒。
         // 上限从 12s 降到 8s：超时的页面本来也采不到有效内容，早退出省时间。
-        var stable = false
+        // 2026-12-15（第 143 轮）：原实现用
+        //   `app.descendants(matching: .any).firstMatch`
+        // 判「有没有渲染出内容」，但 firstMatch 通常是**没有 label 的容器**
+        // （根 Window / ScrollView），于是 about、alerts 这种明明有 10-20 条文本的
+        // 页面也被标成「未观察到稳定内容」。
+        // 改为等「至少一个 staticText 或 button 出现」。
         let deadline = Date().addingTimeInterval(8)
         while Date() < deadline {
-            let any = app.descendants(matching: .any).firstMatch
-            if any.exists && !any.label.isEmpty {
-                stable = true
+            if app.staticTexts.count > 0 || app.buttons.count > 0 {
                 break
             }
             Thread.sleep(forTimeInterval: 0.3)
@@ -107,7 +110,8 @@ final class ElementDumpTests: XCTestCase {
         }
 
         print("ELEM|\(route)|__COUNT__|\(count)")
-        if !stable { print("ELEM|\(route)|__WARN__|未观察到稳定内容") }
+        // 2026-12-15（第 143 轮）：只有真的一条都没采到才报警。
+        if count == 0 { print("ELEM|\(route)|__WARN__|未观察到稳定内容") }
 
         app.terminate()
     }
