@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 对照 Android `GoalsTasksActivity`：
 /// 顶部统计（待完成/已完成）→ 健康目标（进度条 + 目标值）→ 新建目标（名称/目标数值）
@@ -14,16 +14,35 @@ struct GoalsTasksView: View {
     @State private var newGoalTitle = ""
     @State private var newGoalTarget = ""
     @State private var creating = false
+    // 2026-12-15：补 Android `buildGoalForm` 的分类/单位/备注 + `buildMedicationCard`
+    @State private var newGoalCategory = "other"
+    @State private var newGoalUnit = ""
+    @State private var newGoalNotes = ""
+
+    /// 目标分类（逐字对齐 Android `CATEGORY_LABELS` / `CATEGORY_VALUES`）。
+    private let categoryOptions: [(String, String)] = [
+        ("血压管理", "bp"), ("血糖管理", "glucose"), ("血脂管理", "lipid"),
+        ("尿酸管理", "uric"), ("体重管理", "weight"), ("睡眠改善", "sleep"),
+        ("运动目标", "exercise"), ("饮食调理", "diet"), ("过敏防护", "allergy"),
+        ("情绪管理", "emotion"), ("其他目标", "other"),
+    ]
 
     var body: some View {
         ZStack {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    summaryCard
-                    goalsCard
-                    createGoalCard
-                    tasksCard
+                    // 2026-12-15：无成员档案状态（对齐 Android `renderNoMember`）
+                    if !hasMember {
+                        noMemberCard
+                    } else {
+                        summaryCard
+                        // 2026-12-15：用药提醒卡（对齐 Android `buildMedicationCard`）
+                        medicationCard
+                        goalsCard
+                        createGoalCard
+                        tasksCard
+                    }
                     if let errorText { Banner(text: errorText) }
                 }
                 .padding(16)
@@ -34,6 +53,80 @@ struct GoalsTasksView: View {
         .navigationTitle("目标与任务")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
+    }
+
+    private var hasMember: Bool {
+        !(session.memberId ?? "").isEmpty
+    }
+
+    /// 无成员档案（对齐 Android `renderNoMember`）。
+    private var noMemberCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("还没有成员档案")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(Tokens.ink)
+                Text("完成资料后会自动建立本人档案，之后即可设置康养目标与日常任务。")
+                    .font(.system(size: 12))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                NavigationLink { OnboardingView() } label: {
+                    Text("去完善资料")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 42)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    /// 用药提醒（对齐 Android `buildMedicationCard`）。
+    private var medicationCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("用药提醒")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(Tokens.ink)
+                    Spacer()
+                    Text("待完成 \(medicationPending) 项")
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                Text("今天吃了什么药？上传处方或直接填写，保存后自动完成今日用药提醒。"
+                     + "可按日期记录，一天可记多次。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                NavigationLink { MedicationRecordView() } label: {
+                    Text("记录今天的用药")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 42)
+                        .background(Tokens.lavender)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    /// 今日用药未完成数（Android `countTasks` 同口径：category == medication 且未完成）。
+    private var medicationPending: Int {
+        tasks.filter { t in
+            let done = t.flag("done") || (t.str("status") ?? "") == "done"
+            let cat = (t.str("category") ?? "").lowercased()
+            return !done && (cat == "medication" || (t.str("title") ?? "").contains("用药"))
+        }.count
     }
 
     // MARK: - 统计
@@ -79,7 +172,8 @@ struct GoalsTasksView: View {
                 if loading && goals.isEmpty {
                     LoadingBar()
                 } else if goals.isEmpty {
-                    EmptyState(icon: "target", title: "还没有健康目标", message: "在下方填写目标名称与目标值，或让 AI 帮你建立。")
+                    // 逐字对齐 Android：「还没有健康目标，可以先新建一个。」
+                    EmptyState(icon: "target", title: "还没有健康目标，可以先新建一个。")
                 } else {
                     ForEach(Array(goals.enumerated()), id: \.offset) { _, goal in
                         goalRow(goal)
@@ -122,10 +216,39 @@ struct GoalsTasksView: View {
     private var createGoalCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
-                SectionTitle(title: "新建康养目标")
-                InputField(placeholder: "目标名称（如 收缩压降到 130）", text: $newGoalTitle)
+                SectionTitle(title: "健康目标")
+                // 逐字对齐 Android `buildGoalForm`
+                InputField(placeholder: "目标名称（必填，如 收缩压降到 130）", text: $newGoalTitle)
+
+                Text("类型 · " + (categoryOptions.first { $0.1 == newGoalCategory }?.0 ?? "其他目标"))
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(Tokens.ink)
+                // 11 个分类，每行 3 个（Android `addChipRow` 同口径）
+                ForEach(Array(stride(from: 0, to: categoryOptions.count, by: 3)), id: \.self) { start in
+                    HStack(spacing: 6) {
+                        ForEach(Array(categoryOptions[start..<min(start + 3, categoryOptions.count)]),
+                                id: \.1) { label, value in
+                            Button {
+                                newGoalCategory = value
+                            } label: {
+                                Text(label)
+                                    .font(.system(size: 11,
+                                                  weight: newGoalCategory == value ? .semibold : .regular))
+                                    .foregroundStyle(newGoalCategory == value ? .white : Tokens.purple)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 7)
+                                    .background(newGoalCategory == value ? Tokens.purple : Tokens.lavender)
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+
                 InputField(placeholder: "目标数值（可留空）", text: $newGoalTarget)
-                GhostButton(title: creating ? "创建中…" : "创建目标", icon: "plus") {
+                InputField(placeholder: "单位（如 mmHg、kg）", text: $newGoalUnit)
+                InputField(placeholder: "备注（可留空）", text: $newGoalNotes)
+                GhostButton(title: creating ? "保存中…" : "保存目标", icon: "plus") {
                     Task { await createGoal() }
                 }
             }
@@ -141,7 +264,11 @@ struct GoalsTasksView: View {
                 if loading && tasks.isEmpty {
                     LoadingBar()
                 } else if tasks.isEmpty {
-                    EmptyState(icon: "checklist", title: "暂无待办任务")
+                    // 逐字对齐 Android：「还没有日常任务。目标建立后，任务会在这里按时间跟进。」
+                    Text("还没有日常任务。目标建立后，任务会在这里按时间跟进。")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
                 } else {
                     ForEach(Array(tasks.enumerated()), id: \.offset) { _, task in
                         taskRow(task)
@@ -198,11 +325,18 @@ struct GoalsTasksView: View {
 
     private func statusLabel(_ task: [String: Any]) -> String {
         let status = task.str("status") ?? "pending"
-        if status == "completed" { return "已完成" }
-        if status == "skipped" { return "已跳过" }
-        if status == "cancelled" { return "已取消" }
-        if isOverdue(task) { return "已逾期" }
-        return "待完成"
+        switch status {
+        case "completed", "done": return "已完成"
+        case "skipped": return "已跳过"
+        case "cancelled": return "已取消"
+        // 2026-12-15：补 Android 的另外四种状态
+        case "achieved": return "已达成"
+        case "archived": return "已归档"
+        case "in_progress", "monitoring": return "进行中"
+        default:
+            if isOverdue(task) { return "已逾期" }
+            return "待完成"
+        }
     }
 
     private func statusTint(_ task: [String: Any]) -> Color {
@@ -235,6 +369,13 @@ struct GoalsTasksView: View {
                 token: token,
                 language: session.language
             )
+            // 逐字对齐 Android 的三条操作反馈
+            switch action {
+            case "complete", "done": errorText = "任务已完成"
+            case "skip": errorText = "任务已跳过"
+            case "cancel": errorText = "任务已取消"
+            default: break
+            }
             await load()
         } catch {
             errorText = error.localizedDescription
@@ -244,11 +385,26 @@ struct GoalsTasksView: View {
     @MainActor
     private func createGoal() async {
         guard let token = session.token, let memberId = session.memberId else { return }
-        guard !newGoalTitle.trimmingCharacters(in: .whitespaces).isEmpty, !creating else { return }
+        // 逐字对齐 Android 的校验文案
+        let title = newGoalTitle.trimmingCharacters(in: .whitespaces)
+        guard !title.isEmpty, !creating else {
+            if title.isEmpty { errorText = "请填写目标名称" }
+            return
+        }
+        if !newGoalTarget.isEmpty && Double(newGoalTarget) == nil {
+            errorText = "目标数值请填写数字"
+            return
+        }
         creating = true
         defer { creating = false }
-        var body: [String: Any] = ["member_id": memberId, "title": newGoalTitle]
+        var body: [String: Any] = [
+            "member_id": memberId,
+            "title": title,
+            "category": newGoalCategory,
+        ]
         if let value = Double(newGoalTarget) { body["target_value"] = value }
+        if !newGoalUnit.isEmpty { body["unit"] = newGoalUnit }
+        if !newGoalNotes.isEmpty { body["notes"] = newGoalNotes }
         do {
             _ = try await APIClient.payload(
                 "/api/v1/records/goals",
@@ -259,6 +415,10 @@ struct GoalsTasksView: View {
             )
             newGoalTitle = ""
             newGoalTarget = ""
+            newGoalUnit = ""
+            newGoalNotes = ""
+            // 逐字对齐 Android：「目标已创建」
+            errorText = nil
             await load()
         } catch {
             errorText = error.localizedDescription
