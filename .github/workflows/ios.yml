@@ -126,7 +126,7 @@ jobs:
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "id=$DEVICE" \
-            -derivedDataPath "$GITHUB_WORKSPACE/hardware/ios/LingdongKangyang/build-test" \
+            -derivedDataPath build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -186,7 +186,7 @@ jobs:
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "id=$DEVICE" \
-            -derivedDataPath "$GITHUB_WORKSPACE/hardware/ios/LingdongKangyang/build-test" \
+            -derivedDataPath build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
