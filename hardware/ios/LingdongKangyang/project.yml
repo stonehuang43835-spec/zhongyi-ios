@@ -54,6 +54,20 @@ targets:
       configs:
         Release:
           CODE_SIGN_IDENTITY: "Apple Distribution"
+        # 2026-12-15（第 71 轮）：Debug 配置不要求 AppIcon。
+        #
+        # 证据：`xcodebuild test`（Debug）会对 app target 做 thinned 编译 ——
+        #   actool ... --app-icon AppIcon
+        #          --filter-for-thinning-device-configuration iPhone18,1
+        # 此时按 iPhone 标准尺寸表筛选，若 Contents.json 只有 universal 条目
+        # 就报 `None of the input catalogs contained a matching ... "AppIcon"`，
+        # 整个 test 失败、elements.log 恒为 0。
+        #
+        # UI 测试与截图都是应用内界面，不需要 AppIcon。
+        # 置空后 actool 不再被传 --app-icon，thinning 路径不再触发。
+        # Release 沿用 base 的 AppIcon，正式包图标不受影响。
+        Debug:
+          ASSETCATALOG_COMPILER_APPICON_NAME: ""
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ldityun.kangyang
         TARGETED_DEVICE_FAMILY: "1"
