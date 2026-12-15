@@ -80,6 +80,7 @@ struct RecordsCenterView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         // 2026-12-15：家庭与成员卡（对齐 Android `buildFamilyCard`）
                         familyCard
+                        if hasMember { shareArchiveButton }
                         completenessCard
                         Picker("类型", selection: $tab) {
                             ForEach(Tab.allCases, id: \.self) { item in
@@ -474,6 +475,83 @@ struct RecordsCenterView: View {
                 ? error.localizedDescription
                 : "成员信息已更新，档案同步失败：" + error.localizedDescription
         }
+    }
+
+    /// 是否有可分享的成员档案（有 memberId 且有 dossier 内容）。
+    private var hasMember: Bool {
+        guard let mid = session.memberId, !mid.isEmpty else { return false }
+        return !dossier.isEmpty
+    }
+
+    // MARK: - 分享健康档案（对齐 Android `shareMemberArchive`）
+
+    /// 组装分享文本（逐字对齐 Android 的 sb 拼接顺序）。
+    private var shareArchiveText: String {
+        var sb = "灵动康养云 · 健康档案摘要\n"
+
+        let member = dossier.obj("member")
+        let profile = dossier.obj("profile")
+        let basic = profile.obj("basic_info")
+        let name = member.str("name") ?? basic.str("name") ?? ""
+        sb += "成员：" + (name.isEmpty ? "未命名" : name)
+
+        let relationLabels = ["self": "本人", "spouse": "配偶", "child": "子女",
+                              "parent": "父母", "other": "其他"]
+        if let rel = member.str("relation"), let label = relationLabels[rel] {
+            sb += "（" + label + "）"
+        }
+        let genderLabels = ["male": "男", "female": "女", "other": "其他", "unknown": "未知"]
+        if let g = member.str("gender"), let label = genderLabels[g] {
+            sb += " · " + label
+        }
+        if let birth = member.str("birth_date") ?? basic.str("birth_date"), !birth.isEmpty {
+            sb += " · " + birth
+        }
+        sb += "\n"
+
+        if let fam = families.first?.str("name"), !fam.isEmpty {
+            sb += "家庭：" + fam + "\n"
+        }
+        sb += "体检记录：" + String(checkups.filter { isExam($0) }.count) + " 份"
+        sb += " · 健康文档：" + String(documents.count) + " 份\n"
+
+        // 健康概览（若已加载）
+        let overview = dossier.obj("health_overview")
+        if let score = overview.integer("score"), score > 0 {
+            let label = overview.str("score_label") ?? overview.str("label") ?? ""
+            sb += "\n综合健康分：" + String(score) + " 分（" + label + "）"
+            if let summary = overview.str("summary"), !summary.isEmpty {
+                sb += "\n" + summary
+            }
+            let weakness = (overview["weaknesses"] as? [Any] ?? [])
+                .compactMap { APIClient.string($0) }.filter { !$0.isEmpty }
+            if !weakness.isEmpty {
+                sb += "\n关注：" + weakness.prefix(3).joined(separator: "；")
+            }
+            sb += "\n"
+        }
+
+        sb += "\n" + RecordsCopy.shareDisclaimer + "\n"
+        sb += "—— 灵动康养云"
+        return sb
+    }
+
+    /// 分享入口（Android 在成员档案视图里放一个 ghostButton）。
+    private var shareArchiveButton: some View {
+        ShareLink(item: shareArchiveText,
+                  preview: SharePreview(RecordsCopy.shareArchive)) {
+            HStack(spacing: 6) {
+                Image(systemName: "square.and.arrow.up")
+                Text(RecordsCopy.shareArchive)
+            }
+            .font(.system(size: 13, weight: .medium))
+            .foregroundStyle(Tokens.purpleDeep)
+            .frame(maxWidth: .infinity)
+            .frame(height: 42)
+            .background(Tokens.lavender)
+            .clipShape(Capsule())
+        }
+        .buttonStyle(.plain)
     }
 
     private var completenessCard: some View {
