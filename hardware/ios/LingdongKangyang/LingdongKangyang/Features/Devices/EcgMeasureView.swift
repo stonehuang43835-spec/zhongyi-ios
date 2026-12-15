@@ -90,6 +90,56 @@ struct EcgMeasureView: View {
                             }
                         }
                     }
+                    // 2026-12-15：设备诊断输出（对齐 Android EcgMeasureActivity 的 sb 拼接）
+                    if finished {
+                        HeroCard {
+                            VStack(alignment: .leading, spacing: 8) {
+                                SectionTitle(title: "设备诊断（非诊断结论）")
+                                Text(diagnosisReport.summaryText)
+                                    .font(.system(size: 12, weight: .medium))
+                                    .foregroundStyle(Tokens.ink)
+
+                                if let codes = diagnosisReport.codeText {
+                                    Text("设备诊断码：" + codes)
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(Tokens.ink)
+                                    Text("（仅供医生参考，不代表诊断结论）")
+                                        .font(.system(size: 10))
+                                        .foregroundStyle(Tokens.muted)
+                                } else {
+                                    Text("设备未提供分类诊断（单导联结果仅作趋势参考）")
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.sub)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+
+                                if let iv = diagnosisReport.intervalText {
+                                    Text(iv)
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.sub)
+                                }
+                                if let risk = diagnosisReport.riskText {
+                                    Text(risk)
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.hermes)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                if let analysis = diagnosisReport.heartRateAnalysis {
+                                    Text("—— 分析 ——")
+                                        .font(.system(size: 11, weight: .medium))
+                                        .foregroundStyle(Tokens.purpleDeep)
+                                    Text("· " + analysis)
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.ink)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                                Text("结果仅作健康趋势参考，不能作为诊断依据，异常请就医。")
+                                    .font(.system(size: 10))
+                                    .foregroundStyle(Tokens.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
                     // 2026-12-15：AI 深度解读（对齐 Android `device-interpret`）
                     if finished {
                         HeroCard {
@@ -159,6 +209,19 @@ struct EcgMeasureView: View {
         .navigationTitle("测一次心电图")
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { if measuring { stop() } }
+    }
+
+    /// 从当前测量状态组装诊断报告。
+    ///
+    /// <p>iOS 目前只从 SDK 拿到心率/HRV/QT；QRS/PWV/ST/诊断码/风险指数
+    /// 需要 SDK 的 `VPDiagnosis` 对象，这里先按已有字段组装，
+    /// 缺失项按 Android 同口径显示 `--` 或整段隐藏。</p>
+    private var diagnosisReport: EcgDiagnosisReport {
+        var dict: [String: Any] = [:]
+        if let hr = heartRate { dict["hr"] = hr }
+        if let h = hrv { dict["hrv"] = h }
+        if let q = qt { dict["qt"] = q }
+        return EcgDiagnosisReport(dict: dict)
     }
 
     /// 提交本地 ECG 分析结果给 AI 解读（对齐 Android `POST /api/v1/device-interpret`）。
@@ -366,5 +429,94 @@ struct EcgWaveform: View {
         }
         .background(Tokens.tileFill)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+}
+
+// MARK: - 设备诊断报告（对齐 Android EcgMeasureActivity 的 sb 拼接逻辑）
+
+/// 单次 ECG 的完整设备诊断输出。
+///
+/// <p>**安全边界（与 Android 逐字一致）**：
+/// 诊断码标注「仅供医生参考，不代表诊断结论」；
+/// 无码时明确写「设备未提供分类诊断（单导联结果仅作趋势参考）」。</p>
+struct EcgDiagnosisReport {
+    var heartRate: Int
+    var hrv: Int
+    var respiratory: Int
+    var qt: Int
+    var qrs: Int
+    var pwv: Int
+    var st: Double
+    /// 设备诊断码（`getDiagnosis8()`，0 表示无）
+    var codes: [Int]
+    /// 设备风险指数（0 表示未提供）
+    var diseaseRisk: Int
+    var myocarditisRisk: Int
+    var chdRisk: Int
+    var angioscleroticRisk: Int
+
+    init(dict: [String: Any]) {
+        heartRate = dict.integer("hr") ?? 0
+        hrv = dict.integer("hrv") ?? 0
+        respiratory = dict.integer("resp") ?? dict.integer("respiratory") ?? 0
+        qt = dict.integer("qt") ?? 0
+        qrs = dict.integer("qrs") ?? 0
+        pwv = dict.integer("pwv") ?? 0
+        st = dict.num("st") ?? 0
+        codes = (dict["codes"] as? [Any] ?? []).compactMap {
+            if let n = APIClient.int($0), n != 0 { return n }
+            return nil
+        }
+        diseaseRisk = dict.integer("disease_risk") ?? 0
+        myocarditisRisk = dict.integer("myocarditis_risk") ?? 0
+        chdRisk = dict.integer("chd_risk") ?? 0
+        angioscleroticRisk = dict.integer("angiosclerotic_risk") ?? 0
+    }
+
+    /// 诊断码文本（无码时返回 nil）。
+    var codeText: String? {
+        codes.isEmpty ? nil : codes.map(String.init).joined(separator: "、")
+    }
+
+    /// QT/QRS/PWV/ST 四联（任一有值才显示）。
+    var intervalText: String? {
+        var parts: [String] = []
+        if qt > 0 { parts.append("QT \(qt) ms") }
+        if qrs > 0 { parts.append("QRS \(qrs) ms") }
+        if pwv > 0 { parts.append("PWV \(pwv)") }
+        if st != 0 { parts.append("ST \(String(format: "%.2f", st))") }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    /// 风险指数（全部为 0 时返回 nil）。
+    var riskText: String? {
+        if diseaseRisk <= 0 && myocarditisRisk <= 0
+            && chdRisk <= 0 && angioscleroticRisk <= 0 {
+            return nil
+        }
+        return "设备风险指数：疾病 \(diseaseRisk)"
+            + " · 心肌炎 \(myocarditisRisk)"
+            + " · 冠心病 \(chdRisk)"
+            + " · 动脉硬化 \(angioscleroticRisk)"
+    }
+
+    /// 心率分析（Android 三段）。
+    var heartRateAnalysis: String? {
+        guard heartRate > 0 else { return nil }
+        if heartRate < 60 {
+            return "心率 \(heartRate) bpm：偏慢，若伴头晕/乏力建议复测并咨询医生。"
+        }
+        if heartRate > 100 {
+            return "心率 \(heartRate) bpm：偏快，静息下持续偏快建议复测并评估。"
+        }
+        return "心率 \(heartRate) bpm：在成人静息常见范围（60–100 bpm）。"
+    }
+
+    /// 顶部三行摘要（心率/HRV/呼吸）。
+    var summaryText: String {
+        let hr = heartRate > 0 ? "\(heartRate) bpm" : "-- bpm"
+        let h = hrv > 0 ? "\(hrv) ms" : "-- ms"
+        let r = respiratory > 0 ? "\(respiratory) 次/分" : "--"
+        return "心率 \(hr) · HRV \(h) · 呼吸 \(r)"
     }
 }
