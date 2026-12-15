@@ -132,6 +132,10 @@ struct MetricDetailView: View {
                     chartCard
                     statsCard
                     insightCard
+                    // 2026-12-15：补血压/睡眠的深度解读（对齐 Android renderBloodPressure / renderSleep）。
+                    // 原先 iOS 只有通用维度，缺分级统计与分场景建议（血压 10 项 + 睡眠 8 项）。
+                    if metric == .bloodPressure { bpDeepCard }
+                    if metric == .sleep { sleepDeepCard }
                     profileCard
                     if metric == .bloodPressure { bpCalibrationCard }
                     if days > 1 { summaryCard }
@@ -318,6 +322,102 @@ struct MetricDetailView: View {
     private var profileLines: [String] { profileContext?.personalized(metric: metric) ?? [] }
 
     @ViewBuilder
+    // MARK: - 血压深度解读（对齐 Android renderBloodPressure + bpClass）
+
+    private var bpReadings: [(sys: Double, dia: Double)] {
+        items.compactMap { BpGrader.parse($0) }
+    }
+
+    private var bpDeepCard: some View {
+        let readings = bpReadings
+        let calibrated = bpCalib != nil
+        let result = BpGrader.analyze(readings, calibrated: calibrated)
+        return HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "血压解读")
+                if readings.isEmpty {
+                    Text("还没有采集到血压数据。")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
+                } else {
+                    if let last = readings.last {
+                        Text(BpGrader.classify(sys: last.sys, dia: last.dia)
+                             + (calibrated ? " · 已校准" : ""))
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(Tokens.purpleDeep)
+                    }
+                    ForEach(Array(result.dims.enumerated()), id: \.offset) { _, dim in
+                        statRow(dim.0, dim.1)
+                    }
+                    ForEach(result.findings, id: \.self) { line in
+                        Text("· " + line)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    ForEach(result.suggestions, id: \.self) { line in
+                        Text("建议：" + line)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Text(result.reference)
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
+    // MARK: - 睡眠深度解读（对齐 Android renderSleep）
+
+    private var sleepDeepCard: some View {
+        // 每晚时长（小时）：优先 duration_hours，回退 minutes/60
+        let nights: [Double] = items.compactMap { item in
+            if let h = item.num("duration_hours"), h > 0 { return h }
+            if let m = item.num("duration_minutes"), m > 0 { return m / 60 }
+            if let m = item.num("minutes"), m > 0 { return m / 60 }
+            return nil
+        }.reversed()
+        let deepRatio = items.first.flatMap { item -> Double? in
+            guard let d = item.num("deep_minutes"), let total = item.num("duration_minutes"),
+                  total > 0 else { return nil }
+            return d / total
+        }
+        let awake = items.first.flatMap { $0.integer("awake_count") }
+        let source = items.first.flatMap { $0.str("stage_source") ?? $0.str("source") }
+        let result = SleepAnalyzer.analyze(nights: Array(nights),
+                                           deepRatio: deepRatio,
+                                           awakeCount: awake,
+                                           source: source)
+        return HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "睡眠解读")
+                ForEach(Array(result.dims.enumerated()), id: \.offset) { _, dim in
+                    statRow(dim.0, dim.1)
+                }
+                ForEach(result.findings, id: \.self) { line in
+                    Text("· " + line)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ForEach(result.suggestions, id: \.self) { line in
+                    Text("建议：" + line)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if !result.reference.isEmpty {
+                    Text(result.reference)
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.sub)
+                }
+            }
+        }
+    }
+
     private var profileCard: some View {
         if !profileTags.isEmpty || !profileLines.isEmpty {
             HeroCard {

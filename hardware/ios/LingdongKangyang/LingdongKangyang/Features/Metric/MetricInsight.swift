@@ -358,3 +358,154 @@ enum MetricInsightBuilder {
         return notes
     }
 }
+
+// MARK: - 血压深度解读（对齐 Android MetricDetailActivity.renderBloodPressure / bpClass）
+
+/// 血压分级（中国高血压防治指南诊室血压标准，逐字对齐 Android `bpClass`）。
+enum BpGrader {
+    static func classify(sys: Double, dia: Double) -> String {
+        if sys < 90 || dia < 60 { return "偏低" }
+        if sys < 120 && dia < 80 { return "正常" }
+        if sys < 140 && dia < 90 { return "正常高值" }
+        if sys < 160 && dia < 100 { return "1 级（轻度）" }
+        if sys < 180 && dia < 110 { return "2 级（中度）" }
+        return "3 级（重度）"
+    }
+
+    /// 从一条血压记录解析收缩压/舒张压（优先字段，回退 `value_text`）。
+    static func parse(_ item: [String: Any]) -> (sys: Double, dia: Double)? {
+        var sys = item.num("systolic") ?? 0
+        var dia = item.num("diastolic") ?? 0
+        if sys <= 0 || dia <= 0 {
+            let text = item.str("value_text") ?? ""
+            let parts = text.split(separator: "/")
+            if parts.count == 2 {
+                sys = Double(parts[0].trimmingCharacters(in: .whitespaces)) ?? 0
+                dia = Double(parts[1].trimmingCharacters(in: .whitespaces)) ?? 0
+            }
+        }
+        guard sys > 0, dia > 0 else { return nil }
+        return (sys, dia)
+    }
+
+    /// 统计 + 建议（Android 的四条分场景建议）。
+    /// - Parameters:
+    ///   - readings: 已解析的 (sys, dia) 列表
+    ///   - calibrated: 是否已做个人校准（影响文案后缀）
+    static func analyze(_ readings: [(sys: Double, dia: Double)],
+                        calibrated: Bool) -> (dims: [(String, String)],
+                                              findings: [String],
+                                              suggestions: [String],
+                                              reference: String) {
+        guard !readings.isEmpty else {
+            return ([], [], [], "")
+        }
+        let sysList = readings.map { $0.sys }
+        let diaList = readings.map { $0.dia }
+        let maxSys = sysList.max() ?? 0
+        let maxDia = diaList.max() ?? 0
+        let avgSys = sysList.reduce(0, +) / Double(sysList.count)
+        let avgDia = diaList.reduce(0, +) / Double(diaList.count)
+        let last = readings.last!
+        let cls = classify(sys: last.sys, dia: last.dia)
+
+        var dims: [(String, String)] = [
+            ("最高收缩压", String(format: "%.0f mmHg", maxSys)),
+            ("最高舒张压", String(format: "%.0f mmHg", maxDia)),
+            ("测量次数", "\(readings.count) 次"),
+            ("平均值", String(format: "%.0f/%.0f mmHg", avgSys, avgDia)),
+        ]
+        if calibrated {
+            dims.append(("校准", "已校准"))
+        }
+
+        var findings: [String] = []
+        var suggestions: [String] = []
+        let level = last.sys
+        if level >= 140 || last.dia >= 90 {
+            findings.append("多次静息测量偏高")
+            suggestions.append("建议每天固定时间测 2–3 次，连续 7 天记录后带数据就医复核，"
+                               + "不要自行调整降压药。")
+        } else if level < 90 || last.dia < 60 {
+            findings.append("血压偏低")
+            suggestions.append("注意起身缓慢、补水；如伴头晕乏力请就医。")
+        } else {
+            findings.append("当前处于正常/正常高值范围")
+            suggestions.append("保持低盐饮食、规律作息，并每周固定时间复测。")
+        }
+        // Android 固定追加的一条：说明戒指血压是周期估算
+        suggestions.append("智能穿戴设备血压为周期性估算值（实测全天几乎不变），"
+                           + "需要准确实测请到「我的 → 智能穿戴设备」点「静息测一次血压」。")
+
+        return (dims, findings, suggestions,
+                "（按中国高血压防治指南诊室血压分级，仅作参考，确诊需医生评估）。")
+    }
+}
+
+// MARK: - 睡眠深度解读（对齐 Android MetricDetailActivity.renderSleep）
+
+/// 睡眠统计与建议。
+enum SleepAnalyzer {
+    struct Result {
+        var dims: [(String, String)] = []
+        var findings: [String] = []
+        var suggestions: [String] = []
+        var reference: String = ""
+    }
+
+    /// - Parameters:
+    ///   - nights: 每晚时长（小时），按新→旧
+    ///   - deepRatio: 深睡占比（0–1），可为 nil
+    ///   - awakeCount: 清醒次数，可为 nil
+    ///   - source: 分期来源（设备名/Health Connect），可为 nil
+    static func analyze(nights: [Double],
+                        deepRatio: Double?,
+                        awakeCount: Int?,
+                        source: String?) -> Result {
+        var r = Result()
+        guard !nights.isEmpty else {
+            r.findings.append("还没有睡眠记录：请确认晚上佩戴智能穿戴设备，"
+                              + "并在第二天打开 App 自动同步。")
+            r.suggestions.append("建议佩戴智能穿戴设备并打开 App 同步；数据会自动按天归档。")
+            return r
+        }
+
+        let last = nights.first ?? 0
+        let avg = nights.reduce(0, +) / Double(nights.count)
+
+        r.dims.append(("睡眠时长", String(format: "%.1f 小时", last)))
+        r.dims.append(("最新一晚", String(format: "%.1f 小时", last)))
+        r.dims.append(("平均时长", String(format: "%.1f 小时", avg)))
+        r.dims.append(("记录晚数", "\(nights.count) 晚"))
+        if let deep = deepRatio {
+            let pct = deep * 100
+            let label: String
+            if pct < 20 { label = "偏少" }
+            else if pct > 40 { label = "偏多" }
+            else { label = "正常" }
+            r.dims.append(("深睡占比", String(format: "%.0f%% · %@", pct, label)))
+        }
+        if let awake = awakeCount {
+            r.dims.append(("清醒次数", "\(awake) 次"))
+        }
+        if let src = source, !src.isEmpty {
+            r.dims.append(("分期来源", src))
+            r.findings.append("分期来源：\(src)。不同手表/戒指的深睡、浅睡、REM 算法不同，"
+                              + "数值不能逐分钟直接对比；同一设备看 7–30 天趋势更有意义。")
+        }
+
+        // 两条分场景建议（Android 原口径）
+        if last < 6 {
+            r.findings.append("睡眠时长偏少（<6h）")
+            r.suggestions.append("长期睡眠不足会增加心脑血管与代谢风险，建议固定作息、"
+                                 + "睡前 1 小时减少屏幕。")
+        } else if last > 10 {
+            r.findings.append("睡眠时长偏长（>10h）")
+            r.suggestions.append("如伴白天乏力建议排查睡眠质量问题（如睡眠呼吸暂停）。")
+        } else {
+            r.findings.append("睡眠时长在合理范围（6–10h）")
+        }
+        r.reference = "睡眠数据来自智能穿戴设备，仅作趋势参考，不构成诊断。"
+        return r
+    }
+}
