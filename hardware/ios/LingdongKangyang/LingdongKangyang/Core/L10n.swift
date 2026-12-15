@@ -260,7 +260,7 @@ enum L10n {
             "km": "មជ្ឈមណ្ឌលកំណត់ត្រា", "lo": "ສູນບັນທຶກ", "my": "မှတ်တမ်းစင်တာ"
         ],
         "guidance.title": [
-            "zh-CN": "今日康养准则", "en": "Today's care guide", "th": "แนวทางดูแลวันนี้",
+            "zh-CN": "每日康养准则", "en": "Today's care guide", "th": "แนวทางดูแลวันนี้",
             "vi": "Hướng dẫn chăm sóc hôm nay", "id": "Panduan perawatan hari ini",
             "ms": "Panduan penjagaan hari ini", "fil": "Gabay sa pangangalaga ngayon",
             "km": "ការណែនាំថែទាំថ្ងៃនេះ", "lo": "ຄຳແນະນຳດູແລມື້ນີ້", "my": "ယနေ့စောင့်ရှောက်ရေးလမ်းညွှန်"
@@ -310,7 +310,7 @@ enum L10n {
             "lo": "ຄົ້ນຫາ", "my": "ရှာဖွေ"
         ],
         "profile.search.hint": [
-            "zh-CN": "功能 / 报告 / 设备 / 设置", "en": "Features / reports / devices / settings",
+            "zh-CN": "档案 / 报告 / 设备 / 设置", "en": "Features / reports / devices / settings",
             "th": "ฟังก์ชัน / รายงาน / อุปกรณ์ / การตั้งค่า", "vi": "Tính năng / báo cáo / thiết bị / cài đặt",
             "id": "Fitur / laporan / perangkat / pengaturan", "ms": "Ciri / laporan / peranti / tetapan",
             "fil": "Feature / reports / device / settings", "km": "មុខងារ / របាយការណ៍ / ឧបករណ៍ / ការកំណត់",
@@ -627,7 +627,7 @@ enum L10n {
             "km": "សមាជិកគ្រួសារ", "lo": "ສະມາຊິກຄອບຄົວ", "my": "မိသားစုဝင်များ"
         ],
         "family.pending": [
-            "zh-CN": "待审批加入申请", "en": "Pending join requests", "th": "คำขอเข้าร่วมที่รออนุมัติ",
+            "zh-CN": "加入申请审核", "en": "Pending join requests", "th": "คำขอเข้าร่วมที่รออนุมัติ",
             "vi": "Yêu cầu chờ duyệt", "id": "Permintaan menunggu", "ms": "Permohonan menunggu",
             "fil": "Mga hinihintay na kahilingan", "km": "សំណើរង់ចាំអនុម័ត",
             "lo": "ຄຳຮ້ອງລໍຖ້າອະນຸມັດ", "my": "အတည်ပြုရန် တောင်းဆိုမှုများ"
@@ -739,7 +739,7 @@ enum L10n {
             "zh-CN": "节日与生日", "en": "Holidays and Birthdays", "th": "เทศกาลและวันเกิด", "vi": "Lễ hội và sinh nhật", "id": "Hari raya dan ulang tahun", "ms": "Perayaan dan hari lahir", "fil": "Pista at kaarawan", "km": "ពិធីបុណ្យ និងថ្ងៃកំណើត", "lo": "ງານບຸນ ແລະວັນເກີດ", "my": "ပွဲတော်များနှင့် မွေးနေ့များ"
         ],
         "care.none.upcoming": [
-            "zh-CN": "45 天内没有节日或生日。", "en": "No holidays or birthdays within 45 days.", "th": "ไม่มีเทศกาลหรือวันเกิดใน 45 วัน", "vi": "Không có lễ hội hoặc sinh nhật trong 45 ngày.", "id": "Tidak ada hari raya atau ulang tahun dalam 45 hari.", "ms": "Tiada perayaan atau hari lahir dalam 45 hari.", "fil": "Walang pista o kaarawan sa loob ng 45 araw.", "km": "គ្មានពិធីបុណ្យ ឬថ្ងៃកំណើតក្នុងរយៈពេល ៤៥ ថ្ងៃ។", "lo": "ບໍ່ມີງານບຸນ ຫຼືວັນເກີດໃນ 45 ວັນ.", "my": "၄၅ ရက်အတွင်း ပွဲတော် သို့မဟုတ် မွေးနေ့မရှိပါ။"
+            "zh-CN": "45 天内没有特别的节日或生日。", "en": "No holidays or birthdays within 45 days.", "th": "ไม่มีเทศกาลหรือวันเกิดใน 45 วัน", "vi": "Không có lễ hội hoặc sinh nhật trong 45 ngày.", "id": "Tidak ada hari raya atau ulang tahun dalam 45 hari.", "ms": "Tiada perayaan atau hari lahir dalam 45 hari.", "fil": "Walang pista o kaarawan sa loob ng 45 araw.", "km": "គ្មានពិធីបុណ្យ ឬថ្ងៃកំណើតក្នុងរយៈពេល ៤៥ ថ្ងៃ។", "lo": "ບໍ່ມີງານບຸນ ຫຼືວັນເກີດໃນ 45 ວັນ.", "my": "၄၅ ရက်အတွင်း ပွဲတော် သို့မဟုတ် မွေးနေ့မရှိပါ။"
         ],
         "care.sos": [
             "zh-CN": "紧急求助", "en": "Emergency Help", "th": "ขอความช่วยเหลือฉุกเฉิน", "vi": "Cứu khẩn cấp", "id": "Bantuan darurat", "ms": "Bantuan kecemasan", "fil": "Emergency na tulong", "km": "សុំជំនួយបន្ទាន់", "lo": "ຂໍຄວາມຊ່ວຍເຫຼືອສຸກເສີນ", "my": "အရေးပေါ်အကူအညီ"
@@ -826,7 +826,7 @@ enum L10n {
             "zh-CN": "历史首检", "en": "Historical First Checks", "th": "ประวัติการตรวจครั้งแรก", "vi": "Lịch sử kiểm tra đầu tiên", "id": "Riwayat pemeriksaan pertama", "ms": "Sejarah pemeriksaan pertama", "fil": "Kasaysayan ng unang pagsusuri", "km": "ប្រវត្តិពិនិត្យដំបូង", "lo": "ປະຫວັດການກວດຄັ້ງທຳອິດ", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း"
         ],
         "firstcheck.none": [
-            "zh-CN": "还没有历史首检。", "en": "No historical first checks yet.", "th": "ยังไม่มีประวัติการตรวจครั้งแรก", "vi": "Chưa có lịch sử kiểm tra đầu tiên.", "id": "Belum ada riwayat pemeriksaan pertama.", "ms": "Tiada sejarah pemeriksaan pertama lagi.", "fil": "Wala pang kasaysayan ng unang pagsusuri.", "km": "មិនទាន់មានប្រវត្តិពិនិត្យដំបូងទេ។", "lo": "ຍັງບໍ່ມີປະຫວັດການກວດຄັ້ງທຳອິດ.", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း မရှိသေးပါ။"
+            "zh-CN": "还没有历史首检记录。", "en": "No historical first checks yet.", "th": "ยังไม่มีประวัติการตรวจครั้งแรก", "vi": "Chưa có lịch sử kiểm tra đầu tiên.", "id": "Belum ada riwayat pemeriksaan pertama.", "ms": "Tiada sejarah pemeriksaan pertama lagi.", "fil": "Wala pang kasaysayan ng unang pagsusuri.", "km": "មិនទាន់មានប្រវត្តិពិនិត្យដំបូងទេ។", "lo": "ຍັງບໍ່ມີປະຫວັດການກວດຄັ້ງທຳອິດ.", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း မရှိသေးပါ။"
         ],
         "medication.eyebrow": [
             "zh-CN": "MEDICATION RECORD",
@@ -841,7 +841,7 @@ enum L10n {
             "my": "ဆေးမှတ်တမ်း"
         ],
         "medication.title": [
-            "zh-CN": "每日用药记录",
+            "zh-CN": "记录今日用药",
             "en": "Daily Medication Record",
             "th": "บันทึกยารายวัน",
             "vi": "Nhật ký thuốc hằng ngày",
@@ -2005,7 +2005,7 @@ enum L10n {
             "my": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile."
         ],
         "wearable.notConnected": [
-            "zh-CN": "未连接设备",
+            "zh-CN": "设备未连接",
             "en": "No device connected",
             "th": "No device connected",
             "vi": "No device connected",
@@ -2113,7 +2113,7 @@ enum L10n {
             "my": "Connect by MAC"
         ],
         "wearable.disconnect": [
-            "zh-CN": "断开连接",
+            "zh-CN": "已断开连接",
             "en": "Disconnect",
             "th": "Disconnect",
             "vi": "Disconnect",
@@ -2365,7 +2365,7 @@ enum L10n {
             "my": "If your device is missing: close the vendor app, disconnect it, or take the device out of its charging case so it re-advertises."
         ],
         "wearable.status.scanning": [
-            "zh-CN": "正在扫描附近设备…",
+            "zh-CN": "扫描附近蓝牙设备",
             "en": "Scanning nearby devices…",
             "th": "Scanning nearby devices…",
             "vi": "Scanning nearby devices…",
@@ -2665,7 +2665,7 @@ enum L10n {
             "my": "Enter device binding password"
         ],
         "wearable.pwd.placeholder": [
-            "zh-CN": "4 位数字密码",
+            "zh-CN": "新密码（4 位数字）",
             "en": "4-digit password",
             "th": "4-digit password",
             "vi": "4-digit password",
@@ -3817,7 +3817,7 @@ enum L10n {
             "my": "Session ended"
         ],
         "voicefull.status.error": [
-            "zh-CN": "我没听清，请再说一次",
+            "zh-CN": "没听清，请再说一次",
             "en": "I didn't catch that. Please say it again.",
             "th": "I didn't catch that. Please say it again.",
             "vi": "I didn't catch that. Please say it again.",
@@ -3877,7 +3877,7 @@ enum L10n {
             "my": "Retry, or type your question instead"
         ],
         "voicefull.unavailable.title": [
-            "zh-CN": "语音暂不可用",
+            "zh-CN": "实时语音暂时不可用",
             "en": "Voice unavailable",
             "th": "Voice unavailable",
             "vi": "Voice unavailable",
@@ -4309,7 +4309,7 @@ enum L10n {
             "my": "Safety boundaries and capabilities"
         ],
         "other.safety.desc": [
-            "zh-CN": "AI 康养师能做什么、不做什么",
+            "zh-CN": "AI 康养师能做什么",
             "en": "What the AI coach does and does not do",
             "th": "What the AI coach does and does not do",
             "vi": "What the AI coach does and does not do",
@@ -5557,7 +5557,7 @@ enum L10n {
             "my": "Probing…"
         ],
         "probe.result": [
-            "zh-CN": "探测结果",
+            "zh-CN": "测评结果",
             "en": "Result",
             "th": "Result",
             "vi": "Result",
@@ -5569,7 +5569,7 @@ enum L10n {
             "my": "Result"
         ],
         "probe.connecting": [
-            "zh-CN": "正在读取设备信息…",
+            "zh-CN": "正在读取家庭信息…",
             "en": "Reading device information…",
             "th": "Reading device information…",
             "vi": "Reading device information…",
@@ -5881,7 +5881,7 @@ enum L10n {
             "my": "Syncing workbench data…"
         ],
         "coach.synced": [
-            "zh-CN": "工作台数据已同步",
+            "zh-CN": "正在同步工作台数据…",
             "en": "Workbench synced",
             "th": "Workbench synced",
             "vi": "Workbench synced",
@@ -6121,7 +6121,7 @@ enum L10n {
             "my": "In progress"
         ],
         "coach.esc.closed": [
-            "zh-CN": "已关闭该工单",
+            "zh-CN": "工单已关闭",
             "en": "Ticket closed",
             "th": "Ticket closed",
             "vi": "Ticket closed",
@@ -6637,7 +6637,7 @@ enum L10n {
             "my": "Claim"
         ],
         "coach.esc.claimed": [
-            "zh-CN": "已认领该工单",
+            "zh-CN": "工单已认领",
             "en": "Ticket claimed",
             "th": "Ticket claimed",
             "vi": "Ticket claimed",
@@ -6649,7 +6649,7 @@ enum L10n {
             "my": "Ticket claimed"
         ],
         "coach.esc.note.title": [
-            "zh-CN": "填写处理备注",
+            "zh-CN": "请填写处理备注",
             "en": "Add a closing note",
             "th": "Add a closing note",
             "vi": "Add a closing note",
@@ -6757,7 +6757,7 @@ enum L10n {
             "my": "Real name"
         ],
         "coach.profile.realName.hint": [
-            "zh-CN": "用于用户看到的康养师署名",
+            "zh-CN": "用户看到的康养师姓名",
             "en": "Shown to users as your coach name",
             "th": "Shown to users as your coach name",
             "vi": "Shown to users as your coach name",
@@ -7537,7 +7537,7 @@ enum L10n {
             "my": "Start check"
         ],
         "firstCheck.startHint": [
-            "zh-CN": "准备好了就点「开始首检」。会先拍正面照，再拍舌照，每张中间都有 5 秒倒计时。",
+            "zh-CN": "准备好了就点「开始首检」。小安会先帮您拍正面照，再拍舌照，每张中间都会倒计时。",
             "en": "Tap Start when ready. You will take a face photo then a tongue photo, each with a 5-second countdown.",
             "th": "Tap Start when ready. You will take a face photo then a tongue photo, each with a 5-second countdown.",
             "vi": "Tap Start when ready. You will take a face photo then a tongue photo, each with a 5-second countdown.",
@@ -7693,7 +7693,7 @@ enum L10n {
             "my": "History"
         ],
         "firstCheck.history.empty": [
-            "zh-CN": "还没有首检记录。",
+            "zh-CN": "还没有历史首检记录。",
             "en": "No records yet.",
             "th": "No records yet.",
             "vi": "No records yet.",
@@ -7837,7 +7837,7 @@ enum L10n {
             "my": "အချင်းဝက် (မီတာ)"
         ],
         "geofence.notifyEnter": [
-            "zh-CN": "进入时提醒",
+            "zh-CN": "进入提醒",
             "en": "Notify on enter",
             "th": "แจ้งเมื่อเข้า",
             "vi": "Báo khi vào",
@@ -7849,7 +7849,7 @@ enum L10n {
             "my": "ဝင်လျှင် အကြောင်းကြား"
         ],
         "geofence.notifyLeave": [
-            "zh-CN": "离开时提醒",
+            "zh-CN": "离开提醒",
             "en": "Notify on leave",
             "th": "แจ้งเมื่อออก",
             "vi": "Báo khi ra",
@@ -8281,7 +8281,7 @@ enum L10n {
             "my": "ပိတ်"
         ],
         "consent.openSettings": [
-            "zh-CN": "打开系统设置管理权限",
+            "zh-CN": "打开系统设置管理麦克风权限",
             "en": "Open system settings",
             "th": "เปิดการตั้งค่าระบบ",
             "vi": "Mở cài đặt hệ thống",
