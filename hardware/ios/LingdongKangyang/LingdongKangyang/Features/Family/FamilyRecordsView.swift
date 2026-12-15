@@ -28,6 +28,14 @@ struct FamilyRecordsView: View {
     @State private var memberProfile: [String: Any] = [:]
     @State private var memberGender = ""
     @State private var memberBirth = ""
+    /// 2026-12-15：分享相关（对齐 Android 三种分享）。
+    @State private var healthOverview: [String: Any] = [:]
+    @State private var inviting = false
+    @State private var inviteCode = ""
+    @State private var familyInviteLink: String?
+    @State private var shareMessage: String?
+    @State private var familyName = ""
+    @State private var familyId = ""
 
     var body: some View {
         ZStack {
@@ -66,6 +74,9 @@ struct FamilyRecordsView: View {
                         // Android 是 13 项固定清单打分（(13-缺失)/13*100），
                         // 并列出每项缺失与补全提示；iOS 此前完全没有这一块。
                         completenessCard
+                        // 2026-12-15：三种分享（对齐 Android shareMemberArchive /
+                        // shareFamilyArchive / shareAppDownloadCard）
+                        shareCard
                         uploadCard
                         checkupSection
                         documentSection
@@ -502,8 +513,155 @@ struct FamilyRecordsView: View {
         }
     }
 
+    // MARK: 分享（对齐 Android 的三种分享）
+
+    /// 成员档案摘要（对齐 Android `shareMemberArchive` 的文本格式）。
+    private func memberArchiveText() -> String {
+        var sb = "灵动康养云 · 健康档案摘要\n"
+        sb += "成员：" + (selectedName.isEmpty ? "未命名" : selectedName)
+        if !memberGender.isEmpty { sb += " · " + memberGender }
+        if !memberBirth.isEmpty { sb += " · " + memberBirth }
+        sb += "\n"
+        sb += "体检记录：" + "\(checkups.count)" + " 份"
+        sb += " · 健康文档：" + "\(documents.count)" + " 份\n"
+
+        let overview = healthOverview
+        let score = overview.integer("score") ?? 0
+        if score > 0 {
+            let label = overview.str("score_label") ?? overview.str("label") ?? ""
+            sb += "\n综合健康分：" + "\(score)" + " 分"
+            if !label.isEmpty { sb += "（" + label + "）" }
+            let summary = overview.str("summary") ?? ""
+            if !summary.isEmpty { sb += "\n" + summary }
+            let weakness = overview.list("weaknesses").prefix(3).compactMap { $0 as? String }
+            if !weakness.isEmpty { sb += "\n关注：" + weakness.joined(separator: "；") }
+            sb += "\n"
+        }
+        sb += "\n档案完整度：\(completenessPercent)%（\(completenessItems.filter { $0.1 }.count)/13 项）\n"
+        sb += "\n本摘要由灵动康养云自动生成，用于家庭健康管理与就医沟通参考，"
+        sb += "不构成医疗诊断，不替代医生判断。\n"
+        sb += "—— 灵动康养云"
+        return sb
+    }
+
+    /// App 下载分享（对齐 Android `shareAppDownloadCard`）。
+    private func appDownloadText() -> String {
+        var sb = "灵动康养云 · 家庭健康档案\n"
+        sb += "下载 App：" + serverBase + "/downloads/\n"
+        sb += "家庭、成员与体检文件都集中在健康档案中，注册登录后即可查看。\n"
+        sb += "\n本摘要用于家庭内部健康管理参考，不构成医疗诊断。"
+        return sb
+    }
+
+    private var serverBase: String {
+        // 与 Android `session.server()` 对齐：去掉末尾多余的 `/`
+        var base = APIClient.baseURL.absoluteString
+        while base.hasSuffix("/") { base.removeLast() }
+        return base
+    }
+
+    private var shareCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "分享")
+                Text("分享档案摘要给家人或医生；也可分享 App 下载入口。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                ShareLink(item: memberArchiveText()) {
+                    shareRow(icon: "doc.text", title: "分享成员档案摘要")
+                }
+                .buttonStyle(.plain)
+
+                ShareLink(item: appDownloadText()) {
+                    shareRow(icon: "arrow.down.app", title: "分享 App 下载入口")
+                }
+                .buttonStyle(.plain)
+
+                if let inviteLink = familyInviteLink {
+                    ShareLink(item: familyInviteText(inviteLink)) {
+                        shareRow(icon: "person.badge.plus", title: "分享家庭邀请链接")
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    Button {
+                        Task { await createFamilyInvite() }
+                    } label: {
+                        shareRow(icon: "qrcode", title: inviting ? "正在生成邀请…" : "生成家庭邀请链接")
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(inviting)
+                }
+
+                // 邀请生成结果提示（对齐 Android 的 toast）
+                if let shareMessage {
+                    Text(shareMessage)
+                        .font(.system(size: 11))
+                        .foregroundStyle(shareMessage.contains("失败") ? Tokens.hermes : Tokens.green)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
+    private func shareRow(icon: String, title: String) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: icon)
+                .font(.system(size: 13))
+                .foregroundStyle(Tokens.purple)
+            Text(title)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(Tokens.ink)
+            Spacer()
+            Image(systemName: "square.and.arrow.up")
+                .font(.system(size: 12))
+                .foregroundStyle(Tokens.muted)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 4)
+    }
+
+    private func familyInviteText(_ link: String) -> String {
+        var sb = "邀请你加入灵动康养云家庭「" + familyName + "」\n"
+        sb += "邀请码：" + inviteCode + "\n"
+        sb += "打开链接会自动匹配你手机该装的版本（鸿蒙 5.0 及以上装鸿蒙版，鸿蒙 4.x 和安卓装安卓版）：\n"
+        sb += link + "\n"
+        sb += "\n【重要】在微信里点开会拦下载，请点右上角「···」→「在浏览器打开」再下载。\n"
+        sb += "\n（家庭健康档案摘要分享，不构成医疗诊断）"
+        return sb
+    }
+
+    /// 对齐 Android `shareFamilyArchive`：`POST /invites` 拿 code，拼加入链接。
     @MainActor
-    private func loadMembers() async {        loading = true
+    private func createFamilyInvite() async {
+        inviting = true
+        defer { inviting = false }
+        var body: [String: Any] = [:]
+        body["invite_type"] = "family"
+        if !familyId.isEmpty { body["family_id"] = familyId }
+        body["role"] = "user"
+        body["max_uses"] = 1
+        body["expires_days"] = 7
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/invites", method: "POST", body: body,
+                token: session.token, language: session.language))
+            inviteCode = data.str("code") ?? ""
+            if inviteCode.isEmpty {
+                shareMessage = "邀请码生成失败，请稍后重试"
+            } else {
+                familyInviteLink = serverBase + "/downloads/join.html?code=" + inviteCode
+                shareMessage = "邀请链接已生成"
+            }
+        } catch {
+            shareMessage = "邀请生成失败：" + error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func loadMembers() async {
+        loading = true
         defer { loading = false }
         do {
             let families = APIClient.array(try await APIClient.payload(
@@ -511,15 +669,19 @@ struct FamilyRecordsView: View {
                 token: session.token,
                 language: session.language
             ))
-            guard let first = families.first as? [String: Any], let familyId = first.str("id") else {
+            guard let first = families.first as? [String: Any],
+                  let fid = first.str("id") else {
                 members = []
                 return
             }
             let detail = APIClient.dict(try await APIClient.payload(
-                "/api/v1/records/families/\(familyId)",
+                "/api/v1/records/families/\(fid)",
                 token: session.token,
                 language: session.language
             ))
+            // 记录家庭名与 id，供分享邀请链接使用
+            familyId = fid
+            familyName = detail.str("name") ?? first.str("name") ?? ""
             members = detail.listOfDicts("members")
             if members.isEmpty { members = detail.listOfDicts("items") }
             if let member = members.first {
@@ -549,6 +711,8 @@ struct FamilyRecordsView: View {
                 "/api/v1/records/members/\(id)",
                 token: session.token, language: session.language))
             memberProfile = detail.obj("profile")
+            // 分享摘要需要综合健康分（对齐 Android `shareMemberArchive` 里的 health-overview）
+            healthOverview = (try? await session.api.healthOverview(memberId: id)) ?? [:]
             let member = detail.obj("member")
             memberGender = member.str("gender") ?? ""
             memberBirth = member.str("birth_date") ?? ""
