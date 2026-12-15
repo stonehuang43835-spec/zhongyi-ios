@@ -42,6 +42,19 @@ struct CoachProfileEditView: View {
                         }
                     }
 
+                    // 2026-12-15：补 Android 的提交说明与提醒（原来完全没有）
+                    HeroCard {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("提交后资料进入认证审核；审核通过后，用户可在康养师列表看到你。")
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.sub)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text("改了不生效")
+                                .font(.system(size: 10))
+                                .foregroundStyle(Tokens.hermes)
+                        }
+                    }
+
                     // 表单
                     HeroCard {
                         VStack(alignment: .leading, spacing: 10) {
@@ -231,6 +244,13 @@ final class CoachProfileEditModel: ObservableObject {
     /// 保存资料（对齐 Android「保存资料」）。
     func save(session: SessionStore) async {
         guard let token = session.token else { return }
+        // 2026-12-15：补 Android `validateForSave` 的本地校验（逐字对齐 11 条文案）。
+        // 原实现直接 PUT，非法数据要等服务端报错；Android 是本地先拦。
+        if let msg = validateForSave() {
+            notice = msg
+            noticeIsError = true
+            return
+        }
         saving = true
         notice = ""
         defer { saving = false }
@@ -249,6 +269,51 @@ final class CoachProfileEditModel: ObservableObject {
             notice = APIClient.clean(error.localizedDescription)
             noticeIsError = true
         }
+    }
+
+    /// 保存前校验（逐字对齐 Android `validateForSave`）。
+    /// 返回 nil 表示通过，否则返回提示文案。
+    func validateForSave() -> String? {
+        let name = realName.trimmingCharacters(in: .whitespaces)
+        if name.count < 2 { return "请填写康养师姓名（至少 2 个字符）" }
+        if name.count > 50 { return "姓名不能超过 50 个字符" }
+        let phoneTrimmed = phone.trimmingCharacters(in: .whitespaces)
+        if !phoneTrimmed.isEmpty {
+            let digits = phoneTrimmed.filter { $0.isNumber }
+            if digits.count != 11 { return "手机号格式不正确，请填写 11 位手机号" }
+        }
+        let yearsTrimmed = years.trimmingCharacters(in: .whitespaces)
+        if !yearsTrimmed.isEmpty {
+            guard let y = Int(yearsTrimmed) else { return "从业年限需填写整数" }
+            if y < 0 || y > 80 { return "从业年限需为 0–80 之间的整数" }
+        }
+        return nil
+    }
+
+    /// 提交认证前校验（逐字对齐 Android `validateForSubmit`，比 save 更严格）。
+    func validateForSubmit() -> String? {
+        if let base = validateForSave() { return base }
+        if phone.trimmingCharacters(in: .whitespaces).isEmpty { return "提交认证前请填写手机号" }
+        let yearsTrimmed = years.trimmingCharacters(in: .whitespaces)
+        if yearsTrimmed.isEmpty || (Int(yearsTrimmed) ?? 0) < 1 {
+            return "提交认证前请填写从业年限（至少 1 年）"
+        }
+        if specialty.trimmingCharacters(in: .whitespaces).isEmpty {
+            return "提交认证前请填写擅长领域"
+        }
+        if bio.trimmingCharacters(in: .whitespaces).isEmpty {
+            return "提交认证前请填写个人简介"
+        }
+        // 三类认证材料：至少各一条（过滤空白行）
+        func nonEmptyLines(_ text: String) -> Int {
+            text.split(separator: "\n").filter {
+                !$0.trimmingCharacters(in: .whitespaces).isEmpty
+            }.count
+        }
+        if nonEmptyLines(experience) == 0 { return "提交认证前请至少填写一条从业经历" }
+        if nonEmptyLines(awards) == 0 { return "提交认证前请至少填写一条荣誉" }
+        if nonEmptyLines(cases) == 0 { return "提交认证前请至少填写一个服务案例" }
+        return nil
     }
 
     /// 组装 `PUT /professional/profile` 的 body（字段名对齐后端 `CoachProfilePayload`）。
@@ -287,38 +352,19 @@ final class CoachProfileEditModel: ObservableObject {
     /// （后端 `CoachProfilePayload` 的注释明确「status 由 submit 控制，前端不可直接改」）。
     func apply(session: SessionStore) async {
         guard let token = session.token else { return }
+
+        // 2026-12-15：统一走 `validateForSubmit()`，逐字对齐 Android `validateForSubmit`
+        // 的 11 条文案。原实现只有 5 个 guard 且措辞不同，还漏了三类认证材料。
+        if let msg = validateForSubmit() {
+            notice = msg
+            noticeIsError = true
+            return
+        }
         let name = realName.trimmingCharacters(in: .whitespaces)
         let spec = specialty.trimmingCharacters(in: .whitespaces)
         let phoneValue = phone.trimmingCharacters(in: .whitespaces)
         let bioValue = bio.trimmingCharacters(in: .whitespaces)
         let yearsValue = Int(years.trimmingCharacters(in: .whitespaces)) ?? 0
-
-        // 与 Android 逐条一致的必填校验
-        guard !name.isEmpty else {
-            notice = L10n.t("coach.profile.needName", session.language)
-            noticeIsError = true
-            return
-        }
-        guard !spec.isEmpty else {
-            notice = L10n.t("coach.profile.needSpecialty", session.language)
-            noticeIsError = true
-            return
-        }
-        guard yearsValue >= 1 else {
-            notice = L10n.t("coach.profile.needYears", session.language)
-            noticeIsError = true
-            return
-        }
-        guard !phoneValue.isEmpty else {
-            notice = L10n.t("coach.profile.needPhone", session.language)
-            noticeIsError = true
-            return
-        }
-        guard !bioValue.isEmpty else {
-            notice = L10n.t("coach.profile.needBio", session.language)
-            noticeIsError = true
-            return
-        }
 
         do {
             // 两步：① PUT 保存资料（字段名对齐后端）② POST /profile/submit 提交审核。

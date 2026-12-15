@@ -14,7 +14,7 @@ enum L10n {
 
     private static let table: [String: [String: String]] = [
         "coach.profile.city": [
-            "zh-CN": "所在城市",
+            "zh-CN": "城市",
             "en": "City",
             "th": "City",
             "vi": "City",
@@ -26,7 +26,7 @@ enum L10n {
             "my": "City"
         ],
         "coach.profile.city.hint": [
-            "zh-CN": "例如 杭州",
+            "zh-CN": "所在城市（可选）",
             "en": "e.g. Hangzhou",
             "th": "e.g. Hangzhou",
             "vi": "e.g. Hangzhou",
@@ -50,7 +50,7 @@ enum L10n {
             "my": "Work experience"
         ],
         "coach.profile.experience.hint": [
-            "zh-CN": "每行一条：机构|职位|开始|结束|说明",
+            "zh-CN": "机构|职位|开始|结束|说明",
             "en": "One per line: org|title|start|end|description",
             "th": "One per line: org|title|start|end|description",
             "vi": "One per line: org|title|start|end|description",
@@ -62,7 +62,7 @@ enum L10n {
             "my": "One per line: org|title|start|end|description"
         ],
         "coach.profile.awards": [
-            "zh-CN": "荣誉与奖项",
+            "zh-CN": "荣誉",
             "en": "Awards",
             "th": "Awards",
             "vi": "Awards",
@@ -74,7 +74,7 @@ enum L10n {
             "my": "Awards"
         ],
         "coach.profile.awards.hint": [
-            "zh-CN": "每行一条：名称|机构|年份|说明",
+            "zh-CN": "名称|颁发机构|年份|说明",
             "en": "One per line: name|org|year|description",
             "th": "One per line: name|org|year|description",
             "vi": "One per line: name|org|year|description",
@@ -98,7 +98,7 @@ enum L10n {
             "my": "Service cases"
         ],
         "coach.profile.cases.hint": [
-            "zh-CN": "每行一条：标题|摘要|结果",
+            "zh-CN": "标题|摘要|结果",
             "en": "One per line: title|summary|outcome",
             "th": "One per line: title|summary|outcome",
             "vi": "One per line: title|summary|outcome",
@@ -6745,7 +6745,7 @@ enum L10n {
             "my": "My profile"
         ],
         "coach.profile.realName": [
-            "zh-CN": "真实姓名",
+            "zh-CN": "康养师姓名",
             "en": "Real name",
             "th": "Real name",
             "vi": "Real name",
@@ -6769,7 +6769,7 @@ enum L10n {
             "my": "Shown to users as your coach name"
         ],
         "coach.profile.specialty": [
-            "zh-CN": "擅长方向",
+            "zh-CN": "擅长领域",
             "en": "Specialty",
             "th": "Specialty",
             "vi": "Specialty",
@@ -6781,7 +6781,7 @@ enum L10n {
             "my": "Specialty"
         ],
         "coach.profile.specialty.hint": [
-            "zh-CN": "擅长方向，用逗号分隔",
+            "zh-CN": "多个领域用顿号或逗号分隔",
             "en": "Separate specialties with commas",
             "th": "Separate specialties with commas",
             "vi": "Separate specialties with commas",
@@ -6817,7 +6817,7 @@ enum L10n {
             "my": "e.g. 5"
         ],
         "coach.profile.phone": [
-            "zh-CN": "手机号",
+            "zh-CN": "手机号（认证必填）",
             "en": "Phone",
             "th": "Phone",
             "vi": "Phone",
@@ -6829,7 +6829,7 @@ enum L10n {
             "my": "Phone"
         ],
         "coach.profile.phone.hint": [
-            "zh-CN": "方便平台联系你",
+            "zh-CN": "11 位手机号",
             "en": "So the platform can reach you",
             "th": "So the platform can reach you",
             "vi": "So the platform can reach you",
@@ -6853,7 +6853,7 @@ enum L10n {
             "my": "Bio"
         ],
         "coach.profile.bio.hint": [
-            "zh-CN": "简要介绍你的经验与服务方式",
+            "zh-CN": "介绍你的康养理念与服务方式",
             "en": "Briefly describe your experience and approach",
             "th": "Briefly describe your experience and approach",
             "vi": "Briefly describe your experience and approach",
@@ -6877,7 +6877,7 @@ enum L10n {
             "my": "Save profile"
         ],
         "coach.profile.saving": [
-            "zh-CN": "正在保存…",
+            "zh-CN": "保存中…",
             "en": "Saving…",
             "th": "Saving…",
             "vi": "Saving…",
