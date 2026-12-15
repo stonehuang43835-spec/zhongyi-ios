@@ -88,6 +88,15 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: LingdongKangyang/LingdongKangyang.entitlements
         OTHER_LDFLAGS: "$(inherited) -ObjC -lsqlite3"
+        # 2026-12-15（第 120 轮）：CI 设备构建报
+        #   ld: framework 'VeepooBleSDK' not found
+        # 因为 OTHER_LDFLAGS[sdk=iphoneos*] 声明了 11 个 -framework，
+        # 但没有 FRAMEWORK_SEARCH_PATHS 指向 Vendor 目录。
+        # 目录顺序与 postBuildScripts 的查找顺序一致。
+        FRAMEWORK_SEARCH_PATHS: >-
+          $(inherited) $(SRCROOT)/Vendor
+          $(SRCROOT)/Vendor/ThirdParty
+          $(SRCROOT)/Vendor/CoolWear
         HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/Vendor/ThirdParty/FMDB/src/fmdb $(SRCROOT)/Vendor/ThirdParty/MJExtension/MJExtension"
         "OTHER_LDFLAGS[sdk=iphoneos*]": "$(inherited) -ObjC -lsqlite3 -framework VeepooBleSDK -framework ABParTool -framework DFUnits -framework GRDFUSDK -framework JLDialUnit -framework JL_BLEKit -framework ZipZap -framework iOSMcuManagerLibrary -framework SwiftCBOR -framework ZIPFoundation -framework BluetoothLibrary"
     postBuildScripts:
