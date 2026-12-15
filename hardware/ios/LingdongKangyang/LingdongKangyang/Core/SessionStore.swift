@@ -136,6 +136,14 @@ final class SessionStore: ObservableObject {
         guard let accessToken = data.str("access_token"), !accessToken.isEmpty else {
             throw APIClient.Failure.payload(data.str("message") ?? "登录失败，服务未返回登录凭证")
         }
+        try await adoptToken(accessToken)
+    }
+
+    /// 保存登录凭证并拉取成员信息。
+    ///
+    /// 2026-12-15（第 129 轮）：从 `performLogin` 抽出，
+    /// 供短信验证码登录（`/api/v1/users/sms/login`）复用，避免两处逻辑漂移。
+    func adoptToken(_ accessToken: String) async throws {
         token = accessToken
         defaults.set(accessToken, forKey: Keys.token)
 

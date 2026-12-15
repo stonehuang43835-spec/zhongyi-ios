@@ -183,7 +183,7 @@ struct FamilyView: View {
                         .foregroundStyle(Tokens.sub)
                 }
                 if members.isEmpty {
-                    Text(loading ? "加载中…" : "暂无成员")
+                    Text(loading ? "正在读取申请…" : "暂无成员")
                         .font(.system(size: 13))
                         .foregroundStyle(Tokens.sub)
                 } else {
@@ -240,9 +240,18 @@ struct FamilyView: View {
     private var pendingCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
+                // 2026-12-15（第 121 轮）：对齐 Android FamilyJoinRequestsActivity
+                Text("FAMILY APPROVAL")
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(1.2)
+                    .foregroundStyle(Tokens.purple)
                 SectionTitle(title: L10n.t("family.pending", session.language))
+                Text("家庭创建者审核通过后，申请人才能加入家庭并查看家庭档案。通过/拒绝结果会通知申请人。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
                 if pending.isEmpty {
-                    Text("暂无待审批申请")
+                    Text("暂无待审核的加入申请。")
                         .font(.system(size: 13))
                         .foregroundStyle(Tokens.sub)
                 } else {
@@ -252,12 +261,14 @@ struct FamilyView: View {
                                 Text(request.str("name") ?? request.str("applicant_name") ?? "申请人")
                                     .font(.system(size: 15))
                                     .foregroundStyle(Tokens.ink)
-                                Text(request.str("created_at")?.prefix(10).description ?? "")
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(Tokens.sub)
+                                if let at = request.str("created_at"), !at.isEmpty {
+                                    Text("申请时间：" + String(at.prefix(16)))
+                                        .font(.system(size: 11))
+                                        .foregroundStyle(Tokens.sub)
+                                }
                             }
                             Spacer()
-                            Button("通过") { Task { await review(request, approve: true) } }
+                            Button("同意加入") { Task { await review(request, approve: true) } }
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 12).padding(.vertical, 6)

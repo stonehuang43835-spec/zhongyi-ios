@@ -52,6 +52,17 @@ struct CoachLoginView: View {
                         }
                     }
 
+                    // 2026-12-15（第 130 轮）：Android `registerHint.setText(coach ? "注册康养师" : …)`。
+                    // 第 128 轮 84 页功能判定里，康养师注册是 3 个真实缺口之一。
+                    NavigationLink {
+                        CoachRegistrationView()
+                    } label: {
+                        Text("注册康养师账号")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Tokens.purpleDeep)
+                    }
+                    .accessibilityIdentifier("coach.login.register")
+
                     // 纯用户账号不走这里；给出明确出口，避免卡在专业端
                     Text(L10n.t("coach.login.switchToUser", session.language))
                         .font(.system(size: 12))

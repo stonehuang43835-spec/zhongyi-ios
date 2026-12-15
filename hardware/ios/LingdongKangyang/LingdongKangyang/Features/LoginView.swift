@@ -121,6 +121,15 @@ struct LoginView: View {
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(Tokens.purple)
             }
+            // 2026-12-15（第 129 轮）：Android SmsAuthActivity 的「用手机验证码登录 ›」入口。
+            // 第 128 轮 84 页功能判定里，短信验证码登录是 3 个真实缺口之一。
+            NavigationLink {
+                SmsAuthView()
+            } label: {
+                Text("用手机验证码登录 ›")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Tokens.purpleDeep)
+            }
             // 2026-12-13 iOS 一致性：补齐 Android 的「康养师登录」分支
             // （成功后进入 CoachWorkbenchView，对应 Android `CoachMainActivity`）。
             NavigationLink {

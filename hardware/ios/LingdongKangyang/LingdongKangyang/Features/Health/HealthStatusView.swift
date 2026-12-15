@@ -73,6 +73,8 @@ struct HealthStatusView: View {
                     constitutionCard
                     regimenCard
                     dailyEvidenceCard
+                    boundaryCard
+                    tongueGuideCard
                     aiCard
                     Text("评分按“风险优先、数据不足不虚高”口径计算；本页只做康养参考，不构成诊断或治疗建议。")
                         .font(.system(size: 11))
@@ -316,6 +318,14 @@ struct HealthStatusView: View {
                     // 体质标签
                     let primary = constitution.str("primary") ?? ""
                     let secondary = constitution.str("secondary") ?? ""
+                    // 2026-12-15（第 124 轮）：补体质类型描述句（Android 分析页原文）
+                    let typeHint = constitutionTypeHint(primary)
+                    if !typeHint.isEmpty {
+                        Text(typeHint)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     if !primary.isEmpty {
                         HStack(spacing: 6) {
                             Chip(text: "主要：" + primary, tint: Tokens.purple)
@@ -589,6 +599,42 @@ struct HealthStatusView: View {
         return out
     }
 
+
+    /// 体质类型描述句（Android `HealthAnalysisActivity` 的体质描述原文）。
+    ///
+    /// 2026-12-15（第 124 轮）：iOS 只有问卷题，分析页缺类型描述。
+    private func constitutionTypeHint(_ primary: String) -> String {
+        if primary.contains("阳虚") { return "怕冷、手脚凉、精神不振，喜热饮。" }
+        if primary.contains("气虚") { return "易疲乏、气短、说话没劲，活动后恢复慢。" }
+        if primary.contains("痰湿") { return "身体沉重、腹部松软、易困倦，舌苔偏腻。" }
+        if primary.contains("阴虚") { return "手足心热、口干、睡不安稳，喜冷饮。" }
+        if primary.contains("湿热") { return "面垢油光、口苦口干、大便黏滞。" }
+        if primary.contains("血瘀") { return "面色偏暗、口唇色暗、易有瘀斑。" }
+        if primary.contains("气郁") { return "情绪低落、胸胁胀满、喜叹气。" }
+        if primary.contains("特禀") { return "易过敏、打喷嚏、皮肤易起疹。" }
+        if primary.contains("平和") { return "阴阳气血调和，体态适中，面色红润。" }
+        return ""
+    }
+
+    /// 舌象引导（Android 原文，未识别成功时提示重拍）。
+    @ViewBuilder
+    private var tongueGuideCard: some View {
+        if tongueSuggestions.isEmpty {
+            HeroCard {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("最近一次舌象未识别成功。请到「我的 → 舌象观察」重拍，返回本页后自动更新；")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("返回本页后自动更新。舌象识别成功前不生成体质结论。")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
     /// 推拿按摩（对齐 Android `tuinaLines(constitution)`）。
     private var tuinaLines: [String] {
         let c = constitution.str("primary") ?? ""
@@ -612,16 +658,47 @@ struct HealthStatusView: View {
     }
 
     /// 针对慢病（对齐 Android `conditionCareLines()`）。
+    ///
+    /// 2026-12-15（第 124 轮）：原实现只有一句通用模板，
+    /// 而 Android 按**具体病种**给不同建议（高血压/冠心病/肝脏/甲减/胃肠/高血脂）。
     private func conditionCareLines(plan: PersonalCarePlan) -> [String] {
         var out: [String] = []
         let conds = stringList(overview["conditions"])
         for c in conds.prefix(4) {
-            out.append(c + "：按医嘱规律用药与复查，日常以清淡饮食、规律作息为主。")
+            out.append(chronicAdvice(c))
         }
         if out.isEmpty {
             out.append("暂无慢病记录；保持规律作息与每周 150 分钟中等强度活动。")
         }
         return out
+    }
+
+    /// 按病种返回具体注意事项（Android `conditionCareLines` 原文）。
+    private func chronicAdvice(_ raw: String) -> String {
+        let c = raw
+        if c.contains("高血压") {
+            return "高血压：少盐、每日固定时间测血压；避免清晨剧烈运动和憋气。"
+        }
+        if c.contains("冠心") || c.contains("心梗") || c.contains("心绞痛") {
+            return "冠心病：运动以不胸闷气短为度；胸痛/胸闷立即停下就医。"
+        }
+        if c.contains("肝") {
+            return "肝脏：严格戒酒、不熬夜；疲劳加重或转氨酶异常时复查。"
+        }
+        if c.contains("甲减") || c.contains("甲状腺") {
+            return "甲减：按医嘱复查甲功；持续乏力、怕冷或体重增加时提前复诊。"
+        }
+        if c.contains("胃肠") || c.contains("胃") || c.contains("肠") {
+            return "胃肠：三餐定时、少辛辣浓茶；夜间腹痛或黑便及时就医。"
+        }
+        if c.contains("血脂") || c.contains("高脂") {
+            return "高血脂：少油炸和动物内脏；每周累计 150 分钟中等强度活动。"
+        }
+        if c.contains("糖尿病") || c.contains("血糖") {
+            return "糖尿病：规律监测血糖、控制精制糖；足部护理并定期查眼底。"
+        }
+        // 未知病种：保留通用模板
+        return raw + "：按医嘱规律用药与复查，日常以清淡饮食、规律作息为主。"
     }
 
     /// 中药食疗（对齐 Android `foodTherapyLines(constitution)`）。
@@ -911,4 +988,46 @@ struct HealthStatusView: View {
             aiError = error.localizedDescription
         }
     }
+
+    /// 合规边界与舌象引导（对齐 Android `HealthAnalysisActivity` 的免责与舌象提示）。
+    ///
+    /// 2026-12-15（第 122 轮）：这些原文 Android 有、iOS 缺。
+    @ViewBuilder
+    private var boundaryCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("说明与边界")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(Tokens.purpleDeep)
+                Text("本段由 AI 或本地规则生成，仅作康养参考，不构成诊断；急症请就医。")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("不构成诊断或处方；具体用药与治疗请遵医嘱，急症请拨打 120。")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("食疗为日常饮食参考，不替代药物；孕产期、慢病用药或过敏体质请先咨询医生。")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("体质分析需要舌象依据：请先到「我的 → 舌象观察」完成拍摄/上传，返回本页后自动更新。")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !overview.isEmpty && (overview.integer("score") ?? 0) == 0 {
+                    Text("未登录或未选择成员，无法生成健康分析")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.hermes)
+                }
+                if aiError != nil || !wearable.isEmpty {
+                    Text("穿戴数据读取失败，请稍后重试；已同步的数据仍会显示。")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+    }
+
 }

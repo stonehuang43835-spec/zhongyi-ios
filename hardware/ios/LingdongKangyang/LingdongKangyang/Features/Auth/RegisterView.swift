@@ -19,6 +19,16 @@ struct RegisterView: View {
     /// 2026-12-15（第 108 轮）：推荐码（对齐 Android EXTRA_REFERRAL_CODE）
     @State private var referralCode = ""
 
+    // 2026-12-15（第 132 轮）：补齐 Android RegisterActivity 的邀请码与家庭字段。
+    // 改前 iOS 完全不发 creation_mode，选「家庭」后端也不会建家庭。
+    @State private var inviteCode = ""
+    @State private var familyName = ""
+    @State private var familySize = "3"
+    /// 邀请码校验结果（family / 其它）
+    @State private var inviteType = ""
+    @State private var inviteFamilyName = ""
+    @State private var validatingInvite = false
+
     private var canSubmit: Bool {
         username.count >= 1 && phone.count >= 6 && password.count >= 6
             && password == confirmPassword && !loading
@@ -83,6 +93,38 @@ struct RegisterView: View {
                     .font(.system(size: 11))
                     .foregroundStyle(Tokens.sub)
                 SegmentPills(items: [("personal", "个人"), ("family", "家庭")], selection: $accountType)
+
+                InputField(placeholder: "家庭邀请码（可选）", text: $inviteCode)
+                    .textInputAutocapitalization(.characters)
+                    .onChange(of: inviteCode) { _ in
+                        Task { await validateInvite() }
+                    }
+                if !inviteType.isEmpty {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("已识别邀请码 " + inviteCode.trimmingCharacters(in: .whitespaces).uppercased())
+                            .font(.system(size: 10))
+                            .foregroundStyle(Tokens.green)
+                        if inviteType == "family" {
+                            Text("将加入家庭："
+                                 + (inviteFamilyName.isEmpty ? "我的家庭" : inviteFamilyName))
+                                .font(.system(size: 10))
+                                .foregroundStyle(Tokens.green)
+                            Text("邀请码有效：注册后直接生效，无需审核")
+                                .font(.system(size: 10))
+                                .foregroundStyle(Tokens.muted)
+                            Text("仅能以家庭成员身份加入，注册后等待家庭创建者审核，不可选择个人用户")
+                                .font(.system(size: 10))
+                                .foregroundStyle(Tokens.muted)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+
+                if accountType == "family" {
+                    InputField(placeholder: "家庭名称", text: $familyName)
+                    InputField(placeholder: "家庭人数（2–20）", text: $familySize)
+                        .keyboardType(.numberPad)
+                }
                 if let errorText { Banner(text: errorText) }
                 PrimaryButton(title: loading ? "注册中…" : "注册并完善资料", enabled: canSubmit) {
                     submit()
@@ -130,7 +172,41 @@ struct RegisterView: View {
         }
     }
 
+    /// 校验家庭邀请码（Android `GET /api/v1/invites/validate?code=`）。
+    @MainActor
+    private func validateInvite() async {
+        let code = inviteCode.trimmingCharacters(in: .whitespaces).uppercased()
+        guard !code.isEmpty else {
+            inviteType = ""
+            inviteFamilyName = ""
+            return
+        }
+        validatingInvite = true
+        defer { validatingInvite = false }
+        do {
+            let payload = try await APIClient.payload(
+                "/api/v1/invites/validate?code=" + code,
+                token: session.token,
+                language: session.language)
+            let data = APIClient.dict(payload)
+            inviteType = data.str("invite_type") ?? ""
+            inviteFamilyName = data.str("family_name") ?? ""
+        } catch {
+            inviteType = ""
+            inviteFamilyName = ""
+        }
+    }
+
     private func submit() {
+        let size = Int(familySize) ?? 0
+        if accountType == "family" && (size < 2 || size > 20) {
+            errorText = "家庭人数需为 2–20 人"
+            return
+        }
+        submitInner()
+    }
+
+    private func submitInner() {
         errorText = nil
         loading = true
         Task {
@@ -148,6 +224,16 @@ struct RegisterView: View {
                 // 对齐 Android：有推荐码时提交 referral_code
                 let referral = referralCode.trimmingCharacters(in: .whitespaces).uppercased()
                 if !referral.isEmpty { body["referral_code"] = referral }
+                // 2026-12-15（第 132 轮）：对齐 Android `RegisterActivity` 行 179-185
+                let invite = inviteCode.trimmingCharacters(in: .whitespaces).uppercased()
+                if !invite.isEmpty { body["invite_code"] = invite }
+                let familyMode = (accountType == "family") || (inviteType == "family")
+                body["creation_mode"] = familyMode ? "family" : "personal"
+                if familyMode {
+                    let size = Int(familySize) ?? 3
+                    body["family_name"] = familyName.isEmpty ? "我的家庭" : familyName
+                    body["family_size"] = size
+                }
                 _ = try await APIClient.payload(
                     "/api/v1/users/register",
                     method: "POST",
