@@ -201,7 +201,7 @@ struct CoachEscalationRow: Identifiable, Hashable {
     let slaDeadline: String
     let overdue: Bool
     /// 处理记录时间线（详情接口返回）
-    let notes: [(text: String, at: String)]
+    let notes: [(text: String, at: String, author: String)]
 
     init(_ d: [String: Any]) {
         id = d.str("id") ?? ""
@@ -213,12 +213,23 @@ struct CoachEscalationRow: Identifiable, Hashable {
             .trimmingCharacters(in: .whitespaces)
         let created = d.str("created_at") ?? ""
         createdText = Self.format(created)
-        slaDeadline = d.str("sla_deadline") ?? d.str("due_at") ?? ""
+        // 2026-12-15（第 115 轮）：后端字段是 sla_due_at；缺失时按
+        // created_at + sla_minutes 兜底（与 Android `slaText` 一致）。
+        let rawDue = d.str("sla_due_at") ?? d.str("sla_deadline") ?? d.str("due_at") ?? ""
+        if !rawDue.isEmpty {
+            slaDeadline = rawDue
+        } else {
+            let slaMinutes = d.integer("sla_minutes") ?? 0
+            let minutes = slaMinutes > 0 ? slaMinutes : Self.defaultSlaMinutes(level)
+            let createdRaw = d.str("created_at") ?? ""
+            slaDeadline = Self.addMinutes(createdRaw, minutes)
+        }
         overdue = d.flag("overdue")
         let rawNotes = d.listOfDicts("notes")
         notes = rawNotes.map {
             (text: $0.str("text") ?? $0.str("note") ?? "",
-             at: Self.format($0.str("created_at") ?? ""))
+             at: Self.format($0.str("created_at") ?? ""),
+             author: ($0.str("author") ?? "").trimmingCharacters(in: .whitespaces))
         }
     }
 

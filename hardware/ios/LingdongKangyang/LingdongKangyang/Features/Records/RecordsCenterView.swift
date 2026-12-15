@@ -1197,6 +1197,16 @@ struct RecordsCenterView: View {
                         .foregroundStyle(Tokens.sub)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                // 2026-12-15（第 106 轮）：对齐 Android 的 cohort 五段。
+                // 后端 `service/cohort_advice.py` 逐项生成，字段缺失整段不显示。
+                if let disclaimerTop = item.str("cohort_disclaimer"),
+                   !disclaimerTop.isEmpty {
+                    Text(RecordsCopy.cohortDisclaimer + "：" + disclaimerTop)
+                        .font(.system(size: 9))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                cohortBlock(items)
                 if !hasNumeric && (isReport(item) || isExam(item)) {
                     HStack(spacing: 10) {
                         Text("这份报告没有提取到可解读的数值指标，可重新解析或查看原文。")
@@ -1210,6 +1220,51 @@ struct RecordsCenterView: View {
                     }
                 }
             }
+        }
+    }
+
+    /// 逐项渲染「同类案例对比 / 趋势参考 / 如何控制 / 参考声明」。
+    /// 对齐 Android `addCohortBlock`：字段缺失跳过，不显示空标题。
+    @ViewBuilder
+    private func cohortBlock(_ items: [[String: Any]]) -> some View {
+        ForEach(Array(items.prefix(8).enumerated()), id: \.offset) { _, item in
+            let name = item.str("name") ?? item.str("label") ?? item.str("item") ?? ""
+            let comparison = item.str("population_comparison") ?? ""
+            let trend = item.str("trend_outlook") ?? ""
+            let control = item.str("control_guidance") ?? ""
+            let disclaimer = item.str("cohort_disclaimer") ?? ""
+            let evidence = item.str("cohort_evidence") ?? ""
+            if !(comparison.isEmpty && trend.isEmpty && control.isEmpty
+                 && disclaimer.isEmpty && evidence.isEmpty) {
+                VStack(alignment: .leading, spacing: 3) {
+                    if !name.isEmpty {
+                        Text(name)
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Tokens.purpleDeep)
+                    }
+                    cohortLine(RecordsCopy.cohortComparison, comparison)
+                    cohortLine(RecordsCopy.cohortTrend, trend)
+                    cohortLine(RecordsCopy.cohortControl, control)
+                    cohortLine(RecordsCopy.cohortEvidence, evidence)
+                    if !disclaimer.isEmpty {
+                        Text(RecordsCopy.cohortDisclaimer + "：" + disclaimer)
+                            .font(.system(size: 9))
+                            .foregroundStyle(Tokens.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .padding(.top, 2)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func cohortLine(_ label: String, _ body: String) -> some View {
+        if !body.isEmpty {
+            Text(label + "：" + body)
+                .font(.system(size: 11))
+                .foregroundStyle(Tokens.ink)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -1394,4 +1449,30 @@ enum RecordsCopy {
     static let receivedAt = "接收时间"
     static let reportedAt = "报告时间"
     static let sampledAt = "采样时间"
+    // 2026-12-15（第 106 轮）：对齐 Android cohort_advice 五段 + 档案常用文案
+    static let cohortComparison = "同类案例对比"
+    static let cohortTrend = "趋势参考"
+    static let cohortControl = "如何控制"
+    static let cohortDisclaimer = "参考声明"
+    static let cohortEvidence = "报告证据"
+    static let medicalMeaning = "医学含义"
+    static let keyRisks = "关键风险项"
+    static let abnormalItems = "异常项："
+    static let overallPrefix = "整体评估："
+    static let pendingReview = "待核对"
+    static let archiveFiles = "档案文件"
+    static let dischargeSummary = "出院小结"
+    static let labReport = "检验报告"
+    static let creator = "创建者"
+    static let refreshArchive = "刷新档案"
+    static let reload = "重新加载"
+    static let retry = "重试"
+    static let gotIt = "知道了"
+    static let archiving = "正在归档，请稍候…"
+    static let uploadOk = "上传完成：成功"
+    static let uploadFailed = "上传失败："
+    static let fileTooLarge = "文件超过 20MB，请压缩后再上传"
+    static let completeProfile = "去完善资料"
+    static let careAdvice = "康养与复查建议"
+    static let careConstitution = "康养体质"
 }

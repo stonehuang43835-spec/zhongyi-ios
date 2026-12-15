@@ -17,6 +17,12 @@ struct PrivateKbView: View {
     @State private var vaultItems: [[String: Any]] = []
     @State private var vaultPreview: String?
     @State private var vaultFileURL: URL?
+    /// 2026-12-15（第 105 轮）：写 Wiki（对齐 Android POST /private-kb/notes）
+    @State private var composeTitle = ""
+    @State private var composeTags = ""
+    @State private var composeBody = ""
+    @State private var saving = false
+    @State private var toast: String?
 
     var body: some View {
         ZStack {
@@ -28,6 +34,7 @@ struct PrivateKbView: View {
                     askCard
                     if let errorText { Banner(text: errorText) }
                     if loading && docs.isEmpty { HeroCard { LoadingBar() } }
+                    composeCard
                     wikiCard
                     docsCard
                     vaultCard
@@ -86,6 +93,83 @@ struct PrivateKbView: View {
         }
     }
 
+    /// 写一篇私库 Wiki（对齐 Android 「写一篇私库 Wiki」）。
+    private var composeCard: some View {
+        HeroCard {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle(title: "写一篇私库 Wiki")
+                Text("私库只按当前账号隔离，其他账号不可见。")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Tokens.sub)
+                InputField(placeholder: "标题", text: $composeTitle)
+                InputField(placeholder: "标签（可空）", text: $composeTags)
+                TextField("正文内容", text: $composeBody, axis: .vertical)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 13))
+                    .padding(9)
+                    .frame(minHeight: 90, alignment: .topLeading)
+                    .background(Tokens.lavender)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                GhostButton(title: saving ? "保存中…" : "保存",
+                            icon: "square.and.arrow.down") {
+                    Task { await saveWiki() }
+                }
+                if let toast {
+                    Text(toast)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                }
+            }
+        }
+    }
+
+    /// POST /api/v1/private-kb/notes（doc_type=wiki）。
+    @MainActor
+    private func saveWiki() async {
+        let t = composeTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        let c = composeBody.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty, !c.isEmpty else {
+            toast = "标题和内容不能为空"
+            return
+        }
+        saving = true
+        defer { saving = false }
+        let tags = composeTags
+            .split(whereSeparator: { $0 == "," || $0 == "，" || $0 == " " })
+            .map { String($0).trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/private-kb/notes", method: "POST",
+                body: ["title": t, "content": c, "doc_type": "wiki", "tags": tags],
+                token: session.token, language: session.language)
+            composeTitle = ""
+            composeTags = ""
+            composeBody = ""
+            toast = "操作成功"
+            await load()
+        } catch {
+            toast = "操作失败，请稍后重试"
+            errorText = "操作失败，请稍后重试：" + error.localizedDescription
+        }
+    }
+
+    /// DELETE /api/v1/private-kb/docs/{id}
+    @MainActor
+    private func deleteDoc(_ doc: [String: Any]) async {
+        guard let id = doc.str("id"), !id.isEmpty else { return }
+        let encoded = id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? id
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/private-kb/docs/\(encoded)", method: "DELETE",
+                token: session.token, language: session.language)
+            toast = "操作成功"
+            await load()
+        } catch {
+            errorText = "操作失败，请稍后重试：" + error.localizedDescription
+        }
+    }
+
     private var docsCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 8) {
@@ -110,6 +194,18 @@ struct PrivateKbView: View {
                                     .foregroundStyle(Tokens.sub)
                             }
                             Spacer()
+                            Button {
+                                Task { await deleteDoc(doc) }
+                            } label: {
+                                Text("删除")
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundStyle(Tokens.hermes)
+                                    .padding(.horizontal, 9)
+                                    .frame(minHeight: 26)
+                                    .background(Tokens.hermes.opacity(0.12))
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
                         }
                         .padding(.vertical, 4)
                     }

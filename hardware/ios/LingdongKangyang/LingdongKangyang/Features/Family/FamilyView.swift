@@ -14,6 +14,10 @@ struct FamilyView: View {
     @State private var working = false
     @State private var errorText: String?
     @State private var message: String?
+    /// 2026-12-15（第 111 轮）：家庭名额（Android 从 seat_limit / remaining_slots 读，
+    /// iOS 原来把 20 硬编码在文案里）。
+    @State private var seatLimit = 20
+    @State private var remainingSlots = 20
 
     var body: some View {
         ZStack {
@@ -80,7 +84,9 @@ struct FamilyView: View {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle(title: L10n.t("family.invite", session.language))
                 if inviteCode.isEmpty {
-                    GhostButton(title: working ? "生成中…" : "生成邀请码", icon: "qrcode") {
+                    GhostButton(title: working ? "生成中…"
+                              : (remainingSlots <= 0 ? "名额已满" : "生成邀请码"),
+                              icon: "qrcode") {
                         Task { await createInvite() }
                     }
                 } else {
@@ -140,9 +146,27 @@ struct FamilyView: View {
                                 .clipShape(Capsule())
                         }
                     }
-                    Text("邀请码 30 天有效，最多 20 次使用。")
+                    Text("邀请码 30 天有效，最多 \(seatLimit) 次使用。")
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
+                    // 2026-12-15（第 111 轮）：剩余名额（对齐 Android「剩余名额」）
+                    HStack(spacing: 6) {
+                        Text("剩余名额")
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.sub)
+                        Text("\(remainingSlots)")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(remainingSlots > 0 ? Tokens.purple : Tokens.hermes)
+                        if remainingSlots <= 0 {
+                            Text("名额已满")
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundStyle(Tokens.hermes)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Tokens.hermes.opacity(0.12))
+                                .clipShape(Capsule())
+                        }
+                    }
                 }
             }
         }
@@ -154,7 +178,7 @@ struct FamilyView: View {
                 HStack {
                     SectionTitle(title: L10n.t("family.members", session.language))
                     Spacer()
-                    Text("成员 \(members.count) / 20")
+                    Text("成员 \(members.count) / \(seatLimit)")
                         .font(.system(size: 12))
                         .foregroundStyle(Tokens.sub)
                 }
@@ -355,6 +379,10 @@ struct FamilyView: View {
                 let detail = APIClient.dict(try await APIClient.payload(
                     "/api/v1/records/families/\(familyId)", token: session.token, language: session.language))
                 family = detail
+            // 对齐 Android：seat_limit / remaining_slots（缺省 20）
+            seatLimit = detail.integer("seat_limit") ?? 20
+            remainingSlots = detail.integer("remaining_slots")
+                ?? max(0, seatLimit - members.count)
                 members = detail.listOfDicts("members")
                 if members.isEmpty { members = detail.listOfDicts("items") }
             }

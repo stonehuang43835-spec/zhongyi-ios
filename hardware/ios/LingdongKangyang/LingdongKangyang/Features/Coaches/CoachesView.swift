@@ -86,11 +86,29 @@ struct CoachesView: View {
         }
     }
 
+    /// 康养师卡片元信息（对齐 Android `CoachListActivity` 的 meta 拼接顺序）。
+    private func coachMetaText(title: String, count: Int?, rating: Double,
+                              online: Bool, years: Int, city: String) -> String {
+        var parts: [String] = []
+        if !title.isEmpty { parts.append(title) }
+        parts.append(String(format: "★ %.1f", rating))
+        parts.append(online ? "· 在线" : "· 暂离线")
+        if years > 0 { parts.append("\(years) 年经验") }
+        if !city.isEmpty { parts.append(city) }
+        if let c = count { parts.append("已完成 \(c) 次咨询") }
+        return parts.joined(separator: " · ")
+    }
+
     private func coachCard(_ coach: [String: Any]) -> some View {
         let name = coach.str("name") ?? coach.str("display_name") ?? coach.str("username") ?? "教练"
         let title = coach.str("title") ?? coach.str("professional_title") ?? ""
         let specialties = coach.str("specialties") ?? coach.str("specialty") ?? coach.str("tags") ?? ""
         let intro = coach.str("bio") ?? coach.str("intro") ?? coach.str("description") ?? ""
+        // 2026-12-15（第 116 轮）：对齐 Android 的评分/在线/年限/城市
+        let rating = coach.num("rating") ?? 5
+        let online = coach.flag("is_online")
+        let years = coach.integer("years_experience") ?? 0
+        let city = coach.str("city") ?? ""
         let count = coach.integer("consultation_count") ?? coach.integer("consultations") ?? coach.integer("done_count")
         return HeroCard {
             VStack(alignment: .leading, spacing: 8) {
@@ -100,12 +118,11 @@ struct CoachesView: View {
                         Text(name)
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(Tokens.ink)
-                        if !title.isEmpty || count != nil {
-                            Text([title, count.map { "已完成 \($0) 次咨询" }].compactMap { $0 }
-                                .filter { !$0.isEmpty }.joined(separator: " · "))
-                                .font(.system(size: 12))
-                                .foregroundStyle(Tokens.sub)
-                        }
+                        // 2026-12-15（第 116 轮）：meta 行始终有内容（至少含评分与在线状态）
+                        Text(coachMetaText(title: title, count: count, rating: rating,
+                                           online: online, years: years, city: city))
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.sub)
                     }
                     Spacer()
                 }

@@ -255,6 +255,44 @@ struct EcgMeasureView: View {
     ///
     /// Android 的 payload 字段：kind / hr / hrv / qt / qrs / pwv / st / codes /
     /// local_analysis / measured_at / lang。返回 `interpretation` 与 `fallback`。
+
+    @MainActor
+    private func requestAiInterpretation() async {
+        aiLoading = true
+        defer { aiLoading = false }
+
+        // 2026-12-15（第 108 轮）：Android 还发 metric_name（"静息节律记录"），
+        // 后端用它归档指标名；iOS 原来缺这一项。
+        var payload: [String: Any] = ["kind": "ecg",
+                                      "metric_name": EcgCopy.restRhythmRecord]
+        if let hr = heartRate { payload["hr"] = hr }
+        if let hrv = hrv { payload["hrv"] = hrv }
+        if let qt = qt { payload["qt"] = qt }
+        // 本地分析文本（Android 把本地结论一起提交，供 AI 参考）
+        var localLines: [String] = []
+        if let hr = heartRate { localLines.append("心率 \(hr) bpm") }
+        if let hrv = hrv { localLines.append("HRV \(hrv) ms") }
+        if let qt = qt { localLines.append("QT \(qt) ms") }
+        if !localLines.isEmpty { payload["local_analysis"] = localLines.joined(separator: "；") }
+        payload["lang"] = SessionStore.shared.language
+
+        do {
+            let data = APIClient.dict(try await APIClient.payload(
+                "/api/v1/device-interpret",
+                method: "POST", body: payload,
+                token: SessionStore.shared.token,
+                language: SessionStore.shared.language))
+            let text = data.str("interpretation") ?? ""
+            aiIsFallback = data.flag("fallback")
+            aiInterpretation = text.isEmpty
+                ? "AI 解读暂不可用，请以上方本地分析为参考。"
+                : text
+        } catch {
+            errorText = error.localizedDescription
+        }
+    }
+
+
     @MainActor
     /// 把本次 ECG 的心率/HRV 同步到当前成员健康档案（对齐 Android `uploadEcgToArchive`）。
     ///
@@ -291,38 +329,6 @@ struct EcgMeasureView: View {
             syncMessage = EcgCopy.syncedOk
         } catch {
             syncMessage = EcgCopy.syncFailedPrefix + error.localizedDescription
-        }
-    }
-
-    private func requestAiInterpretation() async {
-        aiLoading = true
-        defer { aiLoading = false }
-
-        var payload: [String: Any] = ["kind": "ecg"]
-        if let hr = heartRate { payload["hr"] = hr }
-        if let hrv = hrv { payload["hrv"] = hrv }
-        if let qt = qt { payload["qt"] = qt }
-        // 本地分析文本（Android 把本地结论一起提交，供 AI 参考）
-        var localLines: [String] = []
-        if let hr = heartRate { localLines.append("心率 \(hr) bpm") }
-        if let hrv = hrv { localLines.append("HRV \(hrv) ms") }
-        if let qt = qt { localLines.append("QT \(qt) ms") }
-        if !localLines.isEmpty { payload["local_analysis"] = localLines.joined(separator: "；") }
-        payload["lang"] = SessionStore.shared.language
-
-        do {
-            let data = APIClient.dict(try await APIClient.payload(
-                "/api/v1/device-interpret",
-                method: "POST", body: payload,
-                token: SessionStore.shared.token,
-                language: SessionStore.shared.language))
-            let text = data.str("interpretation") ?? ""
-            aiIsFallback = data.flag("fallback")
-            aiInterpretation = text.isEmpty
-                ? "AI 解读暂不可用，请以上方本地分析为参考。"
-                : text
-        } catch {
-            errorText = error.localizedDescription
         }
     }
 

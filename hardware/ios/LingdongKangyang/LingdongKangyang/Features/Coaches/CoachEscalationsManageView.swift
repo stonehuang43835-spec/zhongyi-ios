@@ -333,7 +333,10 @@ private struct CoachEscalationDetailSheet: View {
                                                 .font(.system(size: 12))
                                                 .foregroundStyle(Tokens.ink)
                                                 .fixedSize(horizontal: false, vertical: true)
-                                            Text(n.at)
+                                            Text((n.author.isEmpty
+                                                  ? L10n.t("coach.esc.noteRecord",
+                                                           language)
+                                                  : n.author) + " · " + n.at)
                                                 .font(.system(size: 10))
                                                 .foregroundStyle(Tokens.muted)
                                         }

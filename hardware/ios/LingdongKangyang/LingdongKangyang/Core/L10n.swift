@@ -13,6 +13,18 @@ enum L10n {
     }
 
     private static let table: [String: [String: String]] = [
+        "coach.esc.noteRecord": [
+            "zh-CN": "处理记录",
+            "en": "Record",
+            "th": "บันทึก",
+            "vi": "Ghi chú",
+            "id": "Catatan",
+            "ms": "Rekod",
+            "fil": "Tala",
+            "km": "កំណត់ត្រា",
+            "lo": "ບັນທຶກ",
+            "my": "မှတ်တမ်း"
+        ],
         "coach.profile.city": [
             "zh-CN": "城市",
             "en": "City",

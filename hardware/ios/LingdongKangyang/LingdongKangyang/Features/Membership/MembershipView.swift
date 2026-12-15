@@ -94,7 +94,20 @@ struct MembershipView: View {
                     statRow(L10n.t("membership.tier", session.language), tierText)
                     statRow("年度 AI 成本预算", budgetText)
 
-                    Text("本年度 AI 额度（已用 / 剩余）")
+                    // 2026-12-15（第 112 轮）：对齐 Android 的「当前权益」四项
+            if status.flag("has_access") {
+                statRow("家庭席位", "\(status.integer("seats") ?? 1) 个")
+                if let tier = status.integer("tier_yuan"), tier > 0 {
+                    statRow("套餐档位", "\(tier) 元/年")
+                }
+                if status.flag("legacy") {
+                    Text("老用户权益已自动保留，无需重复开通。")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Text("本年度 AI 额度（已用 / 剩余）")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(Tokens.ink)
                         .padding(.top, 4)
@@ -251,13 +264,22 @@ struct MembershipView: View {
         return unit.contains("month") ? "/ 月" : "/ 年"
     }
 
+    /// 后端额度节点（`_public_quota` 的输出）：`status.quota.features[key]`。
+    ///
+    /// 2026-12-15（第 112 轮）：原来读 `status["quotas"]`（键名不对且没下钻 features），
+    /// 导致三行额度永远显示 0/0/0。
+    private var quotaFeatures: [String: Any] {
+        let quota = status["quota"] as? [String: Any] ?? [:]
+        return quota["features"] as? [String: Any] ?? [:]
+    }
+
     private func quota(_ key: String) -> (used: Int?, remaining: Int?, total: Int?) {
-        let quotas = status["quotas"] as? [String: Any] ?? [:]
-        let node = quotas[key] as? [String: Any] ?? [:]
+        let node = quotaFeatures[key] as? [String: Any] ?? [:]
         return (
             node.integer("used"),
             node.integer("remaining"),
-            node.integer("total") ?? node.integer("quota")
+            // 后端字段名是 limit（不是 total/quota）
+            node.integer("limit") ?? node.integer("total")
         )
     }
 

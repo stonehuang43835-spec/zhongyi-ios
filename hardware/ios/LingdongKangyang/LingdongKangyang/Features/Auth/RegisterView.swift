@@ -16,6 +16,8 @@ struct RegisterView: View {
     @State private var showPassword = false
     @State private var showConfirm = false
     @State private var accountType = "personal"
+    /// 2026-12-15（第 108 轮）：推荐码（对齐 Android EXTRA_REFERRAL_CODE）
+    @State private var referralCode = ""
 
     private var canSubmit: Bool {
         username.count >= 1 && phone.count >= 6 && password.count >= 6
@@ -61,6 +63,15 @@ struct RegisterView: View {
                 InputField(placeholder: "用户名（允许重名）", text: $username)
                 InputField(placeholder: "手机号（唯一登录账号）", text: $phone)
                 InputField(placeholder: "邮箱（可选）", text: $email)
+                    InputField(placeholder: "推荐码（可选）", text: $referralCode)
+                    if !referralCode.trimmingCharacters(in: .whitespaces).isEmpty {
+                        Text("已识别推荐码 "
+                             + referralCode.trimmingCharacters(in: .whitespaces).uppercased()
+                             + "：注册成功可得 7 天试用；邀请人获得 10 积分")
+                            .font(.system(size: 10))
+                            .foregroundStyle(Tokens.green)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 passwordField($password, show: $showPassword, placeholder: "密码（至少 6 位）")
                 passwordField($confirmPassword, show: $showConfirm, placeholder: "确认密码")
                 if !confirmPassword.isEmpty && password != confirmPassword {
@@ -134,6 +145,9 @@ struct RegisterView: View {
                 if !email.trimmingCharacters(in: .whitespaces).isEmpty {
                     body["email"] = email
                 }
+                // 对齐 Android：有推荐码时提交 referral_code
+                let referral = referralCode.trimmingCharacters(in: .whitespaces).uppercased()
+                if !referral.isEmpty { body["referral_code"] = referral }
                 _ = try await APIClient.payload(
                     "/api/v1/users/register",
                     method: "POST",

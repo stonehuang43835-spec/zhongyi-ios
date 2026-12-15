@@ -100,6 +100,8 @@ struct FirstCheckView: View {
                             } else {
                                 ForEach(Array(history.prefix(7).enumerated()), id: \.offset) { pair in
                                     let item = pair.element
+                                    // 2026-12-15（第 114 轮）：对齐 Android 的 images.face / images.tongue
+                                    historyPhotos(item)
                                     Text("\(item["check_date"] as? String ?? "") · \((item["summary"] as? String ?? "").split(separator: "\n").first.map(String.init) ?? "")")
                                         .font(.system(size: 11)).foregroundStyle(Tokens.sub)
                                 }
@@ -177,6 +179,40 @@ struct FirstCheckView: View {
             await loadHistory()
         } catch {
             toast = FirstCheckCopy.analyzeFailedPrefix + error.localizedDescription
+        }
+    }
+
+    /// 历史条目的正面照 / 舌照（对齐 Android `images` 字段）。
+    @ViewBuilder
+    private func historyPhotos(_ item: [String: Any]) -> some View {
+        let images = item["images"] as? [String: Any] ?? [:]
+        let face = images.str("face") ?? ""
+        let tongue = images.str("tongue") ?? ""
+        if face.isEmpty && tongue.isEmpty {
+            Text(FirstCheckCopy.recordNoPhoto)
+                .font(.system(size: 10))
+                .foregroundStyle(Tokens.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        } else {
+            HStack(spacing: 8) {
+                if !face.isEmpty {
+                    VStack(spacing: 2) {
+                        AuthedImage(urlString: face)
+                            .frame(width: 64, height: 64)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        Text("正面照").font(.system(size: 9)).foregroundStyle(Tokens.sub)
+                    }
+                }
+                if !tongue.isEmpty {
+                    VStack(spacing: 2) {
+                        AuthedImage(urlString: tongue)
+                            .frame(width: 64, height: 64)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        Text("舌照").font(.system(size: 9)).foregroundStyle(Tokens.sub)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
         }
     }
 

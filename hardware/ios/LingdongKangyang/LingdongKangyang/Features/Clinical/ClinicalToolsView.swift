@@ -303,16 +303,22 @@ struct ClinicalToolsView: View {
 
     @ViewBuilder
     private var inquiryResultView: some View {
+        // 2026-12-15（第 109 轮）：SOAP 在**嵌套 soap 对象**里（后端 + Android 一致），
+        // 原来在顶层读 → 四段永远是 nil。
+        let soapDict: [String: Any] = {
+            if let d = inquiryResult["soap"] as? [String: Any] { return d }
+            return inquiryResult   // 兼容老接口把 SOAP 放顶层的情况
+        }()
         VStack(alignment: .leading, spacing: 6) {
             Text("健康咨询记录")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(Tokens.ink)
-            let soap: [(String, String)] = [
+            let soaps: [(String, String)] = [
                 ("S 主观资料", "subjective"), ("O 客观资料", "objective"),
                 ("A 评估", "assessment"), ("P 计划", "plan"),
             ]
-            ForEach(soap, id: \.1) { title, key in
-                if let text = inquiryResult.str(key), !text.isEmpty {
+            ForEach(soaps, id: \.1) { title, key in
+                if let text = soapDict.str(key), !text.isEmpty {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title).font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(Tokens.purpleDeep)
@@ -321,11 +327,39 @@ struct ClinicalToolsView: View {
                     }
                 }
             }
-            if let follow = inquiryResult.str("follow_up"), !follow.isEmpty {
-                Text("随访建议：" + follow)
-                    .font(.system(size: 11))
-                    .foregroundStyle(Tokens.sub)
+            // 随访建议：follow_up 是对象，含 items[] 与 safety_net[]
+            if let follow = inquiryResult["follow_up"] as? [String: Any] {
+                let items = follow.listOfDicts("items")
+                let safety = follow.listOfDicts("safety_net")
+                let lines = (items + safety).compactMap {
+                    $0.str("text") ?? $0.str("title") ?? $0.str("content") ?? $0.str("label")
+                }.filter { !$0.isEmpty }
+                if !lines.isEmpty {
+                    Text(ClinicalCopy.followUp)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Tokens.purpleDeep)
+                        .padding(.top, 4)
+                    ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                        Text("· " + line)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Tokens.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            // 危机提示（安全关键，Android 三个字段任一为真就显示）
+            if inquiryResult.flag("crisis")
+                || inquiryResult.flag("crisis_recommended")
+                || inquiryResult.flag("self_harm_risk") {
+                Text(ClinicalCopy.crisisWarning)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Tokens.hermes)
                     .fixedSize(horizontal: false, vertical: true)
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Tokens.hermes.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .padding(.top, 8)
             }
         }
     }
@@ -403,11 +437,16 @@ struct ClinicalToolsView: View {
         errorText = nil
         inquiryLoading = true
         defer { inquiryLoading = false }
-        var body: [String: Any] = ["chief_complaint": chief]
-        if !inquiryRecent.isEmpty { body["recent"] = inquiryRecent }
-        if !inquiryPast.isEmpty { body["past"] = inquiryPast }
-        if !inquiryAllergy.isEmpty { body["allergies"] = inquiryAllergy }
-        if !inquiryMeds.isEmpty { body["medications"] = inquiryMeds }
+        // 2026-12-15（第 108 轮）：后端把 intake 定义为**顶层字段**
+        // （controller: `intake: ConsultationIntake = Field(...)`）。
+        // 原实现发扁平字段且用了 recent/past 这种后端不认的名字，
+        // 导致后端收到空 intake、SOAP 记录基于空主诉生成。
+        var intake: [String: Any] = ["chief_complaint": chief]
+        if !inquiryRecent.isEmpty { intake["present_history"] = inquiryRecent }
+        if !inquiryPast.isEmpty { intake["past_history"] = inquiryPast }
+        if !inquiryAllergy.isEmpty { intake["allergies"] = inquiryAllergy }
+        if !inquiryMeds.isEmpty { intake["medications"] = inquiryMeds }
+        var body: [String: Any] = ["intake": intake]
         if let mid = session.memberId, !mid.isEmpty { body["member_id"] = mid }
         do {
             let data = APIClient.dict(try await APIClient.payload(
@@ -628,4 +667,15 @@ struct ClinicalToolsView: View {
             errorText = error.localizedDescription
         }
     }
+}
+
+// MARK: - 临床工具文案（对齐 Android `ClinicalToolsActivity`）
+
+enum ClinicalCopy {
+    static let followUp = "随访建议"
+    /// Android 原文（危机提示，安全关键）。
+    static let crisisWarning =
+        "如出现伤害自己的想法，请先确保自身安全，联系身边信任的人，并拨打心理援助热线 12356 或 120。"
+    static let fillingRestart = "重新填写"
+    static let recordSavedNoDetail = "记录已保存，详情暂时没有返回内容。"
 }
