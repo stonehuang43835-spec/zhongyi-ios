@@ -115,7 +115,7 @@ struct RecordsCenterView: View {
                                     title: tab.rawValue,
                                     items: currentItems,
                                     emptyText: tab == .exams
-                                        ? "还没有体检或检查报告；上传时选择「体检报告」或「检查报告」会自动归档到这里。"
+                                        ? RecordsCopy.noExamReports
                                         : "还没有检查报告；上传时选择「检查报告」会自动归档到这里。")
                             } else if tab == .documents {
                                 // 2026-12-15：健康文档改用 Android `buildDocumentsCard`
@@ -483,6 +483,33 @@ struct RecordsCenterView: View {
         return !dossier.isEmpty
     }
 
+    // MARK: - 影像/元数据判定（对齐 Android hasImagingItems / isMetadataReportName）
+
+    /// 该报告的 items 是否全是影像检查类。
+    /// Android：名称含「检查项目/影像诊断/影像所见」→ 显示「影像描述」chip。
+    private func hasImagingItems(_ items: [[String: Any]]) -> Bool {
+        if items.isEmpty { return false }
+        let names = [RecordsCopy.imagingExam, RecordsCopy.imagingDiagnosis,
+                     RecordsCopy.imagingFindings]
+        return items.allSatisfy { it in
+            let name = it.str("name") ?? it.str("item") ?? ""
+            return names.contains { name.contains($0) }
+        }
+    }
+
+    /// 是否为元数据字段名（不是检查指标）。
+    /// Android：采集时间/接收时间/报告时间/采样时间/检验时间/审核时间/
+    ///          打印时间/送检时间/标本类型/标本状态 → 过滤掉。
+    private func isMetadataReportName(_ name: String) -> Bool {
+        let t = name.trimmingCharacters(in: .whitespaces)
+        if t.isEmpty { return true }
+        let words = [RecordsCopy.collectedAt, RecordsCopy.receivedAt,
+                     RecordsCopy.reportedAt, RecordsCopy.sampledAt,
+                     "检验时间", "审核时间", "打印时间", "送检时间",
+                     "标本类型", "标本状态"]
+        return words.contains { t.contains($0) }
+    }
+
     // MARK: - 分享健康档案（对齐 Android `shareMemberArchive`）
 
     /// 组装分享文本（逐字对齐 Android 的 sb 拼接顺序）。
@@ -736,10 +763,7 @@ struct RecordsCenterView: View {
         let noItems = rawItems.isEmpty && (c.integer("item_count") ?? 0) == 0
         let listRisk = analysis.str("risk_level") ?? c.str("risk_level") ?? ""
         let listRiskLabel = analysis.str("risk_label") ?? c.str("risk_label") ?? ""
-        let imagingOnly = !noItems && rawItems.allSatisfy {
-            let name = $0.str("name") ?? $0.str("item") ?? ""
-            return name.contains("影像") || name.contains("超声") || name.contains("所见")
-        }
+        let imagingOnly = !noItems && hasImagingItems(rawItems)
         let unknownRisk = listRisk.isEmpty || listRisk == "unknown" || listRiskLabel.isEmpty
             || listRiskLabel == "待解读" || listRiskLabel == "待复核"
 
@@ -842,7 +866,12 @@ struct RecordsCenterView: View {
 
     /// 指标明细（对齐 Android `buildCheckupItemsView`）。
     @ViewBuilder
-    private func checkupItemsView(_ items: [[String: Any]]) -> some View {
+    private func checkupItemsView(_ rawItems: [[String: Any]]) -> some View {
+        // 2026-12-15：过滤元数据字段（采集时间/接收时间等），
+        // 对齐 Android `isMetadataReportName` —— 它们不是检查指标。
+        let items = rawItems.filter {
+            !isMetadataReportName($0.str("name") ?? $0.str("item") ?? "")
+        }
         if !items.isEmpty {
             VStack(alignment: .leading, spacing: 3) {
                 ForEach(Array(items.prefix(12).enumerated()), id: \.offset) { _, it in
@@ -1280,7 +1309,7 @@ struct RecordsCenterView: View {
             message = "已提交重新解析，正在后台处理"
             await load()
         } catch {
-            errorText = "重新解析失败：\(error.localizedDescription)"
+            errorText = RecordsCopy.operationFailed + error.localizedDescription
         }
     }
 
@@ -1341,24 +1370,14 @@ struct ReportTextSheet: View {
 // 拼接片段（`\n\n最近指标：`）与调试串，不属于用户主流程文案。
 enum RecordsCopy {
     // 加载失败
-    static let memberArchiveFailed = "成员档案读取失败"
-    static let archiveFailed = "档案读取失败"
-    static let memberIncomplete = "成员信息不完整，请返回后重试"
     static let operationFailed = "操作失败："
 
     // 空态
-    static let noFamilyArchive = "还没有家庭档案"
-    static let noFamilyArchiveHint =
-        "完善资料后会自动创建家庭与本人档案，也可以先在这里重新加载。"
-    static let backToFamilyList = "返回家庭列表"
     static let noExamReports =
         "还没有体检报告；上传时选择「体检报告」会自动归档到这里。"
 
     // 分享
     static let shareArchive = "分享这份健康档案"
-    static let shareInvite = "邀请加入家庭"
-    static let generatingInviteQr = "正在生成家庭邀请二维码…"
-    static let shareFailed = "分享失败："
     /// 分享摘要的免责声明（Android 原文含前后换行，这里用独立行呈现）
     static let shareDisclaimer =
         "本摘要由灵动康养云自动生成，用于家庭健康管理与就医沟通参考，"
@@ -1366,10 +1385,6 @@ enum RecordsCopy {
 
     // 解析 / 归档
     static let reparsing = "正在重新解析，请稍候…"
-    static let archiving = "正在归档，请稍候…"
-    static let archivedOk = "已归档到该成员档案"
-    static let forceArchiveHint =
-        "若确认这份报告属于该成员，可选择「仍然归档」跳过姓名校验；否则请重新上传清晰版本。"
 
     // 影像检查字段（Android 在体检分类卡里用到）
     static let imagingExam = "影像检查"
