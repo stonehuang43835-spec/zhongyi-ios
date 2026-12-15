@@ -206,7 +206,11 @@ jobs:
 
 
       - name: Dump rendered element inventory
-        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[shots]'))
+        # 2026-12-15（第 141 轮）：**原来这里门控了 `[shots]` 提交标记**，
+        # 导致最近几十轮元素采集一次都没跑过（我一直误以为是采集失败）。
+        # 编译已打通（双 BUILD SUCCEEDED），元素采集是拿渲染证据的关键一步，
+        # 改为每次都采集。
+        if: always()
         working-directory: hardware/ios/LingdongKangyang
         run: |
           set +e
