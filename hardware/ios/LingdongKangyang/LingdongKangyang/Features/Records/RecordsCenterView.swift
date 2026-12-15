@@ -963,27 +963,31 @@ struct RecordsCenterView: View {
     }
 
     /// 文档状态 chip（对齐 Android `statusChip`）。
-    @ViewBuilder
+    ///
+    /// 2026-12-15（CI 报错修正）：原写法在 `@ViewBuilder` 里先声明
+    /// `let label: String` / `let tint: Color` 再 `switch` 赋值 ——
+    /// ViewBuilder 只接受表达式，语句块会报
+    /// `type '()' cannot conform to 'View'`。
+    /// 改为先算出 (label, tint) 元组，再渲染。
     private func documentStatusChip(_ status: String) -> some View {
-        let label: String
-        let tint: Color
-        switch status {
-        case "parsed", "confirmed":
-            label = "已解析"; tint = Tokens.green
-        case "failed":
-            label = "解析失败"; tint = Tokens.hermes
-        case "parsing":
-            label = "解析中…"; tint = Tokens.hermes
-        default:
-            label = "待解析"; tint = Tokens.sub
-        }
-        Text(label)
+        let pair = documentStatusStyle(status)
+        return Text(pair.label)
             .font(.system(size: 9, weight: .medium))
-            .foregroundStyle(tint)
+            .foregroundStyle(pair.tint)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(Tokens.lavender)
             .clipShape(Capsule())
+    }
+
+    /// 状态 → (文案, 颜色)。
+    private func documentStatusStyle(_ status: String) -> (label: String, tint: Color) {
+        switch status {
+        case "parsed", "confirmed": return ("已解析", Tokens.green)
+        case "failed": return ("解析失败", Tokens.hermes)
+        case "parsing": return ("解析中…", Tokens.hermes)
+        default: return ("待解析", Tokens.sub)
+        }
     }
 
     /// 文档类型中文名（对齐 Android `docTypeLabel`）。
