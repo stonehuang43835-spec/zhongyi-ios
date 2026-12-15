@@ -37,6 +37,12 @@ struct RecordsCenterView: View {
     @State private var memberPhone = ""
     @State private var memberSaving = false
     @State private var remainingSlots = 0
+    // 2026-12-15：补 Android 编辑成员的身份证 / 国籍 / 常驻地（IDENT-003）。
+    @State private var memberIdNo = ""
+    @State private var memberIdMasked = ""
+    @State private var memberIdBound = false
+    @State private var memberNationality = "CN"
+    @State private var memberCity = ""
 
     /// 关系选项（逐字对齐 Android `RELATION_LABELS` / `RELATION_VALUES`）。
     private let relationOptions: [(String, String)] = [
@@ -46,6 +52,10 @@ struct RecordsCenterView: View {
     /// 性别选项（逐字对齐 Android `GENDER_LABELS` / `GENDER_VALUES`）。
     private let genderOptions: [(String, String)] = [
         ("男", "male"), ("女", "female"), ("其他", "other"), ("未知", "unknown"),
+    ]
+    /// 国籍选项（逐字对齐 Android `NATIONALITY_LABELS` / `NATIONALITY_VALUES`）。
+    private let nationalityOptions: [(String, String)] = [
+        ("中国", "CN"), ("港澳台", "CN-HMT"), ("其他", "OTHER"),
     ]
 
     init(initialTab: Tab = .exams) {
@@ -226,6 +236,55 @@ struct RecordsCenterView: View {
                         .background(Tokens.background)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
 
+                    // 身份证号（IDENT-003）：身份唯一主键，用户强制要求必须能填且校验字数。
+                    Text("身份证号（身份唯一标识）")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    if memberIdBound {
+                        // 已绑定：只显示脱敏值，不允许再编辑（避免任何人拿到可识别片段）
+                        TextField("", text: .constant(memberIdMasked))
+                            .disabled(true)
+                            .padding(10)
+                            .background(Tokens.background)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        Button {
+                            memberIdBound = false
+                            memberIdNo = ""
+                            message = "请输入新的 18 位身份证号"
+                        } label: {
+                            Text("修改身份证号")
+                                .font(.system(size: 12))
+                                .foregroundStyle(Tokens.purple)
+                        }
+                        .buttonStyle(.plain)
+                    } else {
+                        TextField("18 位身份证号（最后一位可为 X）", text: $memberIdNo)
+                            .textInputAutocapitalization(.characters)
+                            .autocorrectionDisabled()
+                            .padding(10)
+                            .background(Tokens.background)
+                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                    Text("提示：身份证号只用于身份识别，服务端加密存储脱敏值，不保存明文。")
+                        .font(.system(size: 10))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Text("国籍")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    chipRows(nationalityOptions, selected: memberNationality) { v in
+                        memberNationality = v
+                    }
+
+                    Text("常驻地城市")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(Tokens.ink)
+                    TextField("常驻地城市（可留空）", text: $memberCity)
+                        .padding(10)
+                        .background(Tokens.background)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
                     if let message {
                         Text(message)
                             .font(.system(size: 11))
@@ -285,6 +344,15 @@ struct RecordsCenterView: View {
         memberGender = member?.str("gender") ?? "unknown"
         memberBirth = member?.str("birth_date") ?? ""
         memberPhone = member?.str("phone") ?? ""
+        // 身份证（IDENT-003）：已绑定时只显示脱敏值
+        memberIdMasked = member?.str("id_no_masked") ?? ""
+        // flag 返回非可选 Bool（字典扩展的实现），不能用 ?? ——
+        // 字段缺失时 flag 本身返回 false。
+        memberIdBound = (member?.flag("id_no_bound") == true) || !memberIdMasked.isEmpty
+        memberIdNo = ""
+        memberNationality = member?.str("nationality") ?? "CN"
+        if memberNationality.isEmpty { memberNationality = "CN" }
+        memberCity = member?.str("city") ?? ""
         message = nil
         showMemberDialog = true
     }
@@ -298,12 +366,33 @@ struct RecordsCenterView: View {
             message = "请填写成员姓名"
             return
         }
+        // 身份证号：用户强制要求必须验证字数（IDENT-003）。
+        // 18 位，最后一位可为 X/x。已绑定的不重新提交明文。
+        let idNo = memberIdNo.trimmingCharacters(in: .whitespaces).uppercased()
+        if !memberIdBound && !idNo.isEmpty {
+            guard idNo.count == 18 else {
+                message = "身份证号需为 18 位（最后一位可为 X）"
+                return
+            }
+            let body18 = idNo.prefix(17)
+            let last = idNo.suffix(1)
+            let digitsOk = body18.allSatisfy { $0.isNumber }
+            let lastOk = last.allSatisfy { $0.isNumber || $0 == "X" }
+            guard digitsOk && lastOk else {
+                message = "身份证号格式不正确（前 17 位为数字，最后一位为数字或 X）"
+                return
+            }
+        }
         memberSaving = true
         defer { memberSaving = false }
         var body: [String: Any] = ["name": name, "relation": memberRelation,
-                                   "gender": memberGender]
+                                   "gender": memberGender,
+                                   "nationality": memberNationality]
         if !memberBirth.isEmpty { body["birth_date"] = memberBirth }
         if !memberPhone.isEmpty { body["phone"] = memberPhone }
+        if !memberCity.isEmpty { body["city"] = memberCity }
+        // 只有用户主动改过（未绑定）才提交明文身份证
+        if !memberIdBound && !idNo.isEmpty { body["id_no"] = idNo }
         do {
             if let editing = editingMember, let mid = editing.str("id"), !mid.isEmpty {
                 _ = try await APIClient.payload(
