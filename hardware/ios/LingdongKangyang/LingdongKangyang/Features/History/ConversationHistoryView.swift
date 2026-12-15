@@ -17,8 +17,9 @@ struct ConversationHistoryView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    PageHeader(eyebrow: "HISTORY", title: "历史问询",
-                               subtitle: "最近与 AI 康养师的对话记录，可继续追问。")
+                    PageHeader(eyebrow: "HISTORY",
+                               title: L10n.t("history.title", session.language),
+                               subtitle: L10n.t("history.subtitle", session.language))
                     if loading && conversations.isEmpty {
                         LoadingBar()
                     } else if conversations.isEmpty {
@@ -46,7 +47,7 @@ struct ConversationHistoryView: View {
             }
             .refreshable { await load() }
         }
-        .navigationTitle("历史问询")
+        .navigationTitle(L10n.t("history.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
         .sheet(item: Binding(
@@ -76,8 +77,11 @@ struct ConversationHistoryView: View {
                         .foregroundStyle(Tokens.ink)
                         .lineLimit(2)
                     Spacer()
-                    if let count = item.integer("message_count") {
-                        Chip(text: "\(count) 条", tint: Tokens.sub)
+                    // 2026-12-15：对齐 Android `CommunicationRecordsActivity`
+                    // 的「共 N 条问答」——后端字段是 `total_messages`，
+                    // 原实现只读 `message_count`，导致同一份数据在 iOS 上不显示条数。
+                    if let count = item.integer("total_messages") ?? item.integer("message_count") {
+                        Chip(text: "\(count) 条问答", tint: Tokens.sub)
                     }
                 }
                 if let at = item.str("updated_at") ?? item.str("created_at") {
@@ -118,6 +122,14 @@ struct ConversationHistoryView: View {
             .navigationTitle(conversation.str("title") ?? "会话")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // 2026-12-15：对齐 Android `CommunicationRecordsActivity.share()`。
+                // Android 用系统分享 Intent 把整段问答导出为文本；iOS 对应 `ShareLink`。
+                ToolbarItem(placement: .topBarLeading) {
+                    ShareLink(item: shareText(conversation)) {
+                        Label(L10n.t("history.share"), systemImage: "square.and.arrow.up")
+                    }
+                    .disabled(messages.isEmpty)
+                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("继续问询") {
                         if let id = conversation.str("id") ?? conversation.str("conversation_id") {
@@ -128,6 +140,26 @@ struct ConversationHistoryView: View {
                 }
             }
         }
+    }
+
+    /// 把整段问答拼成可分享文本（对齐 Android `share()` 的导出格式）。
+    private func shareText(_ conversation: [String: Any]) -> String {
+        var lines: [String] = []
+        let title = conversation.str("title") ?? L10n.t("history.title", session.language)
+        lines.append(title)
+        if let at = conversation.str("updated_at") ?? conversation.str("created_at") {
+            lines.append(String(at.prefix(16)))
+        }
+        lines.append("")
+        for message in messages {
+            let isUser = (message.str("role") ?? "") == "user"
+            let who = isUser ? L10n.t("history.role.user", session.language)
+                             : L10n.t("history.role.assistant", session.language)
+            let text = message.str("content") ?? message.str("text") ?? ""
+            guard !text.isEmpty else { continue }
+            lines.append("\(who)：\(text)")
+        }
+        return lines.joined(separator: "\n")
     }
 
     @MainActor

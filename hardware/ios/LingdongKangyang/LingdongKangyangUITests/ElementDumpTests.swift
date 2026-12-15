@@ -30,7 +30,7 @@ final class ElementDumpTests: XCTestCase {
         "family", "join", "familycare", "elderlocationhome", "locationrecords",
         "geofence", "livelocation", "sos", "checkin",
         // 用户端 · 内容与工具
-        "guide", "weekly", "scripts", "burnout", "dialect", "clinical",
+        "guide", "weekly", "scripts", "burnout", "dialect", "clinical", "firstcheck",
         "women", "medicine", "privatekb", "voicehistory", "voicecommand",
         "voice", "consent", "privacy", "monitor", "alerts", "escalations",
         "userescalation", "anomaly", "medication", "extrametric", "wakephrase",
