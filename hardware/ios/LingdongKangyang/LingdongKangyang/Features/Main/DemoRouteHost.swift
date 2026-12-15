@@ -64,6 +64,7 @@ struct DemoRouteDestination: View {
         case "share": ShareCardView()
         case "history": ConversationHistoryView()
         case "clinical": ClinicalToolsView()
+        case "firstcheck": FirstCheckView()
         case "women": WomenHealthView()
         case "alerts": AlertsView()
         case "privacy": PrivacyView()
