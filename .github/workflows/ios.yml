@@ -1,4 +1,4 @@
-﻿# iOS 编译 + 模拟器截图（macOS runner）
+# iOS 编译 + 模拟器截图（macOS runner）
 #
 # 只做“能编译 + 能启动”：不签名、不打包、不上传商店，不需要 Apple 开发者账号。
 # 产物：
@@ -146,12 +146,25 @@ jobs:
         run: |
           if [ ! -f shots/elements.log ]; then echo "no elements.log"; exit 0; fi
           echo "=== elements collected: $(wc -l < shots/elements.log) lines ==="
+          # 2026-12-15：elements.log 只有 grep 出的 ELEM 行；采集失败时它是 0 字节，
+          # 而**真正的错误在 elements-raw.log 里**。之前只推 elements.log，
+          # 导致连续两轮只能靠猜（先怀疑 JSON 资源，删了仍失败）。
+          # 现在 raw 日志一起推，并把尾部打到 job 日志里。
+          if [ -f shots/elements-raw.log ]; then
+            echo "=== elements-raw.log tail (last 40 lines) ==="
+            tail -40 shots/elements-raw.log || true
+          else
+            echo "!! shots/elements-raw.log 不存在（xcodebuild test 未产生输出？）"
+          fi
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git checkout --orphan ci-shots-elem || true
           git rm -rfq . || true
           mkdir -p ci-shots
-          cp shots/elements.log ci-shots/
+          cp shots/elements.log ci-shots/ || true
+          if [ -f shots/elements-raw.log ]; then
+            cp shots/elements-raw.log ci-shots/ || true
+          fi
           git add -f ci-shots
           git commit -m "elements ${{ github.run_id }}" || echo "nothing to commit"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-shots || echo "push failed"
