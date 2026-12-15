@@ -1274,7 +1274,7 @@ enum RecordsCopy {
         "完善资料后会自动创建家庭与本人档案，也可以先在这里重新加载。"
     static let backToFamilyList = "返回家庭列表"
     static let noExamReports =
-        RecordsCopy.noExamReports
+        "还没有体检报告；上传时选择「体检报告」会自动归档到这里。"
 
     // 分享
     static let shareArchive = "分享这份健康档案"
