@@ -71,6 +71,11 @@ targets:
         # 它为每个模块生成独立 .swiftmodule 与文件列表，多架构下产生两套输入，
         # 正是 153 文件缺失的来源。关掉后退回隐式模块构建。
         SWIFT_ENABLE_EXPLICIT_MODULES: "NO"
+        # 2026-12-15（第 86 轮）：`__preview.dylib` 的真正开关。
+        # `ENABLE_PREVIEWS=NO` 只关 SwiftUI Preview 面板，不影响该 dylib。
+        # 日志路径 .../LingdongKangyang.build/.../Binary/__preview(...).dylib
+        # 来自 Xcode 16+ 的 Debug Dylib 机制。
+        ENABLE_DEBUG_DYLIB: "NO"
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "35"
