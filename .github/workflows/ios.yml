@@ -36,7 +36,10 @@ concurrency:
   # 与第 134 轮同样处理：换分组名绕过卡死的旧锁。
   # 2026-12-15（第 141 轮）：v3 被 22:23 那个 run 占着（它在跑 UI 测试长尾，
   # 要到 23:08 才到上限）。换 v4 让带动画采集的新 run 立即启动。
-  group: ios-v4-${{ github.ref }}
+  # 2026-12-15（第 143 轮，第 4 次）：v4 被 22:40 那个 run 占着（它已采完元素，
+  # 正在跑 UI 测试长尾）。换 v5 让修 WARN 误报的新 run 立即启动。
+  # 固定应急流程：改 group 名字 = 换新锁，不必等卡住的 run 退出。
+  group: ios-v5-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
