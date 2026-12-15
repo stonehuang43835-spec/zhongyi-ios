@@ -404,6 +404,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ ! -d shots ]; then echo "no screenshots"; exit 0; fi
+          # 2026-12-15（第 104 轮）：concurrency cancel-in-progress 取消旧 run 时，
+          # Dump/UI 测试被跳过，shots/ 只剩 diagnose.log。若无条件 `cp shots/*`
+          # 覆盖分支，会把上次完整运行的 elements*.log 删掉，导致指标脚本
+          # 读不到日志、误判「错误消失了」。elements.log 缺失时跳过发布。
+          if [ ! -f shots/elements.log ]; then
+            echo "!! shots/elements.log 缺失（run 可能被取消），跳过发布以免覆盖已有数据"
+            exit 0
+          fi
           git checkout --orphan ci-shots-tmp
           git rm -r -q --cached . || true  # --cached: 只清索引，保留工作区源文件（否则后续 UI 测试无源可编）
           mkdir -p ci-shots
