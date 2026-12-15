@@ -20,8 +20,18 @@ final class WearableHub: WearableService {
         #else
         coolwear = UnavailableWearableService()
         #endif
+        #if canImport(VeepooBleSDK)
+        // 真机：把 Veepoo 的读取能力包成闭包（类型只在真机存在）
+        if let v = veepoo as? VeepooWearableService {
+            femaleReader = { await v.readDeviceFemale() }
+        }
+        #endif
     }
     private var active: WearableService?
+
+    /// 生理期读取闭包（真机时注入；模拟器无 BLE SDK 时为 nil）。
+    /// 用闭包是为了让 `readDeviceFemale` 的签名不引用条件编译类型。
+    private var femaleReader: (() async -> DeviceFemaleReadResult)?
 
     var isConnected: Bool {
         veepoo.isConnected || coolwear.isConnected
@@ -127,13 +137,16 @@ enum BluetoothPermission {
     }
 
     /// 转发：读取设备生理期数据（仅 Veepoo 链路支持）。
-    /// 其它 SDK 返回 `.sdkUnavailable`，由上层如实提示。
+    ///
+    /// 2026-12-15（第 77 轮）：CI 报 `value of type 'WearableHub' has no member
+    /// 'readDeviceFemale'` —— 因为 `VeepooWearableService` 整个类都在
+    /// `#if canImport(VeepooBleSDK)` 内，模拟器构建时该类型不存在，
+    /// 导致本方法无法编译、进而不存在。
+    ///
+    /// 改为用**闭包注入**：真机时 init 里赋值，模拟器时保持 nil。
+    /// 方法签名不引用任何条件编译类型，任何配置下都可见。
     func readDeviceFemale() async -> DeviceFemaleReadResult {
-        #if canImport(VeepooBleSDK)
-        if let v = veepoo as? VeepooWearableService {
-            return await v.readDeviceFemale()
-        }
-        #endif
-        return .sdkUnavailable
+        guard let reader = femaleReader else { return .sdkUnavailable }
+        return await reader()
     }
 }
