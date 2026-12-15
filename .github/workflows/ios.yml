@@ -246,6 +246,16 @@ jobs:
             echo "=== diagnose.log ==="
             cat shots/diagnose.log || true
           fi
+          # 2026-12-15（第 101 轮）：ci-logs 分支自 15:53 起发布一直失败，
+          # 把主构建日志（xcodegen + 两次 xcodebuild build）也走 shots 通道推出去。
+          if [ -n "$RUNNER_TEMP" ] && [ -f "$RUNNER_TEMP/build.log" ]; then
+            cp "$RUNNER_TEMP/build.log" shots/build.log || true
+            cp shots/build.log ci-shots/ || true
+            echo "=== build.log ($(wc -l < shots/build.log) lines) ==="
+            tail -30 shots/build.log || true
+          else
+            echo "!! \$RUNNER_TEMP/build.log 不存在"
+          fi
           git add -f ci-shots
           git commit -m "elements ${{ github.run_id }}" || echo "nothing to commit"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:ci-shots || echo "push failed"
