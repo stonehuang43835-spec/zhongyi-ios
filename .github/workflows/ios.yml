@@ -126,7 +126,15 @@ jobs:
           mkdir -p build-test
           # 采集 SwiftUI 真实渲染出的元素清单（可访问性树），
           # 用于与 Android 源码文案做结构化比对，而不是靠人眼看截图。
-          xcodebuild test \
+          # 2026-12-15（第 79 轮）：构建与执行分两步。
+          # 依据 run 49563688177：
+          #   · `-destination generic/platform=iOS Simulator` 让 Build input files /
+          #     actool 错误全部消失 ✅
+          #   · 但 UI 测试执行必须绑定具体设备：
+          #       Cannot test target "LingdongKangyangUITests" on
+          #       "Any iOS Simulator Device": Tests must be run on a specific device.
+          # 所以：generic 构建 + 具体设备执行。
+          xcodebuild build-for-testing \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "generic/platform=iOS Simulator" \
@@ -134,8 +142,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            -only-testing:LingdongKangyangUITests/ElementDumpTests \
             2>&1 | tee $GITHUB_WORKSPACE/shots/elements-raw.log > /dev/null
+          xcodebuild test-without-building \
+            -project LingdongKangyang.xcodeproj \
+            -scheme LingdongKangyang \
+            -destination "id=$DEVICE" \
+            -derivedDataPath build-test \
+            -only-testing:LingdongKangyangUITests/ElementDumpTests \
+            2>&1 | tee -a $GITHUB_WORKSPACE/shots/elements-raw.log > /dev/null
           grep -a "^ELEM|" $GITHUB_WORKSPACE/shots/elements-raw.log | sort -u > $GITHUB_WORKSPACE/shots/elements.log || true
           echo "=== element inventory ==="
           wc -l $GITHUB_WORKSPACE/shots/elements.log
@@ -193,7 +207,10 @@ jobs:
           # 并进而报 `None of the input catalogs contained a matching ... "AppIcon"`。
           # XCUITest 会真的点击界面，验证「点下去会不会跳页/状态是否刷新」。
           # 这是 simctl 截图做不到的部分。
-          xcodebuild test \
+          # 2026-12-15（第 79 轮）：同上，generic 构建 + 具体设备执行。
+          # 元素采集步骤已完成 build-for-testing，这里只需 test-without-building。
+          # 但为独立可重跑，仍显式做一次 build-for-testing（增量，很快）。
+          xcodebuild build-for-testing \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "generic/platform=iOS Simulator" \
@@ -201,8 +218,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            -only-testing:LingdongKangyangUITests \
             2>&1 | tee $GITHUB_WORKSPACE/shots/uitest.log
+          xcodebuild test-without-building \
+            -project LingdongKangyang.xcodeproj \
+            -scheme LingdongKangyang \
+            -destination "id=$DEVICE" \
+            -derivedDataPath build-test \
+            -only-testing:LingdongKangyangUITests \
+            2>&1 | tee -a $GITHUB_WORKSPACE/shots/uitest.log
           # 不要 tail 截断：测试自己 print 的可访问性树在日志中段，
           # 截断会让诊断信息全部丢失（2026-12-14 实际踩过）。
           echo "=== UI test result ==="
