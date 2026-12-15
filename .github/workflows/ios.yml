@@ -121,29 +121,13 @@ jobs:
           xcrun simctl boot "$DEVICE" 2>/dev/null
           xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -1
           mkdir -p "$GITHUB_WORKSPACE/shots"
-          # 2026-12-15（第 66 轮）：test 前**彻底清空** build-test。
-          # 证据：elements-raw.log 里 actool 只有 --print-asset-tag-combinations
-          # 与 --version 两次探测，**没有真正的 CompileAssetCatalog**；
-          # 同时报 153 个 `Build input files cannot be found`。
-          # 说明 Xcode 在「计划阶段」就认为输入文件不存在 —— 是增量构建描述
-          # （build-test/Build/Intermediates.noindex/XCBuildData/*.xcbuilddata）
-          # 与真实文件系统不一致，而非路径配置问题。
-          # 删掉整个目录，强制全新构建。
-          rm -rf build-test
-          mkdir -p build-test
-          # actool --compile 的输出目录是
-          #   build-test/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
-          # 必须预先存在，否则 actool 在写 Info.plist / 拷贝 icons 时
-          # 报 `Failed to read file attributes ... No such file or directory`
-          # 并进而报 `None of the input catalogs contained a matching ... "AppIcon"`。
-          mkdir -p build-test/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
           # 采集 SwiftUI 真实渲染出的元素清单（可访问性树），
           # 用于与 Android 源码文案做结构化比对，而不是靠人眼看截图。
           xcodebuild test \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "id=$DEVICE" \
-            -derivedDataPath build-test \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -197,29 +181,17 @@ jobs:
           xcrun simctl boot "$DEVICE" 2>/dev/null
           xcrun simctl bootstatus "$DEVICE" -b 2>&1 | tail -2
           mkdir -p "$GITHUB_WORKSPACE/shots"
-          # 2026-12-15（第 66 轮）：test 前**彻底清空** build-test。
-          # 证据：elements-raw.log 里 actool 只有 --print-asset-tag-combinations
-          # 与 --version 两次探测，**没有真正的 CompileAssetCatalog**；
-          # 同时报 153 个 `Build input files cannot be found`。
-          # 说明 Xcode 在「计划阶段」就认为输入文件不存在 —— 是增量构建描述
-          # （build-test/Build/Intermediates.noindex/XCBuildData/*.xcbuilddata）
-          # 与真实文件系统不一致，而非路径配置问题。
-          # 删掉整个目录，强制全新构建。
-          rm -rf build-test
-          mkdir -p build-test
           # actool --compile 的输出目录是
-          #   build-test/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
           # 必须预先存在，否则 actool 在写 Info.plist / 拷贝 icons 时
           # 报 `Failed to read file attributes ... No such file or directory`
           # 并进而报 `None of the input catalogs contained a matching ... "AppIcon"`。
-          mkdir -p build-test/Build/Products/Debug-iphonesimulator/LingdongKangyang.app
           # XCUITest 会真的点击界面，验证「点下去会不会跳页/状态是否刷新」。
           # 这是 simctl 截图做不到的部分。
           xcodebuild test \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
             -destination "id=$DEVICE" \
-            -derivedDataPath build-test \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
