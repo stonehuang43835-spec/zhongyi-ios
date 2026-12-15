@@ -24,7 +24,7 @@ struct FirstCheckView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("DAILY FIRST CHECK").font(.system(size: 11, weight: .bold))
+                        Text(FirstCheckCopy.eyebrow).font(.system(size: 11, weight: .bold))
                             .tracking(1.2).foregroundStyle(Tokens.purple)
                         Text(L10n.t("firstcheck.title", session.language)).font(.system(size: 26, weight: .bold)).foregroundStyle(Tokens.ink)
                         Text(L10n.t("firstcheck.subtitle", session.language))
@@ -70,7 +70,7 @@ struct FirstCheckView: View {
 
                             // 2026-12-15：补 Android 的后台分析提示与缺图提示
                             if busy {
-                                Text("首检正在后台分析，可以离开此页面，回来即可查看结果。")
+                                Text(FirstCheckCopy.analysisStartedAlt)
                                     .font(.system(size: 11))
                                     .foregroundStyle(Tokens.purpleDeep)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -138,7 +138,7 @@ struct FirstCheckView: View {
         guard let item else { return }
         guard let data = try? await item.loadTransferable(type: Data.self),
               let image = UIImage(data: data) else {
-            toast = "读取照片失败"
+            toast = FirstCheckCopy.photoLoadFailed
             return
         }
         let resized = resize(image, maxSize: 1024)
@@ -163,7 +163,7 @@ struct FirstCheckView: View {
         guard let faceImage, let tongueImage,
               let faceData = faceImage.jpegData(compressionQuality: 0.85),
               let tongueData = tongueImage.jpegData(compressionQuality: 0.85) else {
-            toast = "请先选择正面照和舌照"
+            toast = "请先拍好正面照和舌照，两张都齐才能提交分析。"
             return
         }
         busy = true
@@ -173,10 +173,10 @@ struct FirstCheckView: View {
                 faceBase64: faceData.base64EncodedString(),
                 tongueBase64: tongueData.base64EncodedString())
             summary = data["summary"] as? String ?? ""
-            toast = "首检完成"
+            toast = FirstCheckCopy.analysisDone
             await loadHistory()
         } catch {
-            toast = "分析失败：\(error.localizedDescription)"
+            toast = FirstCheckCopy.analyzeFailedPrefix + error.localizedDescription
         }
     }
 
@@ -187,4 +187,50 @@ struct FirstCheckView: View {
             history = []
         }
     }
+}
+
+// MARK: - 今日首检文案（逐字对齐 Android `FirstCheckActivity`）
+
+enum FirstCheckCopy {
+    static let eyebrow = "DAILY FIRST CHECK"
+    static let retake = "重拍"
+    static let nextStep = "下一步"
+    static let restart = "重新开始"
+    static let backToday = "回到今日"
+    static let back = "返回"
+
+    // 相机/权限
+    static let noCameraPermission = "没有相机权限，无法做首检。请到系统设置里允许相机。"
+    static let cameraOpenFailed = "相机打开失败，请检查相机权限或关闭其它占用相机的应用。"
+    static let cameraPreparing = "正在准备相机，请稍等…"
+    static let cameraReady = "相机已就绪，正在准备…"
+    static let cameraNotReady = "相机未就绪，请点“重新开始”。"
+
+    // 拍摄引导
+    static let faceGuide = "请站好，正对镜头，保持不动。五秒后拍照。"
+    static let faceTaken = "正面照已拍好。请看一下是否正位；确认点“下一步”，不满意点“重拍”。"
+    static let tongueTaken = "舌照已拍好。请确认；点“提交”开始分析，不满意点“重拍”。"
+    static let tongueTakenAlt = "舌照已拍好。请点提交开始分析，或者点重拍。"
+
+    // 上传/分析
+    static let uploading = "正在上传照片"
+    static let analyzingWithArchive = "正在结合健康档案"
+    static let analysisStarted = "首检分析已开始。您可以离开这个页面，回来就能看到结果。"
+    static let analysisStartedAlt = "首检分析已开始，可以离开此页面，回来即可查看结果。"
+    static let analysisDone = "分析完成 100%"
+    static let bgStartFailed = "后台分析启动失败，请重试"
+
+    // 失败提示
+    static let captureFailed = "拍照失败："
+    static let captureFailedRetry = "拍照失败，请点“重新开始”再试一次。"
+    static let photoSaveFailed = "照片保存失败，请重新拍照"
+    static let photoNotSaved = "本次首检照片未能保存，可点“重新开始”再试一次。"
+    static let noResult = "首检没有返回结果，请稍后再试。"
+    static let analyzeFailed = "首检分析失败，请稍后重试"
+    static let analyzeFailedPrefix = "首检分析失败："
+
+    // 历史/结果
+    static let noConclusion = "（无结论）"
+    static let recordNoPhoto = "这条记录没有保存照片（旧记录或照片已清理）。"
+    static let photoLoadFailed = "照片加载失败或已被清理，可重拍一次保留新照片。"
 }
