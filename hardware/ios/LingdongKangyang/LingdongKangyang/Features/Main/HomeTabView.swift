@@ -194,6 +194,7 @@ struct MainTabView: View {
         case "women": WomenHealthView()
         case "alerts": AlertsView()
         case "privacy": PrivacyView()
+        case "privacysettings": PrivacyConsentView()
         case "monitor": MonitorSettingsView()
         case "voicecommand": VoiceCommandView()
         case "escalations": EscalationsView()
