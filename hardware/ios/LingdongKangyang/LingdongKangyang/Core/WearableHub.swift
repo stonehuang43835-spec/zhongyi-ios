@@ -9,6 +9,10 @@ final class WearableHub: WearableService {
     /// 因此**声明处不能直接实例化**，必须在 init 内按条件编译赋值。
     private let coolwear: WearableService
 
+    /// 生理期读取闭包（真机时注入；模拟器无 BLE SDK 时为 nil）。
+    /// 用闭包是为了让 `readDeviceFemale` 的签名不引用条件编译类型。
+    private var femaleReader: (() async -> DeviceFemaleReadResult)?
+
     init() {
         #if canImport(VeepooBleSDK)
         veepoo = VeepooWearableService()
@@ -28,10 +32,6 @@ final class WearableHub: WearableService {
         #endif
     }
     private var active: WearableService?
-
-    /// 生理期读取闭包（真机时注入；模拟器无 BLE SDK 时为 nil）。
-    /// 用闭包是为了让 `readDeviceFemale` 的签名不引用条件编译类型。
-    private var femaleReader: (() async -> DeviceFemaleReadResult)?
 
     var isConnected: Bool {
         veepoo.isConnected || coolwear.isConnected

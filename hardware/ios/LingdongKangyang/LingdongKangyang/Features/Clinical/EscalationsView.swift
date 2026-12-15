@@ -90,7 +90,7 @@ struct EscalationsView: View {
                         .lineLimit(2)
                     Spacer()
                     if let status = item.str("status") {
-                        Chip(text: Self.Text("状态：" + statusLabel(status)), tint: status.contains("closed") || status.contains("done") ? Tokens.green : Tokens.purple)
+                        Chip(text: "状态：" + statusLabel(status), tint: status.contains("closed") || status.contains("done") ? Tokens.green : Tokens.purple)
                     }
                 }
                 if let at = item.str("created_at") {
