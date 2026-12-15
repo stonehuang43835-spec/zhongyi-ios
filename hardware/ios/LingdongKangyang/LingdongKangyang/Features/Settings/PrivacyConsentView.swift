@@ -122,7 +122,7 @@ struct PrivacyConsentView: View {
                 SectionTitle(title: L10n.t("consent.backendTitle", session.language))
 
                 // 外出定位
-                let locEnabled = (page.obj("location").bool("enabled")) ?? false
+                let locEnabled = (page.obj("location").flag("enabled")) ?? false
                 consentRow(
                     title: L10n.t("consent.locationCollect", session.language),
                     subtitle: locEnabled
@@ -138,7 +138,7 @@ struct PrivacyConsentView: View {
                 Divider().padding(.vertical, 2)
 
                 // 语音与健康咨询
-                let healthEnabled = (page.obj("health_consultation").bool("enabled")) ?? true
+                let healthEnabled = (page.obj("health_consultation").flag("enabled")) ?? true
                 consentRow(
                     title: L10n.t("consent.health", session.language),
                     subtitle: healthEnabled
@@ -215,7 +215,7 @@ struct PrivacyConsentView: View {
                 "/api/v1/privacy/status",
                 token: session.token, language: session.language))
             page = data
-            let loc = data.obj("location").bool("enabled") ?? false
+            let loc = data.obj("location").flag("enabled") ?? false
             statusText = L10n.t("consent.locationCollect", session.language) + "："
                 + (loc ? L10n.t("consent.on", session.language)
                        : L10n.t("consent.off", session.language))

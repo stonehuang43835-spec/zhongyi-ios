@@ -142,10 +142,10 @@ struct GeofenceView: View {
     /// 单个围栏行：半径 · 进入/离开提醒 · 范围状态（对齐 Android `render`）。
     private func fenceRow(_ fence: [String: Any]) -> some View {
         let nameText = fence.str("name") ?? L10n.t("geofence.fence", session.language)
-        let enabled = fence.bool("enabled") ?? true
+        let enabled = fence.flag("enabled") ?? true
         let radiusM = fence.integer("radius_m") ?? 300
-        let enter = fence.bool("notify_enter") ?? true
-        let leave = fence.bool("notify_leave") ?? true
+        let enter = fence.flag("notify_enter") ?? true
+        let leave = fence.flag("notify_leave") ?? true
         let insideText = insideLabel(fence)
 
         return HeroCard {
@@ -156,13 +156,11 @@ struct GeofenceView: View {
                                  : nameText + L10n.t("geofence.disabled", session.language))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Tokens.ink)
-                    Text("\(L10n.t("geofence.radius", session.language)) \(radiusM) "
-                         + L10n.t("geofence.meter", session.language)
-                         + " · " + (enter ? L10n.t("geofence.enterOn", session.language)
-                                          : L10n.t("geofence.enterOff", session.language))
-                         + " · " + (leave ? L10n.t("geofence.leaveOn", session.language)
-                                          : L10n.t("geofence.leaveOff", session.language))
-                         + " · " + insideText)
+                    // 2026-12-15：原实现把 5 段字符串用 `+` 串在一起，且中间有嵌套三元，
+                    // 触发 "the compiler is unable to type-check this expression in
+                    // reasonable time"。拆成局部变量后每步类型明确，编译瞬间完成。
+                    Text(radiusLine(radiusM: radiusM, enter: enter, leave: leave,
+                                    insideText: insideText))
                         .font(.system(size: 10))
                         .foregroundStyle(Tokens.sub)
                         .fixedSize(horizontal: false, vertical: true)
@@ -193,8 +191,22 @@ struct GeofenceView: View {
         }
     }
 
+    /// 把「半径 · 进入提醒 · 离开提醒 · 范围状态」拼成一行。
+    /// 拆出来的目的是避免长表达式 + 嵌套三元导致编译器类型推断超时。
+    private func radiusLine(radiusM: Int, enter: Bool, leave: Bool,
+                            insideText: String) -> String {
+        let lang = session.language
+        let radiusPart = L10n.t("geofence.radius", lang) + " " + String(radiusM) + " "
+            + L10n.t("geofence.meter", lang)
+        let enterPart = enter ? L10n.t("geofence.enterOn", lang)
+                              : L10n.t("geofence.enterOff", lang)
+        let leavePart = leave ? L10n.t("geofence.leaveOn", lang)
+                              : L10n.t("geofence.leaveOff", lang)
+        return [radiusPart, enterPart, leavePart, insideText].joined(separator: " · ")
+    }
+
     private func insideLabel(_ fence: [String: Any]) -> String {
-        guard let inside = fence.bool("last_inside") else {
+        guard let inside = fence.flag("last_inside") else {
             return L10n.t("geofence.unknown", session.language)
         }
         return inside ? L10n.t("geofence.inside", session.language)
