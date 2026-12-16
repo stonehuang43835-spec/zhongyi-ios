@@ -30,6 +30,7 @@ struct DiseaseStrategyView: View {
                                     .font(.system(size: 12))
                                     .foregroundStyle(Tokens.sub)
                             }
+
                         }
                     }
                     ForEach(Array(matched.enumerated()), id: \.offset) { _, card in
@@ -44,6 +45,36 @@ struct DiseaseStrategyView: View {
                                 Text("· \(flag.signal) → \(flag.possible)｜\(flag.action)（\(flag.window)）")
                                     .font(.system(size: 12))
                                     .foregroundStyle(Tokens.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+
+                    // 2026-12-15（第 169 轮）：对齐 Android —— 多病共存排序 + 安全底线
+                    HeroCard {
+                        VStack(alignment: .leading, spacing: 6) {
+                            SectionTitle(title: "多病共存怎么排序")
+                            ForEach(Array(StrategyMatrixData.comorbidityRules.enumerated()), id: \.offset) { _, line in
+                                Text("• " + line)
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            if !StrategyMatrixData.multiDiseaseEmpathy.isEmpty {
+                                Text(StrategyMatrixData.multiDiseaseEmpathy)
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.purpleDeep)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .padding(.top, 4)
+                            }
+                            Text("安全底线")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(Tokens.hermes)
+                                .padding(.top, 6)
+                            ForEach(Array(StrategyMatrixData.safetyLines.enumerated()), id: \.offset) { _, line in
+                                Text("• " + line)
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                         }
