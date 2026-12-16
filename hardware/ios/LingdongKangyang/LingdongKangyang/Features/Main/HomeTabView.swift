@@ -155,6 +155,7 @@ struct MainTabView: View {
         switch route {
         case "metric": MetricDetailView(metric: .heartRate)
         case "health": HealthStatusLoaderView()
+        case "diseasestrategy": DiseaseStrategyView()
         case "tongue": TongueView()
         case "membership": MembershipView()
         case "tokens": TokenCenterView()
