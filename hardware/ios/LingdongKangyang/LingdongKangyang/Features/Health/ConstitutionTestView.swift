@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 27 题快速体质倾向测评：对齐 Android `ConstitutionTestActivity`（9 种体质 × 3 题，1–5 分）。
 /// 量表结果仅作倾向参考，不构成诊断；保存到本机，供体质分析页读取。
@@ -138,15 +138,15 @@ struct ConstitutionTestView: View {
                         .foregroundStyle(Tokens.ink)
                 }
                 Text("已保存。最终倾向会与穿戴数据和健康档案联合计算，在「体质分析」中展示。本量表为快速倾向测评，非国家标准量表，不构成诊断。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
                 if !cloudStatus.isEmpty {
                     Text(cloudStatus)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(cloudStatus == "已同步" ? Tokens.green : Tokens.sub)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                    .font(.system(size: 11))
-                    .foregroundStyle(Tokens.sub)
-                    .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 10) {
                     Button {
                         submitted = false
