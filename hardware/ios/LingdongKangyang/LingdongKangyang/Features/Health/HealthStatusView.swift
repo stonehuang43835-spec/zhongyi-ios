@@ -517,21 +517,41 @@ struct HealthStatusView: View {
         }
 
         // ③ 数据分：档案文本 + 穿戴
+        //
+        // 2026-12-15（第 185 轮）修：改前读 `overview.num("sleep_hours")` 等 6 个键，
+        // 但后端 /health-overview **不返回**它们（只有 dimensions 列表与 height_weight:bool）
+        // → 穿戴输入恒 nil。改从 `wearableSummary.types.*` 取（现成 wearableLatestValue）。
+        if wearable.isEmpty {
+            wearable = (try? await session.api.wearableSummary(memberId: memberId, days: 1)) ?? [:]
+        }
         var input = ConstitutionBlend.DataInput()
         input.archiveText = constitution.str("primary") ?? overview.str("constitution") ?? ""
         input.conditionsText = stringList(overview["conditions"]).joined(separator: " ")
             + " " + stringList(overview["past_history"]).joined(separator: " ")
-        input.bmi = overview.num("bmi")
-        input.sleepHours = overview.num("sleep_hours")
-        input.steps = overview.integer("steps")
-        input.heartRate = overview.num("heart_rate")
-        input.spo2 = overview.num("spo2")
-        input.temperature = overview.num("temperature")
+        let types = wearable.obj("types")
+        input.sleepHours = types.obj("sleep").wearableLatestValue
+        input.heartRate = types.obj("heart_rate").wearableLatestValue
+        input.spo2 = types.obj("spo2").wearableLatestValue
+        input.temperature = types.obj("temperature").wearableLatestValue
+        if let steps = types.obj("steps").wearableLatestValue {
+            input.steps = Int(steps)
+        }
+        // BMI：后端 overview 只给 height_weight:bool，不含数值 → 缺就跳过（Android 同为可选）
         let dataScores = ConstitutionBlend.dataScores(input)
 
-        // ④ 每日上报文本（后端提供则参与，否则按「无每日上报」处理）
-        let dailyText = overview.str("daily_report") ?? overview.str("daily_summary") ?? ""
-        let hasDaily = !dailyText.isEmpty
+        // ④ 每日上报：用真实的 daily-reports 列表拼文本（对齐 Android `dailyText()`）
+        if dailyReports.isEmpty {
+            if let data = try? await APIClient.payload(
+                "/api/v1/records/members/\(memberId)/daily-reports?limit=7",
+                token: session.token, language: session.language) {
+                let dict = APIClient.dict(data)
+                var items = dict.listOfDicts("items")
+                if items.isEmpty { items = dict.listOfDicts("reports") }
+                dailyReports = items
+            }
+        }
+        let dailyText = Self.dailyReportText(dailyReports)
+        let hasDaily = !dailyReports.isEmpty
         let daily = ConstitutionBlend.dailyScores(from: dailyText)
 
         // ⑤ 加权混合
@@ -568,6 +588,31 @@ struct HealthStatusView: View {
             constitution = c
         }
         constitutionLoaded = true
+    }
+
+    /// 把 7 天每日上报拼成一段文本（对齐 Android `dailyText()` 的取字段范围）。
+    ///
+    /// 覆盖：症状名、备注、三餐、情绪、睡眠感受、活动。这样症状关键词才能命中。
+    private static func dailyReportText(_ reports: [[String: Any]]) -> String {
+        var parts: [String] = []
+        for report in reports {
+            for symptom in report.listOfDicts("symptoms") {
+                if let name = symptom.str("name"), !name.isEmpty { parts.append(name) }
+            }
+            for key in ["notes", "mood", "sleep_feel", "activities"] {
+                if let text = report.str(key), !text.isEmpty { parts.append(text) }
+            }
+            let meals = report.obj("meals")
+            for (_, value) in meals {
+                if let text = value as? String, !text.isEmpty { parts.append(text) }
+                if let dict = value as? [String: Any] {
+                    for (_, inner) in dict {
+                        if let text = inner as? String, !text.isEmpty { parts.append(text) }
+                    }
+                }
+            }
+        }
+        return parts.joined(separator: " ")
     }
 
     // MARK: 个性化养生方案（对齐 Android `buildRegimen` / `renderRegimen`）
