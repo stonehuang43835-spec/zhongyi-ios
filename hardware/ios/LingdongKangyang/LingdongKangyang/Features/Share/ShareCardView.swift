@@ -42,7 +42,10 @@ struct ShareCardView: View {
                             ShareLink(item: fileURL, preview: SharePreview("灵动康养云健康卡", image: Image(uiImage: image))) {
                                 HStack {
                                     Image(systemName: "square.and.arrow.up")
-                                    Text(ShareCardCopy.dailyCard)
+                                    // 2026-12-16（第 219 轮）：原先硬编码「每日卡」——
+                                    // 与 Android share_send=「分享」不一致，且导致 weekly 模式下
+                                    // 出现两个「每日卡」按钮（分段控件 + 分享按钮）。
+                                    Text(ShareCardCopy.share)
                                 }
                                 .font(.system(size: 16, weight: .semibold))
                                 .foregroundStyle(.white)
@@ -249,6 +252,7 @@ enum ShareCardCopy {
     static let disclaimer = "仅作日常康养参考，不替代医生；急症请拨 120。"
     static let aggregateOnly = "仅展示聚合信息"
     static let saveImage = "保存图片"
+    static let share = "分享"
     static let saveFailed = "保存或分享失败，请稍后重试"
     static let savedToAlbum = "图片已保存到相册"
     static let close = "关闭"

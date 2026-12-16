@@ -19,7 +19,9 @@ final class RuntimeItemInteractionTests: XCTestCase {
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=share）")
 
         // 分段控件：每日卡 / 每周卡
-        let weekly = app.buttons["每周卡"].firstMatch.exists ? app.buttons["每周卡"].firstMatch : app.staticTexts["每周卡"].firstMatch
+        let weekly = app.segmentedControls.buttons["每周卡"].firstMatch.exists
+            ? app.segmentedControls.buttons["每周卡"].firstMatch
+            : app.buttons["每周卡"].firstMatch
         XCTAssertTrue(weekly.waitForExistence(timeout: 10), "找不到「每周卡」分段项")
         weekly.tap()
 
@@ -34,10 +36,14 @@ final class RuntimeItemInteractionTests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=share）")
 
-        let weekly = app.buttons["每周卡"].firstMatch.exists ? app.buttons["每周卡"].firstMatch : app.staticTexts["每周卡"].firstMatch
+        let weekly = app.segmentedControls.buttons["每周卡"].firstMatch.exists
+            ? app.segmentedControls.buttons["每周卡"].firstMatch
+            : app.buttons["每周卡"].firstMatch
         if weekly.exists { weekly.tap() }
 
-        let daily = app.buttons["每日卡"].firstMatch.exists ? app.buttons["每日卡"].firstMatch : app.staticTexts["每日卡"].firstMatch
+        let daily = app.segmentedControls.buttons["每日卡"].firstMatch.exists
+            ? app.segmentedControls.buttons["每日卡"].firstMatch
+            : app.buttons["每日卡"].firstMatch
         XCTAssertTrue(daily.waitForExistence(timeout: 10), "找不到「每日卡」分段项")
         daily.tap()
 
