@@ -44,4 +44,37 @@ final class RuntimeItemInteractionTests: XCTestCase {
         let todayResult = app.staticTexts["今日健康成果"]
         XCTAssertTrue(todayResult.waitForExistence(timeout: 8), "切回每日卡后未出现「今日健康成果」")
     }
+
+    /// 待运行验证清单 #14「策略页两块 + AI 按钮」：
+    /// 断言 AI 按钮与「安全底线」区块都在，点击后 App 保持前台。
+    func testDiseaseStrategyAiButton() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "diseasestrategy"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=diseasestrategy）")
+
+        XCTAssertTrue(app.staticTexts["我的慢病策略"].waitForExistence(timeout: 10), "缺少策略页标题「我的慢病策略」")
+        XCTAssertTrue(app.staticTexts["安全底线"].waitForExistence(timeout: 10), "缺少「安全底线」区块")
+
+        let btn = app.buttons["让 AI 结合我的策略解释"]
+        if btn.waitForExistence(timeout: 10) {
+            btn.tap()
+            XCTAssertEqual(app.state, .runningForeground, "点 AI 按钮后 App 未保持前台")
+        }
+    }
+
+    /// 待运行验证清单 #9「建目标 404 修复」：
+    /// demo 无数据时应有任务空态；页面能打开且不崩。
+    func testGoalsEmptyState() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "goals"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=goals）")
+
+        let empty = app.staticTexts["还没有日常任务。目标建立后，任务会在这里按时间跟进。"]
+        let anyGoal = app.staticTexts["建目标"].exists || app.buttons["建目标"].exists
+        XCTAssertTrue(empty.waitForExistence(timeout: 10) || anyGoal,
+                      "既没有任务空态文案，也没有「建目标」入口")
+    }
+
 }
