@@ -37,6 +37,10 @@ struct ClinicalToolsView: View {
     @State private var inquiryPast = ""
     @State private var inquiryAllergy = ""
     @State private var inquiryMeds = ""
+    // 2026-12-15（第 145 轮）：对齐 Android 问询表单的「年龄」「性别」
+    // （第 150 轮补：上轮脚本中途退出导致这两行没落盘，CI 报 138 个 cannot find）
+    @State private var inquiryAge = ""
+    @State private var inquirySex = ""
     @State private var inquiryResult: [String: Any] = [:]
     @State private var inquiryLoading = false
 

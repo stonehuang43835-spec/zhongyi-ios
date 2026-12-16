@@ -587,7 +587,6 @@ struct DevicesView: View {
         }
     }
 
-    @MainActor
     /// 读取当前成员显示名（对齐 Android 从 `/records/members/` 解析 `memberName`）。
     @MainActor
     private func loadMemberName(_ memberId: String) async {
@@ -602,6 +601,7 @@ struct DevicesView: View {
         if !name.isEmpty { memberDisplayName = name }
     }
 
+    @MainActor
     private func load() async {
         guard let memberId = session.memberId, !memberId.isEmpty else { return }
         loading = true
