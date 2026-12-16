@@ -77,8 +77,14 @@ struct ShareCardView: View {
                     }
                     // 部署目标是 iOS 16.0，只能用单参数 `onChange(of:)`；
                     // 双参数 `{ oldValue, newValue in }` 是 iOS 17 API，会编译失败。
-                    .onChange(of: maskName) { _ in Task { await build() } }
-                    .onChange(of: maskMetrics) { _ in Task { await build() } }
+                    // 2026-12-15（第 182 轮）：开关变化时同步到后端
+                    // （对齐 Android `POST /share/card/{type}/privacy`）
+                    .onChange(of: maskName) { _ in
+                        Task { await build(); await syncPrivacy() }
+                    }
+                    .onChange(of: maskMetrics) { _ in
+                        Task { await build(); await syncPrivacy() }
+                    }
 
                     Text(ShareCardCopy.privacyOn + " · " + ShareCardCopy.aggregateOnly)
                         .font(.system(size: 11))
@@ -130,6 +136,22 @@ struct ShareCardView: View {
         } else {
             errorText = "卡片渲染失败，请稍后重试"
         }
+    }
+
+    /// 把隐私开关同步到后端（对齐 Android `POST /share/card/{type}/privacy`）。
+    ///
+    /// 失败静默：本地 `@AppStorage` 仍是有效来源，只是后端不知道而已。
+    @MainActor
+    private func syncPrivacy() async {
+        guard let memberId = session.memberId, !memberId.isEmpty else { return }
+        let cardType = mode == .weekly ? "weekly" : "daily"
+        _ = try? await APIClient.payload(
+            "/api/v1/share/card/\(cardType)/privacy",
+            method: "POST",
+            body: ["member_id": memberId,
+                   "mask_name": maskName,
+                   "mask_metrics": maskMetrics],
+            token: session.token, language: session.language)
     }
 
     private func metricText(_ key: String) -> String {
