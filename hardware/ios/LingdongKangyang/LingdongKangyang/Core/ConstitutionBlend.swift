@@ -1,0 +1,144 @@
+import Foundation
+
+/// 体质评分：每日上报关键词佐证 + 四情形加权混合。
+///
+/// 2026-12-15（第 175 轮）：补第 7 个缺口。
+/// Android `HealthAnalysisActivity` 里有两段 iOS 完全没有的逻辑：
+///
+/// 1. `computeDailyScores()`（第 390-414 行）——
+///    把**近 7 天每日上报**的文字按症状关键词打分，作为「第二佐证」（权重低于舌象）；
+/// 2. `buildConstitution()` 里的**加权混合**（第 1174-1198 行）——
+///    按「是否有量表分」「是否有每日上报」分四种情形取不同权重。
+///
+/// iOS 改前：全仓零症状关键词，体质结论完全不看每日上报。
+///
+/// ## 忠实移植的边界
+///
+/// 本文件只做**纯计算**（关键词匹配与加权），不做 IO、不碰视图。
+/// 视图侧接入在下一轮：需要先确认 iOS 现有体质区块用的各分项输入。
+///
+/// ⚠️ Windows 无 Xcode，编译结论只能来自 CI。
+enum ConstitutionBlend {
+
+    /// 九种体质，顺序与 Android `CONSTITUTIONS` 一致。
+    /// 下标：0 平和 / 1 气虚 / 2 阳虚 / 3 阴虚 / 4 痰湿 /
+    ///       5 湿热 / 6 血瘀 / 7 气郁 / 8 特禀
+    static let types = ["平和", "气虚", "阳虚", "阴虚", "痰湿",
+                        "湿热", "血瘀", "气郁", "特禀"]
+
+    static let typeCount = 9
+
+    // MARK: - 每日上报关键词 → 分数（对齐 `computeDailyScores`）
+
+    /// 关键词组与对应的体质加分。每组是「任一命中即整组生效」。
+    private static let dailyRules: [(keywords: [String], weights: [Int: Int])] = [
+        // 腹胀/便溏/腹泻/食欲差/乏力/气短/没胃口 → 气虚 +40、痰湿 +30
+        (["腹胀", "便溏", "腹泻", "食欲差", "乏力", "气短", "没胃口"],
+         [1: 40, 4: 30]),
+        // 怕冷/手脚凉/畏寒/受凉 → 阳虚 +45
+        (["怕冷", "手脚凉", "畏寒", "受凉"], [2: 45]),
+        // 口干/盗汗/失眠/多梦/心烦/燥热 → 阴虚 +30、气郁 +20
+        (["口干", "盗汗", "失眠", "多梦", "心烦", "燥热"], [3: 30, 7: 20]),
+        // 口苦/长痘/大便黏/小便黄/口臭 → 湿热 +40
+        (["口苦", "长痘", "大便黏", "小便黄", "口臭"], [5: 40]),
+        // 情绪低落/焦虑/胸闷/叹气/郁闷/心烦 → 气郁 +45
+        (["情绪低落", "焦虑", "胸闷", "叹气", "郁闷", "心烦"], [7: 45]),
+        // 过敏/喷嚏/皮疹/荨麻疹 → 特禀 +45
+        (["过敏", "喷嚏", "皮疹", "荨麻疹"], [8: 45]),
+        // 刺痛/瘀/固定痛 → 血瘀 +40
+        (["刺痛", "瘀", "固定痛"], [6: 40]),
+        // 睡眠差/易醒/入睡难 → 气郁 +25、阴虚 +20
+        (["睡眠差", "易醒", "入睡难"], [7: 25, 3: 20]),
+    ]
+
+    /// 每日上报文本 → 九种体质分数（每项上限 100）。
+    static func dailyScores(from text: String) -> [Int] {
+        var scores = [Int](repeating: 0, count: typeCount)
+        guard !text.isEmpty else { return scores }
+        for rule in dailyRules {
+            let hit = rule.keywords.contains { text.contains($0) }
+            guard hit else { continue }
+            for (index, weight) in rule.weights where index < typeCount {
+                scores[index] += weight
+            }
+        }
+        for i in 0..<typeCount { scores[i] = min(100, scores[i]) }
+        return scores
+    }
+
+    // MARK: - 摘要文案（对齐 `dailySummaryShort`）
+
+    /// 摘要里关心的关键词（比打分用的词表窄，只挑最能说明问题的几个）。
+    private static let summaryKeywords = ["腹胀", "便溏", "乏力", "怕冷", "口干", "失眠",
+                                          "口苦", "情绪低落", "焦虑", "过敏", "刺痛"]
+
+    /// 近 7 天上报摘要。与 Android 同文案。
+    static func dailySummaryShort(from text: String, reportDays: Int) -> String {
+        guard reportDays > 0 else { return "" }
+        let words = summaryKeywords.filter { text.contains($0) }
+        if words.isEmpty {
+            return "近 7 天有 \(reportDays) 天上报，无明显不适关键词"
+        }
+        return "近 7 天：" + words.joined(separator: "、")
+    }
+
+    // MARK: - 加权混合（对齐 `buildConstitution` 的四情形）
+
+    /// 四情形加权混合。
+    ///
+    /// | 有量表分 | 有每日上报 | 权重 |
+    /// |---|---|---|
+    /// | 是 | 是 | 舌象 0.4 + 每日 0.2 + 量表 0.25 + 数据 0.15 |
+    /// | 是 | 否 | 舌象 0.5 + 量表 0.3 + 数据 0.2 |
+    /// | 否 | 是 | 舌象 0.5 + 每日 0.25 + 数据 0.25 |
+    /// | 否 | 否 | 舌象 0.6 + 数据 0.4 |
+    ///
+    /// - Parameters:
+    ///   - tongue: 舌象分（9 项）
+    ///   - data: 穿戴/档案数据分（9 项）
+    ///   - scale: 27 题量表分；为 nil 表示没有
+    ///   - daily: 每日上报分；仅当 `hasDaily` 为 true 时参与
+    ///   - hasDaily: 近 7 天是否有每日上报
+    static func blend(tongue: [Int], data: [Int], scale: [Int]?,
+                      daily: [Int], hasDaily: Bool) -> [Int] {
+        var out = [Int](repeating: 0, count: typeCount)
+        let hasScale = (scale?.count == typeCount)
+        for i in 0..<typeCount {
+            let t = double(tongue, i)
+            let d = double(data, i)
+            let sc = hasScale ? double(scale!, i) : 0
+            let dy = hasDaily ? double(daily, i) : 0
+            let value: Double
+            if hasScale {
+                if hasDaily {
+                    value = t * 0.4 + dy * 0.2 + sc * 0.25 + d * 0.15
+                } else {
+                    value = t * 0.5 + sc * 0.3 + d * 0.2
+                }
+            } else {
+                if hasDaily {
+                    value = t * 0.5 + dy * 0.25 + d * 0.25
+                } else {
+                    value = t * 0.6 + d * 0.4
+                }
+            }
+            out[i] = Int(value.rounded())
+        }
+        return out
+    }
+
+    /// 主倾向与兼夹（对齐 Android：primary=最大值；兼夹 ≥55 且最多 2 个，按分降序）。
+    static func primaryAndSecondary(_ scores: [Int]) -> (primary: Int, secondary: [Int]) {
+        guard scores.count == typeCount else { return (0, []) }
+        var primary = 0
+        for i in 1..<typeCount where scores[i] > scores[primary] { primary = i }
+        var secondary = (0..<typeCount).filter { $0 != primary && scores[$0] >= 55 }
+        secondary.sort { scores[$0] > scores[$1] }
+        if secondary.count > 2 { secondary = Array(secondary.prefix(2)) }
+        return (primary, secondary)
+    }
+
+    private static func double(_ arr: [Int], _ i: Int) -> Double {
+        i < arr.count ? Double(arr[i]) : 0
+    }
+}
