@@ -195,9 +195,13 @@ jobs:
           # 早期把构建日志推到可靠的 ci-shots 通道
           mkdir -p "$GITHUB_WORKSPACE/shots"
           if [ -n "$RUNNER_TEMP" ] && [ -f "$RUNNER_TEMP/build.log" ]; then
-            cp "$RUNNER_TEMP/build.log" "$GITHUB_WORKSPACE/shots/build.log" || true
-            echo "=== build.log ($(wc -l < "$GITHUB_WORKSPACE/shots/build.log") lines) ==="
-            grep -E "BUILD SUCCEEDED|BUILD FAILED|error:" "$GITHUB_WORKSPACE/shots/build.log" | head -20 || true
+            # 2026-12-15（第 172 轮）：早期发布**不覆盖 build.log**。
+            # 此刻只跑完第一个构建，build.log 是截断的（实测 268 行、SUCCEEDED=0），
+            # 推到 ci-shots 会让人误判成「构建失败/无结果」。
+            # 改为 build.partial.log；真正的 build.log 由后续步骤发布。
+            cp "$RUNNER_TEMP/build.log" "$GITHUB_WORKSPACE/shots/build.partial.log" || true
+            echo "=== build.partial.log ($(wc -l < "$GITHUB_WORKSPACE/shots/build.partial.log") lines) ==="
+            grep -E "BUILD SUCCEEDED|BUILD FAILED|error:" "$GITHUB_WORKSPACE/shots/build.partial.log" | head -20 || true
             git stash -q --include-untracked 2>/dev/null || true
             git checkout --orphan ci-shots-early-log || true
             git rm -r -q --cached . || true
@@ -217,7 +221,7 @@ jobs:
             rm -f ci-shots/launch.log ci-shots/app.log ci-shots/demomode.log 2>/dev/null || true
             echo "=== 清理后 ci-shots 内容 ==="
             ls -1 ci-shots 2>/dev/null || true
-            cp "$GITHUB_WORKSPACE/shots/build.log" ci-shots/ || true
+            cp "$GITHUB_WORKSPACE/shots/build.partial.log" ci-shots/ || true
             if [ -f "$GITHUB_WORKSPACE/shots/diagnose.log" ]; then
               cp "$GITHUB_WORKSPACE/shots/diagnose.log" ci-shots/ || true
             fi
