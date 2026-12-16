@@ -242,4 +242,51 @@ enum ConstitutionBlend {
     private static func double(_ arr: [Int], _ i: Int) -> Double {
         i < arr.count ? Double(arr[i]) : 0
     }
+
+    // MARK: - 脏腑分数（对齐 `organScores`）
+
+    /// 脏腑顺序与 Android `ORGAN_LABELS` 一致（**6 项，含胆**）。
+    static let organs = ["肝", "心", "脾", "肺", "肾", "胆"]
+
+    /// 脏腑分数的输入（与 `DataInput` 同源，另加 conditions 已含在 archiveText 里）。
+    ///
+    /// 基线 82，按关键词与穿戴逐项扣分，最后 clamp 到 [40, 95]。
+    static func organScores(archiveText: String, conditionsText: String,
+                            sleepHours: Double?, heartRate: Double?,
+                            spo2: Double?, temperature: Double?) -> [Int] {
+        var scores = [Int](repeating: 82, count: 6)   // 肝 心 脾 肺 肾 胆
+        let text = (archiveText + " " + conditionsText).trimmingCharacters(in: .whitespaces)
+
+        func hit(_ words: [String]) -> Bool {
+            guard !text.isEmpty else { return false }
+            return words.contains { text.contains($0) }
+        }
+
+        if hit(["脾", "湿", "痰"]) { scores[2] -= 12; scores[5] -= 4 }
+        if hit(["肝", "郁", "气滞"]) { scores[0] -= 12; scores[5] -= 6 }
+        if hit(["肾", "阳虚", "阴虚"]) { scores[4] -= 12 }
+        if hit(["心", "血虚", "失眠"]) { scores[1] -= 10 }
+        if hit(["肺", "气短", "咳"]) { scores[3] -= 10 }
+        if hit(["热"]) { scores[0] -= 4; scores[5] -= 6 }
+        if hit(["血瘀"]) { scores[0] -= 6; scores[1] -= 4 }
+        if hit(["高血压"]) { scores[0] -= 4; scores[1] -= 4 }
+        if hit(["冠心病", "心脏"]) { scores[1] -= 8 }
+        if hit(["高脂"]) { scores[2] -= 6; scores[0] -= 4 }
+        if hit(["乙肝", "肝脏"]) { scores[0] -= 6 }
+        if hit(["甲减", "甲状腺"]) { scores[4] -= 6; scores[2] -= 4 }
+        if hit(["胃"]) { scores[2] -= 6 }
+
+        if let sleep = sleepHours, sleep > 0, sleep < 6 {
+            scores[0] -= 4; scores[1] -= 4
+        }
+        if let spo2, spo2 > 0, spo2 < 95 { scores[3] -= 6 }
+        if let heart = heartRate, heart > 90 { scores[1] -= 5 }
+        if let temp = temperature, temp > 37.3 { scores[3] -= 5 }
+
+        for i in 0..<scores.count {
+            scores[i] = max(40, min(95, scores[i]))
+        }
+        return scores
+    }
+
 }

@@ -301,7 +301,8 @@ struct HealthStatusView: View {
     ]
 
     /// 脏腑顺序（对齐 Android `organScores` 的 Map 顺序）。
-    private static let organs = ["心", "肝", "脾", "肺", "肾"]
+    /// 2026-12-15（第 181 轮）：对齐 Android `ORGAN_LABELS`（6 项，含胆，顺序一致）
+    private static let organs = ConstitutionBlend.organs
 
     private var constitutionCard: some View {
         HeroCard {
@@ -444,14 +445,34 @@ struct HealthStatusView: View {
         return nil
     }
 
+    /// 脏腑分数：**本地计算优先**（对齐 Android `organScores`，基线 82、6 脏腑）。
+    ///
+    /// 2026-12-15（第 181 轮）：改前只读后端 `constitution.organs`，
+    /// 而后端不提供该字段 → 脏腑区块永远不显示。
+    /// 现在先用本地算法算，后端若真给了 `organs` 则以后端为准。
     private var organScores: [(String, Int)] {
+        // 后端提供则优先（保持「后端为准」的既有语义）
+        let remote = constitution.obj("organs")
         var out: [(String, Int)] = []
-        let raw = constitution.obj("organs")
         for name in Self.organs {
-            guard let v = raw.integer(name) else { continue }
-            out.append((name, v))
+            if let v = remote.integer(name) {
+                out.append((name, v))
+            }
         }
-        return out
+        if !out.isEmpty { return out }
+
+        // 本地计算
+        let archive = constitution.str("primary") ?? overview.str("constitution") ?? ""
+        let conditions = (stringList(overview["conditions"])
+            + stringList(overview["past_history"])).joined(separator: " ")
+        let values = ConstitutionBlend.organScores(
+            archiveText: archive,
+            conditionsText: conditions,
+            sleepHours: overview.num("sleep_hours"),
+            heartRate: overview.num("heart_rate"),
+            spo2: overview.num("spo2"),
+            temperature: overview.num("temperature"))
+        return zip(Self.organs, values).map { ($0, $1) }
     }
 
     @MainActor
