@@ -460,22 +460,90 @@ struct HealthStatusView: View {
             constitutionLoaded = true
             return
         }
+
+        // 2026-12-15（第 176 轮）：修 P1 —— 原先读 `constitution` 字典，
+        // 但后端 `health-overview` 里它是 **bool**、`/tongue/history` 里根本没有，
+        // 于是整块永远空态。改为**本地算分**（对齐 Android 四路加权）。
+
+        // ① 舌象分：取最近一条舌象记录，拼成与 Android 同序的文本
+        var tongueText = ""
+        var latestTongue: [String: Any] = [:]
         if let data = try? await APIClient.payload(
             "/api/v1/tongue/history?page=1&page_size=20&member_id=\(memberId)",
             token: session.token, language: session.language) {
-            // 体质数据可能挂在 overview 或 tongue 历史里，两处都尝试
-            let dict = APIClient.dict(data)
-            let items = dict.listOfDicts("items")
-            var merged: [String: Any] = [:]
-            for item in items {
-                merged = item
-                break
-            }
-            if let c = merged["constitution"] as? [String: Any], !c.isEmpty {
-                constitution = c
+            let items = APIClient.dict(data).listOfDicts("items")
+            if let first = items.first {
+                latestTongue = first
+                let hints = (first["syndrome_hints"] as? [String]) ?? []
+                tongueText = [
+                    first.str("tongue_color") ?? "",
+                    first.str("tongue_shape") ?? "",
+                    first.str("coating_color") ?? "",
+                    first.str("coating_texture") ?? "",
+                    hints.joined(separator: " "),
+                    first.str("analysis") ?? "",
+                    first.str("analysis_summary") ?? "",
+                    first.str("model_summary") ?? "",
+                ].joined(separator: " ")
             }
         }
-        if let c = overview["constitution"] as? [String: Any], !c.isEmpty {
+
+        // ② 量表分：ConstitutionTestView 写入的 9 项
+        var scaleScores: [Int]? = nil
+        if let stored = UserDefaults.standard.array(forKey: "constitution_scores") as? [Int],
+           stored.count == ConstitutionBlend.typeCount {
+            scaleScores = stored
+        }
+
+        // ③ 数据分：档案文本 + 穿戴
+        var input = ConstitutionBlend.DataInput()
+        input.archiveText = constitution.str("primary") ?? overview.str("constitution") ?? ""
+        input.conditionsText = stringList(overview["conditions"]).joined(separator: " ")
+            + " " + stringList(overview["past_history"]).joined(separator: " ")
+        input.bmi = overview.num("bmi")
+        input.sleepHours = overview.num("sleep_hours")
+        input.steps = overview.integer("steps")
+        input.heartRate = overview.num("heart_rate")
+        input.spo2 = overview.num("spo2")
+        input.temperature = overview.num("temperature")
+        let dataScores = ConstitutionBlend.dataScores(input)
+
+        // ④ 每日上报文本（后端提供则参与，否则按「无每日上报」处理）
+        let dailyText = overview.str("daily_report") ?? overview.str("daily_summary") ?? ""
+        let hasDaily = !dailyText.isEmpty
+        let daily = ConstitutionBlend.dailyScores(from: dailyText)
+
+        // ⑤ 加权混合
+        let tongue = ConstitutionBlend.tongueScores(from: tongueText)
+        let blended = ConstitutionBlend.blend(tongue: tongue, data: dataScores,
+                                              scale: scaleScores, daily: daily,
+                                              hasDaily: hasDaily)
+
+        // ⑥ 写回 `constitution` 字典，下游渲染代码不用改
+        var c: [String: Any] = [:]
+        if !latestTongue.isEmpty { c["latest_tongue"] = latestTongue }
+        if let scaleScores {
+            // 有量表分也记下，便于排查
+            c["scale_scores"] = scaleScores
+        }
+        var scoresDict: [String: Any] = [:]
+        for (i, value) in blended.enumerated() {
+            scoresDict["c\(i + 1)"] = value
+        }
+        c["scores"] = scoresDict
+        let pick = ConstitutionBlend.primaryAndSecondary(blended)
+        c["primary"] = ConstitutionBlend.types[pick.primary] + "质"
+        if !pick.secondary.isEmpty {
+            c["secondary"] = pick.secondary
+                .map { ConstitutionBlend.types[$0] + "质" }
+                .joined(separator: "、")
+        }
+        // 保留后端可能已有的 organs（若有）
+        if let organs = (overview["constitution"] as? [String: Any])?["organs"] {
+            c["organs"] = organs
+        }
+        // 只有真的算出了东西（至少一项 > 0）才覆盖，避免把后端真数据冲掉
+        if blended.contains(where: { $0 > 0 }) {
             constitution = c
         }
         constitutionLoaded = true

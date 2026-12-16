@@ -66,6 +66,107 @@ enum ConstitutionBlend {
         return scores
     }
 
+    // MARK: - 舌象 → 分数（对齐 `computeTongueScores`）
+
+    /// 舌象关键字组与加分。
+    private static let tongueRules: [(keywords: [String], weights: [Int: Int])] = [
+        (["脾", "湿", "痰", "齿痕", "腻", "胖大"], [4: 70, 1: 35]),
+        (["阳虚", "淡白", "白滑", "畏寒", "怕冷"], [2: 70]),
+        (["阴虚", "少苔", "裂纹", "燥", "剥苔"], [3: 70]),
+        (["湿热", "黄腻", "口苦", "苔黄"], [5: 70]),
+        (["血瘀", "紫暗", "瘀", "舌下"], [6: 70]),
+        (["肝郁", "气滞", "郁闷", "情志"], [7: 70]),
+        (["过敏", "特禀"], [8: 70]),
+    ]
+
+    /// 舌象文本 → 九种体质分数（每项上限 100）。
+    ///
+    /// 文本由调用方拼好：舌色 + 舌形 + 苔色 + 苔质 + syndrome_hints
+    /// + analysis + analysis_summary + model_summary（与 Android 同序）。
+    static func tongueScores(from text: String) -> [Int] {
+        var scores = [Int](repeating: 0, count: typeCount)
+        guard !text.isEmpty else { return scores }
+        for rule in tongueRules {
+            let hit = rule.keywords.contains { text.contains($0) }
+            guard hit else { continue }
+            for (index, weight) in rule.weights where index < typeCount {
+                scores[index] += weight
+            }
+        }
+        // 平和质：淡红+薄白、且没有任何异常提示、且其它体质尚未得分
+        let balancedHint = text.contains("淡红") || text.contains("薄白")
+        let anyAbnormal = ["腻", "黄", "裂纹", "齿痕"].contains { text.contains($0) }
+        if balancedHint && !anyAbnormal && scores.allSatisfy({ $0 == 0 }) {
+            scores[0] += 70
+        }
+        for i in 0..<typeCount { scores[i] = min(100, scores[i]) }
+        return scores
+    }
+
+    // MARK: - 档案 + 穿戴 → 分数（对齐 `computeConstitutionScores`）
+
+    /// 数据分的输入。缺哪个就传 nil（与 Android 的「取不到就跳过」一致）。
+    struct DataInput {
+        var archiveText: String = ""
+        var conditionsText: String = ""
+        var bmi: Double?
+        var sleepHours: Double?
+        var steps: Int?
+        var heartRate: Double?
+        var spo2: Double?
+        var temperature: Double?
+
+        init() {}
+    }
+
+    /// 档案文本 + 穿戴数据 → 九种体质分数（**基线全部 30**）。
+    static func dataScores(_ input: DataInput) -> [Int] {
+        var scores = [Int](repeating: 30, count: typeCount)
+        let text = (input.archiveText + " " + input.conditionsText).trimmingCharacters(in: .whitespaces)
+
+        if containsAny(text, ["气虚", "乏力", "气短", "中气下陷"]) { scores[1] += 26 }
+        if containsAny(text, ["阳虚", "畏寒", "怕冷", "寒"]) { scores[2] += 26 }
+        if containsAny(text, ["阴虚", "盗汗", "口干", "五心"]) { scores[3] += 22 }
+        if containsAny(text, ["痰湿", "湿", "肥胖", "苔腻", "脾虚"]) { scores[4] += 24 }
+        if containsAny(text, ["湿热", "口苦", "苔黄", "化热"]) { scores[5] += 20 }
+        if containsAny(text, ["血瘀", "瘀", "刺痛"]) { scores[6] += 20 }
+        if containsAny(text, ["肝郁", "气郁", "情志", "抑郁", "郁"]) { scores[7] += 26 }
+        if containsAny(text, ["特禀", "过敏"]) { scores[8] += 26 }
+        if containsAny(text, ["平和", "正常"]) { scores[0] += 20 }
+
+        if let sleep = input.sleepHours, sleep > 0, sleep < 6 {
+            scores[1] += 7; scores[2] += 5; scores[7] += 4
+        }
+        if let sleep = input.sleepHours, sleep > 9 { scores[4] += 4 }
+
+        if let steps = input.steps {
+            if steps >= 0 && steps < 3000 { scores[1] += 5; scores[4] += 4 }
+            if steps >= 8000 { scores[0] += 5 }
+        }
+
+        if let heart = input.heartRate {
+            if heart > 90 { scores[3] += 4; scores[5] += 3 }
+            if heart > 0 && heart < 55 { scores[2] += 5 }
+        }
+
+        if let spo2 = input.spo2, spo2 > 0, spo2 < 95 { scores[1] += 4; scores[4] += 3 }
+
+        if let temp = input.temperature, temp > 0, temp < 36.0 { scores[2] += 5 }
+
+        if let bmi = input.bmi {
+            if bmi >= 24 { scores[4] += 8 }
+            if bmi >= 28 { scores[4] += 6 }
+        }
+
+        for i in 0..<typeCount { scores[i] = min(100, scores[i]) }
+        return scores
+    }
+
+    private static func containsAny(_ text: String, _ words: [String]) -> Bool {
+        guard !text.isEmpty else { return false }
+        return words.contains { text.contains($0) }
+    }
+
     // MARK: - 摘要文案（对齐 `dailySummaryShort`）
 
     /// 摘要里关心的关键词（比打分用的词表窄，只挑最能说明问题的几个）。
