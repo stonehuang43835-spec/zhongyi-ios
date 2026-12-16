@@ -561,7 +561,7 @@ struct DevicesView: View {
             switch clearResult {
             case "cleared": message = "已解绑，设备数据已清除，设备已关机"
             case "unsupported": message = "已解绑；该型号无法从 App 清除设备数据，可在设备菜单恢复出厂"
-            case "write_failed": message = "已解绑；设备数据未能清除，请重试"
+            case "write_failed": message = "已解绑；设备数据未能清除，请重试或在设备菜单恢复出厂"
             case "no_response": message = "已解绑；清除指令已下发（系统无法确认结果）"
             default: message = "设备已解绑"
             }
