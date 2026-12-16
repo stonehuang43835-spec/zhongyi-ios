@@ -5,6 +5,8 @@ struct RobotBindView: View {
     @EnvironmentObject private var session: SessionStore
 
     @State private var bindings: [[String: Any]] = []
+    // 2026-12-16（BIND-UI-001）名下灵动机器人（家庭创建者可见）台数
+    @State private var total = 0
     @State private var deviceId = ""
     @State private var status = ""
     @State private var polling = false
@@ -16,7 +18,8 @@ struct RobotBindView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    PageHeader(eyebrow: "XIAOZHI", title: "灵动机器人",
+                    PageHeader(eyebrow: "XIAOZHI",
+                               title: total > 0 ? "灵动机器人（\\(total) 台）" : "灵动机器人",
                                subtitle: "查看已绑定的语音设备，或为设备发起一次配对。")
                     if let errorText { Banner(text: errorText) }
                     if !status.isEmpty {
@@ -106,6 +109,8 @@ struct RobotBindView: View {
             let data = APIClient.dict(try await APIClient.payload(
                 "/api/v1/xiaozhi/bindings", token: session.token, language: session.language))
             bindings = (data["items"] as? [[String: Any]]) ?? []
+            // 2026-12-16（BIND-UI-001）台数以服务端 total 为准
+            total = (data["total"] as? Int) ?? bindings.count
             errorText = nil
         } catch {
             errorText = "绑定列表读取失败：\(error.localizedDescription)"

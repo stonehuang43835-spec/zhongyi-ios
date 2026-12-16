@@ -160,7 +160,7 @@ struct MainTabView: View {
         case "voicerobot": VoiceRobotView()
         case "smsauth": SmsAuthView()
         case "permissionsetup": PermissionSetupView()
-        case "mycare": MyCareView(tab: .constant(0))
+        case "mycare": MyCareView(tab: .constant(0), onVoice: {})
         case "login": LoginView()
         case "followupplan": FollowUpPlanView()
         case "devicepwdsetup": DevicePwdSetupView()
