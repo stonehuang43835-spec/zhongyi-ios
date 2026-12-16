@@ -163,7 +163,7 @@ struct MainTabView: View {
         case "mycare": MyCareView(tab: .constant(0), onVoice: {})
         case "login": LoginView()
         case "followupplan": FollowUpPlanView()
-        case "devicepwdsetup": DevicePwdSetupView()
+        case "devicepwdsetup": DevicePwdSetupView(mac: "", deviceId: "demo", deviceName: "演示设备", force: false)
         case "coachregistration": CoachRegistrationView()
         case "diseasestrategy": DiseaseStrategyView()
         case "tongue": TongueView()

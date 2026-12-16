@@ -39,7 +39,7 @@ struct DemoRouteDestination: View {
         case "mycare": MyCareView(tab: .constant(0), onVoice: {})
         case "login": LoginView()
         case "followupplan": FollowUpPlanView()
-        case "devicepwdsetup": DevicePwdSetupView()
+        case "devicepwdsetup": DevicePwdSetupView(mac: "", deviceId: "demo", deviceName: "演示设备", force: false)
         case "coachregistration": CoachRegistrationView()
         // 2026-12-16（第 193 轮）：策略页原先没有 demo 路由，CI 永远采集不到它。
         case "diseasestrategy": DiseaseStrategyView()
