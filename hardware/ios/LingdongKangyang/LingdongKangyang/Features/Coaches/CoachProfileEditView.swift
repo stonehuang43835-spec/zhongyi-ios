@@ -175,6 +175,10 @@ final class CoachProfileEditModel: ObservableObject {
     @Published var certifications: [Any] = []
     /// 在线接单状态（对齐 Android `onlineSwitch`）
     @Published var isOnline = false
+    // 2026-12-15（第 154 轮）：后端 setattr 名单里还有这两个字段，
+    // 漏传会清空康养师头像、重置性别。
+    @Published var avatarURL = ""
+    @Published var gender = ""
     @Published var status = "draft"
     @Published var rejectionReason = ""
     @Published var saving = false
@@ -229,6 +233,8 @@ final class CoachProfileEditModel: ObservableObject {
         // 2026-12-15（第 153 轮）：回填认证与在线状态，避免保存时被清空/重置
         certifications = (profile["certifications"] as? [Any]) ?? []
         isOnline = profile.flag("is_online")
+        avatarURL = profile.str("avatar_url") ?? ""
+        gender = profile.str("gender") ?? ""
     }
 
     /// 把结构化数组还原成「每行一条、| 分隔」的多行文本（对齐 Android `joinLine`）。
@@ -356,6 +362,9 @@ final class CoachProfileEditModel: ObservableObject {
             // 2026-12-15（第 153 轮）：必须原样带上，否则后端 setattr 会清空认证、重置在线状态
             "certifications": model.certifications,
             "is_online": model.isOnline,
+            // 同上：头像与性别也在后端 setattr 名单里，必须透传
+            "avatar_url": model.avatarURL.isEmpty ? NSNull() : model.avatarURL,
+            "gender": model.gender.isEmpty ? NSNull() : model.gender,
         ]
     }
 
