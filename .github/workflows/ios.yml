@@ -308,6 +308,7 @@ jobs:
           set +e
           DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
           if [ ! -d build-test ]; then echo "no build-test dir, skip"; exit 0; fi
+            # 2026-12-16（第 203 轮）：新增覆盖「需运行验证清单」的用例
           xcodebuild test-without-building \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
@@ -315,6 +316,7 @@ jobs:
             -derivedDataPath build-test \
             -only-testing:LingdongKangyangUITests/InteractionTests \
             -only-testing:LingdongKangyangUITests/EscalationInteractionTests \
+            -only-testing:LingdongKangyangUITests/RuntimeItemInteractionTests \
             -parallel-testing-enabled NO \
             2>&1 | tee "$GITHUB_WORKSPACE/shots/interactions.log" > /dev/null
           echo "=== interaction test summary ==="
