@@ -1,4 +1,6 @@
 import SwiftUI
+import MapKit
+import CoreLocation
 
 /// 外出记录：对照 Android `ElderLocationRecordsActivity`（定位记录 + 当前位置查询）。
 ///
@@ -11,6 +13,8 @@ struct ElderLocationRecordsView: View {
     @State private var records: [[String: Any]] = []
     @State private var members: [[String: Any]] = []
     @State private var selectedId: String = ""
+    /// 2026-12-15（第 159 轮）：地图显示哪一天的轨迹（对齐 Android「点日期切换轨迹」）
+    @State private var selectedDay = ""
     @State private var loading = false
     @State private var querying = false
     @State private var message: String?
@@ -44,11 +48,36 @@ struct ElderLocationRecordsView: View {
                             .disabled(selectedId.isEmpty || querying)
                         }
                     }
+                    // 2026-12-15（第 159 轮）：轨迹地图（对齐 Android 高德轨迹线）
+                    if !trackPoints.isEmpty {
+                        HeroCard {
+                            VStack(alignment: .leading, spacing: 8) {
+                                SectionTitle(title: "轨迹地图")
+                                Text("按设置的间隔采集轨迹，离开家 100 米才开始记录；无网络时只显示轨迹。")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(Tokens.sub)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                TrackMapView(points: trackPoints, height: 220)
+                                    .frame(height: 220)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                        }
+                    }
                     if loading && records.isEmpty { HeroCard { LoadingBar() } }
                     ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
                         HeroCard {
                             VStack(alignment: .leading, spacing: 8) {
-                                SectionTitle(title: group.day)
+                                Button { selectedDay = group.day } label: {
+                                    HStack(spacing: 6) {
+                                        SectionTitle(title: group.day)
+                                        if group.day == (selectedDay.isEmpty ? (groups.first?.day ?? "") : selectedDay) {
+                                            Text("地图显示中")
+                                                .font(.system(size: 10))
+                                                .foregroundStyle(Tokens.purpleDeep)
+                                        }
+                                    }
+                                }
+                                .buttonStyle(.plain)
                                 ForEach(Array(group.items.enumerated()), id: \.offset) { _, item in
                                     HStack(alignment: .top, spacing: 8) {
                                         Text(timeText(item))
@@ -110,6 +139,22 @@ struct ElderLocationRecordsView: View {
                 }
             }
         }
+    }
+
+    /// 当前选中日期的轨迹点（按时间升序，过滤非法经纬度）。
+    private var trackPoints: [CLLocationCoordinate2D] {
+        let day = selectedDay.isEmpty ? (groups.first?.day ?? "") : selectedDay
+        let items = groups.first { $0.day == day }?.items ?? []
+        return items
+            .compactMap { item -> (Date, CLLocationCoordinate2D)? in
+                guard let lat = item.num("lat"), let lng = item.num("lng"),
+                      (-90.0...90.0).contains(lat), (-180.0...180.0).contains(lng),
+                      !(lat == 0 && lng == 0) else { return nil }
+                let when = parseDate(item) ?? Date(timeIntervalSince1970: 0)
+                return (when, CLLocationCoordinate2D(latitude: lat, longitude: lng))
+            }
+            .sorted { $0.0 < $1.0 }
+            .map { $0.1 }
     }
 
     private var groups: [(day: String, items: [[String: Any]])] {
