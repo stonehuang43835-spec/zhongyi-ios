@@ -126,7 +126,11 @@ enum PageRoutes {
     static let realtime_voice = "realtimeVoice"
     /// RecordsCenterActivity → familyRecordsView
     static let records_center = "familyRecords"
-    /// ReferralActivity → referralView
+    /// CareHubActivity 无对应 Android Activity；就医转介单在 Android 是 `ReferralActivity`，
+    /// 在 iOS 由 `CareHubView` 承担（见 Features/Care/CareHubView.swift）。
+    static let care_hub = "careHub"
+    /// 推荐有礼（iOS 独有页面；Android 无对应 Activity，
+    /// 其「推荐有礼」菜单实际打开的是就医转介单 ReferralActivity）
     static let referral = "referral"
     /// RegisterActivity → registerView
     static let register = "register"
@@ -231,7 +235,8 @@ enum PageRoutes {
         "PrivateKbActivity": "privateKb",
         "RealtimeVoiceActivity": "realtimeVoice",
         "RecordsCenterActivity": "familyRecords",
-        "ReferralActivity": "referral",
+        // ReferralActivity 是「就医转介单」（/care/referral），不是「推荐有礼」
+    "ReferralActivity": "careHub",
         "RegisterActivity": "register",
         "RobotBindActivity": "robotBind",
         "ServiceHubActivity": "serviceHub",

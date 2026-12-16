@@ -184,6 +184,9 @@ struct MainTabView: View {
         case "report": DailyReportView()
         case "goals": GoalsTasksView()
         case "join": JoinFamilyView()
+        // 2026-12-15（第 170 轮）：就医转介单在 iOS 由 CareHubView 承担，
+        // Android 的 ReferralActivity 实际是这个页面（不是「推荐有礼」）。
+        case "careHub": CareHubView()
         case "referral": ReferralView()
         case "share": ShareCardView()
         case "history": ConversationHistoryView()
