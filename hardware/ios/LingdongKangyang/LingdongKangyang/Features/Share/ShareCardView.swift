@@ -9,6 +9,8 @@ struct ShareCardView: View {
     @State private var errorText: String?
     @State private var overview: [String: Any] = [:]
     @State private var summary: [String: Any] = [:]
+    /// 2026-12-15（第 162 轮）：每日卡 / 每周卡（对齐 Android 两个 tab）
+    @State private var mode: ShareMode = .daily
     /// 隐私开关（2026-12-15 新增，对齐 Android `ShareCardActivity` 的
     /// `maskName` / `maskMetrics` 两个 MaterialCheckBox）。
     ///
@@ -22,6 +24,12 @@ struct ShareCardView: View {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    Picker("卡片类型", selection: $mode) {
+                        Text(ShareCardCopy.dailyCard).tag(ShareMode.daily)
+                        Text(ShareCardCopy.weeklyCard).tag(ShareMode.weekly)
+                    }
+                    .pickerStyle(.segmented)
+                    .onChange(of: mode) { _ in Task { await build() } }
                     if loading && image == nil {
                         LoadingBar()
                     } else if let image {
@@ -79,7 +87,8 @@ struct ShareCardView: View {
                 .padding(16)
             }
         }
-        .navigationTitle(ShareCardCopy.todayResult)
+        .navigationTitle(mode == .weekly ? ShareCardCopy.weekResult
+                                : ShareCardCopy.todayResult)
         .navigationBarTitleDisplayMode(.inline)
         .task { await build() }
     }
@@ -91,7 +100,9 @@ struct ShareCardView: View {
         defer { loading = false }
         if let memberId = session.memberId {
             overview = (try? await session.api.healthOverview(memberId: memberId)) ?? [:]
-            summary = (try? await session.api.wearableSummary(memberId: memberId)) ?? [:]
+            // 2026-12-15（第 162 轮）：周卡取 7 天聚合（对齐 Android 每周卡口径）
+            summary = (try? await session.api.wearableSummary(
+                memberId: memberId, days: mode == .weekly ? 7 : 1)) ?? [:]
         }
         let content = ShareCardContent(
             date: Date(),
@@ -104,7 +115,8 @@ struct ShareCardView: View {
             memberName: maskName
                 ? maskedName(overview.str("member_name") ?? "家庭成员")
                 : (overview.str("member_name") ?? "家庭成员"),
-            disclaimer: "数据来自可穿戴设备与健康档案，仅作康养记录，不构成诊断。"
+            disclaimer: "数据来自可穿戴设备与健康档案，仅作康养记录，不构成诊断。",
+            title: mode == .weekly ? ShareCardCopy.weekResult : ShareCardCopy.todayResult,
         )
         let renderer = ImageRenderer(content: content.frame(width: 360))
         renderer.scale = 3
@@ -142,6 +154,7 @@ struct ShareCardContent: View {
     let heartRate: String
     let memberName: String
     let disclaimer: String
+    let title: String
 
     private var dateText: String {
         let formatter = DateFormatter()
@@ -158,6 +171,8 @@ struct ShareCardContent: View {
                     .overlay(Image(systemName: "leaf.fill").font(.system(size: 13)).foregroundStyle(.white))
                 VStack(alignment: .leading, spacing: 1) {
                     Text("灵动康养云").font(.system(size: 15, weight: .semibold)).foregroundStyle(Tokens.ink)
+                    // 2026-12-15（第 162 轮）：日卡/周卡标题（对齐 Android「今日/本周健康成果」）
+                    Text(title).font(.system(size: 11, weight: .medium)).foregroundStyle(Tokens.purpleDeep)
                     Text("AI 康养师 · \(dateText)").font(.system(size: 11)).foregroundStyle(Tokens.sub)
                 }
                 Spacer()
@@ -237,4 +252,11 @@ enum ShareCardCopy {
     static func streak(_ days: Int) -> String {
         "连续完成 \(days) 天"
     }
+}
+
+
+/// 2026-12-15（第 162 轮）：每日卡 / 每周卡。
+enum ShareMode: String, CaseIterable {
+    case daily
+    case weekly
 }

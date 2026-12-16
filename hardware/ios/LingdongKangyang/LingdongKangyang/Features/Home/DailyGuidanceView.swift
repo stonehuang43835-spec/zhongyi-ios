@@ -122,7 +122,18 @@ struct DailyGuidanceView: View {
 
     private var daily: String {
         var parts: [String] = []
-        if let meals = guidance.str("meals"), !meals.isEmpty { parts.append("饮食：\(meals)") }
+        if let meals = guidance.str("meals"), !meals.isEmpty {
+            var mealText = "饮食：\(meals)"
+            // 2026-12-16（需求③，四端一致）：显示三餐依据，让用户看到这是按他的
+            // 近 3 天饮食 / 用药 / 过敏配的，不是固定模板。老后端无该字段则不加这一行。
+            if let basis = guidance["meals_basis"] as? [Any] {
+                let items = basis.compactMap { APIClient.string($0) }.filter { !$0.isEmpty }
+                if !items.isEmpty {
+                    mealText += "\n依据：" + items.prefix(3).joined(separator: "；")
+                }
+            }
+            parts.append(mealText)
+        }
         if let activity = guidance.str("activity"), !activity.isEmpty { parts.append("活动：\(activity)") }
         if let sleep = guidance.str("sleep"), !sleep.isEmpty { parts.append("睡眠：\(sleep)") }
         if let nap = guidance.str("nap"), !nap.isEmpty { parts.append("午休：\(nap)") }
