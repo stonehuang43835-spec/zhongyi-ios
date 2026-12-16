@@ -420,6 +420,75 @@ struct OnboardingView: View {
         if let fam = dict.str("family_name"), !fam.isEmpty, familyName.isEmpty {
             familyName = fam
         }
+        // 2026-12-15（第 147 轮）：对齐 Android 的两个关键行为。
+        await loadSavedBasicInfo()
+        await loadFamilySeat()
+    }
+
+    /// 编辑档案时回填已保存的 basic_info（对齐 Android `loadSavedBasicInfo`）。
+    ///
+    /// **为什么必须做**：不回填时表单是空的，用户一提交就把已有档案覆盖成空值。
+    @MainActor
+    private func loadSavedBasicInfo() async {
+        let mid = savedMemberId.isEmpty ? (session.memberId ?? "") : savedMemberId
+        guard !mid.isEmpty else { return }
+        guard let raw = try? await APIClient.payload(
+            "/api/v1/records/members/\(mid)",
+            token: session.token, language: session.language) else {
+            return
+        }
+        let dossier = APIClient.dict(raw)
+        let member = dossier.obj("member")
+        let basic = dossier.obj("profile").obj("basic_info")
+
+        if name.isEmpty, let v = member.str("name"), !v.isEmpty { name = v }
+        if phone.isEmpty {
+            let v = member.str("phone") ?? basic.str("phone") ?? ""
+            if !v.isEmpty { phone = v }
+        }
+        if gender.isEmpty, let v = member.str("gender") ?? basic.str("gender"), !v.isEmpty {
+            gender = v
+        }
+        if height.isEmpty, let v = basic.str("height"), !v.isEmpty { height = v }
+        if weight.isEmpty, let v = basic.str("weight"), !v.isEmpty { weight = v }
+        if city.isEmpty, let v = basic.str("city") ?? member.str("city"), !v.isEmpty { city = v }
+        if let bd = member.str("birth_date") ?? basic.str("birth_date"), !bd.isEmpty {
+            // 只有用户没改过默认值时才回填日期
+            let fmt = DateFormatter()
+            fmt.locale = Locale(identifier: "en_US_POSIX")
+            fmt.dateFormat = "yyyy-MM-dd"
+            if let d = fmt.date(from: String(bd.prefix(10))) {
+                if birthDate.timeIntervalSince1970 == 631_152_000 {
+                    birthDate = d
+                }
+            }
+        }
+    }
+
+    /// 已有家庭时先取真实人数上限（对齐 Android `loadFamilySeatThenRender`）。
+    ///
+    /// **为什么必须做**：`familySize` 默认 3，已有大一点的会被提交成 3，把名额改小。
+    @MainActor
+    private func loadFamilySeat() async {
+        guard let raw = try? await APIClient.payload(
+            "/api/v1/records/families",
+            token: session.token, language: session.language) else {
+            return
+        }
+        let data = APIClient.dict(raw)
+        let defaultId = data.str("default_family_id") ?? ""
+        guard !defaultId.isEmpty else { return }
+        var seat = 0
+        for fam in data.listOfDicts("items") where (fam.str("id") ?? "") == defaultId {
+            seat = fam.integer("seat_limit") ?? fam.integer("max_members") ?? 0
+            if familyName.isEmpty, let fn = fam.str("name"), !fn.isEmpty {
+                familyName = fn
+            }
+            break
+        }
+        if seat > 0 {
+            familySize = String(seat)
+        }
     }
 
     /// 档案状态卡片（对齐 Android `bannerHost` + `bannerSummary`）。
