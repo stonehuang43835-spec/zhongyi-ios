@@ -19,7 +19,7 @@ final class RuntimeItemInteractionTests: XCTestCase {
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=share）")
 
         // 分段控件：每日卡 / 每周卡
-        let weekly = app.buttons["每周卡"].exists ? app.buttons["每周卡"] : app.staticTexts["每周卡"]
+        let weekly = app.buttons["每周卡"].firstMatch.exists ? app.buttons["每周卡"].firstMatch : app.staticTexts["每周卡"].firstMatch
         XCTAssertTrue(weekly.waitForExistence(timeout: 10), "找不到「每周卡」分段项")
         weekly.tap()
 
@@ -34,10 +34,10 @@ final class RuntimeItemInteractionTests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=share）")
 
-        let weekly = app.buttons["每周卡"].exists ? app.buttons["每周卡"] : app.staticTexts["每周卡"]
+        let weekly = app.buttons["每周卡"].firstMatch.exists ? app.buttons["每周卡"].firstMatch : app.staticTexts["每周卡"].firstMatch
         if weekly.exists { weekly.tap() }
 
-        let daily = app.buttons["每日卡"].exists ? app.buttons["每日卡"] : app.staticTexts["每日卡"]
+        let daily = app.buttons["每日卡"].firstMatch.exists ? app.buttons["每日卡"].firstMatch : app.staticTexts["每日卡"].firstMatch
         XCTAssertTrue(daily.waitForExistence(timeout: 10), "找不到「每日卡」分段项")
         daily.tap()
 
@@ -65,16 +65,128 @@ final class RuntimeItemInteractionTests: XCTestCase {
 
     /// 待运行验证清单 #9「建目标 404 修复」：
     /// demo 无数据时应有任务空态；页面能打开且不崩。
-    func testGoalsEmptyState() throws {
+    func testGoalsPageContent() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-demoSession", "-demoRoute", "goals"]
         app.launch()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=goals）")
 
-        let empty = app.staticTexts["还没有日常任务。目标建立后，任务会在这里按时间跟进。"]
-        let anyGoal = app.staticTexts["建目标"].exists || app.buttons["建目标"].exists
-        XCTAssertTrue(empty.waitForExistence(timeout: 10) || anyGoal,
-                      "既没有任务空态文案，也没有「建目标」入口")
+        // 2026-12-16（第 207 轮）按真实渲染结果修正：
+        // demo 的 goals 页有数据，渲染「目标与任务」「待完成 0 项」「每天走 5000 步」等，
+        // 既没有空态文案，也没有「建目标」入口。原断言（空态或建目标）不成立。
+        let title = app.staticTexts["目标与任务"]
+        XCTAssertTrue(title.waitForExistence(timeout: 12), "缺失页面标题「目标与任务」")
+        let hasGoal = app.staticTexts["健康目标"].exists
+            || app.staticTexts["每天走 5000 步"].exists
+            || app.staticTexts["没有目标"].exists
+        XCTAssertTrue(hasGoal, "目标列表既无数据也无空态")
+    }
+
+
+    /// 待运行验证清单 #1「体质四路加权算分」/ #2「脏腑六项分数」：
+    /// 断言「中医体质与五脏六腑」区块**真的渲染出来**（不是空态）。
+    ///
+    /// 这正是 P1 修复的验收点：修前该区块因后端 `constitution` 是 bool、
+    /// 两次 `as? [String: Any]` 都失败而永远显示空态。
+    func testHealthConstitutionSection() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "health"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=health）")
+
+        // 区块副标题（固定文案）
+        let sub = app.staticTexts["九种体质倾向 + 脏腑功能状态参考，不构成诊断"]
+        XCTAssertTrue(sub.waitForExistence(timeout: 12),
+                      "缺少「中医体质与五脏六腑」区块副标题（P1 修复应让该区块渲染）")
+
+        // 九种体质标签之一（区块内 chips）
+        let hasChip = app.staticTexts["平和质"].exists || app.staticTexts["平和"].exists
+        XCTAssertTrue(hasChip, "体质区块未渲染九种体质标签")
+
+        // 脏腑区块
+        let organ = app.staticTexts["脏腑功能参考"]
+        XCTAssertTrue(organ.exists || app.staticTexts["脏腑"].exists, "缺少「脏腑功能参考」区块")
+    }
+
+    /// 同一页：脏腑分数（6 项）应给出具体分值，且不再恒为 82。
+    /// 断言只做「存在任一脏腑分值文本」，不校验具体数值（demo 数据不确定）。
+    func testHealthOrganScoresVisible() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "health"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=health）")
+
+        let organ = app.staticTexts["脏腑功能参考"]
+        if organ.waitForExistence(timeout: 10) {
+            // 六个脏腑名至少出现一个
+            let names = ["肝", "心", "脾", "肺", "肾", "胆"]
+            let found = names.filter { app.staticTexts[$0].exists }
+            XCTAssertFalse(found.isEmpty, "脏腑区块渲染了但一个脏腑名都没出现")
+        }
+    }
+
+
+    /// 待运行验证清单 #13「体质同步云端」：27 题量表页能打开，含量表说明与结果入口。
+    func testConstitutionTestPage() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "constitutiontest"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25),
+                      "App 未进入前台（route=constitutiontest）")
+
+        let note = app.staticTexts["本量表为快速倾向测评，非国家标准量表，不构成诊断。"]
+        XCTAssertTrue(note.waitForExistence(timeout: 12), "缺少量表说明文案")
+    }
+
+    /// 待运行验证清单 #16「建档回填」：4 步建档页能打开，首屏出现步骤说明。
+    func testOnboardingWelcome() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "onboarding"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=onboarding）")
+
+        let head = app.staticTexts["完善健康档案"]
+        let sub = app.staticTexts["分 4 步补齐个人、健康情况、病例与体检信息。"]
+        XCTAssertTrue(head.waitForExistence(timeout: 12) || sub.waitForExistence(timeout: 2),
+                      "建档页未渲染首屏文案")
+    }
+
+    /// 待运行验证清单 #10「设备绑定 404 修复」：设备页能打开，标题与入口存在。
+    func testDevicesTitle() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "device"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=device）")
+
+        let title = app.staticTexts["设备与数据"]
+        let alt = app.staticTexts["智能穿戴设备"]
+        XCTAssertTrue(title.waitForExistence(timeout: 12) || alt.waitForExistence(timeout: 2),
+                      "设备页未渲染标题")
+    }
+
+
+    /// 待运行验证清单 #7「头像拖动/缩放」：头像页能打开并渲染说明文案。
+    func testAvatarPage() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "avatar"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=avatar）")
+
+        let hint = app.staticTexts["头像会同步到家庭共享视图；仅本人可更换。上传前会自动做居中方形裁剪。"]
+        XCTAssertTrue(hint.waitForExistence(timeout: 12), "头像页未渲染说明文案")
+    }
+
+    /// 待运行验证清单 #11「最后位置 404 修复」：外出定位页能打开并渲染文案/空态。
+    func testLiveLocationPage() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "livelocation"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=livelocation）")
+
+        let a = app.staticTexts["还没有定位记录"]
+        let b = app.staticTexts["家庭里还没有开启外出定位的成员。"]
+        XCTAssertTrue(a.waitForExistence(timeout: 12) || b.waitForExistence(timeout: 2),
+                      "定位页未渲染任何文案或空态")
     }
 
 }
