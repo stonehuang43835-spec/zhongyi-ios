@@ -7,6 +7,10 @@ struct FollowUpPlanView: View {
     @State private var checkups: [[String: Any]] = []
     @State private var loading = false
     @State private var errorText: String?
+    /// 2026-12-15（第 150 轮）：由 `CareTrendPlanner` 生成的复查计划
+    @State private var carePlans: [CareFollowUpPlan] = []
+    /// 提醒创建结果文案（对齐 Android 四种状态）
+    @State private var reminderStatus = ""
 
     var body: some View {
         ZStack {
@@ -30,6 +34,45 @@ struct FollowUpPlanView: View {
                                 Text("上传报告后，这里会显示医生建议的复查时间与项目。")
                                     .font(.system(size: 12))
                                     .foregroundStyle(Tokens.sub)
+                            }
+                        }
+                    }
+                    // 2026-12-15（第 150 轮）：复查计划 + 提醒状态（对齐 Android）
+                    if !carePlans.isEmpty {
+                        HeroCard {
+                            VStack(alignment: .leading, spacing: 6) {
+                                SectionTitle(title: "复查计划")
+                                ForEach(Array(carePlans.enumerated()), id: \.offset) { _, p in
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        HStack {
+                                            Text(p.title)
+                                                .font(.system(size: 12, weight: .medium))
+                                                .foregroundStyle(Tokens.ink)
+                                            Spacer()
+                                            Text(p.nextDateLabel)
+                                                .font(.system(size: 11, weight: .medium))
+                                                .foregroundStyle(p.priority == "high"
+                                                                 ? Tokens.hermes : Tokens.purpleDeep)
+                                        }
+                                        if !p.trendText.isEmpty {
+                                            Text(p.trendText)
+                                                .font(.system(size: 10))
+                                                .foregroundStyle(Tokens.sub)
+                                        }
+                                        Text(p.summary)
+                                            .font(.system(size: 11))
+                                            .foregroundStyle(Tokens.sub)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.vertical, 2)
+                                }
+                                if !reminderStatus.isEmpty {
+                                    Text(reminderStatus)
+                                        .font(.system(size: 10))
+                                        .foregroundStyle(Tokens.purpleDeep)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
                             }
                         }
                     }
@@ -108,6 +151,24 @@ struct FollowUpPlanView: View {
         defer { loading = false }
         do {
             checkups = try await session.api.checkups(memberId: memberId)
+            // 2026-12-15（第 150 轮）：生成复查计划并落地成提醒
+            // （对齐 Android `FollowUpPlanActivity` + `FollowUpReminder`）。
+            carePlans = CareTrendPlanner.plans(from: checkups)
+            if !carePlans.isEmpty {
+                reminderStatus = "正在为你设置提前一天的复查提醒…"
+                let r = await CareTrendPlanner.syncReminders(
+                    memberId: memberId, plans: carePlans,
+                    token: session.token, language: session.language)
+                if r.0 > 0 {
+                    reminderStatus = "已自动创建 \(r.0) 条复查提醒（提前一天）；可在「查看复查提醒」中查看。"
+                } else if r.2 > 0 {
+                    reminderStatus = "部分提醒设置失败，可到「查看复查提醒」手动添加；计划仍按上方日期执行。"
+                } else if r.1 > 0 {
+                    reminderStatus = "复查提醒已在提醒列表中，不会重复创建。"
+                } else {
+                    reminderStatus = "可在「查看复查提醒」中确认复查安排。"
+                }
+            }
         } catch {
             errorText = error.localizedDescription
         }
