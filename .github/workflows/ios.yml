@@ -209,6 +209,14 @@ jobs:
             if git cat-file -e refs/remotes/early-existing:ci-shots 2>/dev/null; then
               git archive refs/remotes/early-existing ci-shots | tar -x -C . 2>/dev/null || true
             fi
+            # 2026-12-15（第 150 轮）：清理过时产物。
+            # 「UI 测试」与「截图」两个步骤已删除，分支上遗留的 PNG 与它们
+            # 的日志不会再更新，留着会让看图的人误以为反映当前代码。
+            rm -f ci-shots/*.png 2>/dev/null || true
+            rm -f ci-shots/uitest.log ci-shots/uitest-app.log 2>/dev/null || true
+            rm -f ci-shots/launch.log ci-shots/app.log ci-shots/demomode.log 2>/dev/null || true
+            echo "=== 清理后 ci-shots 内容 ==="
+            ls -1 ci-shots 2>/dev/null || true
             cp "$GITHUB_WORKSPACE/shots/build.log" ci-shots/ || true
             if [ -f "$GITHUB_WORKSPACE/shots/diagnose.log" ]; then
               cp "$GITHUB_WORKSPACE/shots/diagnose.log" ci-shots/ || true
