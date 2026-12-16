@@ -263,10 +263,16 @@ jobs:
           #       Cannot test target "LingdongKangyangUITests" on
           #       "Any iOS Simulator Device": Tests must be run on a specific device.
           # 所以：generic 构建 + 具体设备执行。
+          # 2026-12-16（第 190 轮）：改为**两步同一具体设备**。
+          # 原写法 build-for-testing 用 generic、执行用 id=$DEVICE，
+          # 实测报 `Simulator device failed to install the application`
+          # （见 ci-shots/elements-raw.log 尾部），elements.log 因此恒为空，
+          # CI 拿不到任何渲染证据。
           xcodebuild build-for-testing \
             -project LingdongKangyang.xcodeproj \
             -scheme LingdongKangyang \
-            -destination "generic/platform=iOS Simulator" \
+            -destination "id=$DEVICE" \
+            -parallel-testing-enabled NO \
             -derivedDataPath build-test \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -278,7 +284,12 @@ jobs:
             -destination "id=$DEVICE" \
             -derivedDataPath build-test \
             -only-testing:LingdongKangyangUITests/ElementDumpTests \
+            -parallel-testing-enabled NO \
             2>&1 | tee -a $GITHUB_WORKSPACE/shots/elements-raw.log > /dev/null
+          if ! grep -aq "^ELEM|" $GITHUB_WORKSPACE/shots/elements-raw.log; then
+            echo "!! 未采到 ELEM 行，打印结果包路径供定位："
+            ls -d build-test/Logs/Test/*.xcresult 2>/dev/null || echo "(no xcresult)"
+          fi
           grep -a "^ELEM|" $GITHUB_WORKSPACE/shots/elements-raw.log | sort -u > $GITHUB_WORKSPACE/shots/elements.log || true
           echo "=== element inventory ==="
           wc -l $GITHUB_WORKSPACE/shots/elements.log
