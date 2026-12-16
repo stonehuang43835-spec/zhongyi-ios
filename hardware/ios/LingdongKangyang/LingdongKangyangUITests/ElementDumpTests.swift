@@ -10,17 +10,17 @@ import XCTest
 /// 由 CI 写入 `ci-shots/elements.log`，本地脚本再与 Android 源码文案比对。</p>
 ///
 /// <p>**第 1 版只有 14 个页面（14 个独立 test 方法）**。本版改为
-/// **数据驱动 + 单个测试方法遍历全部 72 条路由** ——
+/// **数据驱动 + 单个测试方法遍历全部 82 条路由** ——
 /// 避免了 66 个方法的重复代码，也更容易维护。</p>
 final class ElementDumpTests: XCTestCase {
 
-    /// 全部演示路由（与 `DemoRouteDestination` 的 case 一一对应，共 72 条）。
+    /// 全部演示路由（与 `DemoRouteDestination` 的 case 一一对应，共 82 条）。
     ///
     /// <p>新增页面时必须同步：
     /// `_scratch/list_demo_routes.py` 可自动导出这个数组。</p>
     private static let routes: [String] = [
         // 用户端 · 健康与档案
-        "metric", "health", "diseasestrategy", "tongue", "records", "archive", "history",
+        "metric", "health", "realtimevoice", "unifieduser", "voicerobot", "smsauth", "permissionsetup", "mycare", "login", "followupplan", "devicepwdsetup", "coachregistration", "diseasestrategy", "tongue", "records", "archive", "history",
         // 用户端 · 会员与资产
         "membership", "tokens", "referral", "share",
         // 用户端 · 设备

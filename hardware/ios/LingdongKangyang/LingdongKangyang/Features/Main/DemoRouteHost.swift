@@ -31,6 +31,16 @@ struct DemoRouteDestination: View {
         switch route {
         case "metric": MetricDetailView(metric: .heartRate)
         case "health": HealthStatusLoaderView()
+        case "realtimevoice": VoiceSheet()
+        case "unifieduser": ProfileTabView()
+        case "voicerobot": VoiceRobotView()
+        case "smsauth": SmsAuthView()
+        case "permissionsetup": PermissionSetupView()
+        case "mycare": MyCareView(tab: .constant(0))
+        case "login": LoginView()
+        case "followupplan": FollowUpPlanView()
+        case "devicepwdsetup": DevicePwdSetupView()
+        case "coachregistration": CoachRegistrationView()
         // 2026-12-16（第 193 轮）：策略页原先没有 demo 路由，CI 永远采集不到它。
         case "diseasestrategy": DiseaseStrategyView()
         case "tongue": TongueView()
