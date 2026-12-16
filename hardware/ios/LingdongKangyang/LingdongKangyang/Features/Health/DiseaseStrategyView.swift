@@ -135,7 +135,7 @@ struct DiseaseStrategyView: View {
             text += "暂未匹配"
         } else {
             text += matched.map { card in
-                card.disease + "（" + card.prototype + "，关键指标：" + card.indicators
+                card.disease + "（" + card.system + "，关键指标：" + card.indicators
                     + "；复查频率：" + card.frequency + "）"
             }.joined(separator: "")
         }

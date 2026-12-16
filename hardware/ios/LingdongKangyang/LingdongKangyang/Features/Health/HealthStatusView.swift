@@ -462,16 +462,23 @@ struct HealthStatusView: View {
         if !out.isEmpty { return out }
 
         // 本地计算
+        //
+        // 2026-12-15（第 187 轮）修：与 loadConstitution 同一个错 ——
+        // 改前读 `overview.num("sleep_hours"/"heart_rate"/"spo2"/"temperature")`，
+        // 但后端 /health-overview **不返回**这些键 → 恒 nil，脏腑分恒 82。
+        // 改从 `wearable.types.*` 取（键名与后端 METRIC_TYPES 一致：
+        // sleep / heart_rate / spo2 / temperature / steps）。
         let archive = constitution.str("primary") ?? overview.str("constitution") ?? ""
         let conditions = (stringList(overview["conditions"])
             + stringList(overview["past_history"])).joined(separator: " ")
+        let types = wearable.obj("types")
         let values = ConstitutionBlend.organScores(
             archiveText: archive,
             conditionsText: conditions,
-            sleepHours: overview.num("sleep_hours"),
-            heartRate: overview.num("heart_rate"),
-            spo2: overview.num("spo2"),
-            temperature: overview.num("temperature"))
+            sleepHours: types.obj("sleep").wearableLatestValue,
+            heartRate: types.obj("heart_rate").wearableLatestValue,
+            spo2: types.obj("spo2").wearableLatestValue,
+            temperature: types.obj("temperature").wearableLatestValue)
         return zip(Self.organs, values).map { ($0, $1) }
     }
 
@@ -521,14 +528,17 @@ struct HealthStatusView: View {
         // 2026-12-15（第 185 轮）修：改前读 `overview.num("sleep_hours")` 等 6 个键，
         // 但后端 /health-overview **不返回**它们（只有 dimensions 列表与 height_weight:bool）
         // → 穿戴输入恒 nil。改从 `wearableSummary.types.*` 取（现成 wearableLatestValue）。
-        if wearable.isEmpty {
-            wearable = (try? await session.api.wearableSummary(memberId: memberId, days: 1)) ?? [:]
+        // 注意：`wearable` 在本 struct 是**普通属性**（@State 在 HealthStatusLoaderView 里），
+        // 这里不能赋值；用局部变量承接（缺就自己拉一次）。
+        var localWearable = wearable
+        if localWearable.isEmpty {
+            localWearable = (try? await session.api.wearableSummary(memberId: memberId, days: 1)) ?? [:]
         }
         var input = ConstitutionBlend.DataInput()
         input.archiveText = constitution.str("primary") ?? overview.str("constitution") ?? ""
         input.conditionsText = stringList(overview["conditions"]).joined(separator: " ")
             + " " + stringList(overview["past_history"]).joined(separator: " ")
-        let types = wearable.obj("types")
+        let types = localWearable.obj("types")
         input.sleepHours = types.obj("sleep").wearableLatestValue
         input.heartRate = types.obj("heart_rate").wearableLatestValue
         input.spo2 = types.obj("spo2").wearableLatestValue
@@ -536,7 +546,11 @@ struct HealthStatusView: View {
         if let steps = types.obj("steps").wearableLatestValue {
             input.steps = Int(steps)
         }
-        // BMI：后端 overview 只给 height_weight:bool，不含数值 → 缺就跳过（Android 同为可选）
+        // BMI：后端 overview 只给 height_weight:bool，不含数值。
+        // 2026-12-15（第 187 轮）：改从 dossier 的 basic_info 取身高体重自算
+        // （与 Android `HealthContext.bmi` 同口径），否则 dataScores 的
+        // 「BMI≥24 → 痰湿 +8、≥28 → 再 +6」这 14 分永远不生效。
+        input.bmi = await basicInfoBMI(memberId: memberId)
         let dataScores = ConstitutionBlend.dataScores(input)
 
         // ④ 每日上报：用真实的 daily-reports 列表拼文本（对齐 Android `dailyText()`）
@@ -590,26 +604,41 @@ struct HealthStatusView: View {
         constitutionLoaded = true
     }
 
+    /// 由档案 basic_info 的身高体重算 BMI（取不到返回 nil）。
+    @MainActor
+    private func basicInfoBMI(memberId: String) async -> Double? {
+        guard let dossier = try? await session.api.dossier(memberId: memberId) else { return nil }
+        let basic = dossier.obj("basic_info")
+        guard let height = basic.num("height_cm"), height > 50,
+              let weight = basic.num("weight_kg"), weight > 10 else { return nil }
+        let meters = height / 100
+        return weight / (meters * meters)
+    }
+
     /// 把 7 天每日上报拼成一段文本（对齐 Android `dailyText()` 的取字段范围）。
     ///
     /// 覆盖：症状名、备注、三餐、情绪、睡眠感受、活动。这样症状关键词才能命中。
     private static func dailyReportText(_ reports: [[String: Any]]) -> String {
         var parts: [String] = []
         for report in reports {
+            // 症状名（后端 symptoms 为 [{name, severity}]）
             for symptom in report.listOfDicts("symptoms") {
                 if let name = symptom.str("name"), !name.isEmpty { parts.append(name) }
             }
-            for key in ["notes", "mood", "sleep_feel", "activities"] {
+            // 三个字符串字段
+            for key in ["sleep_feel", "mood", "notes"] {
                 if let text = report.str(key), !text.isEmpty { parts.append(text) }
             }
-            let meals = report.obj("meals")
-            for (_, value) in meals {
-                if let text = value as? String, !text.isEmpty { parts.append(text) }
-                if let dict = value as? [String: Any] {
-                    for (_, inner) in dict {
-                        if let text = inner as? String, !text.isEmpty { parts.append(text) }
-                    }
+            // wellness 为**字符串数组**（Android `dailyText` 第 371-376 行）
+            if let wellness = report["wellness"] as? [Any] {
+                for item in wellness {
+                    if let text = item as? String, !text.isEmpty { parts.append(text) }
                 }
+            }
+            // meals 为字典（跳过 "tags"，与 Android 第 382 行一致）
+            let meals = report.obj("meals")
+            for (key, value) in meals where key != "tags" {
+                if let text = value as? String, !text.isEmpty { parts.append(text) }
             }
         }
         return parts.joined(separator: " ")
