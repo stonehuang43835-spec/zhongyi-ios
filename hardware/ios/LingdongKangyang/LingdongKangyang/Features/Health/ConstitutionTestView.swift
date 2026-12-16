@@ -3,6 +3,8 @@
 /// 27 题快速体质倾向测评：对齐 Android `ConstitutionTestActivity`（9 种体质 × 3 题，1–5 分）。
 /// 量表结果仅作倾向参考，不构成诊断；保存到本机，供体质分析页读取。
 struct ConstitutionTestView: View {
+    /// 2026-12-15（第 163 轮）：量表结果需同步到云端档案，故需 session
+    @EnvironmentObject private var session: SessionStore
     private static let questions: [String] = [
         "我精力充沛，白天不容易疲惫。",
         "我睡眠质量好，醒来后精神恢复。",
@@ -39,6 +41,8 @@ struct ConstitutionTestView: View {
     @State private var answers = Array(repeating: 0, count: 27)
     @State private var result: ScoreResult?
     @State private var submitted = false
+    /// 2026-12-15（第 163 轮）：云端同步状态（对齐 Android 「云端档案：…」）
+    @State private var cloudStatus = ""
 
     private struct ScoreResult {
         let scores: [Int]
@@ -134,6 +138,12 @@ struct ConstitutionTestView: View {
                         .foregroundStyle(Tokens.ink)
                 }
                 Text("已保存。最终倾向会与穿戴数据和健康档案联合计算，在「体质分析」中展示。本量表为快速倾向测评，非国家标准量表，不构成诊断。")
+                if !cloudStatus.isEmpty {
+                    Text(cloudStatus)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(cloudStatus == "已同步" ? Tokens.green : Tokens.sub)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                     .font(.system(size: 11))
                     .foregroundStyle(Tokens.sub)
                     .fixedSize(horizontal: false, vertical: true)
@@ -185,5 +195,66 @@ struct ConstitutionTestView: View {
         UserDefaults.standard.set(scores, forKey: "constitution_scores")
         UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "constitution_scored_at")
         withAnimation { result = value; submitted = true }
+        // 2026-12-15（第 163 轮）：对齐 Android —— 同时写进云端档案的 constitution
+        cloudStatus = "云端档案：同步中…"
+        Task { await syncToCloud(scores: scores, primary: primary,
+                                   secondary: secondary) }
     }
+
+    // MARK: - 云端档案同步（对齐 Android `syncConstitutionToCloud`）
+
+    /// 把量表结果合并进后端档案的 `constitution` 文本。
+    ///
+    /// **保留原有体质分析，只替换上一次量表段** —— 与 Android 的 `mergeConstitution` 同口径。
+    @MainActor
+    private func syncToCloud(scores: [Int], primary: Int, secondary: [Int]) async {
+        guard let token = session.token, let memberId = session.memberId,
+              !memberId.isEmpty else {
+            cloudStatus = "未登录，未同步"
+            return
+        }
+        // ① 读已有 constitution
+        var current = ""
+        if let raw = try? await APIClient.payload(
+            "/api/v1/records/members/\(memberId)",
+            token: token, language: session.language) {
+            current = APIClient.dict(raw).obj("profile").str("constitution") ?? ""
+        }
+        // ② 合并
+        let merged = Self.mergeConstitution(current: current, scores: scores,
+                                            primary: primary, secondary: secondary)
+        // ③ PATCH profile
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/records/members/\(memberId)/profile",
+                method: "PATCH",
+                body: ["constitution": merged],
+                token: token, language: session.language)
+            cloudStatus = "已同步"
+        } catch {
+            cloudStatus = "同步失败（本地已保存）"
+        }
+    }
+
+    /// 删除旧量表段并追加新行。
+    static func mergeConstitution(current: String, scores: [Int],
+                                  primary: Int, secondary: [Int]) -> String {
+        let marker = "【27题体质量表】"
+        let kept = current
+            .split(whereSeparator: { $0 == "\n" })
+            .map(String.init)
+            .filter { !$0.hasPrefix(marker) }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        var line = marker + f.string(from: Date()) + " 主要："
+            + types[primary] + " " + String(scores[primary]) + " 分"
+        if !secondary.isEmpty {
+            line += "；兼："
+            line += secondary.map { types[$0] + " " + String(scores[$0]) + " 分" }
+                .joined(separator: "、")
+        }
+        return (kept + [line]).joined(separator: "\n")
+    }
+
 }
