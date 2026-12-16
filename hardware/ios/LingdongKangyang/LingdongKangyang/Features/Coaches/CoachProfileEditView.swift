@@ -58,6 +58,11 @@ struct CoachProfileEditView: View {
                     // 表单
                     HeroCard {
                         VStack(alignment: .leading, spacing: 10) {
+                            // 2026-12-15（第 153 轮）：对齐 Android `onlineSwitch`。
+                            // 放在表单最前面，避免切断「标签 + 输入框」的配对。
+                            Toggle("在线接单（用户可在康养师列表看到你在线）", isOn: $model.isOnline)
+                                .font(.system(size: 12))
+                                .tint(Tokens.purple)
                             fieldLabel(L10n.t("coach.profile.realName", session.language))
                             InputField(placeholder: L10n.t("coach.profile.realName.hint",
                                                            session.language),
@@ -164,6 +169,12 @@ final class CoachProfileEditModel: ObservableObject {
     @Published var awards = ""
     /// 服务案例：每行一条，`标题|摘要|结果`（对齐 Android `joinCases`）
     @Published var cases = ""
+    // 2026-12-15（第 153 轮）：后端 `upsert_profile` 是逐字段 setattr，
+    // 且 payload 里 certifications 默认 []。不传就会把已提交的认证清空。
+    /// 已提交的认证材料（不做编辑，原样透传，对齐 Android）
+    @Published var certifications: [Any] = []
+    /// 在线接单状态（对齐 Android `onlineSwitch`）
+    @Published var isOnline = false
     @Published var status = "draft"
     @Published var rejectionReason = ""
     @Published var saving = false
@@ -215,6 +226,9 @@ final class CoachProfileEditModel: ObservableObject {
                               keys: ["title", "summary", "outcome"])
         status = profile.str("status") ?? "draft"
         rejectionReason = profile.str("rejection_reason") ?? ""
+        // 2026-12-15（第 153 轮）：回填认证与在线状态，避免保存时被清空/重置
+        certifications = (profile["certifications"] as? [Any]) ?? []
+        isOnline = profile.flag("is_online")
     }
 
     /// 把结构化数组还原成「每行一条、| 分隔」的多行文本（对齐 Android `joinLine`）。
@@ -339,6 +353,9 @@ final class CoachProfileEditModel: ObservableObject {
                                 keys: ["name", "org", "year", "description"]),
             "cases": parseRows(model.cases,
                                keys: ["title", "summary", "outcome"]),
+            // 2026-12-15（第 153 轮）：必须原样带上，否则后端 setattr 会清空认证、重置在线状态
+            "certifications": model.certifications,
+            "is_online": model.isOnline,
         ]
     }
 
