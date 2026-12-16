@@ -17,6 +17,10 @@ struct DevicesView: View {
     @State private var pendingUnbind: [String: Any]?
     @State private var deviceName = ""
     @State private var platform = "generic"
+    /// 2026-12-15（第 149 轮）：成员显示名，用于解绑对话框点名
+    /// （对齐 Android `memberName`）。`session.displayName` 只在康养师登录时赋值，
+    /// 普通用户为空，所以这里自己取。
+    @State private var memberDisplayName = ""
     @State private var creatingDevice = false
     private let platforms: [(String, String)] = [
         ("generic", "通用设备"), ("apple_health", "Apple 健康"), ("health_connect", "Health Connect"),
@@ -89,7 +93,11 @@ struct DevicesView: View {
                 pendingUnbind = nil
             }
         } message: {
-            Text("「仅解绑」会保留 App 里的历史记录，设备端数据不动。\n"
+            // 2026-12-15（第 149 轮）：对齐 Android —— 点名该设备向谁同步。
+            Text((memberDisplayName.isEmpty
+                  ? "解绑后这台设备将不再向该成员同步数据；App 里的历史记录会保留，可稍后重新配对。"
+                  : "解绑后这台设备将不再向「\(memberDisplayName)」同步数据；App 里的历史记录会保留，可稍后重新配对。")
+                 + "\n「仅解绑」会保留 App 里的历史记录，设备端数据不动\n"
                  + "「解绑并清除设备数据」会同时清空设备里保存的健康历史（恢复出厂），"
                  + "设备会自动关机；此操作不可撤销。")
         }
@@ -580,6 +588,20 @@ struct DevicesView: View {
     }
 
     @MainActor
+    /// 读取当前成员显示名（对齐 Android 从 `/records/members/` 解析 `memberName`）。
+    @MainActor
+    private func loadMemberName(_ memberId: String) async {
+        guard memberDisplayName.isEmpty else { return }
+        guard let raw = try? await APIClient.payload(
+            "/api/v1/records/members/\(memberId)",
+            token: session.token, language: session.language) else {
+            return
+        }
+        let dossier = APIClient.dict(raw)
+        let name = dossier.obj("member").str("name") ?? ""
+        if !name.isEmpty { memberDisplayName = name }
+    }
+
     private func load() async {
         guard let memberId = session.memberId, !memberId.isEmpty else { return }
         loading = true
@@ -589,6 +611,8 @@ struct DevicesView: View {
             async let summaryData = session.api.wearableSummary(memberId: memberId, days: 7)
             devices = try await devicesData
             summary = (try? await summaryData) ?? [:]
+            // 2026-12-15（第 149 轮）：对齐 Android —— 解析成员名用于解绑提示。
+            await loadMemberName(memberId)
             errorText = nil
         } catch {
             errorText = error.localizedDescription
