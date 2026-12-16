@@ -190,10 +190,19 @@ struct LiveLocationView: View {
     private func loadLastKnown(_ memberId: String) async {
         do {
             let data = APIClient.dict(try await APIClient.payload(
-                "/api/v1/locations/members/\(memberId)/last-known",
+                // 2026-12-15（第 166 轮）：后端没有 /last-known；
+                // 对齐 Android `loadLastKnown`（LiveLocationActivity:250）用 records?limit=1。
+                "/api/v1/locations/members/\(memberId)/records?hours=168&limit=1",
                 token: session.token, language: session.language))
-            let point = APIClient.dict(data["location"])
-            lastKnown[memberId] = point.isEmpty ? data : point
+            // records 接口返回 { items: [ {...} ] }；取最新一条
+            // （Android 同样取 items 的第一条）。兼容旧的 location 字段。
+            let items = data.listOfDicts("items")
+            if let first = items.first {
+                lastKnown[memberId] = first
+            } else {
+                let point = APIClient.dict(data["location"])
+                lastKnown[memberId] = point.isEmpty ? data : point
+            }
         } catch {
             // 最后位置读取失败不阻塞整页（Android 也是仅提示）
             lastKnown[memberId] = [:]

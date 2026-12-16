@@ -1357,9 +1357,11 @@ struct RecordsCenterView: View {
         defer { parsingDocumentId = "" }
         do {
             _ = try await APIClient.payload(
-                "/api/v1/records/documents/\(docId)/reparse",
+                // 2026-12-15（第 166 轮）：后端没有 /reparse；
+                // 对齐 Android `reparseCheckup`（RecordsCenterActivity:1910）用 /parse。
+                "/api/v1/records/documents/\(docId)/parse",
                 method: "POST",
-                body: ["force": force],
+                body: [:],
                 token: session.token, language: session.language)
             message = "已提交重新解析，正在后台处理"
             await load()

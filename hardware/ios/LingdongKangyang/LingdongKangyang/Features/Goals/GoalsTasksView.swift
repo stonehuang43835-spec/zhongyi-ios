@@ -397,17 +397,19 @@ struct GoalsTasksView: View {
         }
         creating = true
         defer { creating = false }
+        // 2026-12-15（第 165 轮）：对齐后端 `GoalCreate` ——
+        // member_id 走路径参数不进 body；备注字段名是 `note`（不是 notes），
+        // 原写法会被 Pydantic 静默忽略。
         var body: [String: Any] = [
-            "member_id": memberId,
             "title": title,
             "category": newGoalCategory,
         ]
         if let value = Double(newGoalTarget) { body["target_value"] = value }
         if !newGoalUnit.isEmpty { body["unit"] = newGoalUnit }
-        if !newGoalNotes.isEmpty { body["notes"] = newGoalNotes }
+        if !newGoalNotes.isEmpty { body["note"] = newGoalNotes }
         do {
             _ = try await APIClient.payload(
-                "/api/v1/records/goals",
+                "/api/v1/records/members/\(memberId)/goals",
                 method: "POST",
                 body: body,
                 token: token,

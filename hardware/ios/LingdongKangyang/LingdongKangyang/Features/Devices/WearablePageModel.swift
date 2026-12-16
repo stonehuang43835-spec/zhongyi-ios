@@ -249,7 +249,9 @@ final class WearablePageModel: ObservableObject {
         guard !memberId.isEmpty else { return }
         do {
             let payload = try await APIClient.payload(
-                "/api/v1/devices/bind",
+                // 2026-12-15（第 166 轮）：后端没有 /devices/bind；
+                // 对齐 Android `RingSyncManager`（:405）登录态 POST /devices 创建设备。
+                "/api/v1/devices",
                 method: "POST",
                 body: [
                     "member_id": memberId,
