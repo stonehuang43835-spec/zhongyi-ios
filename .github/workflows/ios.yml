@@ -298,6 +298,32 @@ jobs:
       # 2026-12-15：元素采集一结束就把 elements.log 推上去。
       # 原因：timeout-minutes 触发是**强制终止**，连 if: always() 都不执行，
       # 只在最后统一推送会导致「采了 10 分钟但一个字节都没留下」。
+      # 2026-12-16（第 198 轮）：InteractionTests / EscalationInteractionTests
+      # 一直存在但**从未在 CI 跑过**（-only-testing 只点名 ElementDumpTests）。
+      # 这里补上真实点击验证，结果写 shots/interactions.log 并随 ci-shots 发布。
+      - name: Run interaction tests (real taps)
+        if: always()
+        working-directory: hardware/ios/LingdongKangyang
+        run: |
+          set +e
+          DEVICE=$(xcrun simctl list devices available | grep -E "^[[:space:]]+iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
+          if [ ! -d build-test ]; then echo "no build-test dir, skip"; exit 0; fi
+          xcodebuild test-without-building \
+            -project LingdongKangyang.xcodeproj \
+            -scheme LingdongKangyang \
+            -destination "id=$DEVICE" \
+            -derivedDataPath build-test \
+            -only-testing:LingdongKangyangUITests/InteractionTests \
+            -only-testing:LingdongKangyangUITests/EscalationInteractionTests \
+            -parallel-testing-enabled NO \
+            2>&1 | tee "$GITHUB_WORKSPACE/shots/interactions.log" > /dev/null
+          echo "=== interaction test summary ==="
+          grep -aE "Test Case .* (passed|failed)|\\*\\* TEST|error:" \
+            "$GITHUB_WORKSPACE/shots/interactions.log" | tail -40 || true
+          PASSED=$(grep -ac "Test Case .* passed" "$GITHUB_WORKSPACE/shots/interactions.log" || true)
+          FAILED=$(grep -ac "Test Case .* failed" "$GITHUB_WORKSPACE/shots/interactions.log" || true)
+          echo "INTERACTION|passed=$PASSED|failed=$FAILED"
+
       - name: Publish elements (early)
         if: always()
         env:
@@ -321,6 +347,11 @@ jobs:
           git rm -r -q --cached . || true  # --cached: 只清索引，保留工作区源文件（否则后续 UI 测试无源可编）
           mkdir -p ci-shots
           cp shots/elements.log ci-shots/ || true
+          # 2026-12-16（第 198 轮）：交互测试日志同步发布
+          if [ -f shots/interactions.log ]; then
+            cp shots/interactions.log ci-shots/ || true
+            echo "=== interactions: $(grep -ac 'Test Case .* passed' shots/interactions.log) passed, $(grep -ac 'Test Case .* failed' shots/interactions.log) failed ==="
+          fi
           if [ -f shots/elements-raw.log ]; then
             cp shots/elements-raw.log ci-shots/ || true
           fi
