@@ -189,4 +189,94 @@ final class RuntimeItemInteractionTests: XCTestCase {
                       "定位页未渲染任何文案或空态")
     }
 
+
+    /// 清单 #3「症状关键词打分」相关页：今日日报能打开并渲染标题与数据。
+    func testDailyReportPage() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "report"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=report）")
+
+        XCTAssertTrue(app.staticTexts["今日日报"].waitForExistence(timeout: 12), "缺少「今日日报」标题")
+        let hasEdit = app.buttons["编辑今日情况"].exists || app.staticTexts["编辑今日情况"].exists
+        XCTAssertTrue(hasEdit, "缺少「编辑今日情况」入口")
+    }
+
+    /// 清单 #6「轨迹地图」：外出记录页能打开，有标题与空态/查询入口。
+    func testLocationRecordsPage() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "locationrecords"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25),
+                      "App 未进入前台（route=locationrecords）")
+
+        XCTAssertTrue(app.staticTexts["外出记录"].waitForExistence(timeout: 12), "缺少「外出记录」标题")
+        let empty = app.staticTexts["还没有外出记录"].exists
+        let query = app.buttons["查询当前位置"].exists || app.staticTexts["查询当前位置"].exists
+        XCTAssertTrue(empty || query, "既没有空态文案也没有查询入口")
+    }
+
+    /// 清单 #12「重新解析 404 修复」：记录中心能打开。
+    func testRecordsCenterPage() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "records"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=records）")
+
+        XCTAssertTrue(app.staticTexts["记录中心"].waitForExistence(timeout: 12), "缺少「记录中心」标题")
+        XCTAssertTrue(app.staticTexts["档案完整度"].exists || app.staticTexts["过敏史"].exists,
+                      "记录中心未渲染任何档案区块")
+    }
+
+    /// 清单 #15「档案上传多选」：历史健康档案页能打开。
+    func testArchivePage() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "archive"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=archive）")
+
+        XCTAssertTrue(app.staticTexts["历史健康档案"].waitForExistence(timeout: 12),
+                      "缺少「历史健康档案」标题")
+    }
+
+
+    /// 清单 #5「分享卡隐私同步」：隐私开关可点击，且界面给出「已开启隐私脱敏」提示。
+    func testSharePrivacyToggle() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "share"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25), "App 未进入前台（route=share）")
+
+        // 初始应有隐私提示
+        let hint = app.staticTexts["已开启隐私脱敏 · 仅展示聚合信息"]
+        XCTAssertTrue(hint.waitForExistence(timeout: 12), "缺少隐私提示文案")
+
+        // 开关（elements.log 里是 rawValue 40 的元素 —— 兼容 switch / button 两种暴露方式）
+        let sw = app.switches["隐藏具体指标"]
+        let bt = app.buttons["隐藏具体指标"]
+        let toggle = sw.waitForExistence(timeout: 8) ? sw.firstMatch
+            : (bt.waitForExistence(timeout: 4) ? bt.firstMatch : nil)
+        XCTAssertNotNil(toggle, "缺少「隐藏具体指标」隐私开关")
+        if let toggle {
+            toggle.tap()
+            XCTAssertEqual(app.state, .runningForeground, "点隐私开关后 App 未保持前台")
+        }
+    }
+
+
+    /// 清单 #8「复检提醒自动创建」相关页：提醒设置能打开，含标题、安全说明与保存按钮。
+    /// 文案来自 L10n 键 `reminder.title` / `reminder.safetyNote` / `reminder.save` 的 zh-CN 值。
+    func testReminderSettingsPage() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-demoSession", "-demoRoute", "remindersettings"]
+        app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 25),
+                      "App 未进入前台（route=remindersettings）")
+
+        XCTAssertTrue(app.staticTexts["提醒设置"].waitForExistence(timeout: 12), "缺少「提醒设置」标题")
+        XCTAssertTrue(app.staticTexts["安全类提醒，始终开启（不能关闭）"].exists, "缺少安全类提醒说明")
+        let save = app.buttons["保存设置"].exists || app.staticTexts["保存设置"].exists
+        XCTAssertTrue(save, "缺少「保存设置」按钮")
+    }
+
 }
