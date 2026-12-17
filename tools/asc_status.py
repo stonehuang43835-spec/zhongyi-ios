@@ -34,6 +34,17 @@ def main():
     for b in builds.get("data") or []:
         print(f"latest build {b['attributes'].get('version')} {b['attributes'].get('processingState')} {b['id']}")
 
+    _, uploads = call("GET", f"/v1/buildUploads?filter[app]={APP}&limit=10&sort=-uploadedDate")
+    print("=== buildUploads ===")
+    for u in uploads.get("data") or []:
+        a = u["attributes"]
+        print(f"upload {a.get('cfBundleShortVersionString')} ({a.get('cfBundleVersion')}) "
+              f"state={a.get('state')} platform={a.get('platform')} created={a.get('createdDate')}")
+        st = u.get("relationships", {})
+        print("   rel:", list(st.keys())[:6])
+    if uploads.get("errors"):
+        print("buildUploads errors:", str(uploads.get("errors"))[:400])
+
     _, subs = call("GET", f"/v1/apps/{APP}/reviewSubmissions?limit=5")
     sid = None
     for s in subs.get("data") or []:
