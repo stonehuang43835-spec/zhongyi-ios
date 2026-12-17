@@ -59,7 +59,24 @@ def find_build(wait_attempts=60):
     return None
 
 
-def try_withdraw():
+def try_withdraw(version_id=""):
+    # 旧版 appStoreVersionSubmissions（历史上 DELETE = 移除在审提交）
+    for path in [f"/v1/appStoreVersions/{version_id}/appStoreVersionSubmission",
+                 f"/v1/appStoreVersionSubmissions?filter[appStoreVersion]={version_id}"]:
+        if not version_id:
+            break
+        code, resp = call("GET", path)
+        print("GET", path, "->", code, str(resp)[:300])
+        data = resp.get("data")
+        sid = None
+        if isinstance(data, list) and data:
+            sid = data[0].get("id")
+        elif isinstance(data, dict):
+            sid = data.get("id")
+        if sid:
+            code, resp = call("DELETE", f"/v1/appStoreVersionSubmissions/{sid}")
+            print("DELETE appStoreVersionSubmissions", sid, "->", code, str(resp)[:200])
+            return True
     _, subs = call("GET", f"/v1/apps/{APP}/reviewSubmissions?limit=10")
     for s in subs.get("data") or []:
         st = s["attributes"].get("state")
@@ -89,7 +106,12 @@ def ensure_version():
             print("use existing PREPARE_FOR_SUBMISSION version with other string", ver)
             return vid
     print("no PREPARE_FOR_SUBMISSION version; try withdraw in-review submissions")
-    try_withdraw()
+    wid = ""
+    for vid, ver, state, plat in vs:
+        if state in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
+            wid = vid
+            break
+    try_withdraw(wid)
     vs = list_versions()
     print("versions after withdraw:")
     for vid, ver, state, plat in vs:
