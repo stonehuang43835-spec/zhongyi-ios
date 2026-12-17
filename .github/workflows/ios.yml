@@ -17,6 +17,10 @@ on:
         type: boolean
         default: false
   push:
+    # 2026-12-17：tag 推送（ios-v*/ios-ops-*）不应触发这个 40 分钟的长 CI —— 渲染与采集只在 main 上跑。
+    # 之前只写了 paths，GitHub 对 tag push 也会触发（实测 ci-start 被 tag 推送刷新），导致 release/ops 排队。
+    branches:
+      - main
     paths:
       - "hardware/ios/**"
       - ".github/workflows/ios.yml"

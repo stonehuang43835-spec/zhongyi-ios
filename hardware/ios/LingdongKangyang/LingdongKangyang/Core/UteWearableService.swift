@@ -7,8 +7,8 @@ import UTESmartBandApi
 
 /// 玉成 Ute（RK 协议）G69 —— 独立 profile `ute_band`，与 Veepoo/CoolWear 完全隔离。
 ///
-/// 只接入真机已确认的指标方向（步数/距离/热量、心率、睡眠）；血氧/血压/呼吸
-/// 在纯鸿蒙真机实测中无回包，按设备不支持处理，不读不报。
+/// 只接入当前设备能力位声明的指标方向（步数/距离/热量、心率、睡眠、血氧、体温、HRV、压力）；
+/// 体温/HRV/压力先检查 `UTEModelDevices` 能力位再发同步指令，避免对不支持设备触发厂商错误。
 /// 累计类只产出「当日增量」：按 MAC 分桶保存当天基线，跨天/回落时归零。
 final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, CXCallObserverDelegate {
     static let profileId = "ute_band"
@@ -20,10 +20,16 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
     private var connectedFlag = false
     private var connectContinuation: CheckedContinuation<Bool, Never>?
     private var syncContinuation: CheckedContinuation<Bool, Never>?
+    private var syncSettleWorkItem: DispatchWorkItem?
+    private var syncTimeoutWorkItem: DispatchWorkItem?
     private var pendingRun: [UTEModelRunData] = []
     private var pendingHRM: [UTEModelHRMData] = []
     private var pendingSleep: [UTEModelSleepData] = []
     private var pendingOxygen: [UTEModelBloodOxygenData] = []
+    private var pendingTemperature: [UTEModelBodyTemperature] = []
+    private var pendingHRV: [UTEModelHRV] = []
+    private var pendingLocalHRV: [UTEModelHRV] = []
+    private var pendingMPF: [UTEModelMPFInfo] = []
     private let callObserver = CXCallObserver()
     private var ringingCallUUID: UUID?
 
@@ -145,29 +151,71 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
         guard isConnected, let model = connectedModel ?? client.connectedDevicesModel else {
             throw WearableError.notConnected
         }
+        let liveModel = client.connectedDevicesModel ?? model
         let mac = UteWearableService.macOf(model)
         pendingRun = []
         pendingHRM = []
         pendingSleep = []
         pendingOxygen = []
+        pendingTemperature = []
+        pendingHRV = []
+        pendingLocalHRV = []
+        pendingMPF = []
+        syncSettleWorkItem?.cancel()
+        syncSettleWorkItem = nil
+        syncTimeoutWorkItem?.cancel()
+        syncTimeoutWorkItem = nil
         let calendar = Calendar.current
         let dayStart = calendar.startOfDay(for: Date())
         let from = UteWearableService.syncTimeString(dayStart)
-        // UTEDeviceDataType 原始值：0=Steps 1=Sleep 2=HRM（见 UTEDefine.h）
-        _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 0)!)
-        _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 1)!)
-        _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 2)!)
-        // 5 = BloodOxygen（UTEDefine.h: Steps0 Sleep1 HRM2 HRM24 3 Blood4 BloodOxygen5）
-        _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 5)!)
+        let dayOnly = UteWearableService.dayKey(dayStart)
         _ = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
             syncContinuation = continuation
-            DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in
-                guard let self, let pending = self.syncContinuation else { return }
-                self.syncContinuation = nil
-                pending.resume(returning: false)
+            // UTEDeviceDataType 原始值：0=Steps 1=Sleep 2=HRM 5=BloodOxygen 15=MPF（见 UTEDefine.h）
+            _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 0)!)
+            _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 1)!)
+            _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 2)!)
+            _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 5)!)
+            // 体温/HRV/压力只在设备能力位声明支持时发起同步
+            if liveModel.isHasBodyTemperature {
+                _ = client.syncBodyTemperature(from)
             }
+            if liveModel.isHasLocalHRV {
+                _ = client.syncLocalHistoryHRV(from: dayOnly)
+            }
+            if liveModel.isHasHRVTest {
+                _ = client.syncHistoryHRV(from: dayOnly)
+            }
+            if liveModel.isHasMPF {
+                _ = client.syncDataCustomTime(from, type: UTEDeviceDataType(rawValue: 15)!)
+            }
+            let timeout = DispatchWorkItem { [weak self] in
+                self?.finishSync(false)
+            }
+            syncTimeoutWorkItem = timeout
+            DispatchQueue.main.asyncAfter(deadline: .now() + 12, execute: timeout)
         }
-        return buildSnapshot(mac: mac, model: model)
+        return buildSnapshot(mac: mac, model: liveModel)
+    }
+
+    /// 多个同步请求会各自回调 `.syncSuccess`：等最后一个回调后再静默 3 秒收尾，超时 12 秒兜底。
+    private func scheduleSyncSettle() {
+        syncSettleWorkItem?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            self?.finishSync(true)
+        }
+        syncSettleWorkItem = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: work)
+    }
+
+    private func finishSync(_ ok: Bool) {
+        syncSettleWorkItem?.cancel()
+        syncSettleWorkItem = nil
+        syncTimeoutWorkItem?.cancel()
+        syncTimeoutWorkItem = nil
+        guard let pending = syncContinuation else { return }
+        syncContinuation = nil
+        pending.resume(returning: ok)
     }
 
     private func buildSnapshot(mac: String, model: UTEModelDevices) -> WearableSnapshot {
@@ -177,13 +225,15 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
 
         // 步数/距离/热量：取车载日累计最大值 → 减去本机当天已上报基线 → 当日增量
         var totalSteps = 0
-        var totalDistance = 0.0
+        var totalDistanceMeters = 0.0
         var totalCalories = 0.0
         for run in pendingRun {
             if Int(run.totalSteps) > totalSteps { totalSteps = Int(run.totalSteps) }
-            if Double(run.distances) > totalDistance { totalDistance = Double(run.distances) }
+            // UTEModelRunData.distances 单位为米，快照与上报统一为 km
+            if Double(run.distances) > totalDistanceMeters { totalDistanceMeters = Double(run.distances) }
             if Double(run.calories) > totalCalories { totalCalories = Double(run.calories) }
         }
+        let totalDistance = totalDistanceMeters / 1000.0
         if totalSteps > 0 && totalSteps <= 150_000 {
             let base = baseline(mac: mac, key: "steps", today: today, current: totalSteps)
             let delta = max(0, totalSteps - base)
@@ -193,14 +243,14 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
         }
         if totalDistance > 0 && totalDistance <= 150 {
             let base = baselineDouble(mac: mac, key: "distance", today: today, current: totalDistance)
-            let delta = max(0, totalDistance - base)
+            let delta = ((max(0, totalDistance - base)) * 100).rounded() / 100
             if delta > 0 {
                 metrics.append(WearableMetric(type: "distance", value: delta, valueText: nil, unit: "km", startAt: now))
             }
         }
         if totalCalories > 0 && totalCalories <= 15_000 {
             let base = baselineDouble(mac: mac, key: "kcal", today: today, current: totalCalories)
-            let delta = max(0, totalCalories - base)
+            let delta = ((max(0, totalCalories - base)) * 10).rounded() / 10
             if delta > 0 {
                 metrics.append(WearableMetric(type: "active_energy", value: delta, valueText: nil, unit: "kcal", startAt: now))
             }
@@ -225,6 +275,37 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
         }
         if let spo2 = oxygen {
             metrics.append(WearableMetric(type: "spo2", value: Double(spo2), valueText: nil, unit: "%", startAt: now))
+        }
+
+        // 体温：批次里最后一个有效值（30-45℃）
+        var temperature: Double?
+        for item in pendingTemperature {
+            guard let raw = item.bodyTemperature, let value = Double(raw),
+                  value >= 30, value <= 45 else { continue }
+            temperature = (value * 10).rounded() / 10
+        }
+        if let value = temperature {
+            metrics.append(WearableMetric(type: "temperature", value: value, valueText: nil, unit: "°C", startAt: now))
+        }
+
+        // HRV：标准/本地 HRV 批次里最后一个有效值（1-300 ms）
+        var hrv: Double?
+        for item in pendingHRV + pendingLocalHRV {
+            let value = Double(item.value)
+            if value >= 1 && value <= 300 { hrv = value }
+        }
+        if let value = hrv {
+            metrics.append(WearableMetric(type: "hrv", value: value, valueText: nil, unit: "ms", startAt: now))
+        }
+
+        // 压力：取 MPF 的 pressure 字段（1-100），情绪/疲劳不单独上报
+        var stress: Int?
+        for item in pendingMPF {
+            let value = item.pressure
+            if value >= 1 && value <= 100 { stress = value }
+        }
+        if let value = stress {
+            metrics.append(WearableMetric(type: "stress", value: Double(value), valueText: nil, unit: "", startAt: now))
         }
 
         // 睡眠：深睡/浅睡/REM 分段合计（分钟），原样带分阶段文本
@@ -261,9 +342,9 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
             bloodPressure: nil,
             spo2: oxygen,
             sleepHours: sleepHours,
-            hrv: nil,
-            stress: nil,
-            temperature: nil,
+            hrv: hrv,
+            stress: stress,
+            temperature: temperature,
             activeEnergy: totalCalories > 0 ? totalCalories : nil,
             distance: totalDistance > 0 ? totalDistance : nil,
             metrics: metrics,
@@ -362,19 +443,36 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
                 pending.resume(returning: false)
             }
         case .syncSuccess:
-            if let arr = info[kUTEQueryRunData] as? [UTEModelRunData] { pendingRun = arr }
-            if let arr = info[kUTEQueryHRMData] as? [UTEModelHRMData] { pendingHRM = arr }
-            if let arr = info[kUTEQuerySleepData] as? [UTEModelSleepData] { pendingSleep = arr }
-            if let arr = info[kUTEQueryBloodOxygenData] as? [UTEModelBloodOxygenData] { pendingOxygen = arr }
-            if let pending = syncContinuation {
-                syncContinuation = nil
-                pending.resume(returning: true)
+            let payload = info ?? [:]
+            if let arr = payload[kUTEQueryRunData] as? [UTEModelRunData] { pendingRun = arr }
+            if let arr = payload[kUTEQueryHRMData] as? [UTEModelHRMData] { pendingHRM = arr }
+            if let arr = payload[kUTEQuerySleepData] as? [UTEModelSleepData] { pendingSleep = arr }
+            if let arr = payload[kUTEQueryBloodOxygenData] as? [UTEModelBloodOxygenData] { pendingOxygen = arr }
+            if let arr = payload[kUTEQueryBodyTemperature] as? [UTEModelBodyTemperature] {
+                pendingTemperature = arr
+            } else if let one = payload[kUTEQueryBodyTemperature] as? UTEModelBodyTemperature {
+                pendingTemperature = [one]
+            }
+            if let arr = payload[kUTEQueryHRV] as? [UTEModelHRV] {
+                pendingHRV = arr
+            } else if let one = payload[kUTEQueryHRV] as? UTEModelHRV {
+                pendingHRV = [one]
+            }
+            if let arr = payload[kUTEQueryLocalHRV] as? [UTEModelHRV] {
+                pendingLocalHRV = arr
+            } else if let one = payload[kUTEQueryLocalHRV] as? UTEModelHRV {
+                pendingLocalHRV = [one]
+            }
+            if let arr = payload[kUTEQueryMPF] as? [UTEModelMPFInfo] {
+                pendingMPF = arr
+            } else if let one = payload[kUTEQueryMPF] as? UTEModelMPFInfo {
+                pendingMPF = [one]
+            }
+            if syncContinuation != nil {
+                scheduleSyncSettle()
             }
         case .syncError:
-            if let pending = syncContinuation {
-                syncContinuation = nil
-                pending.resume(returning: false)
-            }
+            finishSync(false)
         default:
             break
         }
