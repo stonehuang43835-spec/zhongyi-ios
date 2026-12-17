@@ -185,7 +185,12 @@ def submit(vid):
         for path, items in errs.items():
             for e in items:
                 print(f"BLOCKER {path} {e.get('code')}: {e.get('detail')}")
-        return False
+        # 2026-12-17：vercheck 已加过 item 时再跑会冲突；若 submission 已有 item 就继续提交
+        code2, items2 = call("GET", f"/v1/reviewSubmissions/{sid}/items?limit=10")
+        if (items2.get("data") or []):
+            print("already has item, continue submit")
+        else:
+            return False
     if CHECK_ONLY:
         print("READY_TO_SUBMIT (check only)")
         return True
