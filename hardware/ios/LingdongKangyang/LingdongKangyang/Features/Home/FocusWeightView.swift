@@ -141,7 +141,7 @@ struct FocusWeightView: View {
         errorText = nil
         defer { loading = false }
         do {
-            let api = CareAPI(token: session.token, language: session.language)
+            let api = CareAPI(token: session.token ?? "", language: session.language)
             let data = try await api.focusWeights(memberId: memberId)
             items = (data["items"] as? [[String: Any]]) ?? []
         } catch {
@@ -161,7 +161,7 @@ struct FocusWeightView: View {
                 let weight = (item["weight"] as? Int) ?? Int((item["weight"] as? Double) ?? 3)
                 return ["key": key, "weight": weight]
             }
-            let api = CareAPI(token: session.token, language: session.language)
+            let api = CareAPI(token: session.token ?? "", language: session.language)
             let data = try await api.saveFocusWeights(memberId: memberId, items: payload)
             items = (data["items"] as? [[String: Any]]) ?? items
             savedText = "关注权重已保存，后续问询和异常提醒会优先关注这些指标。"

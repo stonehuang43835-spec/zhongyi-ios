@@ -131,7 +131,7 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
         connectedModel = model
         let ok = await withCheckedContinuation { (continuation: CheckedContinuation<Bool, Never>) in
             connectContinuation = continuation
-            client.connectUTEModelDevices(model)
+            client.connect(model)
             DispatchQueue.main.asyncAfter(deadline: .now() + 20) { [weak self] in
                 guard let self, let pending = self.connectContinuation else { return }
                 self.connectContinuation = nil
@@ -259,7 +259,7 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
             steps: totalSteps > 0 ? totalSteps : nil,
             heartRate: heartRate,
             bloodPressure: nil,
-            spo2: oxygen != nil ? Double(oxygen!) : nil,
+            spo2: oxygen,
             sleepHours: sleepHours,
             hrv: nil,
             stress: nil,
@@ -333,7 +333,7 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
     func disconnect() async {
         stopCallReminderIfNeeded()
         if let model = connectedModel ?? client.connectedDevicesModel {
-            _ = client.disConnectUTEModelDevices(model)
+            _ = client.disConnect(model)
         }
         connectedFlag = false
         connectedModel = nil

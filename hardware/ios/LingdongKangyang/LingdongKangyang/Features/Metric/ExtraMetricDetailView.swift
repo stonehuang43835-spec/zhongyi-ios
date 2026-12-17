@@ -123,9 +123,8 @@ struct ExtraMetricDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: days) { await model.load(session: session, metricType: metricType, days: days) }
     }
-}
 
-private var rangePicker: some View {
+    private var rangePicker: some View {
     Picker("", selection: $days) {
         Text(L10n.t("extraMetric.rangeDay", session.language)).tag(1)
         Text(L10n.t("extraMetric.rangeWeek", session.language)).tag(7)
@@ -188,6 +187,8 @@ private var dimensionsCard: some View {
             }
         }
     }
+}
+
 }
 
 private struct ExtraDailyAverage {

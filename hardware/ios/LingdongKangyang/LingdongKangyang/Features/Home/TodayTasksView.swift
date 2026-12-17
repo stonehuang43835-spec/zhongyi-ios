@@ -109,7 +109,7 @@ struct TodayTasksView: View {
         errorText = nil
         defer { loading = false }
         do {
-            let api = CareAPI(token: session.token, language: session.language)
+            let api = CareAPI(token: session.token ?? "", language: session.language)
             let data = try await api.todayTasks(memberId: memberId)
             items = (data["items"] as? [[String: Any]]) ?? []
             summary = (data["summary"] as? [String: Any]) ?? [:]
