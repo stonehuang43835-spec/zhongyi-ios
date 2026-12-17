@@ -29,7 +29,7 @@ targets:
         CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
         CFBundleDisplayName: 灵动康养云
         CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "36"
+        CFBundleVersion: "37"
         LSRequiresIPhoneOS: true
         ITSAppUsesNonExemptEncryption: false
         NSBluetoothAlwaysUsageDescription: 灵动康养云需要使用蓝牙连接您的智能穿戴设备，读取步数、心率、睡眠等健康数据
@@ -46,6 +46,9 @@ targets:
           # 2026-12-17：Release 归档用 incremental 编译（仍 -O）；
           # 默认 wholemodule -O 编译超过 60 分钟把 ios-release 打到超时（run 50056200785 / 50062129347）。
           SWIFT_COMPILATION_MODE: incremental
+          # 2026-12-17：备选 build 37 —— Release 暂用 -Onone（-O 编译 >90 分钟仍未完成，r3/r4 在跑）；
+          # 拿到可上传包先提交审核，后续可再换优化包。
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
         # 2026-12-15（第 71 轮）：Debug 配置不要求 AppIcon。
         #
         # 证据：`xcodebuild test`（Debug）会对 app target 做 thinned 编译 ——
@@ -88,7 +91,7 @@ targets:
         ENABLE_DEBUG_DYLIB: "NO"
         TARGETED_DEVICE_FAMILY: "1"
         MARKETING_VERSION: "1.0.1"
-        CURRENT_PROJECT_VERSION: "36"
+        CURRENT_PROJECT_VERSION: "37"
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: LingdongKangyang/LingdongKangyang.entitlements
