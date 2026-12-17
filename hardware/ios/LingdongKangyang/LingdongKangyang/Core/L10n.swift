@@ -814,7 +814,7 @@ enum L10n {
             "zh-CN": "就医转介单", "en": "Medical referral form", "th": "ใบส่งต่อพบแพทย์", "vi": "Phiếu chuyển khám bệnh", "id": "Surat rujukan medis", "ms": "Borang rujukan perubatan", "fil": "Form ng referral sa doktor", "km": "លិខិតបញ្ជូនទៅពេទ្យ", "lo": "ໃບສົ່ງຕໍ່ໄປພົບໝໍ", "my": "ဆေးကုသမှုလွှဲပြောင်းလွှာ"
         ],
         "firstcheck.title": [
-            "zh-CN": "今日首检", "en": "First check today", "th": "ตรวจแรกวันนี้", "vi": "Kiểm tra đầu tiên hôm nay", "id": "Pemeriksaan pertama hari ini", "ms": "Pemeriksaan pertama hari ini", "fil": "Unang check ngayon", "km": "ពិនិត្យដំបូងថ្ងៃនេះ", "lo": "ກວດຄັ້ງທຳອິດມື້ນີ້", "my": "ယနေ့ပထမဆုံးစစ်ဆေးမှု"
+            "zh-CN": "面检和舌检", "en": "Face & tongue check", "th": "ตรวจแรกวันนี้", "vi": "Kiểm tra đầu tiên hôm nay", "id": "Pemeriksaan pertama hari ini", "ms": "Pemeriksaan pertama hari ini", "fil": "Unang check ngayon", "km": "ពិនិត្យដំបូងថ្ងៃនេះ", "lo": "ກວດຄັ້ງທຳອິດມື້ນີ້", "my": "ယနေ့ပထမဆုံးစစ်ဆေးမှု"
         ],
         "firstcheck.subtitle": [
             "zh-CN": "先拍正面照，再拍舌照；分析只作日常康养参考，不作诊断。", "en": "Take a front photo first, then a tongue photo; analysis is for daily wellness reference only, not diagnosis.", "th": "ถ่ายรูปด้านหน้าก่อน แล้วถ่ายรูปลิ้น; การวิเคราะห์ใช้เป็นข้อมูลอ้างอิงเพื่อสุขภาพประจำวันเท่านั้น ไม่ใช่การวินิจฉัย", "vi": "Chụp ảnh mặt trước trước, rồi chụp ảnh lưỡi; phân tích chỉ để tham khảo chăm sóc sức khỏe hàng ngày, không phải chẩn đoán.", "id": "Ambil foto depan dulu, lalu foto lidah; analisis hanya untuk referensi kesehatan harian, bukan diagnosis.", "ms": "Ambil gambar hadapan dahulu, kemudian gambar lidah; analisis hanya untuk rujukan kesihatan harian, bukan diagnosis.", "fil": "Kumuha muna ng front photo, pagkatapos ay tongue photo; ang pagsusuri ay para sa pang-araw-araw na wellness reference lamang, hindi diagnosis.", "km": "ថតរូបខាងមុខមុន រួចថតរូបអណ្តាត; ការវិភាគគ្រាន់តែជាឯកសារយោងសម្រាប់សុខភាពប្រចាំថ្ងៃ មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ។", "lo": "ຖ່າຍຮູບດ້ານໜ້າກ່ອນ ແລ້ວຖ່າຍຮູບລີ້ນ; ການວິເຄາະແມ່ນພຽງແຕ່ອ້າງອີງສຳລັບການດູແລສຸຂະພາບປະຈຳວັນ ບໍ່ແມ່ນການວິນິດໄສ.", "my": "ရှေ့ဓာတ်ပုံအရင်ရိုက်ပါ၊ ပြီးရင် လျှာဓာတ်ပုံရိုက်ပါ; ခွဲခြမ်းစိတ်ဖြာမှုသည် နေ့စဉ်ကျန်းမာရေးစောင့်ရှောက်မှုအတွက် ရည်ညွှန်းချက်သာဖြစ်ပြီး ရောဂါရှာဖွေမှုမဟုတ်ပါ။"
@@ -832,13 +832,13 @@ enum L10n {
             "zh-CN": "正在分析…", "en": "Analyzing...", "th": "กำลังวิเคราะห์...", "vi": "Đang phân tích...", "id": "Sedang menganalisis...", "ms": "Sedang menganalisis...", "fil": "Sinusuri...", "km": "កំពុងវិភាគ...", "lo": "ກຳລັງວິເຄາະ...", "my": "ခွဲခြမ်းစိတ်ဖြာနေသည်..."
         ],
         "firstcheck.result": [
-            "zh-CN": "今日首检结果", "en": "Today's First Check Result", "th": "ผลการตรวจครั้งแรกวันนี้", "vi": "Kết quả kiểm tra đầu tiên hôm nay", "id": "Hasil pemeriksaan pertama hari ini", "ms": "Keputusan pemeriksaan pertama hari ini", "fil": "Resulta ng unang pagsusuri ngayon", "km": "លទ្ធផលពិនិត្យដំបូងថ្ងៃនេះ", "lo": "ຜົນການກວດຄັ້ງທຳອິດມື້ນີ້", "my": "ယနေ့ ပထမဆုံးစစ်ဆေးမှုရလဒ်"
+            "zh-CN": "面检和舌检结果", "en": "Face & tongue check result", "th": "ผลการตรวจครั้งแรกวันนี้", "vi": "Kết quả kiểm tra đầu tiên hôm nay", "id": "Hasil pemeriksaan pertama hari ini", "ms": "Keputusan pemeriksaan pertama hari ini", "fil": "Resulta ng unang pagsusuri ngayon", "km": "លទ្ធផលពិនិត្យដំបូងថ្ងៃនេះ", "lo": "ຜົນການກວດຄັ້ງທຳອິດມື້ນີ້", "my": "ယနေ့ ပထမဆုံးစစ်ဆေးမှုရလဒ်"
         ],
         "firstcheck.history": [
-            "zh-CN": "历史首检", "en": "Historical First Checks", "th": "ประวัติการตรวจครั้งแรก", "vi": "Lịch sử kiểm tra đầu tiên", "id": "Riwayat pemeriksaan pertama", "ms": "Sejarah pemeriksaan pertama", "fil": "Kasaysayan ng unang pagsusuri", "km": "ប្រវត្តិពិនិត្យដំបូង", "lo": "ປະຫວັດການກວດຄັ້ງທຳອິດ", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း"
+            "zh-CN": "历史面检和舌检", "en": "Face & tongue check history", "th": "ประวัติการตรวจครั้งแรก", "vi": "Lịch sử kiểm tra đầu tiên", "id": "Riwayat pemeriksaan pertama", "ms": "Sejarah pemeriksaan pertama", "fil": "Kasaysayan ng unang pagsusuri", "km": "ប្រវត្តិពិនិត្យដំបូង", "lo": "ປະຫວັດການກວດຄັ້ງທຳອິດ", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း"
         ],
         "firstcheck.none": [
-            "zh-CN": "还没有历史首检记录。", "en": "No historical first checks yet.", "th": "ยังไม่มีประวัติการตรวจครั้งแรก", "vi": "Chưa có lịch sử kiểm tra đầu tiên.", "id": "Belum ada riwayat pemeriksaan pertama.", "ms": "Tiada sejarah pemeriksaan pertama lagi.", "fil": "Wala pang kasaysayan ng unang pagsusuri.", "km": "មិនទាន់មានប្រវត្តិពិនិត្យដំបូងទេ។", "lo": "ຍັງບໍ່ມີປະຫວັດການກວດຄັ້ງທຳອິດ.", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း မရှိသေးပါ။"
+            "zh-CN": "还没有历史面检和舌检记录。", "en": "No face & tongue check history yet.", "th": "ยังไม่มีประวัติการตรวจครั้งแรก", "vi": "Chưa có lịch sử kiểm tra đầu tiên.", "id": "Belum ada riwayat pemeriksaan pertama.", "ms": "Tiada sejarah pemeriksaan pertama lagi.", "fil": "Wala pang kasaysayan ng unang pagsusuri.", "km": "មិនទាន់មានប្រវត្តិពិនិត្យដំបូងទេ។", "lo": "ຍັງບໍ່ມີປະຫວັດການກວດຄັ້ງທຳອິດ.", "my": "ပထမဆုံးစစ်ဆေးမှုမှတ်တမ်း မရှိသေးပါ။"
         ],
         "medication.eyebrow": [
             "zh-CN": "MEDICATION RECORD",
@@ -1968,6 +1968,114 @@ enum L10n {
             "lo": "ຕົວຊີ້ວັດເພີ່ມເຕີມ",
             "my": "ထပ်ဆောင်း ညွှန်ကိန်းများ"
         ],
+        "home.metrics.expand": [
+            "zh-CN": "更多/展开",
+            "en": "More",
+            "th": "เพิ่มเติม",
+            "vi": "Xem thêm",
+            "id": "Lebih banyak",
+            "ms": "Lagi",
+            "fil": "Higit pa",
+            "km": "បន្ថែម",
+            "lo": "ເພີ່ມເຕີມ",
+            "my": "ပိုမို"
+        ],
+        "home.metrics.collapse": [
+            "zh-CN": "收起",
+            "en": "Collapse",
+            "th": "ย่อ",
+            "vi": "Thu gọn",
+            "id": "Tutup",
+            "ms": "Tutup",
+            "fil": "I-collapse",
+            "km": "បង្រួម",
+            "lo": "ຫຍໍ້",
+            "my": "ခေါက်သိမ်း"
+        ],
+        "extraMetric.label.weight": [
+            "zh-CN": "体重",
+            "en": "Weight",
+            "th": "น้ำหนักตัว",
+            "vi": "Cân nặng",
+            "id": "Berat badan",
+            "ms": "Berat badan",
+            "fil": "Timbang",
+            "km": "ទម្ងន់",
+            "lo": "ນ້ຳໜັກ",
+            "my": "ကိုယ်အလေးချိန်"
+        ],
+        "extraMetric.label.bmr": [
+            "zh-CN": "基础代谢",
+            "en": "Basal metabolic rate",
+            "th": "อัตราการเผาผลาญพื้นฐาน",
+            "vi": "Chuyển hóa cơ bản",
+            "id": "Metabolisme basal",
+            "ms": "Metabolisme basal",
+            "fil": "Basal metabolismo",
+            "km": "អត្រាមេតាបូលីសមូលដ្ឋាន",
+            "lo": "ອັດຕາການເຜົາຜານອາຫານພື້ນຖານ",
+            "my": "အခြေခံဇီဝဖြစ်စဉ်နှုန်း"
+        ],
+        "extraMetric.label.visceral_fat": [
+            "zh-CN": "内脏脂肪",
+            "en": "Visceral fat",
+            "th": "ไขมันในช่องท้อง",
+            "vi": "Mỡ nội tạng",
+            "id": "Lemak visceral",
+            "ms": "Lemak viseral",
+            "fil": "Taba sa lamang-loob",
+            "km": "ខ្លាញ់ក្នុងពោះ",
+            "lo": "ໄຂມັນອ້ອມອະໄວຍະວະ",
+            "my": "ဝမ်းဗိုက်အတွင်းအဆီ"
+        ],
+        "extraMetric.unit.weight": [
+            "zh-CN": "kg",
+            "en": "kg",
+            "th": "kg",
+            "vi": "kg",
+            "id": "kg",
+            "ms": "kg",
+            "fil": "kg",
+            "km": "kg",
+            "lo": "kg",
+            "my": "kg"
+        ],
+        "extraMetric.unit.bmr": [
+            "zh-CN": "kcal",
+            "en": "kcal",
+            "th": "kcal",
+            "vi": "kcal",
+            "id": "kcal",
+            "ms": "kcal",
+            "fil": "kcal",
+            "km": "kcal",
+            "lo": "kcal",
+            "my": "kcal"
+        ],
+        "extraMetric.unit.visceral_fat": [
+            "zh-CN": "级",
+            "en": "level",
+            "th": "level",
+            "vi": "mức",
+            "id": "level",
+            "ms": "tahap",
+            "fil": "level",
+            "km": "កម្រិត",
+            "lo": "ລະດັບ",
+            "my": "အဆင့်"
+        ],
+        "extraMetric.label.pai": [
+            "zh-CN": "PAI",
+            "en": "PAI",
+            "th": "PAI",
+            "vi": "PAI",
+            "id": "PAI",
+            "ms": "PAI",
+            "fil": "PAI",
+            "km": "PAI",
+            "lo": "PAI",
+            "my": "PAI"
+        ],
         "wearable.eyebrow": [
             "zh-CN": "SMART WEARABLE",
             "en": "SMART WEARABLE",
@@ -1993,28 +2101,28 @@ enum L10n {
             "my": "Smart wearable"
         ],
         "wearable.subtitle": [
-            "zh-CN": "同时支持 Veepoo 系列（IZ18/C16 等）与 CoolWear K6 手环：扫描 / 连接 / 读取并同步到健康档案。",
-            "en": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile.",
-            "th": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile.",
-            "vi": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile.",
-            "id": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile.",
-            "ms": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile.",
-            "fil": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile.",
-            "km": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile.",
-            "lo": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile.",
-            "my": "Supports Veepoo series (IZ18/C16) and CoolWear K6: scan, connect, read and sync to your health profile."
+            "zh-CN": "支持多种智能穿戴设备 SDK：扫描 / 连接 / 读取并同步到健康档案；具体指标以当前绑定设备的实际能力为准。",
+            "en": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities.",
+            "th": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities.",
+            "vi": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities.",
+            "id": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities.",
+            "ms": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities.",
+            "fil": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities.",
+            "km": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities.",
+            "lo": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities.",
+            "my": "Supports multiple smart wearable SDKs: scan / connect / read and sync to your health profile; actual metrics follow the bound device's real capabilities."
         ],
         "wearable.footer": [
-            "zh-CN": "Veepoo：校时后读电量/步数/睡眠/心率/血压/血氧/HRV/压力/体温；CoolWear K6：读电量/计步/心率/血氧/血压。读到的指标直接同步到健康档案。",
-            "en": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile.",
-            "th": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile.",
-            "vi": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile.",
-            "id": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile.",
-            "ms": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile.",
-            "fil": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile.",
-            "km": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile.",
-            "lo": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile.",
-            "my": "Veepoo reads battery/steps/sleep/heart rate/blood pressure/SpO2/HRV/stress/temperature; CoolWear K6 reads battery/steps/heart rate/SpO2/blood pressure. Data syncs to your health profile."
+            "zh-CN": "设备连接后按实际能力读取电量、步数、睡眠、心率、血氧、血压、HRV、压力、体温等；读到的指标直接同步到健康档案。",
+            "en": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile.",
+            "th": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile.",
+            "vi": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile.",
+            "id": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile.",
+            "ms": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile.",
+            "fil": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile.",
+            "km": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile.",
+            "lo": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile.",
+            "my": "Once connected, the app reads battery, steps, sleep, heart rate, SpO2, blood pressure, HRV, stress and temperature according to the device's actual capabilities. Read metrics sync directly to your health profile."
         ],
         "wearable.notConnected": [
             "zh-CN": "设备未连接",
@@ -2293,28 +2401,28 @@ enum L10n {
             "my": "Tap a device card to connect. Recognized wearables are moved to the top after scanning."
         ],
         "wearable.k6.title": [
-            "zh-CN": "CoolWear K6 手环",
-            "en": "CoolWear K6 band",
-            "th": "CoolWear K6 band",
-            "vi": "CoolWear K6 band",
-            "id": "CoolWear K6 band",
-            "ms": "CoolWear K6 band",
-            "fil": "CoolWear K6 band",
-            "km": "CoolWear K6 band",
-            "lo": "CoolWear K6 band",
-            "my": "CoolWear K6 band"
+            "zh-CN": "其他品牌智能穿戴设备",
+            "en": "Other smart wearable devices",
+            "th": "Other smart wearable devices",
+            "vi": "Other smart wearable devices",
+            "id": "Other smart wearable devices",
+            "ms": "Other smart wearable devices",
+            "fil": "Other smart wearable devices",
+            "km": "Other smart wearable devices",
+            "lo": "Other smart wearable devices",
+            "my": "Other smart wearable devices"
         ],
         "wearable.k6.subtitle": [
-            "zh-CN": "统一扫描/连接，不再单独进入 K6 页面",
-            "en": "Unified scan/connect; no separate K6 page",
-            "th": "Unified scan/connect; no separate K6 page",
-            "vi": "Unified scan/connect; no separate K6 page",
-            "id": "Unified scan/connect; no separate K6 page",
-            "ms": "Unified scan/connect; no separate K6 page",
-            "fil": "Unified scan/connect; no separate K6 page",
-            "km": "Unified scan/connect; no separate K6 page",
-            "lo": "Unified scan/connect; no separate K6 page",
-            "my": "Unified scan/connect; no separate K6 page"
+            "zh-CN": "统一扫描/连接，无需单独入口",
+            "en": "Unified scan/connect; no separate entry",
+            "th": "Unified scan/connect; no separate entry",
+            "vi": "Unified scan/connect; no separate entry",
+            "id": "Unified scan/connect; no separate entry",
+            "ms": "Unified scan/connect; no separate entry",
+            "fil": "Unified scan/connect; no separate entry",
+            "km": "Unified scan/connect; no separate entry",
+            "lo": "Unified scan/connect; no separate entry",
+            "my": "Unified scan/connect; no separate entry"
         ],
         "wearable.k6.scan": [
             "zh-CN": "扫描附近设备 ›",
@@ -5605,16 +5713,16 @@ enum L10n {
             "my": "Done (nothing bound or uploaded)."
         ],
         "probe.note": [
-            "zh-CN": "说明：iOS 未接入玉成 SDK，因此不展示厂商私有能力位；能力以设备连接后上报的 profile 为准。",
-            "en": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection.",
-            "th": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection.",
-            "vi": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection.",
-            "id": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection.",
-            "ms": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection.",
-            "fil": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection.",
-            "km": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection.",
-            "lo": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection.",
-            "my": "Note: iOS does not include the Yucheng SDK, so vendor-private capability flags are not shown. Capabilities follow the profile reported after connection."
+            "zh-CN": "说明：iOS 不展示厂商私有能力位；能力以设备连接后上报的 profile 为准。",
+            "en": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection.",
+            "th": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection.",
+            "vi": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection.",
+            "id": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection.",
+            "ms": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection.",
+            "fil": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection.",
+            "km": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection.",
+            "lo": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection.",
+            "my": "Note: iOS does not show vendor-private capability flags; capabilities follow the profile reported after connection."
         ],
         "probe.item.bluetooth": [
             "zh-CN": "蓝牙授权",
@@ -7465,28 +7573,28 @@ enum L10n {
             "my": "Done"
         ],
         "firstCheck.eyebrow": [
-            "zh-CN": "FIRST CHECK",
-            "en": "FIRST CHECK",
-            "th": "FIRST CHECK",
-            "vi": "FIRST CHECK",
-            "id": "FIRST CHECK",
-            "ms": "FIRST CHECK",
-            "fil": "FIRST CHECK",
-            "km": "FIRST CHECK",
-            "lo": "FIRST CHECK",
-            "my": "FIRST CHECK"
+            "zh-CN": "FACE & TONGUE CHECK",
+            "en": "FACE & TONGUE CHECK",
+            "th": "FACE & TONGUE CHECK",
+            "vi": "FACE & TONGUE CHECK",
+            "id": "FACE & TONGUE CHECK",
+            "ms": "FACE & TONGUE CHECK",
+            "fil": "FACE & TONGUE CHECK",
+            "km": "FACE & TONGUE CHECK",
+            "lo": "FACE & TONGUE CHECK",
+            "my": "FACE & TONGUE CHECK"
         ],
         "firstCheck.title": [
-            "zh-CN": "今日首检",
-            "en": "Today's first check",
-            "th": "Today's first check",
-            "vi": "Today's first check",
-            "id": "Today's first check",
-            "ms": "Today's first check",
-            "fil": "Today's first check",
-            "km": "Today's first check",
-            "lo": "Today's first check",
-            "my": "Today's first check"
+            "zh-CN": "面检和舌检",
+            "en": "Face & tongue check",
+            "th": "Face & tongue check",
+            "vi": "Face & tongue check",
+            "id": "Face & tongue check",
+            "ms": "Face & tongue check",
+            "fil": "Face & tongue check",
+            "km": "Face & tongue check",
+            "lo": "Face & tongue check",
+            "my": "Face & tongue check"
         ],
         "firstCheck.intro": [
             "zh-CN": "拍一张正面照和一张舌照，由 AI 生成今日康养判断；结果仅作参考，不构成诊断。",
@@ -7537,7 +7645,7 @@ enum L10n {
             "my": "Result"
         ],
         "firstCheck.start": [
-            "zh-CN": "开始首检",
+            "zh-CN": "开始面检和舌检",
             "en": "Start check",
             "th": "Start check",
             "vi": "Start check",
@@ -7549,7 +7657,7 @@ enum L10n {
             "my": "Start check"
         ],
         "firstCheck.startHint": [
-            "zh-CN": "准备好了就点「开始首检」。小安会先帮您拍正面照，再拍舌照，每张中间都会倒计时。",
+            "zh-CN": "准备好了就点「开始面检和舌检」。小安会先帮您拍正面照，再拍舌照，每张中间都会倒计时。",
             "en": "Tap Start when ready. You will take a face photo then a tongue photo, each with a 5-second countdown.",
             "th": "Tap Start when ready. You will take a face photo then a tongue photo, each with a 5-second countdown.",
             "vi": "Tap Start when ready. You will take a face photo then a tongue photo, each with a 5-second countdown.",
@@ -7633,7 +7741,7 @@ enum L10n {
             "my": "Next"
         ],
         "firstCheck.analyzing": [
-            "zh-CN": "首检完成，正在分析…",
+            "zh-CN": "面检和舌检完成，正在分析…",
             "en": "Photos captured, analyzing…",
             "th": "Photos captured, analyzing…",
             "vi": "Photos captured, analyzing…",
@@ -7645,7 +7753,7 @@ enum L10n {
             "my": "Photos captured, analyzing…"
         ],
         "firstCheck.analyzingHint": [
-            "zh-CN": "首检正在后台分析，可以离开此页面，回来即可查看结果。",
+            "zh-CN": "面检和舌检正在后台分析，可以离开此页面，回来即可查看结果。",
             "en": "Analysis runs in the background. You may leave this page and come back for the result.",
             "th": "Analysis runs in the background. You may leave this page and come back for the result.",
             "vi": "Analysis runs in the background. You may leave this page and come back for the result.",
@@ -7657,7 +7765,7 @@ enum L10n {
             "my": "Analysis runs in the background. You may leave this page and come back for the result."
         ],
         "firstCheck.result.title": [
-            "zh-CN": "今日首检结果",
+            "zh-CN": "面检和舌检结果",
             "en": "Today's result",
             "th": "Today's result",
             "vi": "Today's result",
@@ -7693,7 +7801,7 @@ enum L10n {
             "my": "Restart"
         ],
         "firstCheck.history": [
-            "zh-CN": "历史首检",
+            "zh-CN": "历史面检和舌检",
             "en": "History",
             "th": "History",
             "vi": "History",
@@ -7705,7 +7813,7 @@ enum L10n {
             "my": "History"
         ],
         "firstCheck.history.empty": [
-            "zh-CN": "还没有历史首检记录。",
+            "zh-CN": "还没有历史面检和舌检记录。",
             "en": "No records yet.",
             "th": "No records yet.",
             "vi": "No records yet.",
@@ -8508,5 +8616,90 @@ enum L10n {
             "lo": "ອະນຸຍາດບໍ່ສຳເລັດ:",
             "my": "ခွင့်ပြုမရပါ:"
         ],
+        "extraMetric.rangeDay": [
+            "zh-CN": "日",
+            "en": "Day",
+            "th": "วัน",
+            "vi": "Ngày",
+            "id": "Hari",
+            "ms": "Hari",
+            "fil": "Araw",
+            "km": "ថ្ងៃ",
+            "lo": "ມື້",
+            "my": "နေ့"
+        ],
+        "extraMetric.rangeWeek": [
+            "zh-CN": "周",
+            "en": "Week",
+            "th": "สัปดาห์",
+            "vi": "Tuần",
+            "id": "Minggu",
+            "ms": "Minggu",
+            "fil": "Linggo",
+            "km": "សប្តាហ៍",
+            "lo": "ອາທິດ",
+            "my": "ရက်သတ္တပတ်"
+        ],
+        "extraMetric.rangeMonth": [
+            "zh-CN": "月",
+            "en": "Month",
+            "th": "เดือน",
+            "vi": "Tháng",
+            "id": "Bulan",
+            "ms": "Bulan",
+            "fil": "Buwan",
+            "km": "ខែ",
+            "lo": "ເດືອນ",
+            "my": "လ"
+        ],
+        "extraMetric.dayCompare": [
+            "zh-CN": "天级对比",
+            "en": "Daily comparison",
+            "th": "เปรียบเทียบรายวัน",
+            "vi": "So sánh theo ngày",
+            "id": "Perbandingan harian",
+            "ms": "Perbandingan harian",
+            "fil": "Paghahambing araw-araw",
+            "km": "ការប្រៀបធៀបប្រចាំថ្ងៃ",
+            "lo": "ການປຽບທຽບປະຈຳວັນ",
+            "my": "နေ့စဉ်နှိုင်းယှဉ်ချက်"
+        ],
+        "extraMetric.dimensions": [
+            "zh-CN": "多维分析",
+            "en": "Multi-dimensional analysis",
+            "th": "การวิเคราะห์หลายมิติ",
+            "vi": "Phân tích đa chiều",
+            "id": "Analisis multidimensi",
+            "ms": "Analisis pelbagai dimensi",
+            "fil": "Pagsusuri na multi-dimensional",
+            "km": "ការវិភាគពហុវិមាត្រ",
+            "lo": "ການວິເຄາະຫຼາຍມິຕິ",
+            "my": "ဘက်စုံခွဲခြမ်းစိတ်ဖြာမှု"
+        ],
+        "extraMetric.latestValue": [
+            "zh-CN": "最新值",
+            "en": "Latest value",
+            "th": "ค่าล่าสุด",
+            "vi": "Giá trị mới nhất",
+            "id": "Nilai terbaru",
+            "ms": "Nilai terkini",
+            "fil": "Pinakabagong halaga",
+            "km": "តម្លៃចុងក្រោយ",
+            "lo": "ຄ່າຫຼ້າສຸດ",
+            "my": "နောက်ဆုံးတန်ဖိုး"
+        ],
+        "extraMetric.baseline30d": [
+            "zh-CN": "个人 30 天基线",
+            "en": "Personal 30-day baseline",
+            "th": "ค่าพื้นฐานส่วนตัว 30 วัน",
+            "vi": "Đường cơ sở cá nhân 30 ngày",
+            "id": "Garis dasar pribadi 30 hari",
+            "ms": "Garis asas peribadi 30 hari",
+            "fil": "Personal na 30-araw na baseline",
+            "km": "មូលដ្ឋានផ្ទាល់ខ្លួន 30 ថ្ងៃ",
+            "lo": "ພື້ນຖານສ່ວນຕົວ 30 ມື້",
+            "my": "ကိုယ်ပိုင် ရက် 30 အခြေခံ"
+        ],
+
     ]
 }

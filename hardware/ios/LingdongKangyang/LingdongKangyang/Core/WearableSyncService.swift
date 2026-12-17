@@ -50,6 +50,7 @@ final class WearableSyncService {
     private func platform(for device: WearableDevice) -> String {
         if device.profileId == "apple_health" { return "apple_health" }
         if device.profileId.hasPrefix("coolwear") { return "coolwear" }
+        if device.profileId.hasPrefix("ute") { return "ute" }
         return "veepoo"
     }
 
@@ -74,7 +75,19 @@ final class WearableSyncService {
         let created = APIClient.dict(try await APIClient.payload(
             "/api/v1/devices",
             method: "POST",
-            body: ["member_id": memberId, "name": device.name, "platform": platform(for: device)],
+            body: {
+                var body: [String: Any] = [
+                    "member_id": memberId,
+                    "name": device.name,
+                    "platform": platform(for: device),
+                    "external_id": device.id,
+                ]
+                if device.profileId == "ute_band" {
+                    body["device_model"] = "G69"
+                    body["profile_id"] = "ute_band"
+                }
+                return body
+            }(),
             token: token, language: language))
         guard let id = created.str("id") ?? created.str("device_id"), !id.isEmpty else {
             throw WearableError.deviceBusy

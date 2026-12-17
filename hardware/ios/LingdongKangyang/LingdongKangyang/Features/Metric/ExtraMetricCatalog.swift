@@ -20,6 +20,12 @@ struct ExtraMetricCatalog {
         "respiratory_rate", "sleep_apnea", "ecg",
     ]
 
+    /// 首页动态指标额外支持的类型（后端能力位/已上报数据可返回，不在「更多指标」原目录）。
+    static let supplementalTypes: [String] = ["weight", "bmr", "visceral_fat", "pai"]
+
+    /// `MetricKey` 之外、本目录可识别并渲染的全部类型。
+    static let allTypes: [String] = types + supplementalTypes
+
     /// 对齐 Android `extraLabel()`；走 L10n，未翻译语言回退 zh-CN。
     static func label(_ type: String, _ language: String) -> String {
         let key = "extraMetric.label." + type
@@ -49,6 +55,10 @@ struct ExtraMetricCatalog {
         case "respiratory_rate": return "wind"
         case "sleep_apnea": return "moon.zzz.fill"
         case "ecg": return "waveform.path.ecg"
+        case "weight": return "scalemass.fill"
+        case "bmr": return "flame.fill"
+        case "visceral_fat": return "figure.stand"
+        case "pai": return "figure.run"
         default: return "chart.bar.fill"
         }
     }

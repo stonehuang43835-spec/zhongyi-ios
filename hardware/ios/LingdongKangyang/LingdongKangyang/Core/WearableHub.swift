@@ -8,6 +8,7 @@ final class WearableHub: WearableService {
     /// `CoolWearWearableService` 只在 canImport(BluetoothLibrary) 时存在，
     /// 因此**声明处不能直接实例化**，必须在 init 内按条件编译赋值。
     private let coolwear: WearableService
+    private let ute: WearableService
 
     /// 生理期读取闭包（真机时注入；模拟器无 BLE SDK 时为 nil）。
     /// 用闭包是为了让 `readDeviceFemale` 的签名不引用条件编译类型。
@@ -24,6 +25,11 @@ final class WearableHub: WearableService {
         #else
         coolwear = UnavailableWearableService()
         #endif
+        #if canImport(UTESmartBandApi) && !targetEnvironment(simulator)
+        ute = UteWearableService()
+        #else
+        ute = UnavailableWearableService()
+        #endif
         #if canImport(VeepooBleSDK) && !targetEnvironment(simulator)
         // 真机：把 Veepoo 的读取能力包成闭包（类型只在真机存在）
         if let v = veepoo as? VeepooWearableService {
@@ -34,11 +40,12 @@ final class WearableHub: WearableService {
     private var active: WearableService?
 
     var isConnected: Bool {
-        veepoo.isConnected || coolwear.isConnected
+        veepoo.isConnected || coolwear.isConnected || ute.isConnected
     }
 
     private func service(for device: WearableDevice) -> WearableService {
-        device.profileId.hasPrefix("coolwear") ? coolwear : veepoo
+        if device.profileId.hasPrefix("ute") { return ute }
+        return device.profileId.hasPrefix("coolwear") ? coolwear : veepoo
     }
 
     func scan() async throws -> [WearableDevice] {
@@ -50,8 +57,9 @@ final class WearableHub: WearableService {
         }
         async let veepooDevices = try? veepoo.scan()
         async let coolwearDevices = try? coolwear.scan()
-        let (v, c) = await (veepooDevices, coolwearDevices)
-        let combined = (v ?? []) + (c ?? [])
+        async let uteDevices = try? ute.scan()
+        let (v, c, u) = await (veepooDevices, coolwearDevices, uteDevices)
+        let combined = (v ?? []) + (c ?? []) + (u ?? [])
         if combined.isEmpty {
             if CBManager.authorization == .notDetermined { throw WearableError.bluetoothDenied }
         }
@@ -74,8 +82,13 @@ final class WearableHub: WearableService {
             try await veepoo.connect(mac: normalized, nameHint: nameHint)
             active = veepoo
         } catch {
-            try await coolwear.connect(mac: normalized, nameHint: nameHint)
-            active = coolwear
+            do {
+                try await coolwear.connect(mac: normalized, nameHint: nameHint)
+                active = coolwear
+            } catch {
+                try await ute.connect(mac: normalized, nameHint: nameHint)
+                active = ute
+            }
         }
     }
 
@@ -127,6 +140,7 @@ final class WearableHub: WearableService {
     func disconnect() async {
         await veepoo.disconnect()
         await coolwear.disconnect()
+        await ute.disconnect()
         active = nil
     }
 

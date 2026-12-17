@@ -20,7 +20,7 @@ final class ElementDumpTests: XCTestCase {
     /// `_scratch/list_demo_routes.py` 可自动导出这个数组。</p>
     private static let routes: [String] = [
         // 用户端 · 健康与档案
-        "metric", "health", "realtimevoice", "unifieduser", "voicerobot", "smsauth", "permissionsetup", "mycare", "login", "followupplan", "devicepwdsetup", "coachregistration", "diseasestrategy", "tongue", "records", "archive", "history",
+        "metric", "health", "focusweight", "realtimevoice", "unifieduser", "voicerobot", "smsauth", "permissionsetup", "mycare", "login", "followupplan", "devicepwdsetup", "coachregistration", "diseasestrategy", "tongue", "records", "archive", "history",
         // 用户端 · 会员与资产
         "membership", "tokens", "referral", "share",
         // 用户端 · 设备

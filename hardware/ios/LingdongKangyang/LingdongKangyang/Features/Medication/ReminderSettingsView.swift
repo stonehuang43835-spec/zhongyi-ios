@@ -165,7 +165,7 @@ final class ReminderSettingsModel: ObservableObject {
 
     /// 14 类提醒的键与中文兜底名（真实名称优先用后端 supported_items）
     private static let itemOrder: [(String, String)] = [
-        ("morning_greeting", "晨间问候"), ("first_check", "今日首检提醒"),
+        ("morning_greeting", "晨间问候"), ("first_check", "今日面检和舌检提醒"),
         ("breakfast_advice", "早餐建议"), ("exercise_advice", "运动建议"),
         ("health_anomaly", "健康异常提醒"), ("follow_up", "复查提醒"),
         ("medication", "服药提醒"), ("sedentary", "久坐提醒"),
@@ -202,6 +202,17 @@ final class ReminderSettingsModel: ObservableObject {
         objectWillChange.send()
     }
 
+    /// 把统一提醒设置里的 sedentary 开关/通道镜像到本地 AppStorage（后台设置页也读这些键）。
+    /// 服务端是唯一事实来源；这样“提醒设置=文字”后，本地久坐语音播报也同步关闭。
+    private func mirrorSedentaryLocal() {
+        let on = enabled["sedentary"] ?? true
+        let voice = (channels["sedentary"] ?? "voice") != "text"
+        UserDefaults.standard.set(on, forKey: "sedentary_reminder_enabled")
+        UserDefaults.standard.set(on, forKey: "monitor.sedentary")
+        UserDefaults.standard.set(voice, forKey: "sedentary_voice_enabled")
+        UserDefaults.standard.set(voice, forKey: "monitor.sedentary_voice")
+    }
+
     func load(session: SessionStore) async {
         memberId = session.memberId ?? ""
         guard !memberId.isEmpty else { return }
@@ -232,6 +243,7 @@ final class ReminderSettingsModel: ObservableObject {
                 built.append(ReminderGroupModel(key: gkey, label: glabel, items: list))
             }
             groups = built
+            mirrorSedentaryLocal()
         } catch {
             toast = APIClient.clean("\(error)")
             toastIsError = true
@@ -259,6 +271,7 @@ final class ReminderSettingsModel: ObservableObject {
                 token: session.token, language: session.language)
             toast = L10n.t("reminder.saved", session.language)
             toastIsError = false
+            mirrorSedentaryLocal()
         } catch {
             toast = APIClient.clean("\(error)")
             toastIsError = true

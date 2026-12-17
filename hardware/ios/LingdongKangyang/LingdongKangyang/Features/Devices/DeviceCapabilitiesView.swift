@@ -1,4 +1,4 @@
-﻿import SwiftUI
+import SwiftUI
 
 /// 设备能力 / 更多查看：对照 Android `DeviceCapabilitiesActivity`。
 /// SDK 能力位只有在真实连接设备后才可读取；未连接时展示产品能力矩阵与接入通道，不伪造“支持/不支持”。
@@ -9,24 +9,12 @@ struct DeviceCapabilitiesView: View {
     @State private var loading = false
     @State private var errorText: String?
 
-    private let channels: [(String, String, String)] = [
-        ("IZ18 智能戒指", "Veepoo / HBandSDK", "心率 · 血氧 · 血压 · HRV · 压力 · MET · 睡眠 · ECG"),
-        ("C16 智能手环", "Veepoo / HBandSDK", "心率 · 血氧 · 睡眠 · 步数/卡路里/距离"),
-        ("CoolWear K6", "Coolwear BlueSDK", "已接入扫描/连接与实时数据读取"),
-        ("玉成 YC 系列", "Veepoo 兼容通道", "密码 0000 连接，读步数与睡眠")
-    ]
-
-    private let iz18: [(String, Bool, String)] = [
-        ("心率", true, "光电估算"),
-        ("血氧", true, "光电估算"),
-        ("血压", true, "周期估算，静息可点测"),
-        ("HRV", true, "趋势参考"),
-        ("压力", true, "0–100"),
-        ("MET", true, "活动强度"),
-        ("睡眠", true, "夜间 + 午睡"),
-        ("步数 / 卡路里 / 距离", true, "当日累计"),
-        ("ECG", true, "SDK 原生测量"),
-        ("体温", false, "该固件 UNSUPPORT，不调用")
+    private let sdkChannels: [(String, String)] = [
+        ("Veepoo / HBand SDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准"),
+        ("CoolWear BlueSDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准"),
+        ("Yucheng SDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准"),
+        ("Ute (RK) SDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准"),
+        ("Starmax / Runmefit GATT", "已接入系统 GATT 扫描 / 连接；具体指标以当前设备实际能力位为准")
     ]
 
     var body: some View {
@@ -35,11 +23,10 @@ struct DeviceCapabilitiesView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     PageHeader(eyebrow: "CAPABILITIES", title: "设备能力 / 更多查看",
-                               subtitle: "当前账号下的可穿戴设备、接入通道与产品能力矩阵。")
+                               subtitle: "当前账号下的智能穿戴设备与接入通道；具体指标以当前绑定设备的实际能力为准。")
                     currentDeviceCard
                     sdkCard
                     channelsCard
-                    iz18Card
                     Text("能力位以设备固件实际返回为准；固件声明不支持的项目不会调用，也不会显示“可测量”。")
                         .font(.system(size: 11))
                         .foregroundStyle(Tokens.sub)
@@ -86,7 +73,7 @@ struct DeviceCapabilitiesView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: 6) {
                 SectionTitle(title: "已连接设备的 SDK 能力位")
-                Text("未连接设备，能力位暂不可读取。连接后在「玉成戒指」页会显示设备实际支持的功能；不支持的项目不会出现在首页与测量页。")
+                Text("未连接设备，能力位暂不可读取。连接后在「智能穿戴设备」页会显示设备实际支持的功能；不支持的项目不会出现在首页与测量页。")
                     .font(.system(size: 12))
                     .foregroundStyle(Tokens.sub)
                     .fixedSize(horizontal: false, vertical: true)
@@ -97,48 +84,22 @@ struct DeviceCapabilitiesView: View {
     private var channelsCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(title: "支持的产品与接入通道")
-                ForEach(Array(channels.enumerated()), id: \.offset) { _, channel in
+                SectionTitle(title: "支持的 SDK 接入通道")
+                Text("仅列出已接入的 SDK；具体设备型号和可用指标以当前账号实际绑定的设备为准。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                ForEach(Array(sdkChannels.enumerated()), id: \.offset) { _, channel in
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack {
-                            Text(channel.0)
-                                .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(Tokens.ink)
-                            Spacer()
-                            Text(channel.1)
-                                .font(.system(size: 10))
-                                .foregroundStyle(Tokens.purpleDeep)
-                        }
-                        Text(channel.2)
-                            .font(.system(size: 11))
-                            .foregroundStyle(Tokens.sub)
+                        Text(channel.0)
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Tokens.ink)
+                        Text(channel.1)
+                            .font(.system(size: 10))
+                            .foregroundStyle(Tokens.purpleDeep)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.vertical, 3)
-                }
-            }
-        }
-    }
-
-    private var iz18Card: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: 8) {
-                SectionTitle(title: "IZ18 规格功能矩阵（产品参数表）")
-                ForEach(Array(iz18.enumerated()), id: \.offset) { _, item in
-                    HStack(alignment: .top) {
-                        Text(item.0)
-                            .font(.system(size: 12))
-                            .foregroundStyle(Tokens.ink)
-                            .frame(width: 130, alignment: .leading)
-                        Text(item.1 ? "支持" : "不支持")
-                            .font(.system(size: 11, weight: .medium))
-                            .foregroundStyle(item.1 ? Tokens.green : Tokens.sub)
-                            .frame(width: 48, alignment: .leading)
-                        Text(item.2)
-                            .font(.system(size: 10))
-                            .foregroundStyle(Tokens.sub)
-                        Spacer()
-                    }
                 }
             }
         }

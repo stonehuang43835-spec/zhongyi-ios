@@ -31,6 +31,8 @@ struct ExtraMetricDetailView: View {
 
     @StateObject private var model = ExtraMetricModel()
 
+    @State private var days = 30
+
     private var label: String {
         metricLabel.isEmpty ? metricType : metricLabel
     }
@@ -63,6 +65,8 @@ struct ExtraMetricDetailView: View {
                                         .foregroundStyle(Tokens.sub)
                                 }
 
+                                rangePicker
+
                                 if model.points.count >= 2 {
                                     // MetricLineChart 自带 160 高度，不要再套 frame。
                                     MetricLineChart(points: model.points)
@@ -92,7 +96,13 @@ struct ExtraMetricDetailView: View {
                         }
                     }
 
-                    if let raw = model.latestValueText, !raw.isEmpty, model.points.isEmpty {
+                    if !model.dimensionRows(unit: metricUnit, language: session.language).isEmpty {
+                dimensionsCard
+            }
+            if days > 1 && !dailyAverages.isEmpty {
+                dailyStrip
+            }
+            if let raw = model.latestValueText, !raw.isEmpty, model.points.isEmpty {
                         HeroCard {
                             VStack(alignment: .leading, spacing: 6) {
                                 SectionTitle(title: L10n.t("extraMetric.rawTitle", session.language))
@@ -107,12 +117,83 @@ struct ExtraMetricDetailView: View {
                 .padding(Tokens.padding)
                 .padding(.bottom, 28)
             }
-            .refreshable { await model.load(session: session, metricType: metricType) }
+            .refreshable { await model.load(session: session, metricType: metricType, days: days) }
         }
         .navigationTitle(label)
         .navigationBarTitleDisplayMode(.inline)
-        .task { await model.load(session: session, metricType: metricType) }
+        .task(id: days) { await model.load(session: session, metricType: metricType, days: days) }
     }
+}
+
+private var rangePicker: some View {
+    Picker("", selection: $days) {
+        Text(L10n.t("extraMetric.rangeDay", session.language)).tag(1)
+        Text(L10n.t("extraMetric.rangeWeek", session.language)).tag(7)
+        Text(L10n.t("extraMetric.rangeMonth", session.language)).tag(30)
+    }
+    .pickerStyle(.segmented)
+}
+
+private var dailyAverages: [ExtraDailyAverage] {
+    var buckets: [String: [Double]] = [:]
+    for point in model.points {
+        let day = String(point.label.prefix(10))
+        buckets[day, default: []].append(point.value)
+    }
+    return buckets.keys.sorted().map { key in
+        let list = buckets[key] ?? []
+        let label = key.count >= 10 ? String(key.suffix(5)) : key
+        return ExtraDailyAverage(day: label,
+            avg: list.reduce(0, +) / Double(max(list.count, 1)), count: list.count)
+    }
+}
+
+private var dailyStrip: some View {
+    HeroCard {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(title: L10n.t("extraMetric.dayCompare", session.language))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(dailyAverages, id: \.day) { item in
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(item.day)
+                                .font(.system(size: 11))
+                                .foregroundStyle(Tokens.sub)
+                            Text(String(format: "%.1f %@", item.avg, metricUnit))
+                                .font(.system(size: 17, weight: .semibold))
+                                .foregroundStyle(Tokens.ink)
+                        }
+                        .frame(width: 78, alignment: .leading)
+                        .padding(10)
+                        .background(Tokens.background)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                }
+            }
+        }
+    }
+}
+
+private var dimensionsCard: some View {
+    HeroCard {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionTitle(title: L10n.t("extraMetric.dimensions", session.language))
+            ForEach(Array(model.dimensionRows(unit: metricUnit,
+                language: session.language).enumerated()), id: \.offset) { _, row in
+                HStack {
+                    Text(row.0).font(.system(size: 12)).foregroundStyle(Tokens.sub)
+                    Spacer()
+                    Text(row.1).font(.system(size: 13, weight: .medium)).foregroundStyle(Tokens.ink)
+                }
+            }
+        }
+    }
+}
+
+private struct ExtraDailyAverage {
+    let day: String
+    let avg: Double
+    let count: Int
 }
 
 // MARK: - 模型
@@ -125,24 +206,47 @@ final class ExtraMetricModel: ObservableObject {
     @Published var loading = false
     @Published var errorText: String?
 
+    private var baselineAverage = 0.0
+    private var baselineCount = 0
+
     private var recordCount = 0
     private var average = 0.0
     private var minimum = 0.0
     private var maximum = 0.0
 
     /// 对齐 Android `load()` + `render()`：固定 30 天 / 500 条，按 metric_type 过滤。
-    func load(session: SessionStore, metricType: String) async {
+    func load(session: SessionStore, metricType: String, days: Int) async {
         guard let memberId = session.memberId, !memberId.isEmpty else {
             errorText = L10n.t("extraMetric.noMember", session.language)
             return
         }
         loading = true
         errorText = nil
+        baselineAverage = 0
+        baselineCount = 0
         defer { loading = false }
         do {
             let items = try await session.api.wearableMetrics(
-                memberId: memberId, days: 30, limit: 500, metricType: metricType)
+                memberId: memberId, days: days, limit: 500, metricType: metricType)
             render(items, metricType: metricType)
+            if days == 30 {
+                baselineAverage = average
+                baselineCount = recordCount
+            } else {
+                let history = (try? await session.api.wearableMetrics(
+                    memberId: memberId, days: 30, limit: 500, metricType: metricType)) ?? []
+                var sum = 0.0
+                var count = 0
+                for item in history {
+                    if (item.str("metric_type") ?? "") != metricType { continue }
+                    if let value = item.num("value"), value != 0 {
+                        sum += value
+                        count += 1
+                    }
+                }
+                baselineAverage = count > 0 ? sum / Double(count) : 0
+                baselineCount = count
+            }
         } catch {
             errorText = L10n.t("extraMetric.loadFailed", session.language)
                 + "：" + APIClient.clean(error.localizedDescription)
@@ -186,6 +290,22 @@ final class ExtraMetricModel: ObservableObject {
         minimum = values.min() ?? 0
         maximum = values.max() ?? 0
         points = zip(values, labels).map { MetricPoint(value: $0.0, label: $0.1) }
+    }
+
+    func dimensionRows(unit: String, language: String) -> [(String, String)] {
+        guard recordCount > 0 else { return [] }
+        var rows: [(String, String)] = [
+            (L10n.t("extraMetric.latestValue", language), headline(unit: unit)),
+            (L10n.t("extraMetric.avg", language), String(format: "%.1f %@", average, unit)),
+            (L10n.t("extraMetric.min", language), String(format: "%.1f %@", minimum, unit)),
+            (L10n.t("extraMetric.max", language), String(format: "%.1f %@", maximum, unit)),
+            (L10n.t("extraMetric.count", language), "\(recordCount)")
+        ]
+        if baselineCount >= 3 {
+            rows.append((L10n.t("extraMetric.baseline30d", language),
+                String(format: "%.1f %@", baselineAverage, unit)))
+        }
+        return rows
     }
 
     func headline(unit: String) -> String {

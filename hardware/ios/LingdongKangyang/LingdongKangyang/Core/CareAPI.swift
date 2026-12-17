@@ -94,4 +94,24 @@ struct CareAPI {
             "/api/v1/first-check/history?limit=7", token: token, language: language))
         return (data["items"] as? [[String: Any]]) ?? []
     }
+
+    // 2026-12-16 用户需求：首页按日待办（面检和舌检/三餐/复检）与建档后关注权重。
+    func todayTasks(memberId: String) async throws -> [String: Any] {
+        APIClient.dict(try await APIClient.payload(
+            "/api/v1/records/members/\(memberId)/today-tasks",
+            token: token, language: language))
+    }
+
+    func focusWeights(memberId: String) async throws -> [String: Any] {
+        APIClient.dict(try await APIClient.payload(
+            "/api/v1/records/members/\(memberId)/focus-weights",
+            token: token, language: language))
+    }
+
+    func saveFocusWeights(memberId: String, items: [[String: Any]]) async throws -> [String: Any] {
+        APIClient.dict(try await APIClient.payload(
+            "/api/v1/records/members/\(memberId)/focus-weights",
+            method: "PUT", body: ["items": items],
+            token: token, language: language))
+    }
 }

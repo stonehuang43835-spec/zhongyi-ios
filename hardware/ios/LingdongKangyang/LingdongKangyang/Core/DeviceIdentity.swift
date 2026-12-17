@@ -81,13 +81,7 @@ final class DeviceIdentity {
 
         /// 画像展示名（对齐 Android `savedProfileLabel()`）。
         var profileLabel: String {
-            switch profileId {
-            case "veepoo_iz18": return "IZ18 智能戒指"
-            case "veepoo_c16": return "C16 智能手环"
-            case "yucheng_ring": return "玉成智能戒指"
-            case "coolwear_k6": return "CoolWear K6 手环"
-            default: return "智能穿戴设备"
-            }
+            return "智能穿戴设备"
         }
     }
 

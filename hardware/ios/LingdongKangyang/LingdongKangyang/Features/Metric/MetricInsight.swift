@@ -347,7 +347,7 @@ enum MetricInsightBuilder {
     private static func notes(for metric: MetricKey) -> [String] {
         var notes = ["可穿戴设备为光电/体表估算，不是临床测量值；异常请以医院检测为准。"]
         if metric == .temperature {
-            notes.append("IZ18 不支持体温；仅支持体温的型号会显示该指标。")
+            notes.append("当前设备不支持体温；仅支持体温的设备会显示该指标。")
         }
         if metric == .sleep {
             notes.append("睡眠分期由设备算法估算；午睡与整夜分开记录，不能相加。")

@@ -53,7 +53,11 @@ struct PrivateKbView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: 8) {
                 SectionTitle(title: "问我的私库")
-                InputField(placeholder: "例如：我的检查报告里哪项偏高？", text: $query)
+                Text("只检索私有库，不做康养分析；需要公共康养知识库+完整健康档案分析请使用问询页。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(Tokens.sub)
+                    .fixedSize(horizontal: false, vertical: true)
+                InputField(placeholder: "例如：我的资料里提到过哪些饮食记录？", text: $query)
                 Button {
                     Task { await ask() }
                 } label: {

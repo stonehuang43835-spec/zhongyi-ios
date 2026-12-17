@@ -155,7 +155,8 @@ struct VoiceSheet: View {
             let ok = await qwen.start(
                 token: session.token ?? "",
                 memberId: session.memberId ?? "",
-                language: session.language)
+                language: session.language,
+                conversationId: session.conversationId)
             if ok {
                 usingQwen = true
                 return
@@ -164,7 +165,8 @@ struct VoiceSheet: View {
             voice.start(
                 token: session.token ?? "",
                 memberId: session.memberId ?? "",
-                language: session.language
+                language: session.language,
+                conversationId: session.conversationId
             )
         }
     }

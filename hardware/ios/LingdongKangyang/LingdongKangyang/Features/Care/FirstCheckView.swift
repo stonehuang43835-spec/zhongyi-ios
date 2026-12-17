@@ -2,7 +2,7 @@ import SwiftUI
 import PhotosUI
 import UIKit
 
-/// 今日首检（iOS）：拍照/选图 → 提交 → 摘要与历史。
+/// 面检和舌检（iOS）：拍照/选图 → 提交 → 摘要与历史。
 /// 注意：Windows 无 Xcode，本页为静态实现，需 macOS/CI 编译与真机验证。
 struct FirstCheckView: View {
     @EnvironmentObject private var session: SessionStore
@@ -33,7 +33,7 @@ struct FirstCheckView: View {
 
                     // 2026-12-15：补 Android `FirstCheckActivity` 的引导说明
                     // （Android 用 TTS 播报同一句，iOS 用文字说明）。
-                    Text("准备好了就点「开始首检」。小安会先帮您拍正面照，再拍舌照，每张中间都会倒计时。")
+                    Text("准备好了就点「开始面检和舌检」。小安会先帮您拍正面照，再拍舌照，每张中间都会倒计时。")
                         .font(.system(size: 12))
                         .foregroundStyle(Tokens.sub)
                         .fixedSize(horizontal: false, vertical: true)
@@ -225,7 +225,7 @@ struct FirstCheckView: View {
     }
 }
 
-// MARK: - 今日首检文案（逐字对齐 Android `FirstCheckActivity`）
+// MARK: - 面检和舌检文案（逐字对齐 Android `FirstCheckActivity`）
 
 enum FirstCheckCopy {
     static let eyebrow = "DAILY FIRST CHECK"
@@ -236,7 +236,7 @@ enum FirstCheckCopy {
     static let back = "返回"
 
     // 相机/权限
-    static let noCameraPermission = "没有相机权限，无法做首检。请到系统设置里允许相机。"
+    static let noCameraPermission = "没有相机权限，无法做面检和舌检。请到系统设置里允许相机。"
     static let cameraOpenFailed = "相机打开失败，请检查相机权限或关闭其它占用相机的应用。"
     static let cameraPreparing = "正在准备相机，请稍等…"
     static let cameraReady = "相机已就绪，正在准备…"
@@ -251,8 +251,8 @@ enum FirstCheckCopy {
     // 上传/分析
     static let uploading = "正在上传照片"
     static let analyzingWithArchive = "正在结合健康档案"
-    static let analysisStarted = "首检分析已开始。您可以离开这个页面，回来就能看到结果。"
-    static let analysisStartedAlt = "首检分析已开始，可以离开此页面，回来即可查看结果。"
+    static let analysisStarted = "面检和舌检分析已开始。您可以离开这个页面，回来就能看到结果。"
+    static let analysisStartedAlt = "面检和舌检分析已开始，可以离开此页面，回来即可查看结果。"
     static let analysisDone = "分析完成 100%"
     static let bgStartFailed = "后台分析启动失败，请重试"
 
@@ -260,10 +260,10 @@ enum FirstCheckCopy {
     static let captureFailed = "拍照失败："
     static let captureFailedRetry = "拍照失败，请点“重新开始”再试一次。"
     static let photoSaveFailed = "照片保存失败，请重新拍照"
-    static let photoNotSaved = "本次首检照片未能保存，可点“重新开始”再试一次。"
-    static let noResult = "首检没有返回结果，请稍后再试。"
-    static let analyzeFailed = "首检分析失败，请稍后重试"
-    static let analyzeFailedPrefix = "首检分析失败："
+    static let photoNotSaved = "本次面检和舌检照片未能保存，可点“重新开始”再试一次。"
+    static let noResult = "面检和舌检没有返回结果，请稍后再试。"
+    static let analyzeFailed = "面检和舌检分析失败，请稍后重试"
+    static let analyzeFailedPrefix = "面检和舌检分析失败："
 
     // 历史/结果
     static let noConclusion = "（无结论）"

@@ -682,7 +682,7 @@ enum EcgCopy {
     static let autoDetecting = "自动检测中"
     static let collecting = "采集完成，正在解析心电结果…"
     static let collectingNoAi = "采集完成，AI 解析未返回结果"
-    static let collectingYcEmpty = "采集完成，但 YC AI 未返回可解析结果"
+    static let collectingYcEmpty = "采集完成，但 AI 未返回可解析结果"
     static let samplingRatePrefix = "采样中… 采样率 "
     static let collectDonePrefix = "采集完成（"
     static let aiInterpretingPrefix = "AI 正在解读…"

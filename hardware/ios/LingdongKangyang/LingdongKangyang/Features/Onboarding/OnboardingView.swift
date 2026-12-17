@@ -36,6 +36,9 @@ struct OnboardingView: View {
     @State private var savedMemberId = ""
     /// 2026-12-15：是否已完成建档（读 `/onboarding/status`，对齐 Android 的 `completed`）。
     @State private var didLoadCompleted = false
+    /// 2026-12-16：首次建档保存后，等用户上传完资料再点「完成」时进入关注权重。
+    @State private var firstCompletionPending = false
+    @State private var showFocusWeights = false
 
     // MARK: - 流程状态
     @State private var step = 0
@@ -97,6 +100,19 @@ struct OnboardingView: View {
                 if let url = urls.first { Task { await uploadCheckupFile(url) } }
             case .failure:
                 uploadNote = "没有找到可用的文件选择器"
+            }
+        }
+        .sheet(isPresented: $showFocusWeights) {
+            NavigationStack {
+                FocusWeightView(memberId: savedMemberId) {
+                    showFocusWeights = false
+                    dismiss()
+                }
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("稍后") { showFocusWeights = false }
+                    }
+                }
             }
         }
     }
@@ -328,6 +344,8 @@ struct OnboardingView: View {
             if step > 0 {
                 Button {
                     errorText = nil
+                    // 保存后返回修改时必须重新保存，避免「完成」直接跳过新改的内容。
+                    savedMemberId = ""
                     step -= 1
                 } label: {
                     Text("上一步").font(.system(size: 14)).foregroundStyle(Tokens.purple)
@@ -350,7 +368,11 @@ struct OnboardingView: View {
                         step += 1
                     }
                 } else if saved {
-                    dismiss()
+                    if firstCompletionPending {
+                        showFocusWeights = true
+                    } else {
+                        dismiss()
+                    }
                 } else {
                     submit()
                 }
@@ -651,8 +673,10 @@ struct OnboardingView: View {
                     token: session.token,
                     language: session.language
                 ))
+                let firstCompletion = !didLoadCompleted
                 await session.refreshMember()
                 message = "健康档案已保存"
+                firstCompletionPending = firstCompletion
 
                 // 2026-12-15：不立即 dismiss —— Android 允许「先保存档案，再上传体检文件」。
                 // 记录 memberId，让第 4 步的上传按钮可用；用户可继续上传或点「完成」离开。

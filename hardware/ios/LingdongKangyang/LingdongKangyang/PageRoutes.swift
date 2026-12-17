@@ -84,6 +84,8 @@ enum PageRoutes {
     static let health_archive = "archive"
     /// HealthStatusActivity → healthStatusView
     static let health_status = "healthStatus"
+    /// FocusWeightActivity → focusWeightView
+    static let focus_weight = "focusWeight"
     /// HistoryActivity → historyView
     static let history = "history"
     /// InstallPromptActivity → installHelpView
@@ -160,6 +162,8 @@ enum PageRoutes {
     static let voice = "chat"
     /// VoiceHistoryActivity → voiceHistoryView
     static let voice_history = "voiceHistory"
+    /// VoiceRecordActivity → voiceRecordView
+    static let voice_record = "voiceRecord"
     /// VoiceRobotActivity → voiceRobotView
     static let voice_robot = "voiceRobot"
     /// WakePhraseActivity → wakePhraseView
@@ -214,6 +218,7 @@ enum PageRoutes {
         "HealthAnalysisActivity": "healthAnalysis",
         "HealthArchiveActivity": "archive",
         "HealthStatusActivity": "healthStatus",
+        "FocusWeightActivity": "focusWeight",
         "HistoryActivity": "history",
         "InstallPromptActivity": "installHelp",
         "InviteFamilyActivity": "inviteLanding",
@@ -251,6 +256,7 @@ enum PageRoutes {
         "UserEscalationActivity": "escalations",
         "VoiceActivity": "chat",
         "VoiceHistoryActivity": "voiceHistory",
+        "VoiceRecordActivity": "voiceRecord",
         "VoiceRobotActivity": "voiceRobot",
         "WakePhraseActivity": "wakePhrase",
         "WeeklyStoryActivity": "weeklyStory",

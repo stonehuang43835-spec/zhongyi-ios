@@ -21718,61 +21718,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Note: IZ18 must be Veepoo-compatible (advertises 0xF8F8) and authorized by the vendor."
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paalala: dapat Veepoo-compatible ang IZ18 (0xF8F8) at awtorisado ng vendor."
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Catatan: IZ18 harus kompatibel Veepoo (iklan 0xF8F8) dan diotorisasi vendor."
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "ចំណាំ៖ IZ18 ត្រូវតែឆបគ្នាជាមួយ Veepoo (ផ្សាយ 0xF8F8) និងត្រូវបានអនុញ្ញាតដោយអ្នកផ្គត់ផ្គង់។"
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "ຫມາຍເຫດ: IZ18 ຕ້ອງຮອງຮັບ Veepoo (ປະກາດ 0xF8F8) ແລະຖືກອະນຸຍາດຈາກຜູ້ຂາຍ."
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nota: IZ18 mesti serasi Veepoo (iklan 0xF8F8) dan dibenarkan oleh vendor."
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "မှတ်ချက်- IZ18 သည် Veepoo နှင့် တွဲဖက်အသုံးပြုနိုင်ရမည် (0xF8F8 ကြော်ငြာသည်) နှင့် ရောင်းချသူမှ ခွင့်ပြုထားရမည်။"
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หมายเหตุ: IZ18 ต้องเข้ากันได้กับ Veepoo (ประกาศ 0xF8F8) และได้รับอนุญาตจากผู้ผลิต"
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lưu ý: IZ18 phải tương thích Veepoo (quảng bá 0xF8F8) và được nhà sản xuất cấp quyền."
+            "value": "Note: make sure the smart wearable is on and nearby; actual capabilities are reported by the connected device."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "注意：需要 IZ18 为 Veepoo 兼容设备（广播 0xF8F8）并完成厂商授权。"
+            "value": "注意：请确保智能穿戴设备已开启并靠近手机；具体能力以设备连接后的实际上报为准。"
           }
         }
       }
@@ -24058,61 +24058,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ring not connected: connect IZ18 first"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hindi nakakonekta ang singsing: ikonekta muna ang IZ18"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cincin belum terhubung: hubungkan IZ18 dulu"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "ចិញ្ចៀនមិនបានភ្ជាប់៖ សូមភ្ជាប់ IZ18 មុនវាស់"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "ແຫວນຍັງບໍ່ເຊື່ອມຕໍ່: ກະລຸນາເຊື່ອມຕໍ່ IZ18 ກ່ອນວັດ"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cincin belum disambung: sambung IZ18 dahulu"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "လက်စွပ်မချိတ်ဆက်ရသေးပါ- IZ18 ကိုအရင်ချိတ်ဆက်ပါ"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยังไม่เชื่อมต่อแหวน: กรุณาเชื่อมต่อ IZ18 ก่อนวัด"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa kết nối nhẫn: vui lòng kết nối IZ18 trước khi đo"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "戒指未连接：请先连接 IZ18 再测量"
+            "value": "智能穿戴设备未连接：请先连接设备再测量"
           }
         }
       }
@@ -26138,61 +26138,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If IZ18 does not support temperature, the app says so and never fabricates a value; supported devices write to the health record."
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kung hindi sinusuportahan ng IZ18 ang temperatura, malinaw itong sasabihin ng app at hindi gagawa ng pekeng halaga; ang sumusuportang device ay magsasave sa rekord ng kalusugan."
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jika IZ18 tidak mendukung suhu, aplikasi memberi tahu dengan jelas dan tidak membuat nilai palsu; perangkat yang mendukung akan menulis ke rekam kesehatan."
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "ប្រសិនបើ IZ18 មិនគាំទ្រសីតុណ្ហភាព កម្មវិធីនឹងប្រាប់ច្បាស់ និងមិនបង្កើតតម្លៃក្លែងក្លាយ។ ឧបករណ៍គាំទ្រនឹងរក្សាទុកក្នុងកំណត់ត្រាសុខភាព។"
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "ຖ້າ IZ18 ບໍ່ຮອງຮັບອຸນຫະພູມ ແອັບຈະແຈ້ງຢ່າງຊັດເຈນ ແລະ ບໍ່ສ້າງຄ່າປອມ; ອຸປະກອນທີ່ຮອງຮັບຈະບັນທຶກໃນແຟ້ມສຸຂະພາບ."
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jika IZ18 tidak menyokong suhu, aplikasi menyatakan dengan jelas dan tidak mencipta nilai palsu; peranti yang menyokong akan menulis ke rekod kesihatan."
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 သည် အပူချိန်ကို မထောက်ပံ့ပါက အက်ပ်က ရှင်းလင်းစွာအသိပေးပြီး တန်ဖိုးအတုမဖန်တီးပါ။ ထောက်ပံ့သောစက်များက ကျန်းမာရေးမှတ်တမ်းတွင် သိမ်းဆည်းသည်။"
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "หาก IZ18 ไม่รองรับการวัดอุณหภูมิ แอปจะแจ้งอย่างชัดเจนและไม่สร้างค่าขึ้นเอง; อุปกรณ์ที่รองรับจะบันทึกเข้าแฟ้มสุขภาพ"
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nếu IZ18 không hỗ trợ đo nhiệt độ, ứng dụng sẽ báo rõ và không tạo giá trị giả; thiết bị hỗ trợ sẽ ghi vào hồ sơ sức khỏe."
+            "value": "If the device capability bit does not support temperature, the app says so clearly and never fabricates a value; when supported, the value is written to the health archive."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 能力位不支持体温时会明确提示，不会伪造数值；设备支持时写入健康档案。"
+            "value": "设备能力位不支持体温时会明确提示，不会伪造数值；设备支持时写入健康档案。"
           }
         }
       }
@@ -27763,61 +27763,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ring not connected: scan and connect IZ18 first"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hindi nakakonekta ang singsing: i-scan at ikonekta muna ang IZ18"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cincin belum terhubung: pindai dan hubungkan IZ18 dulu"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "ចិញ្ចៀនមិនបានភ្ជាប់៖ សូមស្កេន និងភ្ជាប់ IZ18 មុន"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "ແຫວນຍັງບໍ່ເຊື່ອມຕໍ່: ກະລຸນາສະແກນ ແລະ ເຊື່ອມຕໍ່ IZ18 ກ່ອນ"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cincin belum disambung: imbas dan sambung IZ18 dahulu"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "လက်စွပ်မချိတ်ဆက်ရသေးပါ- IZ18 ကို အရင်ရှာဖွေချိတ်ဆက်ပါ"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แหวนยังไม่เชื่อมต่อ: กรุณาสแกนและเชื่อมต่อ IZ18 ก่อน"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nhẫn chưa kết nối: hãy quét và kết nối IZ18 trước"
+            "value": "Smart wearable not connected. Scan and connect the device first."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "戒指未连接：请先扫描并连接 IZ18"
+            "value": "智能穿戴设备未连接：请先扫描并连接设备"
           }
         }
       }
@@ -28608,61 +28608,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 reports no temperature capability; temperature measurement is unsupported"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Walang iniuulat na kakayahan sa temperatura ang IZ18 (capability bit=0), hindi sinusuportahan ang pagsukat ng temperatura"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 tidak melaporkan kemampuan suhu (bit kemampuan=0), perangkat tidak mendukung ukur suhu"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 មិនរាយការណ៍សមត្ថភាពសីតុណ្ហភាព (bit សមត្ថភាព=0) ដូច្នេះមិនគាំទ្រការវាស់សីតុណ្ហភាព"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 ບໍ່ລາຍງານຄວາມສາມາດອຸນຫະພູມ (bit ຄວາມສາມາດ=0) ຈຶ່ງບໍ່ຮອງຮັບການວັດອຸນຫະພູມ"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 tidak melaporkan keupayaan suhu (bit keupayaan=0), peranti tidak menyokong ukur suhu"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 သည် အပူချိန်တိုင်းနိုင်စွမ်း (စွမ်းရည် bit=0) ကို မကြေညာပါ၊ အပူချိန်တိုင်းတာမှုကို မထောက်ပံ့ပါ"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 ไม่รายงานความสามารถวัดอุณหภูมิ (ค่าความสามารถ=0) จึงไม่รองรับการวัดอุณหภูมิ"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 không báo khả năng đo nhiệt độ (bit năng lực=0), thiết bị không hỗ trợ đo nhiệt độ"
+            "value": "The device has not reported temperature capability (vendor capability bit=0); temperature measurement is unavailable."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "IZ18 未上报体温能力（厂商能力位=0），设备不支持体温实测"
+            "value": "当前设备未上报体温能力（厂商能力位=0），设备不支持体温实测"
           }
         }
       }
@@ -28803,61 +28803,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ring not connected: scan and connect IZ18 below"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hindi nakakonekta ang singsing: i-scan at ikonekta ang IZ18 sa ibaba"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cincin belum terhubung: pindai dan hubungkan IZ18 di bawah"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "ចិញ្ចៀនមិនបានភ្ជាប់៖ សូមស្កេន និងភ្ជាប់ IZ18 ខាងក្រោម"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "ແຫວນຍັງບໍ່ເຊື່ອມຕໍ່: ກະລຸນາສະແກນ ແລະ ເຊື່ອມຕໍ່ IZ18 ຂ້າງລຸ່ມ"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cincin belum disambung: imbas dan sambung IZ18 di bawah"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "လက်စွပ်မချိတ်ဆက်ရသေးပါ- အောက်တွင် IZ18 ကို ရှာဖွေချိတ်ဆက်ပါ"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แหวนยังไม่เชื่อมต่อ: กรุณาสแกนและเชื่อมต่อ IZ18 ด้านล่าง"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nhẫn chưa kết nối: hãy quét và kết nối IZ18 bên dưới"
+            "value": "Smart wearable not connected. Scan and connect it below first."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "戒指未连接：请先在下方扫描并连接 IZ18"
+            "value": "智能穿戴设备未连接：请先在下方扫描并连接设备"
           }
         }
       }
@@ -120648,61 +120648,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ring not connected: connect IZ18 before measuring"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hindi konektado ang ring: ikonekta muna ang IZ18"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cincin belum terhubung: hubungkan IZ18 sebelum mengukur"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "km": {
           "stringUnit": {
             "state": "translated",
-            "value": "ចិញ្ចៀនមិនទាន់ភ្ជាប់៖ ភ្ជាប់ IZ18 មុនវាស់"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "lo": {
           "stringUnit": {
             "state": "translated",
-            "value": "ແຫວນຍັງບໍ່ເຊື່ອມຕໍ່: ເຊື່ອມຕໍ່ IZ18 ກ່ອນວັດ"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cincin belum bersambung: sambung IZ18 sebelum mengukur"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "my": {
           "stringUnit": {
             "state": "translated",
-            "value": "လက်စွပ် မချိတ်ဆက်ရသေး- တိုင်းမီ IZ18 ကို ချိတ်ဆက်ပါ"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แหวนยังไม่เชื่อมต่อ: เชื่อมต่อ IZ18 ก่อนวัด"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nhẫn chưa kết nối: kết nối IZ18 trước khi đo"
+            "value": "Smart wearable not connected. Connect the device before measuring."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "戒指未连接：请先连接 IZ18 再测量"
+            "value": "智能穿戴设备未连接：请先连接设备再测量"
           }
         }
       }

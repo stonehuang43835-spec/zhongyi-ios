@@ -108,6 +108,7 @@ struct MetricDetailView: View {
     @State private var days = DemoMode.isEnabled ? 7 : 1
     @State private var items: [[String: Any]] = []
     @State private var dailyItems: [[String: Any]] = []
+    @State private var historyItems: [[String: Any]] = []
     @State private var loading = false
     @State private var errorText: String?
     @State private var sleepKind: String?
@@ -270,6 +271,20 @@ struct MetricDetailView: View {
         )
     }
 
+    private var personalBaseline: Double? {
+        if metric == .bloodPressure || metric == .sleep || metric == .steps
+            || metric == .activeEnergy || metric == .distance {
+            return nil
+        }
+        let values = historyItems.compactMap { item -> Double? in
+            guard (item.str("metric_type") ?? "") == metric.rawValue else { return nil }
+            guard let value = item.num("value"), value != 0 else { return nil }
+            return value
+        }
+        guard values.count >= 3 else { return nil }
+        return values.reduce(0, +) / Double(values.count)
+    }
+
     private var insightCard: some View {
         HeroCard {
             VStack(alignment: .leading, spacing: 10) {
@@ -290,6 +305,18 @@ struct MetricDetailView: View {
                                 .foregroundStyle(dim.status.contains("偏高") || dim.status.contains("低")
                                                  || dim.status.contains("高血压") ? Tokens.hermes : Tokens.sub)
                         }
+                    }
+                }
+                if let baseline = personalBaseline {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text(L10n.t("extraMetric.baseline30d", session.language))
+                            .font(.system(size: 12))
+                            .foregroundStyle(Tokens.sub)
+                            .frame(width: 96, alignment: .leading)
+                        Text(String(format: "%.1f %@", baseline, metric.unit))
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(Tokens.ink)
+                        Spacer(minLength: 4)
                     }
                 }
                 ForEach(insight.findings, id: \.self) { line in
@@ -843,6 +870,13 @@ struct MetricDetailView: View {
         do {
             items = try await session.api.wearableMetrics(memberId: memberId, days: days,
                                                           limit: 500, metricType: metric.rawValue)
+            if days == 30 {
+                historyItems = items
+            } else {
+                historyItems = (try? await session.api.wearableMetrics(
+                    memberId: memberId, days: 30, limit: 500,
+                    metricType: metric.rawValue)) ?? []
+            }
             dailyItems = []
             if days > 1, isCumulative {
                 dailyItems = (try? await session.api.wearableDaily(

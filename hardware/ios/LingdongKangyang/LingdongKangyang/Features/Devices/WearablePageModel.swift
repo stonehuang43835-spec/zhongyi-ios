@@ -113,11 +113,11 @@ final class WearablePageModel: ObservableObject {
                         name: $0.name.isEmpty ? L10n.t("wearable.unnamed", language) : $0.name,
                         rssi: -127)
                 }
-                // 对齐 Android `prioritizeRingButtons`：扫描结束后一次性把 IZ18/LZ18 置顶。
-                // **不用 VEEPOO** 做判据——它是协议名，C16 手环也带（WEAR-015）。
+                // 扫描结束后一次性置顶：只按当前账号实际绑定/当前设备，不按具体型号猜。
                 .sorted { lhs, rhs in
-                    let lp = isRingName(lhs.name)
-                    let rp = isRingName(rhs.name)
+                    let bound = Set(savedDevices.map { $0.mac })
+                    let lp = lhs.mac == activeMac || bound.contains(lhs.mac)
+                    let rp = rhs.mac == activeMac || bound.contains(rhs.mac)
                     if lp != rp { return lp }
                     return lhs.name.localizedCompare(rhs.name) == .orderedAscending
                 }
@@ -128,11 +128,6 @@ final class WearablePageModel: ObservableObject {
             errorText = friendly(error)
             status = L10n.t("wearable.status.scanFailed", language)
         }
-    }
-
-    private func isRingName(_ name: String) -> Bool {
-        let upper = name.uppercased()
-        return upper.contains("IZ18") || upper.contains("LZ18")
     }
 
     // MARK: - 连接
@@ -630,6 +625,7 @@ final class WearablePageModel: ObservableObject {
         if !known.isEmpty { return known }
         let lower = name.lowercased()
         if lower.contains("k6") || lower.contains("coolwear") { return "coolwear" }
+        if lower.contains("g69") { return "ute" }
         if lower.contains("yc") || lower.contains("yucheng") { return "yucheng" }
         return "veepoo"
     }
@@ -649,6 +645,7 @@ final class WearablePageModel: ObservableObject {
             return "veepoo_iz18"
         }
         if lower.contains("k6") || lower.contains("coolwear") { return "coolwear_k6" }
+        if lower.contains("g69") { return "ute_band" }
         return "veepoo"
     }
 

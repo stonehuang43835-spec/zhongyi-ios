@@ -33,6 +33,35 @@ enum DemoMode {
         // 2026-12-14 诊断：print 只写 stdout，CI 采集的是 os_log，
         // 因此改用 NSLog 才能在 ci-shots/demomode.log 里看到。
         NSLog("[DemoMode] path=%@", path)
+        if path.contains("/today-tasks") {
+            return [
+                "items": [
+                    ["key": "first_check", "group": "check", "title": "面检和舌检", "done": false, "status": "pending",
+                     "subtitle": "拍正面照和舌照，约 1 分钟", "action": "first_check"],
+                    ["key": "breakfast", "group": "meal", "title": "早餐", "done": true, "status": "done",
+                     "subtitle": "07:50 · 小米粥鸡蛋", "action": "report"],
+                    ["key": "lunch", "group": "meal", "title": "午餐", "done": false, "status": "pending",
+                     "subtitle": "还没记录，语音或手工记一下", "action": "report"],
+                    ["key": "dinner", "group": "meal", "title": "晚餐", "done": true, "status": "done",
+                     "subtitle": "18:30 · 面条饺子", "action": "report"]
+                ],
+                "summary": ["total": 4, "done": 2, "pending": 2]
+            ]
+        }
+        if path.contains("/focus-weights") {
+            return [
+                "items": [
+                    ["key": "blood_pressure", "name": "血压", "weight": 5, "suggested_weight": 5,
+                     "level": "high", "reasons": ["档案记录：高血压（稳定）"], "rank": 1],
+                    ["key": "blood_glucose", "name": "血糖", "weight": 4, "suggested_weight": 4,
+                     "level": "medium", "reasons": ["最近体检：空腹血糖偏高"], "rank": 2],
+                    ["key": "sleep", "name": "睡眠", "weight": 3, "suggested_weight": 3,
+                     "level": "low", "reasons": ["设备最近睡眠 6.8 小时"], "rank": 3]
+                ],
+                "saved": false,
+                "rule": "权重 1–5，越高越优先"
+            ]
+        }
         if path.contains("/onboarding/status") {
             return ["member_id": memberId, "family_id": familyId, "completed": true]
         }
@@ -154,7 +183,7 @@ enum DemoMode {
             ]]
         }
         if path == "/api/v1/devices" || path.contains("/devices?") {
-            return ["items": [["id": "demo-device", "display_name": "IZ18 智能戒指", "profile_id": "veepoo_iz18", "status": "active", "external_id": "EA:53:FE:52:50:28"]]]
+            return ["items": [["id": "demo-device", "display_name": "智能穿戴设备", "profile_id": "veepoo_iz18", "status": "active", "external_id": "EA:53:FE:52:50:28"]]]
         }
         if path.contains("/membership/plans") {
             return [
@@ -199,7 +228,7 @@ enum DemoMode {
             return ["items": [["id": "cc1", "coach_name": "李教练", "status": "answered", "question": "血压最近偏高怎么办", "created_at": "2026-11-28T10:00:00Z"]]]
         }
         if path.contains("/referral/summary") {
-            return ["code": "LDK-8F2A", "share_url": "https://tend.ldityun.com/r/LDK-8F2A", "invited_count": 3, "rewarded_count": 2, "rewarded_tokens": 60, "pending_count": 1, "points": 60]
+            return ["code": "LDK-8F2A", "share_url": "https://deeptend.ldityun.com/r/LDK-8F2A", "invited_count": 3, "rewarded_count": 2, "rewarded_tokens": 60, "pending_count": 1, "points": 60]
         }
         if path.contains("/referral/invitees") {
             return ["items": [["name": "女儿", "status": "rewarded"]]]

@@ -107,7 +107,7 @@ struct DevicesView: View {
         HeroCard {
             VStack(alignment: .leading, spacing: 6) {
                 SectionTitle(title: "设备能力 / 更多查看")
-                Text("查看当前账号下的设备、接入通道与 IZ18 规格矩阵。")
+                Text("查看当前账号下的智能穿戴设备与接入通道；具体指标以当前绑定设备的实际能力为准。")
                     .font(.system(size: 12))
                     .foregroundStyle(Tokens.sub)
                 NavigationLink { DeviceCapabilitiesView() } label: {
@@ -426,11 +426,10 @@ struct DevicesView: View {
 
     private func profileLabel(_ profile: String) -> String {
         switch profile {
-        case "veepoo_iz18": return "IZ18 智能戒指"
-        case "veepoo_c16": return "C16 智能手环"
-        case "yucheng_ring": return "玉成戒指"
+        case "veepoo_iz18", "veepoo_c16", "yucheng_ring", "ute_band":
+            return "智能穿戴设备"
         case "": return ""
-        default: return profile
+        default: return "智能穿戴设备"
         }
     }
 

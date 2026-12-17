@@ -214,11 +214,9 @@ final class VoiceFullModel: ObservableObject {
     private var session: SessionStore?
     private var dictation: SpeechDictation?
     private var tts: CloudVoice?
-    private var qwen: QwenVoiceClient?
-    private var realtime: RealtimeVoiceClient?
+    private var streamTask: Task<Void, Never>?
     private var conversationId = ""
     private var endHandled = false
-    private var observers: [Task<Void, Never>] = []
 
     private var language: String { session?.language ?? "zh-CN" }
     private var token: String? { session?.token }
@@ -308,68 +306,55 @@ final class VoiceFullModel: ObservableObject {
     func sendText(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !sending else { return }
+        guard let token, !token.isEmpty, !memberId.isEmpty else {
+            sending = false
+            status = L10n.t("voicefull.status.failed", language)
+            answer = L10n.t("voicefull.answerFailed", language)
+            return
+        }
         caption = trimmed
         sending = true
         answer = ""
         status = L10n.t("voicefull.status.thinking", language)
-
-        // 语音主线：Qwen Live；失败回退腾讯实时语音（与项目语音主线规则一致）
-        let client = QwenVoiceClient()
-        qwen = client
-        observe(client)
-        // `start` 是 async -> Bool；`sendText` 是同步返回 Bool。
-        Task { [weak self] in
+        streamTask?.cancel()
+        streamTask = Task { [weak self] in
             guard let self else { return }
-            let ok = await client.start(token: self.token ?? "",
-                                        memberId: self.memberId,
-                                        language: self.language)
-            guard ok else {
-                self.sending = false
-                self.status = L10n.t("voicefull.status.failed", self.language)
-                self.answer = L10n.t("voicefull.answerFailed", self.language)
-                return
-            }
-            _ = client.sendText(trimmed)
-        }
-    }
-
-    /// 用 Task 观察 `@Published` 字段（这些 client 没有回调闭包，只有 Published 状态）。
-    private func observe(_ client: QwenVoiceClient) {
-        observers.append(Task { [weak self, weak client] in
-            guard let self, let client else { return }
-            var lastReply = ""
-            var lastTranscript = ""
-            while !Task.isCancelled {
-                let reply = client.replyText
-                if reply != lastReply {
-                    let delta = reply.hasPrefix(lastReply)
-                        ? String(reply.dropFirst(lastReply.count))
-                        : reply
-                    lastReply = reply
-                    if !delta.isEmpty {
-                        self.answer = reply
-                        self.speak(delta)
+            do {
+                // 语音听写后的文本走完整文字问询协议；Qwen 只用于连续双向音频。
+                for try await event in ChatService.stream(
+                    text: trimmed,
+                    memberId: self.memberId,
+                    conversationId: self.conversationId.isEmpty ? nil : self.conversationId,
+                    token: token,
+                    language: self.language,
+                    bpCalibration: BpCalibrationStore.load()
+                ) {
+                    if Task.isCancelled { return }
+                    switch event {
+                    case .sentence(let sentence):
+                        self.answer += sentence
+                        self.speak(sentence)
+                    case .done(let full, let cid):
+                        if self.answer.isEmpty, !full.isEmpty { self.answer = full }
+                        if let cid, !cid.isEmpty {
+                            self.conversationId = cid
+                            self.session?.conversationId = cid
+                        }
                     }
                 }
-                let transcript = client.transcript
-                if transcript != lastTranscript {
-                    lastTranscript = transcript
-                    if !transcript.isEmpty { self.caption = transcript }
-                }
-                if client.state == .idle && !lastReply.isEmpty {
-                    break
-                }
-                try? await Task.sleep(nanoseconds: 120_000_000)
+            } catch {
+                if Task.isCancelled { return }
+                self.status = L10n.t("voicefull.status.failed", self.language)
+                self.answer = L10n.t("voicefull.answerFailed", self.language)
+                self.sending = false
+                return
             }
             self.sending = false
             self.status = L10n.t("voicefull.status.done", self.language)
             if self.answer.isEmpty {
                 self.answer = L10n.t("voicefull.noAnswer", self.language)
             }
-            if let conversation = self.session?.conversationId, !conversation.isEmpty {
-                self.conversationId = conversation
-            }
-        })
+        }
     }
 
     // MARK: 播报
@@ -400,13 +385,11 @@ final class VoiceFullModel: ObservableObject {
     }
 
     func teardown() {
-        observers.forEach { $0.cancel() }
-        observers.removeAll()
+        streamTask?.cancel()
+        streamTask = nil
         dictation?.stop()
         dictation = nil
         tts?.stop()
-        qwen?.stop()
-        realtime?.stop()
         listening = false
         sending = false
     }

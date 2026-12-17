@@ -1,6 +1,6 @@
 import Foundation
 
-/// iOS 端穿戴设备前台 5 分钟连接巡检。
+/// iOS 端穿戴设备前台 2 分钟连接巡检。
 ///
 /// 与 Android `RingAutoSync` 对齐：只对已保存/已连接过的设备重连，不主动扫描陌生设备；
 /// 数据新鲜但连接已断时仍然重连。iOS 没有 Android 前台服务，本实现只在 App 活跃期间运行；
@@ -21,7 +21,7 @@ final class WearableAutoSync {
         task = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.tick()
-                try? await Task.sleep(nanoseconds: 300_000_000_000) // 5 min
+                try? await Task.sleep(nanoseconds: 120_000_000_000) // 2 min（所有穿戴设备统一节拍）
             }
         }
     }
@@ -78,7 +78,7 @@ final class WearableAutoSync {
                 _ = try? await WearableSyncService.shared.upload(snapshot: snapshot, device: match)
             }
         } catch {
-            // 设备不在身边/蓝牙关闭：保留保存的设备，下一轮 5 分钟继续尝试。
+            // 设备不在身边/蓝牙关闭：保留保存的设备，下一轮 2 分钟继续尝试。
         }
     }
 }

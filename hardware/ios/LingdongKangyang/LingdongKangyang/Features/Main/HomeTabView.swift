@@ -75,6 +75,16 @@ struct MetricValue {
     var kind: String? = nil
 }
 
+/// 首页健康数据格的一项：10 个固定指标复用 MetricKey，其余走 ExtraMetricCatalog。
+struct HomeMetric: Identifiable {
+    let id: String
+    let title: String
+    let unit: String
+    let icon: String
+    let tint: Color
+    let metricKey: MetricKey?
+}
+
 struct DemoRoute: Identifiable {
     let id: String
 }
@@ -155,6 +165,7 @@ struct MainTabView: View {
         switch route {
         case "metric": MetricDetailView(metric: .heartRate)
         case "health": HealthStatusLoaderView()
+        case "focusweight": FocusWeightView(memberId: DemoMode.memberId)
         case "realtimevoice": VoiceSheet()
         case "unifieduser": ProfileTabView()
         case "voicerobot": VoiceRobotView()
@@ -261,7 +272,9 @@ struct HomeTabView: View {
     @EnvironmentObject private var session: SessionStore
 
     @State private var morning: [String: Any] = [:]
-    @State private var metrics: [MetricKey: MetricValue] = [:]
+    @State private var metrics: [String: MetricValue] = [:]
+    @State private var supportedMetricIDs: [String] = MetricKey.allCases.map(\.rawValue)
+    @State private var metricsExpanded = false
     @State private var dossier: [String: Any] = [:]
     @State private var report: [String: Any] = [:]
     @State private var weather: WeatherInfo?
@@ -286,6 +299,7 @@ struct HomeTabView: View {
                         sleepSpotlight
                         homeHero
                         metricsCard
+                        TodayTasksView(memberId: session.memberId ?? "")
                         reportCard
                         familyDeviceCard
                         if let failure { Banner(text: failure) }
@@ -484,7 +498,7 @@ struct HomeTabView: View {
 
     @ViewBuilder
     private var sleepSpotlight: some View {
-        if let sleep = metrics[.sleep] {
+        if let sleep = metrics["sleep"] {
             NavigationLink {
                 MetricDetailView(metric: .sleep)
             } label: {
@@ -615,14 +629,33 @@ struct HomeTabView: View {
                     LoadingBar()
                 } else {
                     LazyVGrid(columns: columns, spacing: 12) {
-                        ForEach(MetricKey.allCases, id: \.self) { key in
+                        ForEach(visibleHomeMetrics) { item in
                             NavigationLink {
-                                MetricDetailView(metric: key)
+                                metricDestination(item)
                             } label: {
-                                metricTile(key)
+                                metricTile(item)
                             }
                             .buttonStyle(.plain)
                         }
+                    }
+                    if homeMetrics.count > 15 {
+                        Button {
+                            metricsExpanded.toggle()
+                        } label: {
+                            HStack(spacing: 4) {
+                                Text(L10n.t(metricsExpanded ? "home.metrics.collapse" : "home.metrics.expand",
+                                            session.language))
+                                Image(systemName: metricsExpanded ? "chevron.up" : "chevron.down")
+                            }
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Tokens.purpleDeep)
+                            .frame(maxWidth: .infinity)
+                            .frame(minHeight: 40)
+                            .background(Tokens.card)
+                            .clipShape(Capsule())
+                            .overlay(Capsule().stroke(Tokens.chipBorder, lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
                 Text("戴上手环/戒指并同步后，这里会自动展示全部常规健康指标")
@@ -631,7 +664,8 @@ struct HomeTabView: View {
                 // 2026-12-13 iOS 一致性：补齐 Android `HomeFragment.renderExtraMetrics()`
                 // 的「更多指标」区域（MET/血糖/EDA/体脂/体水分/肌肉量/骨量/蛋白质/
                 // 呼吸率/睡眠呼吸暂停/心电），iOS 此前完全没有入口。
-                ExtraMetricGrid(types: extraMetricTypes)
+                // 已被动态指标网格吸收的类型不再重复展示；心电等仍保留在额外网格。
+                ExtraMetricGrid(types: extraMetricTypes.filter { !dynamicMetricIDs.contains($0.key) })
                 NavigationLink { HealthStatusLoaderView() } label: {
                     Text("查看健康分与 AI 解读（详细版）")
                         .font(.system(size: 14))
@@ -647,30 +681,55 @@ struct HomeTabView: View {
         }
     }
 
-    private func metricTile(_ key: MetricKey) -> some View {
+    private var homeMetrics: [HomeMetric] {
+        supportedMetricIDs.compactMap { Self.homeMetric($0, language: session.language) }
+    }
+
+    private var visibleHomeMetrics: [HomeMetric] {
+        metricsExpanded ? homeMetrics : Array(homeMetrics.prefix(15))
+    }
+
+    /// 已纳入动态网格的指标 id（含折叠中的），额外网格需剔除以免重复。
+    private var dynamicMetricIDs: Set<String> {
+        Set(supportedMetricIDs)
+    }
+
+    @ViewBuilder
+    private func metricDestination(_ item: HomeMetric) -> some View {
+        if let key = item.metricKey {
+            MetricDetailView(metric: key)
+        } else {
+            ExtraMetricDetailView(metricType: item.id,
+                                  metricLabel: item.title,
+                                  metricUnit: item.unit)
+        }
+    }
+
+    private func metricTile(_ item: HomeMetric) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
-                Image(systemName: key.icon)
+                Image(systemName: item.icon)
                     .font(.system(size: 13))
-                    .foregroundStyle(key.tint)
+                    .foregroundStyle(item.tint)
                     .frame(width: 28, height: 28)
-                    .background(key.tint.opacity(0.12))
+                    .background(item.tint.opacity(0.12))
                     .clipShape(Circle())
-                Text(key.title)
+                Text(item.title)
                     .font(.system(size: 10))
                     .foregroundStyle(Tokens.sub)
+                    .lineLimit(1)
                 Spacer(minLength: 0)
             }
             HStack(alignment: .firstTextBaseline, spacing: 3) {
-                Text(metrics[key]?.text ?? "--")
+                Text(metrics[item.id]?.text ?? "--")
                     .font(.system(size: 18, weight: .bold))
                     .foregroundStyle(Tokens.ink)
-                Text(key.unit)
+                Text(item.unit)
                     .font(.system(size: 9))
                     .foregroundStyle(Tokens.muted)
             }
             .padding(.top, 8)
-            if key == .sleep, let kind = metrics[key]?.kind, !kind.isEmpty {
+            if item.id == "sleep", let kind = metrics[item.id]?.kind, !kind.isEmpty {
                 Text(kind == "nap" ? L10n.t("sleep.nap", session.language)
                      : (kind == "night" ? L10n.t("sleep.night", session.language)
                         : L10n.t("sleep.none", session.language)))
@@ -678,7 +737,7 @@ struct HomeTabView: View {
                     .foregroundStyle(Tokens.muted)
                     .padding(.top, 2)
             }
-            if let time = metrics[key]?.latestAt, !time.isEmpty {
+            if let time = metrics[item.id]?.latestAt, !time.isEmpty {
                 Text(Self.shortTime(time))
                     .font(.system(size: 8))
                     .foregroundStyle(Tokens.muted)
@@ -800,6 +859,7 @@ struct HomeTabView: View {
             morning = try await morningData
             let summary = try await summaryData
             metrics = Self.parseMetrics(summary)
+            supportedMetricIDs = Self.parseSupportedMetricIDs(summary)
             // 2026-12-13：保留完整 types 字典，供「更多指标」网格使用
             // （Android renderExtraMetrics 直接读 types[type]）。
             extraMetricTypes = summary.obj("types")
@@ -822,22 +882,47 @@ struct HomeTabView: View {
         }
     }
 
-    private static func parseMetrics(_ summary: [String: Any]) -> [MetricKey: MetricValue] {
+    private static let knownMetricIDs: Set<String> =
+        Set(MetricKey.allCases.map(\.rawValue) + ExtraMetricCatalog.allTypes)
+
+    /// 后端 `supported_metrics` 已按首页顺序排好；缺失/为空（旧后端）回退现有 10 项。
+    private static func parseSupportedMetricIDs(_ summary: [String: Any]) -> [String] {
+        let raw = (summary["supported_metrics"] as? [String]) ?? []
+        var seen = Set<String>()
+        let supported = raw.filter { knownMetricIDs.contains($0) && seen.insert($0).inserted }
+        return supported.isEmpty ? MetricKey.allCases.map(\.rawValue) : supported
+    }
+
+    private static func homeMetric(_ id: String, language: String) -> HomeMetric? {
+        if let key = MetricKey(rawValue: id) {
+            return HomeMetric(id: id, title: key.title, unit: key.unit, icon: key.icon,
+                              tint: key.tint, metricKey: key)
+        }
+        guard ExtraMetricCatalog.allTypes.contains(id) else { return nil }
+        return HomeMetric(id: id,
+                          title: ExtraMetricCatalog.label(id, language),
+                          unit: ExtraMetricCatalog.unit(id, language),
+                          icon: ExtraMetricCatalog.icon(id),
+                          tint: Tokens.purple,
+                          metricKey: nil)
+    }
+
+    private static func parseMetrics(_ summary: [String: Any]) -> [String: MetricValue] {
         let types = summary.obj("types")
-        var result: [MetricKey: MetricValue] = [:]
-        for key in MetricKey.allCases {
-            let entry = types.obj(key.rawValue)
+        var result: [String: MetricValue] = [:]
+        for (id, raw) in types {
+            let entry = APIClient.dict(raw)
             if entry.isEmpty { continue }
             var text = entry.wearableLatestText
             var kind = entry.str("sleep_kind")
             // 睡眠：有“昨晚整夜”就用整夜小时数，不能被最新一条午睡顶替。
-            if key == .sleep, let night = entry.num("sleep_night_hours"), night > 0 {
+            if id == "sleep", let night = entry.num("sleep_night_hours"), night > 0 {
                 text = format(night)
                 kind = "night"
             }
             let at = entry.wearableLatestAt
             if let text, text != "--" {
-                result[key] = MetricValue(text: text, latestAt: at, kind: kind)
+                result[id] = MetricValue(text: text, latestAt: at, kind: kind)
             }
         }
         return result

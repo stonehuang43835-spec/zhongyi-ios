@@ -31,6 +31,7 @@ struct DemoRouteDestination: View {
         switch route {
         case "metric": MetricDetailView(metric: .heartRate)
         case "health": HealthStatusLoaderView()
+        case "focusweight": FocusWeightView(memberId: DemoMode.memberId)
         case "realtimevoice": VoiceSheet()
         case "unifieduser": ProfileTabView()
         case "voicerobot": VoiceRobotView()

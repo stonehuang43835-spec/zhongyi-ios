@@ -98,10 +98,12 @@ final class RealtimeVoiceClient: NSObject, ObservableObject {
 
     // MARK: - 生命周期
 
-    func start(token: String, memberId: String, language: String = "zh-CN") {
+    func start(token: String, memberId: String, language: String = "zh-CN",
+               conversationId: String? = nil) {
         guard state == .idle || isFailed else { return }
         state = .connecting
-        guard let url = Self.makeURL(token: token, memberId: memberId, language: language) else {
+        guard let url = Self.makeURL(token: token, memberId: memberId, language: language,
+                                     conversationId: conversationId) else {
             state = .failed("连接地址无效")
             return
         }
@@ -148,13 +150,18 @@ final class RealtimeVoiceClient: NSObject, ObservableObject {
 
     // MARK: - 连接
 
-    private static func makeURL(token: String, memberId: String, language: String) -> URL? {
-        var components = URLComponents(string: "wss://tend.ldityun.com/api/v1/voice/realtime")
-        components?.queryItems = [
+    private static func makeURL(token: String, memberId: String, language: String,
+                                conversationId: String?) -> URL? {
+        var components = URLComponents(string: "wss://deeptend.ldityun.com/api/v1/voice/realtime")
+        var items = [
             URLQueryItem(name: "token", value: token),
             URLQueryItem(name: "member_id", value: memberId),
             URLQueryItem(name: "lang", value: language)
         ]
+        if let conversationId, !conversationId.isEmpty {
+            items.append(URLQueryItem(name: "conversation_id", value: conversationId))
+        }
+        components?.queryItems = items
         return components?.url
     }
 

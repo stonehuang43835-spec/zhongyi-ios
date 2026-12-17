@@ -3,7 +3,7 @@ import Foundation
 /// 后端统一信封 `Code/Message/Data`（兼容小写）。
 /// 复杂页面按 Android 的口径处理：取 payload 后按字段取值，避免为 102 个接口写死 102 套 Codable。
 struct APIClient {
-    static let baseURL = URL(string: "https://tend.ldityun.com")!
+    static let baseURL = URL(string: "https://deeptend.ldityun.com")!
 
     enum Failure: LocalizedError {
         case transport(String)
