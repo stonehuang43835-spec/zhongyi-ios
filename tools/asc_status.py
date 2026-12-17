@@ -34,7 +34,7 @@ def main():
     for b in builds.get("data") or []:
         print(f"latest build {b['attributes'].get('version')} {b['attributes'].get('processingState')} {b['id']}")
 
-    for uid in ["357f0beb-4a6c-4d21-a484-6dcbdd6d0f32"]:
+    for uid in ["b1cab527-060d-475d-a822-59eef71656a3", "357f0beb-4a6c-4d21-a484-6dcbdd6d0f32"]:
         _, up = call("GET", f"/v1/buildUploads/{uid}")
         u = up.get("data") or {}
         a = u.get("attributes") or {}
