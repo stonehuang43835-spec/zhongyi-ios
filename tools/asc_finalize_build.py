@@ -38,7 +38,7 @@ def resolve_groups():
     print(f"groups: internal={internal} external={external}")
     return internal, external
 WHATS = (
-    "修复真机启动崩溃（动态框架未嵌入）。请确认 App 能正常进入登录/首页，"
+    "（测试）修复真机启动崩溃（动态框架未嵌入）。请确认 App 能正常进入登录/首页，"
     "再逐页试用：首页、问询、档案、我的、设备。测试账号见 Test Information。"
 )
 
