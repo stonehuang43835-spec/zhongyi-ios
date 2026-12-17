@@ -43,6 +43,9 @@ targets:
       configs:
         Release:
           CODE_SIGN_IDENTITY: "Apple Distribution"
+          # 2026-12-17：Release 归档用 incremental 编译（仍 -O）；
+          # 默认 wholemodule -O 编译超过 60 分钟把 ios-release 打到超时（run 50056200785 / 50062129347）。
+          SWIFT_COMPILATION_MODE: incremental
         # 2026-12-15（第 71 轮）：Debug 配置不要求 AppIcon。
         #
         # 证据：`xcodebuild test`（Debug）会对 app target 做 thinned 编译 ——
