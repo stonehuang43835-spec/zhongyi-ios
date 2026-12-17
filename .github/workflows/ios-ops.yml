@@ -46,6 +46,14 @@ jobs:
             export MODE="${SUFFIX%%-b*}"
             echo "mode=$MODE build=$TARGET_BUILD"
             "$ASC_PY" tools/asc_appstore.py 2>&1 | tee "$RUNNER_TEMP/finalize.log"
+          elif [[ "$SUFFIX" == ver-* || "$SUFFIX" == vercheck-* ]]; then
+            REST="${SUFFIX#ver-}"
+            MODE_CHECK=""
+            if [[ "$SUFFIX" == vercheck-* ]]; then REST="${SUFFIX#vercheck-}"; MODE_CHECK="--check"; fi
+            export TARGET_VERSION="${REST%-b*}"
+            export TARGET_BUILD="${REST##*-b}"
+            echo "appstore version=$TARGET_VERSION build=$TARGET_BUILD check=$MODE_CHECK"
+            "$ASC_PY" tools/asc_submit_version.py $MODE_CHECK 2>&1 | tee "$RUNNER_TEMP/finalize.log"
           else
             export TARGET_BUILD="${SUFFIX#b}"
             echo "target build: $TARGET_BUILD"
