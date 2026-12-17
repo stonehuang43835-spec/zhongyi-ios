@@ -44,7 +44,7 @@ def list_versions():
     return out
 
 
-def find_build(wait_attempts=20):
+def find_build(wait_attempts=60):
     for n in range(wait_attempts):
         _, resp = call("GET", f"/v1/builds?filter[app]={APP}&limit=20&sort=-uploadedDate")
         for b in resp.get("data") or []:
