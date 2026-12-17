@@ -51,6 +51,15 @@ def main():
         if s["attributes"].get("state") == "READY_FOR_REVIEW":
             sid = s["id"]
     print("review submission:", sid)
+    for sub in subs.get("data") or []:
+        st = sub["attributes"].get("state")
+        code, items = call("GET", f"/v1/reviewSubmissions/{sub['id']}/items?limit=10")
+        print(f"sub {sub['id']} state={st} items_code={code} count={len(items.get('data') or [])}")
+        for it in items.get("data") or []:
+            ia = it.get("attributes") or {}
+            rel = it.get("relationships") or {}
+            av = (((rel.get("appStoreVersion") or {}).get("data") or {}).get("id") or "")
+            print(f"   item {it['id']} state={ia.get('state')} versionId={av}")
     if sid:
         _, versions2 = call("GET", f"/v1/apps/{APP}/appStoreVersions?limit=10&filter[appStoreState]=PREPARE_FOR_SUBMISSION")
         for v in versions2.get("data") or []:
