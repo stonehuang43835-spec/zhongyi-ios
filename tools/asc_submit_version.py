@@ -134,6 +134,18 @@ def ensure_version():
     if code == 201:
         return resp["data"]["id"]
     print("create version failed:", str(resp)[:500])
+    # 复用被撤回/拒绝的版本：尝试改 versionString 到 TARGET_VERSION
+    for vid, ver, state, plat in vs:
+        if state in ("DEVELOPER_REJECTED", "REJECTED"):
+            if ver != TARGET_VERSION:
+                code, resp = call("PATCH", f"/v1/appStoreVersions/{vid}",
+                                  {"data": {"type": "appStoreVersions", "id": vid,
+                                            "attributes": {"versionString": TARGET_VERSION}}})
+                print("reuse rejected version, patch versionString", ver, "->", TARGET_VERSION,
+                      "code", code, str(resp)[:200])
+            else:
+                print("reuse rejected version", vid, ver)
+            return vid
     return None
 
 
