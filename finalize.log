@@ -1,0 +1,23 @@
+HTTP 409 POST /v1/reviewSubmissionItems: {
+  "errors" : [ {
+    "id" : "e3c43f85-3df6-4193-be32-d6f3f7c99714",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID.NOT_ALLOWED",
+    "title" : "appStoreVersion with id dcd1e803-2bf3-45de-9543-ee897ca8d7a5 was already added to this reviewSubmission.",
+    "source" : {
+      "pointer" : "/data/relationships/appStoreVersion"
+    }
+  } ]
+}
+CALL_FAIL POST /v1/reviewSubmissionItems HTTP Error 409: Conflict
+build id: b1cab527-060d-475d-a822-59eef71656a3
+versions:
+  1.0.1 state=READY_FOR_REVIEW id=dcd1e803-2bf3-45de-9543-ee897ca8d7a5
+use existing READY_FOR_REVIEW version 1.0.1
+attach build 39 -> 200
+add item: None
+already has item, continue submit
+submit: 200
+state: WAITING_FOR_REVIEW
+SUBMIT_DONE
+DONE version=1.0.1 build=39
