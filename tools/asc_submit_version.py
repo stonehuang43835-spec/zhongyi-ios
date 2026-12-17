@@ -105,6 +105,12 @@ def ensure_version():
         if state == "PREPARE_FOR_SUBMISSION":
             print("use existing PREPARE_FOR_SUBMISSION version with other string", ver)
             return vid
+    # 2026-12-17：vercheck 关联 build 后版本会处于 READY_FOR_REVIEW（待提交），直接用
+    # READY_FOR_REVIEW_TARGET
+    for vid, ver, state, plat in vs:
+        if ver == TARGET_VERSION and state == "READY_FOR_REVIEW":
+            print("use existing READY_FOR_REVIEW version", ver)
+            return vid
     print("no PREPARE_FOR_SUBMISSION version; try withdraw in-review submissions")
     wid = ""
     for vid, ver, state, plat in vs:
