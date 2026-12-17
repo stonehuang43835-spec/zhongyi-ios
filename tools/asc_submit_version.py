@@ -3,12 +3,15 @@
 用于当 App Store Connect 中已有版本处于 WAITING_FOR_REVIEW（旧构建）时，
 按用户要求提交**最新版**（marketing 版本如 1.0.1 + 新构建号）。
 
+- 若存在 PREPARE_FOR_SUBMISSION 版本 → 直接用
+- 否则尝试撤回在审提交：删除 reviewSubmissionItems、PATCH submitted=false，
+  重读版本；若版本回到可编辑态，PATCH versionString 到 TARGET_VERSION 复用；
+  仍不行则 POST 创建新版本（当前 ASC 状态可能 409）
 环境变量：
   ASC_KEY_PATH / ASC_KEY_ID / ASC_ISSUER_ID
   APP_ID          默认 6845584375
   TARGET_VERSION  marketing version，如 1.0.1
-  TARGET_BUILD    CFBundleVersion，如 36
-
+  TARGET_BUILD    CFBundleVersion，如 39
 用法：python tools/asc_submit_version.py [--check]
 """
 import json
@@ -56,6 +59,22 @@ def find_build(wait_attempts=60):
     return None
 
 
+def try_withdraw():
+    _, subs = call("GET", f"/v1/apps/{APP}/reviewSubmissions?limit=10")
+    for s in subs.get("data") or []:
+        st = s["attributes"].get("state")
+        if st not in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
+            continue
+        _, items = call("GET", f"/v1/reviewSubmissions/{s['id']}/items?limit=10")
+        for it in items.get("data") or []:
+            code, resp = call("DELETE", f"/v1/reviewSubmissionItems/{it['id']}")
+            print(f"delete item {it['id']} -> {code}")
+        code, resp = call("PATCH", f"/v1/reviewSubmissions/{s['id']}",
+                          {"data": {"type": "reviewSubmissions", "id": s["id"],
+                                    "attributes": {"submitted": False}}})
+        print(f"patch submitted=false {s['id']} -> {code}")
+
+
 def ensure_version():
     vs = list_versions()
     print("versions:")
@@ -69,13 +88,21 @@ def ensure_version():
         if state == "PREPARE_FOR_SUBMISSION":
             print("use existing PREPARE_FOR_SUBMISSION version with other string", ver)
             return vid
-    # 有在审核的版本 → 先尝试取消（DELETE reviewSubmission）
-    _, subs = call("GET", f"/v1/apps/{APP}/reviewSubmissions?limit=10")
-    for s in subs.get("data") or []:
-        st = s["attributes"].get("state")
-        if st in ("WAITING_FOR_REVIEW", "IN_REVIEW", "READY_FOR_REVIEW"):
-            code, resp = call("DELETE", f"/v1/reviewSubmissions/{s['id']}")
-            print(f"cancel reviewSubmission {s['id']} state={st} -> {code}")
+    print("no PREPARE_FOR_SUBMISSION version; try withdraw in-review submissions")
+    try_withdraw()
+    vs = list_versions()
+    print("versions after withdraw:")
+    for vid, ver, state, plat in vs:
+        print(f"  {ver} state={state} id={vid}")
+    editable = [(vid, ver) for vid, ver, state, plat in vs if state == "PREPARE_FOR_SUBMISSION"]
+    if editable:
+        vid, ver = editable[0]
+        if ver != TARGET_VERSION:
+            code, resp = call("PATCH", f"/v1/appStoreVersions/{vid}",
+                              {"data": {"type": "appStoreVersions", "id": vid,
+                                        "attributes": {"versionString": TARGET_VERSION}}})
+            print(f"patch versionString {ver} -> {TARGET_VERSION}: {code}")
+        return vid
     # 创建新版本
     body = {"data": {"type": "appStoreVersions",
                      "attributes": {"platform": "IOS", "versionString": TARGET_VERSION},
@@ -97,7 +124,6 @@ def attach_build(vid, build_id):
 
 
 def submit(vid):
-    # 复用 READY_FOR_REVIEW 的 submission，或新建
     sub = None
     _, subs = call("GET", f"/v1/apps/{APP}/reviewSubmissions?limit=10")
     for s in subs.get("data") or []:
