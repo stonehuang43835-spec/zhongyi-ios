@@ -10,8 +10,10 @@ struct WearableDevice: Identifiable, Hashable {
     let profileId: String
 
     var isBand: Bool {
-        let lower = name.lowercased()
-        return profileId == "veepoo_c16" || lower.contains("c16") || lower.contains("smart band")
+        return profileId == "veepoo_c16"
+            || WearableNameMatch.containsToken(name, "c16")
+            || WearableNameMatch.containsToken(name, "smart band")
+            || WearableNameMatch.containsToken(name, "smartband")
     }
 }
 

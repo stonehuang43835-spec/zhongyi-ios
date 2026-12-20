@@ -460,6 +460,31 @@ final class WearablePageModel: ObservableObject {
         showUnbindDialog = true
     }
 
+    /// 设备卡级“解绑”：只解绑指定 MAC，不依赖它是否是当前 active 设备。
+    func unbindSavedDevice(_ device: DeviceIdentity.SavedDevice, session: SessionStore) async {
+        do {
+            _ = try await APIClient.payload(
+                "/api/v1/devices/unbind-external",
+                method: "POST",
+                body: ["external_id": device.mac, "member_id": memberId],
+                token: session.token, language: session.language)
+            if activeMac.caseInsensitiveCompare(device.mac) == .orderedSame {
+                await service.disconnect()
+                activeMac = ""
+                connectedName = ""
+                connectedProfileLabel = nil
+                connectedDeviceId = ""
+                snapshot = nil
+            }
+            DeviceIdentity.shared.clear(mac: device.mac)
+            refreshSavedDevices()
+            status = L10n.t("wearable.status.disconnected", language)
+            errorText = unbindResultMessage("")
+        } catch {
+            errorText = L10n.t("wearable.unbind.failed", language) + "：" + friendly(error)
+        }
+    }
+
     func unbindOnly(session: SessionStore) async {
         await doUnbind(session: session, clearRequested: false,
                        clearToken: "", clearResult: "not_attempted")
@@ -623,29 +648,38 @@ final class WearablePageModel: ObservableObject {
     private func platformOf(mac: String, name: String) -> String {
         let known = DeviceIdentity.shared.platform(mac: mac)
         if !known.isEmpty { return known }
-        let lower = name.lowercased()
-        if lower.contains("k6") || lower.contains("coolwear") { return "coolwear" }
-        if lower.contains("g69") { return "ute" }
-        if lower.contains("yc") || lower.contains("yucheng") { return "yucheng" }
+        if WearableNameMatch.isYuchengName(name) { return "yucheng" }
+        if WearableNameMatch.containsToken(name, "k6")
+            || WearableNameMatch.containsToken(name, "coolwear") { return "coolwear" }
+        if WearableNameMatch.containsToken(name, "g69") { return "ute" }
         return "veepoo"
     }
 
-    /// 对齐 Android `veepooProfileId`：认不出型号时返回空，**不默认 IZ18**。
+    /// 对齐 Android `veepooProfileId`：认不出型号时返回 `veepoo`，**不默认 IZ18**。
     private func profileOf(mac: String, name: String) -> String {
         let known = DeviceIdentity.shared.profileId(mac: mac)
         if !known.isEmpty { return known }
-        let lower = name.replacingOccurrences(of: " · Veepoo", with: "")
-            .trimmingCharacters(in: .whitespaces).lowercased()
-        if lower.contains("c16") || lower.contains("band")
+        let raw = name.replacingOccurrences(of: " · Veepoo", with: "")
+            .trimmingCharacters(in: .whitespaces)
+        let lower = raw.lowercased()
+        // iOS 没有玉成 SDK；即使名字是玉成也保留 veepoo 兜底，不能误判成 C16/IZ18。
+        if WearableNameMatch.isYuchengName(raw) { return "veepoo" }
+        if WearableNameMatch.containsToken(lower, "iz18")
+            || WearableNameMatch.containsToken(lower, "lz18")
+            || WearableNameMatch.containsToken(lower, "ring")
+            || lower.contains("戒指") {
+            return "veepoo_iz18"
+        }
+        if WearableNameMatch.containsToken(lower, "c16")
+            || WearableNameMatch.containsToken(lower, "smart band")
+            || WearableNameMatch.containsToken(lower, "smartband")
+            || WearableNameMatch.containsToken(lower, "band")
             || lower.contains("手环") || lower.hasPrefix("v80") {
             return "veepoo_c16"
         }
-        if lower.contains("iz18") || lower.contains("lz18")
-            || lower.contains("ring") || lower.contains("戒指") {
-            return "veepoo_iz18"
-        }
-        if lower.contains("k6") || lower.contains("coolwear") { return "coolwear_k6" }
-        if lower.contains("g69") { return "ute_band" }
+        if WearableNameMatch.containsToken(lower, "k6")
+            || WearableNameMatch.containsToken(lower, "coolwear") { return "coolwear_k6" }
+        if WearableNameMatch.containsToken(lower, "g69") { return "ute_band" }
         return "veepoo"
     }
 

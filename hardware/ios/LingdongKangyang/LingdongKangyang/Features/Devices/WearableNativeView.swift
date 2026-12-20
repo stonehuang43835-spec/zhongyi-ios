@@ -322,7 +322,11 @@ struct WearableNativeView: View {
                 ForEach(model.savedDevices) { device in
                     SavedDeviceCard(device: device,
                                     isActive: device.mac.caseInsensitiveCompare(
-                                        model.activeMac) == .orderedSame)
+                                        model.activeMac) == .orderedSame,
+                                    unbindTitle: L10n.t("device.unbind", session.language),
+                                    onUnbind: {
+                                        Task { await model.unbindSavedDevice(device, session: session) }
+                                    })
                         .onTapGesture {
                             Task { await model.switchTo(device: device, session: session) }
                         }
@@ -381,6 +385,8 @@ struct WearableNativeView: View {
 private struct SavedDeviceCard: View {
     let device: DeviceIdentity.SavedDevice
     let isActive: Bool
+    let unbindTitle: String
+    let onUnbind: () -> Void
 
     var body: some View {
         HeroCard {
@@ -395,6 +401,12 @@ private struct SavedDeviceCard: View {
                         .foregroundStyle(isActive ? Tokens.purpleDeep : Tokens.sub)
                 }
                 Spacer()
+                Button(action: onUnbind) {
+                    Text(unbindTitle)
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(.red)
+                }
+                .buttonStyle(.plain)
                 Text(isActive ? "当前" : "切换")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(Tokens.purpleDeep)

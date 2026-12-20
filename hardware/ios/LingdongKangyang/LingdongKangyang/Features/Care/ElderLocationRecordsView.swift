@@ -16,90 +16,59 @@ struct ElderLocationRecordsView: View {
     /// 2026-12-15（第 159 轮）：地图显示哪一天的轨迹（对齐 Android「点日期切换轨迹」）
     @State private var selectedDay = ""
     @State private var loading = false
-    @State private var querying = false
-    @State private var message: String?
     @State private var errorText: String?
-
-    private var titleName: String {
-        let hit = members.first { ($0.str("member_id") ?? "") == selectedId }
-        return hit?.str("name") ?? "家人"
-    }
 
     var body: some View {
         ZStack {
             Tokens.background.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    PageHeader(eyebrow: "LOCATION", title: "外出记录",
-                               subtitle: "最近 7 天的位置记录，按天整理；可切换家人查看，也可向家人手机发起一次当前位置查询。")
+                    PageHeader(eyebrow: "OUTDOOR RECORDS", title: "外出记录")
+                    Text(statusText)
+                        .font(.system(size: 12))
+                        .foregroundStyle(Tokens.sub)
                     if !members.isEmpty { memberChips }
-                    if let message { Banner(text: message, tone: Tokens.green) }
-                    if let errorText { Banner(text: errorText) }
-                    HeroCard {
-                        VStack(alignment: .leading, spacing: 8) {
-                            SectionTitle(title: "当前位置查询")
-                            Text("向 \(titleName) 的手机发起一次定位请求，对方打开 App 后会上报位置。")
-                                .font(.system(size: 12))
-                                .foregroundStyle(Tokens.sub)
-                                .fixedSize(horizontal: false, vertical: true)
-                            GhostButton(title: querying ? "已发送…" : "查询当前位置", icon: "location.fill") {
-                                Task { await requestLive() }
-                            }
-                            .disabled(selectedId.isEmpty || querying)
+                    if !groups.isEmpty { dateChips }
+                    // 2026-12-19：对齐 Android ElderLocationRecordsActivity——
+                    // 成员/日期 chips 之后先显示当天轨迹地图，再显示“当天地点”列表；实时查询放右上角。
+                    if !groups.isEmpty {
+                        HeroCard {
+                            TrackMapView(points: trackPoints, height: 220)
+                                .frame(height: 220)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                     }
-                    // 2026-12-15（第 159 轮）：轨迹地图（对齐 Android 高德轨迹线）
-                    if !trackPoints.isEmpty {
+                    if !groups.isEmpty {
                         HeroCard {
                             VStack(alignment: .leading, spacing: 8) {
-                                SectionTitle(title: "轨迹地图")
-                                Text("按设置的间隔采集轨迹，离开家 100 米才开始记录；无网络时只显示轨迹。")
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(Tokens.sub)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                TrackMapView(points: trackPoints, height: 220)
-                                    .frame(height: 220)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                            }
-                        }
-                    }
-                    if loading && records.isEmpty { HeroCard { LoadingBar() } }
-                    ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
-                        HeroCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Button { selectedDay = group.day } label: {
-                                    HStack(spacing: 6) {
-                                        SectionTitle(title: group.day)
-                                        if group.day == (selectedDay.isEmpty ? (groups.first?.day ?? "") : selectedDay) {
-                                            Text("地图显示中")
-                                                .font(.system(size: 10))
-                                                .foregroundStyle(Tokens.purpleDeep)
-                                        }
-                                    }
-                                }
-                                .buttonStyle(.plain)
-                                ForEach(Array(group.items.enumerated()), id: \.offset) { _, item in
+                                SectionTitle(title: "当天地点")
+                                ForEach(Array(selectedItems.enumerated()), id: \.offset) { _, item in
                                     HStack(alignment: .top, spacing: 8) {
                                         Text(timeText(item))
-                                            .font(.system(size: 12, weight: .medium))
+                                            .font(.system(size: 12, weight: .bold))
                                             .foregroundStyle(Tokens.purpleDeep)
                                             .frame(width: 48, alignment: .leading)
-                                        Text(addressText(item))
-                                            .font(.system(size: 12))
-                                            .foregroundStyle(Tokens.ink)
-                                            .fixedSize(horizontal: false, vertical: true)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(addressText(item))
+                                                .font(.system(size: 12))
+                                                .foregroundStyle(Tokens.ink)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                            if !metaText(item).isEmpty {
+                                                Text(metaText(item))
+                                                    .font(.system(size: 10))
+                                                    .foregroundStyle(Tokens.sub)
+                                            }
+                                        }
                                         Spacer()
                                     }
                                 }
                             }
                         }
                     }
-                    if !loading && records.isEmpty {
-                        HeroCard {
-                            EmptyState(icon: "location.slash", title: "还没有外出记录",
-                                       message: "\(titleName)开启位置共享后，位置会按设置间隔记录在这里。")
-                        }
-                    }
+                    Text("按设置的间隔采集轨迹，离开家 100 米才开始记录；地图来自高德，无网络时只显示轨迹。")
+                        .font(.system(size: 9))
+                        .foregroundStyle(Tokens.muted)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(16)
                 .padding(.bottom, 40)
@@ -108,7 +77,66 @@ struct ElderLocationRecordsView: View {
         }
         .navigationTitle("外出记录")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                NavigationLink {
+                    LiveLocationView()
+                } label: {
+                    Text("实时查询")
+                }
+                .disabled(selectedId.isEmpty)
+            }
+        }
         .task { await loadMembersThenRecords() }
+    }
+
+    /// 当天地点列表：与 Android 一样按时间倒序显示选中日期的点。
+    private var activeDay: String {
+        selectedDay.isEmpty ? (groups.first?.day ?? "") : selectedDay
+    }
+
+    private var selectedItems: [[String: Any]] {
+        groups.first { $0.day == activeDay }?.items ?? []
+    }
+
+    private var statusText: String {
+        if let errorText { return errorText }
+        if loading && records.isEmpty { return "正在读取外出记录…" }
+        if records.isEmpty { return "最近 7 天没有外出记录。离开家 100 米后会开始记录。" }
+        return "最近 7 天共 \(records.count) 条记录；点日期切换轨迹。"
+    }
+
+    private var dateChips: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                    Button {
+                        selectedDay = group.day
+                    } label: {
+                        Text(dayLabel(group.day))
+                            .font(.system(size: 12))
+                            .foregroundStyle(group.day == activeDay ? .white : Tokens.purpleDeep)
+                            .padding(.horizontal, 12)
+                            .frame(height: 36)
+                            .background(group.day == activeDay ? Tokens.purple : Tokens.lavender)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func dayLabel(_ day: String) -> String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        guard let date = f.date(from: day) else { return day }
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) { return "今天" }
+        if calendar.isDateInYesterday(date) { return "昨天" }
+        let out = DateFormatter()
+        out.dateFormat = "M月d日"
+        return out.string(from: date)
     }
 
     /// 家庭成员横向切换条；未共享定位的成员也列出并标注。
@@ -123,15 +151,15 @@ struct ElderLocationRecordsView: View {
                     Button {
                         guard !id.isEmpty, id != selectedId else { return }
                         selectedId = id
+                        selectedDay = ""
                         records = []
-                        message = nil
                         Task { await loadRecords() }
                     } label: {
                         Text(label)
-                            .font(.system(size: 11))
+                            .font(.system(size: 12))
                             .foregroundStyle(selectedId == id ? .white : Tokens.purple)
                             .padding(.horizontal, 10)
-                            .frame(height: 32)
+                            .frame(height: 36)
                             .background(selectedId == id ? Tokens.purple : Tokens.purpleSoft)
                             .clipShape(Capsule())
                     }
@@ -143,7 +171,7 @@ struct ElderLocationRecordsView: View {
 
     /// 当前选中日期的轨迹点（按时间升序，过滤非法经纬度）。
     private var trackPoints: [CLLocationCoordinate2D] {
-        let day = selectedDay.isEmpty ? (groups.first?.day ?? "") : selectedDay
+        let day = activeDay
         let items = groups.first { $0.day == day }?.items ?? []
         return items
             .compactMap { item -> (Date, CLLocationCoordinate2D)? in
@@ -198,6 +226,11 @@ struct ElderLocationRecordsView: View {
         return lat.isEmpty ? "位置记录" : "\(lat), \(lng)"
     }
 
+    private func metaText(_ item: [String: Any]) -> String {
+        guard let distance = item.num("distance_from_home_m"), distance >= 0 else { return "" }
+        return "离家约 \(Int(distance.rounded())) 米"
+    }
+
     /// 2026-12-15（LOC-011）先拉家庭成员，再按选中成员加载历史记录。
     @MainActor
     private func loadMembersThenRecords() async {
@@ -233,26 +266,12 @@ struct ElderLocationRecordsView: View {
                 "/api/v1/locations/members/\(selectedId)/records?hours=168&limit=500",
                 token: session.token, language: session.language))
             records = (data["items"] as? [[String: Any]]) ?? (data["records"] as? [[String: Any]]) ?? []
+            if selectedDay.isEmpty || !groups.contains(where: { $0.day == selectedDay }) {
+                selectedDay = groups.first?.day ?? ""
+            }
             errorText = nil
         } catch {
             errorText = "外出记录读取失败：\(error.localizedDescription)"
-        }
-    }
-
-    @MainActor
-    private func requestLive() async {
-        guard !selectedId.isEmpty else { return }
-        querying = true
-        defer { querying = false }
-        do {
-            _ = try await APIClient.payload(
-                "/api/v1/locations/members/\(selectedId)/live-request", method: "POST",
-                body: ["member_id": selectedId],
-                token: session.token, language: session.language)
-            message = "已向 \(titleName) 发送定位请求，等对方手机上报后这里会显示"
-            errorText = nil
-        } catch {
-            errorText = "定位请求失败：\(error.localizedDescription)"
         }
     }
 }

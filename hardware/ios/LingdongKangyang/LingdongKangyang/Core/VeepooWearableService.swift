@@ -63,6 +63,9 @@ final class VeepooWearableService: WearableService {
             guard let self, let device = model else { return }
             let name = device.deviceName as String
             guard !name.isEmpty else { return }
+            // 2026-12-20（WEAR-034）：iOS 未集成玉成 SDK，不能把玉成设备当 Veepoo 连接；
+            // 玉成数据走账号云端展示，本地扫描只认自己真正支持的协议。
+            guard !WearableNameMatch.isYuchengName(name) else { return }
             let address = device.deviceAddress as String
             self.scanned[address.isEmpty ? name : address] = device
         }
@@ -75,12 +78,17 @@ final class VeepooWearableService: WearableService {
     }
 
     private static func profileId(for name: String) -> String {
-        let lower = name.lowercased()
-        if lower.contains("iz18") { return "veepoo_iz18" }
-        if lower.contains("smart band") || lower.contains("c16") { return "veepoo_c16" }
-        // 2026-12-13（对齐 Android veepooProfileId）：认不出型号时不要默认成 IZ18 戒指。
-        // 旧实现回落 "veepoo_iz18"，于是任何名字不规范的同协议设备都被标成 IZ18，
-        // 正是「扫描到 Smart band·Veepoo，界面却说 IZ18」的直接原因。
+        // 2026-12-20（WEAR-034）：独立词匹配，YC165 里的 C16 不再命中 C16；
+        // 认不出型号时返回 "veepoo"，不默认 IZ18。
+        if WearableNameMatch.containsToken(name, "iz18")
+            || WearableNameMatch.containsToken(name, "lz18") {
+            return "veepoo_iz18"
+        }
+        if WearableNameMatch.containsToken(name, "c16")
+            || WearableNameMatch.containsToken(name, "smart band")
+            || WearableNameMatch.containsToken(name, "smartband") {
+            return "veepoo_c16"
+        }
         return "veepoo"
     }
 

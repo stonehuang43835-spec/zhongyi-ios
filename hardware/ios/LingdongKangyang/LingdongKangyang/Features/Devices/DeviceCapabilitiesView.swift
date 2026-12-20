@@ -9,12 +9,11 @@ struct DeviceCapabilitiesView: View {
     @State private var loading = false
     @State private var errorText: String?
 
+    // 2026-12-20（WEAR-034）：只列 iOS 真正集成的 SDK；未接入的玉成/Starmax 不再声称“已接入”。
     private let sdkChannels: [(String, String)] = [
         ("Veepoo / HBand SDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准"),
         ("CoolWear BlueSDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准"),
-        ("Yucheng SDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准"),
-        ("Ute (RK) SDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准"),
-        ("Starmax / Runmefit GATT", "已接入系统 GATT 扫描 / 连接；具体指标以当前设备实际能力位为准")
+        ("Ute (RK) SDK", "已接入扫描 / 连接 / 读取；具体指标以当前设备实际能力位为准")
     ]
 
     var body: some View {
