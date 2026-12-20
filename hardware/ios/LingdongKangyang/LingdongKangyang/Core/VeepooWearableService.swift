@@ -48,8 +48,11 @@ final class VeepooWearableService: WearableService {
     }
 
     private var isBand: Bool {
-        let lower = connectedName.lowercased()
-        return connectedProfile == "veepoo_c16" || lower.contains("c16") || lower.contains("smart band")
+        // 2026-12-20（WEAR-034 二次审计）：与上层 profileId 一致，型号词必须独立词匹配；
+        // 否则 "YC165" 里的 C16 子串会被当成 C16 手环，后续新设备能力被错误屏蔽。
+        return connectedProfile == "veepoo_c16"
+            || WearableNameMatch.containsToken(connectedName, "c16")
+            || WearableNameMatch.containsToken(connectedName, "smart band")
     }
 
     // MARK: - 扫描

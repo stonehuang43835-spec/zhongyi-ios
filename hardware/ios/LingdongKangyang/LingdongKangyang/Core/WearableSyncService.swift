@@ -1,4 +1,4 @@
-﻿import Foundation
+import Foundation
 
 /// 把 Veepoo 读取到的指标写入后端（对齐 Android `RingSyncManager` 的登录态上报链路）：
 /// 1. `GET /api/v1/devices?member_id=&status=active` 找已绑定设备；
@@ -28,6 +28,10 @@ final class WearableSyncService {
         // 2026-12-11 硬规则：一台穿戴设备只能绑定一台手机（与系统无关）。
         // 上报前必须校验归属，否则另一台手机（安卓/鸿蒙/iOS）可以先连上再写入别人账号。
         try await assertOwnership(device, memberId: memberId, token: token, language: session.language)
+
+        // 2026-12-20：设备归属校验通过后，按 10 分钟窗口写入设备维度本地快照表；
+        // 与后端上传解耦，上传失败时本地仍有最近一次读数。
+        WearableLocalDb.shared.saveIfDue(memberId: memberId, deviceId: device.id, snapshot: snapshot)
 
         let deviceId = try await ensureBackendDevice(device, memberId: memberId, token: token, language: session.language)
         let body: [String: Any] = ["metrics": snapshot.metrics.map(\.body)]
@@ -83,7 +87,9 @@ final class WearableSyncService {
                     "external_id": device.id,
                 ]
                 if device.profileId == "ute_band" {
-                    body["device_model"] = "G69"
+                    // 2026-12-20（WEAR-037）：Ute SDK 可返回其它 Ute 型号；登记时用真实广播名，
+                    // 不得把所有 Ute 设备都写成 G69。
+                    body["device_model"] = device.name
                     body["profile_id"] = "ute_band"
                 }
                 return body

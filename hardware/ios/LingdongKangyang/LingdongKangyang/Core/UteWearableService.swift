@@ -104,8 +104,10 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
         try? await Task.sleep(nanoseconds: 8_000_000_000)
         client.stopScanDevices()
         return scanned.values.compactMap { model in
-            let name = model.name ?? ""
-            guard name.uppercased().contains("G69") else { return nil }
+            // 2026-12-20（WEAR-037）：UTESmartBandClient 自身按产品协议扫描（filterName 默认 nil），
+            // 不能再按 G69 名称二次过滤；否则 Ute 同系列的新型号（如 SDK 已支持的其它型号）永远不显示。
+            let name = (model.name ?? "").trimmingCharacters(in: .whitespaces)
+            guard !name.isEmpty else { return nil }
             return WearableDevice(id: UteWearableService.macOf(model), name: name,
                                   profileId: UteWearableService.profileId)
         }
@@ -423,7 +425,9 @@ final class UteWearableService: NSObject, WearableService, UTEManagerDelegate, C
     // MARK: - UTEManagerDelegate（全部 @optional，只实现用到的）
 
     func uteManagerDiscover(_ modelDevices: UTEModelDevices!) {
-        guard let model = modelDevices, let name = model.name, name.uppercased().contains("G69") else { return }
+        guard let model = modelDevices,
+              let name = model.name,
+              !name.trimmingCharacters(in: .whitespaces).isEmpty else { return }
         scanned[UteWearableService.macOf(model)] = model
     }
 
