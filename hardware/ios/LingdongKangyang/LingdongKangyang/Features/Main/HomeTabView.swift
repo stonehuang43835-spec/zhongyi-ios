@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 enum MetricKey: String, CaseIterable {
     case heartRate = "heart_rate"
@@ -318,6 +319,13 @@ struct HomeTabView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .task { await reload(force: false) }
+            .onReceive(NotificationCenter.default.publisher(for: .aiSlotChanged)) { _ in
+                guard let memberId = session.memberId, !memberId.isEmpty,
+                      let cached = AiSlotCache.shared.get(kind: .morning, memberId: memberId,
+                                                           language: session.language,
+                                                           slot: AiSlot.current()) else { return }
+                morning = cached
+            }
         }
     }
 
@@ -852,11 +860,20 @@ struct HomeTabView: View {
         let api = session.api
         failure = nil
         do {
-            async let morningData = api.morning()
+            let slot = AiSlot.current()
+            let cachedMorning = force ? nil : AiSlotCache.shared.get(
+                kind: .morning, memberId: memberId, language: session.language, slot: slot)
             async let summaryData = api.wearableSummary(memberId: memberId, days: 1)
             async let dossierData = api.dossier(memberId: memberId)
             async let reportData = api.dailyReportToday(memberId: memberId)
-            morning = try await morningData
+            if let cachedMorning {
+                morning = cachedMorning
+            } else {
+                let fetched = try await api.morning()
+                morning = fetched
+                AiSlotCache.shared.save(fetched, kind: .morning, memberId: memberId,
+                                        language: session.language, slot: slot)
+            }
             let summary = try await summaryData
             metrics = Self.parseMetrics(summary)
             supportedMetricIDs = Self.parseSupportedMetricIDs(summary)

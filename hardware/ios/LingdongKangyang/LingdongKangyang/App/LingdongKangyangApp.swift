@@ -70,6 +70,7 @@ struct RootView: View {
                 schedulePostLoginServices()
             } else {
                 WearableAutoSync.shared.stop()
+                AiSlotPrefetcher.shared.stop()
                 WakeWordService.shared.stop()
                 ElderLocationService.shared.stop()
             }
@@ -92,6 +93,7 @@ struct RootView: View {
             guard session.isLoggedIn else { return }
             if !DemoMode.isEnabled { WakeWordService.shared.startIfPossible() }
             WearableAutoSync.shared.start()
+            AiSlotPrefetcher.shared.start()
             // 2026-12-11 P0：未设设备密码时每 4 小时提醒一次
             DevicePwdWatcher.shared.start()
             await restoreElderLocation()

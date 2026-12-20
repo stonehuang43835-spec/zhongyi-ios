@@ -87,8 +87,9 @@ struct HealthAPI {
         let flag = refresh ? "?refresh=true" : ""
         return APIClient.dict(try await get("/api/v1/records/members/\(memberId)/health-overview\(flag)"))
     }
-    func healthOverviewAi(memberId: String) async throws -> [String: Any] {
-        APIClient.dict(try await get("/api/v1/records/members/\(memberId)/health-overview/ai?lang=\(language)"))
+    func healthOverviewAi(memberId: String, refresh: Bool = false) async throws -> [String: Any] {
+        let flag = refresh ? "&refresh=true" : ""
+        return APIClient.dict(try await get("/api/v1/records/members/\(memberId)/health-overview/ai?lang=\(language)\(flag)"))
     }
 
     // MARK: - 今日

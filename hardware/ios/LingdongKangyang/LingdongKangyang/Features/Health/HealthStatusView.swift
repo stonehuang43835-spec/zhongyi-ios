@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 /// 从入口直接打开时先拉概览，再交给 `HealthStatusView` 渲染。
 struct HealthStatusLoaderView: View {
@@ -23,6 +24,9 @@ struct HealthStatusLoaderView: View {
             }
         }
         .task { if overview.isEmpty { await load() } }
+        .onReceive(NotificationCenter.default.publisher(for: .aiSlotChanged)) { _ in
+            Task { await load() }
+        }
     }
 
     @MainActor
@@ -31,7 +35,18 @@ struct HealthStatusLoaderView: View {
         loading = true
         defer { loading = false }
         do {
-            overview = try await session.api.healthOverview(memberId: memberId)
+            let slot = AiSlot.current()
+            if let cached = AiSlotCache.shared.get(kind: .healthOverview, memberId: memberId,
+                                                    language: session.language, slot: slot) {
+                overview = cached
+                wearable = (try? await session.api.wearableSummary(memberId: memberId, days: 1)) ?? [:]
+                errorText = nil
+                return
+            }
+            let fetched = try await session.api.healthOverview(memberId: memberId)
+            overview = fetched
+            AiSlotCache.shared.save(fetched, kind: .healthOverview, memberId: memberId,
+                                    language: session.language, slot: slot)
             wearable = (try? await session.api.wearableSummary(memberId: memberId, days: 1)) ?? [:]
             errorText = nil
         } catch {
@@ -85,6 +100,9 @@ struct HealthStatusView: View {
         }
         .navigationTitle(L10n.t("health.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
+        .onReceive(NotificationCenter.default.publisher(for: .aiSlotChanged)) { _ in
+            if !aiRaw.isEmpty { Task { await loadAi() } }
+        }
     }
 
     private var scoreCard: some View {
@@ -1138,7 +1156,17 @@ struct HealthStatusView: View {
         aiLoading = true
         defer { aiLoading = false }
         do {
-            let data = try await session.api.healthOverviewAi(memberId: memberId)
+            let slot = AiSlot.current()
+            let data: [String: Any]
+            if let cached = AiSlotCache.shared.get(kind: .healthOverviewAi, memberId: memberId,
+                                                    language: session.language, slot: slot) {
+                data = cached
+            } else {
+                let fetched = try await session.api.healthOverviewAi(memberId: memberId, refresh: true)
+                AiSlotCache.shared.save(fetched, kind: .healthOverviewAi, memberId: memberId,
+                                        language: session.language, slot: slot)
+                data = fetched
+            }
             aiRaw = data
             aiText = data.str("summary") ?? data.str("text") ?? data.str("content") ?? ""
             let hasBlocks = !(data.str("overall") ?? "").isEmpty

@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 /// 对照 Android `DailyGuidanceActivity`：六段式方案卡
 /// 评估 → 目标 → 日常 → 禁忌 → 监测 → 复评与边界，末尾带边界说明与「问问今天的方案」入口。
@@ -29,11 +30,14 @@ struct DailyGuidanceView: View {
                 .padding(16)
                 .padding(.bottom, 24)
             }
-            .refreshable { await load() }
+            .refreshable { await load(force: true) }
         }
         .navigationTitle(L10n.t("guidance.title", session.language))
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
+        .onReceive(NotificationCenter.default.publisher(for: .aiSlotChanged)) { _ in
+            Task { await load() }
+        }
     }
 
     private var headerCard: some View {
@@ -160,12 +164,23 @@ struct DailyGuidanceView: View {
     }
 
     @MainActor
-    private func load() async {
+    private func load(force: Bool = false) async {
         guard let memberId = session.memberId, !memberId.isEmpty else { return }
+        let slot = AiSlot.current()
+        if !force,
+           let cached = AiSlotCache.shared.get(kind: .guidance, memberId: memberId,
+                                              language: session.language, slot: slot) {
+            guidance = cached
+            errorText = nil
+            return
+        }
         loading = true
         defer { loading = false }
         do {
-            guidance = try await session.api.dailyGuidance(memberId: memberId)
+            let data = try await session.api.dailyGuidance(memberId: memberId, refresh: force)
+            guidance = data
+            AiSlotCache.shared.save(data, kind: .guidance, memberId: memberId,
+                                    language: session.language, slot: slot)
         } catch {
             errorText = error.localizedDescription
         }
