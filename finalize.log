@@ -1,0 +1,28 @@
+HTTP 409 POST /v1/appStoreVersions: {
+  "errors" : [ {
+    "id" : "de9276b7-d48e-46be-a0b7-9f953a8c1789",
+    "status" : "409",
+    "code" : "ENTITY_ERROR.RELATIONSHIP.INVALID",
+    "title" : "The provided entity includes a relationship with an invalid value",
+    "detail" : "You cannot create a new version of the App in the current state.",
+    "source" : {
+      "pointer" : "/data/relationships/app"
+    }
+  } ]
+}
+CALL_FAIL POST /v1/appStoreVersions HTTP Error 409: Conflict
+build id: 5547b534-e6af-4112-9bd2-c8593f07224c
+versions:
+  1.0.1 state=DEVELOPER_REJECTED id=dcd1e803-2bf3-45de-9543-ee897ca8d7a5
+no PREPARE_FOR_SUBMISSION version; try withdraw in-review submissions
+versions after withdraw:
+  1.0.1 state=DEVELOPER_REJECTED id=dcd1e803-2bf3-45de-9543-ee897ca8d7a5
+create version 1.0.2 -> None
+create version failed: {}
+reuse rejected version, patch versionString 1.0.1 -> 1.0.2 code 200 {'data': {'type': 'appStoreVersions', 'id': 'dcd1e803-2bf3-45de-9543-ee897ca8d7a5', 'attributes': {'platform': 'IOS', 'versionString': '1.0.2', 'appStoreState': 'DEVELOPER_REJECTED', 'appVersionState'
+attach build 40 -> 200
+add item: 201
+submit: 200
+state: WAITING_FOR_REVIEW
+SUBMIT_DONE
+DONE version=1.0.2 build=40
