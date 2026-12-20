@@ -1,0 +1,908 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project LingdongKangyang.xcodeproj -scheme LingdongKangyang -destination id=E532DC3C-15C7-4959-93EC-4FB8FC0D4585 -derivedDataPath build-test "-only-testing:LingdongKangyangUITests/InteractionTests" "-only-testing:LingdongKangyangUITests/EscalationInteractionTests" "-only-testing:LingdongKangyangUITests/RuntimeItemInteractionTests" -parallel-testing-enabled NO
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:E532DC3C-15C7-4959-93EC-4FB8FC0D4585, OS:26.2, name:iPhone 17 Pro }
+{ platform:iOS Simulator, arch:x86_64, id:E532DC3C-15C7-4959-93EC-4FB8FC0D4585, OS:26.2, name:iPhone 17 Pro }
+2026-12-20 10:22:55.241747+0000 LingdongKangyangUITests-Runner[69778:176521] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-20 10:22:56.789.
+Test Suite 'LingdongKangyangUITests.xctest' started at 2026-12-20 10:22:56.790.
+Test Suite 'EscalationInteractionTests' started at 2026-12-20 10:22:56.790.
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testCloseSheetOpens]' started.
+    t =     0.00s Start Test at 2026-12-20 10:22:56.791
+    t =     0.17s Set Up
+    t =     0.18s Open com.ldityun.kangyang
+    t =     0.18s     Launch com.ldityun.kangyang
+2026-12-20 10:22:58.002 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:22:58.002 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     4.51s         Setting up automation session
+    t =     6.15s         Wait for com.ldityun.kangyang to idle
+    t =     8.33s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     8.33s Waiting 0.4s for Button (First Match) to exist
+    t =     8.74s     Checking existence of `Button (First Match)`
+    t =     9.07s Collecting debug information to assist test failure triage
+    t =     9.07s     Requesting snapshot of accessibility hierarchy for app with pid 69988
+    t =     9.17s Waiting 0.4s for StaticText (First Match) to exist
+    t =     9.58s     Checking existence of `StaticText (First Match)`
+    t =    10.70s Waiting 8.0s for Button (First Match) to exist
+    t =    11.70s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.70s         Checking existence of `Button (First Match)`
+    t =    11.97s Tap Button (First Match)
+    t =    11.97s     Wait for com.ldityun.kangyang to idle
+    t =    11.98s     Find the Button (First Match)
+    t =    12.05s     Check for interrupting elements affecting "coach.esc.close.e1" Button
+    t =    12.15s     Synthesize event
+    t =    12.59s     Wait for com.ldityun.kangyang to idle
+    t =    15.38s Waiting 6.0s for Button (First Match) to exist
+    t =    16.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.40s         Checking existence of `Button (First Match)`
+    t =    16.58s         Capturing element debug description
+    t =    17.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    17.44s         Checking existence of `Button (First Match)`
+    t =    17.52s         Capturing element debug description
+    t =    18.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    18.39s         Checking existence of `Button (First Match)`
+    t =    18.49s         Capturing element debug description
+    t =    19.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    19.45s         Checking existence of `Button (First Match)`
+    t =    19.57s         Capturing element debug description
+    t =    20.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    20.40s         Checking existence of `Button (First Match)`
+    t =    20.55s         Capturing element debug description
+    t =    21.39s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    21.39s         Checking existence of `Button (First Match)`
+    t =    21.51s         Capturing element debug description
+    t =    21.51s     Checking existence of `Button (First Match)`
+    t =    21.65s Collecting debug information to assist test failure triage
+    t =    21.66s     Requesting snapshot of accessibility hierarchy for app with pid 69988
+    t =    21.72s Waiting 6.0s for StaticText (First Match) to exist
+    t =    22.79s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    22.79s         Checking existence of `StaticText (First Match)`
+    t =    22.85s Tear Down
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testCloseSheetOpens]' passed (23.135 seconds).
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testDetailSheetCloses]' started.
+    t =     0.00s Start Test at 2026-12-20 10:23:19.926
+    t =     0.04s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:69988
+2026-12-20 10:23:21.067 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:23:21.067 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.81s         Setting up automation session
+    t =     3.60s         Wait for com.ldityun.kangyang to idle
+    t =     5.48s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.48s Waiting 0.4s for Button (First Match) to exist
+    t =     5.88s     Checking existence of `Button (First Match)`
+    t =     6.02s Collecting debug information to assist test failure triage
+    t =     6.03s     Requesting snapshot of accessibility hierarchy for app with pid 71037
+    t =     6.08s Waiting 0.4s for StaticText (First Match) to exist
+    t =     6.48s     Checking existence of `StaticText (First Match)`
+    t =     7.52s Waiting 8.0s for Button (First Match) to exist
+    t =     8.59s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.59s         Checking existence of `Button (First Match)`
+    t =     8.63s Tap Button (First Match)
+    t =     8.63s     Wait for com.ldityun.kangyang to idle
+    t =     8.63s     Find the Button (First Match)
+    t =     8.67s     Check for interrupting elements affecting "coach.esc.detail.e1" Button
+    t =     8.72s     Synthesize event
+    t =     9.02s     Wait for com.ldityun.kangyang to idle
+    t =    11.61s Waiting 6.0s for Button (First Match) to exist
+    t =    12.66s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    12.67s         Checking existence of `Button (First Match)`
+    t =    12.74s Tap Button (First Match)
+    t =    12.74s     Wait for com.ldityun.kangyang to idle
+    t =    12.74s     Find the Button (First Match)
+    t =    12.79s     Check for interrupting elements affecting "完成" Button
+    t =    12.83s     Synthesize event
+    t =    13.13s     Wait for com.ldityun.kangyang to idle
+    t =    15.93s Tear Down
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testDetailSheetCloses]' passed (16.169 seconds).
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testDetailSheetOpens]' started.
+    t =     0.00s Start Test at 2026-12-20 10:23:36.097
+    t =     0.02s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:71037
+2026-12-20 10:23:37.129 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:23:37.129 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.28s         Setting up automation session
+    t =     2.71s         Wait for com.ldityun.kangyang to idle
+    t =     4.36s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     4.36s Waiting 0.4s for Button (First Match) to exist
+    t =     4.78s     Checking existence of `Button (First Match)`
+    t =     4.85s Collecting debug information to assist test failure triage
+    t =     4.85s     Requesting snapshot of accessibility hierarchy for app with pid 71915
+    t =     4.90s Waiting 0.4s for StaticText (First Match) to exist
+    t =     5.31s     Checking existence of `StaticText (First Match)`
+    t =     6.38s Waiting 8.0s for Button (First Match) to exist
+    t =     7.44s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     7.44s         Checking existence of `Button (First Match)`
+    t =     7.48s Tap Button (First Match)
+    t =     7.48s     Wait for com.ldityun.kangyang to idle
+    t =     7.48s     Find the Button (First Match)
+    t =     7.51s     Check for interrupting elements affecting "coach.esc.detail.e1" Button
+    t =     7.54s     Synthesize event
+    t =     7.85s     Wait for com.ldityun.kangyang to idle
+    t =    10.88s Waiting 6.0s for Button (First Match) to exist
+    t =    11.93s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.93s         Checking existence of `Button (First Match)`
+    t =    12.10s         Capturing element debug description
+    t =    12.97s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    12.97s         Checking existence of `Button (First Match)`
+    t =    13.15s         Capturing element debug description
+    t =    13.91s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.91s         Checking existence of `Button (First Match)`
+    t =    14.04s         Capturing element debug description
+    t =    14.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.89s         Checking existence of `Button (First Match)`
+    t =    15.15s         Capturing element debug description
+    t =    15.95s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    15.95s         Checking existence of `Button (First Match)`
+    t =    16.19s         Capturing element debug description
+    t =    16.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    16.89s         Checking existence of `Button (First Match)`
+    t =    17.09s         Capturing element debug description
+    t =    17.10s     Checking existence of `Button (First Match)`
+    t =    17.25s Collecting debug information to assist test failure triage
+    t =    17.25s     Requesting snapshot of accessibility hierarchy for app with pid 71915
+    t =    17.37s Waiting 6.0s for StaticText (First Match) to exist
+    t =    18.39s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    18.39s         Checking existence of `StaticText (First Match)`
+    t =    18.59s Tear Down
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testDetailSheetOpens]' passed (18.813 seconds).
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testFilterChipsVisible]' started.
+    t =     0.00s Start Test at 2026-12-20 10:23:54.910
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:71915
+2026-12-20 10:23:55.960 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:23:55.960 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.53s         Setting up automation session
+    t =     2.94s         Wait for com.ldityun.kangyang to idle
+    t =     4.62s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     4.63s Waiting 0.4s for Button (First Match) to exist
+    t =     5.03s     Checking existence of `Button (First Match)`
+    t =     5.20s Collecting debug information to assist test failure triage
+    t =     5.20s     Requesting snapshot of accessibility hierarchy for app with pid 73197
+    t =     5.25s Waiting 0.4s for StaticText (First Match) to exist
+    t =     5.65s     Checking existence of `StaticText (First Match)`
+    t =     6.72s Waiting 8.0s for Button (First Match) to exist
+    t =     7.75s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     7.75s         Checking existence of `Button (First Match)`
+    t =     7.82s Waiting 4.0s for Button (First Match) to exist
+    t =     8.86s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.86s         Checking existence of `Button (First Match)`
+    t =     8.92s Tear Down
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testFilterChipsVisible]' passed (9.154 seconds).
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testFilterTapDoesNotCrash]' started.
+    t =     0.00s Start Test at 2026-12-20 10:24:04.065
+    t =     0.02s Set Up
+    t =     0.02s Open com.ldityun.kangyang
+    t =     0.02s     Launch com.ldityun.kangyang
+    t =     0.02s         Terminate com.ldityun.kangyang:73197
+2026-12-20 10:24:05.114 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:24:05.114 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.57s         Setting up automation session
+    t =     3.03s         Wait for com.ldityun.kangyang to idle
+    t =     4.66s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     4.66s Waiting 0.4s for Button (First Match) to exist
+    t =     5.06s     Checking existence of `Button (First Match)`
+    t =     5.33s Collecting debug information to assist test failure triage
+    t =     5.33s     Requesting snapshot of accessibility hierarchy for app with pid 73327
+    t =     5.40s Waiting 0.4s for StaticText (First Match) to exist
+    t =     5.80s     Checking existence of `StaticText (First Match)`
+    t =     6.86s Waiting 8.0s for Button (First Match) to exist
+    t =     7.89s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     7.89s         Checking existence of `Button (First Match)`
+    t =     8.00s Tap Button (First Match)
+    t =     8.00s     Wait for com.ldityun.kangyang to idle
+    t =     8.00s     Find the Button (First Match)
+    t =     8.16s     Check for interrupting elements affecting "coach.esc.filter.all" Button
+    t =     8.21s     Synthesize event
+    t =     8.55s     Wait for com.ldityun.kangyang to idle
+    t =    11.05s Tear Down
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testFilterTapDoesNotCrash]' passed (11.295 seconds).
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testStatsSectionVisible]' started.
+    t =     0.00s Start Test at 2026-12-20 10:24:15.360
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:73327
+2026-12-20 10:24:16.462 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:24:16.462 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.63s         Setting up automation session
+    t =     2.87s         Wait for com.ldityun.kangyang to idle
+    t =     4.49s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     4.49s Waiting 0.4s for Button (First Match) to exist
+    t =     4.89s     Checking existence of `Button (First Match)`
+    t =     5.04s Collecting debug information to assist test failure triage
+    t =     5.04s     Requesting snapshot of accessibility hierarchy for app with pid 74355
+    t =     5.08s Waiting 0.4s for StaticText (First Match) to exist
+    t =     5.48s     Checking existence of `StaticText (First Match)`
+    t =     6.54s Waiting 8.0s for Button (First Match) to exist
+    t =     7.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     7.56s         Checking existence of `Button (First Match)`
+    t =     7.68s         Capturing element debug description
+    t =     8.62s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     8.62s         Checking existence of `Button (First Match)`
+    t =     8.82s         Capturing element debug description
+    t =     9.56s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.56s         Checking existence of `Button (First Match)`
+    t =     9.64s         Capturing element debug description
+    t =    10.57s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    10.57s         Checking existence of `Button (First Match)`
+    t =    10.65s         Capturing element debug description
+    t =    11.61s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.61s         Checking existence of `Button (First Match)`
+    t =    11.71s         Capturing element debug description
+    t =    12.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    12.55s         Checking existence of `Button (First Match)`
+    t =    12.64s         Capturing element debug description
+    t =    13.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    13.55s         Checking existence of `Button (First Match)`
+    t =    13.66s         Capturing element debug description
+    t =    14.55s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    14.55s         Checking existence of `Button (First Match)`
+    t =    14.67s         Capturing element debug description
+    t =    14.67s     Checking existence of `Button (First Match)`
+    t =    14.80s Collecting debug information to assist test failure triage
+    t =    14.80s     Requesting snapshot of accessibility hierarchy for app with pid 74355
+    t =    14.84s Waiting 8.0s for StaticText (First Match) to exist
+    t =    15.87s     Checking `Expect predicate `existsNoRetry == 1` for object StaticText (First Match)`
+    t =    15.87s         Checking existence of `StaticText (First Match)`
+    t =    15.93s Tear Down
+Test Case '-[LingdongKangyangUITests.EscalationInteractionTests testStatsSectionVisible]' passed (16.169 seconds).
+Test Suite 'EscalationInteractionTests' passed at 2026-12-20 10:24:31.529.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 94.735 (94.738) seconds
+Test Suite 'InteractionTests' started at 2026-12-20 10:24:31.529.
+Test Case '-[LingdongKangyangUITests.InteractionTests testCoachEscalationsNavigation]' started.
+    t =     0.00s Start Test at 2026-12-20 10:24:31.530
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:74355
+2026-12-20 10:24:32.630 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:24:32.630 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.57s         Setting up automation session
+    t =     3.04s         Wait for com.ldityun.kangyang to idle
+    t =     5.17s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.17s Waiting 0.5s for Button (First Match) to exist
+    t =     5.69s     Checking existence of `Button (First Match)`
+    t =     5.84s Collecting debug information to assist test failure triage
+    t =     5.84s     Requesting snapshot of accessibility hierarchy for app with pid 75291
+    t =     5.90s Waiting 0.5s for Cell (First Match) to exist
+    t =     6.40s     Checking existence of `Cell (First Match)`
+    t =     6.49s Collecting debug information to assist test failure triage
+    t =     6.49s     Requesting snapshot of accessibility hierarchy for app with pid 75291
+    t =     6.55s Waiting 0.5s for StaticText (First Match) to exist
+    t =     7.05s     Checking existence of `StaticText (First Match)`
+    t =     7.94s Waiting 5.0s for "coach.entry.escalations" Button to exist
+    t =     8.96s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.entry.escalations" Button`
+    t =     8.96s         Checking existence of `"coach.entry.escalations" Button`
+    t =     9.03s Checking existence of `"coach.entry.escalations" Button`
+    t =     9.10s Tap "coach.entry.escalations" Button
+    t =     9.10s     Wait for com.ldityun.kangyang to idle
+    t =     9.10s     Find the "coach.entry.escalations" Button
+    t =     9.17s     Check for interrupting elements affecting "coach.entry.escalations" Button
+    t =     9.23s     Synthesize event
+    t =     9.56s     Wait for com.ldityun.kangyang to idle
+    t =     9.76s Waiting 0.4s for Button (First Match) to exist
+    t =    10.17s     Checking existence of `Button (First Match)`
+    t =    10.53s Tear Down
+Test Case '-[LingdongKangyangUITests.InteractionTests testCoachEscalationsNavigation]' passed (10.851 seconds).
+Test Case '-[LingdongKangyangUITests.InteractionTests testCoachWorkbenchNavigation]' started.
+    t =     0.00s Start Test at 2026-12-20 10:24:42.381
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:75291
+2026-12-20 10:24:43.501 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:24:43.501 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.56s         Setting up automation session
+    t =     3.91s         Wait for com.ldityun.kangyang to idle
+    t =     6.07s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     6.07s Waiting 0.5s for Button (First Match) to exist
+    t =     6.58s     Checking existence of `Button (First Match)`
+    t =     6.77s Collecting debug information to assist test failure triage
+    t =     6.77s     Requesting snapshot of accessibility hierarchy for app with pid 75642
+    t =     6.84s Waiting 0.5s for Cell (First Match) to exist
+    t =     7.35s     Checking existence of `Cell (First Match)`
+    t =     7.52s Collecting debug information to assist test failure triage
+    t =     7.52s     Requesting snapshot of accessibility hierarchy for app with pid 75642
+    t =     7.61s Waiting 0.5s for StaticText (First Match) to exist
+    t =     8.12s     Checking existence of `StaticText (First Match)`
+    t =     9.11s Waiting 5.0s for "coach.entry.consultations" Button to exist
+    t =    10.18s     Checking `Expect predicate `existsNoRetry == 1` for object "coach.entry.consultations" Button`
+    t =    10.18s         Checking existence of `"coach.entry.consultations" Button`
+    t =    10.26s Checking existence of `"coach.entry.consultations" Button`
+    t =    10.30s Tap "coach.entry.consultations" Button
+    t =    10.30s     Wait for com.ldityun.kangyang to idle
+    t =    10.31s     Find the "coach.entry.consultations" Button
+    t =    10.38s     Check for interrupting elements affecting "coach.entry.consultations" Button
+    t =    10.48s     Synthesize event
+    t =    10.82s     Wait for com.ldityun.kangyang to idle
+    t =    11.01s Waiting 0.4s for Button (First Match) to exist
+    t =    11.43s     Checking existence of `Button (First Match)`
+    t =    11.82s Tear Down
+Test Case '-[LingdongKangyangUITests.InteractionTests testCoachWorkbenchNavigation]' passed (12.169 seconds).
+Test Case '-[LingdongKangyangUITests.InteractionTests testCoachWorkbenchTabs]' started.
+    t =     0.00s Start Test at 2026-12-20 10:24:54.551
+    t =     0.04s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:75642
+2026-12-20 10:24:55.634 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:24:55.634 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.84s         Setting up automation session
+    t =     3.92s         Wait for com.ldityun.kangyang to idle
+    t =     6.02s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     6.02s Waiting 0.5s for Button (First Match) to exist
+    t =     6.52s     Checking existence of `Button (First Match)`
+    t =     7.67s Collecting debug information to assist test failure triage
+    t =     7.67s     Requesting snapshot of accessibility hierarchy for app with pid 76084
+    t =     7.82s Waiting 0.5s for Cell (First Match) to exist
+    t =     8.32s     Checking existence of `Cell (First Match)`
+    t =     8.50s Collecting debug information to assist test failure triage
+    t =     8.50s     Requesting snapshot of accessibility hierarchy for app with pid 76084
+    t =     8.57s Waiting 0.5s for StaticText (First Match) to exist
+    t =     9.08s     Checking existence of `StaticText (First Match)`
+    t =     9.97s Waiting 5.0s for Button (First Match) to exist
+    t =    11.02s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    11.03s         Checking existence of `Button (First Match)`
+    t =    11.08s Tap Button (First Match)
+    t =    11.09s     Wait for com.ldityun.kangyang to idle
+    t =    11.09s     Find the Button (First Match)
+    t =    11.16s     Check for interrupting elements affecting "工单" Button
+    t =    11.27s     Synthesize event
+    t =    11.63s     Wait for com.ldityun.kangyang to idle
+    t =    14.31s Tear Down
+Test Case '-[LingdongKangyangUITests.InteractionTests testCoachWorkbenchTabs]' passed (14.569 seconds).
+Test Case '-[LingdongKangyangUITests.InteractionTests testEscalationClaimButtonTappable]' started.
+    t =     0.00s Start Test at 2026-12-20 10:25:09.121
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:76084
+2026-12-20 10:25:10.201 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:25:10.201 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.68s         Setting up automation session
+    t =     3.64s         Wait for com.ldityun.kangyang to idle
+    t =     5.50s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.50s Waiting 0.5s for Button (First Match) to exist
+    t =     6.01s     Checking existence of `Button (First Match)`
+    t =     6.14s Collecting debug information to assist test failure triage
+    t =     6.14s     Requesting snapshot of accessibility hierarchy for app with pid 76862
+    t =     6.22s Waiting 0.5s for Cell (First Match) to exist
+    t =     6.73s     Checking existence of `Cell (First Match)`
+    t =     6.79s Collecting debug information to assist test failure triage
+    t =     6.79s     Requesting snapshot of accessibility hierarchy for app with pid 76862
+    t =     6.84s Waiting 0.5s for StaticText (First Match) to exist
+    t =     7.35s     Checking existence of `StaticText (First Match)`
+    t =     8.19s Waiting 5.0s for Button (First Match) to exist
+    t =     9.25s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.25s         Checking existence of `Button (First Match)`
+    t =     9.31s Tap Button (First Match)
+    t =     9.31s     Wait for com.ldityun.kangyang to idle
+    t =     9.31s     Find the Button (First Match)
+    t =     9.35s     Check for interrupting elements affecting "coach.esc.claim.e1" Button
+    t =     9.39s     Synthesize event
+    t =     9.70s     Wait for com.ldityun.kangyang to idle
+    t =    12.21s Tear Down
+Test Case '-[LingdongKangyangUITests.InteractionTests testEscalationClaimButtonTappable]' passed (12.443 seconds).
+Test Case '-[LingdongKangyangUITests.InteractionTests testMedicationFormInput]' started.
+    t =     0.00s Start Test at 2026-12-20 10:25:21.565
+    t =     0.04s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:76862
+2026-12-20 10:25:22.696 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:25:22.696 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.05s         Setting up automation session
+    t =     3.48s         Wait for com.ldityun.kangyang to idle
+    t =     5.40s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.40s Waiting 0.5s for Button (First Match) to exist
+    t =     5.90s     Checking existence of `Button (First Match)`
+    t =     6.11s Collecting debug information to assist test failure triage
+    t =     6.11s     Requesting snapshot of accessibility hierarchy for app with pid 77277
+    t =     6.14s Waiting 0.5s for Cell (First Match) to exist
+    t =     6.65s     Checking existence of `Cell (First Match)`
+    t =     6.72s Collecting debug information to assist test failure triage
+    t =     6.72s     Requesting snapshot of accessibility hierarchy for app with pid 77277
+    t =     6.75s Waiting 0.5s for StaticText (First Match) to exist
+    t =     7.25s     Checking existence of `StaticText (First Match)`
+    t =     7.36s Collecting debug information to assist test failure triage
+    t =     7.36s     Requesting snapshot of accessibility hierarchy for app with pid 77277
+    t =     7.39s Waiting 0.5s for Any (First Match) to exist
+    t =     7.90s     Checking existence of `Any (First Match)`
+    t =     7.95s Collecting debug information to assist test failure triage
+    t =     7.95s     Requesting snapshot of accessibility hierarchy for app with pid 77277
+    t =     7.98s Waiting 0.5s for Button (First Match) to exist
+    t =     8.48s     Checking existence of `Button (First Match)`
+    t =     8.52s Collecting debug information to assist test failure triage
+    t =     8.52s     Requesting snapshot of accessibility hierarchy for app with pid 77277
+    t =     8.55s Waiting 0.5s for Cell (First Match) to exist
+    t =     9.06s     Checking existence of `Cell (First Match)`
+    t =     9.12s Collecting debug information to assist test failure triage
+    t =     9.12s     Requesting snapshot of accessibility hierarchy for app with pid 77277
+    t =     9.15s Waiting 0.5s for StaticText (First Match) to exist
+    t =     9.66s     Checking existence of `StaticText (First Match)`
+    t =    10.51s Waiting 6.0s for TextField (First Match) to exist
+    t =    11.53s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    11.53s         Checking existence of `TextField (First Match)`
+    t =    11.57s Waiting 4.0s for TextField (First Match) to exist
+    t =    12.59s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    12.59s         Checking existence of `TextField (First Match)`
+    t =    12.64s Waiting 3.0s for TextField (First Match) to exist
+    t =    13.68s     Checking `Expect predicate `existsNoRetry == 1` for object TextField (First Match)`
+    t =    13.68s         Checking existence of `TextField (First Match)`
+    t =    13.72s Tap TextField (First Match)
+    t =    13.72s     Wait for com.ldityun.kangyang to idle
+    t =    13.73s     Find the TextField (First Match)
+    t =    13.81s     Check for interrupting elements affecting "吃了什么药（如：氨氯地平 5mg，早餐后）" TextField
+    t =    13.88s     Synthesize event
+    t =    14.22s     Wait for com.ldityun.kangyang to idle
+    t =    17.18s Type '测试用药' into "吃了什么药（如：氨氯地平 5mg，早餐后）" TextField
+    t =    17.18s     Wait for com.ldityun.kangyang to idle
+    t =    17.41s     Find the "吃了什么药（如：氨氯地平 5mg，早餐后）" TextField
+    t =    18.47s     Check for interrupting elements affecting "吃了什么药（如：氨氯地平 5mg，早餐后）" TextField
+    t =    18.56s     Synthesize event
+    t =    18.86s     Wait for com.ldityun.kangyang to idle
+    t =    20.11s Find the "吃了什么药（如：氨氯地平 5mg，早餐后）" TextField
+    t =    20.28s Tear Down
+Test Case '-[LingdongKangyangUITests.InteractionTests testMedicationFormInput]' passed (20.526 seconds).
+Test Case '-[LingdongKangyangUITests.InteractionTests testOtherServicesEntry]' started.
+    t =     0.00s Start Test at 2026-12-20 10:25:42.092
+    t =     0.06s Set Up
+    t =     0.06s Open com.ldityun.kangyang
+    t =     0.06s     Launch com.ldityun.kangyang
+    t =     0.06s         Terminate com.ldityun.kangyang:77277
+2026-12-20 10:25:43.235 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:25:43.235 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.80s         Setting up automation session
+    t =     4.45s         Wait for com.ldityun.kangyang to idle
+    t =     6.85s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     6.85s Waiting 0.5s for Button (First Match) to exist
+    t =     7.35s     Checking existence of `Button (First Match)`
+    t =     8.36s Waiting 5.0s for Button (First Match) to exist
+    t =     9.40s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =     9.40s         Checking existence of `Button (First Match)`
+    t =     9.45s Checking existence of `Button (First Match)`
+    t =     9.52s Tap Button (First Match)
+    t =     9.52s     Wait for com.ldityun.kangyang to idle
+    t =     9.52s     Find the Button (First Match)
+    t =     9.59s     Check for interrupting elements affecting "照护话术卡, 不肯吃药 / 反复问 / 情绪激动 / 不肯就医，照着说" Button
+    t =     9.66s     Synthesize event
+    t =     9.99s     Wait for com.ldityun.kangyang to idle
+    t =    10.97s Waiting 0.4s for Button (First Match) to exist
+    t =    11.37s     Checking existence of `Button (First Match)`
+    t =    12.10s Collecting debug information to assist test failure triage
+    t =    12.11s     Requesting snapshot of accessibility hierarchy for app with pid 78211
+    t =    12.17s Waiting 0.4s for Cell (First Match) to exist
+    t =    12.57s     Checking existence of `Cell (First Match)`
+    t =    12.75s Collecting debug information to assist test failure triage
+    t =    12.75s     Requesting snapshot of accessibility hierarchy for app with pid 78211
+    t =    12.79s Waiting 0.4s for StaticText (First Match) to exist
+    t =    13.20s     Checking existence of `StaticText (First Match)`
+    t =    13.30s Collecting debug information to assist test failure triage
+    t =    13.30s     Requesting snapshot of accessibility hierarchy for app with pid 78211
+    t =    13.33s Waiting 0.4s for Any (First Match) to exist
+    t =    13.73s     Checking existence of `Any (First Match)`
+    t =    13.83s Collecting debug information to assist test failure triage
+    t =    13.83s     Requesting snapshot of accessibility hierarchy for app with pid 78211
+    t =    13.87s Waiting 0.4s for Button (First Match) to exist
+    t =    14.27s     Checking existence of `Button (First Match)`
+    t =    14.34s Collecting debug information to assist test failure triage
+    t =    14.34s     Requesting snapshot of accessibility hierarchy for app with pid 78211
+    t =    14.38s Waiting 0.4s for Cell (First Match) to exist
+    t =    14.79s     Checking existence of `Cell (First Match)`
+    t =    14.85s Collecting debug information to assist test failure triage
+    t =    14.86s     Requesting snapshot of accessibility hierarchy for app with pid 78211
+    t =    14.90s Waiting 0.4s for StaticText (First Match) to exist
+    t =    15.31s     Checking existence of `StaticText (First Match)`
+    t =    15.36s Tear Down
+Test Case '-[LingdongKangyangUITests.InteractionTests testOtherServicesEntry]' passed (15.621 seconds).
+Test Suite 'InteractionTests' passed at 2026-12-20 10:25:57.713.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 86.179 (86.184) seconds
+Test Suite 'RuntimeItemInteractionTests' started at 2026-12-20 10:25:57.714.
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testArchivePage]' started.
+    t =     0.00s Start Test at 2026-12-20 10:25:57.715
+    t =     0.05s Set Up
+    t =     0.06s Open com.ldityun.kangyang
+    t =     0.06s     Launch com.ldityun.kangyang
+    t =     0.06s         Terminate com.ldityun.kangyang:78211
+2026-12-20 10:25:58.788 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:25:58.789 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.71s         Setting up automation session
+    t =     3.94s         Wait for com.ldityun.kangyang to idle
+    t =     5.96s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.96s Waiting 12.0s for "历史健康档案" StaticText to exist
+    t =     6.99s     Checking `Expect predicate `existsNoRetry == 1` for object "历史健康档案" StaticText`
+    t =     6.99s         Checking existence of `"历史健康档案" StaticText`
+    t =     7.05s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testArchivePage]' passed (7.282 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testAvatarPage]' started.
+    t =     0.00s Start Test at 2026-12-20 10:26:04.999
+    t =     0.04s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:78867
+2026-12-20 10:26:06.067 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:26:06.067 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.59s         Setting up automation session
+    t =     3.64s         Wait for com.ldityun.kangyang to idle
+    t =     5.35s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.35s Waiting 12.0s for "头像会同步到家庭共享视图；仅本人可更换。上传前会自动做居中方形裁剪。" StaticText to exist
+    t =     6.36s     Checking `Expect predicate `existsNoRetry == 1` for object "头像会同步到家庭共享视图；仅本人可更换。上传前会自动做居中方形裁剪。" StaticText`
+    t =     6.36s         Checking existence of `"头像会同步到家庭共享视图；仅本人可更换。上传前会自动做居中方形裁剪。" StaticText`
+    t =     6.42s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testAvatarPage]' passed (6.640 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testConstitutionTestPage]' started.
+    t =     0.00s Start Test at 2026-12-20 10:26:11.639
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:78883
+2026-12-20 10:26:12.680 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:26:12.680 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.35s         Setting up automation session
+    t =     2.48s         Wait for com.ldityun.kangyang to idle
+    t =     4.28s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     4.28s Waiting 12.0s for "本量表为快速倾向测评，非国家标准量表，不构成诊断。" StaticText to exist
+    t =     5.34s     Checking `Expect predicate `existsNoRetry == 1` for object "本量表为快速倾向测评，非国家标准量表，不构成诊断。" StaticText`
+    t =     5.34s         Checking existence of `"本量表为快速倾向测评，非国家标准量表，不构成诊断。" StaticText`
+    t =     5.58s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testConstitutionTestPage]' passed (5.803 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testDailyReportPage]' started.
+    t =     0.00s Start Test at 2026-12-20 10:26:17.443
+    t =     0.02s Set Up
+    t =     0.02s Open com.ldityun.kangyang
+    t =     0.02s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:79451
+2026-12-20 10:26:18.546 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:26:18.546 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.49s         Setting up automation session
+    t =     3.14s         Wait for com.ldityun.kangyang to idle
+    t =     4.99s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     4.99s Waiting 12.0s for "今日日报" StaticText to exist
+    t =     6.05s     Checking `Expect predicate `existsNoRetry == 1` for object "今日日报" StaticText`
+    t =     6.05s         Checking existence of `"今日日报" StaticText`
+    t =     6.10s Checking existence of `"编辑今日情况" Button`
+    t =     6.12s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testDailyReportPage]' passed (6.336 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testDevicesTitle]' started.
+    t =     0.00s Start Test at 2026-12-20 10:26:23.779
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:79653
+2026-12-20 10:26:24.829 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:26:24.829 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.49s         Setting up automation session
+    t =     3.01s         Wait for com.ldityun.kangyang to idle
+    t =     5.25s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.25s Waiting 12.0s for "设备与数据" StaticText to exist
+    t =     6.26s     Checking `Expect predicate `existsNoRetry == 1` for object "设备与数据" StaticText`
+    t =     6.26s         Checking existence of `"设备与数据" StaticText`
+    t =     6.41s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testDevicesTitle]' passed (6.642 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testDiseaseStrategyAiButton]' started.
+    t =     0.00s Start Test at 2026-12-20 10:26:30.422
+    t =     0.04s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.05s         Terminate com.ldityun.kangyang:79670
+2026-12-20 10:26:31.565 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:26:31.565 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.59s         Setting up automation session
+    t =     3.50s         Wait for com.ldityun.kangyang to idle
+    t =     5.74s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.74s Waiting 10.0s for "我的慢病策略" StaticText to exist
+    t =     6.76s     Checking `Expect predicate `existsNoRetry == 1` for object "我的慢病策略" StaticText`
+    t =     6.76s         Checking existence of `"我的慢病策略" StaticText`
+    t =     6.86s Waiting 10.0s for "安全底线" StaticText to exist
+    t =     7.87s     Checking `Expect predicate `existsNoRetry == 1` for object "安全底线" StaticText`
+    t =     7.87s         Checking existence of `"安全底线" StaticText`
+    t =     7.93s Waiting 10.0s for "让 AI 结合我的策略解释" Button to exist
+    t =     8.94s     Checking `Expect predicate `existsNoRetry == 1` for object "让 AI 结合我的策略解释" Button`
+    t =     8.94s         Checking existence of `"让 AI 结合我的策略解释" Button`
+    t =     9.00s Tap "让 AI 结合我的策略解释" Button
+    t =     9.00s     Wait for com.ldityun.kangyang to idle
+    t =     9.01s     Find the "让 AI 结合我的策略解释" Button
+    t =     9.05s     Check for interrupting elements affecting "让 AI 结合我的策略解释" Button
+    t =     9.11s     Synthesize event
+    t =     9.14s         Scroll element to visible
+    t =     9.15s         Find the "让 AI 结合我的策略解释" Button
+    t =     9.34s         Computed hit point {201, 739.66666666666652} after scrolling to visible
+    t =     9.66s     Wait for com.ldityun.kangyang to idle
+    t =     9.67s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testDiseaseStrategyAiButton]' passed (9.921 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testGoalsPageContent]' started.
+    t =     0.00s Start Test at 2026-12-20 10:26:40.344
+    t =     0.04s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:80367
+2026-12-20 10:26:41.465 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:26:41.466 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.58s         Setting up automation session
+    t =     4.14s         Wait for com.ldityun.kangyang to idle
+    t =     6.64s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     6.65s Waiting 12.0s for "目标与任务" StaticText to exist
+    t =     7.68s     Checking `Expect predicate `existsNoRetry == 1` for object "目标与任务" StaticText`
+    t =     7.68s         Checking existence of `"目标与任务" StaticText`
+    t =     7.92s Checking existence of `"健康目标" StaticText`
+    t =     8.15s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testGoalsPageContent]' passed (8.397 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testHealthConstitutionSection]' started.
+    t =     0.00s Start Test at 2026-12-20 10:26:48.742
+    t =     0.10s Set Up
+    t =     0.10s Open com.ldityun.kangyang
+    t =     0.10s     Launch com.ldityun.kangyang
+    t =     0.10s         Terminate com.ldityun.kangyang:80686
+2026-12-20 10:26:49.859 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:26:49.859 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.78s         Setting up automation session
+    t =     4.59s         Wait for com.ldityun.kangyang to idle
+    t =     7.17s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     7.17s Waiting 12.0s for "九种体质倾向 + 脏腑功能状态参考，不构成诊断" StaticText to exist
+    t =     8.22s     Checking `Expect predicate `existsNoRetry == 1` for object "九种体质倾向 + 脏腑功能状态参考，不构成诊断" StaticText`
+    t =     8.22s         Checking existence of `"九种体质倾向 + 脏腑功能状态参考，不构成诊断" StaticText`
+    t =     8.60s Checking existence of `"平和质" StaticText`
+    t =     8.78s Checking existence of `"脏腑功能参考" StaticText`
+    t =     8.92s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testHealthConstitutionSection]' passed (9.161 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testHealthOrganScoresVisible]' started.
+    t =     0.00s Start Test at 2026-12-20 10:26:57.903
+    t =     0.05s Set Up
+    t =     0.05s Open com.ldityun.kangyang
+    t =     0.05s     Launch com.ldityun.kangyang
+    t =     0.05s         Terminate com.ldityun.kangyang:81098
+2026-12-20 10:26:58.989 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:26:58.989 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.75s         Setting up automation session
+    t =     4.03s         Wait for com.ldityun.kangyang to idle
+    t =     6.49s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     6.49s Waiting 10.0s for "脏腑功能参考" StaticText to exist
+    t =     7.52s     Checking `Expect predicate `existsNoRetry == 1` for object "脏腑功能参考" StaticText`
+    t =     7.52s         Checking existence of `"脏腑功能参考" StaticText`
+    t =     7.71s Checking existence of `"肝" StaticText`
+    t =     7.83s Checking existence of `"心" StaticText`
+    t =     7.93s Checking existence of `"脾" StaticText`
+    t =     8.04s Checking existence of `"肺" StaticText`
+    t =     8.14s Checking existence of `"肾" StaticText`
+    t =     8.25s Checking existence of `"胆" StaticText`
+    t =     8.36s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testHealthOrganScoresVisible]' passed (8.589 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testLiveLocationPage]' started.
+    t =     0.00s Start Test at 2026-12-20 10:27:06.493
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:81470
+2026-12-20 10:27:07.568 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:27:07.568 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.01s         Setting up automation session
+    t =     3.33s         Wait for com.ldityun.kangyang to idle
+    t =     5.08s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.08s Waiting 12.0s for "还没有定位记录" StaticText to exist
+    t =     6.13s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =     6.13s         Checking existence of `"还没有定位记录" StaticText`
+    t =     6.17s         Capturing element debug description
+    t =     7.09s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =     7.09s         Checking existence of `"还没有定位记录" StaticText`
+    t =     7.11s         Capturing element debug description
+    t =     8.15s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =     8.15s         Checking existence of `"还没有定位记录" StaticText`
+    t =     8.20s         Capturing element debug description
+    t =     9.13s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =     9.13s         Checking existence of `"还没有定位记录" StaticText`
+    t =     9.15s         Capturing element debug description
+    t =    10.09s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =    10.09s         Checking existence of `"还没有定位记录" StaticText`
+    t =    10.11s         Capturing element debug description
+    t =    11.13s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =    11.13s         Checking existence of `"还没有定位记录" StaticText`
+    t =    11.15s         Capturing element debug description
+    t =    12.09s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =    12.09s         Checking existence of `"还没有定位记录" StaticText`
+    t =    12.11s         Capturing element debug description
+    t =    13.13s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =    13.13s         Checking existence of `"还没有定位记录" StaticText`
+    t =    13.16s         Capturing element debug description
+    t =    14.09s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =    14.10s         Checking existence of `"还没有定位记录" StaticText`
+    t =    14.12s         Capturing element debug description
+    t =    15.13s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =    15.13s         Checking existence of `"还没有定位记录" StaticText`
+    t =    15.15s         Capturing element debug description
+    t =    16.11s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =    16.12s         Checking existence of `"还没有定位记录" StaticText`
+    t =    16.14s         Capturing element debug description
+    t =    17.08s     Checking `Expect predicate `existsNoRetry == 1` for object "还没有定位记录" StaticText`
+    t =    17.08s         Checking existence of `"还没有定位记录" StaticText`
+    t =    17.11s         Capturing element debug description
+    t =    17.11s     Checking existence of `"还没有定位记录" StaticText`
+    t =    17.12s Collecting debug information to assist test failure triage
+    t =    17.12s     Requesting snapshot of accessibility hierarchy for app with pid 81662
+    t =    17.15s Waiting 2.0s for "家庭里还没有开启外出定位的成员。" StaticText to exist
+    t =    18.18s     Checking `Expect predicate `existsNoRetry == 1` for object "家庭里还没有开启外出定位的成员。" StaticText`
+    t =    18.18s         Checking existence of `"家庭里还没有开启外出定位的成员。" StaticText`
+    t =    18.20s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testLiveLocationPage]' passed (18.446 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testLocationRecordsPage]' started.
+    t =     0.00s Start Test at 2026-12-20 10:27:24.939
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:81662
+2026-12-20 10:27:25.979 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:27:25.979 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.92s         Setting up automation session
+    t =     3.19s         Wait for com.ldityun.kangyang to idle
+    t =     5.07s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.07s Waiting 12.0s for "外出记录" StaticText to exist
+    t =     6.09s     Checking `Expect predicate `existsNoRetry == 1` for object "外出记录" StaticText`
+    t =     6.09s         Checking existence of `"外出记录" StaticText`
+    t =     6.20s Checking existence of `"还没有外出记录" StaticText`
+    t =     6.24s Checking existence of `"查询当前位置" Button`
+    t =     6.28s Checking existence of `"查询当前位置" StaticText`
+/Users/runner/work/zhongyi-ios/zhongyi-ios/hardware/ios/LingdongKangyang/LingdongKangyangUITests/RuntimeItemInteractionTests.swift:222: error: -[LingdongKangyangUITests.RuntimeItemInteractionTests testLocationRecordsPage] : XCTAssertTrue failed - 既没有空态文案也没有查询入口
+    t =     6.46s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testLocationRecordsPage]' failed (6.703 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testOnboardingWelcome]' started.
+    t =     0.00s Start Test at 2026-12-20 10:27:31.643
+    t =     0.05s Set Up
+    t =     0.05s Open com.ldityun.kangyang
+    t =     0.05s     Launch com.ldityun.kangyang
+    t =     0.05s         Terminate com.ldityun.kangyang:82449
+2026-12-20 10:27:32.703 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:27:32.703 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.58s         Setting up automation session
+    t =     3.22s         Wait for com.ldityun.kangyang to idle
+    t =     5.51s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.51s Waiting 12.0s for "完善健康档案" StaticText to exist
+    t =     6.51s     Checking `Expect predicate `existsNoRetry == 1` for object "完善健康档案" StaticText`
+    t =     6.51s         Checking existence of `"完善健康档案" StaticText`
+    t =     6.64s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testOnboardingWelcome]' passed (6.871 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testRecordsCenterPage]' started.
+    t =     0.00s Start Test at 2026-12-20 10:27:38.515
+    t =     0.03s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:82667
+2026-12-20 10:27:39.599 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:27:39.599 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.76s         Setting up automation session
+    t =     3.81s         Wait for com.ldityun.kangyang to idle
+    t =     6.00s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     6.00s Waiting 12.0s for "记录中心" StaticText to exist
+    t =     7.04s     Checking `Expect predicate `existsNoRetry == 1` for object "记录中心" StaticText`
+    t =     7.04s         Checking existence of `"记录中心" StaticText`
+    t =     7.14s Checking existence of `"档案完整度" StaticText`
+    t =     7.18s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testRecordsCenterPage]' passed (7.403 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testReminderSettingsPage]' started.
+    t =     0.00s Start Test at 2026-12-20 10:27:45.918
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:83040
+2026-12-20 10:27:47.006 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:27:47.007 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.53s         Setting up automation session
+    t =     4.05s         Wait for com.ldityun.kangyang to idle
+    t =     6.24s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     6.24s Waiting 12.0s for "提醒设置" StaticText to exist
+    t =     7.26s     Checking `Expect predicate `existsNoRetry == 1` for object "提醒设置" StaticText`
+    t =     7.26s         Checking existence of `"提醒设置" StaticText`
+    t =     7.44s Checking existence of `"安全类提醒，始终开启（不能关闭）" StaticText`
+    t =     7.51s Checking existence of `"保存设置" Button`
+    t =     7.57s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testReminderSettingsPage]' passed (7.791 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testShareModeSwitchBackToDaily]' started.
+    t =     0.00s Start Test at 2026-12-20 10:27:53.710
+    t =     0.04s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:83240
+2026-12-20 10:27:54.798 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:27:54.799 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.97s         Setting up automation session
+    t =     3.54s         Wait for com.ldityun.kangyang to idle
+    t =     6.02s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     6.02s Checking existence of `"每周卡" Button`
+    t =     6.35s Checking existence of `"每周卡" Button`
+    t =     6.46s Tap "每周卡" Button
+    t =     6.46s     Wait for com.ldityun.kangyang to idle
+    t =     6.47s     Find the "每周卡" Button
+    t =     6.79s     Check for interrupting elements affecting "每周卡" Button
+    t =     6.91s     Synthesize event
+    t =     7.29s     Wait for com.ldityun.kangyang to idle
+    t =     8.44s Checking existence of `"每日卡" Button`
+    t =     8.87s Waiting 10.0s for "每日卡" Button to exist
+    t =     9.92s     Checking `Expect predicate `existsNoRetry == 1` for object "每日卡" Button`
+    t =     9.92s         Checking existence of `"每日卡" Button`
+    t =    10.00s Tap "每日卡" Button
+    t =    10.00s     Wait for com.ldityun.kangyang to idle
+    t =    10.00s     Find the "每日卡" Button
+    t =    10.10s     Check for interrupting elements affecting "每日卡" Button
+    t =    10.13s     Synthesize event
+    t =    10.45s     Wait for com.ldityun.kangyang to idle
+    t =    11.58s Waiting 8.0s for "今日健康成果" StaticText to exist
+    t =    12.58s     Checking `Expect predicate `existsNoRetry == 1` for object "今日健康成果" StaticText`
+    t =    12.58s         Checking existence of `"今日健康成果" StaticText`
+    t =    12.62s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testShareModeSwitchBackToDaily]' passed (12.855 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testShareModeSwitchToWeekly]' started.
+    t =     0.00s Start Test at 2026-12-20 10:28:06.565
+    t =     0.03s Set Up
+    t =     0.03s Open com.ldityun.kangyang
+    t =     0.03s     Launch com.ldityun.kangyang
+    t =     0.03s         Terminate com.ldityun.kangyang:83345
+2026-12-20 10:28:07.633 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:28:07.633 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.01s         Setting up automation session
+    t =     3.48s         Wait for com.ldityun.kangyang to idle
+    t =     5.61s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.61s Checking existence of `"每周卡" Button`
+    t =     5.81s Waiting 10.0s for "每周卡" Button to exist
+    t =     6.83s     Checking `Expect predicate `existsNoRetry == 1` for object "每周卡" Button`
+    t =     6.83s         Checking existence of `"每周卡" Button`
+    t =     6.87s Tap "每周卡" Button
+    t =     6.87s     Wait for com.ldityun.kangyang to idle
+    t =     6.87s     Find the "每周卡" Button
+    t =     6.90s     Check for interrupting elements affecting "每周卡" Button
+    t =     6.93s     Synthesize event
+    t =     7.24s     Wait for com.ldityun.kangyang to idle
+    t =     8.53s Waiting 8.0s for "本周健康成果" StaticText to exist
+    t =     9.59s     Checking `Expect predicate `existsNoRetry == 1` for object "本周健康成果" StaticText`
+    t =     9.59s         Checking existence of `"本周健康成果" StaticText`
+    t =     9.64s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testShareModeSwitchToWeekly]' passed (9.868 seconds).
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testSharePrivacyToggle]' started.
+    t =     0.00s Start Test at 2026-12-20 10:28:16.434
+    t =     0.04s Set Up
+    t =     0.04s Open com.ldityun.kangyang
+    t =     0.04s     Launch com.ldityun.kangyang
+    t =     0.04s         Terminate com.ldityun.kangyang:84173
+2026-12-20 10:28:17.565 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-20 10:28:17.565 xcodebuild[69384:175511] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.58s         Setting up automation session
+    t =     3.13s         Wait for com.ldityun.kangyang to idle
+    t =     5.29s Wait for com.ldityun.kangyang to become Running Foreground
+    t =     5.29s Waiting 12.0s for "已开启隐私脱敏 · 仅展示聚合信息" StaticText to exist
+    t =     6.33s     Checking `Expect predicate `existsNoRetry == 1` for object "已开启隐私脱敏 · 仅展示聚合信息" StaticText`
+    t =     6.33s         Checking existence of `"已开启隐私脱敏 · 仅展示聚合信息" StaticText`
+    t =     6.41s Waiting 8.0s for "隐藏具体指标" Switch to exist
+    t =     7.43s     Checking `Expect predicate `existsNoRetry == 1` for object "隐藏具体指标" Switch`
+    t =     7.43s         Checking existence of `"隐藏具体指标" Switch`
+    t =     7.54s Tap "隐藏具体指标" Switch
+    t =     7.54s     Wait for com.ldityun.kangyang to idle
+    t =     7.55s     Find the "隐藏具体指标" Switch
+    t =     7.62s     Check for interrupting elements affecting "隐藏具体指标" Switch
+    t =     7.66s     Synthesize event
+    t =     7.97s     Wait for com.ldityun.kangyang to idle
+    t =     9.32s Tear Down
+Test Case '-[LingdongKangyangUITests.RuntimeItemInteractionTests testSharePrivacyToggle]' passed (9.559 seconds).
+Test Suite 'RuntimeItemInteractionTests' failed at 2026-12-20 10:28:25.993.
+	 Executed 17 tests, with 1 failure (0 unexpected) in 148.269 (148.279) seconds
+Test Suite 'LingdongKangyangUITests.xctest' failed at 2026-12-20 10:28:25.993.
+	 Executed 29 tests, with 1 failure (0 unexpected) in 329.182 (329.203) seconds
+Test Suite 'Selected tests' failed at 2026-12-20 10:28:25.994.
+	 Executed 29 tests, with 1 failure (0 unexpected) in 329.182 (329.204) seconds
+2026-12-20 10:28:54.263 xcodebuild[69384:175511] [MT] IDETestOperationsObserverDebug: 363.835 elapsed -- Testing started completed.
+2026-12-20 10:28:54.263 xcodebuild[69384:175511] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-20 10:28:54.263 xcodebuild[69384:175511] [MT] IDETestOperationsObserverDebug: 363.835 sec, +363.835 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/zhongyi-ios/zhongyi-ios/hardware/ios/LingdongKangyang/build-test/Logs/Test/Test-LingdongKangyang-2026.12.20_10-22-47-+0000.xcresult
+
+Failing tests:
+	RuntimeItemInteractionTests.testLocationRecordsPage()
+
+** TEST EXECUTE FAILED **
+
+Testing started

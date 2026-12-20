@@ -1,0 +1,41 @@
+=== ① 文件是否存在 ===
+-rw-r--r--  1 runner  staff  10063 Dec 20 09:52 hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift
+=== ② 能否读取前 3 行 ===
+import Foundation
+
+/// 后端统一信封 `Code/Message/Data`（兼容小写）。
+=== ③ swiftc 能否编译最小文件 ===
+hi
+=== ④ swiftc 能否用 @FileList 读取真实文件 ===
+/Users/runner/work/zhongyi-ios/zhongyi-ios/hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift
+/Users/runner/work/zhongyi-ios/zhongyi-ios/hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift:53:23: error: cannot find 'DemoMode' in scope
+ 51 |         language: String = "zh-CN"
+ 52 |     ) async throws -> Any {
+ 53 |         if let demo = DemoMode.payload(for: path) { return demo }
+    |                       `- error: cannot find 'DemoMode' in scope
+ 54 |         // 2026-12-14：demo 模式下未命中假数据的分支会真的发网络请求（CI 里必然失败），
+ 55 |         // 表现为「页面能渲染但全是空态/0」。打日志方便在 ci-shots/app.log 里定位。
+
+/Users/runner/work/zhongyi-ios/zhongyi-ios/hardware/ios/LingdongKangyang/LingdongKangyang/Core/APIClient.swift:56:12: error: cannot find 'DemoMode' in scope
+ 54 |         // 2026-12-14：demo 模式下未命中假数据的分支会真的发网络请求（CI 里必然失败），
+=== ⑤ 目录权限 ===
+drwxr-xr-x  10 runner  staff  320 Dec 20 09:52 hardware/ios/LingdongKangyang/LingdongKangyang
+=== ⑥ 仓库文件总数 ===
+     165
+=== ⑦ pbxproj 文件引用（裸目录项）===
+-- PBXFileReference 总数:
+206
+-- 名字恰好是 LingdongKangyang（无扩展名）的引用:
+935:			path = LingdongKangyang;
+-- APIClient.swift 的引用:
+48:		2E5A3D967AB0CD1991D5215B /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D1FFB3E6AC39E0C823FF49 /* APIClient.swift */; };
+334:		98D1FFB3E6AC39E0C823FF49 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+761:				98D1FFB3E6AC39E0C823FF49 /* APIClient.swift */,
+1133:				2E5A3D967AB0CD1991D5215B /* APIClient.swift in Sources */,
+-- PBXGroup 里的 LingdongKangyang:
+1021:			name = LingdongKangyang;
+=== ⑧ 用 xcodebuild 列出源文件 ===
+    PROJECT_DIR = /Users/runner/work/zhongyi-ios/zhongyi-ios/hardware/ios/LingdongKangyang
+    SRCROOT = /Users/runner/work/zhongyi-ios/zhongyi-ios/hardware/ios/LingdongKangyang
+    TAPI_USE_SRCROOT = YES
+=== diagnose done ===
